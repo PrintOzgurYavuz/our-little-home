@@ -1,0 +1,25 @@
+# Operating system clutter
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editor and temporary files
+*.swp
+*.swo
+*.tmp
+*.temp
+*.log
+*.orig
+*.rej
+
+# Generic build outputs and caches
+build/
+dist/
+out/
+release/
+cache/
+.cache/
+tmp/
+temp/
+coverage/
