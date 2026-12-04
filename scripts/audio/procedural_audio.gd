@@ -36,49 +36,99 @@ const FOOTSTEP_VARIANTS: int = 4
 ## later. Filtered noise with a gentle attack (no hard click or tone), so it
 ## sounds like a shoe on a floor rather than a knock. Several variants so
 ## walking does not repeat one sample.
-static func footstep(variant: int = -1) -> AudioStreamWAV:
+## One soft footstep. surface "floor" (indoors, paving: a muffled sole on a
+## hard floor with a faint scuff) or "grass" (a dry, brushing rustle).
+## Several variants so walking never repeats one sound.
+static func footstep(variant: int = -1, surface: String = "floor") -> AudioStreamWAV:
 	if variant < 0:
 		variant = randi() % FOOTSTEP_VARIANTS
 	variant = variant % FOOTSTEP_VARIANTS
-	return _cached("footstep_v2_%d" % variant, func() -> PackedFloat32Array:
-		var samples: PackedFloat32Array = _silence(0.28)
-		var rng := RandomNumberGenerator.new()
-		rng.seed = 101 + variant * 17
-		var toe_start: float = 0.065 + 0.012 * float(variant)
-		var heel_cut: float = 1.0 - exp(-TAU * (700.0 + 90.0 * float(variant)) / float(MIX_RATE))
-		var toe_cut: float = 1.0 - exp(-TAU * 1900.0 / float(MIX_RATE))
-		var rumble_cut: float = 1.0 - exp(-TAU * 120.0 / float(MIX_RATE))
-		var heel_a: float = 0.0
-		var heel_b: float = 0.0
-		var toe_a: float = 0.0
-		var toe_floor: float = 0.0
-		var peak: float = 0.0
-		for i: int in samples.size():
-			var t: float = float(i) / MIX_RATE
-			var noise: float = rng.randf_range(-1.0, 1.0)
-			# Heel: two-pole low-passed noise, muffled.
-			heel_a += (noise - heel_a) * heel_cut
-			heel_b += (heel_a - heel_b) * heel_cut
-			var heel_env: float = (1.0 - exp(-t / 0.004)) * exp(-t / 0.04)
-			# Toe: brighter band of noise (low end removed), quieter.
-			toe_a += (noise - toe_a) * toe_cut
-			toe_floor += (toe_a - toe_floor) * rumble_cut
-			var toe_env: float = 0.0
-			if t >= toe_start:
-				var u: float = t - toe_start
-				toe_env = 0.42 * (1.0 - exp(-u / 0.006)) * exp(-u / 0.035)
-			# A little low weight under the heel, eased in so it never clicks.
-			var body: float = sin(TAU * 95.0 * t) * (1.0 - exp(-t / 0.008)) * exp(-t / 0.05) * 0.12
-			var value: float = heel_b * 2.4 * heel_env + (toe_a - toe_floor) * 1.6 * toe_env + body
-			samples[i] = value
-			peak = maxf(peak, absf(value))
-		# Same loudness for every variant, with a short fade at the end.
-		var gain: float = 0.5 / maxf(peak, 0.0001)
-		for i: int in samples.size():
-			var fade: float = clampf(float(samples.size() - i) / (0.02 * MIX_RATE), 0.0, 1.0)
-			samples[i] *= gain * fade
-		return samples
+	if surface == "grass":
+		return _cached("footstep_grass_v3_%d" % variant, func() -> PackedFloat32Array:
+			return _grass_step(variant)
+		)
+	return _cached("footstep_floor_v3_%d" % variant, func() -> PackedFloat32Array:
+		return _floor_step(variant)
 	)
+
+
+## A sole meeting a wooden floor: band-limited noise around 150-450 Hz with
+## a gentle 7 ms attack (no click), a short decay, and the faint high scuff
+## of the sole rolling forward.
+static func _floor_step(variant: int) -> PackedFloat32Array:
+	var samples: PackedFloat32Array = _silence(0.22)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 311 + variant * 29
+	var low_cut: float = 1.0 - exp(-TAU * (420.0 + 40.0 * float(variant)) / float(MIX_RATE))
+	var high_pass_cut: float = 1.0 - exp(-TAU * 140.0 / float(MIX_RATE))
+	var scuff_cut: float = 1.0 - exp(-TAU * 4200.0 / float(MIX_RATE))
+	var scuff_floor_cut: float = 1.0 - exp(-TAU * 1800.0 / float(MIX_RATE))
+	var a1: float = 0.0
+	var a2: float = 0.0
+	var floor_part: float = 0.0
+	var s1: float = 0.0
+	var s_floor: float = 0.0
+	var scuff_start: float = 0.03 + 0.006 * float(variant)
+	var peak: float = 0.0
+	for i: int in samples.size():
+		var t: float = float(i) / MIX_RATE
+		var noise: float = rng.randf_range(-1.0, 1.0)
+		a1 += (noise - a1) * low_cut
+		a2 += (a1 - a2) * low_cut
+		floor_part += (a2 - floor_part) * high_pass_cut
+		var thud: float = (a2 - floor_part) * (1.0 - exp(-t / 0.007)) * exp(-t / 0.032)
+		s1 += (noise - s1) * scuff_cut
+		s_floor += (s1 - s_floor) * scuff_floor_cut
+		var scuff_env: float = 0.0
+		if t >= scuff_start:
+			var u: float = t - scuff_start
+			scuff_env = 0.07 * (1.0 - exp(-u / 0.012)) * exp(-u / 0.05)
+		var value: float = thud * 3.0 + (s1 - s_floor) * scuff_env
+		samples[i] = value
+		peak = maxf(peak, absf(value))
+	return _normalise(samples, peak, 0.45)
+
+
+## A foot on lawn: soft brushing rustle made of many tiny grains, quieter
+## and longer than on a floor, with a dull low touch underneath.
+static func _grass_step(variant: int) -> PackedFloat32Array:
+	var samples: PackedFloat32Array = _silence(0.26)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 733 + variant * 41
+	var band_cut: float = 1.0 - exp(-TAU * 3200.0 / float(MIX_RATE))
+	var band_floor_cut: float = 1.0 - exp(-TAU * 700.0 / float(MIX_RATE))
+	var low_cut: float = 1.0 - exp(-TAU * 260.0 / float(MIX_RATE))
+	var b1: float = 0.0
+	var b_floor: float = 0.0
+	var l1: float = 0.0
+	var l2: float = 0.0
+	var grain: float = 0.0
+	var peak: float = 0.0
+	for i: int in samples.size():
+		var t: float = float(i) / MIX_RATE
+		var noise: float = rng.randf_range(-1.0, 1.0)
+		b1 += (noise - b1) * band_cut
+		b_floor += (b1 - b_floor) * band_floor_cut
+		l1 += (noise - l1) * low_cut
+		l2 += (l1 - l2) * low_cut
+		# Blades brushing: random little grains under a slow swell.
+		if rng.randf() < 0.004:
+			grain = rng.randf_range(0.4, 1.0)
+		grain *= 0.9985
+		var swell: float = (1.0 - exp(-t / 0.02)) * exp(-t / 0.07)
+		var value: float = (b1 - b_floor) * swell * (0.35 + grain) + l2 * 1.2 * (1.0 - exp(-t / 0.01)) * exp(-t / 0.03)
+		samples[i] = value
+		peak = maxf(peak, absf(value))
+	return _normalise(samples, peak, 0.3)
+
+
+## Scales to a fixed peak and fades the last 20 ms so nothing clicks.
+static func _normalise(samples: PackedFloat32Array, peak: float, target: float) -> PackedFloat32Array:
+	var gain: float = target / maxf(peak, 0.0001)
+	for i: int in samples.size():
+		var fade: float = clampf(float(samples.size() - i) / (0.02 * MIX_RATE), 0.0, 1.0)
+		samples[i] *= gain * fade
+	return samples
 
 
 static func paper() -> AudioStreamWAV:

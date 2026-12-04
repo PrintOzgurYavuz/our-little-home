@@ -74,7 +74,25 @@ func _update_footsteps() -> void:
 	_step_distance += Vector2(moved.x, moved.z).length()
 	if _step_distance >= FOOTSTEP_DISTANCE:
 		_step_distance = 0.0
-		AudioManager.play_effect(ProceduralAudio.footstep(), AudioManager.SFX_BUS, "footstep", 0.2, randf_range(0.93, 1.07), -12.0)
+		var surface: String = _floor_surface()
+		AudioManager.play_effect(ProceduralAudio.footstep(-1, surface), AudioManager.SFX_BUS, "footstep", 0.2, randf_range(0.94, 1.06), -15.0 if surface == "floor" else -17.0)
+
+
+## "grass" on the lawn and the land around the house, "floor" elsewhere.
+func _floor_surface() -> String:
+	for index: int in get_slide_collision_count():
+		var collision: KinematicCollision3D = get_slide_collision(index)
+		if collision.get_normal().y < 0.7:
+			continue
+		var collider: Object = collision.get_collider()
+		if collider is Node:
+			var node: Node = collider as Node
+			var body_name: String = String(node.name)
+			if node.is_in_group("villa_surrounding_land") or body_name.begins_with("Ground_") or body_name.begins_with("ParkGround"):
+				return "grass"
+			if body_name == "ParkPool" and global_position.y > -0.1:
+				return "grass"
+	return "floor"
 
 
 func _rotate_view(event: InputEventMouseMotion) -> void:

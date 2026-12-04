@@ -44,6 +44,7 @@ func _ready() -> void:
 	neighbourhood.name = "Neighbourhood"
 	add_child(neighbourhood)
 	neighbourhood.build(Rect2(-_origin, plot))
+	_build_neighbour_collision(neighbourhood, NEIGHBOURHOOD.walk_limits(Rect2(-_origin, plot)))
 
 
 func _load_layout() -> bool:
@@ -400,9 +401,9 @@ func _build_tree(tree_index: int, plot_point: Vector2) -> void:
 		trunk.add_child(canopy)
 
 
-## Invisible walls keep the player on the plot and in the park behind it:
-## the north side is open only through the back gate (the park's own walls
-## are built by VillaGardenExtras). The visible fence replaces the old hedges.
+## Invisible walls on the plot's sides; the north side is open through the
+## back gate into the park and the front is open to the street, with a far
+## edge two blocks away. The visible fence replaces the old hedges.
 func _build_boundary(plot: Vector2, _driveway: Rect2) -> void:
 	var area: Rect2 = Rect2(-_origin, plot)
 	var center: Vector2 = area.get_center()
@@ -412,7 +413,16 @@ func _build_boundary(plot: Vector2, _driveway: Rect2) -> void:
 	var east_len: float = area.end.x - (gate_x + gate_half)
 	_invisible_wall("PlotBoundary", Vector3(area.position.x + west_len / 2.0, BOUNDARY_HEIGHT / 2.0, area.position.y), Vector3(west_len, BOUNDARY_HEIGHT, 0.2))
 	_invisible_wall("PlotBoundary", Vector3(area.end.x - east_len / 2.0, BOUNDARY_HEIGHT / 2.0, area.position.y), Vector3(east_len, BOUNDARY_HEIGHT, 0.2))
-	_invisible_wall("PlotBoundary", Vector3(center.x, BOUNDARY_HEIGHT / 2.0, area.end.y), Vector3(area.size.x, BOUNDARY_HEIGHT, 0.2))
+	# The front (street side) and the park are open: the owner wants to walk
+	# out onto the streets. The invisible edge sits two blocks away instead,
+	# on the far side of the outer streets.
+	var limits: Rect2 = NEIGHBOURHOOD.walk_limits(area)
+	var limits_center: Vector2 = limits.get_center()
+	var wall_height: float = 6.0
+	_invisible_wall("WorldBoundaryNorth", Vector3(limits_center.x, wall_height / 2.0, limits.position.y), Vector3(limits.size.x, wall_height, 0.4))
+	_invisible_wall("WorldBoundarySouth", Vector3(limits_center.x, wall_height / 2.0, limits.end.y), Vector3(limits.size.x, wall_height, 0.4))
+	_invisible_wall("WorldBoundaryWest", Vector3(limits.position.x, wall_height / 2.0, limits_center.y), Vector3(0.4, wall_height, limits.size.y))
+	_invisible_wall("WorldBoundaryEast", Vector3(limits.end.x, wall_height / 2.0, limits_center.y), Vector3(0.4, wall_height, limits.size.y))
 	_invisible_wall("PlotBoundary", Vector3(area.position.x, BOUNDARY_HEIGHT / 2.0, center.y), Vector3(0.2, BOUNDARY_HEIGHT, area.size.y))
 	_invisible_wall("PlotBoundary", Vector3(area.end.x, BOUNDARY_HEIGHT / 2.0, center.y), Vector3(0.2, BOUNDARY_HEIGHT, area.size.y))
 
@@ -564,6 +574,25 @@ func _visual_sphere(node_name: String, position: Vector3, radius: float, materia
 	mesh_node.position = position
 	add_child(mesh_node)
 	return mesh_node
+
+
+## Now that the streets can be walked, the neighbours' houses are solid:
+## one static body with a box per house and garage inside the walk limits.
+func _build_neighbour_collision(neighbourhood: Node, limits: Rect2) -> void:
+	var body: StaticBody3D = StaticBody3D.new()
+	body.name = "NeighbourHouseCollision"
+	body.add_to_group("villa_neighbour_houses")
+	add_child(body)
+	for entry: Array in neighbourhood.get("solid_boxes"):
+		var xform: Transform3D = entry[0]
+		if not limits.grow(20.0).has_point(Vector2(xform.origin.x, xform.origin.z)):
+			continue
+		var shape: BoxShape3D = BoxShape3D.new()
+		shape.size = entry[1]
+		var collision: CollisionShape3D = CollisionShape3D.new()
+		collision.shape = shape
+		collision.transform = xform
+		body.add_child(collision)
 
 
 func _invisible_wall(body_name: String, position: Vector3, size: Vector3) -> void:

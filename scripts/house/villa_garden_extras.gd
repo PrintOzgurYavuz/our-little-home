@@ -51,18 +51,24 @@ static func _park_rect(area: Rect2) -> Rect2:
 	return Rect2(start, end - start)
 
 
-## The park pool, where the neighbourhood draws its pond: a rectangle inside
-## the pond's oval so the reeds and the path loop stay around it.
-static func park_pool_rect(area: Rect2) -> Rect2:
-	# Mirrors villa_neighbourhood.gd's park and pond sizes.
+## The park pond as the neighbourhood draws it: {"center", "size"} of its
+## oval (water edge). Mirrors villa_neighbourhood.gd's park and pond sizes.
+static func park_pond(area: Rect2) -> Dictionary:
 	var margin: float = NEIGHBOURHOOD.ROAD_HALF + NEIGHBOURHOOD.SIDEWALK + 1.0
 	var start: Vector2 = Vector2(area.position.x - 34.0 + margin, area.position.y - 36.0 + margin)
 	var end: Vector2 = Vector2(area.end.x + 40.0 - margin, area.position.y - 1.0)
 	var neighbourhood_park: Rect2 = Rect2(start, end - start)
 	var pond_center: Vector2 = Vector2(neighbourhood_park.get_center().x, neighbourhood_park.position.y + neighbourhood_park.size.y * 0.45)
 	var pond_size: Vector2 = Vector2(minf(22.0, neighbourhood_park.size.x * 0.3), minf(11.0, neighbourhood_park.size.y * 0.4))
-	var size: Vector2 = (pond_size * 0.7).round()
-	return Rect2(pond_center - size / 2.0, size)
+	return {"center": pond_center, "size": pond_size}
+
+
+## The ground left open for the pond: its oval plus the stone ring and a
+## margin. The pool builds its own grass between this rectangle and the oval.
+static func park_pool_rect(area: Rect2) -> Rect2:
+	var pond: Dictionary = park_pond(area)
+	var size: Vector2 = (pond["size"] as Vector2) + Vector2.ONE * 2.0 * (POND_COPING + 0.5)
+	return Rect2((pond["center"] as Vector2) - size / 2.0, size)
 
 
 ## outer minus every hole, as a few non-overlapping rectangles (a grid cut at
@@ -114,10 +120,8 @@ func _park_access() -> void:
 		_box_body("ParkGround", Vector3(piece.get_center().x, GROUND_TOP - 0.1, piece.get_center().y),
 			Vector3(piece.size.x, 0.2, piece.size.y), "", "villa_exterior", false)
 	_park_pool(pool)
-	var center: Vector2 = park.get_center()
-	_invisible_wall("ParkBoundary", Vector3(center.x, BOUNDARY_HEIGHT / 2.0, park.position.y), Vector3(park.size.x, BOUNDARY_HEIGHT, 0.2))
-	_invisible_wall("ParkBoundary", Vector3(park.position.x, BOUNDARY_HEIGHT / 2.0, center.y), Vector3(0.2, BOUNDARY_HEIGHT, park.size.y))
-	_invisible_wall("ParkBoundary", Vector3(park.end.x, BOUNDARY_HEIGHT / 2.0, center.y), Vector3(0.2, BOUNDARY_HEIGHT, park.size.y))
+	# No invisible walls around the park (owner's wish): the land beyond is
+	# solid ground everywhere.
 	# Stepping stones from the pergola to the back gate, then a gravel path
 	# into the park towards the pond.
 	var stones: Array[Vector2] = []
@@ -134,56 +138,137 @@ func _park_access() -> void:
 	_bench(Vector3(GATE_X + 2.2, 0.0, plot.position.y - 3.0), PI)
 
 
-## A real but shallow pool in the park: a tiled basin 0.6 m deep (a jump
-## gets you out from anywhere), stone coping, and steps at the east end.
-func _park_pool(pool: Rect2) -> void:
-	const DEPTH: float = 0.6
-	const WALL: float = 0.25
-	var center: Vector2 = pool.get_center()
-	_box_body("ParkPoolFloor", Vector3(center.x, -DEPTH - 0.1, center.y), Vector3(pool.size.x, 0.2, pool.size.y), "pool_tile", "villa_park_pool", true)
-	var wall_height: float = DEPTH + GROUND_TOP
-	var wall_y: float = -DEPTH + wall_height / 2.0
-	for side: Array in [
-		[Vector3(center.x, wall_y, pool.position.y - WALL / 2.0), Vector3(pool.size.x + WALL * 2.0, wall_height, WALL)],
-		[Vector3(center.x, wall_y, pool.end.y + WALL / 2.0), Vector3(pool.size.x + WALL * 2.0, wall_height, WALL)],
-		[Vector3(pool.position.x - WALL / 2.0, wall_y, center.y), Vector3(WALL, wall_height, pool.size.y)],
-		[Vector3(pool.end.x + WALL / 2.0, wall_y, center.y), Vector3(WALL, wall_height, pool.size.y)],
-	]:
-		_box_body("ParkPoolWall", side[0], side[1], "pool_tile", "villa_park_pool", true)
-	var water: MeshInstance3D = _visual_box("ParkPoolWater", Vector3(center.x, -0.17, center.y), Vector3(pool.size.x - 0.01, 0.02, pool.size.y - 0.01), "pool_water")
-	water.add_to_group("villa_park_pool")
-	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# Stone coping, a little proud of the grass, overlapping the wall tops.
-	var coping: float = 0.4
-	for edge: Array in [
-		[Vector3(center.x, 0.0, pool.position.y - coping / 2.0 + 0.05), Vector3(pool.size.x + coping * 2.0 - 0.1, 0.06, coping)],
-		[Vector3(center.x, 0.0, pool.end.y + coping / 2.0 - 0.05), Vector3(pool.size.x + coping * 2.0 - 0.1, 0.06, coping)],
-		[Vector3(pool.position.x - coping / 2.0 + 0.05, 0.0, center.y), Vector3(coping, 0.06, pool.size.y - 0.1)],
-		[Vector3(pool.end.x + coping / 2.0 - 0.05, 0.0, center.y), Vector3(coping, 0.06, pool.size.y - 0.1)],
-	]:
-		_visual_box("ParkPoolCoping", edge[0], edge[1], "stone")
-	# Walk-out steps at the east end: visible treads over a hidden ramp.
-	const STEPS: int = 3
-	const RUN: float = 1.5
-	const STEP_WIDTH: float = 2.0
-	var top_x: float = pool.end.x
-	var bottom_x: float = top_x - RUN
-	for step: int in range(STEPS):
-		var height: float = DEPTH - float(step) * DEPTH / float(STEPS) + GROUND_TOP
-		var x: float = top_x - (float(step) + 0.5) * RUN / float(STEPS)
-		_visual_box("ParkPoolStep", Vector3(x, -DEPTH + height / 2.0 - 0.01, center.y), Vector3(RUN / float(STEPS), height, STEP_WIDTH), "stone")
-	var ramp_length: float = Vector2(RUN, DEPTH).length()
-	var ramp_basis: Basis = Basis(Vector3(0.0, 0.0, 1.0), atan2(DEPTH, RUN))
-	var ramp: StaticBody3D = StaticBody3D.new()
-	ramp.name = "ParkPoolStepRamp"
-	ramp.add_to_group("villa_park_pool")
-	ramp.transform = Transform3D(ramp_basis, Vector3((top_x + bottom_x) / 2.0, -DEPTH / 2.0, center.y) - ramp_basis.y * 0.06)
-	add_child(ramp)
+const POND_DEPTH: float = 0.6
+## Width of the stone ring around the water (the old pond's stone edge).
+const POND_COPING: float = 0.7
+const POND_COPING_HEIGHT: float = 0.05
+## Top of the visible meadow outside the plot (VillaExterior land).
+const LAND_TOP: float = GROUND_TOP - 0.06
+const POND_SEGMENTS: int = 72
+
+
+## The park pond, back in its old oval shape but now real water: a tiled
+## basin 0.6 m deep (a jump gets you out anywhere), a stone ring, and the
+## grass between the oval and the cut-out rectangle. One mesh, so no two
+## faces lie on top of each other; no steps.
+func _park_pool(hole: Rect2) -> void:
+	var pond: Dictionary = park_pond(plot)
+	var center: Vector2 = pond["center"]
+	var radii: Vector2 = (pond["size"] as Vector2) / 2.0
+	var outer: Vector2 = radii + Vector2.ONE * POND_COPING
+	var half_hole: Vector2 = hole.size / 2.0
+	var coping_top: float = GROUND_TOP + POND_COPING_HEIGHT
+	var floor_y: float = -POND_DEPTH
+	# Angles: an even spread plus the four corners of the rectangle.
+	var angles: Array[float] = []
+	for index: int in range(POND_SEGMENTS):
+		angles.append(TAU * float(index) / float(POND_SEGMENTS))
+	for corner: Vector2 in [half_hole, Vector2(-half_hole.x, half_hole.y), -half_hole, Vector2(half_hole.x, -half_hole.y)]:
+		angles.append(fposmod(atan2(corner.y, corner.x), TAU))
+	angles.sort()
+	var grass: SurfaceTool = _pond_surface()
+	var stone: SurfaceTool = _pond_surface()
+	var tile: SurfaceTool = _pond_surface()
+	var collision_faces: PackedVector3Array = PackedVector3Array()
+	var floor_center: Vector3 = Vector3(center.x, floor_y, center.y)
+	for index: int in range(angles.size()):
+		var a0: float = angles[index]
+		var a1: float = angles[(index + 1) % angles.size()]
+		var d0: Vector2 = Vector2(cos(a0), sin(a0))
+		var d1: Vector2 = Vector2(cos(a1), sin(a1))
+		var w0: Vector2 = center + d0 * radii
+		var w1: Vector2 = center + d1 * radii
+		var o0: Vector2 = center + d0 * outer
+		var o1: Vector2 = center + d1 * outer
+		var r0: Vector2 = center + d0 * _ray_to_box(d0, half_hole)
+		var r1: Vector2 = center + d1 * _ray_to_box(d1, half_hole)
+		# Grass from the stone ring out to the rectangle.
+		_pond_quad(grass, _v(o0, LAND_TOP), _v(r0, LAND_TOP), _v(r1, LAND_TOP), _v(o1, LAND_TOP), Vector3.UP)
+		# Stone ring: top, and its outer lip down to the grass.
+		_pond_quad(stone, _v(w0, coping_top), _v(o0, coping_top), _v(o1, coping_top), _v(w1, coping_top), Vector3.UP)
+		var outward: Vector3 = Vector3((d0 + d1).x, 0.0, (d0 + d1).y).normalized()
+		_pond_quad(stone, _v(o0, coping_top), _v(o0, LAND_TOP), _v(o1, LAND_TOP), _v(o1, coping_top), outward)
+		# Tiled wall facing the water, and the floor.
+		var inward: Vector3 = -Vector3(((d0 + d1) / radii).x, 0.0, ((d0 + d1) / radii).y).normalized()
+		_pond_quad(tile, _v(w0, coping_top), _v(w1, coping_top), _v(w1, floor_y), _v(w0, floor_y), inward)
+		_pond_tri(tile, floor_center, _v(w0, floor_y), _v(w1, floor_y), Vector3.UP)
+		# Walkable shape: ground at the game's ground height, ring, wall, floor.
+		for face: Array in [
+			[_v(o0, GROUND_TOP), _v(r0, GROUND_TOP), _v(r1, GROUND_TOP)], [_v(o0, GROUND_TOP), _v(r1, GROUND_TOP), _v(o1, GROUND_TOP)],
+			[_v(w0, coping_top), _v(o0, coping_top), _v(o1, coping_top)], [_v(w0, coping_top), _v(o1, coping_top), _v(w1, coping_top)],
+			[_v(o0, coping_top), _v(o0, GROUND_TOP), _v(o1, GROUND_TOP)], [_v(o0, coping_top), _v(o1, GROUND_TOP), _v(o1, coping_top)],
+			[_v(w0, coping_top), _v(w1, coping_top), _v(w1, floor_y)], [_v(w0, coping_top), _v(w1, floor_y), _v(w0, floor_y)],
+			[floor_center, _v(w0, floor_y), _v(w1, floor_y)],
+		]:
+			collision_faces.append_array(PackedVector3Array(face))
+	var mesh: ArrayMesh = ArrayMesh.new()
+	for pair: Array in [[grass, "meadow"], [stone, "stone"], [tile, "pool_tile"]]:
+		(pair[0] as SurfaceTool).set_material(HOUSE_MATERIALS.get_material(str(pair[1])))
+		(pair[0] as SurfaceTool).commit(mesh)
+	var body: StaticBody3D = StaticBody3D.new()
+	body.name = "ParkPool"
+	body.add_to_group("villa_park_pool")
+	add_child(body)
+	var mesh_node: MeshInstance3D = MeshInstance3D.new()
+	mesh_node.name = "ParkPoolMesh"
+	mesh_node.mesh = mesh
+	body.add_child(mesh_node)
+	var shape: ConcavePolygonShape3D = ConcavePolygonShape3D.new()
+	shape.backface_collision = true
+	shape.set_faces(collision_faces)
 	var collision: CollisionShape3D = CollisionShape3D.new()
-	var shape: BoxShape3D = BoxShape3D.new()
-	shape.size = Vector3(ramp_length, 0.12, STEP_WIDTH)
+	collision.name = "CollisionShape3D"
 	collision.shape = shape
-	ramp.add_child(collision)
+	body.add_child(collision)
+	# Water filling the basin up to a hand below the stone.
+	var water_mesh: CylinderMesh = CylinderMesh.new()
+	water_mesh.top_radius = 0.5
+	water_mesh.bottom_radius = 0.5
+	water_mesh.height = 0.02
+	water_mesh.radial_segments = POND_SEGMENTS
+	water_mesh.rings = 1
+	var water: MeshInstance3D = MeshInstance3D.new()
+	water.name = "ParkPoolWater"
+	water.mesh = water_mesh
+	water.material_override = HOUSE_MATERIALS.get_material("pool_water")
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	water.scale = Vector3(radii.x * 2.0 - 0.01, 1.0, radii.y * 2.0 - 0.01)
+	water.position = Vector3(center.x, GROUND_TOP - 0.15, center.y)
+	water.add_to_group("villa_park_pool")
+	add_child(water)
+
+
+func _pond_surface() -> SurfaceTool:
+	var tool: SurfaceTool = SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	return tool
+
+
+func _v(point: Vector2, height: float) -> Vector3:
+	return Vector3(point.x, height, point.y)
+
+
+## Distance from the middle of a box (half size) to its edge along a direction.
+func _ray_to_box(direction: Vector2, half: Vector2) -> float:
+	var tx: float = half.x / absf(direction.x) if absf(direction.x) > 0.00001 else INF
+	var tz: float = half.y / absf(direction.y) if absf(direction.y) > 0.00001 else INF
+	return minf(tx, tz)
+
+
+## Adds a triangle facing `normal` (Godot draws clockwise faces as front).
+func _pond_tri(tool: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, normal: Vector3) -> void:
+	if (b - a).cross(c - a).dot(normal) > 0.0:
+		var swap: Vector3 = b
+		b = c
+		c = swap
+	for vertex: Vector3 in [a, b, c]:
+		tool.set_normal(normal)
+		tool.add_vertex(vertex)
+
+
+func _pond_quad(tool: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, normal: Vector3) -> void:
+	_pond_tri(tool, a, b, c, normal)
+	_pond_tri(tool, a, c, d, normal)
 
 
 # --- Fence ------------------------------------------------------------------
@@ -489,7 +574,7 @@ func _garage() -> void:
 	var center: Vector2 = g.get_center()
 	_visual_box("GarageDriveway", Vector3(GARAGE_DRIVEWAY.get_center().x, 0.0, GARAGE_DRIVEWAY.get_center().y),
 		Vector3(GARAGE_DRIVEWAY.size.x, 0.05, GARAGE_DRIVEWAY.size.y), "paving")
-	_box_body("GarageFloor", Vector3(center.x, -0.01, center.y), Vector3(g.size.x + 0.04, 0.06, g.size.y + 0.04), "concrete", "villa_garage", true)
+	_box_body("GarageFloor", Vector3(center.x, -0.01, center.y), Vector3(g.size.x + 0.04, 0.06, g.size.y + 0.04), "epoxy_floor", "villa_garage", true)
 	# Walls: back (north), east, west (with a side door), front around the opening.
 	_box_body("GarageWall", Vector3(center.x, GARAGE_HEIGHT / 2.0, g.position.y + wall / 2.0), Vector3(g.size.x, GARAGE_HEIGHT, wall), "garage_render", "villa_garage", true)
 	_box_body("GarageWall", Vector3(g.end.x - wall / 2.0, GARAGE_HEIGHT / 2.0, center.y), Vector3(wall, GARAGE_HEIGHT, g.size.y), "garage_render", "villa_garage", true)
@@ -526,15 +611,17 @@ func _garage() -> void:
 	door.position = Vector3(center.x, 0.0, front_z + 0.05)
 	door.build(GARAGE_DOOR_WIDTH - 0.04, GARAGE_DOOR_HEIGHT)
 	door.set_open(true, false)
-	# Light inside: a long tube and a soft lamp.
-	_visual_box("GarageTubeLight", Vector3(center.x, GARAGE_HEIGHT - 0.05, center.y), Vector3(0.08, 0.05, 1.4), "lamp_glow")
-	var lamp: OmniLight3D = OmniLight3D.new()
-	lamp.name = "GarageLight"
-	lamp.light_color = Color(1.0, 0.94, 0.85)
-	lamp.light_energy = 0.9
-	lamp.omni_range = 6.5
-	lamp.position = Vector3(center.x, GARAGE_HEIGHT - 0.4, center.y)
-	add_child(lamp)
+	# Light inside: three slim LED panels and two soft lights.
+	for panel_z: float in [g.position.y + 1.6, center.y, g.end.y - 1.6]:
+		_visual_box("GarageLedPanel", Vector3(center.x, GARAGE_HEIGHT - 0.02, panel_z), Vector3(2.4, 0.02, 0.22), "led_cool")
+	for light_z: float in [g.position.y + 2.2, g.end.y - 2.2]:
+		var lamp: OmniLight3D = OmniLight3D.new()
+		lamp.name = "GarageLight"
+		lamp.light_color = Color(0.97, 0.97, 1.0)
+		lamp.light_energy = 0.75
+		lamp.omni_range = 5.5
+		lamp.position = Vector3(center.x, GARAGE_HEIGHT - 0.4, light_z)
+		add_child(lamp)
 	_garage_interior()
 	var car: Node3D = FamilyCar.new()
 	car.name = "FamilyCar"
@@ -543,48 +630,155 @@ func _garage() -> void:
 	(car as FamilyCar).build()
 
 
+## A tidy, modern garage: a run of anthracite cabinets with an oak worktop
+## and LED strip on the east wall, a slatted oak panel with a few tools, an
+## oak accent wall at the back with a road bike on a wall mount, a car mat
+## and a wall charger by the car.
 func _garage_interior() -> void:
 	var g: Rect2 = GARAGE
 	var east: float = g.end.x - 0.2
-	# Workbench with a vice, toolbox, lamp and a pegboard of tools above it.
-	var bench_z: float = g.position.y + 1.5
-	_box_body("Workbench", Vector3(east - 0.33, 0.45, bench_z), Vector3(0.65, 0.9, 2.0), "wood_plank_light", "villa_garage", true)
-	_visual_box("WorkbenchTop", Vector3(east - 0.33, 0.92, bench_z), Vector3(0.7, 0.05, 2.05), "wood_trim")
-	_visual_box("Vice", Vector3(east - 0.6, 1.0, bench_z + 0.75), Vector3(0.12, 0.12, 0.2), "car_blue")
-	_visual_box("Toolbox", Vector3(east - 0.35, 1.05, bench_z - 0.6), Vector3(0.3, 0.2, 0.5), "car_red")
-	_visual_box("ToolboxHandle", Vector3(east - 0.35, 1.17, bench_z - 0.6), Vector3(0.03, 0.03, 0.3), "metal")
-	_visual_box("Pegboard", Vector3(east - 0.01, 1.6, bench_z), Vector3(0.02, 0.9, 1.9), "cork")
-	var tools: Array = [[-0.7, 0.3, "metal"], [-0.45, 0.25, "car_red"], [-0.2, 0.35, "metal"], [0.1, 0.22, "wood_trim"], [0.35, 0.3, "metal"], [0.6, 0.28, "car_blue"]]
+	var run_z0: float = g.position.y + 0.4
+	var run_z1: float = g.position.y + 5.4
+	var run_mid: float = (run_z0 + run_z1) / 2.0
+	var run_len: float = run_z1 - run_z0
+	# Base cabinets: one solid body, doors drawn as panels with slim gaps.
+	_box_body("GarageBaseCabinets", Vector3(east - 0.3, 0.44, run_mid), Vector3(0.6, 0.88, run_len), "cabinet_anthracite", "villa_garage", true)
+	var doors: int = 6
+	for index: int in range(doors):
+		var door_z: float = run_z0 + run_len * (float(index) + 0.5) / float(doors)
+		_visual_box("GarageCabinetDoor", Vector3(east - 0.605, 0.46, door_z), Vector3(0.012, 0.76, run_len / float(doors) - 0.02), "cabinet_anthracite")
+		_visual_box("GarageCabinetPull", Vector3(east - 0.615, 0.8, door_z), Vector3(0.012, 0.02, run_len / float(doors) * 0.5), "metal")
+	_visual_box("GarageWorktop", Vector3(east - 0.31, 0.905, run_mid), Vector3(0.64, 0.05, run_len + 0.02), "wood_plank_light")
+	# Wall cabinets above, with an LED strip underneath.
+	_visual_box("GarageWallCabinets", Vector3(east - 0.18, 2.05, run_mid), Vector3(0.36, 0.7, run_len), "cabinet_anthracite")
+	for index: int in range(doors):
+		var door_z: float = run_z0 + run_len * (float(index) + 0.5) / float(doors)
+		_visual_box("GarageWallCabinetDoor", Vector3(east - 0.365, 2.05, door_z), Vector3(0.012, 0.66, run_len / float(doors) - 0.02), "cabinet_anthracite")
+	_visual_box("GarageLedStrip", Vector3(east - 0.3, 1.69, run_mid), Vector3(0.03, 0.012, run_len - 0.1), "led_cool")
+	# Slatted oak panel between worktop and wall cabinets, a few tools on it.
+	for slat: int in range(5):
+		_visual_box("GarageSlat", Vector3(east - 0.015, 1.02 + float(slat) * 0.12, run_mid), Vector3(0.03, 0.08, run_len - 0.04), "wood_plank_light")
+	var tools: Array = [[-1.6, 0.26, "metal"], [-1.3, 0.2, "charcoal"], [-1.0, 0.24, "metal"], [-0.7, 0.18, "bike_frame"], [1.2, 0.22, "metal"], [1.5, 0.26, "charcoal"]]
 	for tool: Array in tools:
-		_visual_box("Tool", Vector3(east - 0.035, 1.62, bench_z + float(tool[0])), Vector3(0.025, float(tool[1]), 0.05), str(tool[2]))
-	# Shelving with boxes and paint tins.
-	var shelf_z: float = g.position.y + 4.3
-	for level: int in range(4):
-		_visual_box("GarageShelf", Vector3(east - 0.23, 0.3 + float(level) * 0.5, shelf_z), Vector3(0.45, 0.03, 1.6), "metal_dark")
-		for box_index: int in range(3):
-			var materials: Array[String] = ["cardboard", "cardboard", "car_white"]
-			_visual_box("StorageBox", Vector3(east - 0.25, 0.3 + float(level) * 0.5 + 0.13, shelf_z - 0.5 + float(box_index) * 0.5), Vector3(0.35, 0.23, 0.38), materials[(box_index + level) % 3])
-	for upright: float in [-0.78, 0.78]:
-		_box_body("ShelfUpright", Vector3(east - 0.23, 0.95, shelf_z + upright), Vector3(0.45, 1.9, 0.03), "metal_dark", "villa_garage", true)
-	# A bicycle against the back wall.
-	var bike: Vector3 = Vector3(g.position.x + 4.6, 0.0, g.position.y + 0.45)
-	for wheel_x: float in [-0.5, 0.5]:
-		var wheel: MeshInstance3D = MeshInstance3D.new()
-		wheel.name = "BikeWheel"
+		_visual_box("GarageTool", Vector3(east - 0.045, 1.36, run_mid + float(tool[0])), Vector3(0.025, float(tool[1]), 0.045), str(tool[2]))
+	# A plant, a toolbox and a radio on the worktop.
+	_visual_box("GarageToolbox", Vector3(east - 0.3, 1.03, run_mid + 0.4), Vector3(0.3, 0.2, 0.48), "cabinet_anthracite")
+	_visual_box("GarageToolboxHandle", Vector3(east - 0.3, 1.15, run_mid + 0.4), Vector3(0.03, 0.03, 0.3), "metal")
+	_visual_box("GaragePlantPot", Vector3(east - 0.3, 1.0, run_z1 - 0.3), Vector3(0.18, 0.16, 0.18), "white_paint")
+	var leaves: MeshInstance3D = MeshInstance3D.new()
+	leaves.name = "GaragePlant"
+	var sphere: SphereMesh = SphereMesh.new()
+	sphere.radius = 0.16
+	sphere.height = 0.3
+	leaves.mesh = sphere
+	leaves.material_override = HOUSE_MATERIALS.get_material("foliage_light")
+	leaves.position = Vector3(east - 0.3, 1.2, run_z1 - 0.3)
+	add_child(leaves)
+	# Back wall: oak slat accent behind the bike, and the bike on a mount.
+	var accent_x0: float = g.position.x + 3.6
+	var accent_x1: float = east - 0.7
+	for index: int in range(int((accent_x1 - accent_x0) / 0.09)):
+		_visual_box("GarageAccentSlat", Vector3(accent_x0 + 0.045 + float(index) * 0.09, 1.4, g.position.y + 0.2 + 0.02), Vector3(0.06, 2.4, 0.03), "wood_plank_light")
+	_bike(Vector3((accent_x0 + accent_x1) / 2.0, 0.95, g.position.y + 0.42))
+	# Rubber mat under the car and a mat by the side door.
+	_visual_box("GarageCarMat", Vector3(g.position.x + 2.6, 0.026, g.get_center().y + 0.3), Vector3(2.4, 0.012, 4.8), "charcoal")
+	_visual_box("FloorMat", Vector3(g.position.x + 0.65, 0.026, g.position.y + 2.67), Vector3(0.6, 0.012, 0.9), "rug_accent")
+	# Wall charger by the car's nose, on the west wall.
+	var west: float = g.position.x + 0.2
+	_visual_box("GarageCharger", Vector3(west + 0.05, 1.2, g.position.y + 1.2), Vector3(0.1, 0.36, 0.24), "car_white")
+	_visual_box("GarageChargerLight", Vector3(west + 0.101, 1.3, g.position.y + 1.2), Vector3(0.004, 0.04, 0.12), "led_cool")
+	var coil: MeshInstance3D = MeshInstance3D.new()
+	coil.name = "GarageChargerCable"
+	var torus: TorusMesh = TorusMesh.new()
+	torus.inner_radius = 0.12
+	torus.outer_radius = 0.15
+	coil.mesh = torus
+	coil.material_override = HOUSE_MATERIALS.get_material("charcoal")
+	coil.rotation.z = PI / 2.0
+	coil.position = Vector3(west + 0.06, 0.8, g.position.y + 1.2)
+	add_child(coil)
+
+
+## A road bike hanging flat against the wall (wheels in the XY plane).
+## base is the middle between the wheel hubs.
+func _bike(base: Vector3) -> void:
+	var bike: Node3D = Node3D.new()
+	bike.name = "Bike"
+	bike.position = base
+	add_child(bike)
+	const WHEEL_R: float = 0.34
+	const HALF_BASE: float = 0.5
+	for hub_x: float in [-HALF_BASE, HALF_BASE]:
+		var tyre: MeshInstance3D = MeshInstance3D.new()
+		tyre.name = "BikeWheel"
 		var torus: TorusMesh = TorusMesh.new()
-		torus.inner_radius = 0.3
-		torus.outer_radius = 0.33
-		wheel.mesh = torus
-		wheel.material_override = HOUSE_MATERIALS.get_material("tyre")
-		wheel.rotation.x = PI / 2.0
-		wheel.position = bike + Vector3(wheel_x, 0.33, 0.0)
-		add_child(wheel)
-	var frame: MeshInstance3D = _visual_box("BikeFrame", bike + Vector3(0.0, 0.5, 0.0), Vector3(0.9, 0.03, 0.03), "car_green")
-	frame.rotation.z = 0.15
-	_visual_box("BikeSeat", bike + Vector3(-0.2, 0.75, 0.0), Vector3(0.2, 0.04, 0.08), "charcoal")
-	_visual_box("BikeBar", bike + Vector3(0.38, 0.78, 0.0), Vector3(0.03, 0.03, 0.45), "metal")
-	# Oil-stain on the floor and a mat by the side door.
-	_visual_box("FloorMat", Vector3(g.position.x + 0.65, 0.025, g.position.y + 2.67), Vector3(0.6, 0.01, 0.9), "rug_accent")
+		torus.inner_radius = WHEEL_R - 0.025
+		torus.outer_radius = WHEEL_R
+		torus.rings = 40
+		tyre.mesh = torus
+		tyre.material_override = HOUSE_MATERIALS.get_material("tyre")
+		tyre.rotation.x = PI / 2.0
+		tyre.position = Vector3(hub_x, 0.0, 0.0)
+		bike.add_child(tyre)
+		var rim: MeshInstance3D = MeshInstance3D.new()
+		rim.name = "BikeRim"
+		var rim_mesh: TorusMesh = TorusMesh.new()
+		rim_mesh.inner_radius = WHEEL_R - 0.05
+		rim_mesh.outer_radius = WHEEL_R - 0.025
+		rim_mesh.rings = 40
+		rim.mesh = rim_mesh
+		rim.material_override = HOUSE_MATERIALS.get_material("metal")
+		rim.rotation.x = PI / 2.0
+		rim.position = Vector3(hub_x, 0.0, 0.0)
+		bike.add_child(rim)
+		for spoke: int in range(8):
+			var angle: float = TAU * float(spoke) / 16.0
+			_rod(bike, Vector3(hub_x, 0.0, 0.0) + Vector3(cos(angle), sin(angle), 0.0) * (WHEEL_R - 0.05),
+				Vector3(hub_x, 0.0, 0.0) - Vector3(cos(angle), sin(angle), 0.0) * (WHEEL_R - 0.05), 0.006, "metal")
+	# Frame: points in the bike's plane (x along, y up).
+	var rear_hub: Vector3 = Vector3(-HALF_BASE, 0.0, 0.0)
+	var front_hub: Vector3 = Vector3(HALF_BASE, 0.0, 0.0)
+	var bottom_bracket: Vector3 = Vector3(-0.05, -0.04, 0.0)
+	var seat_top: Vector3 = Vector3(-0.2, 0.48, 0.0)
+	var head_top: Vector3 = Vector3(0.36, 0.5, 0.0)
+	var head_bottom: Vector3 = Vector3(0.4, 0.36, 0.0)
+	for tube: Array in [
+		[bottom_bracket, seat_top], [seat_top, head_top], [bottom_bracket, head_bottom],
+		[rear_hub, bottom_bracket], [rear_hub, seat_top], [head_top, head_bottom], [head_bottom, front_hub],
+	]:
+		_rod(bike, tube[0], tube[1], 0.032, "bike_frame")
+	_rod(bike, seat_top, seat_top + Vector3(-0.03, 0.1, 0.0), 0.022, "metal")
+	_part(bike, "BikeSaddle", seat_top + Vector3(-0.04, 0.12, 0.0), Vector3(0.22, 0.04, 0.08), "charcoal")
+	_rod(bike, head_top, head_top + Vector3(0.02, 0.08, 0.0), 0.024, "metal")
+	_part(bike, "BikeHandlebar", head_top + Vector3(0.06, 0.09, 0.0), Vector3(0.05, 0.03, 0.42), "charcoal")
+	var chainring: MeshInstance3D = MeshInstance3D.new()
+	chainring.name = "BikeChainring"
+	var ring: CylinderMesh = CylinderMesh.new()
+	ring.top_radius = 0.09
+	ring.bottom_radius = 0.09
+	ring.height = 0.01
+	chainring.mesh = ring
+	chainring.material_override = HOUSE_MATERIALS.get_material("metal")
+	chainring.rotation.x = PI / 2.0
+	chainring.position = bottom_bracket + Vector3(0.0, 0.0, 0.04)
+	bike.add_child(chainring)
+	# Two wall hooks holding the top tube.
+	for hook_x: float in [-0.05, 0.2]:
+		var hook_point: Vector3 = seat_top.lerp(head_top, (hook_x + 0.2) / 0.56)
+		_part(bike, "BikeHook", hook_point + Vector3(0.0, 0.03, -0.1), Vector3(0.028, 0.03, 0.2), "charcoal")
+
+
+## A thin box from a to b (both in parent space).
+func _rod(parent: Node3D, a: Vector3, b: Vector3, thickness: float, material_name: String) -> void:
+	var length: float = a.distance_to(b)
+	if length < 0.001:
+		return
+	var rod: MeshInstance3D = _part(parent, "BikeTube", (a + b) / 2.0, Vector3(length, thickness, thickness), material_name)
+	var direction: Vector3 = (b - a) / length
+	var side: Vector3 = Vector3.FORWARD if absf(direction.dot(Vector3.FORWARD)) < 0.9 else Vector3.UP
+	var y_axis: Vector3 = side.cross(direction).normalized()
+	var z_axis: Vector3 = direction.cross(y_axis).normalized()
+	rod.basis = Basis(direction, y_axis, z_axis)
 
 
 # --- Small helpers --------------------------------------------------------------

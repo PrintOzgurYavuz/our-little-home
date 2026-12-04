@@ -34,13 +34,37 @@ var plot_area: Rect2 = Rect2()
 var house_count: int = 0
 
 
+## Bodies of the neighbours' houses and garages as [Transform3D, size], so
+## VillaExterior can make them solid (this node itself stays visual only).
+var solid_boxes: Array = []
+
+
+## Z of the four east-west streets, north to south.
+static func road_lines_z(area: Rect2) -> Array[float]:
+	return [area.position.y - 136.0, area.position.y - 36.0, area.end.y + 6.0, area.end.y + 96.0]
+
+
+## X of the four north-south streets, west to east.
+static func road_lines_x(area: Rect2) -> Array[float]:
+	return [area.position.x - 144.0, area.position.x - 34.0, area.end.x + 40.0, area.end.x + 150.0]
+
+
+## How far the player may walk: out to the far side of the outer streets,
+## two blocks from the house in every direction.
+static func walk_limits(area: Rect2) -> Rect2:
+	var edge: float = ROAD_HALF + SIDEWALK
+	var xs: Array[float] = road_lines_x(area)
+	var zs: Array[float] = road_lines_z(area)
+	return Rect2(Vector2(xs[0] - edge, zs[0] - edge), Vector2(xs[3] - xs[0] + edge * 2.0, zs[3] - zs[0] + edge * 2.0))
+
+
 func build(area: Rect2) -> void:
 	plot_area = area
 	_center = area.get_center()
 	_rng.seed = SEED
 	_build_meshes()
-	var east_west: Array[float] = [area.position.y - 136.0, area.position.y - 36.0, area.end.y + 6.0, area.end.y + 96.0]
-	var north_south: Array[float] = [area.position.x - 144.0, area.position.x - 34.0, area.end.x + 40.0, area.end.x + 150.0]
+	var east_west: Array[float] = road_lines_z(area)
+	var north_south: Array[float] = road_lines_x(area)
 	var x_range: Vector2 = Vector2(north_south[0] - 110.0, north_south[3] + 110.0)
 	var z_range: Vector2 = Vector2(east_west[0] - 100.0, east_west[3] + 100.0)
 
@@ -188,6 +212,7 @@ func _build_house(origin: Vector3, yaw: float, width: float, depth: float, setba
 	var front_z: float = half_depth
 	_local("box", "concrete", Vector3(shift, 0.2, 0.0), Vector3(width + 0.2, 0.4, depth + 0.2))
 	_local("box", wall, Vector3(shift, height / 2.0, 0.0), Vector3(width, height, depth))
+	solid_boxes.append([_house * Transform3D(Basis.IDENTITY, Vector3(shift, height / 2.0, 0.0)), Vector3(width, height, depth)])
 	if modern:
 		_local("box", "concrete", Vector3(shift, height + 0.15, 0.0), Vector3(width + 0.6, 0.3, depth + 0.6))
 	else:
@@ -217,6 +242,7 @@ func _build_house(origin: Vector3, yaw: float, width: float, depth: float, setba
 	if garage:
 		var garage_x: float = shift + width / 2.0 + 2.1
 		_local("box", wall, Vector3(garage_x, 1.5, front_z - 3.6), Vector3(4.2, 3.0, 6.4))
+		solid_boxes.append([_house * Transform3D(Basis.IDENTITY, Vector3(garage_x, 1.5, front_z - 3.6)), Vector3(4.2, 3.0, 6.4)])
 		_local("box", "concrete", Vector3(garage_x, 3.08, front_z - 3.6), Vector3(4.5, 0.16, 6.7))
 		_local("box", "garage_door", Vector3(garage_x, 1.15, front_z - 0.38), Vector3(3.0, 2.2, 0.06))
 		_local("box", "paving", Vector3(garage_x, 0.02, (front_z - 0.4 + lot_front) / 2.0), Vector3(3.4, 0.04, lot_front - front_z + 0.4))

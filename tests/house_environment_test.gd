@@ -284,8 +284,8 @@ func _check_safety_railings() -> void:
 		"The balcony should have collision-backed safety railings."
 	)
 	_check(
-		not get_tree().get_nodes_in_group("villa_stair_railings").is_empty(),
-		"The staircase should have side rails."
+		get_tree().get_nodes_in_group("villa_stair_railings").is_empty(),
+		"The staircase has no hand rails any more (owner's wish); the upper guardrail stays."
 	)
 	var has_stairwell_rail: bool = false
 	for rail: Node in get_tree().get_nodes_in_group("villa_safety_railings"):

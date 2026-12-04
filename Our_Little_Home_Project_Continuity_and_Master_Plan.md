@@ -1955,3 +1955,44 @@ Owner's list in `Wish_List_Batch_3.md` (21 items), done in one go.
     the probe's outside start point walks on the new solid land).
     Screenshots: `tools/board_shot` (fridge magnet, letter over a frame)
     and `tools/shot_capture`.
+-   Released as 0.1.6 on itch.io (mac and windows). The migration
+    `20261206000000_home_rename_leave.sql` was applied in the Supabase SQL
+    editor; `rename_home` and `leave_home` exist, callable by signed-in
+    users only.
+
+### 5 December 2026 --- garage, open streets, park pond, stairs, steps (0.1.7)
+
+Owner's next wishes, sent while 0.1.6 was being finished.
+
+-   Garage: modern and tidy. Epoxy-grey floor, three slim LED ceiling
+    panels, a run of anthracite base and wall cabinets on the east wall
+    with an oak worktop, LED strip and a slatted oak panel with a few
+    tools, an oak slat accent wall at the back with a proper road bike on
+    wall hooks (frame tubes, spoked wheels, saddle, bars), a car mat and a
+    wall charger. The old pegboard, metal shelf and stick bike are gone.
+-   Invisible walls: the one along the street side and the three around
+    the park are gone. At the owner's follow-up ("not removed completely,
+    two blocks away") a far edge now runs on the outer side of the outer
+    streets, two blocks from the house in every direction
+    (`VillaNeighbourhood.walk_limits`). The plot's east and west walls
+    stay. Since the streets can now be walked, the neighbours' houses and
+    garages get box collision (`NeighbourHouseCollision`).
+-   Stairs: the hand rails on the staircase itself are removed (no
+    `villa_stair_railings`); the upper-floor guardrail around the
+    stairwell stays. "1. kat" was read as the staircase on the ground
+    floor and "2. kat" as the upper floor.
+-   Park pond: back to its old oval and stone ring, but now real water in
+    a 0.6 m tiled basin, no steps. Built as one generated mesh (grass ring
+    from the oval out to the cut-out rectangle, stone ring, tiled wall and
+    floor) with a matching trimesh collision, so no two faces overlap: the
+    old box walls shared a plane with the land, which gave the striped
+    inner walls.
+-   Footsteps: new sounds. Indoors a muffled sole on a wooden floor (band
+    around 150--450 Hz, gentle 7 ms start, faint scuff), on lawn and land a
+    soft brushing rustle; four variants each, quieter (-15 / -17 dB).
+-   Tests: headless 14/14; `garden_extras_test` now checks there is no
+    invisible wall in the park, the four far edges, solid neighbour
+    houses and walking out through the drive. Screenshots of garage,
+    pond and stairs checked. The owner's data: no photo, letter or media
+    file was lost; two photos and a letter had been moved by hand in the
+    game (corkboards, study wall) at about 00:06, which is kept.

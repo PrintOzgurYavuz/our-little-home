@@ -272,6 +272,22 @@ static func get_material(material_name: String) -> StandardMaterial3D:
 		"charcoal":
 			material.albedo_color = Color(0.16, 0.16, 0.17)
 			material.roughness = 0.7
+		"epoxy_floor":
+			material.albedo_color = Color(0.40, 0.41, 0.43)
+			material.roughness = 0.28
+			material.metallic_specular = 0.6
+		"cabinet_anthracite":
+			material.albedo_color = Color(0.21, 0.22, 0.23)
+			material.roughness = 0.55
+		"led_cool":
+			material.albedo_color = Color(0.95, 0.97, 1.0)
+			material.emission_enabled = true
+			material.emission = Color(0.92, 0.95, 1.0)
+			material.emission_energy_multiplier = 2.2
+		"bike_frame":
+			material.albedo_color = Color(0.13, 0.32, 0.36)
+			material.roughness = 0.3
+			material.metallic = 0.5
 		"mirror":
 			material.albedo_color = Color(0.80, 0.86, 0.90)
 			material.metallic = 0.9

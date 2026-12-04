@@ -1134,7 +1134,9 @@ func _build_staircase() -> void:
 		rod.position = Vector3(tread_depth / 2.0 - 0.012, -step_rise / 2.0 + 0.012, 0.0)
 		step.add_child(rod)
 
-	_add_stair_rails(stair_body, ramp_basis, ramp_center, ramp_length, low_z, high_z)
+	# Owner's wish (6 Dec 2026): no hand rails on the staircase itself; the
+	# upper-floor guardrail around the stairwell stays. _add_stair_rails is
+	# kept in case they are wanted back.
 	_add_under_stair_enclosure(start_x, end_x, low_z, high_z, rise - RAMP_THICKNESS / cos(ramp_angle) - 0.02)
 
 

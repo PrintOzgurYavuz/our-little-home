@@ -34,7 +34,8 @@ func _run() -> void:
 	var open_end: Vector3 = await _walk(start, Vector3(0.0, 0.0, -2.5), 200)
 	_check(open_end.z < north - 3.0 and open_end.y > -0.5, "An open gate should lead into the park (got %s)." % open_end)
 	var far_end: Vector3 = await _walk(Vector3(VillaGardenExtras.GATE_X, 0.2, north - 3.0), Vector3(0.0, 0.0, -4.0), 400)
-	_check(far_end.z > extras.park.position.y - 0.5 and far_end.y > -0.5, "The park should have a walkable floor and a far edge (got %s)." % far_end)
+	# No invisible edge any more (owner's wish); the ground goes on.
+	_check(far_end.z < north - 10.0 and far_end.y > -0.5, "The park and the land beyond should be walkable ground with no invisible wall (got %s)." % far_end)
 	# The fence holds on the street side away from the driveways.
 	var fence_end: Vector3 = await _walk(Vector3(-4.0, 0.2, extras.plot.end.y - 2.0), Vector3(0.0, 0.0, 2.5), 150)
 	_check(fence_end.z < extras.plot.end.y, "The street fence should keep the player in (got z %.2f)." % fence_end.z)
@@ -64,6 +65,17 @@ func _run() -> void:
 	_check(extras.find_child("FestoonBulb", true, false) != null, "The pergola should have string lights.")
 	_check(extras.find_child("BBQCart", true, false) != null, "There should be a barbecue.")
 	_check(extras.find_child("LoungeSeat", true, false) != null, "There should be a lounge corner.")
+	# Owner's wish: the invisible edge is two blocks away, not at the fence,
+	# and the neighbours' houses are solid now that the streets are open.
+	var edges: Array[Node] = []
+	for node: Node in get_tree().get_nodes_in_group("villa_boundaries"):
+		if String(node.name).begins_with("WorldBoundary"):
+			edges.append(node)
+	_check(edges.size() == 4, "There should be a far invisible edge on four sides (got %d)." % edges.size())
+	var neighbour_bodies: Array[Node] = get_tree().get_nodes_in_group("villa_neighbour_houses")
+	_check(not neighbour_bodies.is_empty() and neighbour_bodies[0].get_child_count() > 20, "The neighbours' houses should be solid.")
+	var street_end: Vector3 = await _walk(Vector3(VillaGardenExtras.GARAGE_DRIVEWAY.get_center().x, 0.2, extras.plot.end.y - 1.0), Vector3(0.0, 0.0, 4.0), 150)
+	_check(street_end.z > extras.plot.end.y + 3.0, "The player should walk out through the drive to the street (got z %.2f)." % street_end.z)
 	_finish()
 
 
