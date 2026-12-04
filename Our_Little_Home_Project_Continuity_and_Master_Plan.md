@@ -1837,8 +1837,9 @@ live-testing the existing auth foundation).
 ### 5 December 2026 --- house and garden wishes (0.1.5)
 
 -   Wall colours: every room has its own paint (`ROOM_PAINT` in
-    `villa_ground_floor.gd`; living warm cream, kitchen pale butter, study
-    sage, hall/stairs soft stone, bedrooms blush/mint/sky, baths tiled).
+    `villa_ground_floor.gd`; living warm off-white, kitchen pale green,
+    study grey-green, hall/stairs stone beige, main bedroom soft blush,
+    girl's room pink, boy's room blue-grey, baths tiled).
     Paint materials use only the plaster normal map so the colour is true.
 -   Kitchen: wider French-door stainless fridge with a pantry strip, a
     cupboard above and a water dispenser; the fridge letter board moved
