@@ -26,3 +26,4 @@ tests/_tmp_*
 .DS_Store
 Thumbs.db
 desktop.ini
+supabase/apply_in_sql_editor.sql
