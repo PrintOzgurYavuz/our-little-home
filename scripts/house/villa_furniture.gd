@@ -539,6 +539,36 @@ func _add_room_decor(node: Node3D, item_id: String, size: Vector3) -> void:
 			_box(node, "BookStack2", Vector3(-size.x * 0.15, size.y + 0.08, size.z * 0.3), Vector3(0.2, 0.04, 0.27), "book_cream")
 			_vase(node, Vector3(-size.x * 0.25, size.y, size.z * 0.05), "ceramic_white", "flower_pink")
 			_box(node, "Notebook", Vector3(size.x * 0.12, size.y + 0.006, -size.z * 0.05), Vector3(0.21, 0.012, 0.3), "book_rust")
+		"desk":
+			# Study desk under the window: brass desk lamp, open laptop, books,
+			# pen pot, a waste-paper basket and curtains on the window above.
+			_table_lamp(node, Vector3(-size.x * 0.43, size.y, 0.05), "linen")
+			_box(node, "LaptopBase", Vector3(0.82, size.y + 0.008, -0.06), Vector3(0.34, 0.016, 0.24), "metal_dark")
+			var screen: MeshInstance3D = MeshInstance3D.new()
+			screen.name = "LaptopScreen"
+			var screen_mesh: BoxMesh = BoxMesh.new()
+			screen_mesh.size = Vector3(0.34, 0.23, 0.01)
+			screen.mesh = screen_mesh
+			screen.material_override = HOUSE_MATERIALS.get_material("screen")
+			screen.position = Vector3(0.82, size.y + 0.12, 0.07)
+			screen.rotation.x = -0.25
+			node.add_child(screen)
+			_books(node, Vector3(size.x * 0.4, size.y, 0.0), 0.2, ["book_rust", "book_sage", "book_blue"], true)
+			_cylinder(node, "PenPot", Vector3(-0.95, size.y + 0.05, 0.2), 0.035, 0.1, "ceramic")
+			for pen: int in range(3):
+				_box(node, "Pen", Vector3(-0.95 + 0.012 * float(pen - 1), size.y + 0.13, 0.2), Vector3(0.008, 0.12, 0.008), "charcoal" if pen != 1 else "gold")
+			_cylinder(node, "WasteBasket", Vector3(size.x * 0.42, 0.14, -0.1), 0.12, 0.28, "wood_trim")
+			_add_window_curtains(node, Vector3(0.0, 0.0, size.z / 2.0 + 0.05), 1.6)
+		"side_table_study":
+			_books(node, Vector3(-0.12, size.y, -0.06), 0.2, ["book_cream", "book_rust", "book_sage"], true)
+			_cylinder(node, "Mug", Vector3(0.1, size.y + 0.05, 0.08), 0.04, 0.1, "ceramic_white")
+			_box(node, "Glasses", Vector3(0.08, size.y + 0.006, -0.1), Vector3(0.12, 0.012, 0.04), "charcoal")
+		"dresser_study":
+			# A globe and a small plant on the filing cabinet.
+			_cylinder(node, "GlobeFoot", Vector3(-0.05, size.y + 0.015, -0.12), 0.07, 0.03, "gold")
+			_box(node, "GlobeStem", Vector3(-0.05, size.y + 0.12, -0.12), Vector3(0.012, 0.18, 0.012), "gold")
+			_ball(node, "Globe", Vector3(-0.05, size.y + 0.24, -0.12), 0.13, "globe")
+			_vase(node, Vector3(0.05, size.y, 0.18), "terracotta", "leaf")
 		"console_hall0":
 			_table_lamp(node, Vector3(-size.x * 0.32, size.y, 0.0), "linen")
 			_vase(node, Vector3(size.x * 0.3, size.y, 0.0), "ceramic", "leaf")
@@ -712,13 +742,42 @@ func _ball(parent: Node3D, part_name: String, center: Vector3, radius: float, ma
 	parent.add_child(mesh_node)
 
 
+## A wide French-door fridge in stainless steel with a freezer drawer, and a
+## slim pantry cupboard that closes the gap to the counter run. Doors face
+## west (-X); local -Z is towards the counter.
 func _fridge(node: Node3D, size: Vector3) -> void:
-	_box(node, "Body", Vector3(0.0, size.y * 0.5, 0.0), size * 0.96, "appliance")
-	# The fridge stands in the east counter run, so its door faces west (-X).
-	var door_x: float = -size.x * 0.48
-	_box(node, "Door", Vector3(door_x, size.y * 0.5, 0.0), Vector3(0.025, size.y * 0.9, size.z * 0.86), "ceramic")
-	_box(node, "Seam", Vector3(door_x - 0.014, size.y * 0.34, 0.0), Vector3(0.006, 0.012, size.z * 0.86), "appliance")
-	_box(node, "Handle", Vector3(door_x - 0.03, size.y * 0.62, -size.z * 0.42), Vector3(0.03, size.y * 0.22, 0.03), "metal")
+	const PANTRY_WIDTH: float = 0.3
+	const FRIDGE_HEIGHT: float = 1.82
+	var front: float = -size.x / 2.0
+	var pantry_center: float = -size.z / 2.0 + PANTRY_WIDTH / 2.0
+	var fridge_width: float = size.z - PANTRY_WIDTH - 0.01
+	var fridge_center: float = size.z / 2.0 - fridge_width / 2.0
+	# Pantry: full height, same wood as the kitchen.
+	_box(node, "PantryBody", Vector3(0.01, size.y / 2.0, pantry_center), Vector3(size.x - 0.02, size.y, PANTRY_WIDTH), "wood_plank_light")
+	_box(node, "PantryDoorLow", Vector3(front - 0.005, 0.5, pantry_center), Vector3(0.02, 0.86, PANTRY_WIDTH - 0.03), "wood_plank_light")
+	_box(node, "PantryDoorHigh", Vector3(front - 0.005, 1.48, pantry_center), Vector3(0.02, 1.0, PANTRY_WIDTH - 0.03), "wood_plank_light")
+	_box(node, "PantryHandle", Vector3(front - 0.025, 1.02, pantry_center + PANTRY_WIDTH * 0.32), Vector3(0.02, 0.3, 0.02), "metal")
+	# Cupboard above the fridge, flush with the pantry.
+	_box(node, "FridgeTopCupboard", Vector3(0.01, (FRIDGE_HEIGHT + size.y) / 2.0 + 0.01, fridge_center), Vector3(size.x - 0.02, size.y - FRIDGE_HEIGHT - 0.02, fridge_width), "wood_plank_light")
+	# Fridge body and doors.
+	_box(node, "Body", Vector3(0.02, FRIDGE_HEIGHT / 2.0, fridge_center), Vector3(size.x - 0.06, FRIDGE_HEIGHT, fridge_width - 0.02), "stainless")
+	var door_x: float = front + 0.02
+	var door_height: float = FRIDGE_HEIGHT * 0.64
+	var door_y: float = FRIDGE_HEIGHT - door_height / 2.0 - 0.02
+	var half: float = fridge_width / 2.0
+	for side: float in [-1.0, 1.0]:
+		var door_z: float = fridge_center + side * half / 2.0
+		_box(node, "Door", Vector3(door_x, door_y, door_z), Vector3(0.04, door_height, half - 0.012), "stainless")
+		# Tall bar handles next to the middle seam.
+		_box(node, "Handle", Vector3(door_x - 0.045, door_y, fridge_center + side * 0.05), Vector3(0.022, door_height * 0.6, 0.022), "metal")
+		for end_y: float in [door_y - door_height * 0.3, door_y + door_height * 0.3]:
+			_box(node, "HandleFoot", Vector3(door_x - 0.03, end_y, fridge_center + side * 0.05), Vector3(0.03, 0.02, 0.02), "metal")
+	var drawer_height: float = FRIDGE_HEIGHT - door_height - 0.1
+	_box(node, "FreezerDrawer", Vector3(door_x, 0.06 + drawer_height / 2.0, fridge_center), Vector3(0.04, drawer_height, fridge_width - 0.012), "stainless")
+	_box(node, "DrawerHandle", Vector3(door_x - 0.045, 0.06 + drawer_height - 0.06, fridge_center), Vector3(0.022, 0.022, fridge_width * 0.6), "metal")
+	# Water and ice dispenser on the left door.
+	_box(node, "Dispenser", Vector3(door_x - 0.022, door_y - 0.05, fridge_center - half / 2.0), Vector3(0.006, 0.3, 0.18), "screen")
+	_box(node, "Kick", Vector3(0.0, 0.03, fridge_center), Vector3(size.x - 0.1, 0.06, fridge_width - 0.04), "screen")
 
 
 ## Wardrobe with a plinth, crown, proud doors with gaps and vertical handles.
@@ -958,6 +1017,35 @@ func _toilet(node: Node3D, size: Vector3, back: Vector3) -> void:
 	_box(body, "Cistern", Vector3(0.0, seat + 0.18, -local.z / 2.0 + 0.1), Vector3(local.x * 0.82, 0.36, 0.18), "porcelain")
 	_box(body, "CisternLid", Vector3(0.0, seat + 0.37, -local.z / 2.0 + 0.1), Vector3(local.x * 0.86, 0.03, 0.2), "porcelain")
 	_cylinder(body, "Flush", Vector3(0.0, seat + 0.39, -local.z / 2.0 + 0.1), 0.025, 0.012, "metal")
+
+
+## Two linen curtains drawn to the sides of a window and a brass rod.
+## center: on the window's inner face, at floor level; width: window width;
+## the curtains hang in the node's X direction.
+func _add_window_curtains(node: Node3D, center: Vector3, width: float) -> void:
+	const TOP: float = 2.3
+	const BOTTOM: float = 0.86
+	_cylinder_x(node, "CurtainRod", center + Vector3(0.0, TOP + 0.04, -0.06), 0.014, width + 0.7, "brass")
+	for side: float in [-1.0, 1.0]:
+		# A few vertical folds per curtain.
+		for fold: int in range(4):
+			var x: float = side * (width / 2.0 + 0.02 + float(fold) * 0.075)
+			var depth: float = 0.03 if fold % 2 == 0 else 0.0
+			_box(node, "Curtain", center + Vector3(x, (TOP + BOTTOM) / 2.0, -0.08 - depth), Vector3(0.08, TOP - BOTTOM, 0.025), "curtain")
+
+
+func _cylinder_x(parent: Node3D, part_name: String, center: Vector3, radius: float, length: float, material_name: String) -> void:
+	var mesh_node := MeshInstance3D.new()
+	mesh_node.name = part_name
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = length
+	mesh_node.mesh = mesh
+	mesh_node.material_override = HOUSE_MATERIALS.get_material(material_name)
+	mesh_node.rotation.z = PI / 2.0
+	mesh_node.position = center
+	parent.add_child(mesh_node)
 
 
 func _table_lamp(node: Node3D, base: Vector3, shade_material: String) -> void:

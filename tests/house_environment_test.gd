@@ -35,7 +35,7 @@ func _run_tests() -> void:
 	_check_furniture(villa)
 	_check_stairwell_void(villa)
 	_check_safety_railings()
-	_check_doorways_clear(villa)
+	await _check_doorways_clear(villa)
 	_check_room_cameras(house, villa)
 	_check_artworks(villa)
 	_check_furniture_fronts(villa)
@@ -531,6 +531,27 @@ func _check_doorways_clear(villa: VillaGroundFloor) -> void:
 	capsule.height = 1.7
 	var floor_height: float = float(villa.layout_data.get("floor_height", 3.0))
 	var walls: Dictionary = villa.layout_data.get("walls", {})
+	# Every doorway has a hinged door; it must open and close, and an open door
+	# must leave the doorway clear.
+	# Doors of the house itself (the garage door and garden gate are extra).
+	var doors: Array[Node] = villa.get_tree().get_nodes_in_group("house_doors").filter(
+		func(node: Node) -> bool: return (node as HouseDoor).door_id.contains("|")
+	)
+	var door_count: int = 0
+	for floor_key: String in walls.keys():
+		for wall: Dictionary in walls[floor_key]:
+			for opening: Dictionary in wall.get("openings", []):
+				if str(opening.get("kind", "")) == "door":
+					door_count += 1
+	_check(doors.size() == door_count, "Every doorway should have a door (%d of %d)." % [doors.size(), door_count])
+	for door_node: Node in doors:
+		var door: HouseDoor = door_node as HouseDoor
+		var closed_basis: Basis = door.global_transform.basis
+		door.set_open(not door.is_open, false)
+		_check(not door.global_transform.basis.is_equal_approx(closed_basis), "Door %s should swing when used." % door.door_id)
+		door.set_open(true, false)
+	await villa.get_tree().physics_frame
+	await villa.get_tree().physics_frame
 	for floor_key: String in walls.keys():
 		var base_y: float = float(floor_key) * floor_height
 		for wall: Dictionary in walls[floor_key]:

@@ -1833,3 +1833,49 @@ live-testing the existing auth foundation).
     a fresh download agrees. Headless 12/13 (known `memory_ui_flow_test`),
     live probe 0 failures, owner's files unchanged. Screenshots via
     `tools/letter_shot`.
+
+### 5 December 2026 --- house and garden wishes (0.1.5)
+
+-   Wall colours: every room has its own paint (`ROOM_PAINT` in
+    `villa_ground_floor.gd`; living warm cream, kitchen pale butter, study
+    sage, hall/stairs soft stone, bedrooms blush/mint/sky, baths tiled).
+    Paint materials use only the plaster normal map so the colour is true.
+-   Kitchen: wider French-door stainless fridge with a pantry strip, a
+    cupboard above and a water dispenser; the fridge letter board moved
+    onto its door.
+-   Stairs: white risers, oak treads with nosing, a carpet runner with
+    brass rods.
+-   Doors: every doorway has a panelled leaf with casing, brass handles and
+    hinges (`HouseDoor`), which swings open/shut with E. The front door,
+    the WC and the ensuite start closed; the rest start open.
+-   Study: wider desk with lamp, laptop, books, pen pot and bin, curtains,
+    rug, floor lamp, side table and a dresser with a globe and a plant.
+-   Garden (`VillaGardenExtras`): festoon bulbs, vines and pots on the
+    pergola; a lounge corner with sofas and a fire table; a barbecue; a
+    record player by the pool that plays the music on a speaker (the
+    background music pauses meanwhile); a dog house with food and water
+    bowls, a ball and a bone.
+-   Boundary: the hedges became a stone plinth with slatted wooden fence,
+    pillars with globe lamps and shrubs. A back gate (`GardenGate`, x 26.3)
+    opens onto stepping stones and a gravel path into the park behind the
+    house, which now has a floor and its own invisible edge.
+-   Garage on the east side (x 19--25.5, z 4--11.5) with a driveway to the
+    street: up-and-over door (`GarageDoor`, starts open), side door,
+    strip light, workbench, pegboard, shelves, a bike and a family car
+    (`FamilyCar`) with seats, dashboard and a driver's door that opens
+    (`CarDoor`).
+-   Incident and fix: while a new class was still unregistered the house
+    failed to build, the tests loaded the device home, found no wall
+    surfaces and the startup check cleared the wall place of 8 photos in
+    `memories.json` (no photo deleted). The file was restored from the
+    backup and checksums match. `reconcile_missing_photo_surfaces` now
+    does nothing when fewer than 40 surfaces were built
+    (`MIN_HEALTHY_SURFACES`) and only clears a place whose surface is
+    really missing or duplicated; a failed validation only logs.
+-   Tests: new `tests/garden_extras_test` (gate blocks/opens into the
+    park, street fence holds, garage/car doors and record player toggle);
+    `house_environment_test` toggles every house door and opens them all
+    before the walkability probe. Headless 13/14 (known
+    `memory_ui_flow_test`), owner's files unchanged. Screenshots checked
+    with `tools/shot_capture`. New `tools/placement_reason_probe` prints
+    why a photo place would be refused, on a throwaway copy.

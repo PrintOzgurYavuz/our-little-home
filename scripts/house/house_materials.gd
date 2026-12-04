@@ -10,6 +10,8 @@ const TEXTURED: Dictionary = {
 	"wood_plank_light": ["Wood098", 1.0, Color(0.95, 0.82, 0.70), 0.4],
 	"wood_plank_dark": ["Wood098", 1.0, Color(0.72, 0.58, 0.48), 0.4],
 	"wood_trim": ["Wood098", 1.0, Color(0.58, 0.44, 0.35), 0.4],
+	"stair_oak": ["WoodFloor051", 1.2, Color(0.80, 0.62, 0.46), 0.6],
+	"stair_runner": ["Carpet016", 0.4, Color(0.42, 0.47, 0.55), 0.7],
 	"wall_living": ["Plaster001", 2.5, null, 0.35],
 	"wall_bedroom": ["Plaster001", 2.5, null, 0.35],
 	"wall_library": ["Plaster001", 2.5, null, 0.35],
@@ -17,6 +19,11 @@ const TEXTURED: Dictionary = {
 	"ceiling": ["Plaster001", 3.0, null, 0.2],
 	"gallery_wall": ["Plaster001", 2.5, null, 0.25],
 	"paint_girl": ["Plaster001", 2.5, null, 0.3],
+	"paint_living": ["Plaster001", 2.5, null, 0.3],
+	"paint_kitchen": ["Plaster001", 2.5, null, 0.3],
+	"paint_study": ["Plaster001", 2.5, null, 0.3],
+	"paint_hall": ["Plaster001", 2.5, null, 0.3],
+	"paint_master": ["Plaster001", 2.5, null, 0.3],
 	"paint_boy": ["Plaster001", 2.5, null, 0.3],
 	"n_wall_0": ["Plaster001", 3.0, null, 0.3],
 	"n_wall_1": ["Plaster001", 3.0, null, 0.3],
@@ -123,6 +130,79 @@ static func get_material(material_name: String) -> StandardMaterial3D:
 			material.roughness = 0.2
 			material.metallic = 0.08
 			material.cull_mode = BaseMaterial3D.CULL_DISABLED
+		"stair_oak":
+			material.albedo_color = Color(0.80, 0.62, 0.46)
+		"stair_runner":
+			material.albedo_color = Color(0.42, 0.47, 0.55)
+			material.roughness = 1.0
+		"brass":
+			material.albedo_color = Color(0.78, 0.62, 0.32)
+			material.metallic = 0.8
+			material.roughness = 0.35
+		"door_paint":
+			material.albedo_color = Color(0.95, 0.94, 0.91)
+			material.roughness = 0.5
+		"front_door":
+			material.albedo_color = Color(0.20, 0.30, 0.33)
+			material.roughness = 0.45
+		"curtain":
+			material.albedo_color = Color(0.86, 0.80, 0.70)
+			material.roughness = 1.0
+		"globe":
+			material.albedo_color = Color(0.36, 0.56, 0.62)
+			material.roughness = 0.5
+		"fence_wood":
+			material.albedo_color = Color(0.62, 0.45, 0.32)
+		"kennel_wood":
+			material.albedo_color = Color(0.72, 0.52, 0.36)
+		"garage_render":
+			material.albedo_color = Color(0.88, 0.85, 0.79)
+		"cardboard":
+			material.albedo_color = Color(0.70, 0.55, 0.38)
+			material.roughness = 1.0
+		"kibble":
+			material.albedo_color = Color(0.45, 0.28, 0.16)
+		"vinyl":
+			material.albedo_color = Color(0.04, 0.04, 0.05)
+			material.roughness = 0.25
+		"fire_glow":
+			material.albedo_color = Color(1.0, 0.5, 0.15)
+			material.emission_enabled = true
+			material.emission = Color(1.0, 0.45, 0.12)
+			material.emission_energy_multiplier = 3.0
+		"car_paint":
+			material.albedo_color = Color(0.13, 0.22, 0.36)
+			material.metallic = 0.55
+			material.roughness = 0.25
+		"car_glass":
+			material.albedo_color = Color(0.12, 0.16, 0.18, 0.35)
+			material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			material.roughness = 0.05
+			material.metallic = 0.3
+		"tyre":
+			material.albedo_color = Color(0.07, 0.07, 0.07)
+			material.roughness = 0.9
+		"chrome":
+			material.albedo_color = Color(0.82, 0.83, 0.85)
+			material.metallic = 0.9
+			material.roughness = 0.15
+		"seat_leather":
+			material.albedo_color = Color(0.55, 0.40, 0.30)
+			material.roughness = 0.6
+		"headlight":
+			material.albedo_color = Color(0.95, 0.95, 0.9)
+			material.emission_enabled = true
+			material.emission = Color(0.9, 0.9, 0.85)
+			material.emission_energy_multiplier = 0.4
+		"tail_light":
+			material.albedo_color = Color(0.7, 0.05, 0.05)
+			material.emission_enabled = true
+			material.emission = Color(0.6, 0.02, 0.02)
+			material.emission_energy_multiplier = 0.5
+		"stainless":
+			material.albedo_color = Color(0.74, 0.75, 0.76)
+			material.metallic = 0.65
+			material.roughness = 0.32
 		"appliance":
 			material.albedo_color = Color(0.90, 0.88, 0.83)
 			material.roughness = 0.42
@@ -155,6 +235,16 @@ static func get_material(material_name: String) -> StandardMaterial3D:
 		"roof":
 			material.albedo_color = Color(0.58, 0.34, 0.26)
 			material.roughness = 0.88
+		"paint_living":
+			material.albedo_color = Color(0.94, 0.90, 0.83)
+		"paint_kitchen":
+			material.albedo_color = Color(0.80, 0.85, 0.75)
+		"paint_study":
+			material.albedo_color = Color(0.50, 0.60, 0.58)
+		"paint_hall":
+			material.albedo_color = Color(0.87, 0.82, 0.74)
+		"paint_master":
+			material.albedo_color = Color(0.89, 0.77, 0.71)
 		"paint_girl":
 			material.albedo_color = Color(0.96, 0.80, 0.82)
 		"paint_boy":
@@ -373,19 +463,22 @@ static func get_material(material_name: String) -> StandardMaterial3D:
 			return material
 
 	if TEXTURED.has(material_name):
-		_apply_texture(material, TEXTURED[material_name])
+		_apply_texture(material, TEXTURED[material_name], material_name.begins_with("paint_"))
 	_materials[material_name] = material
 	return material
 
 
-static func _apply_texture(material: StandardMaterial3D, entry: Array) -> void:
+## paint_only: keep the true paint colour and borrow only the plaster's
+## relief (normal map), since the plaster photo itself is warm beige.
+static func _apply_texture(material: StandardMaterial3D, entry: Array, paint_only: bool = false) -> void:
 	var folder: String = "res://assets/textures/%s/" % entry[0]
 	var color_texture: Texture2D = load(folder + "color.jpg") as Texture2D
 	if color_texture == null:
 		# Missing texture files must never break the house; keep the flat colour.
 		push_warning("Texture '%s' is missing; using the flat colour." % entry[0])
 		return
-	material.albedo_texture = color_texture
+	if not paint_only:
+		material.albedo_texture = color_texture
 	if entry[2] is Color:
 		material.albedo_color = entry[2]
 	var normal_texture: Texture2D = load(folder + "normal.jpg") as Texture2D

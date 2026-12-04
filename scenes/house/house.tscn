@@ -40,15 +40,15 @@ display_label = "Open when..."
 [node name="Kitchen" type="Node3D" parent="."]
 
 [node name="FridgeLetters" type="Node3D" parent="Kitchen"]
-position = Vector3(16.69, 1.2, 7.125)
+position = Vector3(16.67, 1.25, 7.215)
 rotation = Vector3(0, -1.5708, 0)
 script = ExtResource("8")
 spot_id = "fridge"
 display_label = "Fridge"
 columns = 2
 rows = 3
-note_size = Vector2(0.18, 0.14)
-board_size = Vector2(0.42, 0.66)
+note_size = Vector2(0.16, 0.13)
+board_size = Vector2(0.36, 0.66)
 draw_corkboard = false
 fastener = "magnet"
 

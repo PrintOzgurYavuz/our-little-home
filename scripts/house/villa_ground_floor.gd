@@ -510,7 +510,14 @@ func _inside_void(rooms: Array, point: Vector2) -> bool:
 ## Rooms with their own wall colour get a thin visual paint layer on each
 ## wall panel face that looks into them (openings stay open: panels are the
 ## pieces between openings). No collision; photos and surfaces are unchanged.
-const ROOM_PAINT: Dictionary = {"girl": "paint_girl", "boy": "paint_boy", "ensuite": "bath_wall", "wc": "bath_wall"}
+## Each room gets its own wall colour (inside faces only; the outside keeps
+## the facade plaster).
+const ROOM_PAINT: Dictionary = {
+	"living": "paint_living", "kitchen": "paint_kitchen", "study": "paint_study",
+	"hall": "paint_hall", "stair": "paint_hall", "master": "paint_master",
+	"uphall": "paint_hall", "girl": "paint_girl", "boy": "paint_boy",
+	"ensuite": "bath_wall", "wc": "bath_wall",
+}
 
 
 func _add_room_paint(panel: Node3D, face_normal: Vector2, length: float, height: float, thickness: float, floor_index: int) -> void:
@@ -624,6 +631,8 @@ func _build_walls(walls: Array, floor_index: int, floor_y: float) -> void:
 				)
 				segment_index += 1
 			var heights: Vector2 = _opening_heights(str(opening["kind"]))
+			if str(opening["kind"]) == "door":
+				_add_door(floor_index, floor_y, start, direction, opening_start, opening_end, thickness, primary_normal)
 			_add_opening_glass(
 				wall_index, segment_index, start, direction, opening_start, opening_end,
 				str(opening["kind"]), heights, thickness, floor_y
@@ -783,6 +792,93 @@ func _building_center(walls: Array) -> Vector2:
 			minimum = minimum.min(point)
 			maximum = maximum.max(point)
 	return (minimum + maximum) / 2.0
+
+
+## Which side each doorway's leaf is hinged on and which room it opens into,
+## keyed "floor|wall start x,y|opening start". Chosen so an open door stands
+## clear of furniture and boards. hinge: "start"/"end" of the opening along
+## the wall; into: world (x, z) direction of the room it swings into.
+const DOOR_SPECS: Dictionary = {
+	"0|0.00,12.50|7.000": {"hinge": "start", "into": Vector2(0, -1), "open": false, "material": "front_door"},
+	"0|0.00,7.50|6.375": {"hinge": "start", "into": Vector2(0, 1), "open": true},
+	"0|0.00,7.50|10.125": {"hinge": "end", "into": Vector2(0, 1), "open": true},
+	"0|5.00,7.50|1.375": {"hinge": "start", "into": Vector2(-1, 0), "open": true},
+	"0|15.50,7.50|0.613": {"hinge": "end", "into": Vector2(1, 0), "open": false},
+	"1|0.00,7.50|1.625": {"hinge": "end", "into": Vector2(0, 1), "open": false},
+	"1|0.00,7.50|7.613": {"hinge": "end", "into": Vector2(0, -1), "open": true},
+	"1|0.00,7.50|10.125": {"hinge": "start", "into": Vector2(0, -1), "open": true},
+	"1|0.00,7.50|14.625": {"hinge": "end", "into": Vector2(0, -1), "open": true},
+}
+const DOOR_HEIGHT: float = 2.08
+
+
+func _add_door(
+	floor_index: int, floor_y: float, wall_start: Vector2, direction: Vector2,
+	opening_start: float, opening_end: float, thickness: float, fallback_into: Vector2
+) -> void:
+	var key: String = "%d|%.2f,%.2f|%.3f" % [floor_index, wall_start.x, wall_start.y, opening_start]
+	var spec: Dictionary = {}
+	var wall_key: String = "%d|%.2f,%.2f|" % [floor_index, wall_start.x, wall_start.y]
+	for spec_key: String in DOOR_SPECS.keys():
+		if spec_key.begins_with(wall_key) and absf(float(spec_key.trim_prefix(wall_key)) - opening_start) < 0.01:
+			spec = DOOR_SPECS[spec_key]
+			key = spec_key
+			break
+	var into: Vector2 = spec.get("into", fallback_into)
+	var hinge_at_start: bool = str(spec.get("hinge", "start")) == "start"
+	const JAMB_GAP: float = 0.012
+	var hinge_along: float = opening_start + JAMB_GAP if hinge_at_start else opening_end - JAMB_GAP
+	var leaf_dir: Vector2 = direction if hinge_at_start else -direction
+	var width: float = opening_end - opening_start - JAMB_GAP * 2.0
+	var hinge_point: Vector2 = wall_start + direction * hinge_along + into * (thickness / 2.0 - HouseDoor.LEAF_THICKNESS / 2.0 - 0.004)
+	var hinge: Node3D = Node3D.new()
+	hinge.name = "DoorHinge_%d_%d" % [floor_index, int(round(hinge_point.x * 100.0 + hinge_point.y * 10000.0))]
+	add_child(hinge)
+	hinge.position = Vector3(hinge_point.x, floor_y + 0.01, hinge_point.y)
+	var base_yaw: float = atan2(-leaf_dir.y, leaf_dir.x)
+	hinge.rotation.y = base_yaw
+	hinge.set_meta("base_yaw", base_yaw)
+	var turned: Vector2 = Vector2(leaf_dir.y, -leaf_dir.x)
+	var open_sign: float = 1.0 if turned.dot(into) > 0.0 else -1.0
+	var door: HouseDoor = HouseDoor.new()
+	door.name = "Door"
+	hinge.add_child(door)
+	door.setup(key, width, DOOR_HEIGHT, open_sign, bool(spec.get("open", true)), str(spec.get("material", "door_paint")))
+	_add_door_casing(floor_y, wall_start, direction, opening_start, opening_end, thickness)
+
+
+## Painted architrave around a doorway on both faces of the wall.
+func _add_door_casing(floor_y: float, wall_start: Vector2, direction: Vector2, opening_start: float, opening_end: float, thickness: float) -> void:
+	const CASING: float = 0.07
+	var center_along: float = (opening_start + opening_end) / 2.0
+	var center: Vector2 = wall_start + direction * center_along
+	var frame: Node3D = Node3D.new()
+	frame.name = "DoorCasing"
+	add_child(frame)
+	frame.position = Vector3(center.x, floor_y, center.y)
+	frame.rotation.y = atan2(-direction.y, direction.x)
+	var half_open: float = (opening_end - opening_start) / 2.0
+	var top: float = _opening_heights("door").y
+	for face: float in [-1.0, 1.0]:
+		var z: float = face * (thickness / 2.0 + 0.008)
+		for side: float in [-1.0, 1.0]:
+			_add_casing_piece(frame, Vector3(side * (half_open + CASING / 2.0 - 0.01), (top + CASING) / 2.0, z), Vector3(CASING, top + CASING, 0.016))
+		_add_casing_piece(frame, Vector3(0.0, top + CASING / 2.0 - 0.005, z), Vector3(half_open * 2.0 + CASING * 2.0 - 0.02, CASING, 0.016))
+	# Lining inside the opening, so the cut wall edge looks finished.
+	for side: float in [-1.0, 1.0]:
+		_add_casing_piece(frame, Vector3(side * (half_open - 0.006), top / 2.0, 0.0), Vector3(0.012, top, thickness + 0.004))
+	_add_casing_piece(frame, Vector3(0.0, top - 0.006, 0.0), Vector3(half_open * 2.0, 0.012, thickness + 0.004))
+
+
+func _add_casing_piece(parent: Node3D, center: Vector3, size: Vector3) -> void:
+	var piece: MeshInstance3D = MeshInstance3D.new()
+	piece.name = "Casing"
+	var mesh: BoxMesh = BoxMesh.new()
+	mesh.size = size
+	piece.mesh = mesh
+	piece.material_override = HOUSE_MATERIALS.get_material("white_paint")
+	piece.position = center
+	parent.add_child(piece)
 
 
 func _opening_heights(kind: String) -> Vector2:
@@ -948,7 +1044,15 @@ func _build_staircase() -> void:
 	stair_body.set_meta("width", width)
 	stair_body.set_meta("step_count", STEP_COUNT)
 
-	var stair_material: StandardMaterial3D = HOUSE_MATERIALS.get_material("wood_plank_light")
+	# Painted risers, oak treads with a rounded-looking nosing, and a woven
+	# runner down the middle held by brass rods.
+	var stair_material: StandardMaterial3D = HOUSE_MATERIALS.get_material("white_paint")
+	var tread_material: StandardMaterial3D = HOUSE_MATERIALS.get_material("stair_oak")
+	var runner_material: StandardMaterial3D = HOUSE_MATERIALS.get_material("stair_runner")
+	var rod_material: StandardMaterial3D = HOUSE_MATERIALS.get_material("brass")
+	const TREAD_THICKNESS: float = 0.032
+	const NOSING: float = 0.025
+	var runner_width: float = minf(0.95, width - 0.4)
 	for step_index: int in range(STEP_COUNT):
 		var step: MeshInstance3D = MeshInstance3D.new()
 		step.name = "StairStep_%02d" % (step_index + 1)
@@ -963,6 +1067,41 @@ func _build_staircase() -> void:
 			z_center
 		)
 		stair_body.add_child(step)
+		var tread: MeshInstance3D = MeshInstance3D.new()
+		tread.name = "Tread"
+		var tread_mesh: BoxMesh = BoxMesh.new()
+		tread_mesh.size = Vector3(tread_depth + NOSING, TREAD_THICKNESS, width + 0.01)
+		tread.mesh = tread_mesh
+		tread.material_override = tread_material
+		tread.position = Vector3(NOSING / 2.0, step_rise / 2.0 + TREAD_THICKNESS / 2.0 - 0.012, 0.0)
+		step.add_child(tread)
+		var runner_top: MeshInstance3D = MeshInstance3D.new()
+		runner_top.name = "RunnerTread"
+		var runner_top_mesh: BoxMesh = BoxMesh.new()
+		runner_top_mesh.size = Vector3(tread_depth + NOSING, 0.008, runner_width)
+		runner_top.mesh = runner_top_mesh
+		runner_top.material_override = runner_material
+		runner_top.position = tread.position + Vector3(0.0, TREAD_THICKNESS / 2.0 + 0.004, 0.0)
+		step.add_child(runner_top)
+		var runner_riser: MeshInstance3D = MeshInstance3D.new()
+		runner_riser.name = "RunnerRiser"
+		var runner_riser_mesh: BoxMesh = BoxMesh.new()
+		runner_riser_mesh.size = Vector3(0.008, step_rise - TREAD_THICKNESS + 0.012, runner_width)
+		runner_riser.mesh = runner_riser_mesh
+		runner_riser.material_override = runner_material
+		runner_riser.position = Vector3(tread_depth / 2.0 + 0.009, -TREAD_THICKNESS / 2.0 + 0.006, 0.0)
+		step.add_child(runner_riser)
+		var rod: MeshInstance3D = MeshInstance3D.new()
+		rod.name = "RunnerRod"
+		var rod_mesh: CylinderMesh = CylinderMesh.new()
+		rod_mesh.top_radius = 0.007
+		rod_mesh.bottom_radius = 0.007
+		rod_mesh.height = runner_width + 0.08
+		rod.mesh = rod_mesh
+		rod.material_override = rod_material
+		rod.rotation.x = PI / 2.0
+		rod.position = Vector3(tread_depth / 2.0 - 0.012, -step_rise / 2.0 + 0.012, 0.0)
+		step.add_child(rod)
 
 	_add_stair_rails(stair_body, ramp_basis, ramp_center, ramp_length, low_z, high_z)
 	_add_under_stair_enclosure(start_x, end_x, low_z, high_z, rise - RAMP_THICKNESS / cos(ramp_angle) - 0.02)

@@ -754,12 +754,26 @@ func clear_memory_surface_placement(memory_id: String) -> Dictionary:
 	return {"record": record, "placement": previous}
 
 
+## Below this many wall surfaces the house did not build properly (for
+## example a script failed to load); then nothing is cleared.
+const MIN_HEALTHY_SURFACES: int = 40
+
+
+## Clears the placement of photos whose wall no longer exists, so they show up
+## again as unplaced. Only a truly missing (or duplicated) wall counts: a photo
+## that now overlaps new furniture or a door keeps its place, and when the
+## house looks broken nothing is touched at all.
 func reconcile_missing_photo_surfaces() -> Dictionary:
 	var surface_counts: Dictionary = {}
+	var surface_total: int = 0
 	for node: Node in get_tree().get_nodes_in_group("photo_placement_surfaces"):
 		if node is PhotoPlacementSurface:
 			var id: String = (node as PhotoPlacementSurface).surface_id
 			surface_counts[id] = int(surface_counts.get(id, 0)) + 1
+			surface_total += 1
+	if surface_total < MIN_HEALTHY_SURFACES:
+		push_warning("Only %d wall surfaces were built; photo placements are left untouched." % surface_total)
+		return {"ok": true, "skipped": true}
 	var missing_records: Array[MemoryRecord] = []
 	var previous_placements: Dictionary = {}
 	var previous_updated_at: Dictionary = {}
@@ -775,11 +789,12 @@ func reconcile_missing_photo_surfaces() -> Dictionary:
 			var position_data: Array = memory.placement["position"]
 			var rotation_data: Array = memory.placement.get("rotation", [0.0, 0.0, 0.0])
 			var scale_data: Array = memory.placement.get("scale", [1.0, 1.0, 1.0])
-			# Photos placed before a rule existed keep their spot; the
-			# corkboard rule only applies to new placements.
-			recovery_reason = surface.validate_photo_placement(
+			var check: String = surface.validate_photo_placement(
 				memory.id, position_data, rotation_data, scale_data, false
 			)
+			if check != "":
+				# Report only; the photo stays where it was put.
+				push_warning("Memory '%s' keeps its wall place although: %s" % [memory.id, check])
 		if recovery_reason == "":
 			continue
 		push_warning(

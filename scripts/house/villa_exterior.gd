@@ -33,8 +33,13 @@ func _ready() -> void:
 	_build_pergola(_rect(site.get("picnic_pergola")), _rect(site.get("picnic_table")))
 	for tree_index: int in range((site.get("trees", []) as Array).size()):
 		_build_tree(tree_index, _vec2(site["trees"][tree_index]))
-	_build_boundary(plot, _rect(site.get("driveway")))
 	_build_roof()
+	# Fence, back gate to the park, garage and garden life (replaces the hedges).
+	var extras: VillaGardenExtras = VillaGardenExtras.new()
+	extras.name = "GardenExtras"
+	add_child(extras)
+	extras.build(Rect2(-_origin, plot), _rect(site.get("picnic_pergola")), _rect(site.get("driveway")))
+	_build_boundary(plot, _rect(site.get("driveway")))
 	var neighbourhood: Node3D = NEIGHBOURHOOD.new()
 	neighbourhood.name = "Neighbourhood"
 	add_child(neighbourhood)
@@ -398,24 +403,18 @@ func _build_tree(tree_index: int, plot_point: Vector2) -> void:
 		trunk.add_child(canopy)
 
 
-func _build_boundary(plot: Vector2, driveway: Rect2) -> void:
+## Invisible walls keep the player on the plot and in the park behind it:
+## the north side is open only through the back gate (the park's own walls
+## are built by VillaGardenExtras). The visible fence replaces the old hedges.
+func _build_boundary(plot: Vector2, _driveway: Rect2) -> void:
 	var area: Rect2 = Rect2(-_origin, plot)
-	var hedge_height: float = 1.1
-	var hedge_depth: float = 0.6
-	var half: float = hedge_depth / 2.0
-	# North, west and east hedges run the full side; the south hedge leaves the driveway open.
-	_hedge(Vector2(area.position.x, area.position.y + half), Vector2(area.end.x, area.position.y + half), hedge_height, hedge_depth)
-	_hedge(Vector2(area.position.x + half, area.position.y), Vector2(area.position.x + half, area.end.y), hedge_height, hedge_depth)
-	_hedge(Vector2(area.end.x - half, area.position.y), Vector2(area.end.x - half, area.end.y), hedge_height, hedge_depth)
-	var south: float = area.end.y - half
-	if driveway.size.x > 0.0:
-		_hedge(Vector2(area.position.x, south), Vector2(driveway.position.x, south), hedge_height, hedge_depth)
-		_hedge(Vector2(driveway.end.x, south), Vector2(area.end.x, south), hedge_height, hedge_depth)
-	else:
-		_hedge(Vector2(area.position.x, south), Vector2(area.end.x, south), hedge_height, hedge_depth)
-	# Invisible walls on every plot edge (including the driveway gap) keep the player on the plot.
 	var center: Vector2 = area.get_center()
-	_invisible_wall("PlotBoundary", Vector3(center.x, BOUNDARY_HEIGHT / 2.0, area.position.y), Vector3(area.size.x, BOUNDARY_HEIGHT, 0.2))
+	var gate_x: float = VillaGardenExtras.GATE_X
+	var gate_half: float = VillaGardenExtras.GATE_WIDTH / 2.0
+	var west_len: float = gate_x - gate_half - area.position.x
+	var east_len: float = area.end.x - (gate_x + gate_half)
+	_invisible_wall("PlotBoundary", Vector3(area.position.x + west_len / 2.0, BOUNDARY_HEIGHT / 2.0, area.position.y), Vector3(west_len, BOUNDARY_HEIGHT, 0.2))
+	_invisible_wall("PlotBoundary", Vector3(area.end.x - east_len / 2.0, BOUNDARY_HEIGHT / 2.0, area.position.y), Vector3(east_len, BOUNDARY_HEIGHT, 0.2))
 	_invisible_wall("PlotBoundary", Vector3(center.x, BOUNDARY_HEIGHT / 2.0, area.end.y), Vector3(area.size.x, BOUNDARY_HEIGHT, 0.2))
 	_invisible_wall("PlotBoundary", Vector3(area.position.x, BOUNDARY_HEIGHT / 2.0, center.y), Vector3(0.2, BOUNDARY_HEIGHT, area.size.y))
 	_invisible_wall("PlotBoundary", Vector3(area.end.x, BOUNDARY_HEIGHT / 2.0, center.y), Vector3(0.2, BOUNDARY_HEIGHT, area.size.y))
