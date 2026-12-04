@@ -13,6 +13,14 @@ var _failures: int = 0
 var _home_id: String = ""
 
 
+const PROBE_PLACEMENT: Dictionary = {
+	"surface_id": "villa.floor0.wall.00.segment.00.side_0",
+	"position": [0.25, 0.1, 0.006],
+	"rotation": [0.0, 0.0, 0.1],
+	"scale": [1.0, 1.0, 1.0],
+}
+
+
 func _ready() -> void:
 	SessionManager.session_restore_enabled = false
 	SyncManager.automatic = false
@@ -80,7 +88,14 @@ func _ready() -> void:
 	_check(SaveManager.update_letter(letter_id, "hacked", "hacked", "regular", "", "").has("error"), "B: changing A's words is refused locally")
 	# B edits the memory, moves and reads the letter.
 	SaveManager.update_memory(memory_id, "Probe photo " + stamp + " (B)", "edited by B", "Test", 0, "", "")
-	SaveManager.set_letter_pin(letter_id, "bedroom")
+	# B hangs A's letter on a wall (no house is loaded here, so set it directly).
+	var to_hang: LetterRecord = SaveManager.get_letter(letter_id)
+	if to_hang != null:
+		to_hang.pin_spot = ""
+		to_hang.pin_slot = -1
+		to_hang.placement = PROBE_PLACEMENT.duplicate(true)
+		SaveManager._write_letters()
+		SaveManager.letters_changed.emit()
 	SaveManager.mark_letter_opened(letter_id)
 	await _wait_sync()
 	_check(SyncManager.status == "idle" and SyncManager.pending_count == 0, "B: edits sent (status %s, %s)" % [SyncManager.status, SyncManager.detail])
@@ -97,8 +112,22 @@ func _ready() -> void:
 	var edited: MemoryRecord = SaveManager.get_memory(memory_id)
 	_check(edited != null and edited.description == "edited by B", "A: sees B's edit")
 	var moved: LetterRecord = SaveManager.get_letter(letter_id)
-	_check(moved != null and moved.pin_spot == "bedroom", "A: sees the letter moved to the bedroom")
+	_check(
+		moved != null and moved.pin_spot == "" and JSON.stringify(moved.placement, "", true) == JSON.stringify(PROBE_PLACEMENT, "", true),
+		"A: sees the letter B hung on the wall (%s)" % (str(moved.placement) if moved != null else "missing")
+	)
 	_check(moved != null and not moved.opened, "A: B's reading does not mark it read for A")
+	# A, the writer, puts it back in the drawer: the wall place is cleared on the server.
+	SaveManager.set_letter_pin(letter_id, "")
+	await _wait_sync()
+	SyncManager.stop()
+	_wipe_home_folder()
+	SaveManager.set_active_home("")
+	SaveManager.set_active_home(_home_id)
+	SyncManager.start(_home_id)
+	await _wait_sync()
+	var drawer: LetterRecord = SaveManager.get_letter(letter_id)
+	_check(drawer != null and drawer.placement.is_empty() and drawer.pin_spot == "", "A: the letter is back in the drawer after a fresh download")
 	# A deletes both; they disappear from the server copy too.
 	SaveManager.delete_memory(memory_id)
 	SaveManager.delete_letter(letter_id)

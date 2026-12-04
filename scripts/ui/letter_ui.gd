@@ -20,6 +20,8 @@ const VIEWER_PAPER_SIZE: Vector2 = Vector2(600, 580)
 const FOLD_SHADER = preload("res://shaders/letter_fold.gdshader")
 const HANDWRITING_FONT = preload("res://assets/fonts/Caveat.ttf")
 const PAPER_TEXTURE = preload("res://assets/textures/Paper001/color.jpg")
+## Editor choice that keeps a letter hanging freely on its wall.
+const HANGING_CHOICE: String = "@hanging"
 const PIN_CHOICES: Array[Array] = [
 	["", "Keep it in the desk drawer"],
 	["fridge", "Pin it to the fridge"],
@@ -58,6 +60,8 @@ var _viewer_scroll: ScrollContainer
 var _viewer_edit_button: Button
 var _viewer_back_button: Button
 var _viewer_close_button: Button
+var _viewer_take_button: Button
+var _viewer_drawer_button: Button
 var _viewer_tween: Tween
 var _lock_label: Label
 ## True while a sealed (not yet openable) letter is shown.
@@ -113,6 +117,7 @@ func open_letter_viewer(letter_id: String, from_mailbox: bool = false) -> void:
 	_viewer_edit_button.text = "F   Edit"
 	_viewer_back_button.text = "Back to the desk"
 	_viewer_back_button.visible = from_mailbox
+	_update_place_buttons(letter)
 	_lock_label.hide()
 	is_locked_view = false
 	_show_screen(_viewer_panel)
@@ -136,6 +141,7 @@ func _show_locked_letter(letter: LetterRecord, from_mailbox: bool) -> void:
 	_viewer_edit_button.text = "F   Edit"
 	_viewer_back_button.text = "Back to the desk"
 	_viewer_back_button.visible = from_mailbox
+	_update_place_buttons(letter)
 	is_locked_view = true
 	_show_screen(_viewer_panel)
 	is_open = true
@@ -386,6 +392,8 @@ func _build_viewer() -> void:
 	hints.offset_bottom = -30
 	_viewer_panel.add_child(hints)
 	_viewer_back_button = _add_key_hint(hints, "Back to the desk", _back_from_viewer)
+	_viewer_take_button = _add_key_hint(hints, "Take it to hang up", _take_viewed_letter)
+	_viewer_drawer_button = _add_key_hint(hints, "Put it in the drawer", _drawer_viewed_letter)
 	_viewer_edit_button = _add_key_hint(hints, "F   Edit", _edit_viewed_letter)
 	_viewer_close_button = _add_key_hint(hints, "E   Close", close_ui)
 
@@ -596,7 +604,7 @@ func _refresh_mailbox() -> void:
 		_letter_list.add_child(heading)
 		for letter: LetterRecord in letters:
 			var button: Button = Button.new()
-			var place: String = _pin_place_label(letter.pin_spot)
+			var place: String = _letter_place_label(letter)
 			button.text = "%s\n%s%s" % [letter.title, (place + "  ·  ") if place != "" else "", "Opened" if letter.opened else "Unread"]
 			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -606,6 +614,79 @@ func _refresh_mailbox() -> void:
 			_letter_list.add_child(button)
 	if not any_letters:
 		_letter_list.add_child(_make_label("No letters yet.\nWrite one on the paper.", 15, MUTED_COLOR))
+
+
+func _letter_place_label(letter: LetterRecord) -> String:
+	if not letter.placement.is_empty():
+		return "Hanging on a wall"
+	return _pin_place_label(letter.pin_spot)
+
+
+## Adds or removes the "leave it hanging" choice for a letter on a wall, so
+## saving its words never takes it down.
+func _set_hanging_choice(present: bool) -> void:
+	var last: int = _pin_option.item_count - 1
+	var has_choice: bool = last >= 0 and str(_pin_option.get_item_metadata(last)) == HANGING_CHOICE
+	if present and not has_choice:
+		_pin_option.add_item("Leave it hanging where it is")
+		_pin_option.set_item_metadata(_pin_option.item_count - 1, HANGING_CHOICE)
+	elif not present and has_choice:
+		_pin_option.remove_item(last)
+
+
+func _update_place_buttons(letter: LetterRecord) -> void:
+	_viewer_take_button.visible = letter != null
+	_viewer_drawer_button.visible = letter != null and (letter.pin_spot != "" or not letter.placement.is_empty())
+
+
+## Takes the open letter into the player's hands to hang on a wall or board.
+func _take_viewed_letter() -> void:
+	var letter: LetterRecord = SaveManager.get_letter(_selected_id)
+	var player: PlayerController = get_tree().get_first_node_in_group("player") as PlayerController
+	if letter == null or player == null:
+		return
+	var carry: PhotoCarryController = player.photo_carry_controller
+	if carry.is_carrying():
+		_lock_label.text = "Your hands are full. Place what you are carrying first."
+		_lock_label.show()
+		return
+	var rotation_z: float = 0.0
+	if not letter.placement.is_empty():
+		rotation_z = float((letter.placement.get("rotation", [0.0, 0.0, 0.0]) as Array)[2])
+	var previous_spot: String = letter.pin_spot
+	if previous_spot != "" or not letter.placement.is_empty():
+		var previous_placement: Dictionary = letter.placement.duplicate(true)
+		var take_result: Dictionary = SaveManager.set_letter_pin(letter.id, "")
+		if take_result.has("error"):
+			_lock_label.text = "Could not take the letter: %s" % str(take_result["error"])
+			_lock_label.show()
+			return
+		var carry_result: Dictionary = carry.start_letter_carry(letter.id, rotation_z)
+		if carry_result.has("error"):
+			# Put it back where it was; the letter is never lost.
+			if not previous_placement.is_empty():
+				SaveManager.place_letter_on_surface(letter.id, previous_placement)
+			else:
+				SaveManager.set_letter_pin(letter.id, previous_spot)
+			_lock_label.text = str(carry_result["error"])
+			_lock_label.show()
+			return
+	else:
+		var drawer_result: Dictionary = carry.start_letter_carry(letter.id, rotation_z)
+		if drawer_result.has("error"):
+			_lock_label.text = str(drawer_result["error"])
+			_lock_label.show()
+			return
+	close_ui()
+
+
+func _drawer_viewed_letter() -> void:
+	var result: Dictionary = SaveManager.set_letter_pin(_selected_id, "")
+	if result.has("error"):
+		_lock_label.text = "Could not put it away: %s" % str(result["error"])
+		_lock_label.show()
+		return
+	close_ui()
 
 
 func _pin_place_label(spot_id: String) -> String:
@@ -640,6 +721,7 @@ func _reset_editor() -> void:
 	_set_words_editable(true)
 	if _category_option.item_count > 0:
 		_category_option.select(0)
+	_set_hanging_choice(false)
 	_pin_option.select(0)
 
 
@@ -659,9 +741,10 @@ func _select_letter(letter_id: String) -> void:
 		if str(_category_option.get_item_metadata(index)) == letter.category_id:
 			_category_option.select(index)
 			break
+	_set_hanging_choice(not letter.placement.is_empty())
 	_pin_option.select(0)
 	for index: int in range(_pin_option.item_count):
-		if str(_pin_option.get_item_metadata(index)) == letter.pin_spot:
+		if str(_pin_option.get_item_metadata(index)) == (HANGING_CHOICE if not letter.placement.is_empty() else letter.pin_spot):
 			_pin_option.select(index)
 			break
 	_status_label.text = "Opened" if letter.opened else "Unread"
@@ -714,12 +797,15 @@ func _save_letter() -> void:
 		return
 	var letter: LetterRecord = result["record"] as LetterRecord
 	_selected_id = letter.id
-	var pin_result: Dictionary = SaveManager.set_letter_pin(letter.id, _selected_pin_spot())
+	var pin_result: Dictionary = (
+		{"record": letter} if _selected_pin_spot() == HANGING_CHOICE
+		else SaveManager.set_letter_pin(letter.id, _selected_pin_spot())
+	)
 	if pin_result.has("error"):
 		# The letter text is saved either way; only the pinning failed.
 		_status_label.text = "Letter saved, but it could not be pinned: %s" % str(pin_result["error"])
 	else:
-		var place: String = _pin_place_label(letter.pin_spot)
+		var place: String = _letter_place_label(letter)
 		_status_label.text = "Letter saved. %s" % (place + "." if place != "" else "It waits in the desk drawer.")
 	_refresh_mailbox()
 
@@ -731,6 +817,8 @@ func _preview_letter() -> void:
 	_previewing_editor = true
 	_return_to_mailbox = false
 	_viewer_edit_button.text = "F   Keep writing"
+	_viewer_take_button.visible = false
+	_viewer_drawer_button.visible = false
 	_viewer_back_button.visible = false
 	_show_letter(
 		_title_edit.text.strip_edges(),

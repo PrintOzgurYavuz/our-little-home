@@ -586,7 +586,7 @@ func set_letter_pin(letter_id: String, spot_id: String) -> Dictionary:
 		return {"error": "That letter no longer exists."}
 	if not LETTER_PIN_SPOTS.has(spot_id):
 		return {"error": "That is not a place where letters can be pinned."}
-	if letter.pin_spot == spot_id:
+	if letter.pin_spot == spot_id and letter.placement.is_empty():
 		return {"record": letter}
 	var slot: int = -1
 	if spot_id != "":
@@ -599,17 +599,70 @@ func set_letter_pin(letter_id: String, spot_id: String) -> Dictionary:
 				break
 		if slot < 0:
 			return {"error": "There is no room left there. Unpin another letter first."}
+	if letter.pin_spot == spot_id and spot_id != "":
+		slot = letter.pin_slot
 	var previous_spot: String = letter.pin_spot
 	var previous_slot: int = letter.pin_slot
+	var previous_placement: Dictionary = letter.placement
 	letter.pin_spot = spot_id
 	letter.pin_slot = slot
+	# A letter is in one place only: a pin spot, a free spot on a wall, or the drawer.
+	letter.placement = {}
 	var save_error: String = _write_letters()
 	if save_error != "":
 		letter.pin_spot = previous_spot
 		letter.pin_slot = previous_slot
+		letter.placement = previous_placement
 		return {"error": save_error}
 	letters_changed.emit()
 	return {"record": letter}
+
+
+## Hangs a letter freely on a wall or corkboard, like a photo. It leaves any
+## pin spot it was in.
+func place_letter_on_surface(letter_id: String, placement_data: Dictionary) -> Dictionary:
+	if not _letter_store_writable:
+		return {"error": "Letters are read-only because the saved letter file could not be safely recovered."}
+	var letter: LetterRecord = get_letter(letter_id)
+	if letter == null:
+		return {"error": "That letter no longer exists."}
+	if placement_data.is_empty() or not is_valid_surface_placement_data(placement_data):
+		return {"error": "The letter placement data is invalid."}
+	var normalized: Dictionary = placement_data.duplicate(true)
+	if not normalized.has("rotation"):
+		normalized["rotation"] = [0.0, 0.0, 0.0]
+	if not normalized.has("scale"):
+		normalized["scale"] = [1.0, 1.0, 1.0]
+	var surface: PhotoPlacementSurface = _get_photo_surface(str(normalized["surface_id"]))
+	if surface == null:
+		return {"error": "That wall surface is not available."}
+	var placement_error: String = surface.validate_photo_placement(
+		letter_id, normalized["position"], normalized["rotation"], normalized["scale"]
+	)
+	if placement_error != "":
+		return {"error": placement_error}
+	var previous_spot: String = letter.pin_spot
+	var previous_slot: int = letter.pin_slot
+	var previous_placement: Dictionary = letter.placement
+	letter.pin_spot = ""
+	letter.pin_slot = -1
+	letter.placement = normalized
+	var save_error: String = _write_letters()
+	if save_error != "":
+		letter.pin_spot = previous_spot
+		letter.pin_slot = previous_slot
+		letter.placement = previous_placement
+		return {"error": save_error}
+	letters_changed.emit()
+	return {"record": letter}
+
+
+func get_letters_on_surface(surface_id: String) -> Array[LetterRecord]:
+	var result: Array[LetterRecord] = []
+	for letter: LetterRecord in get_all_letters():
+		if not letter.placement.is_empty() and str(letter.placement.get("surface_id", "")) == surface_id:
+			result.append(letter)
+	return result
 
 
 func get_all_memories() -> Array[MemoryRecord]:
@@ -1309,6 +1362,9 @@ func _parse_letter_record(entry: Variant) -> LetterRecord:
 		letter.pin_spot = ""
 	if letter.pin_spot == "":
 		letter.pin_slot = -1
+	if not letter.placement.is_empty() and (letter.pin_spot != "" or not is_valid_surface_placement_data(letter.placement)):
+		# A broken or doubled place is not fatal: the letter goes back to its pin spot or the drawer.
+		letter.placement = {}
 	if (
 		letter.id == ""
 		or letter.title.strip_edges() == ""

@@ -301,6 +301,7 @@ func _merge_letter_row(home_id: String, row: Dictionary, upserts: Array, removed
 		"recipient_label": str(row.get("recipient_label", "")),
 		"pin_spot": str(row.get("pin_spot", "")),
 		"pin_slot": int(row.get("pin_slot", -1)),
+		"placement": row.get("placement") if row.get("placement") is Dictionary else {},
 		"author_id": str(row.get("author_id", "")) if row.get("author_id") != null else "",
 		"owner_id": "",
 		"opening_condition": {"type": "manual"},
@@ -496,14 +497,16 @@ func _push_letter(home_id: String, letter: LetterRecord, known: Dictionary, hash
 	return ""
 
 
+## Moves someone else's letter: a pin spot, a free place on a wall or board,
+## or back into the drawer.
 func _set_letter_pin(home_id: String, letter: LetterRecord, base: int) -> Dictionary:
-	var payload: Dictionary = {"p_home_id": home_id, "p_id": letter.id, "p_pin_spot": letter.pin_spot, "p_pin_slot": letter.pin_slot, "p_base_revision": base}
-	var response: Dictionary = await SessionManager.call_rpc("set_letter_pin", payload)
+	var payload: Dictionary = {"p_home_id": home_id, "p_id": letter.id, "p_pin_spot": letter.pin_spot, "p_pin_slot": letter.pin_slot, "p_placement": letter.placement, "p_base_revision": base}
+	var response: Dictionary = await SessionManager.call_rpc("set_letter_place", payload)
 	if bool(response.get("ok", false)) and bool((response.get("data", {}) as Dictionary).get("conflict", false)):
 		var row: Variant = (response["data"] as Dictionary).get("row")
 		if row is Dictionary:
 			payload["p_base_revision"] = int((row as Dictionary).get("revision", 0))
-			response = await SessionManager.call_rpc("set_letter_pin", payload)
+			response = await SessionManager.call_rpc("set_letter_place", payload)
 	return response
 
 
@@ -540,6 +543,7 @@ func _letter_payload(letter: LetterRecord) -> Dictionary:
 		"recipient_label": letter.recipient_label,
 		"pin_spot": letter.pin_spot,
 		"pin_slot": letter.pin_slot,
+		"placement": letter.placement,
 	}
 
 
@@ -626,6 +630,7 @@ func _letter_hash(letter: LetterRecord) -> String:
 		"title": letter.title, "body": letter.body, "category_id": letter.category_id,
 		"open_when_text": letter.open_when_text, "sender_label": letter.sender_label,
 		"recipient_label": letter.recipient_label, "pin_spot": letter.pin_spot, "pin_slot": letter.pin_slot,
+		"placement": letter.placement,
 	}, "", true).md5_text()
 
 

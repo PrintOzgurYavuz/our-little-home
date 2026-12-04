@@ -20,6 +20,9 @@ var pin_spot: String
 var pin_slot: int
 ## Free sentence from the writer, e.g. "Open when you feel sad". Not a lock.
 var open_when_text: String
+## Free place on a wall or corkboard, like a photo's placement
+## ({surface_id, position, rotation, scale}); empty when not hung up freely.
+var placement: Dictionary
 
 
 func _init(data: Dictionary = {}) -> void:
@@ -39,6 +42,8 @@ func _init(data: Dictionary = {}) -> void:
 	owner_id = str(data.get("owner_id", ""))
 	pin_spot = str(data.get("pin_spot", ""))
 	open_when_text = str(data.get("open_when_text", ""))
+	var placement_value: Variant = data.get("placement", {})
+	placement = (placement_value as Dictionary).duplicate(true) if placement_value is Dictionary else {}
 	var slot_value: Variant = data.get("pin_slot", -1)
 	pin_slot = int(slot_value) if (slot_value is int or slot_value is float) else -1
 
@@ -61,4 +66,5 @@ func to_dictionary() -> Dictionary:
 		"pin_spot": pin_spot,
 		"pin_slot": pin_slot,
 		"open_when_text": open_when_text,
+		"placement": placement.duplicate(true),
 	}

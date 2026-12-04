@@ -1804,3 +1804,32 @@ live-testing the existing auth foundation).
     both of B's homes. Headless 11/12 (known `memory_ui_flow_test`),
     live probe 0 failures, owner's device-home files unchanged.
     Screens checked by screenshot (`tools/ui_capture`).
+
+### 5 December 2026 --- letters hang like photos (0.1.4)
+
+-   Server (`supabase/migrations/20261205000000_letter_placement.sql`,
+    applied in the SQL editor): `home_letters.placement jsonb` (object,
+    ≤1000 bytes), `put_letter` stores it when sent and keeps it when an
+    older build leaves it out, new `set_letter_place` (any member: pin
+    spot, free placement or drawer), `delete_letter` clears it.
+    `set_letter_pin` is kept for older builds.
+-   A letter is in one place: a fixed pin spot, a free place on a wall /
+    corkboard (`LetterRecord.placement`, same shape as a photo's), or the
+    drawer. `SaveManager.place_letter_on_surface()`,
+    `get_letters_on_surface()`; `set_letter_pin()` clears the free place.
+    A bad saved placement drops back to the drawer instead of losing the
+    letter.
+-   Carrying: `PhotoCarryController.start_letter_carry()`; hands hold one
+    thing (photo or letter). Q/R rotate, green/red preview like photos.
+    On a bare wall the letter is taped (two tape strips, flat flap); on a
+    corkboard it gets a pin. Frames refuse letters with a message.
+-   Letter viewer: "Take it to hang up" and "Put it in the drawer". The
+    desk editor shows "Leave it hanging where it is" for a hung letter so
+    saving its words never takes it down.
+-   Sync: placement in the payload, hash and merge; non-authors move a
+    letter with `set_letter_place`.
+-   Tests: new `tests/letter_hanging_test` (throwaway home folder),
+    live probe: B hangs A's letter, A sees it, A puts it in the drawer and
+    a fresh download agrees. Headless 12/13 (known `memory_ui_flow_test`),
+    live probe 0 failures, owner's files unchanged. Screenshots via
+    `tools/letter_shot`.

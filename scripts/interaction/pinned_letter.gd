@@ -49,7 +49,8 @@ func _build(letter: LetterRecord, category_label: String) -> void:
 	var flap := Node3D.new()
 	flap.name = "FrontFlap"
 	flap.position = Vector3(0.0, -note_size.y * 0.5, PAPER_THICKNESS * 1.5)
-	flap.rotation.x = 0.05
+	# Tape holds the flap flat; a pin lets it lean out a little.
+	flap.rotation.x = 0.0 if fastener == "tape" else 0.05
 	add_child(flap)
 	_add_box_to(flap, "Paper", Vector3(0.0, note_size.y * 0.5, 0.0), Vector3(note_size.x, note_size.y, PAPER_THICKNESS), "letter_paper")
 
@@ -75,6 +76,9 @@ func _build(letter: LetterRecord, category_label: String) -> void:
 		seal.position = Vector3(0.0, note_size.y * 0.16, PAPER_THICKNESS * 0.5 + 0.002)
 		flap.add_child(seal)
 
+	if fastener == "tape":
+		_add_tape()
+		return
 	var holder := MeshInstance3D.new()
 	holder.name = "Pin" if fastener == "pin" else "Magnet"
 	if fastener == "pin":
@@ -93,6 +97,24 @@ func _build(letter: LetterRecord, category_label: String) -> void:
 		holder.material_override = HOUSE_MATERIALS.get_material("magnet")
 	holder.position = Vector3(0.0, note_size.y * 0.42, PAPER_THICKNESS * 2.0 + 0.008)
 	add_child(holder)
+
+
+## Two strips of paper tape over the top corners, for a letter on a bare wall.
+func _add_tape() -> void:
+	var tape_material := StandardMaterial3D.new()
+	tape_material.albedo_color = Color(0.93, 0.88, 0.74, 0.78)
+	tape_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	tape_material.roughness = 0.9
+	for side: float in [-1.0, 1.0]:
+		var strip := MeshInstance3D.new()
+		strip.name = "Tape"
+		var mesh := BoxMesh.new()
+		mesh.size = Vector3(0.075, 0.024, 0.0015)
+		strip.mesh = mesh
+		strip.material_override = tape_material
+		strip.position = Vector3(side * (note_size.x * 0.5 - 0.012), note_size.y * 0.5 - 0.006, PAPER_THICKNESS * 2.0 + 0.002)
+		strip.rotation.z = -side * deg_to_rad(38.0)
+		add_child(strip)
 
 
 func _make_label(node_name: String, text: String, font_size: int, color: Color) -> Label3D:

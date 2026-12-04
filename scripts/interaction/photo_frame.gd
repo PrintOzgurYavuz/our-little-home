@@ -33,6 +33,9 @@ func interact(interactor: Node) -> void:
 	var memory: MemoryRecord = SaveManager.get_memory_for_frame(frame_id)
 	var player: PlayerController = _find_player(interactor)
 	if player != null and player.photo_carry_controller.is_carrying():
+		if player.photo_carry_controller.is_carrying_letter():
+			_show_message(interactor, "Frames are for photos", "Hang the letter on a wall or pin it to a corkboard.")
+			return
 		if memory != null:
 			_show_message(
 				interactor,
