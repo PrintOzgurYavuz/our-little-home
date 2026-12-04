@@ -90,8 +90,13 @@ func request_json(
 	var response_text: String = response_bytes.get_string_from_utf8()
 	var response_data: Variant = null
 	if response_text.strip_edges() != "":
-		response_data = JSON.parse_string(response_text)
-		if response_data == null:
+		# A function that finds nothing (e.g. get_my_home before joining a home)
+		# answers with a literal `null`, which is valid; only real parse errors
+		# count as unreadable.
+		var parser: JSON = JSON.new()
+		if parser.parse(response_text) == OK:
+			response_data = parser.data
+		else:
 			return {
 				"ok": false,
 				"status": status_code,

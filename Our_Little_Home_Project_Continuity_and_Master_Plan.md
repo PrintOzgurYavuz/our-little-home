@@ -1724,3 +1724,19 @@ live-testing the existing auth foundation).
     right-click → Open because it is not notarized.
 -   Headless suite after reimport: 11/12 (known `memory_ui_flow_test`
     mouse-recapture checks).
+
+### 4 December 2026 --- itch.io and first Mac test
+
+-   Builds are on itch.io (restricted page
+    `printozguryavuz.itch.io/our-little-home`, channels `mac` and
+    `windows`, pushed with butler so the itch app updates installs). A
+    download key link was made for the friend's Mac test.
+-   First Mac test: the game opens (macOS shows the unsigned-app
+    warning), sign-up and joining the shared home worked, but the panel
+    said "Supabase returned an unreadable response". Cause: `get_my_home`
+    answers a literal `null` for an account without a home, and
+    `JSON.parse_string("null")` returns null, so it was treated as a parse
+    error. Fixed in `backend_client.gd` (real parse errors only); joining
+    and a later successful refresh replace the old message.
+-   Headless suite 11/12 (known `memory_ui_flow_test`), live sync probe
+    0 failures. Pushed as 0.1.1.

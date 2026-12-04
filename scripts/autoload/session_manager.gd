@@ -208,6 +208,8 @@ func refresh_home() -> Dictionary:
 		_active_home = home_data.duplicate(true)
 	else:
 		_active_home.clear()
+	if status_message.begins_with("Signed in, but the shared home could not be loaded"):
+		status_message = "Signed in."
 	session_changed.emit()
 	return {"ok": true, "home": get_current_home()}
 
@@ -245,7 +247,8 @@ func join_home_invitation(invitation_code: String) -> Dictionary:
 	)
 	if bool(response.get("ok", false)) and response.get("data") is Dictionary:
 		_active_home = response["data"].duplicate(true)
-		session_changed.emit()
+		# Replace any older "could not load the home" message.
+		_set_state("authenticated", "You joined %s." % str(_active_home.get("name", "the shared home")))
 	return response
 
 
