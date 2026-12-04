@@ -1,0 +1,233 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/account_panel.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/themes/cozy_theme.tres" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_account_panel"]
+bg_color = Color(0.12, 0.17, 0.15, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.67, 0.61, 0.48, 0.75)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="AccountPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.04, 0.03, 0.78)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme = ExtResource("2")
+theme_override_styles/panel = SubResource("StyleBoxFlat_account_panel")
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Margin"]
+custom_minimum_size = Vector2(0, 620)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Contents" type="VBoxContainer" parent="Center/Panel/Margin/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="Center/Panel/Margin/Scroll/Contents"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.85, 0.72, 1)
+theme_override_font_sizes/font_size = 27
+text = "Your shared home"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="Center/Panel/Margin/Scroll/Contents"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+autowrap_mode = 3
+text = "Checking account configuration..."
+horizontal_alignment = 1
+
+[node name="OfflineNote" type="Label" parent="Center/Panel/Margin/Scroll/Contents"]
+layout_mode = 2
+autowrap_mode = 3
+text = "Online access is optional. Play continues to work offline; local memories and letters stay on this device."
+horizontal_alignment = 1
+
+[node name="AuthForm" type="VBoxContainer" parent="Center/Panel/Margin/Scroll/Contents"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DisplayNameField" type="LineEdit" parent="Center/Panel/Margin/Scroll/Contents/AuthForm"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+placeholder_text = "Display name (optional)"
+max_length = 80
+
+[node name="EmailField" type="LineEdit" parent="Center/Panel/Margin/Scroll/Contents/AuthForm"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+placeholder_text = "Email"
+max_length = 254
+virtual_keyboard_type = 4
+
+[node name="PasswordField" type="LineEdit" parent="Center/Panel/Margin/Scroll/Contents/AuthForm"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+placeholder_text = "Password"
+secret = true
+max_length = 256
+
+[node name="RememberDeviceCheck" type="CheckBox" parent="Center/Panel/Margin/Scroll/Contents/AuthForm"]
+layout_mode = 2
+text = "Remember this device (refresh token saved locally without OS encryption)"
+
+[node name="AuthButtons" type="HBoxContainer" parent="Center/Panel/Margin/Scroll/Contents/AuthForm"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SignInButton" type="Button" parent="Center/Panel/Margin/Scroll/Contents/AuthForm/AuthButtons"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sign in"
+
+[node name="RegisterButton" type="Button" parent="Center/Panel/Margin/Scroll/Contents/AuthForm/AuthButtons"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Create account"
+
+[node name="HomeForm" type="VBoxContainer" parent="Center/Panel/Margin/Scroll/Contents"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AccountLabel" type="Label" parent="Center/Panel/Margin/Scroll/Contents/HomeForm"]
+layout_mode = 2
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="HomeLabel" type="Label" parent="Center/Panel/Margin/Scroll/Contents/HomeForm"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="HomeNameField" type="LineEdit" parent="Center/Panel/Margin/Scroll/Contents/HomeForm"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+placeholder_text = "Name for your home"
+max_length = 80
+
+[node name="CreateHomeButton" type="Button" parent="Center/Panel/Margin/Scroll/Contents/HomeForm"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Create shared home"
+
+[node name="JoinSection" type="VBoxContainer" parent="Center/Panel/Margin/Scroll/Contents/HomeForm"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="JoinHeading" type="Label" parent="Center/Panel/Margin/Scroll/Contents/HomeForm/JoinSection"]
+layout_mode = 2
+text = "Or join with an invitation"
+horizontal_alignment = 1
+
+[node name="InvitationField" type="LineEdit" parent="Center/Panel/Margin/Scroll/Contents/HomeForm/JoinSection"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+placeholder_text = "One-time invitation code"
+max_length = 64
+
+[node name="JoinHomeButton" type="Button" parent="Center/Panel/Margin/Scroll/Contents/HomeForm/JoinSection"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Join shared home"
+
+[node name="InviteActions" type="VBoxContainer" parent="Center/Panel/Margin/Scroll/Contents/HomeForm"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CreateInvitationButton" type="Button" parent="Center/Panel/Margin/Scroll/Contents/HomeForm/InviteActions"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Create one-time invitation"
+
+[node name="InvitationCodeLabel" type="Label" parent="Center/Panel/Margin/Scroll/Contents/HomeForm/InviteActions"]
+visible = false
+layout_mode = 2
+autowrap_mode = 3
+text = ""
+horizontal_alignment = 1
+
+[node name="InviteButtons" type="HBoxContainer" parent="Center/Panel/Margin/Scroll/Contents/HomeForm/InviteActions"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CopyInvitationButton" type="Button" parent="Center/Panel/Margin/Scroll/Contents/HomeForm/InviteActions/InviteButtons"]
+visible = false
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Copy code"
+
+[node name="RevokeInvitationButton" type="Button" parent="Center/Panel/Margin/Scroll/Contents/HomeForm/InviteActions/InviteButtons"]
+visible = false
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Revoke code"
+
+[node name="SignOutButton" type="Button" parent="Center/Panel/Margin/Scroll/Contents/HomeForm"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Sign out"
+
+[node name="FooterButtons" type="HBoxContainer" parent="Center/Panel/Margin/Scroll/Contents"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="OfflineButton" type="Button" parent="Center/Panel/Margin/Scroll/Contents/FooterButtons"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Continue offline"
+
+[node name="CloseButton" type="Button" parent="Center/Panel/Margin/Scroll/Contents/FooterButtons"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Close"

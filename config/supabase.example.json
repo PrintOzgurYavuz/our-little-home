@@ -1,0 +1,13 @@
+{
+  "active_environment": "development",
+  "environments": {
+    "development": {
+      "project_url": "",
+      "anon_key": ""
+    },
+    "production": {
+      "project_url": "",
+      "anon_key": ""
+    }
+  }
+}

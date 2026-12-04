@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/photo_frame.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_photo_frame"]
+size = Vector3(0.82, 0.76, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="Material_frame"]
+albedo_color = Color(0.27, 0.18, 0.11, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+size = Vector3(0.82, 0.76, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_photograph"]
+size = Vector3(0.64, 0.56, 0.025)
+
+[node name="PhotoFrame" type="StaticBody3D"]
+collision_layer = 3
+collision_mask = 1
+script = ExtResource("1")
+frame_id = "living_frame_01"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape_photo_frame")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_frame")
+surface_material_override/0 = SubResource("Material_frame")
+
+[node name="Photograph" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.095)
+mesh = SubResource("BoxMesh_photograph")

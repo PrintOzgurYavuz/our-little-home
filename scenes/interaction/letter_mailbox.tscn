@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/letter_mailbox.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_paper"]
+size = Vector3(0.36, 0.08, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="Material_paper"]
+albedo_color = Color(0.96, 0.92, 0.83, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Material_paper_edge"]
+albedo_color = Color(0.86, 0.80, 0.69, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_stack"]
+size = Vector3(0.3, 0.028, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sheet"]
+size = Vector3(0.3, 0.002, 0.21)
+
+[sub_resource type="CylinderMesh" id="Mesh_pen"]
+top_radius = 0.005
+bottom_radius = 0.005
+height = 0.15
+
+[sub_resource type="StandardMaterial3D" id="Material_pen"]
+albedo_color = Color(0.18, 0.20, 0.28, 1)
+roughness = 0.4
+
+[node name="LetterMailbox" type="StaticBody3D"]
+collision_layer = 3
+collision_mask = 1
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.04, 0)
+shape = SubResource("BoxShape_paper")
+
+[node name="PaperStack" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.014, 0)
+mesh = SubResource("BoxMesh_stack")
+surface_material_override/0 = SubResource("Material_paper_edge")
+
+[node name="TopSheet" type="MeshInstance3D" parent="."]
+position = Vector3(0.01, 0.029, -0.005)
+rotation = Vector3(0, 0.12, 0)
+mesh = SubResource("BoxMesh_sheet")
+surface_material_override/0 = SubResource("Material_paper")
+
+[node name="Pen" type="MeshInstance3D" parent="."]
+position = Vector3(0.2, 0.006, 0.02)
+rotation = Vector3(0, 0.5, 1.5708)
+mesh = SubResource("Mesh_pen")
+surface_material_override/0 = SubResource("Material_pen")

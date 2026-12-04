@@ -1,0 +1,85 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/birthday_ending_trigger.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_gift"]
+size = Vector3(0.5, 0.62, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Material_gift_paper"]
+albedo_color = Color(0.78, 0.36, 0.42, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="Material_gift_ribbon"]
+albedo_color = Color(0.95, 0.83, 0.55, 1)
+metallic = 0.25
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Material_gift_tag"]
+albedo_color = Color(0.96, 0.93, 0.85, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gift_body"]
+size = Vector3(0.44, 0.34, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gift_lid"]
+size = Vector3(0.47, 0.07, 0.47)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ribbon"]
+size = Vector3(0.07, 0.43, 0.48)
+
+[sub_resource type="SphereMesh" id="SphereMesh_bow"]
+radius = 0.07
+height = 0.14
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_tag"]
+size = Vector3(0.1, 0.065, 0.006)
+
+[node name="BirthdayEndingTrigger" type="StaticBody3D"]
+collision_layer = 3
+collision_mask = 1
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.31, 0)
+shape = SubResource("BoxShape_gift")
+
+[node name="GiftBox" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.17, 0)
+mesh = SubResource("BoxMesh_gift_body")
+surface_material_override/0 = SubResource("Material_gift_paper")
+
+[node name="GiftLid" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.375, 0)
+mesh = SubResource("BoxMesh_gift_lid")
+surface_material_override/0 = SubResource("Material_gift_paper")
+
+[node name="RibbonX" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.205, 0)
+mesh = SubResource("BoxMesh_ribbon")
+surface_material_override/0 = SubResource("Material_gift_ribbon")
+
+[node name="RibbonZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0.205, 0)
+mesh = SubResource("BoxMesh_ribbon")
+surface_material_override/0 = SubResource("Material_gift_ribbon")
+
+[node name="BowLoopLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 0.55, 0.3, 0, -0.3, 0.55, -0.075, 0.45, 0)
+mesh = SubResource("SphereMesh_bow")
+surface_material_override/0 = SubResource("Material_gift_ribbon")
+
+[node name="BowLoopRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 0.55, -0.3, 0, 0.3, 0.55, 0.075, 0.45, 0)
+mesh = SubResource("SphereMesh_bow")
+surface_material_override/0 = SubResource("Material_gift_ribbon")
+
+[node name="BowKnot" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.45, 0, 0, 0, 0.4, 0, 0, 0, 0.45, 0, 0.43, 0)
+mesh = SubResource("SphereMesh_bow")
+surface_material_override/0 = SubResource("Material_gift_ribbon")
+
+[node name="Tag" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.94, -0.34, 0, 0.34, 0.94, 0, 0, 0, 1, 0.12, 0.27, 0.226)
+mesh = SubResource("BoxMesh_tag")
+surface_material_override/0 = SubResource("Material_gift_tag")

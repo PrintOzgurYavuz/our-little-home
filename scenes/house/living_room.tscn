@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/house/room_blockout.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/photo_camera.tscn" id="3"]
+
+[node name="LivingRoom" type="Node3D"]
+script = ExtResource("1")
+room_kind = 0
+
+[node name="PhotoCamera" parent="." instance=ExtResource("3")]
+position = Vector3(0.4, 0.495, 0.75)

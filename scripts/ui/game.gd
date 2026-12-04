@@ -1,0 +1,28 @@
+extends Node
+
+@onready var pause_menu: CanvasLayer = $PauseMenu
+@onready var memory_ui: MemoryUI = $MemoryUI
+@onready var letter_ui: LetterUI = $LetterUI
+@onready var birthday_ending_ui: BirthdayEndingUI = $BirthdayEndingUI
+@onready var settings_panel: SettingsPanel = $SettingsPanel
+
+
+func _ready() -> void:
+	var surface_recovery: Dictionary = SaveManager.reconcile_missing_photo_surfaces()
+	if surface_recovery.has("error"):
+		push_error("Could not recover photos from unavailable wall surfaces: %s" % surface_recovery["error"])
+	UIManager.register_pause_menu(pause_menu)
+	UIManager.register_memory_ui(memory_ui)
+	UIManager.register_letter_ui(letter_ui)
+	UIManager.register_birthday_ending_ui(birthday_ending_ui)
+	UIManager.register_settings_panel(settings_panel)
+	AppManager.set_paused(false)
+	AudioManager.start_background_music()
+
+
+func _exit_tree() -> void:
+	UIManager.unregister_pause_menu(pause_menu)
+	UIManager.unregister_memory_ui(memory_ui)
+	UIManager.unregister_letter_ui(letter_ui)
+	UIManager.unregister_birthday_ending_ui(birthday_ending_ui)
+	UIManager.unregister_settings_panel(settings_panel)

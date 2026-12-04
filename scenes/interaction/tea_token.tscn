@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/test_panel_interactable.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_token"]
+size = Vector3(0.62, 0.7, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="Material_token_frame"]
+albedo_color = Color(0.2, 0.31, 0.26, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_token_face"]
+albedo_color = Color(0.73, 0.57, 0.32, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_token_frame"]
+size = Vector3(0.62, 0.7, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_token_face"]
+size = Vector3(0.42, 0.5, 0.03)
+
+[node name="TeaToken" type="StaticBody3D"]
+collision_layer = 3
+collision_mask = 1
+script = ExtResource("1")
+display_name = "The little tea token"
+interaction_prompt = "See what it does"
+panel_text = "This test panel confirms that another object can open its own interaction UI."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape_token")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_token_frame")
+surface_material_override/0 = SubResource("Material_token_frame")
+
+[node name="TokenFace" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.065)
+mesh = SubResource("BoxMesh_token_face")
+surface_material_override/0 = SubResource("Material_token_face")

@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/polaroid_photo.gd" id="1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_card_back"]
+size = Vector3(0.58, 0.74, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="Material_card_paper"]
+albedo_color = Color(0.93, 0.91, 0.83, 1)
+roughness = 0.9
+
+[sub_resource type="QuadMesh" id="QuadMesh_photograph"]
+size = Vector2(0.26, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="Material_placeholder"]
+albedo_color = Color(0.78, 0.75, 0.66, 1)
+roughness = 0.9
+
+[node name="PolaroidPhoto" type="Node3D"]
+script = ExtResource("1")
+
+[node name="CardBack" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_card_back")
+surface_material_override/0 = SubResource("Material_card_paper")
+
+[node name="Photograph" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.045, 0.015)
+mesh = SubResource("QuadMesh_photograph")
+material_override = SubResource("Material_placeholder")

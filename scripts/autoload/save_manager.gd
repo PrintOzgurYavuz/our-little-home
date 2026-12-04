@@ -1,0 +1,1194 @@
+extends Node
+
+signal memories_changed
+signal letters_changed
+
+const DATA_DIRECTORY: String = "user://memories"
+const MEDIA_DIRECTORY: String = "user://memories/media"
+const DATA_FILE: String = "user://memories/memories.json"
+const LETTER_DIRECTORY: String = "user://letters"
+const LETTER_DATA_FILE: String = "user://letters/letters.json"
+const LETTER_CATEGORIES_FILE: String = "res://content/letters/categories.json"
+## Places in the house where letters can be pinned, with how many letters fit.
+const LETTER_PIN_SPOTS: Dictionary = {"": 0, "fridge": 6, "corkboard": 6, "hallway": 6, "bedroom": 6}
+const SETTINGS_FILE: String = "user://settings.json"
+const SUPPORTED_IMAGE_EXTENSIONS: PackedStringArray = ["png", "jpg", "jpeg", "webp", "bmp"]
+const MAX_CACHED_MEMORY_IMAGES: int = 8
+const DEFAULT_SETTINGS: Dictionary = {
+	"mouse_sensitivity": 0.002,
+	"master_volume": 1.0,
+	"music_volume": 0.7,
+	"sfx_volume": 0.8,
+	"audio_muted": false,
+}
+
+var _memories: Dictionary = {}
+var _letters: Dictionary = {}
+var _letter_categories: Array[Dictionary] = []
+var _image_texture_cache: Dictionary = {}
+var _image_cache_order: Array[String] = []
+var _settings: Dictionary = DEFAULT_SETTINGS.duplicate(true)
+var _memory_store_writable: bool = true
+var _letter_store_writable: bool = true
+var _settings_store_writable: bool = true
+var _conflicted_frame_ids: Dictionary = {}
+
+
+func _ready() -> void:
+	var directory_error: Error = DirAccess.make_dir_recursive_absolute(
+		ProjectSettings.globalize_path(MEDIA_DIRECTORY)
+	)
+	if directory_error != OK:
+		push_error("Could not create memory media directory (error %d)." % directory_error)
+	_load_memories()
+	_load_user_settings()
+	_load_letter_categories()
+	var letters_directory_error: Error = DirAccess.make_dir_recursive_absolute(
+		ProjectSettings.globalize_path(LETTER_DIRECTORY)
+	)
+	if letters_directory_error != OK:
+		push_error("Could not create letter data directory (error %d)." % letters_directory_error)
+	_load_letters()
+
+
+func get_user_settings() -> Dictionary:
+	return _settings.duplicate(true)
+
+
+func save_user_settings(settings: Dictionary) -> Dictionary:
+	if not _settings_store_writable:
+		return {"error": "Settings are read-only because the saved settings file could not be safely recovered."}
+	var next_settings: Dictionary = _settings.duplicate(true)
+	for key: String in ["mouse_sensitivity", "master_volume", "music_volume", "sfx_volume"]:
+		var value: Variant = settings.get(key, next_settings[key])
+		if not (value is int or value is float) or not is_finite(float(value)):
+			return {"error": "The '%s' setting must be a finite number." % key}
+		var number: float = float(value)
+		var minimum: float = 0.001 if key == "mouse_sensitivity" else 0.0
+		var maximum: float = 0.006 if key == "mouse_sensitivity" else 1.0
+		if number < minimum or number > maximum:
+			return {"error": "The '%s' setting is outside its supported range." % key}
+		next_settings[key] = number
+	var muted: Variant = settings.get("audio_muted", next_settings["audio_muted"])
+	if not muted is bool:
+		return {"error": "The audio mute setting must be on or off."}
+	next_settings["audio_muted"] = muted
+	var save_error: String = _write_settings(next_settings)
+	if save_error != "":
+		return {"error": save_error}
+	_settings = next_settings
+	return {"ok": true, "settings": get_user_settings()}
+
+
+func get_setting_float(setting_name: String, fallback: float) -> float:
+	var value: Variant = _settings.get(setting_name, fallback)
+	return float(value) if value is int or value is float else fallback
+
+
+func get_local_cache_directory() -> String:
+	return "user://cache"
+
+
+func get_letter_categories() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for category: Dictionary in _letter_categories:
+		result.append(category.duplicate(true))
+	return result
+
+
+func get_all_letters() -> Array[LetterRecord]:
+	var result: Array[LetterRecord] = []
+	for value: Variant in _letters.values():
+		if value is LetterRecord:
+			result.append(value as LetterRecord)
+	result.sort_custom(func(a: LetterRecord, b: LetterRecord) -> bool:
+		var category_order_a: int = _category_order(a.category_id)
+		var category_order_b: int = _category_order(b.category_id)
+		if category_order_a == category_order_b:
+			return a.created_at < b.created_at
+		return category_order_a < category_order_b
+	)
+	return result
+
+
+func get_letter(letter_id: String) -> LetterRecord:
+	var value: Variant = _letters.get(letter_id)
+	if value is LetterRecord:
+		return value as LetterRecord
+	return null
+
+
+func get_letters_for_category(category_id: String) -> Array[LetterRecord]:
+	var result: Array[LetterRecord] = []
+	for letter: LetterRecord in get_all_letters():
+		if letter.category_id == category_id:
+			result.append(letter)
+	return result
+
+
+func create_letter(
+	title: String,
+	body: String,
+	category_id: String,
+	sender_label: String = "",
+	recipient_label: String = "",
+	author_id: String = "",
+	owner_id: String = ""
+) -> Dictionary:
+	if not _letter_store_writable:
+		return {"error": "Letters are read-only because the saved letter file could not be safely recovered."}
+	var validation: String = _validate_letter_fields(title, body, category_id)
+	if validation != "":
+		return {"error": validation}
+	var now: String = _utc_timestamp()
+	var letter: LetterRecord = LetterRecord.new({
+		"id": _create_letter_id(),
+		"title": title.strip_edges(),
+		"body": body.strip_edges(),
+		"created_at": now,
+		"updated_at": now,
+		"category_id": category_id,
+		"sender_label": sender_label.strip_edges(),
+		"recipient_label": recipient_label.strip_edges(),
+		"opening_condition": _category_condition(category_id),
+		"opened": false,
+		"opened_at": "",
+		"author_id": author_id.strip_edges(),
+		"owner_id": owner_id.strip_edges(),
+	})
+	_letters[letter.id] = letter
+	var save_error: String = _write_letters()
+	if save_error != "":
+		_letters.erase(letter.id)
+		return {"error": save_error}
+	letters_changed.emit()
+	return {"record": letter}
+
+
+func update_letter(
+	letter_id: String,
+	title: String,
+	body: String,
+	category_id: String,
+	sender_label: String,
+	recipient_label: String
+) -> Dictionary:
+	if not _letter_store_writable:
+		return {"error": "Letters are read-only because the saved letter file could not be safely recovered."}
+	var letter: LetterRecord = get_letter(letter_id)
+	if letter == null:
+		return {"error": "That letter no longer exists."}
+	var validation: String = _validate_letter_fields(title, body, category_id)
+	if validation != "":
+		return {"error": validation}
+	var previous: Dictionary = letter.to_dictionary()
+	letter.title = title.strip_edges()
+	letter.body = body.strip_edges()
+	letter.category_id = category_id
+	letter.sender_label = sender_label.strip_edges()
+	letter.recipient_label = recipient_label.strip_edges()
+	letter.opening_condition = _category_condition(category_id)
+	letter.updated_at = _utc_timestamp()
+	var save_error: String = _write_letters()
+	if save_error != "":
+		_letters[letter_id] = LetterRecord.new(previous)
+		return {"error": save_error}
+	letters_changed.emit()
+	return {"record": letter}
+
+
+func delete_letter(letter_id: String) -> Dictionary:
+	if not _letter_store_writable:
+		return {"error": "Letters are read-only because the saved letter file could not be safely recovered."}
+	var letter: LetterRecord = get_letter(letter_id)
+	if letter == null:
+		return {"error": "That letter no longer exists."}
+	_letters.erase(letter_id)
+	var save_error: String = _write_letters()
+	if save_error != "":
+		_letters[letter_id] = letter
+		return {"error": save_error}
+	letters_changed.emit()
+	return {"ok": true}
+
+
+func mark_letter_opened(letter_id: String) -> Dictionary:
+	if not _letter_store_writable:
+		return {"error": "Letters are read-only because the saved letter file could not be safely recovered."}
+	var letter: LetterRecord = get_letter(letter_id)
+	if letter == null:
+		return {"error": "That letter no longer exists."}
+	if letter.opened:
+		return {"record": letter}
+	var previous_updated_at: String = letter.updated_at
+	letter.opened = true
+	letter.opened_at = _utc_timestamp()
+	letter.updated_at = letter.opened_at
+	var save_error: String = _write_letters()
+	if save_error != "":
+		letter.opened = false
+		letter.opened_at = ""
+		letter.updated_at = previous_updated_at
+		return {"error": save_error}
+	letters_changed.emit()
+	return {"record": letter}
+
+
+## Tests can pretend it is another day (YYYY-MM-DD). Empty = the real date.
+var letter_clock_override: String = ""
+
+
+## Date (YYYY-MM-DD) before which the letter stays sealed, or "" if it can be
+## read any time. Taken from the category so older letters follow it too.
+func get_letter_unlock_date(letter: LetterRecord) -> String:
+	if letter == null:
+		return ""
+	var index: int = _category_index(letter.category_id)
+	var condition: Dictionary = (_letter_categories[index]["opening_condition"] as Dictionary) if index >= 0 else letter.opening_condition
+	return str(condition.get("unlock_date", ""))
+
+
+func is_letter_locked(letter: LetterRecord) -> bool:
+	var unlock_date: String = get_letter_unlock_date(letter)
+	if unlock_date == "":
+		return false
+	var today: String = letter_clock_override if letter_clock_override != "" else Time.get_date_string_from_system()
+	return today < unlock_date
+
+
+func days_until_letter_unlocks(letter: LetterRecord) -> int:
+	var unlock_date: String = get_letter_unlock_date(letter)
+	if unlock_date == "":
+		return 0
+	var today: String = letter_clock_override if letter_clock_override != "" else Time.get_date_string_from_system()
+	var unlock_unix: int = Time.get_unix_time_from_datetime_string(unlock_date + "T00:00:00")
+	var today_unix: int = Time.get_unix_time_from_datetime_string(today + "T00:00:00")
+	return maxi(0, int(ceil(float(unlock_unix - today_unix) / 86400.0)))
+
+
+func get_letters_pinned_at(spot_id: String) -> Array[LetterRecord]:
+	var result: Array[LetterRecord] = []
+	if spot_id == "":
+		return result
+	for letter: LetterRecord in get_all_letters():
+		if letter.pin_spot == spot_id:
+			result.append(letter)
+	result.sort_custom(func(a: LetterRecord, b: LetterRecord) -> bool: return a.pin_slot < b.pin_slot)
+	return result
+
+
+func get_letter_pin_capacity(spot_id: String) -> int:
+	return int(LETTER_PIN_SPOTS.get(spot_id, 0))
+
+
+## Pins a letter to a spot (fridge, corkboard) or unpins it with spot_id "".
+## The letter itself is never removed when pinning fails.
+func set_letter_pin(letter_id: String, spot_id: String) -> Dictionary:
+	if not _letter_store_writable:
+		return {"error": "Letters are read-only because the saved letter file could not be safely recovered."}
+	var letter: LetterRecord = get_letter(letter_id)
+	if letter == null:
+		return {"error": "That letter no longer exists."}
+	if not LETTER_PIN_SPOTS.has(spot_id):
+		return {"error": "That is not a place where letters can be pinned."}
+	if letter.pin_spot == spot_id:
+		return {"record": letter}
+	var slot: int = -1
+	if spot_id != "":
+		var used: Dictionary = {}
+		for other: LetterRecord in get_letters_pinned_at(spot_id):
+			used[other.pin_slot] = true
+		for candidate: int in range(get_letter_pin_capacity(spot_id)):
+			if not used.has(candidate):
+				slot = candidate
+				break
+		if slot < 0:
+			return {"error": "There is no room left there. Unpin another letter first."}
+	var previous_spot: String = letter.pin_spot
+	var previous_slot: int = letter.pin_slot
+	letter.pin_spot = spot_id
+	letter.pin_slot = slot
+	var save_error: String = _write_letters()
+	if save_error != "":
+		letter.pin_spot = previous_spot
+		letter.pin_slot = previous_slot
+		return {"error": save_error}
+	letters_changed.emit()
+	return {"record": letter}
+
+
+func get_all_memories() -> Array[MemoryRecord]:
+	var result: Array[MemoryRecord] = []
+	for value: Variant in _memories.values():
+		if value is MemoryRecord:
+			result.append(value as MemoryRecord)
+	result.sort_custom(func(a: MemoryRecord, b: MemoryRecord) -> bool:
+		if a.display_order == b.display_order:
+			return a.created_at < b.created_at
+		return a.display_order < b.display_order
+	)
+	return result
+
+
+func get_memory(memory_id: String) -> MemoryRecord:
+	var value: Variant = _memories.get(memory_id)
+	if value is MemoryRecord:
+		return value as MemoryRecord
+	return null
+
+
+func get_memory_for_frame(frame_id: String) -> MemoryRecord:
+	if frame_id.strip_edges() == "" or _conflicted_frame_ids.has(frame_id):
+		return null
+	for memory: MemoryRecord in get_all_memories():
+		if memory.frame_id == frame_id:
+			return memory
+	return null
+
+
+func place_memory_on_surface(memory_id: String, placement_data: Dictionary) -> Dictionary:
+	var record: MemoryRecord = get_memory(memory_id)
+	if record == null:
+		return {"error": "That memory no longer exists."}
+	if record.frame_id != "" or not record.placement.is_empty():
+		return {"error": "That memory already has a placement. Pick it up before moving it."}
+	if not is_valid_surface_placement_data(placement_data):
+		return {"error": "The photo placement data is invalid."}
+	var normalized_placement: Dictionary = placement_data.duplicate(true)
+	if not normalized_placement.has("rotation"):
+		normalized_placement["rotation"] = [0.0, 0.0, 0.0]
+	if not normalized_placement.has("scale"):
+		normalized_placement["scale"] = [1.0, 1.0, 1.0]
+	var surface: PhotoPlacementSurface = _get_photo_surface(str(normalized_placement["surface_id"]))
+	if surface == null:
+		return {"error": "That wall surface is not available."}
+	var placement_error: String = surface.validate_photo_placement(
+		memory_id,
+		normalized_placement["position"],
+		normalized_placement["rotation"],
+		normalized_placement["scale"]
+	)
+	if placement_error != "":
+		return {"error": placement_error}
+	if not _memory_store_writable:
+		return {"error": "Memories are read-only because the saved memory file could not be safely recovered."}
+	var previous: Dictionary = record.placement.duplicate(true)
+	var previous_updated_at: String = record.updated_at
+	record.placement = normalized_placement
+	record.updated_at = _utc_timestamp()
+	var save_error: String = _write_memories()
+	if save_error != "":
+		record.placement = previous
+		record.updated_at = previous_updated_at
+		return {"error": save_error}
+	memories_changed.emit()
+	return {"record": record}
+
+
+func clear_memory_surface_placement(memory_id: String) -> Dictionary:
+	var record: MemoryRecord = get_memory(memory_id)
+	if record == null:
+		return {"error": "That memory no longer exists."}
+	if record.placement.is_empty():
+		return {"error": "That memory is not placed on a wall."}
+	if not _memory_store_writable:
+		return {"error": "Memories are read-only because the saved memory file could not be safely recovered."}
+	var previous: Dictionary = record.placement.duplicate(true)
+	var previous_updated_at: String = record.updated_at
+	record.placement = {}
+	record.updated_at = _utc_timestamp()
+	var save_error: String = _write_memories()
+	if save_error != "":
+		record.placement = previous
+		record.updated_at = previous_updated_at
+		return {"error": save_error}
+	memories_changed.emit()
+	return {"record": record, "placement": previous}
+
+
+func reconcile_missing_photo_surfaces() -> Dictionary:
+	var surface_counts: Dictionary = {}
+	for node: Node in get_tree().get_nodes_in_group("photo_placement_surfaces"):
+		if node is PhotoPlacementSurface:
+			var id: String = (node as PhotoPlacementSurface).surface_id
+			surface_counts[id] = int(surface_counts.get(id, 0)) + 1
+	var missing_records: Array[MemoryRecord] = []
+	var previous_placements: Dictionary = {}
+	var previous_updated_at: Dictionary = {}
+	for memory: MemoryRecord in get_all_memories():
+		if memory.placement.is_empty():
+			continue
+		var surface_id: String = str(memory.placement.get("surface_id", ""))
+		var recovery_reason: String = ""
+		if int(surface_counts.get(surface_id, 0)) != 1:
+			recovery_reason = "missing or duplicate wall surface '%s'" % surface_id
+		else:
+			var surface: PhotoPlacementSurface = _get_photo_surface(surface_id)
+			var position_data: Array = memory.placement["position"]
+			var rotation_data: Array = memory.placement.get("rotation", [0.0, 0.0, 0.0])
+			var scale_data: Array = memory.placement.get("scale", [1.0, 1.0, 1.0])
+			recovery_reason = surface.validate_photo_placement(
+				memory.id, position_data, rotation_data, scale_data
+			)
+		if recovery_reason == "":
+			continue
+		push_warning(
+			"Memory '%s' has an unusable wall placement (%s); clearing only its placement so the memory remains available."
+			% [memory.id, recovery_reason]
+		)
+		missing_records.append(memory)
+		previous_placements[memory.id] = memory.placement.duplicate(true)
+		previous_updated_at[memory.id] = memory.updated_at
+	if missing_records.is_empty():
+		return {"ok": true}
+	if not _memory_store_writable:
+		return {"error": "Could not recover photos from missing wall surfaces because memories are read-only."}
+	for memory: MemoryRecord in missing_records:
+		memory.placement = {}
+		memory.updated_at = _utc_timestamp()
+	var save_error: String = _write_memories()
+	if save_error != "":
+		for memory: MemoryRecord in missing_records:
+			memory.placement = previous_placements[memory.id]
+			memory.updated_at = previous_updated_at[memory.id]
+		return {"error": save_error}
+	memories_changed.emit()
+	return {"ok": true, "recovered_count": missing_records.size()}
+
+
+func assign_memory_to_frame(memory_id: String, frame_id: String) -> Dictionary:
+	var record: MemoryRecord = get_memory(memory_id)
+	if record == null:
+		return {"error": "That memory no longer exists."}
+	if not record.placement.is_empty():
+		return {"error": "Pick up the wall photo before assigning it to a frame."}
+	if not _is_unique_frame_id(frame_id):
+		return {"error": "The selected photo frame is unavailable."}
+	if record.frame_id != "" and record.frame_id != frame_id:
+		return {"error": "That memory is already assigned. Move it to change its frame."}
+	if not _is_valid_frame_assignment(frame_id, memory_id):
+		return {"error": "The selected photo frame is unavailable or occupied."}
+	return _save_memory_frame_change(record, frame_id)
+
+
+func unassign_memory_from_frame(memory_id: String) -> Dictionary:
+	var record: MemoryRecord = get_memory(memory_id)
+	if record == null:
+		return {"error": "That memory no longer exists."}
+	if record.frame_id == "":
+		return {"error": "That memory is not assigned to a photo frame."}
+	return _save_memory_frame_change(record, "")
+
+
+func move_memory_to_frame(memory_id: String, frame_id: String) -> Dictionary:
+	var record: MemoryRecord = get_memory(memory_id)
+	if record == null:
+		return {"error": "That memory no longer exists."}
+	if not record.placement.is_empty():
+		return {"error": "Pick up the wall photo before assigning it to a frame."}
+	if not _is_unique_frame_id(frame_id):
+		return {"error": "The selected photo frame is unavailable."}
+	if record.frame_id == "":
+		return {"error": "That memory is not assigned to a photo frame."}
+	if record.frame_id == frame_id:
+		if _conflicted_frame_ids.has(frame_id):
+			return {"error": "The current photo frame has conflicting saved assignments."}
+		return {"record": record}
+	if not _is_valid_frame_assignment(frame_id, memory_id):
+		return {"error": "The selected photo frame is unavailable or occupied."}
+	return _save_memory_frame_change(record, frame_id)
+
+
+func _save_memory_frame_change(record: MemoryRecord, frame_id: String) -> Dictionary:
+	if not _memory_store_writable:
+		return {"error": "Memories are read-only because the saved memory file could not be safely recovered."}
+	var previous_frame_id: String = record.frame_id
+	var previous_updated_at: String = record.updated_at
+	record.frame_id = frame_id
+	record.updated_at = _utc_timestamp()
+	var save_error: String = _write_memories()
+	if save_error != "":
+		record.frame_id = previous_frame_id
+		record.updated_at = previous_updated_at
+		return {"error": save_error}
+	_refresh_conflicted_frame_ids()
+	memories_changed.emit()
+	return {"record": record}
+
+
+func create_memory(
+	title: String,
+	description: String,
+	category: String,
+	display_order: int,
+	frame_id: String,
+	source_image_path: String
+) -> Dictionary:
+	if not _memory_store_writable:
+		return {"error": "Memories are read-only because the saved memory file could not be safely recovered."}
+	var validation: String = _validate_title(title)
+	if validation != "":
+		return {"error": validation}
+	if not _is_valid_frame_assignment(frame_id):
+		return {"error": "The selected photo frame is unavailable."}
+
+	var memory_id: String = _create_memory_id()
+	var image_ref: String = ""
+	if source_image_path != "":
+		var copied_ref: Dictionary = _copy_image_to_storage(source_image_path, memory_id)
+		if copied_ref.has("error"):
+			return copied_ref
+		image_ref = str(copied_ref["image_ref"])
+
+	var now: String = _utc_timestamp()
+	var record: MemoryRecord = MemoryRecord.new({
+		"id": memory_id,
+		"title": title.strip_edges(),
+		"description": description.strip_edges(),
+		"image_ref": image_ref,
+		"created_at": now,
+		"updated_at": now,
+		"category": category.strip_edges(),
+		"display_order": display_order,
+		"frame_id": frame_id,
+	})
+	_memories[memory_id] = record
+	var save_error: String = _write_memories()
+	if save_error != "":
+		_memories.erase(memory_id)
+		_remove_media(image_ref)
+		return {"error": save_error}
+	_refresh_conflicted_frame_ids()
+	memories_changed.emit()
+	return {"record": record}
+
+
+func update_memory(
+	memory_id: String,
+	title: String,
+	description: String,
+	category: String,
+	display_order: int,
+	frame_id: String,
+	source_image_path: String
+) -> Dictionary:
+	if not _memory_store_writable:
+		return {"error": "Memories are read-only because the saved memory file could not be safely recovered."}
+	var record: MemoryRecord = get_memory(memory_id)
+	if record == null:
+		return {"error": "That memory no longer exists."}
+	var validation: String = _validate_title(title)
+	if validation != "":
+		return {"error": validation}
+	if not _is_valid_frame_assignment(frame_id, memory_id):
+		return {"error": "The selected photo frame is unavailable."}
+	if not record.placement.is_empty() and frame_id != "":
+		return {"error": "A memory cannot be assigned to both a frame and a wall surface."}
+
+	var old_image_ref: String = record.image_ref
+	var new_image_ref: String = old_image_ref
+	if source_image_path != "":
+		var copied_ref: Dictionary = _copy_image_to_storage(source_image_path, memory_id)
+		if copied_ref.has("error"):
+			return copied_ref
+		new_image_ref = str(copied_ref["image_ref"])
+
+	var previous: Dictionary = record.to_dictionary()
+	record.title = title.strip_edges()
+	record.description = description.strip_edges()
+	record.category = category.strip_edges()
+	record.display_order = display_order
+	record.frame_id = frame_id
+	record.image_ref = new_image_ref
+	record.updated_at = _utc_timestamp()
+	var save_error: String = _write_memories()
+	if save_error != "":
+		_memories[memory_id] = MemoryRecord.new(previous)
+		if new_image_ref != old_image_ref:
+			_remove_media(new_image_ref)
+		return {"error": save_error}
+	if new_image_ref != old_image_ref:
+		_forget_cached_image(old_image_ref)
+		_remove_media(old_image_ref)
+	_refresh_conflicted_frame_ids()
+	memories_changed.emit()
+	return {"record": record}
+
+
+func delete_memory(memory_id: String) -> Dictionary:
+	if not _memory_store_writable:
+		return {"error": "Memories are read-only because the saved memory file could not be safely recovered."}
+	var record: MemoryRecord = get_memory(memory_id)
+	if record == null:
+		return {"error": "That memory no longer exists."}
+	_memories.erase(memory_id)
+	var save_error: String = _write_memories()
+	if save_error != "":
+		_memories[memory_id] = record
+		return {"error": save_error}
+	_forget_cached_image(record.image_ref)
+	_remove_media(record.image_ref)
+	_refresh_conflicted_frame_ids()
+	memories_changed.emit()
+	return {"ok": true}
+
+
+func load_memory_image(memory: MemoryRecord) -> ImageTexture:
+	if memory == null or memory.image_ref == "":
+		return null
+	var media_path: String = _resolve_local_image_path(memory.image_ref)
+	if media_path == "":
+		push_warning("Memory '%s' has an unsupported image reference." % memory.id)
+		return null
+	if not FileAccess.file_exists(media_path):
+		push_warning("Memory image is missing for '%s'." % memory.id)
+		return null
+	var cached_texture: Variant = _image_texture_cache.get(memory.image_ref)
+	if cached_texture is Texture2D:
+		return cached_texture as ImageTexture
+	var image: Image = Image.new()
+	var load_error: Error = image.load(media_path)
+	if load_error != OK or image.is_empty():
+		push_warning("Could not load memory image for '%s' (error %d)." % [memory.id, load_error])
+		return null
+	var texture: ImageTexture = ImageTexture.create_from_image(image)
+	_image_texture_cache[memory.image_ref] = texture
+	_image_cache_order.append(memory.image_ref)
+	while _image_cache_order.size() > MAX_CACHED_MEMORY_IMAGES:
+		var oldest_ref: String = _image_cache_order.pop_front()
+		_image_texture_cache.erase(oldest_ref)
+	return texture
+
+
+func validate_memory_image(source_path: String) -> String:
+	if source_path.strip_edges() == "" or not FileAccess.file_exists(source_path):
+		return "Choose an image file that still exists."
+	var extension: String = source_path.get_extension().to_lower()
+	if not SUPPORTED_IMAGE_EXTENSIONS.has(extension):
+		return "Use a PNG, JPG, WEBP, or BMP image."
+	var image: Image = Image.new()
+	var load_error: Error = image.load(source_path)
+	if load_error != OK or image.is_empty():
+		return "The selected file is not a readable image."
+	return ""
+
+
+func _load_memories() -> void:
+	_memories.clear()
+	_conflicted_frame_ids.clear()
+	_memory_store_writable = true
+	var loaded: Dictionary = _read_store_with_backup(DATA_FILE, "memories", "memory")
+	if not bool(loaded.get("ok", false)):
+		_memory_store_writable = false
+		if str(loaded.get("error", "")) != "":
+			push_error(str(loaded["error"]))
+		return
+	_memory_store_writable = bool(loaded.get("writable", true))
+	var entries: Array = loaded["records"]
+	for entry: Variant in entries:
+		if not entry is Dictionary:
+			push_warning("Skipping invalid memory record.")
+			_memory_store_writable = false
+			continue
+		var record: MemoryRecord = MemoryRecord.new(entry as Dictionary)
+		if (
+			record.id == ""
+			or record.title.strip_edges() == ""
+			or _memories.has(record.id)
+			or not _is_safe_image_ref(record.image_ref)
+			or not is_valid_surface_placement_data(record.placement)
+			or (record.frame_id != "" and not record.placement.is_empty())
+		):
+			push_warning("Skipping invalid memory record '%s'." % record.id)
+			_memory_store_writable = false
+			continue
+		_memories[record.id] = record
+	_refresh_conflicted_frame_ids()
+
+
+func _refresh_conflicted_frame_ids() -> void:
+	var previous_conflicts: Dictionary = _conflicted_frame_ids.duplicate()
+	_conflicted_frame_ids.clear()
+	var assignment_counts: Dictionary = {}
+	for memory: MemoryRecord in get_all_memories():
+		if memory.frame_id == "":
+			continue
+		assignment_counts[memory.frame_id] = int(assignment_counts.get(memory.frame_id, 0)) + 1
+	for frame_id: String in assignment_counts:
+		if int(assignment_counts[frame_id]) > 1:
+			_conflicted_frame_ids[frame_id] = true
+			if not previous_conflicts.has(frame_id):
+				push_warning(
+					"Multiple saved memories use photo frame '%s'; none was discarded. Unassign or move a specific memory to resolve the conflict."
+					% frame_id
+				)
+
+
+func _write_memories() -> String:
+	if not _memory_store_writable:
+		return "The memory file is read-only until its saved data can be recovered."
+	var entries: Array[Dictionary] = []
+	for memory: MemoryRecord in get_all_memories():
+		entries.append(memory.to_dictionary())
+	return _write_json_store(DATA_FILE, "memories", entries, "memory")
+
+
+func _write_letters() -> String:
+	if not _letter_store_writable:
+		return "The letter file is read-only until its saved data can be recovered."
+	var entries: Array[Dictionary] = []
+	for letter: LetterRecord in get_all_letters():
+		entries.append(letter.to_dictionary())
+	return _write_json_store(LETTER_DATA_FILE, "letters", entries, "letter")
+
+
+func _write_json_store(
+	target_file: String,
+	records_key: String,
+	entries: Array[Dictionary],
+	store_name: String
+) -> String:
+	var data: Dictionary = {"schema_version": 1, records_key: entries}
+	return _write_document_store(target_file, data, store_name)
+
+
+func _write_document_store(target_file: String, data: Dictionary, store_name: String) -> String:
+	var temporary_file: String = target_file + ".tmp"
+	var file: FileAccess = FileAccess.open(temporary_file, FileAccess.WRITE)
+	if file == null:
+		return "Could not write %s data (error %d)." % [store_name, FileAccess.get_open_error()]
+	file.store_string(JSON.stringify(data, "\t"))
+	file.flush()
+	var file_error: Error = file.get_error()
+	file.close()
+	if file_error != OK:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(temporary_file))
+		return "Could not finish saving %s data (error %d)." % [store_name, file_error]
+
+	var absolute_temp: String = ProjectSettings.globalize_path(temporary_file)
+	var absolute_target: String = ProjectSettings.globalize_path(target_file)
+	var absolute_backup: String = ProjectSettings.globalize_path(target_file + ".bak")
+	var had_previous_file: bool = FileAccess.file_exists(target_file)
+	if had_previous_file:
+		if FileAccess.file_exists(target_file + ".bak"):
+			var backup_remove_error: Error = DirAccess.remove_absolute(absolute_backup)
+			if backup_remove_error != OK:
+				DirAccess.remove_absolute(absolute_temp)
+				return "Could not rotate %s data backup (error %d)." % [store_name, backup_remove_error]
+		var backup_error: Error = DirAccess.rename_absolute(absolute_target, absolute_backup)
+		if backup_error != OK:
+			DirAccess.remove_absolute(absolute_temp)
+			return "Could not preserve existing %s data (error %d)." % [store_name, backup_error]
+	var rename_error: Error = DirAccess.rename_absolute(absolute_temp, absolute_target)
+	if rename_error != OK:
+		if had_previous_file:
+			var restore_error: Error = DirAccess.rename_absolute(absolute_backup, absolute_target)
+			if restore_error != OK:
+				push_error("Could not restore %s data backup (error %d)." % [store_name, restore_error])
+		return "Could not finalize %s data (error %d)." % [store_name, rename_error]
+	return ""
+
+
+func _load_user_settings() -> void:
+	_settings = DEFAULT_SETTINGS.duplicate(true)
+	_settings_store_writable = true
+	if not FileAccess.file_exists(SETTINGS_FILE) and not FileAccess.file_exists(SETTINGS_FILE + ".bak"):
+		return
+	var loaded: Dictionary = _read_settings_with_backup()
+	if not bool(loaded.get("ok", false)):
+		_settings_store_writable = false
+		push_error(str(loaded.get("error", "Could not safely load settings.")))
+		return
+	_settings = loaded["settings"]
+	_settings_store_writable = bool(loaded.get("writable", true))
+
+
+func _read_settings_with_backup() -> Dictionary:
+	var primary_exists: bool = FileAccess.file_exists(SETTINGS_FILE)
+	var primary: Dictionary = _read_json_document(SETTINGS_FILE, "settings") if primary_exists else {}
+	if primary_exists and _is_valid_settings_document(primary):
+		var primary_data: Dictionary = primary.get("data", {})
+		var primary_settings: Variant = primary_data.get("settings", {})
+		return {"ok": true, "settings": _validated_settings(primary_settings as Dictionary), "writable": true}
+	var backup_path: String = SETTINGS_FILE + ".bak"
+	if FileAccess.file_exists(backup_path):
+		var backup: Dictionary = _read_json_document(backup_path, "settings backup")
+		if _is_valid_settings_document(backup):
+			var backup_data: Dictionary = backup.get("data", {})
+			var backup_settings: Variant = backup_data.get("settings", {})
+			var data_settings: Dictionary = _validated_settings(backup_settings as Dictionary)
+			if primary_exists:
+				push_warning("Settings file is malformed; loaded its backup read-only and preserved both files.")
+				return {"ok": true, "settings": data_settings, "writable": false}
+			var recovery_error: Error = DirAccess.copy_absolute(
+				ProjectSettings.globalize_path(backup_path),
+				ProjectSettings.globalize_path(SETTINGS_FILE)
+			)
+			if recovery_error != OK:
+				return {"ok": true, "settings": data_settings, "writable": false, "error": "Could not restore the settings backup (error %d); settings are read-only." % recovery_error}
+			push_warning("Recovered settings from the previous saved copy.")
+			return {"ok": true, "settings": data_settings, "writable": true}
+	if not primary_exists:
+		return {"ok": true, "settings": _settings.duplicate(true), "writable": true}
+	var message: String = str(primary.get("error", "The settings file has an invalid structure."))
+	return {"ok": false, "error": "Could not load settings (%s); the original file was left untouched." % message}
+
+
+func _is_valid_settings_document(document: Dictionary) -> bool:
+	if not bool(document.get("ok", false)):
+		return false
+	var data: Dictionary = document["data"]
+	if not (
+		(data.get("schema_version", null) is int or data.get("schema_version", null) is float)
+		and int(data["schema_version"]) == 1
+		and data.get("settings", null) is Dictionary
+	):
+		return false
+	var settings: Dictionary = data["settings"]
+	for key: String in ["mouse_sensitivity", "master_volume", "music_volume", "sfx_volume"]:
+		if not settings.has(key):
+			continue
+		var value: Variant = settings[key]
+		if not (value is int or value is float) or not is_finite(float(value)):
+			return false
+		var minimum: float = 0.001 if key == "mouse_sensitivity" else 0.0
+		var maximum: float = 0.006 if key == "mouse_sensitivity" else 1.0
+		if float(value) < minimum or float(value) > maximum:
+			return false
+	return not settings.has("audio_muted") or settings["audio_muted"] is bool
+
+
+func _validated_settings(raw: Dictionary) -> Dictionary:
+	var values: Dictionary = DEFAULT_SETTINGS.duplicate(true)
+	for key: String in ["mouse_sensitivity", "master_volume", "music_volume", "sfx_volume"]:
+		var value: Variant = raw.get(key, values[key])
+		if value is int or value is float:
+			var number: float = float(value)
+			var minimum: float = 0.001 if key == "mouse_sensitivity" else 0.0
+			var maximum: float = 0.006 if key == "mouse_sensitivity" else 1.0
+			if is_finite(number) and number >= minimum and number <= maximum:
+				values[key] = number
+	var muted: Variant = raw.get("audio_muted", values["audio_muted"])
+	if muted is bool:
+		values["audio_muted"] = muted
+	return values
+
+
+func _write_settings(settings: Dictionary) -> String:
+	return _write_document_store(SETTINGS_FILE, {
+		"schema_version": 1,
+		"settings": settings,
+	}, "settings")
+
+
+func _read_store_with_backup(path: String, records_key: String, store_name: String) -> Dictionary:
+	var primary_exists: bool = FileAccess.file_exists(path)
+	var primary: Dictionary = _read_json_document(path, store_name) if primary_exists else {}
+	if primary_exists and _is_valid_records_document(primary, records_key):
+		return {"ok": true, "records": primary["data"][records_key], "writable": true}
+	var backup_path: String = path + ".bak"
+	if FileAccess.file_exists(backup_path):
+		var backup: Dictionary = _read_json_document(backup_path, "%s backup" % store_name)
+		if _is_valid_records_document(backup, records_key):
+			if primary_exists:
+				push_warning("%s file is malformed; loaded its backup read-only and preserved both files." % store_name.capitalize())
+				return {"ok": true, "records": backup["data"][records_key], "writable": false}
+			var recovery_error: Error = DirAccess.copy_absolute(
+				ProjectSettings.globalize_path(backup_path),
+				ProjectSettings.globalize_path(path)
+			)
+			if recovery_error != OK:
+				return {"ok": true, "records": backup["data"][records_key], "writable": false, "error": "Could not restore %s backup (error %d); data is read-only." % [store_name, recovery_error]}
+			push_warning("Recovered %s data from its previous saved copy." % store_name)
+			return {"ok": true, "records": backup["data"][records_key], "writable": true}
+	if not primary_exists:
+		return {"ok": true, "records": [], "writable": true}
+	var message: String = str(primary.get("error", "%s data has an invalid structure." % store_name.capitalize()))
+	return {
+		"ok": false,
+		"error": "Could not load %s data (%s); the original file was left untouched." % [store_name, message],
+	}
+
+
+func _is_valid_records_document(document: Dictionary, records_key: String) -> bool:
+	if not bool(document.get("ok", false)):
+		return false
+	var data: Dictionary = document["data"]
+	return (
+		(data.get("schema_version", null) is int or data.get("schema_version", null) is float)
+		and int(data["schema_version"]) == 1
+		and data.get(records_key, null) is Array
+	)
+
+
+func _read_json_document(path: String, store_name: String) -> Dictionary:
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return {"ok": false, "error": "could not open %s (error %d)" % [store_name, FileAccess.get_open_error()]}
+	var source: String = file.get_as_text()
+	file.close()
+	var parser: JSON = JSON.new()
+	var parse_error: Error = parser.parse(source)
+	if parse_error != OK:
+		return {
+			"ok": false,
+			"error": "%s JSON parse error at line %d: %s" % [
+				store_name,
+				parser.get_error_line(),
+				parser.get_error_message(),
+			],
+		}
+	if not parser.data is Dictionary:
+		return {"ok": false, "error": "%s must contain a JSON object" % store_name}
+	return {"ok": true, "data": parser.data}
+
+
+func _load_letter_categories() -> void:
+	var file: FileAccess = FileAccess.open(LETTER_CATEGORIES_FILE, FileAccess.READ)
+	if file == null:
+		push_error("Could not open letter categories (error %d)." % FileAccess.get_open_error())
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not parsed is Dictionary or not (parsed as Dictionary).get("categories", []) is Array:
+		push_error("Letter category data is invalid.")
+		return
+	for entry: Variant in (parsed as Dictionary)["categories"]:
+		if not entry is Dictionary:
+			push_warning("Skipping invalid letter category entry.")
+			continue
+		var category: Dictionary = entry as Dictionary
+		var category_id: String = str(category.get("id", ""))
+		var label: String = str(category.get("label", ""))
+		var condition: Variant = category.get("opening_condition", {})
+		if (
+			category_id == ""
+			or label.strip_edges() == ""
+			or not condition is Dictionary
+			or str((condition as Dictionary).get("type", "")) == ""
+			or _category_index(category_id) >= 0
+		):
+			push_warning("Skipping invalid letter category '%s'." % category_id)
+			continue
+		_letter_categories.append(category.duplicate(true))
+	if _letter_categories.is_empty():
+		push_error("No valid letter categories are available.")
+
+
+func _load_letters() -> void:
+	_letters.clear()
+	_letter_store_writable = true
+	var loaded: Dictionary = _read_store_with_backup(LETTER_DATA_FILE, "letters", "letter")
+	if not bool(loaded.get("ok", false)):
+		_letter_store_writable = false
+		push_error(str(loaded.get("error", "Could not safely load letter data.")))
+		return
+	_letter_store_writable = bool(loaded.get("writable", true))
+	var entries: Array = loaded["records"]
+	for entry: Variant in entries:
+		var letter: LetterRecord = _parse_letter_record(entry)
+		if letter == null or _letters.has(letter.id):
+			push_warning("Skipping invalid or duplicate letter record.")
+			_letter_store_writable = false
+			continue
+		_letters[letter.id] = letter
+
+
+func _parse_letter_record(entry: Variant) -> LetterRecord:
+	if not entry is Dictionary:
+		return null
+	var data: Dictionary = entry as Dictionary
+	for field: String in ["id", "title", "body", "created_at", "updated_at", "category_id"]:
+		if not data.get(field, null) is String:
+			return null
+	for optional_field: String in ["sender_label", "recipient_label", "opened_at", "author_id", "owner_id", "pin_spot"]:
+		if data.has(optional_field) and not data[optional_field] is String:
+			return null
+	if data.has("opening_condition") and not data["opening_condition"] is Dictionary:
+		return null
+	var letter: LetterRecord = LetterRecord.new(data)
+	if not LETTER_PIN_SPOTS.has(letter.pin_spot):
+		# Unknown pin spots are not fatal: the letter simply returns to the drawer.
+		letter.pin_spot = ""
+	if letter.pin_spot == "":
+		letter.pin_slot = -1
+	if (
+		letter.id == ""
+		or letter.title.strip_edges() == ""
+		or letter.body.strip_edges() == ""
+		or letter.created_at == ""
+		or letter.updated_at == ""
+		or _category_index(letter.category_id) < 0
+		or (data.has("opened") and not data["opened"] is bool)
+	):
+		return null
+	if letter.opening_condition.is_empty():
+		letter.opening_condition = {"type": "manual"}
+	var condition_type: String = str(letter.opening_condition.get("type", ""))
+	if condition_type == "":
+		return null
+	return letter
+
+
+func _validate_letter_fields(title: String, body: String, category_id: String) -> String:
+	if title.strip_edges() == "":
+		return "A letter needs a title."
+	if body.strip_edges() == "":
+		return "Write something in the letter before saving."
+	if _category_index(category_id) < 0:
+		return "Choose an available letter category."
+	return ""
+
+
+func _category_condition(category_id: String) -> Dictionary:
+	var index: int = _category_index(category_id)
+	if index < 0:
+		return {}
+	return (_letter_categories[index]["opening_condition"] as Dictionary).duplicate(true)
+
+
+func _category_index(category_id: String) -> int:
+	for index: int in range(_letter_categories.size()):
+		if str(_letter_categories[index].get("id", "")) == category_id:
+			return index
+	return -1
+
+
+func _category_order(category_id: String) -> int:
+	var index: int = _category_index(category_id)
+	return index if index >= 0 else _letter_categories.size()
+
+
+func _create_letter_id() -> String:
+	var random_bytes: PackedByteArray = Crypto.new().generate_random_bytes(16)
+	return "letter_%s" % random_bytes.hex_encode()
+
+
+func _copy_image_to_storage(source_path: String, _memory_id: String) -> Dictionary:
+	var validation: String = validate_memory_image(source_path)
+	if validation != "":
+		return {"error": validation}
+	var extension: String = source_path.get_extension().to_lower()
+	var image_ref: String = "local://%s.%s" % [_create_memory_id(), extension]
+	var destination: String = _resolve_local_image_path(image_ref)
+	var copy_error: Error = DirAccess.copy_absolute(
+		ProjectSettings.globalize_path(source_path),
+		ProjectSettings.globalize_path(destination)
+	)
+	if copy_error != OK:
+		return {"error": "Could not copy the selected image (error %d)." % copy_error}
+	return {"image_ref": image_ref}
+
+
+func _resolve_local_image_path(image_ref: String) -> String:
+	if not _is_safe_image_ref(image_ref) or image_ref == "":
+		return ""
+	return MEDIA_DIRECTORY.path_join(image_ref.trim_prefix("local://"))
+
+
+func _is_safe_image_ref(image_ref: String) -> bool:
+	if image_ref == "":
+		return true
+	if not image_ref.begins_with("local://"):
+		return false
+	var filename: String = image_ref.trim_prefix("local://")
+	if filename.contains("/") or filename.contains("\\") or filename.contains(".."):
+		return false
+	var extension: String = filename.get_extension().to_lower()
+	return (
+		filename.get_basename().begins_with("memory_")
+		and SUPPORTED_IMAGE_EXTENSIONS.has(extension)
+	)
+
+
+func _remove_media(image_ref: String) -> void:
+	var path: String = _resolve_local_image_path(image_ref)
+	if path != "" and FileAccess.file_exists(path):
+		var remove_error: Error = DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+		if remove_error != OK:
+			push_warning("Could not remove unused memory image (error %d)." % remove_error)
+
+
+func _forget_cached_image(image_ref: String) -> void:
+	if image_ref == "":
+		return
+	_image_texture_cache.erase(image_ref)
+	_image_cache_order.erase(image_ref)
+
+
+func _validate_title(title: String) -> String:
+	if title.strip_edges() == "":
+		return "A memory needs a title."
+	return ""
+
+
+func _is_valid_frame_assignment(frame_id: String, current_memory_id: String = "") -> bool:
+	if frame_id == "":
+		return true
+	if _conflicted_frame_ids.has(frame_id) or not _is_unique_frame_id(frame_id):
+		return false
+	var assigned_memory: MemoryRecord = get_memory_for_frame(frame_id)
+	return assigned_memory == null or assigned_memory.id == current_memory_id
+
+
+func _is_unique_frame_id(frame_id: String) -> bool:
+	if frame_id.strip_edges() == "":
+		return false
+	var matching_frames: int = 0
+	for node: Node in get_tree().get_nodes_in_group("photo_frames"):
+		if node is PhotoFrame and (node as PhotoFrame).frame_id == frame_id:
+			matching_frames += 1
+	return matching_frames == 1
+
+
+func _get_photo_surface(surface_id: String) -> PhotoPlacementSurface:
+	var matching_surface: PhotoPlacementSurface
+	for node: Node in get_tree().get_nodes_in_group("photo_placement_surfaces"):
+		if node is PhotoPlacementSurface and (node as PhotoPlacementSurface).surface_id == surface_id:
+			if is_instance_valid(matching_surface):
+				return null
+			matching_surface = node as PhotoPlacementSurface
+	return matching_surface
+
+
+func is_valid_surface_placement_data(placement_data: Dictionary) -> bool:
+	if placement_data.is_empty():
+		return true
+	for key: Variant in placement_data.keys():
+		if not ["surface_id", "position", "rotation", "scale"].has(str(key)):
+			return false
+	var surface_id: Variant = placement_data.get("surface_id", "")
+	if not surface_id is String or str(surface_id).strip_edges() == "":
+		return false
+	var position: Variant = placement_data.get("position")
+	var rotation: Variant = placement_data.get("rotation", [0.0, 0.0, 0.0])
+	var scale: Variant = placement_data.get("scale", [1.0, 1.0, 1.0])
+	if not _is_finite_vector_array(position) or not _is_finite_vector_array(rotation):
+		return false
+	if not _is_finite_vector_array(scale):
+		return false
+	for component: Variant in rotation:
+		if absf(float(component)) > TAU:
+			return false
+	for component: Variant in scale:
+		if float(component) < 0.1 or float(component) > 4.0:
+			return false
+	return true
+
+
+func _is_finite_vector_array(value: Variant) -> bool:
+	if not value is Array or (value as Array).size() != 3:
+		return false
+	for component: Variant in value:
+		if not (component is int or component is float) or not is_finite(float(component)):
+			return false
+	return true
+
+
+func _create_memory_id() -> String:
+	var random_bytes: PackedByteArray = Crypto.new().generate_random_bytes(16)
+	return "memory_%s" % random_bytes.hex_encode()
+
+
+func _utc_timestamp() -> String:
+	return Time.get_datetime_string_from_system(true, true)

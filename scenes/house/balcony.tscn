@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/house/room_blockout.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/birthday_ending_trigger.tscn" id="2"]
+
+[node name="Balcony" type="Node3D"]
+script = ExtResource("1")
+room_kind = 3
+
+[node name="BirthdayEndingTrigger" parent="." instance=ExtResource("2")]
+position = Vector3(-1.85, 0, 0.35)

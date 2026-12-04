@@ -1,25 +1,28 @@
-# Operating system clutter
+# Godot cache and imports
+.godot/
+*.translation
+
+# Export builds
+build/
+export/
+*.exe
+*.pck
+*.dmg
+*.zip
+
+# Local reference material, not part of the game
+*.pdf
+izometrik_*
+
+# User content never belongs in the repo (photos live in Godot's user data folder)
+content/photos/*
+content/thumbnails/*
+content/local_cache/*
+!content/**/.gitkeep
+
+# Temporary test captures and OS files
+tests/_tmp_*
+*.tmp
 .DS_Store
 Thumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-
-# Editor and temporary files
-*.swp
-*.swo
-*.tmp
-*.temp
-*.log
-*.orig
-*.rej
-
-# Generic build outputs and caches
-build/
-dist/
-out/
-release/
-cache/
-.cache/
-tmp/
-temp/
-coverage/
+desktop.ini

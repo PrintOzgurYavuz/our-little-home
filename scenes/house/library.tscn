@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/house/room_blockout.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/letter_mailbox.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/letter_envelope.tscn" id="3"]
+
+[node name="Library" type="Node3D"]
+script = ExtResource("1")
+room_kind = 2
+
+[node name="LetterMailbox" parent="." instance=ExtResource("2")]
+position = Vector3(-3.72, 1.32, 0)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="LetterEnvelope" parent="." instance=ExtResource("3")]
+position = Vector3(2.45, 0.945, 0.48)
+rotation = Vector3(1.5708, 0, 0)

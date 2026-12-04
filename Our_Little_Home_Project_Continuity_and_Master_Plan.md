@@ -1,0 +1,1643 @@
+# Our Little Home --- Project Continuity & Development Master Plan
+
+**Last updated:** 4 December 2026\
+**Engine:** Godot 4.7.2\
+**Language:** GDScript\
+**Target platforms:** Windows and macOS\
+**Project type:** Cozy, low-poly, first-person 3D memory-exploration
+game\
+**Primary purpose:** A personal digital birthday gift for Naz (16
+December 2026), with the possibility of a later itch.io release.
+
+------------------------------------------------------------------------
+
+## 1. Purpose of this document
+
+This document is the continuity record for *Our Little Home*. It
+consolidates:
+
+-   The original game vision and design decisions.
+-   The architecture and technical decisions already made.
+-   Features implemented or attempted so far.
+-   Current known bugs and verification gaps.
+-   The remaining development tasks and their intended order.
+-   Constraints for using GitHub Copilot efficiently.
+-   A practical handover procedure for continuing in a future
+    conversation.
+
+It is deliberately explicit about uncertainty. A feature reported as
+implemented by Copilot is not automatically considered visually verified
+or fully proven. The next development session should use this document
+as context, then confirm the current repository state before making
+changes.
+
+## 2. Product vision
+
+Build a warm, intimate, lived-in low-poly villa that the player can
+explore in first person. The home should feel like a shared place filled
+with memories rather than a conventional game level.
+
+The central interaction is physical memory placement:
+
+1.  The player finds or uses an in-world camera.
+2.  The player imports a personal image.
+3.  The image becomes a physical Polaroid held in the player's hand.
+4.  The player places it on a wall or gallery surface.
+5.  The player can pick it up and move it elsewhere.
+6.  The placement and image persist after the game is closed and
+    reopened.
+
+The intended emotional and visual direction is cozy, nostalgic, calm and
+personal. The house should gradually become a place that tells the
+couple's story.
+
+### Visual direction
+
+-   Low-poly, but not crude or empty.
+-   Warm beige and cream.
+-   Soft brown wood.
+-   Muted pink.
+-   Warm orange.
+-   Desaturated green.
+-   Warm sunset-like lighting.
+-   Comfortable, lived-in furniture and small environmental details.
+-   Physical Polaroids, paper objects and personal photographs.
+-   A subtle nostalgic/analog feeling. Use the reference as broad
+    inspiration, not as a direct copy of any protected work.
+
+A visual reference discussed during planning was the Behance project
+**"Polaroid 3D Motion -- Tribute to Life is Strange" by Vladislav
+Tiurin**. The desired qualities are physical photos on walls, warm
+light, nostalgic atmosphere and a sense of personal history. Do not copy
+its characters, assets, compositions or other protected expression.
+
+## 3. Scope and release priorities
+
+The birthday deadline is 16 December 2026. The priority is a stable,
+emotionally effective playable gift---not maximum feature count.
+
+### Priority order
+
+1.  Preserve a working playable build.
+2.  Finish the villa's architectural shell and navigation.
+3.  Add recognizable furniture and a coherent atmosphere.
+4.  Make the physical photo system reliable throughout the villa.
+5.  Add personal memory content and the letter experience.
+6.  Polish the main menu and overall flow.
+7.  Consider online shared-memory functionality only if time and
+    stability allow.
+
+Do not let ambitious future architecture or online infrastructure
+destabilize the local birthday build.
+
+### Explicitly deferred
+
+-   Supabase integration and online synchronization.
+-   Multiplayer or simultaneous co-op.
+-   A general-purpose furniture editor.
+-   Unnecessary UI redesign.
+-   Paid assets or paid dependencies.
+-   Features unrelated to the core shared-home/memory experience.
+
+## 4. Technical baseline and project conventions
+
+-   Godot **4.7.2**.
+-   GDScript.
+-   First-person 3D.
+-   Windows and macOS are target platforms.
+-   `villa_layout.json` is the source of truth for the villa's spatial
+    data.
+-   The current project already has scene, script, test and content
+    directories. Reuse the established conventions instead of replacing
+    the architecture.
+-   Keep data-driven content data-driven. Do not hardcode a second,
+    conflicting floor plan or furniture arrangement.
+-   Avoid broad refactors. Change only what is needed for the current
+    task.
+-   Preserve stable IDs and saved user data.
+
+### Important data integrity rule
+
+A photo/memory record is the identity of the memory and its image
+metadata. A physical Polaroid is a world representation of that record.
+Do not create a second memory record just because a photo is moved,
+picked up or placed on another surface.
+
+Never delete a memory or image because a world placement cannot be
+restored. If a placement becomes invalid, preserve the memory and image
+and recover it as unplaced, using the existing safe recovery behavior.
+
+## 5. Villa layout source of truth
+
+The project contains:
+
+`content/architecture/villa_layout.json`
+
+This JSON is the authoritative source for the villa plan and its
+site/furniture/gallery data.
+
+### Coordinate conventions established in Task 09.17
+
+-   Units: meters.
+-   Plan X axis: east.
+-   Plan Y axis: south.
+-   Godot world X = plan X.
+-   Godot world Z = plan Y.
+-   Godot world Y = vertical.
+-   Floor-to-floor height: 3.0 m.
+-   Wall height: 2.7 m.
+-   Exterior wall thickness: 0.25 m.
+-   Interior wall thickness: 0.15 m.
+
+Do not casually change these conventions. Every generated room, wall,
+opening, furniture item, gallery surface and exterior feature must use
+the same coordinate conversion.
+
+### Ground floor (floor 0)
+
+The planned ground-floor areas are:
+
+-   Living room.
+-   Kitchen and dining area.
+-   Study.
+-   Entrance hall.
+-   WC.
+-   Staircase.
+
+### Upper floor (floor 1)
+
+The planned upper-floor areas are:
+
+-   Master bedroom.
+-   Girl's bedroom.
+-   Boy's bedroom.
+-   Ensuite bathroom.
+-   Upper hallway.
+-   Stairwell void.
+-   Balcony.
+
+### Architectural openings
+
+The layout specifies openings that must be real geometric gaps, not
+transparent or painted rectangles:
+
+-   Door: 0--2.1 m.
+-   Window: 0.9--2.1 m.
+-   Glass opening: 0--2.4 m.
+
+The generator should create the wall sections around the opening and
+appropriate collision geometry. Do not create a full solid wall behind a
+visually transparent opening.
+
+------------------------------------------------------------------------
+
+## 6. Implemented systems and historical task record
+
+The following is based on the development reports and decisions recorded
+so far. Where no desktop playthrough or visual inspection occurred, that
+is stated.
+
+### 6.1 Main playable foundation
+
+The project has an initial playable first-person foundation:
+
+-   Main menu.
+-   Enter the house.
+-   WASD movement.
+-   Mouse look.
+-   Space to jump.
+-   E interaction placeholder / interaction system.
+-   Esc pause.
+-   Return to menu.
+
+The user previously confirmed the basic project could launch and the
+house could load. The current state may have evolved since then; confirm
+against the project before relying on old assumptions.
+
+### 6.2 Memory storage and import foundation
+
+The existing memory architecture includes:
+
+-   `MemoryRecord` as the identity and image metadata for a memory.
+-   `SaveManager` as the authority for importing images, managing
+    placement metadata and persisting changes.
+-   Imported images copied into `user://memories/media/`.
+-   Image references stored in the memory data (previously observed as
+    `local://...`).
+-   Memory records persisted in JSON.
+-   Existing Memory Shelf / FileDialog workflow.
+
+Do not bypass `SaveManager` for importing, assigning, unassigning or
+saving memory data.
+
+### 6.3 Task 09.10 --- SaveManager placement operations
+
+Reported implementation:
+
+-   `assign_memory_to_frame`
+-   `unassign_memory_from_frame`
+-   `move_memory_to_frame`
+
+Expected safeguards:
+
+-   Validate memory IDs and frame IDs.
+-   Reject unknown or non-unique frame IDs.
+-   Reject occupied destinations.
+-   Save safely and roll back in-memory state if saving fails.
+-   Preserve unrelated record fields, image references and metadata.
+-   Emit the appropriate change signal.
+-   Legacy duplicate frame assignments should not be silently resolved
+    by selecting an arbitrary record.
+
+Automated tests were reported as passing at the time.
+
+### 6.4 Task 09.11 --- Physical Polaroid carrying
+
+Reported implementation:
+
+-   `photo_carry_controller.gd`
+-   `polaroid_photo.gd`
+-   `polaroid_photo.tscn`
+-   Player hierarchy changes.
+
+The player can hold a physical 3D representation of a photo. The
+controller stores the memory ID rather than duplicating the memory data.
+The visual uses the image stored by the existing memory system and fits
+the source image's aspect ratio.
+
+No reliable desktop visual inspection was recorded at implementation
+time.
+
+### 6.5 Task 09.12 --- Camera import workflow
+
+Reported implementation:
+
+-   `photo_camera.gd`
+-   `photo_camera.tscn`
+-   Camera placed on the living-room coffee table.
+-   Interacting with the camera opens the existing file picker.
+-   A valid image is imported through `SaveManager.create_memory`.
+-   The new memory starts unplaced and is carried by the player.
+-   Canceling the picker makes no import/copy.
+-   Invalid import is not carried.
+-   Import is blocked while already carrying a photo.
+-   Picker interaction gates movement/interactions and Esc closes it.
+
+The camera workflow was reported as passing automated checks. Mouse
+recapture was not verified through a desktop playthrough.
+
+### 6.6 Task 09.13 --- Prepared wall frames: placement and pickup
+
+Reported behavior:
+
+-   Carrying a photo + targeting an empty prepared frame + E assigns it.
+-   Carry is cleared only after successful save.
+-   Carrying a photo + targeting an occupied frame does not overwrite
+    the existing photo.
+-   Not carrying + targeting an occupied frame opens the viewer and
+    allows pickup.
+-   Pickup unassigns the old placement and carries the same memory ID.
+-   If carrying fails after unassignment, the code attempts to restore
+    the previous assignment.
+
+No memory duplication should occur during these operations.
+
+### 6.7 Task 09.15 --- Free physical photo placement
+
+The architecture was extended beyond fixed prepared slots.
+
+Reported implementation includes:
+
+-   Optional placement metadata on `MemoryRecord`.
+-   `SaveManager` support for surface-relative placement.
+-   `photo_placement_surface.gd`
+-   `free_placed_photo.gd`
+-   `free_placed_photo.tscn`
+-   Updates to `room_blockout.gd`, `interaction_controller.gd`,
+    `game.gd`, `photo_carry_controller.gd`, `polaroid_photo.gd`,
+    `memory_ui.gd` and `ui_manager.gd`.
+-   A placement preview while carrying.
+-   Valid/invalid placement state.
+-   Placement on supported wall surfaces.
+-   Pickup and repositioning.
+-   Stable surface IDs derived from room/wall/segment data.
+-   Persistence of placement data.
+-   Recovery behavior for missing/invalid saved surfaces: preserve the
+    memory/image and clear only the invalid placement.
+
+The intended data rule is one placement form per memory:
+
+-   Existing `frame_id` for prepared placement slots, or
+-   Optional free `placement` data for a surface-relative placement, or
+-   Neither when unplaced/carried.
+
+Do not store both placement forms for the same record.
+
+Tests reported as passing at the time included placement, pickup,
+reposition, reload persistence, invalid/overlap handling, missing
+surface recovery, rollback and preservation of metadata/image
+references. Some unrelated/headless checks failed and are recorded
+below.
+
+### 6.8 Task 09.16 --- Placement UX and Polaroid visual improvements
+
+The user identified four issues:
+
+1.  Not all walls accepted photos; the preview was not visible.
+2.  No crosshair, making the target unclear.
+3.  The photo looked like it was mounted on an oversized blank white A4
+    sheet.
+4.  The preview needed slow left/right rotation using Q/R.
+
+Copilot reported implementing:
+
+-   Explicitly registered wall-panel surfaces and selected solid wall
+    features such as window sills and wall headers.
+-   Openings and arbitrary unsupported geometry remain ineligible.
+-   Placement preview shown along the camera-centered interaction ray.
+-   Green/red validity indication.
+-   Crosshair using the same validity state, hidden while gameplay UI is
+    open.
+-   Polaroid backing dimensions adapted to source image aspect ratio,
+    with balanced margins and a wider lower margin.
+-   Minimum dimensions for extreme aspect ratios.
+-   Hold R to rotate clockwise and Q counterclockwise.
+-   Rotation around the target wall's local normal.
+-   Rotation persisted in placement metadata and retained on pickup.
+-   Legacy placement data without rotation defaults to zero.
+
+Copilot reported editor/import scan, game headless launch, photo
+placement test, camera import test, interaction system test and memory
+store test as passing. However:
+
+-   `house_environment_test` failed on an existing `PhotoCamera`
+    collider-without-visible-geometry assertion.
+-   `memory_ui_flow_test` failed on mouse-recapture assertions in
+    headless mode.
+-   No desktop playthrough or visual inspection was performed.
+-   The validation harness had issues with temporary copies and Godot
+    GUI-subsystem execution. Treat the automated report cautiously
+    rather than assuming every check was fully reliable.
+
+### 6.9 Known photo placement edge case --- frame behind a wall
+
+The user reported that a pre-existing photo frame behind a wall prevents
+new placement on both the front and back sides of that wall.
+
+Potential causes discussed:
+
+-   The existing frame's collision shape may be blocking the placement
+    overlap/raycast check.
+-   The placement system may be treating the frame as an obstacle rather
+    than ignoring the target wall's own photo-frame child.
+-   The surface target or normal may be incorrectly resolved around the
+    frame.
+
+This has not yet been diagnosed or fixed. It is explicitly carried
+forward as a known issue.
+
+Do not redesign the placement system to fix it. When addressed, inspect
+the exact collision/query filtering and target surface logic. The
+intended behavior is that an existing mounted photo should not make both
+sides of an otherwise valid wall unusable. At the same time, do not
+allow placement through solid walls or unrelated obstacles.
+
+### 6.10 Task 09.17 --- Ground-floor architecture
+
+The user launched Task 09.17 with this objective:
+
+-   Use `villa_layout.json` as the source of truth.
+-   Generate ground-floor rooms and walls from JSON.
+-   Generate floor surfaces and wall segments.
+-   Implement real door/window/glass openings.
+-   Generate collision geometry.
+-   Preserve existing living-room functionality and player navigation.
+-   Preserve photo placement architecture, stable IDs, saved memories
+    and image files.
+-   Do not implement upper floor, furniture, exterior, letters, Supabase
+    or UI redesign.
+
+Copilot inspected:
+
+-   `content/architecture/villa_layout.json`
+-   `scripts/house/villa_ground_floor.gd`
+-   `scenes/house/villa_ground_floor.tscn`
+-   `scenes/house/house.tscn`
+-   `tests/house_environment_test.gd`
+-   `README.md`
+-   `scripts/house/house_materials.gd`
+-   `scenes/main/game.tscn`
+-   `scripts/player/player_controller.gd`
+-   related test and layout sections.
+
+It also read a Copilot checkpoint:
+
+`009-building-villa-ground-floor.md`
+
+The transcript shows edits to the generator and scenes and a
+static/editor check reporting no problems. However, the available output
+does not contain a clean, complete final summary for Task 09.17.
+Therefore, consider the ground-floor implementation **reported as
+attempted/implemented, but not independently confirmed in this
+continuity record**. Confirm the current files and test results before
+extending the generator.
+
+### 6.11 Task 09.18 --- Upper floor, staircase and balcony
+
+The user then launched Task 09.18. Its objective:
+
+-   Generate all upper-floor rooms from the JSON.
+-   Respect the 3.0 m floor-to-floor height.
+-   Generate openings.
+-   Keep the stairwell void genuinely open.
+-   Add a walkable staircase about 1.2 m wide, rising about 3.0 m,
+    following the JSON notes.
+-   Add visible individual steps and appropriate collision.
+-   Connect both floors without gaps.
+-   Generate the balcony and connection.
+-   Add guardrails and balcony railings where needed.
+-   Preserve player controller, interaction system, photo IDs and saved
+    data.
+-   Avoid duplicate geometry and unrelated refactors.
+
+Copilot explicitly read the layout note and stated that it defined a
+straight 1.2 m-wide flight from plan X=14 to X=8.8, rising 3 m westward.
+
+The planned implementation approach stated in the transcript was:
+
+-   Extend the existing generator to emit floor 1.
+-   Preserve floor-0 surface IDs.
+-   Exclude the declared upper stairwell void from floor geometry.
+-   Add visible stair treads on a continuous walkable collision ramp.
+-   Add guardrails and balcony rails.
+
+The transcript then shows several edits and checks. It created a
+temporary validation copy and attempted editor/import and
+`house_environment_test` validation. The first run did not produce a
+readable expected log; a retry and log inspection followed. The pasted
+transcript ends before a complete final report.
+
+**Task 09.18 status, confirmed 3 December 2026 evening:** the upper
+floor, stairwell void, staircase, and balcony rails are present in
+`villa_ground_floor.gd`. `house_environment_test` initially failed its
+walk probe: the upper-hall floor covered the lower part of the flight,
+so a standing body hit the slab and could not climb. The generator now
+omits upper-floor slabs along the stair where headroom is under 2.05 m.
+The JSON void itself is unchanged. After that cut, the same headless
+probe walks up to about (8.74, 3.00) and back down to about (13.57, 0.30).
+`house_environment_test` then exited 0.
+
+### 6.12 Current project status summary
+
+  -----------------------------------------------------------------------
+  Area                                Status in this record
+  ----------------------------------- -----------------------------------
+  First-person playable foundation    Previously working; current build
+                                      should be confirmed
+
+  Memory import/storage               Implemented
+
+  Physical Polaroid carrying          Implemented; visual quality should
+                                      be checked by user during normal
+                                      play
+
+  Camera import                       Implemented
+
+  Prepared frame placement/pickup     Implemented
+
+  Free wall placement                 Implemented/reported
+
+  Preview, crosshair, Q/R rotation    Implemented/reported; desktop
+                                      visual check intentionally not
+                                      requested
+
+  Photo persistence                   Implemented/reported; test report
+                                      exists but should be treated
+                                      cautiously
+
+  Frame-behind-wall bug               Fixed 4 Dec (regression test)
+
+  Ground-floor villa generation       Task 09.17 attempted; final
+                                      validation report unavailable
+
+  Upper floor/staircase/balcony       Present; house_environment_test
+                                      walk probe passes (4 Dec)
+
+  Furniture                           Implemented; house_environment_test
+                                      checks every JSON id once at its
+                                      JSON position (4 Dec)
+
+  Gallery wall JSON integration       Implemented 4 Dec: 19 surfaces,
+                                      automated tests pass
+
+  Exterior, lighting, atmosphere      Implemented 4 Dec (09.21); tests +
+                                      Claude screenshots, user not yet
+
+  Letter system                       Local letters implemented;
+                                      mailbox + envelope re-placed in the
+                                      villa study (4 Dec)
+
+  Online shared memory                Deferred
+
+  Birthday ending                     Implemented; lantern re-placed on
+                                      the master-bedroom balcony (4 Dec)
+  -----------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+## 7. Remaining planned tasks
+
+The following task specifications were prepared by the user. Preserve
+their intent and order unless a repository inspection reveals
+dependencies or conflicts.
+
+### Task 09.19 --- Implement Villa Furniture and Interior Objects
+
+**Objective:** Implement all furniture entries defined in the
+`furniture` array of `villa_layout.json`.
+
+Do not replace the JSON furniture list with an independently invented
+arrangement.
+
+#### Requirements
+
+Every furniture item must:
+
+-   Use its existing stable ID.
+-   Use its specified floor and X/Y coordinates.
+-   Respect dimensions and height.
+-   Be recognizable as a low-poly object.
+-   Use suitable materials and colors.
+-   Avoid blocking doors, stairs and essential walking paths.
+
+Required categories include:
+
+-   Sofa, armchairs, rugs and coffee table.
+-   Sideboard and plants.
+-   Kitchen counter, refrigerator and island.
+-   Kitchen stools, dining table and chairs.
+-   Study desk, chair and bookshelf.
+-   Entrance shoe bench.
+-   Master bed, bedside tables and wardrobe.
+-   Other bedroom beds, desks and wardrobes.
+-   Balcony table and chairs.
+-   Bathtub, shower base, toilet and vanity.
+
+Do not represent every item as a plain rectangular box. Use reusable
+generation functions/scenes and primitive/procedural geometry with
+details such as legs, cushions, handles, shelves, tabletop thickness and
+fabric-like color variation.
+
+#### Visual direction
+
+-   Warm beige and cream.
+-   Soft brown wood.
+-   Muted pink.
+-   Warm orange.
+-   Desaturated green.
+-   Lived-in and comfortable rather than identical placeholder blocks.
+
+#### Technical constraints
+
+-   Data-driven furniture definitions.
+-   Collision only where appropriate.
+-   Do not obstruct movement unexpectedly.
+-   Preserve photo placement, camera interaction and memory systems.
+-   Avoid duplicate furniture on scene reload.
+-   Do not modify the source JSON unless a genuine schema problem
+    requires it.
+-   No letters, online functionality, new menus or unrelated gameplay
+    systems.
+-   No general-purpose furniture editor.
+
+#### Validation/reporting
+
+Run relevant automated headless checks and editor/import checks. Do not
+launch desktop visual tests or capture screenshots.
+
+Report:
+
+-   Number of furniture entries implemented.
+-   Reusable components created.
+-   Files changed.
+-   Automated check results.
+-   Remaining simplified geometry.
+
+**Dependency:** Confirm Task 09.17 and 09.18 geometry/navigation first.
+Furniture should not be placed into a floor that is missing or
+incorrectly generated.
+
+### Task 09.20 --- Integrate the 19 Villa Gallery Walls with the Photo Placement System
+
+**Objective:** Integrate all 19 gallery wall definitions in
+`villa_layout.json` with the existing photo placement architecture.
+
+The existing system already supports:
+
+-   Image import.
+-   Physical Polaroid carrying.
+-   Free wall placement.
+-   Placement preview and crosshair.
+-   Q/R rotation.
+-   Pickup and repositioning.
+-   Save/restore of placements.
+
+Do not rebuild this system.
+
+#### Requirements
+
+-   Load all gallery wall definitions from JSON.
+-   Register each as a valid `PhotoPlacementSurface`.
+-   Preserve exact stable IDs from JSON.
+-   Respect floor index, axis, fixed coordinate, from/to coordinates and
+    surface normal.
+-   Use the existing plan-to-Godot coordinate conversion.
+-   Respect usable vertical range of approximately 0.4--2.2 m above each
+    room floor.
+-   Ensure normals face the correct room side.
+-   Support preview, rotation, pickup and repositioning.
+-   Reject placement outside the gallery wall span.
+-   Keep existing free-placement surfaces working.
+
+#### Compatibility
+
+-   Do not rename placement IDs.
+-   Do not silently invalidate saved placements.
+-   Do not duplicate photo records.
+-   Do not change image references or metadata.
+-   Preserve rotation values.
+-   If an old surface no longer exists, preserve the memory and image
+    and use safe recovery behavior.
+
+#### Collision and known issue
+
+-   Gallery surfaces must not be blocked by their own wall colliders.
+-   Do not allow placement through solid walls or unrelated obstacles.
+-   Keep the known frame-behind-wall issue documented.
+-   Do not expand this task into an unrelated redesign of the placement
+    system.
+
+Do not redesign the Polaroid, memory UI, camera import workflow or save
+format unless strictly necessary.
+
+#### Validation/reporting
+
+Run photo-placement and persistence tests. Do not perform desktop visual
+testing, screenshots or a separate visual audit.
+
+Report:
+
+-   Number of gallery walls registered.
+-   Their stable IDs.
+-   Compatibility behavior.
+-   Automated test results.
+-   Remaining limitations.
+
+**Dependency:** Task 09.17 and 09.18 must establish the correct
+floor/wall geometry. Task 09.20 should register the gallery surfaces
+against that final geometry without changing their JSON identity.
+
+### Task 09.21 --- Implement Villa Exterior, Lighting and Atmosphere
+
+**Objective:** Complete the exterior and establish a coherent cozy
+visual atmosphere, using existing site data in `villa_layout.json`.
+
+#### Exterior elements
+
+-   Plot boundaries: 30 × 34 m.
+-   House position on plot.
+-   Terrace.
+-   Pool deck.
+-   Swimming pool.
+-   Driveway.
+-   Picnic pergola.
+-   Picnic table.
+-   Trees.
+-   Connecting outdoor path.
+
+Respect JSON positions and dimensions. Create a coherent outdoor
+environment rather than an empty plane with a few cubes.
+
+#### Requirements
+
+-   Outdoor ground/terrain surface.
+-   Terrace and pool deck with suitable materials.
+-   Recognizable low-poly swimming pool and water.
+-   Driveway and connecting path.
+-   Pergola and picnic area.
+-   Recognizable low-poly trees and outdoor plants.
+-   Appropriate collision and boundaries.
+-   Walkable connections between house, terrace and accessible outdoor
+    areas.
+-   Do not block doors, windows or important paths.
+
+#### Lighting and atmosphere
+
+Implement:
+
+-   Coherent directional sunlight.
+-   Warm sunset-like lighting.
+-   Soft ambient illumination.
+-   Balanced indoor/outdoor light.
+-   Warm point lights in important rooms.
+-   Functional warm lamps where appropriate.
+-   Subtle shadows.
+-   Consistent material palette.
+
+Use warm beige, cream, soft brown, muted pink, warm orange and
+desaturated green. Avoid excessive bloom, oversaturation, harsh lighting
+and unnecessary effects.
+
+#### Technical constraints
+
+-   Reusable lighting/environment components.
+-   Avoid hundreds of unnecessary light sources.
+-   Keep performance reasonable on Windows and macOS.
+-   Preserve interactions and saved data.
+-   Do not alter photo placement architecture.
+-   Modular, maintainable exterior geometry.
+-   No birthday ending, letter system, Supabase, multiplayer or new UI.
+-   No paid assets/dependencies.
+
+#### Validation/reporting
+
+Run relevant automated headless checks and editor/import checks. Do not
+launch desktop visual tests or capture screenshots.
+
+Report:
+
+-   Exterior elements implemented.
+-   Lighting/environment changes.
+-   Files changed.
+-   Automated check results.
+-   Remaining limitations.
+
+------------------------------------------------------------------------
+
+## 8. Features planned beyond Tasks 09.19--09.21
+
+These are part of the broader game vision but are not part of the three
+immediate architecture tasks.
+
+### 8.1 Immersive letter system
+
+**Status 4 Dec 2026: first version implemented** (see change log). Still
+open: handwritten font, paper texture, a date-locked "open on" condition.
+
+Letters should be physical objects in the house, not merely a generic
+menu.
+
+Intended interaction:
+
+-   Papers or stationery placed on a desk.
+-   Interact to write or edit a letter.
+-   Choose where it should physically appear: fridge, corkboard or
+    another special place.
+-   A visible title/label on the outside or header when pinned.
+-   Folded-paper presentation and an opening animation.
+-   Read the full contents.
+-   Preserve/edit letters as appropriate.
+
+"Open When" letter categories discussed:
+
+-   Open when you miss me.
+-   Open when you are sad.
+-   Open when you need a hug.
+-   Open when you cannot sleep.
+
+Do not implement this until the house and core photo loop are stable.
+
+### 8.2 Main menu and home flow
+
+**Status 4 Dec 2026: "My Homes" screen implemented** (see change log).
+Shared homes only open the local house; syncing is not built.
+
+Intended future flow:
+
+-   Main menu.
+-   "My Homes" or equivalent.
+-   Create a home.
+-   Join an existing home using an invitation code.
+-   Local/offline use must not require login.
+
+Do not make login a prerequisite for the birthday build.
+
+### 8.3 Online shared-memory architecture (future)
+
+Longer-term idea:
+
+-   Two separate accounts, one for each partner.
+-   Both users can add and edit memories/photos/letters.
+-   Supabase Auth.
+-   PostgreSQL.
+-   Supabase Storage.
+-   REST/API integration.
+-   Row Level Security (RLS).
+
+This is explicitly postponed. Do not add a cloud dependency to the
+local/offline birthday version. Never expose a Supabase `service_role`
+key in a client build.
+
+------------------------------------------------------------------------
+
+## 9. GitHub Copilot quota and working rules
+
+This is a critical project constraint.
+
+The user has GitHub Copilot Pro, with a limited monthly allowance. At
+the beginning of December 2026, the user had already consumed a
+substantial portion of the monthly quota. The quota ran out during Task
+09.18. The exact remaining balance and reset date should be checked in
+the user's account rather than assumed.
+
+### Non-negotiable rules
+
+1.  **Never ask Copilot to perform desktop visual tests.**
+2.  Never ask Copilot to capture screenshots.
+3.  Never spend Copilot quota on a separate visual audit.
+4.  Do not use Copilot for routine verification that can be performed by
+    the user opening the game normally or by reviewing existing output.
+5.  Do not ask Copilot to repeat a task merely because its final report
+    was interrupted.
+6.  Do not issue broad refactors or speculative fixes.
+7.  First diagnose the issue from available evidence.
+8.  Use Copilot only when actual code changes are required.
+9.  When a code change is necessary, prepare one focused, complete
+    prompt with explicit scope, compatibility constraints and automated
+    checks.
+10. Do not automatically suggest another Copilot task after every
+    response.
+
+### Preferred division of work
+
+**Assistant:**
+
+-   Maintain the project plan and continuity record.
+-   Analyze Copilot transcripts, errors, diffs and code the user shares.
+-   Identify the likely root cause before proposing code changes.
+-   Review architecture and data compatibility.
+-   Prepare efficient, narrowly scoped implementation prompts only when
+    needed.
+-   Help interpret automated test results.
+
+**User:**
+
+-   Run the game normally in Godot when a real play check is useful.
+-   Share screenshots or describe visible behavior when they choose to.
+-   Run a supplied command only when necessary and when it does not
+    consume Copilot quota.
+-   Decide when to spend remaining Copilot allowance.
+
+**Copilot:**
+
+-   Implement actual code changes.
+-   Run relevant automated headless tests and editor/import checks when
+    practical.
+-   Report files changed, behavior implemented, tests and limitations.
+-   Never perform desktop visual testing or screenshot capture.
+
+### Testing honesty
+
+Distinguish these states clearly:
+
+-   **Implemented:** code was changed.
+-   **Static/editor checked:** scripts/resources were checked for
+    parse/import issues.
+-   **Automated test passed:** a named automated test completed
+    successfully.
+-   **Headless launch passed:** the game or scene launched in headless
+    mode.
+-   **Desktop visually checked:** only if the user actually opened and
+    inspected it.
+
+Do not claim a visual result based on a headless test. Do not call a
+test passed if the process did not complete reliably or the exit
+status/log is missing.
+
+------------------------------------------------------------------------
+
+## 10. Immediate next steps
+
+The next session should not blindly start Task 09.19. Task 09.18 was
+interrupted, and its completion state is unknown.
+
+Recommended sequence:
+
+### Step 1 --- Establish the actual repository state
+
+Without spending Copilot quota:
+
+-   Open the project in Godot and confirm it imports.
+-   Check whether the project launches.
+-   Check whether the current house contains the expected upper-floor
+    scene/geometry.
+-   Review the current Git diff or changed files if available.
+-   Inspect the final portion of `scripts/house/villa_ground_floor.gd`
+    and the relevant house scene wiring.
+-   Inspect the current `house_environment_test` result/log if one
+    exists.
+
+Do not request a screenshot or desktop audit from Copilot. If the user
+independently chooses to share a screenshot, analyze it.
+
+### Step 2 --- Finish or repair Task 09.18 only if needed
+
+If the upper floor, stairwell void, staircase and balcony are not fully
+implemented, identify the exact missing pieces. Do not rerun the entire
+task if only a small section remains.
+
+If the implementation exists but validation is incomplete, use existing
+headless checks or a minimal direct command rather than another Copilot
+implementation task.
+
+### Step 3 --- Confirm architecture and navigation
+
+Before furniture:
+
+-   Confirm both floors exist.
+-   Confirm the stairwell void is open.
+-   Confirm the staircase connects the two floors.
+-   Confirm doors/openings are traversable.
+-   Confirm player collision does not trap the player.
+-   Confirm the existing living-room interaction systems still load.
+
+### Step 4 --- Task 09.19: furniture
+
+Only proceed after the floor geometry is stable. Furniture should use
+JSON IDs and coordinates and must not obstruct navigation.
+
+### Step 5 --- Task 09.20: gallery walls
+
+Register all 19 JSON gallery walls (G09 was removed in the revised layout) and preserve stable IDs and memory
+placement compatibility. This is also the right stage to revisit the
+known frame-behind-wall placement edge case if evidence shows the same
+collision filtering is involved. Keep the fix narrow.
+
+### Step 6 --- Task 09.21: exterior and atmosphere
+
+Complete the outdoor environment and lighting after the interior
+architecture/furniture are stable.
+
+### Step 7 --- Letters and birthday-specific content
+
+Only after the core house and photo loop are stable. Keep the scope
+realistic for the deadline.
+
+------------------------------------------------------------------------
+
+## 11. Known risks and things not to break
+
+### Photo and save-data risks
+
+-   Existing saved memory records and image files must remain intact.
+-   `frame_id` and optional free `placement` must not conflict.
+-   Surface IDs must remain stable or have an explicit compatibility
+    migration.
+-   Layout changes can invalidate surface-relative placement IDs.
+-   Missing placement surfaces must not delete memories or image files.
+-   Rotation values must survive load/save and pickup/reposition.
+-   Existing photos must not block both sides of a wall from accepting
+    new photos.
+
+### Architecture risks
+
+-   Do not generate duplicate walls or floors when extending the villa.
+-   Do not accidentally fill the upper stairwell void.
+-   Do not leave gaps between staircase and floor landings.
+-   Do not create a staircase that looks walkable but has unusable
+    collision, or vice versa.
+-   Do not allow furniture to block doorways, stairs or key paths.
+-   Do not create collision for decorative objects unless needed.
+-   Do not let gallery wall collision interfere with photo placement.
+
+### Performance risks
+
+-   Avoid excessive light sources.
+-   Avoid unnecessarily dense procedural geometry.
+-   Keep material and mesh generation reusable.
+-   Test Windows/macOS compatibility where feasible.
+
+### Scope risks
+
+-   Do not begin Supabase or multiplayer before the offline experience
+    works.
+-   Do not spend scarce Copilot quota on visual audits.
+-   Do not polish secondary systems while core navigation or photo
+    placement is broken.
+
+------------------------------------------------------------------------
+
+## 12. Useful project paths
+
+Paths observed in the development transcript:
+
+``` text
+content/
+  architecture/
+    villa_layout.json
+
+scripts/
+  house/
+    villa_ground_floor.gd
+    house_materials.gd
+  player/
+    player_controller.gd
+
+scenes/
+  house/
+    villa_ground_floor.tscn
+    house.tscn
+  main/
+    game.tscn
+  player/
+    player.tscn
+
+tests/
+  house_environment_test.gd
+  house_environment_test.tscn
+  interaction_system_test.gd
+```
+
+Photo-related paths observed in prior tasks include:
+
+``` text
+scripts/
+  ... memory / save manager ...
+  ... photo_camera.gd ...
+  ... photo_carry_controller.gd ...
+  ... photo_placement_surface.gd ...
+  ... free_placed_photo.gd ...
+  ... polaroid_photo.gd ...
+
+scenes/
+  ... photo_camera.tscn ...
+  ... free_placed_photo.tscn ...
+  ... polaroid_photo.tscn ...
+```
+
+The exact paths for every photo script should be confirmed from the
+current repository. Do not assume the examples above are a complete
+directory listing.
+
+------------------------------------------------------------------------
+
+## 13. Handover prompt for a future ChatGPT conversation
+
+Copy the following into a new conversation and attach this Markdown
+file:
+
+> We are continuing development of **Our Little Home**, a Godot 4.7.2
+> low-poly first-person memory-exploration game. Read the attached
+> project continuity document carefully and treat it as the project
+> history and design baseline.
+>
+> Be precise about what is confirmed versus what was only reported by
+> Copilot. Task 09.17 ground-floor architecture was attempted, but its
+> final report is missing. Task 09.18 upper floor/staircase/balcony was
+> interrupted when Copilot quota ran out, so its completion state is
+> unknown. Do not assume either task is fully complete.
+>
+> The next priority is to establish the actual repository state and
+> finish only the missing parts of Task 09.18 before moving to Task
+> 09.19 furniture, Task 09.20 integration of the 19 gallery walls, and
+> Task 09.21 exterior/lighting.
+>
+> **Critical Copilot constraint:** Never ask Copilot to perform desktop
+> visual testing, screenshot capture or a separate visual audit. The
+> user has limited Copilot quota. Use Copilot only for necessary code
+> changes, with focused and comprehensive prompts. Do not waste quota on
+> routine checks or repeat tasks.
+>
+> The physical photo system already supports import, carrying, free
+> placement, preview/crosshair, Q/R rotation, pickup/reposition and
+> persistence according to previous implementation reports. Preserve
+> SaveManager, MemoryRecord, image files, placement IDs and rotation
+> data. Never delete a memory because a placement is invalid.
+>
+> Known unresolved issue: an existing photo frame behind a wall prevents
+> placement on both sides of that wall. Diagnose narrowly; do not
+> redesign the placement system.
+>
+> The source of truth for villa spatial data is
+> `content/architecture/villa_layout.json`. Coordinate mapping: plan X
+> -\> Godot X, plan Y -\> Godot Z, Godot Y vertical; floor height 3.0 m;
+> wall height 2.7 m; exterior wall thickness 0.25 m; interior wall
+> thickness 0.15 m.
+>
+> First, ask for or inspect the smallest useful evidence needed to
+> determine the actual repository state. Do not ask the user to repeat
+> information already in the continuity document. Do not immediately
+> generate a new Copilot prompt before identifying what is actually
+> missing.
+
+------------------------------------------------------------------------
+
+## 14. Change log for this continuity document
+
+Update this document when a major task is completed or a key
+architectural decision changes. For each update, record:
+
+-   Date.
+-   Task ID.
+-   Files changed.
+-   What was implemented.
+-   Automated checks and exact outcomes.
+-   Whether the user verified the feature in a normal game session.
+-   Known issues or deferred work.
+-   Any migration or compatibility changes affecting saved data.
+
+Do not mark a feature "complete" solely because Copilot says it edited
+the relevant files. Record the evidence level.
+
+### 4 December 2026 --- repository state check + villa regression fix
+
+-   **Evidence:** all headless tests were run with Godot 4.7.2 console
+    build. Before the fix, `interaction_system_test`,
+    `letter_system_test` and `birthday_ending_test` failed.
+-   **Root cause 1 (real regression):** when the villa replaced the old
+    room scenes, `house.tscn` kept only the villa and living room. The
+    Library (letter mailbox + envelope) and Balcony (birthday lantern)
+    were no longer in the game at all.
+-   **Fix:** `scenes/house/house.tscn` now has `Study/LetterMailbox`
+    (wall-mounted on the study east wall, x 3.785, z 6.5, beside the
+    door), `Study/LetterEnvelope` (lying on the study desk) and
+    `Balcony/BirthdayEndingTrigger` (east end of the master-bedroom
+    balcony, x 5.2, y 3.0, z -1.2). These follow the PDF handover
+    decisions (letters in the study; finale on the master balcony). Old
+    `library.tscn`, `balcony.tscn`, `bedroom.tscn` remain unused on disk.
+-   **Root cause 2 (test fixture):** `interaction_system_test` placed the
+    player's feet at frame height, which put the camera above the 3.0 m
+    upper slab. The helper now places the camera at the requested point.
+-   **Tests changed:** `interaction_system_test.gd`,
+    `letter_system_test.gd`, `birthday_ending_test.gd` (new node paths
+    and villa coordinates only; no assertions removed).
+-   **Results after fix (exit codes):** house_environment 0,
+    interaction_system 0, memory_store 0, photo_placement 0,
+    camera_import 0, letter_system 0, birthday_ending 0,
+    birthday_scene_flow 0, release_settings 0, backend_foundation 0,
+    memory_ui_flow 1 (known headless mouse-recapture assertion, see
+    6.8).
+-   **Not desktop visually checked.** Envelope/mailbox/lantern placement
+    should be looked at during a normal play session.
+-   **Saved data:** no change to memory/letter formats or surface IDs.
+-   **(Resolved the same day: the root layout was adopted, see next
+    entry.) Open decision --- two layout files:** the project root contains a
+    newer `villa_layout.json` (from the PDF handover) that differs from
+    `content/architecture/villa_layout.json`, which the game uses. The
+    root file moves the staircase (bottom x 12.4, top x 7.2), shrinks the
+    WC to 1.6 x 1.6 m, widens the upper void to x 7.2--11.4, removes
+    `G09_hall_south` and changes some gallery ranges. The current content
+    file was kept; the stair already works with the headroom cut. Adopting
+    the root file would change floor-0/1 geometry and possibly surface
+    IDs, so it is a user decision.
+
+### 4 December 2026 --- switched to the revised (PDF) villa layout
+
+-   **Decision (user):** the root `villa_layout.json` from the PDF
+    handover is now the source of truth. It was copied to
+    `content/architecture/villa_layout.json`; the previous file is kept
+    at `docs/archive/villa_layout_pre_2026-12-04.json`.
+-   **Layout changes:** stair x 7.2--12.4 (bottom step x 12.4, top x
+    7.2, y 8.8--10); hall lobby x 12.4--14, y 7.6--10 leads to the bottom
+    step; WC 1.6 x 1.6 m (y 6--7.6); upper void x 7.2--11.4;
+    `G09_hall_south` removed, so there are now **19** gallery walls; some
+    gallery ranges changed.
+-   **Generator:** no stair code change was needed (it reads the `stair`
+    and `void` rooms). The headroom cut now falls entirely inside the new
+    void. **Added** `_build_stairwell_guardrails()` in
+    `villa_ground_floor.gd`: collision-backed rails on the void's north
+    edge (facing the upper hall) and east edge. Before this, a player
+    could fall from the upper hall into the stairwell (old layout too).
+-   **Tests:** `house_environment_test.gd` now reads stair/void/balcony
+    bounds from the JSON instead of hard-coded old coordinates, and
+    checks the new stairwell rail. Walk probe: up to (4.72, 3.00, 9.4),
+    down to (13.56, 0.00, 9.4).
+-   **Saved data:** all 83 photo-placement surface IDs are identical
+    before and after the switch (dumped and diffed headlessly). Photos
+    saved on the WC walls keep their surface ID but those walls are
+    shorter/moved, so such a photo may sit at a slightly different spot.
+-   **Results (exit codes):** house_environment 0, interaction_system 0,
+    memory_store 0, photo_placement 0, camera_import 0, letter_system 0,
+    birthday_ending 0, birthday_scene_flow 0, release_settings 0,
+    backend_foundation 0. memory_ui_flow not rerun (known headless
+    failure, unrelated).
+-   **Not desktop visually checked.**
+
+### 4 December 2026 --- house integrity fixes after user play check
+
+-   **User report (desktop play, screenshot):** stair OK, but walls and
+    "house integrity" wrong in the living room.
+-   **Causes found:** (1) `living_room.tscn` still generated the old
+    prototype furnishings (sofa, table, TV unit, lamp) on top of the JSON
+    villa furniture; (2) ground-floor walls stop at 2.7 m while the upper
+    slab is at 3.0 m, leaving a sky-visible gap; (3) no ceiling above the
+    upper floor; slab undersides showed the wood floor material.
+-   **Fixes:** `house.tscn` sets `generate_furnishings = false` on
+    LivingRoom; the PhotoCamera moved onto the JSON coffee table
+    (`living_room.tscn`). `villa_ground_floor.gd` adds
+    `_add_wall_header()` (separate ground-floor bodies from 2.7 m to 3.0
+    m, no photo surface, so surface IDs and saved local positions are
+    unchanged), `_add_ceiling_face()` (plaster underside on upper slabs)
+    and `_build_top_ceiling()` (flat ceiling at 5.7 m; pitched roof is
+    09.21). The 3 old prepared living-room frames remain on the west
+    wall.
+-   **Tests:** `camera_import_test.gd` fixture now stands the player on
+    the floor and waits one physics frame before the ray. All 10 tests
+    exit 0 (memory_ui_flow not rerun).
+-   **Visual check:** Claude captured six in-game screenshots (living,
+    hall/stair, study, upper hall, balcony) with a temporary windowed
+    capture scene (deleted afterwards). Living room shows no duplicate
+    furniture and no wall/ceiling gap; envelope sits on the desk; lantern
+    on the balcony; void guardrail visible. Lighting is still flat
+    (09.21). The user has not yet re-checked.
+
+### 4 December 2026 --- Task 09.20 gallery walls + frame-behind-wall fix
+
+-   **Implemented:** `villa_ground_floor.gd` `_build_gallery_walls()`
+    registers each `gallery_walls` entry as a `PhotoPlacementSurface`
+    whose `surface_id` is exactly the JSON id. 19 walls: G01_living_west,
+    G02_living_south_a, G03_living_south_b, G04_living_stub_n,
+    G05_living_stub_s, G06_kitchen_south, G07_study_west,
+    G08_study_north, G10_hall_west, U01_master_west, U02_girl_west,
+    U03_girl_east, U04_boy_west, U05_boy_east, U06_hall_west,
+    U07_hall_north_a, U08_hall_north_b, U09_hall_north_c,
+    U10_hall_north_d.
+-   **Geometry:** axis/fixed/from/to/normal from JSON with the existing
+    plan->Godot mapping; usable height 0.4--2.2 m above the floor; face
+    offset by the actual wall thickness; span ends trimmed where they run
+    into a crossing wall (e.g. G04, G05, G10, U10). Surfaces sit 0.016 m
+    in front of the wall face (generic surfaces: 0.012 m), so the ray
+    picks the gallery inside its span and the generic surface elsewhere.
+    Invalid/duplicate entries are skipped with a warning, not a crash.
+-   **Compatibility:** generic `villa.floorN.*` surfaces unchanged, so
+    existing placements keep working. New placements inside a gallery span
+    get the gallery id. No save-format change. Gallery surfaces have no
+    visible marking (same as generic wall surfaces).
+-   **Frame-behind-wall fix (6.9):** root cause confirmed. The
+    prepared-frame overlap check in `photo_placement_surface.gd` compared
+    only the surface-local x/y and ignored depth, so a frame on one face
+    blocked the other face. Now only frames within 0.12 m of the
+    surface plane count. The new regression test fails without the fix
+    and passes with it.
+-   **Tests added (`photo_placement_test.gd`):** all 19 ids registered
+    once; 0.4 m bottom / 1.8 m height; normals face into the villa; the
+    ray hits G01 before the wall surface; out-of-span rejection;
+    place-on-G07 + reload keeps id, position, rotation 0.2 and no frame
+    id; frame-behind-wall regression. `house_environment_test` allows
+    gallery ids.
+-   **Results (exit codes):** house_environment 0, interaction_system 0,
+    memory_store 0, photo_placement 0, camera_import 0, letter_system 0,
+    birthday_ending 0, birthday_scene_flow 0, release_settings 0,
+    backend_foundation 0, memory_ui_flow 1 (known, 6.8).
+-   **Not done in 09.20:** automatic collage layout / folder auto-loading
+    from the PDF (section 5). The three old living-room prepared frames
+    still hang on G01 and block gallery placement around them.
+-   **Not desktop visually checked** for placing on a gallery wall.
+
+### 4 December 2026 --- seam fix + Task 09.21 exterior, roof, lighting
+
+-   **User report:** striped z-fighting at wall junctions/thresholds
+    upstairs and at the balcony entrance. **Cause:** the ground-floor
+    wall headers added earlier ended exactly at 3.0 m, flush with the
+    upper floor's top face, visible in upper door/glass openings.
+    **Fix:** headers stop 1 cm lower (`HEADER_TOP_GAP`). Verified in a
+    captured screenshot of an upper doorway and the balcony threshold.
+-   **New `scripts/house/villa_exterior.gd`** (node `House/VillaExterior`,
+    reads `site` from the layout JSON, world = plot - house origin):
+    grass ground with a pool cut-out, visual surrounding land, stone
+    terrace, pool deck, 1.3 m pool basin with transparent water, coping
+    and invisible barrier (cannot fall in), two loungers, driveway to the
+    front door, stepping-stone path, 6 x 6 m pergola with deck, slats,
+    picnic table, two benches, three paper lanterns + one warm light, the
+    6 JSON trees (trunk collision, low-poly canopy), hedges on the plot
+    edges with the driveway left open, invisible plot boundary, and a
+    gable roof (ridge east-west, 2.1 m rise, 0.45 m overhang).
+-   **New `scripts/house/villa_lighting.gd`** (node `House/VillaLighting`):
+    one pendant lamp (emissive shade + shadowless OmniLight3D) per lived-in
+    room from the JSON (stair, void and balcony skipped).
+-   **Environment:** `game.tscn` uses a warm procedural sunset sky,
+    filmic tonemap, light glow and +5% saturation; ambient lowered to 0.5.
+    The sun (`house.tscn`) is low, warm and comes from the north-west so it
+    shines through the north glass doors. New palette keys in
+    `house_materials.gd` (grass, stone, paving, pool_tile, pool_water,
+    roof, hedge, bark, foliage, foliage_light, lamp_glow).
+-   **Renderer note:** the project uses `gl_compatibility`; SSAO/SDFGI
+    are not available there, so the atmosphere relies on sky, sun,
+    tonemap, glow and lamps. Switching renderer was not done.
+-   **Tests:** `house_environment_test` now checks tree count, roof, lamp
+    budget (6--14, no shadows), terrace walkable at floor level and that
+    a body walking at the pool stays on the deck. All 10 tests exit 0.
+-   **Visual:** Claude captured screenshots (living room, master bedroom
+    to balcony, terrace/pool, pergola, front door, elevated exterior).
+    The user has not yet checked in play.
+-   **Not done:** baked lighting, string lights, curtains/clutter,
+    window glass panes, textures (all flat colours), audio.
+
+**Current handover point:** Tasks 09.17--09.21 are implemented and
+covered by passing headless tests. The user will next describe their own
+vision; continue from that rather than from the old task list.
+
+### 4 December 2026 --- user feedback batch (pool, photos, letters, menu)
+
+Done autonomously while the user was away; the user has not yet checked
+these in play.
+
+-   **Pool exit:** the invisible barrier is gone; pool walls have
+    collision and a 5-tread stone staircase with metal handrails sits at
+    the east end. The treads are visual; a hidden 2 m ramp underneath
+    (`PoolStepRamp`) is what the player walks on, because the controller
+    cannot climb vertical steps. Test: a body walking +x from the pool
+    floor ends above the deck.
+-   **Fullscreen:** `window/size/mode=3` in `project.godot`; F11 toggles
+    fullscreen/windowed (`AppManager.toggle_fullscreen`).
+-   **Photo picker:** the camera uses the native OS file dialog when the
+    platform supports it, starting in the Pictures folder.
+-   **Photo viewer:** redesigned like an "inspect item" screen: the photo
+    as a cream polaroid card in the middle (intro tilt/scale animation,
+    Q/R rotate it), title in ink under the photo, description below,
+    key hints in the bottom-right corner (F pick up, M memories, E close).
+-   **Gallery walls:** every gallery wall has a slightly lighter backing
+    panel (`gallery_wall` material). G01 (living west), U01 (master west)
+    and U02 (girl west) also get scalloped string lights with paper
+    lanterns and one warm OmniLight (counted in the lamp budget, 13/14).
+-   **Letters (new design):**
+    -   The study desk has a stack of writing paper with a pen
+        (`House/Study/LetterMailbox`, class `LetterMailbox` kept for
+        compatibility). Interact = "Write a letter" -> **Writing Desk**
+        screen: letter list on the left, a sheet of paper on the right
+        (title, open-when category, from/to, body) and "Where should it
+        wait?": desk drawer / fridge / study corkboard.
+    -   `LetterBoard` (`scripts/interaction/letter_board.gd`) on the study
+        east wall (`House/Study/LetterCorkboard`, cork board with frame,
+        2x3) and on the fridge door (`House/Kitchen/FridgeLetters`,
+        magnets, 2x3). Each pinned letter (`PinnedLetter`) is a folded
+        paper with its open-when label and title written on the front,
+        a wax seal while unread, and a pin or magnet.
+    -   Interacting with a pinned letter opens the viewer: the letter
+        appears folded in half and unfolds (`shaders/letter_fold.gdshader`
+        on a SubViewportContainer), then reads like paper. F = edit,
+        E = close. Opening marks it read (seal disappears).
+    -   Data: `pin_spot`/`pin_slot` added to letter records, backwards
+        compatible (see `docs/letter_data_format.md`). New API
+        `SaveManager.set_letter_pin`, `get_letters_pinned_at`.
+    -   The fridge door now faces west (into the kitchen) instead of the
+        wall. The old wall mailbox is gone; the envelope is now a small
+        flat envelope on the desk.
+-   **Main menu:** "Play" became **My Homes**: a card for the home on
+    this device (Enter, no login), and shared homes: an explanatory note
+    when the online service is not configured (current build), a Sign in
+    card when signed out, or create/join forms / the shared home card
+    when signed in. Shared homes still open the local house; there is no
+    sync. New `scripts/ui/homes_panel.gd`, test `homes_menu_test`.
+-   **Tests:** 12 headless tests; 11 exit 0. `memory_ui_flow_test` still
+    fails only on the known headless mouse-recapture checks (6.8).
+    `letter_system_test` now also covers pinning, capacity, the unfold
+    animation and pin persistence.
+-   **Noticed in data:** the local letter store contains leftover test
+    letters such as "Editor-created note" from earlier test runs. They
+    were not deleted; the user can remove them in the Writing Desk.
+
+### 4 December 2026 --- ideas batch (photo strings, textures, sealed letter, audio, menu)
+
+Chosen by the user from the idea list; done in one autonomous run. The
+user has not yet checked these in play.
+
+-   **Photo strings:** `PhotoStringSurface` (extends
+    `PhotoPlacementSurface`) draws sagging twine rows with nails; a photo
+    placed there snaps its top edge to the nearest string, tilt is
+    clamped to ±0.12 rad and a wooden clothespin is added. Placement data
+    is the same as a normal gallery wall. Two new gallery entries with
+    `"style": "strings"`: `S01_master_bed` (upper floor) and
+    `S02_hall_north` (ground-floor hall), 2 rows each. Both copies of
+    `villa_layout.json` are kept identical.
+-   **Polaroids smaller:** max image 0.24 x 0.23 m, thinner card;
+    `tests/photo_placement_test.gd` bounds use the constants.
+-   **Old 3 living-room frames removed** from `living_room.tscn`. Tests
+    that exercised prepared frames re-add them at runtime via
+    `tests/test_frame_fixture.gd`; prepared-frame data in saves stays
+    supported. No user memory used `living_frame_*`.
+-   **Textures:** CC0 ambientCG 1K sets in `assets/textures/` (credits in
+    `assets/CREDITS.md`), applied centrally in `house_materials.gd`
+    (`TEXTURED`, world triplanar, metres per tile). Missing files only
+    warn and keep the flat colour.
+-   **Glass:** panes with collision in every window and over the fixed
+    55% of glass doors (`villa_glass` group); wall segment indices, and so
+    wall surface IDs, are unchanged.
+-   **Letters:** Caveat handwriting font (OFL) for title and body, paper
+    texture behind the viewer and editor. New boards: hallway by the
+    front door ("Before you go...") and master bedroom ("Goodnight
+    notes"), 6 slots each. Birthday letters are sealed until
+    2026-12-16 (category `unlock_date`; see
+    `docs/letter_data_format.md`).
+-   **Audio:** `ProceduralAudio` synthesises a 38 s F-major music-box
+    loop (built on a worker thread, cached as
+    `user://cache/music_box_v1.wav`) plus footstep, paper, photo-place and
+    chime sounds. Kenney's free packs could not be downloaded from this
+    environment, so everything is generated. The music has not been
+    listened to by a person yet.
+-   **Main menu backdrop:** `MenuBackdrop` renders the house in its own
+    world behind a dark wash, slowly orbiting; the menu panel sits on the
+    left. The environment was extracted to
+    `scenes/main/world_environment.tres` so the game and the menu share it.
+-   **Roof shadow acne fix:** the visible roof no longer casts shadows; a
+    shadow-only copy 0.15 m lower (`RoofShadow`) does.
+-   **Tests:** 12 headless tests; 11 exit 0. `memory_ui_flow_test` fails
+    only on the known headless mouse-recapture checks (6.8). Screenshots
+    checked: menu backdrop, sealed letter, hallway and bedroom boards.
+
+### 4 December 2026 --- play-test fixes (doors, gallery paint, room cameras, photo edit)
+
+From the user's first play of the ideas batch.
+
+-   **Front door was blocked** by `shoe_bench` (x 5.0-6.0 in front of
+    the 5.5-6.5 door). Moved against the hall west wall (x 4.1-4.5,
+    y 8.4-9.4).
+-   **Master bedroom door:** the `S01_master_bed` photo strings ran
+    across the 6.0-6.9 door (strings visibly crossed the opening). Now
+    2.4-5.85.
+-   **New regression test** (`house_environment_test`): a player-sized
+    capsule must fit in and on both sides of every door, and no gallery
+    or string wall may overlap a door opening on its wall. Verified it
+    fails on the old layout.
+-   **Gallery backing panels removed:** walls no longer have lighter
+    patches; photos can go on any wall anyway. String lights stay.
+-   **Photo camera in every lived-in room:** `House/PhotoCameras/*`
+    (kitchen dining table, study desk, hall shoe bench, master
+    nightstand, both children's desks, upper hall console, balcony
+    table) plus the existing living-room camera, lowered 3 cm so it rests
+    on the coffee table. New furniture `hall_console` (upper hall west
+    wall). Bathrooms/WC have none. Test: each room has a camera resting
+    on furniture.
+-   **Edit a photo from the wall:** the photo viewer has "T Edit": title
+    and description editable in place, Save/Cancel, Esc cancels; empty
+    title refused. Placement is unchanged. Covered in
+    `photo_placement_test`.
+-   **Tests:** 12 headless; 11 exit 0; `memory_ui_flow_test` only the
+    known mouse-recapture checks.
+
+### 4 December 2026 --- KayKit furniture models
+
+User asked for better free assets instead of box furniture.
+
+-   Kenney's site only serves downloads through JavaScript, so the pack
+    used is **KayKit Furniture Bits 1.0** (Kay Lousberg, CC0), fetched
+    from its official GitHub repository into
+    `assets/models/kaykit_furniture/` (glTF + one shared palette
+    texture, about 1 MB). Credited in `assets/CREDITS.md`.
+-   `VillaFurniture.MODEL_FOR_ID` maps layout ids to models; each model
+    is fitted per axis to its JSON footprint and height and turned so
+    its back matches `_back_direction()`. Chairs are 0.9 m tall (the
+    layout height is the seat). Collision boxes are unchanged. A missing
+    model warns and falls back to the procedural shape.
+-   Still procedural: kitchen counters/island, fridge, wardrobes,
+    bookshelf, bathroom pieces (no matching models in the pack).
+-   Test: mapped pieces must have a `Model` child. Screenshots checked
+    for living room, dining, study, master and children's rooms.
+
+### 4 December 2026 --- bigger house, kitchen, children's rooms, prompt box
+
+User play-test feedback with 7 images.
+
+-   **House ×1.25:** `tools/scale_villa_layout.py` scaled walls, rooms,
+    openings (centres scaled, widths kept), gallery walls and site in
+    both layout copies. Plan is now 17.5 × 12.5 m. Furniture keeps its
+    size; an edge touching a wall keeps its gap. Hand-placed scene nodes
+    (letters, cameras, gift, player spawn, menu orbit) moved to match.
+    Tests now derive plan size and stair width from the layout.
+-   **Fixes:** fridge no longer enters the wall; dining chairs are 0.85 m
+    from the wall so the player can pass; driveway centred on the front
+    door (plot x 12.5–18.5).
+-   **Photo strings:** a photo snaps to a string only inside a band from
+    just above the string down to 1.2 photo heights below it; anywhere
+    else on that wall is free placement without clothespins. Overlap
+    rejection still applies to both kinds.
+-   **Sun loungers:** rebuilt as slatted wooden loungers with legs, seat
+    and back cushions and an angled backrest; side table and parasol
+    between them.
+-   **Birthday gift:** the yellow lantern was replaced by a pink wrapped
+    box with gold ribbon, bow and tag, on the balcony at (6.6, 3, -1.5),
+    clear of the chairs and inside the railing. Prompt "Open your
+    birthday gift".
+-   **Interaction prompt:** bottom-right box with a key-cap badge.
+-   **Kitchen:** east counter is now a full kitchen run: oven, 4-burner
+    hob, sink and tap, splashback, hood, wall cabinets, kettle, board,
+    canisters, herbs. Island has a fruit bowl and placemats.
+-   **Children's rooms:** girl room pink walls, bed with pink duvet and
+    teddy, vanity desk with bulb mirror, armchair, floor lamp, floating
+    shelves, rug, plant. Boy room grey-blue walls, navy duvet, desk with
+    laptop and lamp, cube shelf, bean bag, ball, rug, plant. Room paint
+    is clipped to each room's own wall stretch.
+-   **Tests:** 12 headless; 11 exit 0; `memory_ui_flow_test` only the
+    known mouse-recapture checks. Screenshots checked for kitchen, both
+    children's rooms, driveway, loungers, gift and prompt.
+
+### 4 December 2026 --- neighbourhood around the plot
+
+User: the empty ground outside the garden looked bad; asked for a town
+or anything beyond the plot.
+
+-   New `scripts/house/villa_neighbourhood.gd`, built by
+    `VillaExterior` after the roof. Visual only (no collision; the plot's
+    invisible walls still keep the player in the garden). Fixed seed, so
+    the layout is the same every run.
+-   Street grid: 4 east-west and 4 north-south roads (asphalt, dashed
+    centre line, sidewalks), the main street in front of the driveway.
+    Street lamps every 32 m, 7 parked cars on the main street.
+-   126 neighbour houses on 22 m lots: 1–2 floors, gable roofs in three
+    colours or flat modern roofs, windows (some lit), door with canopy,
+    optional garage, chimney, path/driveway, hedge or white fence,
+    garden trees (round or conifer).
+-   Park behind the garden: pond with stone rim, path loop, 4 benches,
+    about 34 trees, bushes.
+-   Horizon: 22 apartment towers to the north, two rings of hills.
+    Depth fog (70–1100 m, sky unaffected) in `world_environment.tres`.
+-   All parts are scaled unit meshes batched into about 70 MultiMesh
+    nodes. Measured 144 fps (vsync cap) at 1280×720 in every view;
+    scene load about 1.2 s.
+-   **Bug fixed:** the 400 m surrounding land plane lay over the whole
+    plot, so the pool basin showed green ground instead of water. The
+    land is now four strips around the plot. Test: no land strip covers
+    the plot; the neighbourhood has houses, only MultiMesh children and
+    no collision.
+-   **Tests:** 12 headless; 11 exit 0; `memory_ui_flow_test` only the
+    known mouse-recapture checks. Screenshots checked: aerial, street,
+    balcony (park), garden, main menu.
+
+### 4 December 2026 --- furnishing, bathrooms, artworks, fixes
+
+User feedback batch (5 screenshots): tiny laptop, boy-room rug looked
+like a ball, drawers facing the wrong way, wardrobes were plain boxes,
+girl shelf inside the string lights, empty master bedroom, empty ensuite
+and WC, empty hallways, house covered only by photos, oven overlapping a
+cabinet. Also asked for a file of post-release ideas.
+
+-   **Future ideas file:** `Our_Little_Home_Future_Ideas.md` (aquarium
+    with fish, a pet, general release notes). Not scheduled.
+-   **Facing:** cabinet-type pieces (nightstand, cabinet, wardrobe,
+    bookshelf, toilet, vanity, media, console, bathtub) now face away
+    from the nearest room wall automatically (`_WALL_KINDS`,
+    `_nearest_wall_direction` in `villa_furniture.gd`). Fixes drawers on
+    the narrow side.
+-   **Procedural pieces** (`_oriented()` holder, back = -Z): wardrobes
+    (plinth, doors, handles; girl white/pink, boy charcoal, master dark
+    wood with a mirror door), bookshelf, TV media unit, hall console,
+    bench, vanity (one or two basins, mirror, sconces), bathtub, shower
+    with glass panels, toilet with paper roll, table lamps, vases.
+-   **Bathrooms:** ensuite and WC get tiled floors and walls
+    (`bath_floor`/`bath_wall`, Tiles141). Ensuite: double vanity, tub,
+    shower, bath mat, towel stand, laundry basket, plant. WC: toilet and
+    small vanity.
+-   **Master bedroom:** desk with chair and lamp, dresser, reading
+    armchair with floor lamp on a corner rug, bench at the bed foot,
+    bigger rug, plant.
+-   **Hallways:** ground hall runners (terracotta), coat stand, console,
+    plant; upper hall runner (sage), reading corner (armchair, side
+    table, floor lamp), plant.
+-   **Living room rearranged:** sofa faces the west wall, wall-mounted TV
+    over a media unit, coffee table and armchairs moved, floor lamp. The
+    living-room photo camera moved to the new coffee table; player spawn
+    moved to (5, 0.15, 6.4).
+-   **Children's rooms:** bigger laptop with a lit screen; the boy rug is
+    a flat charcoal procedural rug (bean bag removed); girl shelf lowered
+    to 0.85 m below the lanterns. Boy-room camera moved onto the shelf.
+-   **Kitchen:** hob snapped to a cabinet bay, so the oven no longer
+    overlaps a door; tiled splashback.
+-   **Artworks:** new `scripts/house/villa_artworks.gd` builds the
+    layout's `artworks` list (20 pieces): living TV + 2 paintings,
+    3 gold-framed master paintings, hall quote print ("Home is wherever
+    I'm with you", 16.12), skyline, mirror, 3 upper-hall prints, 4 girl
+    posters, 4 boy posters. Each has a thin box on layer 3 so photos
+    can't be placed over it; the player never collides. Images are
+    original, drawn by `tools/generate_art.gd` (run windowed once) into
+    `assets/art/*.png`.
+-   **Tests:** `house_environment_test` checks every artwork (built once,
+    PNG exists, blocks placement, no player collision, no overlap) and
+    furniture fronts (console, sideboard, TV unit, nightstands, toilet,
+    wardrobe) plus oven-vs-door overlap; a deliberate wrong expectation
+    made it fail. 12 headless tests, 11 exit 0; `memory_ui_flow_test`
+    only the known mouse-recapture checks. Screenshots checked for every
+    changed room.
+-   **Known limits:** the art is simple and flat; plants reuse the
+    cactus model; tiles are one beige set.
+
+### 4 December 2026 --- shared-home sync design
+
+User asked to move to the backend and chose sync design first (before
+live-testing the existing auth foundation).
+
+-   New `docs/sync_design.md`: local-first sync for photos, memories and
+    letters in a shared home. Status: designed, not implemented. The
+    birthday build stays offline.
+-   Key decisions: one local store per home (`user://homes/<uuid>/`), the
+    device home is never uploaded automatically; server tables
+    `home_memories`, `home_letters`, `home_letter_reads` with a global
+    revision sequence and tombstones; writes only through RPCs with a
+    base revision; private Storage bucket `home-media` keyed by home;
+    outbox + push/pull `SyncManager`; per-field-group merge, losing local
+    versions kept in `conflicts/`, edit beats delete.
+-   Open questions for the owner (recommended defaults in the doc):
+    copying the device home into a shared home, author-only letter
+    edits, server-side hiding of sealed letter bodies, orphan media
+    cleanup in v1.
+-   Phases 0--1 (local Supabase tests, per-home stores) are safe before
+    16 December; schema and sync engine after it.

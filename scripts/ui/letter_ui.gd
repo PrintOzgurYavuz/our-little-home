@@ -1,0 +1,801 @@
+extends CanvasLayer
+class_name LetterUI
+
+## Two screens:
+## - The writing desk: list of letters on the left, a sheet of paper on the
+##   right to write or edit a letter and choose where it is pinned.
+## - The letter viewer: a folded letter that unfolds and is read.
+
+signal closed
+
+const DESK_COLOR: Color = Color(0.25, 0.17, 0.12, 0.98)
+const DESK_DARK_COLOR: Color = Color(0.17, 0.11, 0.08, 0.95)
+const PAPER_COLOR: Color = Color(0.97, 0.93, 0.84, 1.0)
+const PAPER_BACK_COLOR: Color = Color(0.88, 0.82, 0.70, 1.0)
+const INK_COLOR: Color = Color(0.20, 0.16, 0.12, 1.0)
+const INK_MUTED_COLOR: Color = Color(0.48, 0.40, 0.31, 1.0)
+const LIGHT_TEXT_COLOR: Color = Color(0.95, 0.90, 0.80, 1.0)
+const MUTED_COLOR: Color = Color(0.78, 0.68, 0.52, 1.0)
+const VIEWER_PAPER_SIZE: Vector2 = Vector2(600, 580)
+const FOLD_SHADER = preload("res://shaders/letter_fold.gdshader")
+const HANDWRITING_FONT = preload("res://assets/fonts/Caveat.ttf")
+const PAPER_TEXTURE = preload("res://assets/textures/Paper001/color.jpg")
+const PIN_CHOICES: Array[Array] = [
+	["", "Keep it in the desk drawer"],
+	["fridge", "Pin it to the fridge"],
+	["corkboard", "Pin it to the study corkboard"],
+	["hallway", "Pin it by the front door"],
+	["bedroom", "Pin it in the bedroom"],
+]
+
+var is_open: bool = false
+var is_viewer_open: bool = false
+var opened_from_pause_menu: bool = false
+var _selected_id: String = ""
+var _pending_delete_id: String = ""
+var _return_to_mailbox: bool = false
+var _previewing_editor: bool = false
+
+var _backdrop: ColorRect
+var _mailbox_panel: PanelContainer
+var _viewer_panel: Control
+var _letter_list: VBoxContainer
+var _status_label: Label
+var _title_edit: LineEdit
+var _body_edit: TextEdit
+var _sender_edit: LineEdit
+var _recipient_edit: LineEdit
+var _category_option: OptionButton
+var _pin_option: OptionButton
+var _viewer_paper: SubViewportContainer
+var _fold_material: ShaderMaterial
+var _viewer_title: Label
+var _viewer_category: Label
+var _viewer_sender: Label
+var _viewer_body: Label
+var _viewer_scroll: ScrollContainer
+var _viewer_edit_button: Button
+var _viewer_back_button: Button
+var _viewer_close_button: Button
+var _viewer_tween: Tween
+var _lock_label: Label
+## True while a sealed (not yet openable) letter is shown.
+var is_locked_view: bool = false
+var _delete_dialog: ConfirmationDialog
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_build_interface()
+	SaveManager.letters_changed.connect(_refresh_mailbox)
+	hide()
+
+
+func _exit_tree() -> void:
+	if SaveManager.letters_changed.is_connected(_refresh_mailbox):
+		SaveManager.letters_changed.disconnect(_refresh_mailbox)
+
+
+func open_mailbox() -> void:
+	is_open = true
+	is_viewer_open = false
+	opened_from_pause_menu = AppManager.is_paused
+	_previewing_editor = false
+	_selected_id = ""
+	_status_label.text = ""
+	_reset_editor()
+	_show_screen(_mailbox_panel)
+	_refresh_mailbox()
+	AudioManager.play_effect(ProceduralAudio.paper(), AudioManager.SFX_BUS, "paper", 0.2, 1.1, -4.0)
+
+
+func open_letter_viewer(letter_id: String, from_mailbox: bool = false) -> void:
+	var result: Dictionary = {}
+	var letter: LetterRecord = SaveManager.get_letter(letter_id)
+	if letter == null:
+		push_error("The selected letter is no longer available.")
+		return
+	if SaveManager.is_letter_locked(letter):
+		_show_locked_letter(letter, from_mailbox)
+		return
+	if not letter.opened:
+		# First time this letter is read: a small chime as the seal breaks.
+		AudioManager.play_effect(ProceduralAudio.chime(), AudioManager.SFX_BUS, "chime", 0.5, 1.0, -8.0)
+	result = SaveManager.mark_letter_opened(letter_id)
+	if result.has("error"):
+		push_error(str(result["error"]))
+		return
+	_return_to_mailbox = from_mailbox
+	_previewing_editor = false
+	_select_letter(letter.id)
+	_show_letter(letter.title, letter.body, _category_label(letter.category_id), letter.sender_label, letter.recipient_label)
+	_viewer_edit_button.text = "F   Edit"
+	_viewer_back_button.text = "Back to the desk"
+	_viewer_back_button.visible = from_mailbox
+	_lock_label.hide()
+	is_locked_view = false
+	_show_screen(_viewer_panel)
+	is_open = true
+	is_viewer_open = true
+	_play_unfold()
+
+
+## A sealed letter stays folded and says when it may be opened.
+func _show_locked_letter(letter: LetterRecord, from_mailbox: bool) -> void:
+	_return_to_mailbox = from_mailbox
+	_previewing_editor = false
+	_selected_id = letter.id
+	_show_letter(letter.title, "", _category_label(letter.category_id), letter.sender_label, letter.recipient_label)
+	var days: int = SaveManager.days_until_letter_unlocks(letter)
+	var unlock: Dictionary = Time.get_datetime_dict_from_datetime_string(SaveManager.get_letter_unlock_date(letter), false)
+	var month_names: PackedStringArray = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+	var date_text: String = "%d %s" % [int(unlock.get("day", 1)), month_names[clampi(int(unlock.get("month", 1)) - 1, 0, 11)]]
+	_lock_label.text = "%s\nSealed until %s  ·  %s" % [letter.title, date_text, "tomorrow!" if days == 1 else "%d days to go" % days]
+	_lock_label.show()
+	_viewer_edit_button.text = "F   Edit"
+	_viewer_back_button.text = "Back to the desk"
+	_viewer_back_button.visible = from_mailbox
+	is_locked_view = true
+	_show_screen(_viewer_panel)
+	is_open = true
+	is_viewer_open = true
+	if _viewer_tween != null:
+		_viewer_tween.kill()
+	_fold_material.set_shader_parameter("fold", 1.0)
+	_viewer_paper.pivot_offset = VIEWER_PAPER_SIZE * 0.5
+	_viewer_paper.scale = Vector2(0.9, 0.9)
+	_viewer_paper.rotation_degrees = -4.0
+	_viewer_tween = create_tween()
+	_viewer_tween.tween_property(_viewer_paper, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func close_ui() -> void:
+	if not is_open:
+		return
+	is_open = false
+	is_viewer_open = false
+	opened_from_pause_menu = false
+	if _viewer_tween != null:
+		_viewer_tween.kill()
+	hide()
+	closed.emit()
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not is_viewer_open or not event is InputEventKey:
+		return
+	var key: InputEventKey = event as InputEventKey
+	if not key.pressed or key.echo:
+		return
+	if key.physical_keycode == KEY_F:
+		_edit_viewed_letter()
+		get_viewport().set_input_as_handled()
+
+
+# --- Building ---------------------------------------------------------------
+
+func _build_interface() -> void:
+	_backdrop = ColorRect.new()
+	_backdrop.color = Color(0.03, 0.02, 0.02, 0.78)
+	_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_backdrop)
+	_build_desk()
+	_build_viewer()
+
+	_delete_dialog = ConfirmationDialog.new()
+	_delete_dialog.title = "Delete this letter?"
+	_delete_dialog.dialog_text = "This letter will be removed from this device."
+	_delete_dialog.confirmed.connect(_confirm_delete)
+	add_child(_delete_dialog)
+
+	_mailbox_panel.hide()
+	_viewer_panel.hide()
+	_backdrop.hide()
+	_populate_categories()
+
+
+func _build_desk() -> void:
+	_mailbox_panel = _make_panel("LetterMailbox", Vector2(1120, 650), DESK_COLOR)
+	var contents: VBoxContainer = _make_column(_mailbox_panel, 12)
+	var heading: Label = _make_label("The Writing Desk", 28, LIGHT_TEXT_COLOR)
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	contents.add_child(heading)
+	var subheading: Label = _make_label("Write a letter, keep it in the drawer, or pin it somewhere they will find it.", 14, MUTED_COLOR)
+	subheading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	contents.add_child(subheading)
+
+	var body_row: HBoxContainer = HBoxContainer.new()
+	body_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body_row.add_theme_constant_override("separation", 18)
+	contents.add_child(body_row)
+
+	var list_panel: PanelContainer = PanelContainer.new()
+	list_panel.custom_minimum_size.x = 320
+	list_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	list_panel.add_theme_stylebox_override("panel", _panel_style(DESK_DARK_COLOR, 10, 14))
+	body_row.add_child(list_panel)
+	var list_column: VBoxContainer = _make_column(list_panel, 8)
+	list_column.add_child(_make_label("Your letters", 16, LIGHT_TEXT_COLOR))
+	var list_scroll: ScrollContainer = ScrollContainer.new()
+	list_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	list_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	list_column.add_child(list_scroll)
+	_letter_list = VBoxContainer.new()
+	_letter_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_letter_list.add_theme_constant_override("separation", 6)
+	list_scroll.add_child(_letter_list)
+
+	var paper: PanelContainer = PanelContainer.new()
+	paper.name = "WritingPaper"
+	paper.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	paper.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	paper.add_theme_stylebox_override("panel", _paper_texture_style(26))
+	body_row.add_child(paper)
+	var editor: VBoxContainer = _make_column(paper, 8)
+
+	_title_edit = _make_paper_line_edit("Title of the letter", 34)
+	_title_edit.add_theme_font_override("font", HANDWRITING_FONT)
+	editor.add_child(_title_edit)
+
+	var meta_row: HBoxContainer = HBoxContainer.new()
+	meta_row.add_theme_constant_override("separation", 12)
+	editor.add_child(meta_row)
+	var category_column: VBoxContainer = _make_field_column(meta_row, "Open when")
+	_category_option = _make_paper_option()
+	category_column.add_child(_category_option)
+	var sender_column: VBoxContainer = _make_field_column(meta_row, "From")
+	_sender_edit = _make_paper_line_edit("optional", 16)
+	sender_column.add_child(_sender_edit)
+	var recipient_column: VBoxContainer = _make_field_column(meta_row, "To")
+	_recipient_edit = _make_paper_line_edit("optional", 16)
+	recipient_column.add_child(_recipient_edit)
+
+	_body_edit = TextEdit.new()
+	_body_edit.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_body_edit.custom_minimum_size.y = 220
+	_body_edit.placeholder_text = "Write something you want them to read..."
+	_body_edit.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	_body_edit.add_theme_font_override("font", HANDWRITING_FONT)
+	_body_edit.add_theme_font_size_override("font_size", 26)
+	_body_edit.add_theme_color_override("font_color", INK_COLOR)
+	_body_edit.add_theme_color_override("font_placeholder_color", Color(INK_MUTED_COLOR, 0.7))
+	_body_edit.add_theme_color_override("caret_color", INK_COLOR)
+	_body_edit.add_theme_color_override("selection_color", Color(0.80, 0.66, 0.45, 0.5))
+	_body_edit.add_theme_constant_override("line_spacing", 6)
+	_body_edit.add_theme_stylebox_override("normal", _paper_field_style(false))
+	_body_edit.add_theme_stylebox_override("focus", _paper_field_style(true))
+	editor.add_child(_body_edit)
+
+	var pin_row: HBoxContainer = HBoxContainer.new()
+	pin_row.add_theme_constant_override("separation", 10)
+	editor.add_child(pin_row)
+	pin_row.add_child(_make_label("Where should it wait?", 14, INK_MUTED_COLOR))
+	_pin_option = _make_paper_option()
+	_pin_option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for choice: Array in PIN_CHOICES:
+		_pin_option.add_item(str(choice[1]))
+		_pin_option.set_item_metadata(_pin_option.item_count - 1, str(choice[0]))
+	pin_row.add_child(_pin_option)
+
+	_status_label = _make_label("", 14, INK_MUTED_COLOR)
+	_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	editor.add_child(_status_label)
+
+	var buttons: HBoxContainer = HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_END
+	buttons.add_theme_constant_override("separation", 8)
+	contents.add_child(buttons)
+	_add_button(buttons, "New letter", _new_letter)
+	_add_button(buttons, "Read it folded", _preview_letter)
+	_add_button(buttons, "Delete…", _request_delete)
+	_add_button(buttons, "Save", _save_letter)
+	_add_button(buttons, "Close", close_ui)
+
+
+func _build_viewer() -> void:
+	_viewer_panel = Control.new()
+	_viewer_panel.name = "LetterViewer"
+	_viewer_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_viewer_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_viewer_panel)
+
+	var center: CenterContainer = CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_viewer_panel.add_child(center)
+
+	_viewer_paper = SubViewportContainer.new()
+	_viewer_paper.name = "FoldedLetter"
+	_viewer_paper.stretch = true
+	_viewer_paper.custom_minimum_size = VIEWER_PAPER_SIZE
+	_fold_material = ShaderMaterial.new()
+	_fold_material.shader = FOLD_SHADER
+	_fold_material.set_shader_parameter("back_color", PAPER_BACK_COLOR)
+	_fold_material.set_shader_parameter("fold", 0.0)
+	_viewer_paper.material = _fold_material
+	center.add_child(_viewer_paper)
+
+	var viewport: SubViewport = SubViewport.new()
+	viewport.transparent_bg = true
+	viewport.size = Vector2i(VIEWER_PAPER_SIZE)
+	viewport.gui_embed_subwindows = true
+	_viewer_paper.add_child(viewport)
+
+	var paper: PanelContainer = PanelContainer.new()
+	paper.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	paper.add_theme_stylebox_override("panel", _paper_texture_style(44))
+	viewport.add_child(paper)
+	var column: VBoxContainer = _make_column(paper, 8)
+	_viewer_category = _make_label("", 14, INK_MUTED_COLOR)
+	_viewer_category.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(_viewer_category)
+	_viewer_title = _make_label("", 44, INK_COLOR)
+	_viewer_title.add_theme_font_override("font", HANDWRITING_FONT)
+	_viewer_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_viewer_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(_viewer_title)
+	_viewer_sender = _make_label("", 14, INK_MUTED_COLOR)
+	_viewer_sender.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(_viewer_sender)
+	var rule: ColorRect = ColorRect.new()
+	rule.color = Color(INK_MUTED_COLOR, 0.35)
+	rule.custom_minimum_size = Vector2(0, 1)
+	column.add_child(rule)
+	_viewer_scroll = ScrollContainer.new()
+	_viewer_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_viewer_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.add_child(_viewer_scroll)
+	_viewer_body = _make_label("", 27, INK_COLOR)
+	_viewer_body.add_theme_font_override("font", HANDWRITING_FONT)
+	_viewer_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_viewer_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_viewer_body.add_theme_constant_override("line_spacing", 2)
+	_viewer_scroll.add_child(_viewer_body)
+
+	_lock_label = _make_label("", 22, LIGHT_TEXT_COLOR)
+	_lock_label.name = "SealedNotice"
+	_lock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# Sits in the empty space above the folded (half-height) letter.
+	_lock_label.set_anchors_preset(Control.PRESET_CENTER)
+	_lock_label.offset_left = -400
+	_lock_label.offset_right = 400
+	_lock_label.offset_top = -190
+	_lock_label.offset_bottom = -40
+	_lock_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_lock_label.hide()
+	_viewer_panel.add_child(_lock_label)
+
+	var hints: HBoxContainer = HBoxContainer.new()
+	hints.name = "ViewerButtons"
+	hints.add_theme_constant_override("separation", 10)
+	hints.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	hints.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	hints.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	hints.offset_right = -36
+	hints.offset_bottom = -30
+	_viewer_panel.add_child(hints)
+	_viewer_back_button = _add_key_hint(hints, "Back to the desk", _back_from_viewer)
+	_viewer_edit_button = _add_key_hint(hints, "F   Edit", _edit_viewed_letter)
+	_viewer_close_button = _add_key_hint(hints, "E   Close", close_ui)
+
+
+# --- Small builders ---------------------------------------------------------
+
+func _make_panel(panel_name: String, minimum_size: Vector2, color: Color) -> PanelContainer:
+	var panel: PanelContainer = PanelContainer.new()
+	panel.name = panel_name
+	panel.custom_minimum_size = minimum_size
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	panel.offset_left = -minimum_size.x / 2.0
+	panel.offset_right = minimum_size.x / 2.0
+	panel.offset_top = -minimum_size.y / 2.0
+	panel.offset_bottom = minimum_size.y / 2.0
+	panel.add_theme_stylebox_override("panel", _panel_style(color, 14, 22))
+	add_child(panel)
+	return panel
+
+
+func _make_column(parent: Control, separation: int) -> VBoxContainer:
+	var column: VBoxContainer = VBoxContainer.new()
+	column.add_theme_constant_override("separation", separation)
+	parent.add_child(column)
+	return column
+
+
+func _make_field_column(parent: HBoxContainer, caption: String) -> VBoxContainer:
+	var column: VBoxContainer = VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_theme_constant_override("separation", 2)
+	parent.add_child(column)
+	column.add_child(_make_label(caption, 12, INK_MUTED_COLOR))
+	return column
+
+
+func _panel_style(color: Color, radius: int, margin: int) -> StyleBoxFlat:
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = color
+	style.set_corner_radius_all(radius)
+	style.set_content_margin_all(margin)
+	style.shadow_color = Color(0, 0, 0, 0.30)
+	style.shadow_size = 10
+	style.shadow_offset = Vector2(0, 4)
+	return style
+
+
+## Paper texture (CC0, assets/CREDITS.md) tinted to the cream paper colour.
+func _paper_texture_style(margin: int) -> StyleBoxTexture:
+	var style: StyleBoxTexture = StyleBoxTexture.new()
+	style.texture = PAPER_TEXTURE
+	style.modulate_color = PAPER_COLOR
+	style.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+	style.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+	style.set_content_margin_all(margin)
+	return style
+
+
+## Transparent field with a pencil line underneath, so it reads as paper.
+func _paper_field_style(focused: bool) -> StyleBoxFlat:
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = Color(1, 1, 1, 0.18 if focused else 0.0)
+	style.border_color = Color(INK_MUTED_COLOR, 0.75 if focused else 0.35)
+	style.border_width_bottom = 1
+	style.content_margin_left = 4
+	style.content_margin_right = 4
+	style.content_margin_top = 4
+	style.content_margin_bottom = 4
+	return style
+
+
+func _make_paper_line_edit(placeholder: String, font_size: int) -> LineEdit:
+	var edit: LineEdit = LineEdit.new()
+	edit.placeholder_text = placeholder
+	edit.custom_minimum_size.y = font_size + 18
+	edit.add_theme_font_size_override("font_size", font_size)
+	edit.add_theme_color_override("font_color", INK_COLOR)
+	edit.add_theme_color_override("font_placeholder_color", Color(INK_MUTED_COLOR, 0.7))
+	edit.add_theme_color_override("caret_color", INK_COLOR)
+	edit.add_theme_color_override("selection_color", Color(0.80, 0.66, 0.45, 0.5))
+	edit.add_theme_stylebox_override("normal", _paper_field_style(false))
+	edit.add_theme_stylebox_override("focus", _paper_field_style(true))
+	return edit
+
+
+func _make_paper_option() -> OptionButton:
+	var option: OptionButton = OptionButton.new()
+	option.custom_minimum_size.y = 34
+	option.add_theme_color_override("font_color", INK_COLOR)
+	option.add_theme_color_override("font_hover_color", INK_COLOR)
+	option.add_theme_color_override("font_pressed_color", INK_COLOR)
+	option.add_theme_color_override("font_focus_color", INK_COLOR)
+	var normal: StyleBoxFlat = _paper_field_style(false)
+	normal.border_color = Color(INK_MUTED_COLOR, 0.5)
+	option.add_theme_stylebox_override("normal", normal)
+	option.add_theme_stylebox_override("hover", _paper_field_style(true))
+	option.add_theme_stylebox_override("pressed", _paper_field_style(true))
+	option.add_theme_stylebox_override("focus", _paper_field_style(true))
+	return option
+
+
+func _make_label(text: String, font_size: int, color: Color) -> Label:
+	var label: Label = Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	return label
+
+
+func _add_button(parent: Control, label: String, callback: Callable) -> Button:
+	var button: Button = Button.new()
+	button.text = label
+	button.custom_minimum_size = Vector2(96, 40)
+	button.pressed.connect(callback)
+	parent.add_child(button)
+	return button
+
+
+func _add_key_hint(parent: HBoxContainer, text: String, action: Callable) -> Button:
+	var button: Button = Button.new()
+	button.focus_mode = Control.FOCUS_NONE
+	button.text = text
+	button.add_theme_color_override("font_color", LIGHT_TEXT_COLOR.darkened(0.1))
+	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	button.add_theme_font_size_override("font_size", 17)
+	var key_style: StyleBoxFlat = StyleBoxFlat.new()
+	key_style.bg_color = Color(1, 1, 1, 0.0)
+	key_style.border_color = Color(LIGHT_TEXT_COLOR, 0.35)
+	key_style.set_border_width_all(1)
+	key_style.set_corner_radius_all(14)
+	key_style.content_margin_left = 14
+	key_style.content_margin_right = 14
+	key_style.content_margin_top = 5
+	key_style.content_margin_bottom = 5
+	button.add_theme_stylebox_override("normal", key_style)
+	var hover_style: StyleBoxFlat = key_style.duplicate() as StyleBoxFlat
+	hover_style.bg_color = Color(1, 1, 1, 0.08)
+	hover_style.border_color = Color(LIGHT_TEXT_COLOR, 0.7)
+	button.add_theme_stylebox_override("hover", hover_style)
+	button.add_theme_stylebox_override("pressed", hover_style)
+	button.pressed.connect(action)
+	parent.add_child(button)
+	return button
+
+
+func _populate_categories() -> void:
+	_category_option.clear()
+	for category: Dictionary in SaveManager.get_letter_categories():
+		_category_option.add_item(str(category["label"]))
+		_category_option.set_item_metadata(_category_option.item_count - 1, str(category["id"]))
+	if _category_option.item_count > 0:
+		_category_option.select(0)
+
+
+# --- Screens ----------------------------------------------------------------
+
+func _show_screen(screen: Control) -> void:
+	show()
+	_backdrop.show()
+	_mailbox_panel.hide()
+	_viewer_panel.hide()
+	screen.show()
+	_backdrop.color = Color(0.03, 0.02, 0.02, 0.86 if screen == _viewer_panel else 0.78)
+	var tween: Tween = create_tween()
+	screen.modulate.a = 0.0
+	tween.tween_property(screen, "modulate:a", 1.0, 0.16)
+
+
+## The letter appears folded in half, then opens.
+func _play_unfold() -> void:
+	if _viewer_tween != null:
+		_viewer_tween.kill()
+	AudioManager.play_effect(ProceduralAudio.paper(), AudioManager.SFX_BUS, "paper", 0.2)
+	_viewer_scroll.scroll_vertical = 0
+	_fold_material.set_shader_parameter("fold", 1.0)
+	_viewer_paper.pivot_offset = VIEWER_PAPER_SIZE * 0.5
+	_viewer_paper.scale = Vector2(0.9, 0.9)
+	_viewer_paper.rotation_degrees = -4.0
+	_viewer_tween = create_tween()
+	_viewer_tween.set_parallel(true)
+	_viewer_tween.tween_property(_viewer_paper, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_viewer_tween.tween_property(_viewer_paper, "rotation_degrees", -0.8, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_viewer_tween.tween_method(_set_fold, 1.0, 0.0, 0.85).set_delay(0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+
+
+func _set_fold(value: float) -> void:
+	_fold_material.set_shader_parameter("fold", value)
+
+
+func get_fold_amount() -> float:
+	return float(_fold_material.get_shader_parameter("fold"))
+
+
+func _refresh_mailbox() -> void:
+	if _letter_list == null:
+		return
+	for child: Node in _letter_list.get_children():
+		_letter_list.remove_child(child)
+		child.queue_free()
+	var any_letters: bool = false
+	for category: Dictionary in SaveManager.get_letter_categories():
+		var letters: Array[LetterRecord] = SaveManager.get_letters_for_category(str(category["id"]))
+		if letters.is_empty():
+			continue
+		any_letters = true
+		var heading: Label = _make_label(str(category["label"]), 13, MUTED_COLOR)
+		heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_letter_list.add_child(heading)
+		for letter: LetterRecord in letters:
+			var button: Button = Button.new()
+			var place: String = _pin_place_label(letter.pin_spot)
+			button.text = "%s\n%s%s" % [letter.title, (place + "  ·  ") if place != "" else "", "Opened" if letter.opened else "Unread"]
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			button.custom_minimum_size.y = 58
+			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			button.pressed.connect(_select_letter.bind(letter.id))
+			_letter_list.add_child(button)
+	if not any_letters:
+		_letter_list.add_child(_make_label("No letters yet.\nWrite one on the paper.", 15, MUTED_COLOR))
+
+
+func _pin_place_label(spot_id: String) -> String:
+	match spot_id:
+		"fridge":
+			return "On the fridge"
+		"corkboard":
+			return "On the corkboard"
+		"hallway":
+			return "By the front door"
+		"bedroom":
+			return "In the bedroom"
+	return ""
+
+
+# --- Editing ----------------------------------------------------------------
+
+func _new_letter() -> void:
+	_selected_id = ""
+	_reset_editor()
+	_status_label.text = "A fresh sheet, just for them."
+
+
+func _reset_editor() -> void:
+	if _title_edit == null:
+		return
+	_title_edit.text = ""
+	_body_edit.text = ""
+	_sender_edit.text = ""
+	_recipient_edit.text = ""
+	if _category_option.item_count > 0:
+		_category_option.select(0)
+	_pin_option.select(0)
+
+
+func _select_letter(letter_id: String) -> void:
+	var letter: LetterRecord = SaveManager.get_letter(letter_id)
+	if letter == null:
+		_status_label.text = "That letter is no longer available."
+		return
+	_selected_id = letter.id
+	_title_edit.text = letter.title
+	_body_edit.text = letter.body
+	_sender_edit.text = letter.sender_label
+	_recipient_edit.text = letter.recipient_label
+	for index: int in range(_category_option.item_count):
+		if str(_category_option.get_item_metadata(index)) == letter.category_id:
+			_category_option.select(index)
+			break
+	_pin_option.select(0)
+	for index: int in range(_pin_option.item_count):
+		if str(_pin_option.get_item_metadata(index)) == letter.pin_spot:
+			_pin_option.select(index)
+			break
+	_status_label.text = "Opened" if letter.opened else "Unread"
+
+
+func _open_mailbox_letter(letter_id: String) -> void:
+	open_letter_viewer(letter_id, true)
+
+
+func _save_letter() -> void:
+	var category_id: String = _selected_category_id()
+	var result: Dictionary
+	if _selected_id == "":
+		result = SaveManager.create_letter(
+			_title_edit.text,
+			_body_edit.text,
+			category_id,
+			_sender_edit.text,
+			_recipient_edit.text
+		)
+	else:
+		result = SaveManager.update_letter(
+			_selected_id,
+			_title_edit.text,
+			_body_edit.text,
+			category_id,
+			_sender_edit.text,
+			_recipient_edit.text
+		)
+	if result.has("error"):
+		_status_label.text = str(result["error"])
+		return
+	var letter: LetterRecord = result["record"] as LetterRecord
+	_selected_id = letter.id
+	var pin_result: Dictionary = SaveManager.set_letter_pin(letter.id, _selected_pin_spot())
+	if pin_result.has("error"):
+		# The letter text is saved either way; only the pinning failed.
+		_status_label.text = "Letter saved, but it could not be pinned: %s" % str(pin_result["error"])
+	else:
+		var place: String = _pin_place_label(letter.pin_spot)
+		_status_label.text = "Letter saved. %s" % (place + "." if place != "" else "It waits in the desk drawer.")
+	_refresh_mailbox()
+
+
+func _preview_letter() -> void:
+	if _title_edit.text.strip_edges() == "" or _body_edit.text.strip_edges() == "":
+		_status_label.text = "Add a title and write the letter before reading it."
+		return
+	_previewing_editor = true
+	_return_to_mailbox = false
+	_viewer_edit_button.text = "F   Keep writing"
+	_viewer_back_button.visible = false
+	_show_letter(
+		_title_edit.text.strip_edges(),
+		_body_edit.text.strip_edges(),
+		_selected_category_label(),
+		_sender_edit.text.strip_edges(),
+		_recipient_edit.text.strip_edges()
+	)
+	_show_screen(_viewer_panel)
+	is_open = true
+	is_viewer_open = true
+	_play_unfold()
+
+
+func _show_letter(title: String, body: String, category: String, sender: String, recipient: String) -> void:
+	_viewer_title.text = title
+	_viewer_category.text = category.to_upper() if category != "Regular letter" else ""
+	_viewer_category.visible = _viewer_category.text != ""
+	var labels: PackedStringArray = []
+	if recipient != "":
+		labels.append("To " + recipient)
+	if sender != "":
+		labels.append("from " + sender)
+	_viewer_sender.text = ", ".join(labels)
+	_viewer_sender.visible = not labels.is_empty()
+	_viewer_body.text = body
+
+
+func _edit_viewed_letter() -> void:
+	if _previewing_editor:
+		_previewing_editor = false
+		is_viewer_open = false
+		_show_screen(_mailbox_panel)
+		return
+	if _selected_id == "":
+		return
+	var letter: LetterRecord = SaveManager.get_letter(_selected_id)
+	if letter == null:
+		return
+	_previewing_editor = false
+	is_viewer_open = false
+	_show_screen(_mailbox_panel)
+	_refresh_mailbox()
+	_select_letter(letter.id)
+
+
+func _back_from_viewer() -> void:
+	if _previewing_editor:
+		_previewing_editor = false
+		is_viewer_open = false
+		_show_screen(_mailbox_panel)
+	elif _return_to_mailbox:
+		is_viewer_open = false
+		_show_screen(_mailbox_panel)
+	else:
+		close_ui()
+
+
+func _request_delete() -> void:
+	if _selected_id == "":
+		_status_label.text = "Choose a saved letter first."
+		return
+	_pending_delete_id = _selected_id
+	_delete_dialog.popup_centered()
+
+
+func _confirm_delete() -> void:
+	var result: Dictionary = SaveManager.delete_letter(_pending_delete_id)
+	_pending_delete_id = ""
+	if result.has("error"):
+		_status_label.text = str(result["error"])
+		return
+	_selected_id = ""
+	_reset_editor()
+	_status_label.text = "Letter deleted."
+	_refresh_mailbox()
+
+
+func _selected_category_id() -> String:
+	if _category_option.item_count == 0:
+		return ""
+	return str(_category_option.get_item_metadata(_category_option.selected))
+
+
+func _selected_pin_spot() -> String:
+	if _pin_option.selected < 0:
+		return ""
+	return str(_pin_option.get_item_metadata(_pin_option.selected))
+
+
+func _selected_category_label() -> String:
+	if _category_option.item_count == 0:
+		return ""
+	return _category_option.get_item_text(_category_option.selected)
+
+
+func _category_label(category_id: String) -> String:
+	for category: Dictionary in SaveManager.get_letter_categories():
+		if str(category.get("id", "")) == category_id:
+			return str(category.get("label", ""))
+	return ""

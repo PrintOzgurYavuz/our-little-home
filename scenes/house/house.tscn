@@ -1,0 +1,111 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/house/villa_ground_floor.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/house/living_room.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/letter_mailbox.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/letter_envelope.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/birthday_ending_trigger.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/house/villa_exterior.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/house/villa_lighting.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/interaction/letter_board.gd" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/interaction/photo_camera.tscn" id="9"]
+
+[node name="House" type="Node3D"]
+
+[node name="VillaGroundFloor" parent="." instance=ExtResource("1")]
+
+[node name="VillaExterior" type="Node3D" parent="."]
+script = ExtResource("6")
+
+[node name="VillaLighting" type="Node3D" parent="."]
+script = ExtResource("7")
+
+[node name="LivingRoom" parent="." instance=ExtResource("2")]
+position = Vector3(3.5, 0, 3)
+generate_architecture = false
+generate_furnishings = false
+
+[node name="Study" type="Node3D" parent="."]
+
+[node name="LetterMailbox" parent="Study" instance=ExtResource("3")]
+position = Vector3(1.95, 0.75, 11.92)
+
+[node name="LetterCorkboard" type="Node3D" parent="Study"]
+position = Vector3(4.925, 1.45, 8.125)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("8")
+spot_id = "corkboard"
+display_label = "Open when..."
+
+[node name="Kitchen" type="Node3D" parent="."]
+
+[node name="FridgeLetters" type="Node3D" parent="Kitchen"]
+position = Vector3(16.69, 1.2, 7.125)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("8")
+spot_id = "fridge"
+display_label = "Fridge"
+columns = 2
+rows = 3
+note_size = Vector2(0.18, 0.14)
+board_size = Vector2(0.42, 0.66)
+draw_corkboard = false
+fastener = "magnet"
+
+[node name="LetterEnvelope" parent="Study" instance=ExtResource("4")]
+position = Vector3(2.55, 0.757, 11.9)
+rotation = Vector3(1.5708, 0, 0.35)
+
+[node name="HallwayLetters" type="Node3D" parent="."]
+position = Vector3(5.938, 1.45, 12.37)
+rotation = Vector3(0, 3.14159, 0)
+script = ExtResource("8")
+spot_id = "hallway"
+display_label = "Before you go..."
+board_size = Vector2(0.72, 0.95)
+note_size = Vector2(0.24, 0.18)
+
+[node name="BedroomLetters" type="Node3D" parent="."]
+position = Vector3(8.67, 4.45, 5.875)
+rotation = Vector3(0, -1.5708, 0)
+script = ExtResource("8")
+spot_id = "bedroom"
+display_label = "Goodnight notes"
+
+[node name="Balcony" type="Node3D" parent="."]
+
+[node name="BirthdayEndingTrigger" parent="Balcony" instance=ExtResource("5")]
+position = Vector3(6.6, 3, -1.5)
+
+[node name="PhotoCameras" type="Node3D" parent="."]
+
+[node name="KitchenCamera" parent="PhotoCameras" instance=ExtResource("9")]
+transform = Transform3D(0.955336, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.955336, 13, 0.845, 5.375)
+
+[node name="StudyCamera" parent="PhotoCameras" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.05, 0.845, 11.95)
+
+[node name="HallCamera" parent="PhotoCameras" instance=ExtResource("9")]
+transform = Transform3D(-3.67321e-06, 0, -1, 0, 1, 0, 1, 0, -3.67321e-06, 5.305, 0.545, 11.22)
+
+[node name="MasterCamera" parent="PhotoCameras" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.188, 3.595, 7.115)
+
+[node name="GirlCamera" parent="PhotoCameras" instance=ExtResource("9")]
+transform = Transform3D(-3.67321e-06, 0, 1, 0, 1, 0, -1, 0, -3.67321e-06, 12.38, 3.845, 1.3)
+
+[node name="BoyCamera" parent="PhotoCameras" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6, 4.095, 0.33)
+
+[node name="UpperHallCamera" parent="PhotoCameras" instance=ExtResource("9")]
+transform = Transform3D(-3.67321e-06, 0, -1, 0, 1, 0, 1, 0, -3.67321e-06, 5.305, 3.895, 9.5)
+
+[node name="BalconyCamera" parent="PhotoCameras" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.438, 3.795, -0.75)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.38, -2.5, 0)
+light_color = Color(1, 0.76, 0.52, 1)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
