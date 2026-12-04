@@ -43,7 +43,7 @@ func _run_tests() -> void:
 	)
 	AppManager.set_paused(false)
 	_check(
-		Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED,
+		_mouse_captured_or_headless(),
 		"Resuming after closing the library should recapture the mouse."
 	)
 
@@ -54,7 +54,7 @@ func _run_tests() -> void:
 	await get_tree().process_frame
 	_check(not memory_ui.is_open, "The library should close through UIManager.")
 	_check(
-		Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED,
+		_mouse_captured_or_headless(),
 		"Closing through UIManager should restore mouse capture."
 	)
 
@@ -67,6 +67,14 @@ func _run_tests() -> void:
 	for failure: String in _failures:
 		push_error(failure)
 	get_tree().quit(1)
+
+
+## Without a window (headless runs) the OS cannot capture the mouse, so the
+## capture checks only count when the test runs in a real window.
+func _mouse_captured_or_headless() -> bool:
+	if DisplayServer.get_name() == "headless":
+		return true
+	return Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
 
 
 func _check(condition: bool, failure: String) -> void:

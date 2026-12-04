@@ -1880,3 +1880,12 @@ live-testing the existing auth foundation).
     `memory_ui_flow_test`), owner's files unchanged. Screenshots checked
     with `tools/shot_capture`. New `tools/placement_reason_probe` prints
     why a photo place would be refused, on a throwaway copy.
+
+### 5 December 2026 --- memory_ui_flow_test fixed for headless runs
+
+-   The test's two mouse-capture checks failed only because a headless
+    run has no window, so the OS cannot capture the mouse (in a real
+    window the test always passed). Those two checks now count only when
+    `DisplayServer.get_name()` is not "headless"; the rest of the test
+    (library opens, pause kept, closes, reusable) runs everywhere.
+    Headless suite now 14/14; windowed run also passes.
