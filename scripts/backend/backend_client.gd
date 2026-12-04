@@ -2,6 +2,8 @@ extends Node
 
 const MAX_RESPONSE_BYTES: int = 1024 * 1024
 const REQUEST_TIMEOUT_SECONDS: float = 20.0
+const MAX_MEDIA_BYTES: int = 12 * 1024 * 1024
+const MEDIA_TIMEOUT_SECONDS: float = 90.0
 
 var is_configured: bool = false
 var environment: String = "development"
@@ -109,6 +111,48 @@ func request_json(
 			"error": "Supabase returned an unexpected response format.",
 		}
 	return {"ok": true, "status": status_code, "data": response_data}
+
+
+## Binary request for Supabase Storage (photo upload/download). Returns
+## {ok, status, body: PackedByteArray, error}. body_bytes may be empty.
+func request_raw(
+	path: String,
+	method: HTTPClient.Method,
+	body_bytes: PackedByteArray,
+	content_type: String,
+	access_token: String,
+	extra_headers: PackedStringArray = PackedStringArray()
+) -> Dictionary:
+	if not is_configured:
+		return {"ok": false, "status": 0, "error": configuration_error}
+	if not path.begins_with("/") or path.begins_with("//"):
+		return {"ok": false, "status": 0, "error": "The backend request path is invalid."}
+	var request_node: HTTPRequest = HTTPRequest.new()
+	request_node.timeout = MEDIA_TIMEOUT_SECONDS
+	request_node.body_size_limit = MAX_MEDIA_BYTES
+	request_node.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(request_node)
+	var headers: PackedStringArray = PackedStringArray(["apikey: " + _public_key])
+	if content_type != "":
+		headers.append("Content-Type: " + content_type)
+	if access_token != "":
+		headers.append("Authorization: Bearer " + access_token)
+	headers.append_array(extra_headers)
+	var request_error: Error = request_node.request_raw(_project_url + path, headers, method, body_bytes)
+	if request_error != OK:
+		request_node.queue_free()
+		return {"ok": false, "status": 0, "error": "Could not start the network request (error %d)." % request_error}
+	var response: Array = await request_node.request_completed
+	request_node.queue_free()
+	var result: int = int(response[0])
+	var status_code: int = int(response[1])
+	var response_bytes: PackedByteArray = response[3]
+	if result != HTTPRequest.RESULT_SUCCESS:
+		return {"ok": false, "status": 0 if status_code == 0 else status_code, "error": "Network request failed (%d)." % result}
+	if status_code < 200 or status_code >= 300:
+		var parsed: Variant = JSON.parse_string(response_bytes.get_string_from_utf8())
+		return {"ok": false, "status": status_code, "error": _read_server_error(parsed, status_code)}
+	return {"ok": true, "status": status_code, "body": response_bytes}
 
 
 func _read_server_error(response_data: Variant, status_code: int) -> String:

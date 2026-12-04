@@ -1,8 +1,10 @@
 # Supabase backend foundation
 
-This task adds optional account and shared-home access. Local memories, photos,
-letters, and settings are still device-local. No content synchronization,
-Storage uploads, realtime behavior, or offline write queue is implemented.
+This document covers accounts, shared homes and invitations. Since
+4 December 2026 photos, memories and letters of a shared home are synced
+(second migration `20261204000000_shared_content_sync.sql`); see
+[`sync_design.md`](sync_design.md). Settings stay per device; there is no
+realtime presence.
 
 ## Supabase project setup
 

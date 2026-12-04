@@ -26,9 +26,17 @@ func _ready() -> void:
 	visible = false
 	_build()
 	SessionManager.session_changed.connect(_refresh)
+	SyncManager.sync_status_changed.connect(_on_sync_status_changed)
+
+
+func _on_sync_status_changed() -> void:
+	if visible and not _busy:
+		_refresh()
 
 
 func _exit_tree() -> void:
+	if SyncManager.sync_status_changed.is_connected(_on_sync_status_changed):
+		SyncManager.sync_status_changed.disconnect(_on_sync_status_changed)
 	if SessionManager.session_changed.is_connected(_refresh):
 		SessionManager.session_changed.disconnect(_refresh)
 
@@ -122,11 +130,11 @@ func _refresh() -> void:
 		var shared_enter: Button = _add_home_card(
 			"SharedHomeCard",
 			str(home.get("name", "Shared home")),
-			"Shared home (%s). Syncing photos and letters between you is not built yet; this opens the house on this device." % role,
+			"Shared home (%s). Photos and letters you add here are kept in step between your computers. %s" % [role, _sync_line()],
 			"Enter"
 		)
 		shared_enter.name = "EnterSharedHomeButton"
-		shared_enter.pressed.connect(_enter_local_home)
+		shared_enter.pressed.connect(_enter_shared_home.bind(str(home.get("home_id", ""))))
 		var manage: Button = _button("Invite someone / manage", UIManager.open_account_panel)
 		_cards.add_child(manage)
 		return
@@ -196,7 +204,31 @@ func _add_note(text: String) -> void:
 
 
 func _enter_local_home() -> void:
+	SyncManager.stop()
+	SaveManager.set_active_home("")
 	AppManager.start_game()
+
+
+func _enter_shared_home(home_id: String) -> void:
+	var error: String = SaveManager.set_active_home(home_id)
+	if error != "":
+		_status_label.text = error
+		return
+	SyncManager.start(home_id)
+	AppManager.start_game()
+
+
+func _sync_line() -> String:
+	match SyncManager.status:
+		"syncing":
+			return "Syncing now..."
+		"offline":
+			return "Offline right now; changes wait on this computer."
+		"error":
+			return "Last sync had a problem: %s" % SyncManager.detail
+		"idle":
+			return "Up to date." if SyncManager.pending_count == 0 else "%d change(s) waiting to be sent." % SyncManager.pending_count
+	return ""
 
 
 func _on_back_pressed() -> void:
@@ -211,7 +243,19 @@ func _on_create_pressed() -> void:
 	_status_label.text = "Creating the home..."
 	var result: Dictionary = await SessionManager.create_home(_create_name_edit.text)
 	_busy = false
-	_status_label.text = "Home created." if bool(result.get("ok", false)) else str(result.get("error", "Could not create the home."))
+	if not bool(result.get("ok", false)):
+		_status_label.text = str(result.get("error", "Could not create the home."))
+		_refresh()
+		return
+	# The photos and letters already on this computer move into the new home
+	# as copies; the files on this computer stay as they are.
+	var home_id: String = str((result.get("data", {}) as Dictionary).get("home_id", ""))
+	SaveManager.current_user_id = str(SessionManager.get_user().get("id", ""))
+	var copied: Dictionary = SaveManager.copy_device_home_into(home_id)
+	if copied.has("error"):
+		_status_label.text = "Home created, but your photos could not be copied into it: %s" % str(copied["error"])
+	else:
+		_status_label.text = "Home created. %d photo(s) and %d letter(s) from this computer will be uploaded when you enter it." % [int(copied["memories"]), int(copied["letters"])]
 	_refresh()
 
 

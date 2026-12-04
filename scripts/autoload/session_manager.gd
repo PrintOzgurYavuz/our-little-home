@@ -177,6 +177,19 @@ func sign_out() -> Dictionary:
 	return {"ok": false, "error": status_message}
 
 
+## Current access token after refreshing it if it is about to expire, or ""
+## when signed out/offline. For SyncManager; never log or store it.
+func get_valid_access_token() -> String:
+	if not await ensure_session_valid():
+		return ""
+	return str(_session.get("access_token", ""))
+
+
+## RPC with the same refresh/retry rules as the home functions.
+func call_rpc(function_name: String, payload: Dictionary) -> Dictionary:
+	return await _authenticated_rpc(function_name, payload)
+
+
 func refresh_home() -> Dictionary:
 	var response: Dictionary = await _authenticated_rpc("get_my_home", {})
 	if not bool(response.get("ok", false)):

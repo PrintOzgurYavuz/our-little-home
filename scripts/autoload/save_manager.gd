@@ -12,8 +12,12 @@ const LETTER_CATEGORIES_FILE: String = "res://content/letters/categories.json"
 ## Places in the house where letters can be pinned, with how many letters fit.
 const LETTER_PIN_SPOTS: Dictionary = {"": 0, "fridge": 6, "corkboard": 6, "hallway": 6, "bedroom": 6}
 const SETTINGS_FILE: String = "user://settings.json"
+## Shared homes keep their own memories, media and letters here, one folder
+## per home id. The device home keeps using the folders above.
+const HOMES_DIRECTORY: String = "user://homes"
 const SUPPORTED_IMAGE_EXTENSIONS: PackedStringArray = ["png", "jpg", "jpeg", "webp", "bmp"]
 const MAX_CACHED_MEMORY_IMAGES: int = 8
+const MAX_OPEN_WHEN_LENGTH: int = 120
 const DEFAULT_SETTINGS: Dictionary = {
 	"mouse_sensitivity": 0.002,
 	"master_volume": 1.0,
@@ -32,23 +36,208 @@ var _memory_store_writable: bool = true
 var _letter_store_writable: bool = true
 var _settings_store_writable: bool = true
 var _conflicted_frame_ids: Dictionary = {}
+## "" = the home saved on this computer; otherwise a shared home's id.
+var active_home_id: String = ""
+## Signed-in account id while a shared home is open; new letters get it as author.
+var current_user_id: String = ""
+var _memory_file: String = DATA_FILE
+var _media_directory: String = MEDIA_DIRECTORY
+var _letter_file: String = LETTER_DATA_FILE
 
 
 func _ready() -> void:
-	var directory_error: Error = DirAccess.make_dir_recursive_absolute(
-		ProjectSettings.globalize_path(MEDIA_DIRECTORY)
-	)
-	if directory_error != OK:
-		push_error("Could not create memory media directory (error %d)." % directory_error)
-	_load_memories()
 	_load_user_settings()
 	_load_letter_categories()
-	var letters_directory_error: Error = DirAccess.make_dir_recursive_absolute(
-		ProjectSettings.globalize_path(LETTER_DIRECTORY)
-	)
-	if letters_directory_error != OK:
-		push_error("Could not create letter data directory (error %d)." % letters_directory_error)
+	_open_home_stores()
+
+
+# --- Homes ------------------------------------------------------------------
+
+## Switches every memory/letter API to another home's files and reloads them.
+## home_id "" is the device home. Nothing is copied or deleted.
+func set_active_home(home_id: String) -> String:
+	if home_id != "" and not is_valid_home_id(home_id):
+		return "That home id is not valid."
+	if home_id == active_home_id:
+		return ""
+	active_home_id = home_id
+	_image_texture_cache.clear()
+	_image_cache_order.clear()
+	_open_home_stores()
+	memories_changed.emit()
+	letters_changed.emit()
+	return ""
+
+
+static func is_valid_home_id(home_id: String) -> bool:
+	var pattern: RegEx = RegEx.new()
+	pattern.compile("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+	return pattern.search(home_id) != null
+
+
+func get_home_directory(home_id: String) -> String:
+	return HOMES_DIRECTORY.path_join(home_id) if home_id != "" else ""
+
+
+func get_media_directory() -> String:
+	return _media_directory
+
+
+func _open_home_stores() -> void:
+	if active_home_id == "":
+		_memory_file = DATA_FILE
+		_media_directory = MEDIA_DIRECTORY
+		_letter_file = LETTER_DATA_FILE
+	else:
+		var home_directory: String = get_home_directory(active_home_id)
+		_memory_file = home_directory.path_join("memories.json")
+		_media_directory = home_directory.path_join("media")
+		_letter_file = home_directory.path_join("letters.json")
+	for directory: String in [_media_directory, _letter_file.get_base_dir()]:
+		var directory_error: Error = DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
+		if directory_error != OK:
+			push_error("Could not create data directory %s (error %d)." % [directory, directory_error])
+	_load_memories()
 	_load_letters()
+
+
+## Copies the device home's photos and letters into a shared home's folder
+## (same ids, photo files copied). Records that already exist there are kept.
+## The device home is not changed. Returns {"memories": n, "letters": n}.
+func copy_device_home_into(home_id: String) -> Dictionary:
+	if not is_valid_home_id(home_id):
+		return {"error": "That home id is not valid."}
+	var target: String = get_home_directory(home_id)
+	var target_media: String = target.path_join("media")
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(target_media))
+	var source_memories: Dictionary = _read_store_with_backup(DATA_FILE, "memories", "memory")
+	var source_letters: Dictionary = _read_store_with_backup(LETTER_DATA_FILE, "letters", "letter")
+	var target_memories: Dictionary = _read_store_with_backup(target.path_join("memories.json"), "memories", "memory")
+	var target_letters: Dictionary = _read_store_with_backup(target.path_join("letters.json"), "letters", "letter")
+	if not bool(source_memories.get("ok", false)) or not bool(source_letters.get("ok", false)):
+		return {"error": "The photos or letters on this computer could not be read safely."}
+	var memory_entries: Array = (target_memories.get("records", []) as Array).duplicate(true)
+	var letter_entries: Array = (target_letters.get("records", []) as Array).duplicate(true)
+	var existing: Dictionary = {}
+	for entry: Variant in memory_entries + letter_entries:
+		if entry is Dictionary:
+			existing[str(entry.get("id", ""))] = true
+	var copied_memories: int = 0
+	for entry: Variant in source_memories.get("records", []):
+		if not entry is Dictionary or existing.has(str(entry.get("id", ""))):
+			continue
+		var image_ref: String = str(entry.get("image_ref", ""))
+		if image_ref != "" and _is_safe_image_ref(image_ref):
+			var from_path: String = MEDIA_DIRECTORY.path_join(image_ref.trim_prefix("local://"))
+			var to_path: String = target_media.path_join(image_ref.trim_prefix("local://"))
+			if FileAccess.file_exists(from_path) and not FileAccess.file_exists(to_path):
+				var copy_error: Error = DirAccess.copy_absolute(
+					ProjectSettings.globalize_path(from_path), ProjectSettings.globalize_path(to_path)
+				)
+				if copy_error != OK:
+					return {"error": "Could not copy a photo (error %d)." % copy_error}
+		memory_entries.append((entry as Dictionary).duplicate(true))
+		copied_memories += 1
+	var copied_letters: int = 0
+	for entry: Variant in source_letters.get("records", []):
+		if not entry is Dictionary or existing.has(str(entry.get("id", ""))):
+			continue
+		var letter_data: Dictionary = (entry as Dictionary).duplicate(true)
+		letter_data["author_id"] = current_user_id
+		letter_entries.append(letter_data)
+		copied_letters += 1
+	var memory_error: String = _write_json_store(target.path_join("memories.json"), "memories", _typed(memory_entries), "memory")
+	if memory_error != "":
+		return {"error": memory_error}
+	var letter_error: String = _write_json_store(target.path_join("letters.json"), "letters", _typed(letter_entries), "letter")
+	if letter_error != "":
+		return {"error": letter_error}
+	if active_home_id == home_id:
+		_open_home_stores()
+		memories_changed.emit()
+		letters_changed.emit()
+	return {"memories": copied_memories, "letters": copied_letters}
+
+
+func _typed(entries: Array) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for entry: Variant in entries:
+		if entry is Dictionary:
+			result.append(entry)
+	return result
+
+
+# --- Sync helpers (used by SyncManager; they never start network work) ------
+
+## Writes many server changes at once. memories/letters are full record
+## dictionaries; *_removed are ids. Emits the change signals once.
+func apply_remote_changes(
+	memories: Array,
+	removed_memory_ids: Array,
+	letters: Array,
+	removed_letter_ids: Array
+) -> String:
+	if not _memory_store_writable or not _letter_store_writable:
+		return "Local data is read-only; remote changes were not applied."
+	var memory_backup: Dictionary = _memories.duplicate()
+	var letter_backup: Dictionary = _letters.duplicate()
+	var removed_media: Array[String] = []
+	for data: Variant in memories:
+		if data is Dictionary:
+			var previous: MemoryRecord = get_memory(str(data["id"]))
+			var record: MemoryRecord = MemoryRecord.new(data)
+			if previous != null and previous.image_ref != record.image_ref:
+				removed_media.append(previous.image_ref)
+			_memories[record.id] = record
+	for memory_id: Variant in removed_memory_ids:
+		var gone: MemoryRecord = get_memory(str(memory_id))
+		if gone != null:
+			removed_media.append(gone.image_ref)
+			_memories.erase(str(memory_id))
+	for data: Variant in letters:
+		if data is Dictionary:
+			var letter: LetterRecord = _parse_letter_record(data)
+			if letter != null:
+				_letters[letter.id] = letter
+	for letter_id: Variant in removed_letter_ids:
+		_letters.erase(str(letter_id))
+	var memory_error: String = _write_memories()
+	var letter_error: String = "" if memory_error != "" else _write_letters()
+	if memory_error != "" or letter_error != "":
+		_memories = memory_backup
+		_letters = letter_backup
+		_write_memories()
+		return memory_error if memory_error != "" else letter_error
+	for image_ref: String in removed_media:
+		_forget_cached_image(image_ref)
+		_remove_media(image_ref)
+	_refresh_conflicted_frame_ids()
+	memories_changed.emit()
+	letters_changed.emit()
+	return ""
+
+
+## Absolute-free path of a memory's photo file in the active home, or "".
+func get_memory_image_path(memory: MemoryRecord) -> String:
+	if memory == null or memory.image_ref == "":
+		return ""
+	return _resolve_local_image_path(memory.image_ref)
+
+
+func is_letter_editable_by_me(letter: LetterRecord) -> bool:
+	if letter == null or active_home_id == "":
+		return true
+	return letter.author_id == "" or letter.author_id == current_user_id
+
+
+## The sentence on the envelope: the writer's own words, else the category.
+func get_letter_open_when(letter: LetterRecord) -> String:
+	if letter == null:
+		return ""
+	if letter.open_when_text.strip_edges() != "":
+		return letter.open_when_text.strip_edges()
+	var index: int = _category_index(letter.category_id)
+	return str(_letter_categories[index]["label"]) if index >= 0 else ""
 
 
 func get_user_settings() -> Dictionary:
@@ -133,7 +322,8 @@ func create_letter(
 	sender_label: String = "",
 	recipient_label: String = "",
 	author_id: String = "",
-	owner_id: String = ""
+	owner_id: String = "",
+	open_when_text: String = ""
 ) -> Dictionary:
 	if not _letter_store_writable:
 		return {"error": "Letters are read-only because the saved letter file could not be safely recovered."}
@@ -153,8 +343,9 @@ func create_letter(
 		"opening_condition": _category_condition(category_id),
 		"opened": false,
 		"opened_at": "",
-		"author_id": author_id.strip_edges(),
+		"author_id": author_id.strip_edges() if author_id.strip_edges() != "" else current_user_id,
 		"owner_id": owner_id.strip_edges(),
+		"open_when_text": open_when_text.strip_edges().left(MAX_OPEN_WHEN_LENGTH),
 	})
 	_letters[letter.id] = letter
 	var save_error: String = _write_letters()
@@ -171,13 +362,16 @@ func update_letter(
 	body: String,
 	category_id: String,
 	sender_label: String,
-	recipient_label: String
+	recipient_label: String,
+	open_when_text: String = ""
 ) -> Dictionary:
 	if not _letter_store_writable:
 		return {"error": "Letters are read-only because the saved letter file could not be safely recovered."}
 	var letter: LetterRecord = get_letter(letter_id)
 	if letter == null:
 		return {"error": "That letter no longer exists."}
+	if not is_letter_editable_by_me(letter):
+		return {"error": "Only the person who wrote this letter can change its words."}
 	var validation: String = _validate_letter_fields(title, body, category_id)
 	if validation != "":
 		return {"error": validation}
@@ -187,6 +381,7 @@ func update_letter(
 	letter.category_id = category_id
 	letter.sender_label = sender_label.strip_edges()
 	letter.recipient_label = recipient_label.strip_edges()
+	letter.open_when_text = open_when_text.strip_edges().left(MAX_OPEN_WHEN_LENGTH)
 	letter.opening_condition = _category_condition(category_id)
 	letter.updated_at = _utc_timestamp()
 	var save_error: String = _write_letters()
@@ -677,7 +872,7 @@ func _load_memories() -> void:
 	_memories.clear()
 	_conflicted_frame_ids.clear()
 	_memory_store_writable = true
-	var loaded: Dictionary = _read_store_with_backup(DATA_FILE, "memories", "memory")
+	var loaded: Dictionary = _read_store_with_backup(_memory_file, "memories", "memory")
 	if not bool(loaded.get("ok", false)):
 		_memory_store_writable = false
 		if str(loaded.get("error", "")) != "":
@@ -730,7 +925,7 @@ func _write_memories() -> String:
 	var entries: Array[Dictionary] = []
 	for memory: MemoryRecord in get_all_memories():
 		entries.append(memory.to_dictionary())
-	return _write_json_store(DATA_FILE, "memories", entries, "memory")
+	return _write_json_store(_memory_file, "memories", entries, "memory")
 
 
 func _write_letters() -> String:
@@ -739,7 +934,7 @@ func _write_letters() -> String:
 	var entries: Array[Dictionary] = []
 	for letter: LetterRecord in get_all_letters():
 		entries.append(letter.to_dictionary())
-	return _write_json_store(LETTER_DATA_FILE, "letters", entries, "letter")
+	return _write_json_store(_letter_file, "letters", entries, "letter")
 
 
 func _write_json_store(
@@ -978,7 +1173,7 @@ func _load_letter_categories() -> void:
 func _load_letters() -> void:
 	_letters.clear()
 	_letter_store_writable = true
-	var loaded: Dictionary = _read_store_with_backup(LETTER_DATA_FILE, "letters", "letter")
+	var loaded: Dictionary = _read_store_with_backup(_letter_file, "letters", "letter")
 	if not bool(loaded.get("ok", false)):
 		_letter_store_writable = false
 		push_error(str(loaded.get("error", "Could not safely load letter data.")))
@@ -1001,7 +1196,7 @@ func _parse_letter_record(entry: Variant) -> LetterRecord:
 	for field: String in ["id", "title", "body", "created_at", "updated_at", "category_id"]:
 		if not data.get(field, null) is String:
 			return null
-	for optional_field: String in ["sender_label", "recipient_label", "opened_at", "author_id", "owner_id", "pin_spot"]:
+	for optional_field: String in ["sender_label", "recipient_label", "opened_at", "author_id", "owner_id", "pin_spot", "open_when_text"]:
 		if data.has(optional_field) and not data[optional_field] is String:
 			return null
 	if data.has("opening_condition") and not data["opening_condition"] is Dictionary:
@@ -1083,7 +1278,7 @@ func _copy_image_to_storage(source_path: String, _memory_id: String) -> Dictiona
 func _resolve_local_image_path(image_ref: String) -> String:
 	if not _is_safe_image_ref(image_ref) or image_ref == "":
 		return ""
-	return MEDIA_DIRECTORY.path_join(image_ref.trim_prefix("local://"))
+	return _media_directory.path_join(image_ref.trim_prefix("local://"))
 
 
 func _is_safe_image_ref(image_ref: String) -> bool:

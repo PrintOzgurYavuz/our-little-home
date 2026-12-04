@@ -25,6 +25,7 @@ SaveManager="*res://scripts/autoload/save_manager.gd"
 AudioManager="*res://scripts/autoload/audio_manager.gd"
 BackendClient="*res://scripts/backend/backend_client.gd"
 SessionManager="*res://scripts/autoload/session_manager.gd"
+SyncManager="*res://scripts/sync/sync_manager.gd"
 UIManager="*res://scripts/autoload/ui_manager.gd"
 
 [display]

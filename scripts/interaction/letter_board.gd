@@ -82,7 +82,7 @@ func _rebuild_letters() -> void:
 		# A tiny tilt per slot so the notes look hand-pinned rather than printed.
 		note.rotation.z = deg_to_rad([-3.0, 2.0, -1.5, 3.5, -2.5, 1.0][slot % 6])
 		_letters_root.add_child(note)
-		(note as PinnedLetter).setup(letter, _category_label(letter.category_id), note_size, fastener)
+		(note as PinnedLetter).setup(letter, letter.open_when_text.strip_edges() if letter.open_when_text.strip_edges() != "" else _category_label(letter.category_id), note_size, fastener)
 
 
 func _slot_position(slot: int) -> Vector3:

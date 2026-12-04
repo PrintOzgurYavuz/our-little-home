@@ -7,7 +7,7 @@
     { "id": "happy", "label": "Open When You're Happy", "opening_condition": { "type": "manual" } },
     { "id": "motivation", "label": "Open When You Need Motivation", "opening_condition": { "type": "manual" } },
     { "id": "can't_sleep", "label": "Open When You Can't Sleep", "opening_condition": { "type": "manual" } },
-    { "id": "birthday", "label": "Open When It's Your Birthday", "opening_condition": { "type": "birthday", "unlock_date": "2026-12-16" } },
+    { "id": "birthday", "label": "Open When It's Your Birthday", "opening_condition": { "type": "birthday" } },
     { "id": "smile", "label": "Open When You Need a Smile", "opening_condition": { "type": "manual" } },
     { "id": "whenever", "label": "Open Whenever You Want", "opening_condition": { "type": "manual" } }
   ]

@@ -1,6 +1,6 @@
 # Shared-home content sync --- design
 
-Status: **designed, not implemented** (4 December 2026). Target: **before
+Status: **implemented (core), live-tested** (4 December 2026). See "Implementation notes" at the end for where the code differs from the first draft. Target: **before
 the birthday (16 December 2026)**. The owner fills the home with photos and
 letters before the birthday and gives it to his partner with sync working.
 (An earlier note that the birthday build stays offline was not the owner's
@@ -239,3 +239,35 @@ edits make it possible.
 
 All phases are wanted before 16 December 2026 (12 days from this note);
 phase 6 hardening beyond secure token storage may slip after it.
+
+## Implementation notes (4 December 2026)
+
+-   **No outbox file.** `scripts/sync/sync_manager.gd` (autoload
+    `SyncManager`) keeps `user://homes/<id>/sync_state.json` with, per
+    record, the server revision and a hash of the content it last sent or
+    received (plus the photo's storage key). A record whose hash differs,
+    a record that is new, or a known record that is gone locally is sent
+    on the next sync. Offline edits therefore need no separate queue, and
+    several edits of one record collapse into one write.
+-   **Conflicts:** pull first, then push. If both sides changed a record,
+    the local version is sent with the server's revision (last to sync
+    wins) and the other version is saved to `conflicts/`. Edit beats
+    delete in both directions. A "keep mine / keep theirs" screen is not
+    built yet.
+-   **Letters:** `open_when_text` replaces the date seal (the birthday
+    category no longer has `unlock_date`). Someone else's letter is
+    read-only in the writing desk; the sync sends only its pin.
+-   **Photos:** resized to 2048 px max, JPEG 85 % (PNG if transparent),
+    uploaded before the record. Failed downloads are retried every sync
+    (`missing_media`).
+-   **Homes:** `SaveManager.set_active_home(id)` switches all stores;
+    creating a home copies the device home's photos and letters into it
+    (`copy_device_home_into`); entering it from My Homes starts the sync
+    (every 30 s and 2 s after a local change).
+-   **Tests:** `tools/live_backend_check.py` (28 server checks) and
+    `tools/live_sync_probe.tscn` (19 end-to-end checks with two accounts,
+    a wiped folder standing in for the second computer). Both need the
+    real project and the throw-away accounts, so they are not in the
+    normal headless suite.
+-   **Not done yet:** secure token storage, conflict screen, leaving or
+    removing members, server cleanup of unused photos.

@@ -1660,3 +1660,26 @@ live-testing the existing auth foundation).
     in it).
 -   Supabase: the owner has an account linked to GitHub, no
     organization or project yet.
+
+### 4 December 2026 --- Supabase project live, sync implemented
+
+-   Supabase project `pkongghflmbmcxbrxvyo` (Frankfurt) set up by the
+    owner. Both migrations applied through the SQL editor; email
+    confirmation turned off. The game's config lives only in
+    `user://supabase/config.json` (not in git).
+-   Two throw-away accounts `test-a@ourlittlehome.test` and
+    `test-b@ourlittlehome.test` (passwords in the session scratchpad
+    only) own the homes "Test home A" and "Test home B only". The owner
+    may delete them in Authentication → Users.
+-   New: `scripts/sync/sync_manager.gd` (autoload), per-home stores in
+    `SaveManager`, photo upload/download in `BackendClient.request_raw`,
+    "On the envelope" open-when sentence in the writing desk, author-only
+    letter words, My Homes enters the shared home and copies the device
+    home into a newly created home. The birthday date seal is gone.
+-   Tests: server check 28/28, end-to-end sync probe 19/19 (two accounts),
+    headless suite 11/12 (`memory_ui_flow_test` only the known
+    mouse-recapture checks). The owner's device-home files were compared
+    before and after: unchanged. Writing desk and letter preview checked
+    by screenshot.
+-   Still open: "Remember this device" stores the refresh token in plain
+    local storage; no conflict screen; no member removal.

@@ -45,6 +45,7 @@ var _title_edit: LineEdit
 var _body_edit: TextEdit
 var _sender_edit: LineEdit
 var _recipient_edit: LineEdit
+var _open_when_edit: LineEdit
 var _category_option: OptionButton
 var _pin_option: OptionButton
 var _viewer_paper: SubViewportContainer
@@ -108,7 +109,7 @@ func open_letter_viewer(letter_id: String, from_mailbox: bool = false) -> void:
 	_return_to_mailbox = from_mailbox
 	_previewing_editor = false
 	_select_letter(letter.id)
-	_show_letter(letter.title, letter.body, _category_label(letter.category_id), letter.sender_label, letter.recipient_label)
+	_show_letter(letter.title, letter.body, SaveManager.get_letter_open_when(letter), letter.sender_label, letter.recipient_label)
 	_viewer_edit_button.text = "F   Edit"
 	_viewer_back_button.text = "Back to the desk"
 	_viewer_back_button.visible = from_mailbox
@@ -249,6 +250,16 @@ func _build_desk() -> void:
 	var recipient_column: VBoxContainer = _make_field_column(meta_row, "To")
 	_recipient_edit = _make_paper_line_edit("optional", 16)
 	recipient_column.add_child(_recipient_edit)
+
+	var open_when_row: HBoxContainer = HBoxContainer.new()
+	open_when_row.add_theme_constant_override("separation", 10)
+	editor.add_child(open_when_row)
+	open_when_row.add_child(_make_label("On the envelope:", 14, INK_MUTED_COLOR))
+	_open_when_edit = _make_paper_line_edit("Open when... (e.g. on your birthday, when you feel sad)", 16)
+	_open_when_edit.name = "OpenWhenEdit"
+	_open_when_edit.max_length = SaveManager.MAX_OPEN_WHEN_LENGTH
+	_open_when_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	open_when_row.add_child(_open_when_edit)
 
 	_body_edit = TextEdit.new()
 	_body_edit.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -625,6 +636,8 @@ func _reset_editor() -> void:
 	_body_edit.text = ""
 	_sender_edit.text = ""
 	_recipient_edit.text = ""
+	_open_when_edit.text = ""
+	_set_words_editable(true)
 	if _category_option.item_count > 0:
 		_category_option.select(0)
 	_pin_option.select(0)
@@ -640,6 +653,8 @@ func _select_letter(letter_id: String) -> void:
 	_body_edit.text = letter.body
 	_sender_edit.text = letter.sender_label
 	_recipient_edit.text = letter.recipient_label
+	_open_when_edit.text = letter.open_when_text
+	_set_words_editable(SaveManager.is_letter_editable_by_me(letter))
 	for index: int in range(_category_option.item_count):
 		if str(_category_option.get_item_metadata(index)) == letter.category_id:
 			_category_option.select(index)
@@ -650,6 +665,16 @@ func _select_letter(letter_id: String) -> void:
 			_pin_option.select(index)
 			break
 	_status_label.text = "Opened" if letter.opened else "Unread"
+	if not SaveManager.is_letter_editable_by_me(letter):
+		_status_label.text += "  ·  Written by someone else: you can move or delete it, not change its words."
+
+
+## Someone else's letter in a shared home: the words stay theirs.
+func _set_words_editable(editable: bool) -> void:
+	for edit: LineEdit in [_title_edit, _sender_edit, _recipient_edit, _open_when_edit]:
+		edit.editable = editable
+	_body_edit.editable = editable
+	_category_option.disabled = not editable
 
 
 func _open_mailbox_letter(letter_id: String) -> void:
@@ -665,8 +690,15 @@ func _save_letter() -> void:
 			_body_edit.text,
 			category_id,
 			_sender_edit.text,
-			_recipient_edit.text
+			_recipient_edit.text,
+			"",
+			"",
+			_open_when_edit.text
 		)
+	elif not SaveManager.is_letter_editable_by_me(SaveManager.get_letter(_selected_id)):
+		# Only the place can change; the words are the writer's.
+		var others_letter: LetterRecord = SaveManager.get_letter(_selected_id)
+		result = {"record": others_letter} if others_letter != null else {"error": "That letter no longer exists."}
 	else:
 		result = SaveManager.update_letter(
 			_selected_id,
@@ -674,7 +706,8 @@ func _save_letter() -> void:
 			_body_edit.text,
 			category_id,
 			_sender_edit.text,
-			_recipient_edit.text
+			_recipient_edit.text,
+			_open_when_edit.text
 		)
 	if result.has("error"):
 		_status_label.text = str(result["error"])
@@ -702,7 +735,7 @@ func _preview_letter() -> void:
 	_show_letter(
 		_title_edit.text.strip_edges(),
 		_body_edit.text.strip_edges(),
-		_selected_category_label(),
+		_open_when_edit.text.strip_edges() if _open_when_edit.text.strip_edges() != "" else _selected_category_label(),
 		_sender_edit.text.strip_edges(),
 		_recipient_edit.text.strip_edges()
 	)

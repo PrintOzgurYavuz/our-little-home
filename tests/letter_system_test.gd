@@ -329,27 +329,26 @@ func _test_pinning(game: Node, letter_ui: LetterUI) -> void:
 	for letter_id: String in pinned_ids:
 		SaveManager.set_letter_pin(letter_id, "")
 
-	# Birthday letters stay sealed before their unlock date.
-	var sealed_result: Dictionary = SaveManager.create_letter("Sealed birthday", "Not yet!", "birthday")
-	var sealed: LetterRecord = sealed_result.get("record") as LetterRecord
-	if sealed != null:
-		_created_ids.append(sealed.id)
+	# No date seals any more: the writer's "open when" sentence is a wish, not a lock.
+	var wish_result: Dictionary = SaveManager.create_letter("For your birthday", "Happy birthday!", "birthday", "", "", "", "", "Open on your birthday")
+	var wish: LetterRecord = wish_result.get("record") as LetterRecord
+	_check(wish != null, "A letter with an open-when sentence should save.")
+	if wish != null:
+		_created_ids.append(wish.id)
 		SaveManager.letter_clock_override = "2026-12-04"
-		_check(SaveManager.is_letter_locked(sealed), "A birthday letter should be sealed before 16 December.")
-		_check(SaveManager.days_until_letter_unlocks(sealed) == 12, "The sealed letter should count the days left.")
-		letter_ui.open_letter_viewer(sealed.id)
-		_check(letter_ui.is_locked_view and letter_ui.get_fold_amount() > 0.99, "A sealed letter should stay folded.")
-		_check(not SaveManager.get_letter(sealed.id).opened, "Looking at a sealed letter must not mark it read.")
-		_check(not letter_ui._viewer_body.text.contains("Not yet"), "A sealed letter must not show its text.")
+		_check(not SaveManager.is_letter_locked(wish), "Birthday letters are not sealed by date any more.")
+		_check(SaveManager.get_letter_open_when(wish) == "Open on your birthday", "The envelope should show the writer's sentence.")
+		letter_ui.open_letter_viewer(wish.id)
+		_check(not letter_ui.is_locked_view, "The letter opens whenever the reader wants.")
+		_check(letter_ui._viewer_body.text.contains("Happy birthday"), "The opened letter shows its text.")
 		letter_ui.close_ui()
-		SaveManager.letter_clock_override = "2026-12-16"
-		_check(not SaveManager.is_letter_locked(sealed), "On 16 December the birthday letter should open.")
-		var regular: Dictionary = SaveManager.create_letter("Any day", "Hi", "sad")
-		if regular.has("record"):
-			_created_ids.append((regular["record"] as LetterRecord).id)
-			SaveManager.letter_clock_override = "2026-12-04"
-			_check(not SaveManager.is_letter_locked(regular["record"]), "Other letters are never sealed.")
-			SaveManager.letter_clock_override = "2026-12-16"
+		SaveManager.letter_clock_override = ""
+		var reloaded: LetterRecord = SaveManager._parse_letter_record(wish.to_dictionary())
+		_check(reloaded != null and reloaded.open_when_text == "Open on your birthday", "The open-when sentence should be saved with the letter.")
+		var no_sentence: Dictionary = SaveManager.create_letter("Plain", "Hi", "sad")
+		if no_sentence.has("record"):
+			_created_ids.append((no_sentence["record"] as LetterRecord).id)
+			_check(SaveManager.get_letter_open_when(no_sentence["record"]) == "Open When You're Sad", "Without a sentence the category label is used.")
 
 
 func _refresh_target(controller: InteractionController) -> void:

@@ -84,8 +84,11 @@ and muting. Settings are saved locally.
 - A shared cozy UI theme, focus/hover button states, audio buses, and persisted
   player/audio preferences.
 - Optional Supabase registration, login, remembered-session restoration,
-  shared-home creation, and one-time invitation/join flow. The game remains
-  playable offline.
+  shared-home creation, and one-time invitation/join flow. A shared home
+  syncs its photos, memories and letters between both partners' computers
+  (local-first; changes made offline are sent later). Letters carry a free
+  "open when" sentence; only the writer can change a letter's words. The
+  game remains playable offline.
 
 Third-party textures and the Caveat font are listed with their licences in
 [`assets/CREDITS.md`](assets/CREDITS.md). Music and sound effects are
@@ -169,8 +172,9 @@ Letter categories are configured in
 
 The client contains no project credentials. To enable the account interface:
 
-1. Create a Supabase project and apply
-   [`supabase/migrations/20261202000000_shared_home_foundation.sql`](supabase/migrations/20261202000000_shared_home_foundation.sql).
+1. Create a Supabase project and apply both files in
+   [`supabase/migrations/`](supabase/migrations/) in order (accounts and
+   homes, then shared photos/letters and the private `home-media` bucket).
 2. Copy the shape from [`config/supabase.example.json`](config/supabase.example.json)
    into `user://supabase/config.json` (use **Project > Open User Data Folder**
    in the editor), then enter the project URL and anon/publishable client key.
@@ -185,8 +189,7 @@ The client contains no project credentials. To enable the account interface:
 Never put a `service_role` or secret key in this game. The optional
 **Remember this device** control saves a refresh token in ordinary
 `user://auth/session.json` storage because platform Keychain/DPAPI integration
-is not implemented. It is not secure storage. Memories, photos, letters, and
-local opened state are not shared by this task. See
+is not implemented. It is not secure storage. See
 [`docs/backend_contract.md`](docs/backend_contract.md) before configuring a
 real project.
 

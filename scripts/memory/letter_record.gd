@@ -18,6 +18,8 @@ var owner_id: String
 var pin_spot: String
 ## Slot index on that pin board, or -1 when not pinned.
 var pin_slot: int
+## Free sentence from the writer, e.g. "Open when you feel sad". Not a lock.
+var open_when_text: String
 
 
 func _init(data: Dictionary = {}) -> void:
@@ -36,6 +38,7 @@ func _init(data: Dictionary = {}) -> void:
 	author_id = str(data.get("author_id", ""))
 	owner_id = str(data.get("owner_id", ""))
 	pin_spot = str(data.get("pin_spot", ""))
+	open_when_text = str(data.get("open_when_text", ""))
 	var slot_value: Variant = data.get("pin_slot", -1)
 	pin_slot = int(slot_value) if (slot_value is int or slot_value is float) else -1
 
@@ -57,4 +60,5 @@ func to_dictionary() -> Dictionary:
 		"owner_id": owner_id,
 		"pin_spot": pin_spot,
 		"pin_slot": pin_slot,
+		"open_when_text": open_when_text,
 	}
