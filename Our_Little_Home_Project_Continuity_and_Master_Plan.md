@@ -1996,3 +1996,14 @@ Owner's next wishes, sent while 0.1.6 was being finished.
     pond and stairs checked. The owner's data: no photo, letter or media
     file was lost; two photos and a letter had been moved by hand in the
     game (corkboards, study wall) at about 00:06, which is kept.
+
+### 5 December 2026 --- stairwell rails flush with the floor edge
+
+-   The upper-floor rails around the stairwell were centred on the edge
+    line of the opening, so half of every post and rail hung over the
+    drop. They now stand fully on the floor with their void-side face
+    flush with the edge (moved back by half a rail, 4 cm, on the north and
+    east sides; `GUARDRAIL_THICKNESS`). `house_environment_test` checks
+    the flush position. Screenshot checked; owner's data unchanged.
+-   From now on: no itch.io release per batch and GitHub push only every
+    few batches (owner's wish); batches are committed locally.

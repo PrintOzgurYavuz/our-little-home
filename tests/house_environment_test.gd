@@ -288,6 +288,14 @@ func _check_safety_railings() -> void:
 		"The staircase has no hand rails any more (owner's wish); the upper guardrail stays."
 	)
 	var has_stairwell_rail: bool = false
+	# Owner's wish: the stairwell rails stand fully on the floor, flush with
+	# the edge of the opening, never hanging over the drop.
+	for rail: Node in get_tree().get_nodes_in_group("villa_safety_railings"):
+		var rail_name: String = str(rail.name)
+		if rail_name.begins_with("StairwellNorthRail"):
+			_check(absf((rail as Node3D).global_position.z + 0.04 - 11.0) < 0.002, "%s should be flush with the stairwell edge (z %.3f)." % [rail_name, (rail as Node3D).global_position.z])
+		elif rail_name.begins_with("StairwellEastRail"):
+			_check(absf((rail as Node3D).global_position.x - 0.04 - 14.25) < 0.002, "%s should be flush with the stairwell edge (x %.3f)." % [rail_name, (rail as Node3D).global_position.x])
 	for rail: Node in get_tree().get_nodes_in_group("villa_safety_railings"):
 		if str(rail.name) == "StairwellNorthRail":
 			has_stairwell_rail = true

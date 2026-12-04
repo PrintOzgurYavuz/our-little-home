@@ -1290,13 +1290,20 @@ func _build_stairwell_guardrails() -> void:
 	var z1: float = float(void_room["y1"])
 	var exterior_inset: float = float(layout_data["ext_wall_thickness"]) / 2.0
 	var material: StandardMaterial3D = HOUSE_MATERIALS.get_material("wood_trim")
-	_add_guardrail("StairwellNorthRail", Vector3(x0, floor_y, z0), Vector3(x1, floor_y, z0), material)
+	# The rails stand fully on the floor: their void-side face is flush with
+	# the edge of the opening (half a rail back from the edge line), so
+	# nothing hangs over the drop.
+	var half: float = GUARDRAIL_THICKNESS / 2.0
+	_add_guardrail("StairwellNorthRail", Vector3(x0 + half, floor_y, z0 - half), Vector3(x1 + half, floor_y, z0 - half), material)
 	_add_guardrail(
 		"StairwellEastRail",
-		Vector3(x1, floor_y, z0),
-		Vector3(x1, floor_y, z1 - exterior_inset),
+		Vector3(x1 + half, floor_y, z0 - half),
+		Vector3(x1 + half, floor_y, z1 - exterior_inset - half),
 		material
 	)
+
+
+const GUARDRAIL_THICKNESS: float = 0.08
 
 
 func _add_guardrail(
@@ -1310,7 +1317,7 @@ func _add_guardrail(
 	if length <= 0.01:
 		return
 	var along_x: bool = absf(horizontal.x) >= absf(horizontal.z)
-	var rail_thickness: float = 0.08
+	var rail_thickness: float = GUARDRAIL_THICKNESS
 	var midpoint: Vector3 = (start + end) / 2.0
 	var size: Vector3 = (
 		Vector3(length, rail_thickness, rail_thickness)
