@@ -64,12 +64,50 @@ func _refresh_photo() -> void:
 	if memory == null:
 		return
 	polaroid.show_memory(memory.title, SaveManager.load_memory_image(memory))
+	_update_pin()
 	if is_instance_valid(collision_shape) and collision_shape.shape is BoxShape3D:
 		var box_shape: BoxShape3D = collision_shape.shape as BoxShape3D
 		var card_size: Vector2 = polaroid.get_card_size()
 		box_shape.size = Vector3(
 			card_size.x, card_size.y, PolaroidPhoto.CARD_THICKNESS + 0.01
 		)
+
+
+## Shows a push pin at the top centre, for photos on a corkboard.
+func set_pinned(pinned: bool) -> void:
+	_pinned = pinned
+	_update_pin()
+
+
+var _pinned: bool = false
+var _pin: MeshInstance3D
+
+
+func _update_pin() -> void:
+	if not is_node_ready():
+		return
+	if not _pinned:
+		if is_instance_valid(_pin):
+			_pin.queue_free()
+		_pin = null
+		return
+	if not is_instance_valid(_pin):
+		_pin = MeshInstance3D.new()
+		_pin.name = "PushPin"
+		var head: SphereMesh = SphereMesh.new()
+		head.radius = 0.012
+		head.height = 0.02
+		head.radial_segments = 10
+		head.rings = 5
+		_pin.mesh = head
+		var material: StandardMaterial3D = StandardMaterial3D.new()
+		material.albedo_color = Color(0.78, 0.16, 0.14)
+		material.roughness = 0.35
+		_pin.material_override = material
+		_pin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_pin)
+	var card_size: Vector2 = polaroid.get_card_size()
+	_pin.position = Vector3(0.0, card_size.y / 2.0 - 0.028, PolaroidPhoto.CARD_THICKNESS + 0.008)
 
 
 func _find_player(node: Node) -> PlayerController:

@@ -787,15 +787,22 @@ func _media_unit(node: Node3D, size: Vector3, back: Vector3) -> void:
 	for x: float in [-local.x / 2.0 + 0.06, local.x / 2.0 - 0.06]:
 		for z: float in [-local.z / 2.0 + 0.06, local.z / 2.0 - 0.06]:
 			_box(body, "Leg", Vector3(x, 0.05, z), Vector3(0.04, 0.1, 0.04), "wood_trim")
-	_box(body, "Carcass", Vector3(0.0, 0.1 + (local.y - 0.1) / 2.0, 0.0), Vector3(local.x, local.y - 0.1, local.z), "wood_plank_light")
-	_box(body, "Top", Vector3(0.0, local.y - 0.01, 0.0), Vector3(local.x + 0.02, 0.02, local.z + 0.02), "wood_trim")
 	var third: float = local.x / 3.0
+	var carcass_height: float = local.y - 0.1
+	var carcass_mid_y: float = 0.1 + carcass_height / 2.0
+	# Two closed drawer blocks and a real open compartment between them (the
+	# old dark box sat flush with the front and flickered against it).
+	for side: float in [-1.0, 1.0]:
+		_box(body, "Carcass", Vector3(side * third, carcass_mid_y, 0.0), Vector3(third, carcass_height, local.z), "wood_plank_light")
+	_box(body, "ShelfBottom", Vector3(0.0, 0.1 + 0.01, 0.0), Vector3(third, 0.02, local.z), "wood_plank_light")
+	_box(body, "ShelfBack", Vector3(0.0, carcass_mid_y, -local.z / 2.0 + 0.01), Vector3(third, carcass_height, 0.02), "wood_plank_dark")
+	_box(body, "Top", Vector3(0.0, local.y - 0.01, 0.0), Vector3(local.x + 0.02, 0.02, local.z + 0.02), "wood_trim")
 	for index: int in [0, 2]:
 		var x: float = -local.x / 2.0 + (float(index) + 0.5) * third
 		_box(body, "Drawer", Vector3(x, 0.1 + (local.y - 0.1) / 2.0, local.z / 2.0 + 0.008), Vector3(third - 0.02, local.y - 0.16, 0.016), "wood_plank_dark")
 		_box(body, "Pull", Vector3(x, local.y - 0.12, local.z / 2.0 + 0.022), Vector3(0.16, 0.015, 0.015), "metal")
-	_box(body, "OpenShelf", Vector3(0.0, 0.1 + (local.y - 0.1) / 2.0, local.z / 2.0 - 0.15), Vector3(third - 0.04, local.y - 0.18, 0.3), "screen")
-	_box(body, "GameConsole", Vector3(0.0, 0.18, local.z / 2.0 - 0.15), Vector3(0.3, 0.06, 0.22), "white_paint")
+	_box(body, "GameConsole", Vector3(0.0, 0.12 + 0.03, 0.0), Vector3(0.3, 0.06, 0.22), "white_paint")
+	_box(body, "Router", Vector3(-third * 0.3, 0.12 + 0.02, -0.05), Vector3(0.12, 0.04, 0.1), "charcoal")
 	_box(body, "Soundbar", Vector3(0.0, local.y + 0.035, local.z * 0.2), Vector3(local.x * 0.45, 0.07, 0.09), "charcoal")
 	_cylinder(body, "PlantPot", Vector3(-local.x * 0.38, local.y + 0.08, 0.0), 0.08, 0.16, "ceramic_white")
 	_ball(body, "Plant", Vector3(-local.x * 0.38, local.y + 0.24, 0.0), 0.13, "leaf")

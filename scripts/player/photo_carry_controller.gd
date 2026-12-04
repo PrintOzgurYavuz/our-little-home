@@ -90,13 +90,8 @@ func update_placement_preview(surface: PhotoPlacementSurface, hit_position: Vect
 		hit_position, _placement_rotation, carried_memory_id
 	)
 	var placement_error: String = surface.get_preview_error()
-	var local_position: Array = placement["position"]
-	var local_rotation: Array = placement["rotation"]
-	var local_scale: Array = placement["scale"]
-	var photo_transform: Transform3D = Transform3D(
-		Basis.from_euler(Vector3(local_rotation[0], local_rotation[1], local_rotation[2]))
-			.scaled(Vector3(local_scale[0], local_scale[1], local_scale[2])),
-		Vector3(local_position[0], local_position[1], local_position[2])
+	var photo_transform: Transform3D = surface.photo_local_transform(
+		placement["position"], placement["rotation"], placement["scale"]
 	)
 	_placement_preview.global_transform = surface.global_transform * photo_transform
 	_placement_preview.set_preview_mode(true, placement_error == "")

@@ -23,6 +23,7 @@ var _letters_root: Node3D
 func _ready() -> void:
 	add_to_group("letter_boards")
 	if draw_corkboard:
+		add_to_group("photo_pin_boards")
 		_build_corkboard()
 	_letters_root = Node3D.new()
 	_letters_root.name = "Letters"
@@ -35,6 +36,16 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if SaveManager.letters_changed.is_connected(_rebuild_letters):
 		SaveManager.letters_changed.disconnect(_rebuild_letters)
+
+
+const FRAME_WIDTH: float = 0.04
+## Front of the cork, in this node's local Z.
+const CORK_FRONT_Z: float = 0.024
+
+
+## Outer size including the wooden frame.
+func get_outer_size() -> Vector2:
+	return board_size + Vector2.ONE * FRAME_WIDTH * 2.0
 
 
 func get_slot_count() -> int:
@@ -103,7 +114,7 @@ func _category_label(category_id: String) -> String:
 
 
 func _build_corkboard() -> void:
-	var frame_width: float = 0.04
+	var frame_width: float = FRAME_WIDTH
 	_add_box("Cork", Vector3(0.0, 0.0, 0.012), Vector3(board_size.x, board_size.y, 0.024), "cork")
 	var outer := board_size + Vector2(frame_width * 2.0, frame_width * 2.0)
 	_add_box("FrameTop", Vector3(0.0, outer.y * 0.5 - frame_width * 0.5, 0.016), Vector3(outer.x, frame_width, 0.032), "wood_trim")

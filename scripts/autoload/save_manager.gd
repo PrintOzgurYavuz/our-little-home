@@ -622,8 +622,10 @@ func reconcile_missing_photo_surfaces() -> Dictionary:
 			var position_data: Array = memory.placement["position"]
 			var rotation_data: Array = memory.placement.get("rotation", [0.0, 0.0, 0.0])
 			var scale_data: Array = memory.placement.get("scale", [1.0, 1.0, 1.0])
+			# Photos placed before a rule existed keep their spot; the
+			# corkboard rule only applies to new placements.
 			recovery_reason = surface.validate_photo_placement(
-				memory.id, position_data, rotation_data, scale_data
+				memory.id, position_data, rotation_data, scale_data, false
 			)
 		if recovery_reason == "":
 			continue

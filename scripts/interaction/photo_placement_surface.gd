@@ -4,6 +4,13 @@ class_name PhotoPlacementSurface
 const EDGE_CLEARANCE: float = 0.035
 const PLACEMENT_COLLISION_MASK: int = 5
 const FRAME_SAME_FACE_DEPTH: float = 0.12
+## Distance kept between a pinned photo and the inside of a corkboard frame.
+const BOARD_PIN_MARGIN: float = 0.03
+const BOARD_OUTSIDE_GAP: float = 0.01
+## Local Z of a photo lying flat on the wall.
+const WALL_PHOTO_Z: float = 0.013
+## Photos further out than this are pinned onto a corkboard.
+const PINNED_PHOTO_MIN_Z: float = 0.02
 
 @export var surface_id: String = ""
 @export var usable_size: Vector2 = Vector2(1.0, 3.0)
@@ -41,7 +48,8 @@ func validate_photo_placement(
 	memory_id: String,
 	position_data: Array,
 	rotation_data: Array,
-	scale_data: Array
+	scale_data: Array,
+	check_board_rule: bool = true
 ) -> String:
 	var position: Vector3 = _array_to_vector3(position_data)
 	var rotation: Vector3 = _array_to_vector3(rotation_data)
@@ -94,8 +102,72 @@ func validate_photo_placement(
 			and absf(other_position.y - position.y) < half_extents.y + other_half_extents.y + EDGE_CLEARANCE
 		):
 			return "Another photo already occupies that space."
+	var board_error: String = _board_rule_error(position, half_extents) if check_board_rule else ""
+	if board_error != "":
+		return board_error
 	if _overlaps_obstacle(memory_id, position, rotation, photo_scale):
 		return "Something is blocking that part of the wall."
+	return ""
+
+
+## Corkboards on this face, as {board, center (surface-local), inner, outer}
+## where inner/outer are half sizes of the cork and of the framed board.
+func _boards_on_face() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for node: Node in get_tree().get_nodes_in_group("photo_pin_boards"):
+		if not node is LetterBoard:
+			continue
+		var board: LetterBoard = node as LetterBoard
+		var center: Vector3 = to_local(board.global_position)
+		if absf(center.z) > FRAME_SAME_FACE_DEPTH:
+			continue
+		# Collinear wall pieces share a plane; only the piece the board hangs on counts.
+		if absf(center.x) > usable_size.x / 2.0 or absf(center.y) > usable_size.y / 2.0:
+			continue
+		if board.global_transform.basis.z.normalized().dot(global_transform.basis.z.normalized()) < 0.9:
+			continue
+		result.append({
+			"board": board,
+			"center": center,
+			"inner": board.board_size / 2.0,
+			"outer": board.get_outer_size() / 2.0,
+		})
+	return result
+
+
+## The corkboard a photo at this spot lies completely on, or {} when none.
+func _board_holding(position: Vector3, half_extents: Vector2) -> Dictionary:
+	for entry: Dictionary in _boards_on_face():
+		var center: Vector3 = entry["center"]
+		var room: Vector2 = (entry["inner"] as Vector2) - Vector2.ONE * BOARD_PIN_MARGIN
+		if (
+			absf(position.x - center.x) + half_extents.x <= room.x
+			and absf(position.y - center.y) + half_extents.y <= room.y
+		):
+			return entry
+	return {}
+
+
+## Photos go either fully on a corkboard's cork (held by a pin, clear of the
+## frame) or fully beside the board; never across or under its frame.
+func _board_rule_error(position: Vector3, half_extents: Vector2) -> String:
+	for entry: Dictionary in _boards_on_face():
+		var center: Vector3 = entry["center"]
+		var outer: Vector2 = entry["outer"]
+		var dx: float = absf(position.x - center.x)
+		var dy: float = absf(position.y - center.y)
+		if dx >= outer.x + half_extents.x + BOARD_OUTSIDE_GAP or dy >= outer.y + half_extents.y + BOARD_OUTSIDE_GAP:
+			continue
+		if _board_holding(position, half_extents) != entry:
+			return "Put the photo fully on the corkboard (it gets a pin) or fully beside it, not over the frame."
+		var board: LetterBoard = entry["board"]
+		for note: PinnedLetter in board.get_pinned_letter_nodes():
+			var note_center: Vector3 = to_local(note.global_position)
+			if (
+				absf(note_center.x - position.x) < half_extents.x + board.note_size.x / 2.0
+				and absf(note_center.y - position.y) < half_extents.y + board.note_size.y / 2.0
+			):
+				return "A letter is already pinned there."
 	return ""
 
 
@@ -105,9 +177,15 @@ func placement_from_world_position(
 	memory_id: String = ""
 ) -> Dictionary:
 	var local_position: Vector3 = to_local(world_position)
-	local_position.z = 0.013
+	local_position.z = WALL_PHOTO_Z
 	var rotation: Vector3 = Vector3(0.0, 0.0, wrapf(rotation_z, -PI, PI))
 	var photo_scale: Vector3 = Vector3.ONE
+	# On a corkboard the photo lies on the cork, in front of the wall.
+	var board: Dictionary = _board_holding(
+		local_position, _photo_half_extents(memory_id, rotation.z, photo_scale)
+	)
+	if not board.is_empty():
+		local_position.z = (board["center"] as Vector3).z + LetterBoard.CORK_FRONT_Z + 0.004
 	_preview_error = validate_photo_placement(
 		memory_id,
 		_vector3_to_array(local_position),
@@ -120,6 +198,19 @@ func placement_from_world_position(
 		"rotation": _vector3_to_array(rotation),
 		"scale": _vector3_to_array(photo_scale),
 	}
+
+
+## Local transform of a photo on this surface. Some wall surfaces were built
+## with a left-handed basis (tangent and normal in the "wrong" order), which
+## shows the picture mirrored; flipping the card's own X undoes that without
+## moving photos that are already saved on those walls.
+func photo_local_transform(position_data: Array, rotation_data: Array, scale_data: Array) -> Transform3D:
+	var photo_basis: Basis = Basis.from_euler(_array_to_vector3(rotation_data)).scaled(
+		_array_to_vector3(scale_data)
+	)
+	if global_transform.basis.determinant() < 0.0:
+		photo_basis = photo_basis * Basis.from_scale(Vector3(-1.0, 1.0, 1.0))
+	return Transform3D(photo_basis, _array_to_vector3(position_data))
 
 
 func get_preview_error() -> String:
@@ -182,14 +273,12 @@ func _sync_placed_photos() -> void:
 		var photo: FreePlacedPhoto = photo_scene.instantiate() as FreePlacedPhoto
 		photo.memory_id = memory.id
 		add_child(photo)
-		var scale_data: Array = memory.placement.get("scale", [1.0, 1.0, 1.0])
-		photo.transform = Transform3D(
-			Basis.from_euler(_array_to_vector3(
-				memory.placement.get("rotation", [0.0, 0.0, 0.0])
-			))
-				.scaled(_array_to_vector3(scale_data)),
-			_array_to_vector3(memory.placement["position"])
+		photo.transform = photo_local_transform(
+			memory.placement["position"],
+			memory.placement.get("rotation", [0.0, 0.0, 0.0]),
+			memory.placement.get("scale", [1.0, 1.0, 1.0])
 		)
+		photo.set_pinned(float(memory.placement["position"][2]) > PINNED_PHOTO_MIN_Z)
 		_placed_photos[memory.id] = photo
 
 	for memory_id: String in _placed_photos.keys():

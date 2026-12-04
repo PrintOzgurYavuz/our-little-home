@@ -13,7 +13,8 @@ extends Node
 
 signal sync_status_changed
 
-const SYNC_INTERVAL_SECONDS: float = 30.0
+## How often the other computer's changes are fetched (one small request).
+const SYNC_INTERVAL_SECONDS: float = 10.0
 const CHANGE_DELAY_SECONDS: float = 2.0
 const MAX_IMAGE_SIDE: int = 2048
 const JPEG_QUALITY: float = 0.85

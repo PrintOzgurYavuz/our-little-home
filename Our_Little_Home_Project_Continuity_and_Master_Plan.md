@@ -1740,3 +1740,39 @@ live-testing the existing auth foundation).
     and a later successful refresh replace the old message.
 -   Headless suite 11/12 (known `memory_ui_flow_test`), live sync probe
     0 failures. Pushed as 0.1.1.
+
+### 4 December 2026 --- owner's wish list, first batch (0.1.2)
+
+-   Owner's long list after the Mac test (boards, wall colours, study,
+    TV unit, letters placeable like photos, doors with animation, garage
+    and car, wider modern fridge, stair snag, leaving the garden / back
+    garden / nicer boundary, record player by the pool, string lights and
+    decor on the pergola, lounge seating and BBQ, stair texture, dog house
+    and bowl, mirrored photos, automatic sync, characters seeing each
+    other, My Homes with "add a home" (offline or shared, create or join),
+    clearer sign-in/sign-up errors, several homes per account).
+-   Done in this batch:
+    -   Mirrored photos: 53 of 104 wall surfaces had a left-handed basis;
+        `PhotoPlacementSurface.photo_local_transform` flips the card so
+        saved positions do not move. Preview uses the same transform.
+    -   Corkboards: a new photo is either fully on the cork (lies on the
+        cork, red push pin at top centre, kept 3 cm inside the frame) or
+        fully beside the board; never over the frame. Existing photos are
+        not re-checked against this rule (load-time validation skips it).
+    -   Stairs: the hall-side rails stopped poking through the upper hall
+        floor next to the stairwell guardrail (now end at a newel post
+        below the slab); the space under the stairs is closed with a
+        sloped side wall and an end wall (players could walk under the
+        high end and wedge). Clearance probe: no hits on the stair lanes.
+    -   TV unit: real open middle compartment instead of a dark box flush
+        with the front (z-fighting).
+    -   Pause menu: "Sync now" removed; sync is automatic (2 s after a
+        change, fetch every 10 s instead of 30 s).
+-   Incident: the first board-rule probe ran against the owner's device
+    home and the load-time check cleared one photo's wall placement in
+    `memories.json`. Restored from `memories.json.bak` (only that field
+    differed) and the load-time path no longer applies new rules.
+-   Tools: `tools/board_rule_probe`, `tools/stair_clearance_probe`,
+    `tools/shot_capture` (fixed views to PNG).
+-   Tests: headless 11/12 (known `memory_ui_flow_test`), live sync probe
+    0 failures, owner's device-home files unchanged.

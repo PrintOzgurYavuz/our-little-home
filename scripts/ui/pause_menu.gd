@@ -1,7 +1,6 @@
 extends CanvasLayer
 
 var _sync_label: Label
-var _sync_button: Button
 
 
 func _ready() -> void:
@@ -24,7 +23,8 @@ func _resume() -> void:
 	AppManager.set_paused(false)
 
 
-## Shared homes only: one quiet line about the sync and a "Sync now" button.
+## Shared homes only: one quiet line about the sync. Syncing itself is
+## automatic (right after every change and every few seconds).
 func _build_sync_row() -> void:
 	var contents: VBoxContainer = $CenterContainer/PausePanel/PauseContents
 	_sync_label = Label.new()
@@ -36,21 +36,13 @@ func _build_sync_row() -> void:
 	_sync_label.modulate = Color(1, 1, 1, 0.75)
 	contents.add_child(_sync_label)
 	contents.move_child(_sync_label, 1)
-	_sync_button = Button.new()
-	_sync_button.name = "SyncNowButton"
-	_sync_button.text = "Sync now"
-	_sync_button.pressed.connect(SyncManager.sync_now)
-	contents.add_child(_sync_button)
-	contents.move_child(_sync_button, contents.get_child_count() - 2)
 
 
 func _refresh_sync() -> void:
 	var shared: bool = SyncManager.get_home_id() != ""
 	_sync_label.visible = shared
-	_sync_button.visible = shared
 	if not shared:
 		return
-	_sync_button.disabled = SyncManager.status == "syncing"
 	match SyncManager.status:
 		"syncing":
 			_sync_label.text = "Syncing with your shared home..."

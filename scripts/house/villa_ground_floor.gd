@@ -965,6 +965,49 @@ func _build_staircase() -> void:
 		stair_body.add_child(step)
 
 	_add_stair_rails(stair_body, ramp_basis, ramp_center, ramp_length, low_z, high_z)
+	_add_under_stair_enclosure(start_x, end_x, low_z, high_z, rise - RAMP_THICKNESS / cos(ramp_angle) - 0.02)
+
+
+## Closes the space under the stairs (as in a real house): a sloped side wall
+## along the hall and an end wall under the top step. Without it a player can
+## walk under the high end and get wedged against the slanted underside.
+func _add_under_stair_enclosure(start_x: float, end_x: float, low_z: float, high_z: float, top_y: float) -> void:
+	const PANEL: float = 0.06
+	var material: StandardMaterial3D = HOUSE_MATERIALS.get_material("wall_living")
+	var run: float = start_x - end_x
+	var side: StaticBody3D = StaticBody3D.new()
+	side.name = "UnderStairSideWall"
+	side.add_to_group("villa_under_stair")
+	# Set back slightly so its face is not in the same plane as the step sides.
+	side.position = Vector3((start_x + end_x) / 2.0, top_y / 2.0, low_z + PANEL / 2.0 + 0.012)
+	add_child(side)
+	var prism: PrismMesh = PrismMesh.new()
+	prism.left_to_right = 0.0
+	prism.size = Vector3(run, top_y, PANEL)
+	var mesh_node: MeshInstance3D = MeshInstance3D.new()
+	mesh_node.name = "MeshInstance3D"
+	mesh_node.mesh = prism
+	mesh_node.material_override = material
+	side.add_child(mesh_node)
+	var hull: ConvexPolygonShape3D = ConvexPolygonShape3D.new()
+	var half: Vector3 = prism.size / 2.0
+	hull.points = PackedVector3Array([
+		Vector3(-half.x, -half.y, -half.z), Vector3(half.x, -half.y, -half.z), Vector3(-half.x, half.y, -half.z),
+		Vector3(-half.x, -half.y, half.z), Vector3(half.x, -half.y, half.z), Vector3(-half.x, half.y, half.z),
+	])
+	var side_collision: CollisionShape3D = CollisionShape3D.new()
+	side_collision.name = "CollisionShape3D"
+	side_collision.shape = hull
+	side.add_child(side_collision)
+	var inner_high_z: float = high_z - float(layout_data["ext_wall_thickness"]) / 2.0
+	_add_box_body(
+		"UnderStairEndWall",
+		Vector3(end_x + PANEL / 2.0, top_y / 2.0, (low_z + inner_high_z) / 2.0),
+		Basis.IDENTITY,
+		Vector3(PANEL, top_y, inner_high_z - low_z),
+		material,
+		"villa_under_stair"
+	)
 
 
 func _add_stair_rails(
@@ -976,18 +1019,41 @@ func _add_stair_rails(
 	high_z: float
 ) -> void:
 	var rail_material: StandardMaterial3D = HOUSE_MATERIALS.get_material("wood_trim")
+	# The hall-side rails stop below the upper slab, where the upper-floor
+	# guardrail takes over; running them to the top made them poke through
+	# the upper hall floor next to that guardrail and snag the player.
+	var slab_underside: float = float(layout_data["floor_height"]) - 0.25
+	var down_slope: float = absf(ramp_basis.x.y)
 	for side_z: float in [low_z, high_z]:
+		var z_offset: Vector3 = Vector3(0.0, 0.0, side_z - (low_z + high_z) / 2.0)
+		# Along-ramp coordinate u: +ramp_length/2 at the foot, -ramp_length/2 at the top.
+		var top_u: float = -ramp_length / 2.0
+		if is_equal_approx(side_z, low_z):
+			var highest_centre_y: float = slab_underside - 0.95 * ramp_basis.y.y - 0.05
+			top_u = maxf(top_u, (ramp_center.y - highest_centre_y) / down_slope)
+		var length: float = ramp_length / 2.0 - top_u
+		var centre_u: float = (top_u + ramp_length / 2.0) / 2.0
 		for rail_height: float in [0.55, 0.95]:
 			var rail: StaticBody3D = _add_box_body(
 				"StairRail",
-				ramp_center + ramp_basis.y * rail_height
-					+ Vector3(0.0, 0.0, side_z - (low_z + high_z) / 2.0),
+				ramp_center + ramp_basis.x * centre_u + ramp_basis.y * rail_height + z_offset,
 				ramp_basis,
-				Vector3(ramp_length, 0.07, 0.07),
+				Vector3(length, 0.07, 0.07),
 				rail_material,
 				"villa_stair_railings"
 			)
 			rail.reparent(parent, true)
+		if top_u > -ramp_length / 2.0:
+			var post_base: Vector3 = ramp_center + ramp_basis.x * top_u + ramp_basis.y * 0.06 + z_offset
+			var post: StaticBody3D = _add_box_body(
+				"StairNewelPost",
+				post_base + Vector3.UP * 0.52,
+				Basis.IDENTITY,
+				Vector3(0.09, 1.04, 0.09),
+				rail_material,
+				"villa_stair_railings"
+			)
+			post.reparent(parent, true)
 
 
 func _build_balcony_railings() -> void:
