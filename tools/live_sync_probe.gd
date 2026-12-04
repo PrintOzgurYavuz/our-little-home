@@ -26,6 +26,14 @@ func _ready() -> void:
 		return
 	await get_tree().process_frame
 
+	# --- Sign-in and sign-up messages say why they were refused ------------
+	var wrong: Dictionary = await SessionManager.sign_in(str(accounts["a"]["email"]), "definitely-wrong-password", false)
+	_check(not bool(wrong.get("ok", true)) and str(wrong.get("error", "")).contains("no account matches"), "wrong password explains itself (%s)" % wrong.get("error", ""))
+	var taken: Dictionary = await SessionManager.register_account(str(accounts["a"]["email"]), "another-password-123", "Probe", false)
+	_check(not bool(taken.get("ok", true)) and str(taken.get("error", "")).contains("already exists"), "existing email explains itself (%s)" % taken.get("error", ""))
+	var short: Dictionary = await SessionManager.register_account("someone@example.com", "abc", "Probe", false)
+	_check(str(short.get("error", "")).contains("too short"), "short password explains itself (%s)" % short.get("error", ""))
+
 	# --- Computer 1: A adds a photo memory and a letter ---------------------
 	await _sign_in(accounts["a"])
 	if _home_id == "":
@@ -58,6 +66,7 @@ func _ready() -> void:
 	# --- Computer 2: B starts with an empty folder and gets everything -------
 	_wipe_home_folder()
 	await _sign_in(accounts["b"])
+	_check(SessionManager.get_shared_homes().size() >= 2, "B sees both of B's shared homes (%d)" % SessionManager.get_shared_homes().size())
 	SaveManager.set_active_home("")
 	SaveManager.set_active_home(_home_id)
 	SyncManager.start(_home_id)
@@ -114,7 +123,11 @@ func _sign_in(credentials: Dictionary) -> void:
 	var result: Dictionary = await SessionManager.sign_in(str(credentials["email"]), str(credentials["password"]), false)
 	_check(bool(result.get("ok", false)), "sign in %s" % str(credentials["email"]).get_slice("@", 0))
 	await SessionManager.refresh_home()
-	_home_id = str(SessionManager.get_current_home().get("home_id", ""))
+	# The two-person test home is the one named "Test home A".
+	_home_id = ""
+	for home: Dictionary in SessionManager.get_shared_homes():
+		if str(home.get("name", "")) == "Test home A":
+			_home_id = str(home["home_id"])
 
 
 func _wait_sync() -> void:

@@ -101,6 +101,106 @@ func _open_home_stores() -> void:
 	_load_letters()
 
 
+# --- Homes kept only on this computer ----------------------------------------
+
+const OFFLINE_HOMES_FILE: String = "user://homes/offline_homes.json"
+const DEVICE_HOME_NAME: String = "Our Little Home"
+
+
+## Homes that live only on this computer: [{id, name}]. id "" is the original
+## device home (user://memories), listed only when it holds photos or letters,
+## so a fresh install starts with no home until the player adds one.
+func get_offline_homes() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if device_home_has_content():
+		result.append({"id": "", "name": DEVICE_HOME_NAME})
+	for entry: Dictionary in _read_offline_home_registry():
+		if is_valid_home_id(str(entry.get("id", ""))):
+			result.append({"id": str(entry["id"]), "name": str(entry.get("name", "My home"))})
+	return result
+
+
+func is_offline_home(home_id: String) -> bool:
+	if home_id == "":
+		return true
+	for entry: Dictionary in _read_offline_home_registry():
+		if str(entry.get("id", "")) == home_id:
+			return true
+	return false
+
+
+## Adds a new empty home that stays on this computer. Returns {id} or {error}.
+func create_offline_home(home_name: String) -> Dictionary:
+	var clean_name: String = home_name.strip_edges()
+	if clean_name == "":
+		return {"error": "Not created: give the home a name."}
+	if clean_name.length() > 80:
+		return {"error": "Not created: the name must be 80 characters or fewer."}
+	var home_id: String = _new_uuid()
+	var folder_error: Error = DirAccess.make_dir_recursive_absolute(
+		ProjectSettings.globalize_path(get_home_directory(home_id).path_join("media"))
+	)
+	if folder_error != OK:
+		return {"error": "Not created: the home folder could not be made (error %d)." % folder_error}
+	var registry: Array[Dictionary] = _read_offline_home_registry()
+	registry.append({"id": home_id, "name": clean_name, "created_at": Time.get_datetime_string_from_system(true)})
+	var write_error: String = _write_offline_home_registry(registry)
+	if write_error != "":
+		return {"error": write_error}
+	return {"id": home_id, "name": clean_name}
+
+
+## True when the original device home has any photo or letter on disk.
+func device_home_has_content() -> bool:
+	for path: String in [DATA_FILE, LETTER_DATA_FILE]:
+		if not FileAccess.file_exists(path):
+			continue
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if parsed is Dictionary:
+			for value: Variant in (parsed as Dictionary).values():
+				if (value is Array and not (value as Array).is_empty()) or (value is Dictionary and not (value as Dictionary).is_empty()):
+					return true
+		elif parsed is Array and not (parsed as Array).is_empty():
+			return true
+	return false
+
+
+func _read_offline_home_registry() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if not FileAccess.file_exists(OFFLINE_HOMES_FILE):
+		return result
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(OFFLINE_HOMES_FILE))
+	if parsed is Dictionary and (parsed as Dictionary).get("homes") is Array:
+		for entry: Variant in parsed["homes"]:
+			if entry is Dictionary:
+				result.append(entry)
+	return result
+
+
+func _write_offline_home_registry(registry: Array[Dictionary]) -> String:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(HOMES_DIRECTORY))
+	var temporary_path: String = OFFLINE_HOMES_FILE + ".tmp"
+	var file: FileAccess = FileAccess.open(temporary_path, FileAccess.WRITE)
+	if file == null:
+		return "Not created: the list of homes could not be saved (error %d)." % FileAccess.get_open_error()
+	file.store_string(JSON.stringify({"version": 1, "homes": registry}, "\t"))
+	file.close()
+	var rename_error: Error = DirAccess.rename_absolute(
+		ProjectSettings.globalize_path(temporary_path), ProjectSettings.globalize_path(OFFLINE_HOMES_FILE)
+	)
+	if rename_error != OK:
+		return "Not created: the list of homes could not be saved (error %d)." % rename_error
+	return ""
+
+
+static func _new_uuid() -> String:
+	var bytes: PackedByteArray = Crypto.new().generate_random_bytes(16)
+	bytes[6] = (bytes[6] & 0x0f) | 0x40
+	bytes[8] = (bytes[8] & 0x3f) | 0x80
+	var hex: String = bytes.hex_encode()
+	return "%s-%s-%s-%s-%s" % [hex.substr(0, 8), hex.substr(8, 4), hex.substr(12, 4), hex.substr(16, 4), hex.substr(20, 12)]
+
+
 ## Copies the device home's photos and letters into a shared home's folder
 ## (same ids, photo files copied). Records that already exist there are kept.
 ## The device home is not changed. Returns {"memories": n, "letters": n}.

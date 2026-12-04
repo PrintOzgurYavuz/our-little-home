@@ -9,6 +9,8 @@ const AUTH_PASSWORD_PATH: String = "/auth/v1/token?grant_type=password"
 const AUTH_REFRESH_PATH: String = "/auth/v1/token?grant_type=refresh_token"
 const AUTH_LOGOUT_PATH: String = "/auth/v1/logout"
 const REFRESH_BEFORE_EXPIRY_SECONDS: int = 45
+const MIN_PASSWORD_LENGTH: int = 6
+const MAX_PASSWORD_LENGTH: int = 72
 
 var auth_state: String = "loading"
 var status_message: String = "Checking account configuration..."
@@ -16,6 +18,8 @@ var session_restore_enabled: bool = true
 var _session: Dictionary = {}
 var _remember_device: bool = false
 var _active_home: Dictionary = {}
+## Every shared home of the signed-in account, oldest membership first.
+var _homes: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -38,6 +42,38 @@ func get_user() -> Dictionary:
 
 func get_current_home() -> Dictionary:
 	return _active_home.duplicate(true)
+
+
+## All shared homes of the account: [{home_id, name, role, joined_at}].
+func get_shared_homes() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for home: Dictionary in _homes:
+		result.append(home.duplicate(true))
+	return result
+
+
+func get_shared_home(home_id: String) -> Dictionary:
+	for home: Dictionary in _homes:
+		if str(home.get("home_id", "")) == home_id:
+			return home.duplicate(true)
+	return {}
+
+
+## Makes one of the account's homes the current one (for invitations).
+func select_home(home_id: String) -> void:
+	var home: Dictionary = get_shared_home(home_id)
+	if not home.is_empty():
+		_active_home = home
+		session_changed.emit()
+
+
+func _remember_home(home: Dictionary) -> void:
+	var home_id: String = str(home.get("home_id", ""))
+	for index: int in range(_homes.size()):
+		if str(_homes[index].get("home_id", "")) == home_id:
+			_homes[index] = home.duplicate(true)
+			return
+	_homes.append(home.duplicate(true))
 
 
 func ensure_session_valid() -> bool:
@@ -68,11 +104,13 @@ func register_account(
 	display_name: String,
 	remember_device: bool
 ) -> Dictionary:
+	if display_name.strip_edges() == "":
+		return {"ok": false, "error": "Not accepted: enter your name (it is shown to the people you share a home with)."}
+	if display_name.strip_edges().length() > 80:
+		return {"ok": false, "error": "Not accepted: your name must be 80 characters or fewer."}
 	var validation_error: String = _validate_credentials(email, password)
 	if validation_error != "":
 		return {"ok": false, "error": validation_error}
-	if display_name.strip_edges().length() > 80:
-		return {"ok": false, "error": "Display name must be 80 characters or fewer."}
 	_set_state("loading", "Creating your account...")
 	var response: Dictionary = await BackendClient.request_json(
 		AUTH_SIGN_UP_PATH,
@@ -84,7 +122,8 @@ func register_account(
 		}
 	)
 	if not bool(response.get("ok", false)):
-		_set_state(_offline_or_signed_out_state(), str(response.get("error", "Registration failed.")))
+		response["error"] = _friendly_auth_error(response, "sign_up")
+		_set_state(_offline_or_signed_out_state(), str(response["error"]))
 		return response
 	var response_data: Variant = response.get("data")
 	if not response_data is Dictionary:
@@ -123,7 +162,8 @@ func sign_in(email: String, password: String, remember_device: bool) -> Dictiona
 		{"email": email.strip_edges(), "password": password}
 	)
 	if not bool(response.get("ok", false)):
-		_set_state(_offline_or_signed_out_state(), str(response.get("error", "Sign-in failed.")))
+		response["error"] = _friendly_auth_error(response, "sign_in")
+		_set_state(_offline_or_signed_out_state(), str(response["error"]))
 		return response
 	var response_data: Variant = response.get("data")
 	if not response_data is Dictionary or not _apply_auth_response(response_data, {}):
@@ -157,6 +197,7 @@ func sign_out() -> Dictionary:
 	var storage_error: String = _clear_saved_session()
 	_session.clear()
 	_active_home.clear()
+	_homes.clear()
 	_remember_device = false
 	if bool(remote_result.get("ok", false)):
 		var message: String = "Signed out on this device."
@@ -190,28 +231,45 @@ func call_rpc(function_name: String, payload: Dictionary) -> Dictionary:
 	return await _authenticated_rpc(function_name, payload)
 
 
+## Reloads every shared home the account belongs to. Kept under its old name
+## because many screens call it.
 func refresh_home() -> Dictionary:
-	var response: Dictionary = await _authenticated_rpc("get_my_home", {})
+	var user_id: String = str(get_user().get("id", ""))
+	var response: Dictionary = await _authenticated_request(
+		"/rest/v1/home_members?select=home_id,role,joined_at,homes(name)&user_id=eq.%s&order=joined_at.asc" % user_id.uri_encode(),
+		HTTPClient.METHOD_GET,
+		{}
+	)
 	if not bool(response.get("ok", false)):
-		_active_home.clear()
 		if not _session.is_empty():
 			_set_state(
 				"authenticated",
-				"Signed in, but the shared home could not be loaded: %s"
+				"Signed in, but your shared homes could not be loaded: %s"
 				% str(response.get("error", "unknown server response"))
 			)
 		return response
-	var home_data: Variant = response.get("data")
-	if home_data is Array:
-		home_data = home_data[0] if not home_data.is_empty() else null
-	if home_data is Dictionary:
-		_active_home = home_data.duplicate(true)
-	else:
-		_active_home.clear()
-	if status_message.begins_with("Signed in, but the shared home could not be loaded"):
+	var homes: Array[Dictionary] = []
+	var rows: Variant = response.get("data")
+	if rows is Array:
+		for row: Variant in rows:
+			if not row is Dictionary:
+				continue
+			var home_info: Variant = (row as Dictionary).get("homes")
+			homes.append({
+				"home_id": str(row.get("home_id", "")),
+				"name": str((home_info as Dictionary).get("name", "Shared home")) if home_info is Dictionary else "Shared home",
+				"role": str(row.get("role", "member")),
+				"joined_at": str(row.get("joined_at", "")),
+			})
+	_homes = homes
+	var previous_id: String = str(_active_home.get("home_id", ""))
+	_active_home = get_shared_home(previous_id)
+	if _active_home.is_empty() and not _homes.is_empty():
+		_active_home = _homes[0].duplicate(true)
+	if status_message.begins_with("Signed in, but"):
 		status_message = "Signed in."
 	session_changed.emit()
-	return {"ok": true, "home": get_current_home()}
+	return {"ok": true, "home": get_current_home(), "homes": get_shared_homes()}
 
 
 func create_home(home_name: String) -> Dictionary:
@@ -225,6 +283,7 @@ func create_home(home_name: String) -> Dictionary:
 	)
 	if bool(response.get("ok", false)) and response.get("data") is Dictionary:
 		_active_home = response["data"].duplicate(true)
+		_remember_home(_active_home)
 		session_changed.emit()
 	return response
 
@@ -247,6 +306,7 @@ func join_home_invitation(invitation_code: String) -> Dictionary:
 	)
 	if bool(response.get("ok", false)) and response.get("data") is Dictionary:
 		_active_home = response["data"].duplicate(true)
+		_remember_home(_active_home)
 		# Replace any older "could not load the home" message.
 		_set_state("authenticated", "You joined %s." % str(_active_home.get("name", "the shared home")))
 	return response
@@ -301,6 +361,10 @@ func _restore_saved_session() -> void:
 
 
 func _authenticated_rpc(function_name: String, payload: Dictionary) -> Dictionary:
+	return await _authenticated_request("/rest/v1/rpc/" + function_name, HTTPClient.METHOD_POST, payload)
+
+
+func _authenticated_request(path: String, method: HTTPClient.Method, payload: Dictionary) -> Dictionary:
 	if not BackendClient.is_configured:
 		return {"ok": false, "status": 0, "error": BackendClient.configuration_error}
 	if _session.is_empty():
@@ -318,8 +382,8 @@ func _authenticated_rpc(function_name: String, payload: Dictionary) -> Dictionar
 		if refresh_warning != "":
 			_set_state("authenticated", refresh_warning)
 	var result: Dictionary = await BackendClient.request_json(
-		"/rest/v1/rpc/" + function_name,
-		HTTPClient.METHOD_POST,
+		path,
+		method,
 		payload,
 		str(_session.get("access_token", ""))
 	)
@@ -335,8 +399,8 @@ func _authenticated_rpc(function_name: String, payload: Dictionary) -> Dictionar
 		if retry_warning != "":
 			_set_state("authenticated", retry_warning)
 		result = await BackendClient.request_json(
-			"/rest/v1/rpc/" + function_name,
-			HTTPClient.METHOD_POST,
+			path,
+			method,
 			payload,
 			str(_session.get("access_token", ""))
 		)
@@ -344,6 +408,7 @@ func _authenticated_rpc(function_name: String, payload: Dictionary) -> Dictionar
 		var clear_error: String = _clear_saved_session()
 		_session.clear()
 		_active_home.clear()
+		_homes.clear()
 		_remember_device = false
 		_set_state(
 			"signed_out",
@@ -491,15 +556,52 @@ func _clear_saved_session() -> String:
 
 func _validate_credentials(email: String, password: String) -> String:
 	var normalized_email: String = email.strip_edges()
-	if normalized_email == "" or not normalized_email.contains("@"):
-		return "Enter a valid email address."
+	if normalized_email == "":
+		return "Not accepted: enter your email address."
+	var email_pattern: RegEx = RegEx.new()
+	email_pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
+	if email_pattern.search(normalized_email) == null:
+		return "Not accepted: \"%s\" is not a complete email address (like name@example.com)." % normalized_email
 	if normalized_email.length() > 254:
-		return "Email address must be 254 characters or fewer."
-	if password.length() < 6:
-		return "Password must contain at least 6 characters."
-	if password.length() > 256:
-		return "Password must be 256 characters or fewer."
+		return "Not accepted: the email address is longer than 254 characters."
+	if password == "":
+		return "Not accepted: enter your password."
+	if password.length() < MIN_PASSWORD_LENGTH:
+		return "Not accepted: the password is too short (%d characters; at least %d are needed)." % [password.length(), MIN_PASSWORD_LENGTH]
+	if password.length() > MAX_PASSWORD_LENGTH:
+		return "Not accepted: the password is too long (%d characters; at most %d are allowed)." % [password.length(), MAX_PASSWORD_LENGTH]
 	return ""
+
+
+## Turns Supabase Auth errors into a sentence that says why it was refused.
+## Supabase does not reveal whether an email has an account on a failed
+## sign-in (so strangers cannot probe addresses); the message says so plainly.
+func _friendly_auth_error(response: Dictionary, action: String) -> String:
+	var status: int = int(response.get("status", 0))
+	if status == 0:
+		return str(response.get("error", "Could not reach the server. Check your internet connection."))
+	var data: Variant = response.get("data")
+	var code: String = ""
+	var raw: String = str(response.get("error", ""))
+	if data is Dictionary:
+		code = str((data as Dictionary).get("error_code", (data as Dictionary).get("code", "")))
+	var lowered: String = (code + " " + raw).to_lower()
+	if "invalid_credentials" in lowered or "invalid login credentials" in lowered:
+		return "Not signed in: no account matches this email and password. Check both, or choose \"Create an account\" if you do not have one yet."
+	if "email_not_confirmed" in lowered:
+		return "Not signed in: this account's email address has not been confirmed yet."
+	if "user_already_exists" in lowered or "already registered" in lowered or "email_exists" in lowered:
+		return "Not created: an account with this email already exists. Sign in instead."
+	if "weak_password" in lowered or "password should" in lowered:
+		return "Not accepted: the server says the password is too weak (%s)." % raw
+	if "email_address_invalid" in lowered or "unable to validate email" in lowered or "invalid format" in lowered:
+		return "Not accepted: the server did not accept this email address."
+	if "signup_disabled" in lowered or "signups not allowed" in lowered:
+		return "Not created: creating new accounts is turned off on the server."
+	if status == 429 or "rate_limit" in lowered:
+		return "Too many attempts in a short time. Wait a minute and try again."
+	var prefix: String = "Not signed in" if action == "sign_in" else "Not created"
+	return "%s: %s" % [prefix, raw if raw != "" else "the server refused the request (HTTP %d)." % status]
 
 
 func _offline_or_signed_out_state() -> String:

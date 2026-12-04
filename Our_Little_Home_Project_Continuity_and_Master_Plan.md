@@ -1776,3 +1776,31 @@ live-testing the existing auth foundation).
     `tools/shot_capture` (fixed views to PNG).
 -   Tests: headless 11/12 (known `memory_ui_flow_test`), live sync probe
     0 failures, owner's device-home files unchanged.
+
+### 4 December 2026 --- My Homes, several homes, clearer sign-in (0.1.3)
+
+-   The server already allowed one account in several homes; only the
+    client read the first. `SessionManager.refresh_home()` now reads every
+    membership (`home_members` with embedded `homes(name)`, allowed by the
+    existing RLS policies, so no migration), `get_shared_homes()`,
+    `select_home()`.
+-   Homes only on this computer: `SaveManager.get_offline_homes()`,
+    `create_offline_home(name)` (registry `user://homes/offline_homes.json`,
+    each home in `user://homes/<uuid>/`). The original device home is
+    listed as "Our Little Home" only when it holds photos or letters, so a
+    fresh install shows no home until one is added.
+-   My Homes rewritten (`scripts/ui/homes_panel.gd`): saved homes list,
+    "Add a home" → "Just for me" (name) or "Shared with someone" (sign in
+    first, then create or join with a code); owners have "Invite someone"
+    with a copyable one-time code on the home card. A new shared home
+    starts empty (no copy of the device home any more).
+-   Account panel: separate "Sign in" and "Create an account" screens
+    (name required, password typed twice); home controls moved to My
+    Homes. Refusals say why: wrong email/password (Supabase does not reveal
+    whether the email exists), email already registered, too short/long
+    password with counts, bad email, rate limit, network.
+-   Tests: `homes_menu_test` covers the add flow (and removes what it
+    adds); live probe checks the three refusal messages and that B sees
+    both of B's homes. Headless 11/12 (known `memory_ui_flow_test`),
+    live probe 0 failures, owner's device-home files unchanged.
+    Screens checked by screenshot (`tools/ui_capture`).

@@ -5,6 +5,14 @@ var _latest_invitation_id: String = ""
 var _latest_invitation_token: String = ""
 var _current_user_id: String = ""
 var _current_home_id: String = ""
+## "sign_in" or "sign_up": two separate screens instead of one mixed form.
+var mode: String = "sign_in"
+var _confirm_field: LineEdit
+var _switch_button: Button
+var _homes_hint: Label
+
+const AUTH: String = "Center/Panel/Margin/Scroll/Contents/AuthForm"
+const HOME: String = "Center/Panel/Margin/Scroll/Contents/HomeForm"
 
 
 func _ready() -> void:
@@ -25,6 +33,7 @@ func _ready() -> void:
 		_on_copy_invitation_pressed
 	)
 	$Center/Panel/Margin/Scroll/Contents/HomeForm/SignOutButton.pressed.connect(_on_sign_out_pressed)
+	_build_mode_controls()
 	SessionManager.session_changed.connect(_refresh_view)
 	_refresh_view()
 
@@ -36,6 +45,7 @@ func _exit_tree() -> void:
 
 func open_panel() -> void:
 	visible = true
+	set_mode("sign_in")
 	_refresh_view()
 	if BackendClient.is_configured and SessionManager.auth_state != "loading":
 		await SessionManager.ensure_session_valid()
@@ -48,6 +58,53 @@ func close_panel() -> void:
 	visible = false
 
 
+func _build_mode_controls() -> void:
+	var auth_form: VBoxContainer = get_node(AUTH)
+	var password: LineEdit = get_node(AUTH + "/PasswordField")
+	password.max_length = 0
+	get_node(AUTH + "/DisplayNameField").placeholder_text = "Your name (shown to the people you share a home with)"
+	_confirm_field = LineEdit.new()
+	_confirm_field.name = "ConfirmPasswordField"
+	_confirm_field.placeholder_text = "Password again"
+	_confirm_field.secret = true
+	_confirm_field.custom_minimum_size = Vector2(0, 42)
+	auth_form.add_child(_confirm_field)
+	auth_form.move_child(_confirm_field, password.get_index() + 1)
+	_switch_button = Button.new()
+	_switch_button.name = "SwitchModeButton"
+	_switch_button.flat = true
+	_switch_button.pressed.connect(func() -> void: set_mode("sign_up" if mode == "sign_in" else "sign_in"))
+	auth_form.add_child(_switch_button)
+	# Creating, joining and inviting live in My Homes now.
+	_homes_hint = Label.new()
+	_homes_hint.name = "HomesHint"
+	_homes_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_homes_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_homes_hint.text = "Your homes, new homes, joining with a code and invitations are all in My Homes."
+	get_node(HOME).add_child(_homes_hint)
+	get_node(HOME).move_child(_homes_hint, get_node(HOME + "/SignOutButton").get_index())
+	set_mode("sign_in")
+
+
+## Switches between the sign-in screen and the create-account screen.
+func set_mode(next_mode: String) -> void:
+	mode = next_mode
+	var signing_up: bool = mode == "sign_up"
+	get_node(AUTH + "/DisplayNameField").visible = signing_up
+	_confirm_field.visible = signing_up
+	_confirm_field.clear()
+	get_node(AUTH + "/AuthButtons/SignInButton").visible = not signing_up
+	get_node(AUTH + "/AuthButtons/RegisterButton").visible = signing_up
+	_switch_button.text = "Already have an account? Sign in" if signing_up else "No account yet? Create one"
+	if not SessionManager.is_authenticated():
+		$Center/Panel/Margin/Scroll/Contents/Heading.text = "Create an account" if signing_up else "Sign in"
+		$Center/Panel/Margin/Scroll/Contents/StatusLabel.text = (
+			"Choose a name, your email and a password (at least %d characters)." % SessionManager.MIN_PASSWORD_LENGTH
+			if signing_up
+			else "Sign in with your email and password."
+		)
+
+
 func _refresh_view() -> void:
 	if not is_inside_tree():
 		return
@@ -57,6 +114,7 @@ func _refresh_view() -> void:
 	$Center/Panel/Margin/Scroll/Contents/StatusLabel.text = SessionManager.status_message
 	_refresh_controls()
 	if not authenticated:
+		$Center/Panel/Margin/Scroll/Contents/OfflineNote.visible = true
 		if _current_user_id != "":
 			_clear_invitation_display()
 		_current_user_id = ""
@@ -67,8 +125,13 @@ func _refresh_view() -> void:
 		$Center/Panel/Margin/Scroll/Contents/HomeForm/HomeNameField.visible = true
 		$Center/Panel/Margin/Scroll/Contents/HomeForm/JoinSection.visible = true
 		$Center/Panel/Margin/Scroll/Contents/HomeForm/InviteActions.visible = false
+		$Center/Panel/Margin/Scroll/Contents/Heading.text = "Create an account" if mode == "sign_up" else "Sign in"
 		return
 
+	$Center/Panel/Margin/Scroll/Contents/Heading.text = "Your account"
+	for old_control: String in ["HomeLabel", "HomeNameField", "CreateHomeButton", "JoinSection", "InviteActions"]:
+		get_node(HOME + "/" + old_control).visible = false
+	$Center/Panel/Margin/Scroll/Contents/OfflineNote.visible = false
 	var user: Dictionary = SessionManager.get_user()
 	var user_id: String = str(user.get("id", ""))
 	var home: Dictionary = SessionManager.get_current_home()
@@ -80,31 +143,6 @@ func _refresh_view() -> void:
 	$Center/Panel/Margin/Scroll/Contents/HomeForm/AccountLabel.text = (
 		"Signed in as %s" % str(user.get("email", user.get("id", "account")))
 	)
-	if home.is_empty():
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/HomeLabel.text = (
-			"No shared home yet. Create one or join with an invitation code."
-		)
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/CreateHomeButton.visible = true
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/HomeNameField.visible = true
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/JoinSection.visible = true
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/CreateHomeButton.disabled = _busy
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/InviteActions.visible = false
-	else:
-		var role: String = str(home.get("role", "member"))
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/HomeLabel.text = (
-			"Shared home: %s (%s)" % [str(home.get("name", "Home")), role]
-		)
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/CreateHomeButton.visible = false
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/HomeNameField.visible = false
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/JoinSection.visible = false
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/InviteActions.visible = role == "owner"
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/InviteActions/CreateInvitationButton.disabled = _busy
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/InviteActions/InviteButtons/RevokeInvitationButton.disabled = (
-			_busy or _latest_invitation_id == ""
-		)
-		$Center/Panel/Margin/Scroll/Contents/HomeForm/InviteActions/InviteButtons/CopyInvitationButton.disabled = (
-			_latest_invitation_token == ""
-		)
 
 
 func _on_sign_in_pressed() -> void:
@@ -124,6 +162,9 @@ func _on_register_pressed() -> void:
 	var email: String = $Center/Panel/Margin/Scroll/Contents/AuthForm/EmailField.text
 	var password: String = $Center/Panel/Margin/Scroll/Contents/AuthForm/PasswordField.text
 	var display_name: String = $Center/Panel/Margin/Scroll/Contents/AuthForm/DisplayNameField.text
+	if password != _confirm_field.text:
+		$Center/Panel/Margin/Scroll/Contents/StatusLabel.text = "Not accepted: the two passwords are different. Type the same password twice."
+		return
 	await _run_auth_action(
 		SessionManager.register_account.bind(
 			email,
@@ -133,6 +174,7 @@ func _on_register_pressed() -> void:
 		)
 	)
 	$Center/Panel/Margin/Scroll/Contents/AuthForm/PasswordField.clear()
+	_confirm_field.clear()
 
 
 func _run_auth_action(action: Callable) -> void:
@@ -152,6 +194,9 @@ func _run_auth_action(action: Callable) -> void:
 		$Center/Panel/Margin/Scroll/Contents/StatusLabel.text = str(result.get("message", "Check your email to confirm your account."))
 	else:
 		$Center/Panel/Margin/Scroll/Contents/StatusLabel.text = SessionManager.status_message
+		if SessionManager.is_authenticated():
+			# Back to whatever was open (usually My Homes), now signed in.
+			close_panel()
 	_refresh_view()
 
 
