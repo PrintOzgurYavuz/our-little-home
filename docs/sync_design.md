@@ -1,13 +1,14 @@
 # Shared-home content sync --- design
 
-Status: **designed, not implemented** (4 December 2026). Target: after the
-birthday build (16 December 2026). The birthday build stays fully offline;
-nothing here may become a requirement for playing.
+Status: **designed, not implemented** (4 December 2026). Target: **before
+the birthday (16 December 2026)**. The owner fills the home with photos and
+letters before the birthday and gives it to his partner with sync working.
+(An earlier note that the birthday build stays offline was not the owner's
+decision and is withdrawn.) Offline play still works; sync never blocks it.
 
 Builds on the existing foundation in `backend_contract.md` (Auth, `homes`,
-`home_members`, invitations, RLS). Decisions marked **(open)** need the
-owner's confirmation before implementation; the recommended default is
-given.
+`home_members`, invitations, RLS). Owner decisions of 4 December 2026 are
+marked **(decided)**.
 
 ## 1. Goals and non-goals
 
@@ -48,10 +49,10 @@ user://homes/<home_uuid>/conflicts/        losing local versions, kept
 existing APIs keep working against the active home; scenes do not change.
 Entering a home from **My Homes** selects it before the house loads.
 
-**Copy device home into a shared home (open):** recommended: an explicit
-"Copy my photos and letters into this home" button, owner only, which
-copies records with *new* IDs into the shared store and queues them. The
-device home stays untouched.
+**Bring the device home online (decided):** when the owner creates the
+online home, the photos and letters already on this PC are copied into it
+and uploaded (records keep their IDs). The device-home files stay on disk
+as a backup; nothing is deleted.
 
 ## 3. Server data model
 
@@ -111,16 +112,14 @@ returned row with its pending operation (same content → treat as done).
 ## 5. Permissions
 
 -   Any member may create, edit, place and delete memories.
--   **Letters (open):** recommended: only the author edits or deletes a
-    letter; both members can pin/unpin it. This removes most letter
-    conflicts and matches real letters.
--   **Sealed letters (open):** the local lock is only UI. With a shared
-    backend, the recipient could read a sealed body through the REST API.
-    Recommended: the select policy and `get_home_changes` return
-    `body = null` for non-authors while `now() < unlock_at`. `unlock_at`
-    is a `timestamptz` set to midnight of the unlock date in the home's
-    time zone (Europe/Istanbul by default), so the server clock decides,
-    not the player's PC. The client shows the sealed envelope as today.
+-   **Letters (decided):** only the author changes the title and text.
+    Both members can open, move (pin/unpin) and delete a letter.
+-   **When to open (decided):** no date seal and no server-side hiding.
+    The author writes a free sentence on the envelope, for example
+    "Open on your birthday" or "Open when you feel sad"
+    (`open_when_text`, ≤ 120 characters). The reader can open it at any
+    time; the sentence is a wish, not a lock. The current date lock on the
+    birthday category is removed when this lands.
 -   A member who leaves a home keeps nothing on the server; the content
     stays with the home. Their local copy is left on their device (with a
     note in the UI). Owner removal of members is still not built.
@@ -138,10 +137,11 @@ returned row with its pending operation (same content → treat as done).
     Bucket limit 10 MB, allowed MIME types image/jpeg, image/png,
     image/webp.
 -   Order: upload the file first, then `put_memory` with `media_path`. If
-    the upload fails, the operation stays in the outbox. Orphan files
-    (uploaded, metadata never written) are removed by a periodic cleanup
-    (Edge Function or `pg_cron`) older than 7 days --- (open) whether to
-    add this in v1 or later.
+    the upload fails, the operation stays in the outbox. A file uploaded
+    whose record was never written (connection lost in between) is left
+    over; v1 lets the client remove its own leftover on the next try, a
+    server cleanup job comes later (decided: not needed for the
+    birthday).
 -   Download: signed URL (1 hour) or authenticated GET, stored as
     `user://homes/<id>/media/<media_uuid>.<ext>`; local `image_ref`
     becomes `local://` again, plus a `remote_media` field with the key.
@@ -237,5 +237,5 @@ edits make it possible.
 | 5 | Conflicts UI + status | merge, conflict files, "keep mine/theirs", status display | 2 days |
 | 6 | Hardening | secure token storage, orphan cleanup, rate limits, two-PC test | 2--3 days |
 
-Phases 0--1 change nothing for the offline birthday build and can be done
-any time; phases 2+ start after 16 December 2026.
+All phases are wanted before 16 December 2026 (12 days from this note);
+phase 6 hardening beyond secure token storage may slip after it.

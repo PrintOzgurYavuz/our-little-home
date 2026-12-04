@@ -1641,3 +1641,22 @@ live-testing the existing auth foundation).
     cleanup in v1.
 -   Phases 0--1 (local Supabase tests, per-home stores) are safe before
     16 December; schema and sync engine after it.
+
+### 4 December 2026 --- owner decisions on backend and sync
+
+-   **Correction:** "Do not add a cloud dependency to the birthday
+    version" (8.3) was not the owner's decision. The owner wants sync
+    working **before 16 December 2026**: he adds photos and letters,
+    then gives the home to Naz, and both use it online. Offline play
+    must still work.
+-   Device home: copied into the online home when it is created; the
+    local files stay as a backup.
+-   Letters: only the author edits the text; both can open, move and
+    delete. No date seal: the author writes a free "open when" sentence
+    on the envelope; the reader may open any time.
+-   Leftover uploads: no server cleanup needed for the birthday.
+-   Code is on GitHub: `PrintOzgurYavuz/our-little-home` (public, renamed
+    from the old game-jam repo; user photos and the handover PDF are not
+    in it).
+-   Supabase: the owner has an account linked to GitHub, no
+    organization or project yet.
