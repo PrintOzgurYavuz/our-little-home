@@ -51,10 +51,69 @@ static func _park_rect(area: Rect2) -> Rect2:
 	return Rect2(start, end - start)
 
 
+## The park pool, where the neighbourhood draws its pond: a rectangle inside
+## the pond's oval so the reeds and the path loop stay around it.
+static func park_pool_rect(area: Rect2) -> Rect2:
+	# Mirrors villa_neighbourhood.gd's park and pond sizes.
+	var margin: float = NEIGHBOURHOOD.ROAD_HALF + NEIGHBOURHOOD.SIDEWALK + 1.0
+	var start: Vector2 = Vector2(area.position.x - 34.0 + margin, area.position.y - 36.0 + margin)
+	var end: Vector2 = Vector2(area.end.x + 40.0 - margin, area.position.y - 1.0)
+	var neighbourhood_park: Rect2 = Rect2(start, end - start)
+	var pond_center: Vector2 = Vector2(neighbourhood_park.get_center().x, neighbourhood_park.position.y + neighbourhood_park.size.y * 0.45)
+	var pond_size: Vector2 = Vector2(minf(22.0, neighbourhood_park.size.x * 0.3), minf(11.0, neighbourhood_park.size.y * 0.4))
+	var size: Vector2 = (pond_size * 0.7).round()
+	return Rect2(pond_center - size / 2.0, size)
+
+
+## outer minus every hole, as a few non-overlapping rectangles (a grid cut at
+## the holes' edges, cells inside a hole left out, then merged along rows).
+static func subtract_rects(outer: Rect2, holes: Array[Rect2]) -> Array[Rect2]:
+	var xs: Array[float] = [outer.position.x, outer.end.x]
+	var zs: Array[float] = [outer.position.y, outer.end.y]
+	for hole: Rect2 in holes:
+		var clipped: Rect2 = hole.intersection(outer)
+		if clipped.size.x <= 0.0 or clipped.size.y <= 0.0:
+			continue
+		xs.append_array([clipped.position.x, clipped.end.x])
+		zs.append_array([clipped.position.y, clipped.end.y])
+	xs.sort()
+	zs.sort()
+	var result: Array[Rect2] = []
+	for zi: int in range(zs.size() - 1):
+		if zs[zi + 1] - zs[zi] < 0.001:
+			continue
+		var run: Rect2 = Rect2()
+		for xi: int in range(xs.size() - 1):
+			if xs[xi + 1] - xs[xi] < 0.001:
+				continue
+			var cell: Rect2 = Rect2(xs[xi], zs[zi], xs[xi + 1] - xs[xi], zs[zi + 1] - zs[zi])
+			var inside_hole: bool = false
+			for hole: Rect2 in holes:
+				if hole.has_point(cell.get_center()):
+					inside_hole = true
+					break
+			if inside_hole:
+				if run.size.x > 0.0:
+					result.append(run)
+				run = Rect2()
+			elif run.size.x > 0.0:
+				run = run.merge(cell)
+			else:
+				run = cell
+		if run.size.x > 0.0:
+			result.append(run)
+	return result
+
+
 func _park_access() -> void:
-	# Walkable ground under the park (the park itself is visual only).
-	_box_body("ParkGround", Vector3(park.get_center().x, GROUND_TOP - 0.1, park.get_center().y),
-		Vector3(park.size.x, 0.2, park.size.y), "", "villa_exterior", false)
+	# Walkable ground under the park (the park itself is visual only), open
+	# where the pool is dug in.
+	var pool: Rect2 = park_pool_rect(plot)
+	var pieces: Array[Rect2] = subtract_rects(park, [pool])
+	for piece: Rect2 in pieces:
+		_box_body("ParkGround", Vector3(piece.get_center().x, GROUND_TOP - 0.1, piece.get_center().y),
+			Vector3(piece.size.x, 0.2, piece.size.y), "", "villa_exterior", false)
+	_park_pool(pool)
 	var center: Vector2 = park.get_center()
 	_invisible_wall("ParkBoundary", Vector3(center.x, BOUNDARY_HEIGHT / 2.0, park.position.y), Vector3(park.size.x, BOUNDARY_HEIGHT, 0.2))
 	_invisible_wall("ParkBoundary", Vector3(park.position.x, BOUNDARY_HEIGHT / 2.0, center.y), Vector3(0.2, BOUNDARY_HEIGHT, park.size.y))
@@ -73,6 +132,58 @@ func _park_access() -> void:
 	_visual_box("ParkPath", Vector3(GATE_X, -0.005, plot.position.y - gravel_length / 2.0), Vector3(1.5, 0.03, gravel_length), "paving")
 	# A bench just outside the gate, looking back at the house.
 	_bench(Vector3(GATE_X + 2.2, 0.0, plot.position.y - 3.0), PI)
+
+
+## A real but shallow pool in the park: a tiled basin 0.6 m deep (a jump
+## gets you out from anywhere), stone coping, and steps at the east end.
+func _park_pool(pool: Rect2) -> void:
+	const DEPTH: float = 0.6
+	const WALL: float = 0.25
+	var center: Vector2 = pool.get_center()
+	_box_body("ParkPoolFloor", Vector3(center.x, -DEPTH - 0.1, center.y), Vector3(pool.size.x, 0.2, pool.size.y), "pool_tile", "villa_park_pool", true)
+	var wall_height: float = DEPTH + GROUND_TOP
+	var wall_y: float = -DEPTH + wall_height / 2.0
+	for side: Array in [
+		[Vector3(center.x, wall_y, pool.position.y - WALL / 2.0), Vector3(pool.size.x + WALL * 2.0, wall_height, WALL)],
+		[Vector3(center.x, wall_y, pool.end.y + WALL / 2.0), Vector3(pool.size.x + WALL * 2.0, wall_height, WALL)],
+		[Vector3(pool.position.x - WALL / 2.0, wall_y, center.y), Vector3(WALL, wall_height, pool.size.y)],
+		[Vector3(pool.end.x + WALL / 2.0, wall_y, center.y), Vector3(WALL, wall_height, pool.size.y)],
+	]:
+		_box_body("ParkPoolWall", side[0], side[1], "pool_tile", "villa_park_pool", true)
+	var water: MeshInstance3D = _visual_box("ParkPoolWater", Vector3(center.x, -0.17, center.y), Vector3(pool.size.x - 0.01, 0.02, pool.size.y - 0.01), "pool_water")
+	water.add_to_group("villa_park_pool")
+	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Stone coping, a little proud of the grass, overlapping the wall tops.
+	var coping: float = 0.4
+	for edge: Array in [
+		[Vector3(center.x, 0.0, pool.position.y - coping / 2.0 + 0.05), Vector3(pool.size.x + coping * 2.0 - 0.1, 0.06, coping)],
+		[Vector3(center.x, 0.0, pool.end.y + coping / 2.0 - 0.05), Vector3(pool.size.x + coping * 2.0 - 0.1, 0.06, coping)],
+		[Vector3(pool.position.x - coping / 2.0 + 0.05, 0.0, center.y), Vector3(coping, 0.06, pool.size.y - 0.1)],
+		[Vector3(pool.end.x + coping / 2.0 - 0.05, 0.0, center.y), Vector3(coping, 0.06, pool.size.y - 0.1)],
+	]:
+		_visual_box("ParkPoolCoping", edge[0], edge[1], "stone")
+	# Walk-out steps at the east end: visible treads over a hidden ramp.
+	const STEPS: int = 3
+	const RUN: float = 1.5
+	const STEP_WIDTH: float = 2.0
+	var top_x: float = pool.end.x
+	var bottom_x: float = top_x - RUN
+	for step: int in range(STEPS):
+		var height: float = DEPTH - float(step) * DEPTH / float(STEPS) + GROUND_TOP
+		var x: float = top_x - (float(step) + 0.5) * RUN / float(STEPS)
+		_visual_box("ParkPoolStep", Vector3(x, -DEPTH + height / 2.0 - 0.01, center.y), Vector3(RUN / float(STEPS), height, STEP_WIDTH), "stone")
+	var ramp_length: float = Vector2(RUN, DEPTH).length()
+	var ramp_basis: Basis = Basis(Vector3(0.0, 0.0, 1.0), atan2(DEPTH, RUN))
+	var ramp: StaticBody3D = StaticBody3D.new()
+	ramp.name = "ParkPoolStepRamp"
+	ramp.add_to_group("villa_park_pool")
+	ramp.transform = Transform3D(ramp_basis, Vector3((top_x + bottom_x) / 2.0, -DEPTH / 2.0, center.y) - ramp_basis.y * 0.06)
+	add_child(ramp)
+	var collision: CollisionShape3D = CollisionShape3D.new()
+	var shape: BoxShape3D = BoxShape3D.new()
+	shape.size = Vector3(ramp_length, 0.12, STEP_WIDTH)
+	collision.shape = shape
+	ramp.add_child(collision)
 
 
 # --- Fence ------------------------------------------------------------------
@@ -137,7 +248,7 @@ func _fence_run(start: Vector2, end: Vector2) -> void:
 	var slats: int = 8
 	for slat: int in range(slats):
 		var y: float = 0.44 + float(slat) * (slat_height + 0.012) + slat_height / 2.0
-		var size: Vector3 = Vector3(length, slat_height, 0.03) if along_x else Vector3(0.03, slat_height, length)
+		var size: Vector3 = Vector3(length - 0.02, slat_height, 0.03) if along_x else Vector3(0.03, slat_height, length - 0.02)
 		_visual_box("FenceSlat", Vector3(center.x, y, center.y), size, "fence_wood")
 	var body_size: Vector3 = Vector3(length, FENCE_HEIGHT - 0.38, 0.06) if along_x else Vector3(0.06, FENCE_HEIGHT - 0.38, length)
 	_box_body("FenceBody", Vector3(center.x, 0.38 + (FENCE_HEIGHT - 0.38) / 2.0, center.y), body_size, "", "villa_fence", false)
@@ -237,7 +348,7 @@ func _cable(from: Vector3, to: Vector3) -> void:
 
 func _lounge_corner(center: Vector2) -> void:
 	_visual_box("LoungePad", Vector3(center.x, 0.0, center.y), Vector3(4.4, 0.05, 4.0), "stone")
-	_visual_box("LoungeRug", Vector3(center.x, 0.03, center.y), Vector3(2.8, 0.01, 2.2), "rug_accent")
+	_visual_box("LoungeRug", Vector3(center.x, 0.03, center.y), Vector3(2.8, 0.01, 2.16), "rug_accent")
 	# L-shaped rattan sofa along the west and north sides of the pad.
 	var west_x: float = center.x - 1.6
 	var north_z: float = center.y - 1.45
@@ -283,7 +394,7 @@ func _barbecue(base: Vector3) -> void:
 	_box_body("BBQCart", base + Vector3(0.0, 0.42, 0.0), Vector3(1.0, 0.8, 0.55), "metal_dark", "villa_exterior", true)
 	_visual_box("BBQDoor", base + Vector3(0.0, 0.42, 0.28), Vector3(0.9, 0.62, 0.02), "stainless")
 	_visual_box("BBQFirebox", base + Vector3(0.0, 0.95, 0.0), Vector3(0.95, 0.22, 0.55), "charcoal")
-	var hood: MeshInstance3D = _visual_box("BBQHood", base + Vector3(0.0, 1.13, -0.05), Vector3(0.95, 0.18, 0.5), "stainless")
+	var hood: MeshInstance3D = _visual_box("BBQHood", base + Vector3(0.0, 1.13, -0.05), Vector3(0.99, 0.18, 0.5), "stainless")
 	hood.rotation.x = -0.15
 	_visual_box("BBQHandle", base + Vector3(0.0, 1.13, 0.27), Vector3(0.6, 0.025, 0.025), "metal")
 	for knob: int in range(4):
@@ -365,7 +476,7 @@ func _dog_house(base: Vector3) -> void:
 	for bowl_index: int in range(2):
 		var z: float = -0.18 + float(bowl_index) * 0.36
 		_cylinder_visual("DogBowl", bowls + Vector3(0.0, 0.045, z), 0.11, 0.07, "stainless")
-		_cylinder_visual("BowlInside", bowls + Vector3(0.0, 0.075, z), 0.085, 0.01, "kibble" if bowl_index == 0 else "pool_water")
+		_cylinder_visual("BowlInside", bowls + Vector3(0.0, 0.079, z), 0.085, 0.01, "kibble" if bowl_index == 0 else "pool_water")
 	_visual_sphere("DogBall", base + Vector3(1.4, 0.07, 0.5), 0.07, "pin_red")
 	_visual_box("DogBone", base + Vector3(1.25, 0.03, 0.85), Vector3(0.22, 0.04, 0.05), "ceramic_white")
 
@@ -378,7 +489,7 @@ func _garage() -> void:
 	var center: Vector2 = g.get_center()
 	_visual_box("GarageDriveway", Vector3(GARAGE_DRIVEWAY.get_center().x, 0.0, GARAGE_DRIVEWAY.get_center().y),
 		Vector3(GARAGE_DRIVEWAY.size.x, 0.05, GARAGE_DRIVEWAY.size.y), "paving")
-	_box_body("GarageFloor", Vector3(center.x, -0.01, center.y), Vector3(g.size.x, 0.06, g.size.y), "concrete", "villa_garage", true)
+	_box_body("GarageFloor", Vector3(center.x, -0.01, center.y), Vector3(g.size.x + 0.04, 0.06, g.size.y + 0.04), "concrete", "villa_garage", true)
 	# Walls: back (north), east, west (with a side door), front around the opening.
 	_box_body("GarageWall", Vector3(center.x, GARAGE_HEIGHT / 2.0, g.position.y + wall / 2.0), Vector3(g.size.x, GARAGE_HEIGHT, wall), "garage_render", "villa_garage", true)
 	_box_body("GarageWall", Vector3(g.end.x - wall / 2.0, GARAGE_HEIGHT / 2.0, center.y), Vector3(wall, GARAGE_HEIGHT, g.size.y), "garage_render", "villa_garage", true)
@@ -439,7 +550,7 @@ func _garage_interior() -> void:
 	var bench_z: float = g.position.y + 1.5
 	_box_body("Workbench", Vector3(east - 0.33, 0.45, bench_z), Vector3(0.65, 0.9, 2.0), "wood_plank_light", "villa_garage", true)
 	_visual_box("WorkbenchTop", Vector3(east - 0.33, 0.92, bench_z), Vector3(0.7, 0.05, 2.05), "wood_trim")
-	_visual_box("Vice", Vector3(east - 0.62, 1.0, bench_z + 0.75), Vector3(0.12, 0.12, 0.2), "car_blue")
+	_visual_box("Vice", Vector3(east - 0.6, 1.0, bench_z + 0.75), Vector3(0.12, 0.12, 0.2), "car_blue")
 	_visual_box("Toolbox", Vector3(east - 0.35, 1.05, bench_z - 0.6), Vector3(0.3, 0.2, 0.5), "car_red")
 	_visual_box("ToolboxHandle", Vector3(east - 0.35, 1.17, bench_z - 0.6), Vector3(0.03, 0.03, 0.3), "metal")
 	_visual_box("Pegboard", Vector3(east - 0.01, 1.6, bench_z), Vector3(0.02, 0.9, 1.9), "cork")
@@ -487,7 +598,7 @@ func _bench(base: Vector3, yaw: float) -> void:
 	_part(bench, "BenchSeat", Vector3(0.0, 0.45, 0.0), Vector3(1.6, 0.06, 0.45), "wood_plank_light")
 	_part(bench, "BenchBack", Vector3(0.0, 0.75, -0.22), Vector3(1.6, 0.4, 0.05), "wood_plank_light")
 	for side: float in [-0.7, 0.7]:
-		_part(bench, "BenchLeg", Vector3(side, 0.22, 0.0), Vector3(0.06, 0.45, 0.45), "metal_dark")
+		_part(bench, "BenchLeg", Vector3(side, 0.22, 0.0), Vector3(0.06, 0.45, 0.42), "metal_dark")
 
 
 func _part(parent: Node3D, part_name: String, center: Vector3, size: Vector3, material_name: String) -> MeshInstance3D:

@@ -29,17 +29,54 @@ static func music() -> AudioStreamWAV:
 	return stream
 
 
-static func footstep() -> AudioStreamWAV:
-	return _cached("footstep", func() -> PackedFloat32Array:
-		var samples: PackedFloat32Array = _silence(0.14)
+const FOOTSTEP_VARIANTS: int = 4
+
+
+## A soft indoor step: a muffled heel strike, then a lighter toe roll a moment
+## later. Filtered noise with a gentle attack (no hard click or tone), so it
+## sounds like a shoe on a floor rather than a knock. Several variants so
+## walking does not repeat one sample.
+static func footstep(variant: int = -1) -> AudioStreamWAV:
+	if variant < 0:
+		variant = randi() % FOOTSTEP_VARIANTS
+	variant = variant % FOOTSTEP_VARIANTS
+	return _cached("footstep_v2_%d" % variant, func() -> PackedFloat32Array:
+		var samples: PackedFloat32Array = _silence(0.28)
 		var rng := RandomNumberGenerator.new()
-		rng.seed = 11
-		var low: float = 0.0
+		rng.seed = 101 + variant * 17
+		var toe_start: float = 0.065 + 0.012 * float(variant)
+		var heel_cut: float = 1.0 - exp(-TAU * (700.0 + 90.0 * float(variant)) / float(MIX_RATE))
+		var toe_cut: float = 1.0 - exp(-TAU * 1900.0 / float(MIX_RATE))
+		var rumble_cut: float = 1.0 - exp(-TAU * 120.0 / float(MIX_RATE))
+		var heel_a: float = 0.0
+		var heel_b: float = 0.0
+		var toe_a: float = 0.0
+		var toe_floor: float = 0.0
+		var peak: float = 0.0
 		for i: int in samples.size():
 			var t: float = float(i) / MIX_RATE
-			low += (rng.randf_range(-1.0, 1.0) - low) * 0.08
-			var thump: float = sin(TAU * 70.0 * t) * exp(-t * 45.0)
-			samples[i] = (low * 1.6 + thump * 0.6) * exp(-t * 32.0) * 0.55
+			var noise: float = rng.randf_range(-1.0, 1.0)
+			# Heel: two-pole low-passed noise, muffled.
+			heel_a += (noise - heel_a) * heel_cut
+			heel_b += (heel_a - heel_b) * heel_cut
+			var heel_env: float = (1.0 - exp(-t / 0.004)) * exp(-t / 0.04)
+			# Toe: brighter band of noise (low end removed), quieter.
+			toe_a += (noise - toe_a) * toe_cut
+			toe_floor += (toe_a - toe_floor) * rumble_cut
+			var toe_env: float = 0.0
+			if t >= toe_start:
+				var u: float = t - toe_start
+				toe_env = 0.42 * (1.0 - exp(-u / 0.006)) * exp(-u / 0.035)
+			# A little low weight under the heel, eased in so it never clicks.
+			var body: float = sin(TAU * 95.0 * t) * (1.0 - exp(-t / 0.008)) * exp(-t / 0.05) * 0.12
+			var value: float = heel_b * 2.4 * heel_env + (toe_a - toe_floor) * 1.6 * toe_env + body
+			samples[i] = value
+			peak = maxf(peak, absf(value))
+		# Same loudness for every variant, with a short fade at the end.
+		var gain: float = 0.5 / maxf(peak, 0.0001)
+		for i: int in samples.size():
+			var fade: float = clampf(float(samples.size() - i) / (0.02 * MIX_RATE), 0.0, 1.0)
+			samples[i] *= gain * fade
 		return samples
 	)
 

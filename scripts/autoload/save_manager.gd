@@ -105,6 +105,7 @@ func _open_home_stores() -> void:
 
 const OFFLINE_HOMES_FILE: String = "user://homes/offline_homes.json"
 const DEVICE_HOME_NAME: String = "Our Little Home"
+const REMOVED_HOMES_DIRECTORY: String = "user://homes_removed"
 
 
 ## Homes that live only on this computer: [{id, name}]. id "" is the original
@@ -113,7 +114,7 @@ const DEVICE_HOME_NAME: String = "Our Little Home"
 func get_offline_homes() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if device_home_has_content():
-		result.append({"id": "", "name": DEVICE_HOME_NAME})
+		result.append({"id": "", "name": _device_home_name()})
 	for entry: Dictionary in _read_offline_home_registry():
 		if is_valid_home_id(str(entry.get("id", ""))):
 			result.append({"id": str(entry["id"]), "name": str(entry.get("name", "My home"))})
@@ -150,6 +151,80 @@ func create_offline_home(home_name: String) -> Dictionary:
 	return {"id": home_id, "name": clean_name}
 
 
+## Renames a home kept on this computer ("" is the device home). Returns ""
+## or an error.
+func rename_offline_home(home_id: String, home_name: String) -> String:
+	var clean_name: String = home_name.strip_edges()
+	if clean_name == "":
+		return "Not renamed: give the home a name."
+	if clean_name.length() > 80:
+		return "Not renamed: the name must be 80 characters or fewer."
+	var document: Dictionary = _read_offline_home_document()
+	if home_id == "":
+		document["device_home_name"] = clean_name
+	else:
+		var found: bool = false
+		for entry: Dictionary in document["homes"]:
+			if str(entry.get("id", "")) == home_id:
+				entry["name"] = clean_name
+				found = true
+		if not found:
+			return "Not renamed: this home is not on this computer."
+	return _write_offline_home_document(document).replace("Not created", "Not renamed")
+
+
+## Takes a home off this computer's list. Nothing is deleted: its folder is
+## moved to user://homes_removed/<id>-<time> so the photos and letters can
+## still be recovered by hand. The original device home ("") holds the photos
+## made before homes existed and is never removed. Returns "" or an error.
+func remove_offline_home(home_id: String) -> String:
+	if home_id == "":
+		return "This home holds your first photos and letters, so it stays. You can rename it."
+	if not is_valid_home_id(home_id):
+		return "Not removed: unknown home."
+	if home_id == active_home_id:
+		# Only reachable from the main menu, so no scene is using the files.
+		set_active_home("")
+	var document: Dictionary = _read_offline_home_document()
+	var kept: Array = []
+	var found: bool = false
+	for entry: Dictionary in document["homes"]:
+		if str(entry.get("id", "")) == home_id:
+			found = true
+		else:
+			kept.append(entry)
+	if not found:
+		return "Not removed: this home is not on this computer."
+	var move_error: String = archive_home_folder(home_id)
+	if move_error != "":
+		return move_error
+	document["homes"] = kept
+	return _write_offline_home_document(document).replace("Not created", "Not removed")
+
+
+## Moves a home's local folder aside (never deletes). Used when an offline
+## home is removed or a shared home is left. Returns "" or an error.
+func archive_home_folder(home_id: String) -> String:
+	if not is_valid_home_id(home_id):
+		return "Not removed: unknown home."
+	var folder: String = ProjectSettings.globalize_path(get_home_directory(home_id))
+	if not DirAccess.dir_exists_absolute(folder):
+		return ""
+	var removed_root: String = ProjectSettings.globalize_path(REMOVED_HOMES_DIRECTORY)
+	DirAccess.make_dir_recursive_absolute(removed_root)
+	var stamp: String = Time.get_datetime_string_from_system(true).replace(":", "-")
+	var target: String = removed_root.path_join("%s-%s" % [home_id, stamp])
+	var error: Error = DirAccess.rename_absolute(folder, target)
+	if error != OK:
+		return "Not removed: the home folder could not be moved aside (error %d)." % error
+	return ""
+
+
+func _device_home_name() -> String:
+	var custom: String = str(_read_offline_home_document().get("device_home_name", "")).strip_edges()
+	return custom if custom != "" else DEVICE_HOME_NAME
+
+
 ## True when the original device home has any photo or letter on disk.
 func device_home_has_content() -> bool:
 	for path: String in [DATA_FILE, LETTER_DATA_FILE]:
@@ -167,23 +242,44 @@ func device_home_has_content() -> bool:
 
 func _read_offline_home_registry() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	if not FileAccess.file_exists(OFFLINE_HOMES_FILE):
-		return result
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(OFFLINE_HOMES_FILE))
-	if parsed is Dictionary and (parsed as Dictionary).get("homes") is Array:
-		for entry: Variant in parsed["homes"]:
-			if entry is Dictionary:
-				result.append(entry)
+	for entry: Variant in _read_offline_home_document()["homes"]:
+		if entry is Dictionary:
+			result.append(entry)
 	return result
 
 
+## The whole registry file: {"version", "homes": [...], "device_home_name"?}.
+func _read_offline_home_document() -> Dictionary:
+	var document: Dictionary = {"version": 1, "homes": []}
+	if not FileAccess.file_exists(OFFLINE_HOMES_FILE):
+		return document
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(OFFLINE_HOMES_FILE))
+	if parsed is Dictionary:
+		for key: Variant in (parsed as Dictionary).keys():
+			document[key] = parsed[key]
+		var homes: Array = []
+		if (parsed as Dictionary).get("homes") is Array:
+			for entry: Variant in parsed["homes"]:
+				if entry is Dictionary:
+					homes.append(entry)
+		document["homes"] = homes
+	return document
+
+
 func _write_offline_home_registry(registry: Array[Dictionary]) -> String:
+	var document: Dictionary = _read_offline_home_document()
+	document["homes"] = registry
+	return _write_offline_home_document(document)
+
+
+func _write_offline_home_document(document: Dictionary) -> String:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(HOMES_DIRECTORY))
+	document["version"] = 1
 	var temporary_path: String = OFFLINE_HOMES_FILE + ".tmp"
 	var file: FileAccess = FileAccess.open(temporary_path, FileAccess.WRITE)
 	if file == null:
 		return "Not created: the list of homes could not be saved (error %d)." % FileAccess.get_open_error()
-	file.store_string(JSON.stringify({"version": 1, "homes": registry}, "\t"))
+	file.store_string(JSON.stringify(document, "\t"))
 	file.close()
 	var rename_error: Error = DirAccess.rename_absolute(
 		ProjectSettings.globalize_path(temporary_path), ProjectSettings.globalize_path(OFFLINE_HOMES_FILE)

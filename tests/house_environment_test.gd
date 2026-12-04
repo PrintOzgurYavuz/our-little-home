@@ -194,7 +194,7 @@ func _check_photo_surfaces(villa: VillaGroundFloor) -> void:
 		var surface: PhotoPlacementSurface = surface_node as PhotoPlacementSurface
 		# Gallery walls keep their exact JSON ids (e.g. G01_living_west).
 		_check(
-			surface.surface_id.begins_with("villa.floor") or surface.is_in_group("villa_gallery_walls"),
+			surface.surface_id.begins_with("villa.floor") or surface.surface_id.begins_with("villa.fridge.door.") or surface.is_in_group("villa_gallery_walls"),
 			"Wall surfaces need stable floor/wall IDs; got '%s'." % surface.surface_id
 		)
 		_check(not expected_ids.has(surface.surface_id), "Placement surface IDs must be unique.")
@@ -346,8 +346,20 @@ func _check_neighbourhood(site: Dictionary) -> void:
 	for child: Node in exterior.get_children():
 		if not child.name.begins_with("SurroundingLand"):
 			continue
-		var land: MeshInstance3D = child
-		var half: Vector2 = (land.mesh as PlaneMesh).size / 2.0
+		# Solid land with collision (a box body), so there is ground everywhere.
+		_check(child is StaticBody3D, "Surrounding land '%s' should be solid ground." % child.name)
+		if not child is StaticBody3D:
+			continue
+		var land: StaticBody3D = child
+		var land_mesh: MeshInstance3D = null
+		for land_child: Node in land.get_children():
+			if land_child is MeshInstance3D:
+				land_mesh = land_child
+		_check(land_mesh != null and land_mesh.mesh is BoxMesh, "Surrounding land '%s' needs a box mesh." % child.name)
+		if land_mesh == null or not land_mesh.mesh is BoxMesh:
+			continue
+		var box_size: Vector3 = (land_mesh.mesh as BoxMesh).size
+		var half: Vector2 = Vector2(box_size.x, box_size.z) / 2.0
 		var land_rect: Rect2 = Rect2(Vector2(land.position.x, land.position.z) - half, half * 2.0)
 		_check(not land_rect.grow(-0.05).intersects(plot_rect.grow(-0.05)), "Surrounding land '%s' must not cover the plot." % child.name)
 

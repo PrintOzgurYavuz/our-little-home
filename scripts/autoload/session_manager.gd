@@ -312,6 +312,40 @@ func join_home_invitation(invitation_code: String) -> Dictionary:
 	return response
 
 
+## Owner only. Renames a shared home on the server and in the local list.
+func rename_home(home_id: String, home_name: String) -> Dictionary:
+	var clean_name: String = home_name.strip_edges()
+	if clean_name == "":
+		return {"ok": false, "error": "Enter a name for the home."}
+	if clean_name.length() > 80:
+		return {"ok": false, "error": "Home name must be 80 characters or fewer."}
+	var response: Dictionary = await _authenticated_rpc("rename_home", {"p_home_id": home_id, "p_name": clean_name})
+	if bool(response.get("ok", false)):
+		for home: Dictionary in _homes:
+			if str(home.get("home_id", "")) == home_id:
+				home["name"] = clean_name
+		if str(_active_home.get("home_id", "")) == home_id:
+			_active_home["name"] = clean_name
+		session_changed.emit()
+	return response
+
+
+## Leaves a shared home. The home and its photos and letters stay on the
+## server for the other members; only this account's membership goes.
+func leave_home(home_id: String) -> Dictionary:
+	var response: Dictionary = await _authenticated_rpc("leave_home", {"p_home_id": home_id})
+	if bool(response.get("ok", false)):
+		var kept: Array[Dictionary] = []
+		for home: Dictionary in _homes:
+			if str(home.get("home_id", "")) != home_id:
+				kept.append(home)
+		_homes = kept
+		if str(_active_home.get("home_id", "")) == home_id:
+			_active_home = _homes[0].duplicate(true) if not _homes.is_empty() else {}
+		session_changed.emit()
+	return response
+
+
 func revoke_home_invitation(invitation_id: String) -> Dictionary:
 	if invitation_id == "":
 		return {"ok": false, "error": "There is no invitation to revoke."}

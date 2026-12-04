@@ -306,15 +306,25 @@ func _test_pinning(game: Node, letter_ui: LetterUI) -> void:
 		_check(SaveManager.get_letter(pinned_ids[0]).opened, "Reading a pinned letter should mark it opened.")
 		letter_ui.close_ui()
 
-	# Move one letter to the corkboard through the desk editor and check it persists.
+	# The desk editor no longer picks a spot: it offers "take it in hand",
+	# and the letter is then carried and hung by hand like a photo.
 	letter_ui.open_mailbox()
 	letter_ui._select_letter(pinned_ids[0])
+	var spot_choices: Array[String] = []
 	for index: int in range(letter_ui._pin_option.item_count):
-		if str(letter_ui._pin_option.get_item_metadata(index)) == "corkboard":
-			letter_ui._pin_option.select(index)
+		spot_choices.append(str(letter_ui._pin_option.get_item_metadata(index)))
+	_check(not spot_choices.has("corkboard") and not spot_choices.has("fridge"), "The editor should not offer fixed pin spots any more.")
+	_check(spot_choices.has(LetterUI.HAND_CHOICE), "The editor should offer to take the letter in hand.")
+	letter_ui._pin_option.select(spot_choices.find(LetterUI.HAND_CHOICE))
 	letter_ui._save_letter()
-	letter_ui.close_ui()
-	_check(SaveManager.get_letter(pinned_ids[0]).pin_spot == "corkboard", "The desk editor should move a letter to the corkboard.")
+	var hand_carry: PhotoCarryController = (get_tree().get_first_node_in_group("player") as PlayerController).photo_carry_controller
+	_check(hand_carry.is_carrying_letter() and hand_carry.get_carried_id() == pinned_ids[0], "Saving with 'take it in hand' should put the letter in the hands.")
+	_check(not letter_ui.is_open, "The editor should close when the letter is taken in hand.")
+	_check(SaveManager.get_letter(pinned_ids[0]).pin_spot == "", "A letter taken in hand is off its board.")
+	hand_carry.clear_carry()
+	# Older letters can still be pinned to a spot (saved data from before).
+	SaveManager.set_letter_pin(pinned_ids[0], "corkboard")
+	_check(SaveManager.get_letter(pinned_ids[0]).pin_spot == "corkboard", "Letters pinned to a spot should still work.")
 	SaveManager._load_letters()
 	_check(SaveManager.get_letter(pinned_ids[0]).pin_spot == "corkboard", "Pin spots should persist through reload.")
 	var on_corkboard: bool = false

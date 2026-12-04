@@ -93,26 +93,23 @@ func _build_ground(plot: Vector2, hole: Rect2) -> void:
 			Rect2(Vector2(area.position.x, hole.position.y), Vector2(hole.position.x - area.position.x, hole.size.y)),
 			Rect2(Vector2(hole.end.x, hole.position.y), Vector2(area.end.x - hole.end.x, hole.size.y)),
 		]
-	# Visual-only land beyond the plot so the horizon is not an empty void. It
-	# is four strips around the plot, never under it, so the pool basin stays open.
+	# Solid land all round the plot, out to the hills: thick boxes with
+	# collision, so it is real ground from any angle (a flat plane vanished
+	# when seen from below). Never under the plot or the park pool, which
+	# are dug into it. Its top sits just under the roads and pavements.
 	var reach: float = 1300.0
-	var strips: Array[Rect2] = [
-		Rect2(area.position.x - reach, area.position.y - reach, area.size.x + reach * 2.0, reach),
-		Rect2(area.position.x - reach, area.end.y, area.size.x + reach * 2.0, reach),
-		Rect2(area.position.x - reach, area.position.y, reach, area.size.y),
-		Rect2(area.end.x, area.position.y, reach, area.size.y),
-	]
+	var land_rect: Rect2 = area.grow(reach)
+	var land_holes: Array[Rect2] = [area, VillaGardenExtras.park_pool_rect(area)]
+	var strips: Array[Rect2] = VillaGardenExtras.subtract_rects(land_rect, land_holes)
+	const LAND_THICKNESS: float = 1.0
 	for strip_index: int in range(strips.size()):
 		var strip: Rect2 = strips[strip_index]
-		var land: MeshInstance3D = MeshInstance3D.new()
-		land.name = "SurroundingLand_%d" % strip_index
-		var land_mesh: PlaneMesh = PlaneMesh.new()
-		land_mesh.size = strip.size
-		land.mesh = land_mesh
-		land.material_override = HOUSE_MATERIALS.get_material("meadow")
-		land.position = Vector3(strip.get_center().x, GROUND_TOP - 0.06, strip.get_center().y)
-		land.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(land)
+		var land: StaticBody3D = _box_body("SurroundingLand_%d" % strip_index,
+			Vector3(strip.get_center().x, GROUND_TOP - 0.06 - LAND_THICKNESS / 2.0, strip.get_center().y),
+			Vector3(strip.size.x, LAND_THICKNESS, strip.size.y), "meadow", "villa_surrounding_land")
+		var land_mesh: MeshInstance3D = land.get_node_or_null("MeshInstance3D") as MeshInstance3D
+		if land_mesh != null:
+			land_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for piece_index: int in range(pieces.size()):
 		var piece: Rect2 = pieces[piece_index]
 		if piece.size.x <= 0.01 or piece.size.y <= 0.01:
@@ -527,6 +524,7 @@ func _box_body(body_name: String, position: Vector3, size: Vector3, material_nam
 	body.add_to_group(group_name)
 	add_child(body)
 	var mesh_node: MeshInstance3D = MeshInstance3D.new()
+	mesh_node.name = "MeshInstance3D"
 	var mesh: BoxMesh = BoxMesh.new()
 	mesh.size = size
 	mesh_node.mesh = mesh

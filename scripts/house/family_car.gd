@@ -71,7 +71,7 @@ func build() -> void:
 			var center: Vector3 = Vector3(side * (half_w - 0.06), 0.33, wheel_z)
 			_wheel_disc("Tyre", center, 0.33, 0.22, "tyre")
 			_wheel_disc("Rim", center + Vector3(side * 0.01, 0.0, 0.0), 0.2, 0.22, "chrome")
-			_box("Arch", center + Vector3(side * 0.02, 0.36, 0.0), Vector3(0.06, 0.05, 0.8), "charcoal")
+			_box("Arch", center + Vector3(side * 0.02, 0.36, 0.0), Vector3(0.06, 0.05, 0.78), "charcoal")
 	_interior()
 	_driver_door(door_back)
 

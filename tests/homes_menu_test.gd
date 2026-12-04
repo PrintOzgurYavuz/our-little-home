@@ -61,6 +61,63 @@ func _run_tests() -> void:
 	_check(added_id != "", "The new home should be saved in the list of homes.")
 	_check(panel.find_child("EnterOfflineHomeButton", true, false) != null, "The new home should have an Enter button.")
 
+	# The "⋯" button opens the settings of that home: rename, then remove.
+	var menu_buttons: Array[Node] = panel.find_children("HomeMenuButton", "Button", true, false)
+	_check(menu_buttons.size() == SaveManager.get_offline_homes().size(), "Every home card should have a small settings button.")
+	var test_menu: Button = null
+	for button: Node in menu_buttons:
+		# Button -> row -> card; the title label sits in the card's text column.
+		for label: Node in button.get_parent().find_children("*", "Label", true, false):
+			if (label as Label).text == "Test home from homes_menu_test":
+				test_menu = button as Button
+	_check(test_menu != null, "The new home's card should have its own settings button.")
+	if test_menu != null:
+		test_menu.pressed.emit()
+		await get_tree().process_frame
+	_check(panel.view == "manage", "The settings button should open the home's settings.")
+	(panel.find_child("RenameHomeField", true, false) as LineEdit).text = "   "
+	(panel.find_child("RenameHomeButton", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	_check(status.text.begins_with("Not renamed"), "An empty new name should be refused (got '%s')." % status.text)
+	(panel.find_child("RenameHomeField", true, false) as LineEdit).text = "Renamed test home"
+	(panel.find_child("RenameHomeButton", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	var renamed: bool = false
+	for home: Dictionary in SaveManager.get_offline_homes():
+		if str(home["id"]) == added_id:
+			renamed = str(home["name"]) == "Renamed test home"
+	_check(renamed, "Rename should be saved in the list of homes.")
+	(panel.find_child("RemoveHomeButton", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	_check(panel.find_child("ConfirmRemoveHomeButton", true, false) != null, "Removing should ask for confirmation first.")
+	(panel.find_child("KeepHomeButton", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	_check(panel.find_child("RemoveHomeButton", true, false) != null, "Keep it should cancel the removal.")
+	(panel.find_child("RemoveHomeButton", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	(panel.find_child("ConfirmRemoveHomeButton", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	var still_listed: bool = false
+	for home: Dictionary in SaveManager.get_offline_homes():
+		still_listed = still_listed or str(home["id"]) == added_id
+	_check(panel.view == "list" and not still_listed, "A removed home should leave the list.")
+	var home_folder: String = ProjectSettings.globalize_path(SaveManager.get_home_directory(added_id))
+	_check(not DirAccess.dir_exists_absolute(home_folder), "The removed home's folder should be moved away.")
+	var removed_root: String = ProjectSettings.globalize_path(SaveManager.REMOVED_HOMES_DIRECTORY)
+	var moved_folder: String = ""
+	if DirAccess.dir_exists_absolute(removed_root):
+		for folder_name: String in DirAccess.get_directories_at(removed_root):
+			if folder_name.begins_with(added_id):
+				moved_folder = removed_root.path_join(folder_name)
+	_check(moved_folder != "" and DirAccess.dir_exists_absolute(moved_folder.path_join("media")), "The removed home should be kept in homes_removed, not deleted.")
+	_check(SaveManager.remove_offline_home("").begins_with("This home holds"), "The first home on this computer must never be removed.")
+	if moved_folder != "":
+		# Only the empty folders this test made.
+		DirAccess.remove_absolute(moved_folder.path_join("media"))
+		DirAccess.remove_absolute(moved_folder)
+		if DirAccess.get_directories_at(removed_root).is_empty() and DirAccess.get_files_at(removed_root).is_empty():
+			DirAccess.remove_absolute(removed_root)
+
 	# Add a home -> Shared without the online service explains why not.
 	panel.show_view("add_shared")
 	await get_tree().process_frame

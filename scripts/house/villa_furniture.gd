@@ -346,13 +346,19 @@ func _nearest_wall_direction(item_id: String) -> Vector3:
 			best = room
 	if best.size == Vector2.ZERO:
 		return Vector3(0.0, 0.0, -1.0)
+	# [gap to the wall, direction, length of the piece's side facing that wall]
 	var gaps: Array = [
-		[rect.position.x - best.position.x, Vector3(-1.0, 0.0, 0.0)],
-		[best.end.x - rect.end.x, Vector3(1.0, 0.0, 0.0)],
-		[rect.position.y - best.position.y, Vector3(0.0, 0.0, -1.0)],
-		[best.end.y - rect.end.y, Vector3(0.0, 0.0, 1.0)],
+		[rect.position.x - best.position.x, Vector3(-1.0, 0.0, 0.0), rect.size.y],
+		[best.end.x - rect.end.x, Vector3(1.0, 0.0, 0.0), rect.size.y],
+		[rect.position.y - best.position.y, Vector3(0.0, 0.0, -1.0), rect.size.x],
+		[best.end.y - rect.end.y, Vector3(0.0, 0.0, 1.0), rect.size.x],
 	]
-	gaps.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	# In a corner (two walls equally close) the long side goes to the wall,
+	# so a wardrobe's doors face the room and not the side wall.
+	gaps.sort_custom(func(a: Array, b: Array) -> bool:
+		if absf(float(a[0]) - float(b[0])) < 0.03:
+			return float(a[2]) > float(b[2])
+		return float(a[0]) < float(b[0]))
 	return gaps[0][1]
 
 
@@ -591,7 +597,7 @@ func _add_room_decor(node: Node3D, item_id: String, size: Vector3) -> void:
 				var angle: float = TAU * float(hook) / 4.0 + 0.4
 				_box(node, "Hook", Vector3(cos(angle) * 0.1, size.y - 0.08, sin(angle) * 0.1), Vector3(0.18, 0.02, 0.02), "wood_trim")
 			_box(node, "Coat", Vector3(0.12, size.y - 0.45, 0.0), Vector3(0.1, 0.75, 0.38), "navy_fabric")
-			_box(node, "Scarf", Vector3(-0.1, size.y - 0.32, 0.05), Vector3(0.06, 0.5, 0.12), "ochre")
+			_box(node, "Scarf", Vector3(-0.1, size.y - 0.33, 0.05), Vector3(0.06, 0.48, 0.12), "ochre")
 			_sphere(node, "Hat", Vector3(0.0, size.y + 0.04, -0.08), Vector3(0.26, 0.1, 0.26), "rug")
 		"towel_stand":
 			# Free-standing towel ladder with two folded towels.
@@ -600,7 +606,7 @@ func _add_room_decor(node: Node3D, item_id: String, size: Vector3) -> void:
 			for rung: int in range(4):
 				_box(node, "Rung", Vector3(0.0, 0.25 + float(rung) * 0.22, 0.0), Vector3(size.x * 0.84, 0.02, 0.02), "wood_plank_light")
 			_box(node, "Towel", Vector3(0.0, 0.62, 0.0), Vector3(size.x * 0.7, 0.4, 0.05), "bath_mat")
-			_box(node, "Towel2", Vector3(0.0, 0.88, 0.0), Vector3(size.x * 0.6, 0.3, 0.05), "pink_light")
+			_box(node, "Towel2", Vector3(0.0, 0.88, 0.0), Vector3(size.x * 0.6, 0.3, 0.058), "pink_light")
 		"laundry_basket":
 			_cylinder(node, "Basket", Vector3(0.0, size.y * 0.45, 0.0), size.x * 0.45, size.y * 0.9, "wicker")
 			_cylinder(node, "Lid", Vector3(0.0, size.y * 0.92, 0.0), size.x * 0.47, 0.04, "wicker")
@@ -778,6 +784,33 @@ func _fridge(node: Node3D, size: Vector3) -> void:
 	# Water and ice dispenser on the left door.
 	_box(node, "Dispenser", Vector3(door_x - 0.022, door_y - 0.05, fridge_center - half / 2.0), Vector3(0.006, 0.3, 0.18), "screen")
 	_box(node, "Kick", Vector3(0.0, 0.03, fridge_center), Vector3(size.x - 0.1, 0.06, fridge_width - 0.04), "screen")
+	_fridge_photo_doors(node, front, door_y, door_height, fridge_center, half)
+
+
+## Each fridge door takes photos and letters held up by a magnet, like any
+## wall. The strip beside the middle handles stays free.
+const FRIDGE_HANDLE_CLEARANCE: float = 0.075
+
+
+func _fridge_photo_doors(node: Node3D, front: float, door_y: float, door_height: float, fridge_center: float, half: float) -> void:
+	var normal: Vector3 = Vector3(-1.0, 0.0, 0.0)
+	var tangent: Vector3 = Vector3.UP.cross(normal)
+	for side: float in [-1.0, 1.0]:
+		var inner: float = fridge_center + side * FRIDGE_HANDLE_CLEARANCE
+		var outer: float = fridge_center + side * (half - 0.006)
+		var surface: PhotoPlacementSurface = PhotoPlacementSurface.new()
+		surface.name = "FridgeDoorPhotos_%s" % ("left" if side < 0.0 else "right")
+		surface.surface_id = "villa.fridge.door.%s" % ("left" if side < 0.0 else "right")
+		surface.usable_size = Vector2(absf(outer - inner), door_height - 0.04)
+		surface.set_meta("magnet", true)
+		surface.transform = Transform3D(Basis(tangent, Vector3.UP, normal), Vector3(front - 0.012, door_y, (inner + outer) / 2.0))
+		var collision: CollisionShape3D = CollisionShape3D.new()
+		collision.name = "CollisionShape3D"
+		var shape: BoxShape3D = BoxShape3D.new()
+		shape.size = Vector3(surface.usable_size.x, surface.usable_size.y, 0.04)
+		collision.shape = shape
+		surface.add_child(collision)
+		node.add_child(surface)
 
 
 ## Wardrobe with a plinth, crown, proud doors with gaps and vertical handles.
@@ -802,7 +835,17 @@ func _wardrobe(node: Node3D, size: Vector3, back: Vector3) -> void:
 		_box(body, "Door", Vector3(x, local.y / 2.0 + 0.03, front + 0.005), Vector3(door_width - 0.012, local.y - 0.16, 0.02), str(style[1]))
 		if str(node.name) == "wardrobe_master" and index == doors / 2:
 			_box(body, "DoorMirror", Vector3(x, local.y / 2.0 + 0.1, front + 0.017), Vector3(door_width - 0.12, local.y - 0.5, 0.006), "mirror")
-		var handle_x: float = x + (door_width / 2.0 - 0.06) * (1.0 if index % 2 == 0 else -1.0)
+		# Doors pair up with their handles side by side; with an odd count the
+		# middle door stands alone, and the pairs either side stay matched.
+		var pair_index: int = index
+		var single: bool = false
+		if doors % 2 == 1:
+			var middle: int = doors / 2
+			single = index == middle
+			if index > middle:
+				pair_index = index - middle - 1
+		var handle_side: float = 1.0 if (single or pair_index % 2 == 0) else -1.0
+		var handle_x: float = x + (door_width / 2.0 - 0.06) * handle_side
 		_box(body, "Handle", Vector3(handle_x, local.y * 0.52, front + 0.035), Vector3(0.015, 0.26, 0.02), "metal")
 
 
@@ -847,7 +890,8 @@ func _media_unit(node: Node3D, size: Vector3, back: Vector3) -> void:
 		for z: float in [-local.z / 2.0 + 0.06, local.z / 2.0 - 0.06]:
 			_box(body, "Leg", Vector3(x, 0.05, z), Vector3(0.04, 0.1, 0.04), "wood_trim")
 	var third: float = local.x / 3.0
-	var carcass_height: float = local.y - 0.1
+	# The carcass stops under the top board so their upper faces never meet.
+	var carcass_height: float = local.y - 0.1 - 0.02
 	var carcass_mid_y: float = 0.1 + carcass_height / 2.0
 	# Two closed drawer blocks and a real open compartment between them (the
 	# old dark box sat flush with the front and flickered against it).
@@ -876,7 +920,7 @@ func _console(node: Node3D, size: Vector3, back: Vector3) -> void:
 	var local: Vector3 = oriented[1]
 	for x: float in [-local.x / 2.0 + 0.03, local.x / 2.0 - 0.03]:
 		for z: float in [-local.z / 2.0 + 0.03, local.z / 2.0 - 0.03]:
-			_box(body, "Leg", Vector3(x, local.y / 2.0, z), Vector3(0.025, local.y, 0.025), "metal_dark")
+			_box(body, "Leg", Vector3(x, (local.y - 0.03) / 2.0, z), Vector3(0.025, local.y - 0.03, 0.025), "metal_dark")
 	_box(body, "Top", Vector3(0.0, local.y - 0.015, 0.0), Vector3(local.x, 0.03, local.z), "wood_plank_dark")
 	_box(body, "Shelf", Vector3(0.0, 0.18, 0.0), Vector3(local.x - 0.04, 0.02, local.z - 0.04), "wood_plank_dark")
 	_box(body, "Basket", Vector3(-local.x * 0.25, 0.3, 0.0), Vector3(0.3, 0.2, local.z * 0.7), "wicker")

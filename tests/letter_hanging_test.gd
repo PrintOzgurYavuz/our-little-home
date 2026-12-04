@@ -105,6 +105,27 @@ func _run() -> void:
 		_check(float(second.placement["position"][2]) > PhotoPlacementSurface.PINNED_PHOTO_MIN_Z, "A letter on a board sits on the cork.")
 		var pinned: Node = board_surface.get_node_or_null("HungLetter_%s" % second.id)
 		_check(pinned is PinnedLetter and pinned.get_node_or_null("Pin") != null, "A letter on a corkboard should get a pin.")
+		# Owner's rule: the pin stays in the cork, the sheet may hang over the
+		# frame, and then it lies in front of the frame (never under it).
+		var entry: Dictionary = board_surface._boards_on_face()[0]
+		var center: Vector3 = entry["center"]
+		var inner: Vector2 = entry["inner"]
+		var overhang_ok: bool = false
+		for spot: Vector3 in [
+			Vector3(center.x + inner.x - 0.03, center.y, 0.0),
+			Vector3(center.x - inner.x + 0.03, center.y, 0.0),
+			Vector3(center.x, center.y - inner.y + 0.02, 0.0),
+		]:
+			var spot_world: Vector3 = board_surface.to_global(spot)
+			if board_surface.update_preview_error(spot_world, second.id) != "":
+				continue
+			var spot_placement: Dictionary = board_surface.placement_from_world_position(spot_world, 0.0, second.id)
+			overhang_ok = float(spot_placement["position"][2]) >= center.z + PhotoPlacementSurface.BOARD_OVERHANG_Z - 0.0001
+			break
+		_check(overhang_ok, "A letter may hang over the board edge when its pin is in the cork, lying in front of the frame.")
+		var pin_out: Vector3 = board_surface.to_global(Vector3(center.x + inner.x + 0.03, center.y, 0.0))
+		var pin_out_error: String = board_surface.update_preview_error(pin_out, second.id)
+		_check(pin_out_error.begins_with("The pin must go into the cork"), "A pin outside the cork is refused, got '%s'." % pin_out_error)
 
 	# --- Saved, synced, reloaded ------------------------------------------------
 	var payload: Dictionary = SyncManager._letter_payload(first)
@@ -144,6 +165,26 @@ func _run() -> void:
 	letter_ui._new_letter()
 	_check(letter_ui._pin_option.item_count == LetterUI.PIN_CHOICES.size(), "A new letter has no 'leave it hanging' choice.")
 	letter_ui.close_ui()
+
+	# --- Fridge doors: held by a magnet -------------------------------------
+	var fridge_doors: Array[PhotoPlacementSurface] = []
+	for surface: PhotoPlacementSurface in _surfaces():
+		if surface.surface_id.begins_with("villa.fridge.door."):
+			fridge_doors.append(surface)
+	_check(fridge_doors.size() == 2, "Both fridge doors should take photos and letters, found %d." % fridge_doors.size())
+	if not fridge_doors.is_empty():
+		var door: PhotoPlacementSurface = fridge_doors[0]
+		_check(door.is_magnetic(), "A fridge door holds things with magnets.")
+		_check(not carry.start_letter_carry(second.id).has("error"), "The second letter should start carrying.")
+		var door_point: Vector3 = _free_point(door, second.id)
+		_check(door_point != Vector3.INF, "The fridge door should have room for a letter.")
+		if door_point != Vector3.INF:
+			door.interact_at(interactor, door_point)
+			var on_fridge: LetterRecord = SaveManager.get_letter(second.id)
+			_check(str(on_fridge.placement.get("surface_id", "")) == door.surface_id, "The letter should be saved on the fridge door.")
+			var fridge_note: Node = door.get_node_or_null("HungLetter_%s" % second.id)
+			_check(fridge_note is PinnedLetter and fridge_note.get_node_or_null("Magnet") != null, "A letter on the fridge should be held by a magnet.")
+		carry.clear_carry()
 
 	await _finish(game)
 

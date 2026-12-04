@@ -512,10 +512,12 @@ func _inside_void(rooms: Array, point: Vector2) -> bool:
 ## pieces between openings). No collision; photos and surfaces are unchanged.
 ## Each room gets its own wall colour (inside faces only; the outside keeps
 ## the facade plaster).
+const FACADE_ID: String = "@facade"
+const FACADE_PLINTH_HEIGHT: float = 0.5
 const ROOM_PAINT: Dictionary = {
 	"living": "paint_living", "kitchen": "paint_kitchen", "study": "paint_study",
 	"hall": "paint_hall", "stair": "paint_hall", "master": "paint_master",
-	"uphall": "paint_hall", "girl": "paint_girl", "boy": "paint_boy",
+	"uphall": "paint_hall", "void": "paint_hall", "girl": "paint_girl", "boy": "paint_boy",
 	"ensuite": "bath_wall", "wc": "bath_wall",
 }
 
@@ -532,31 +534,60 @@ func _add_room_paint(panel: Node3D, face_normal: Vector2, length: float, height:
 	var probe_offset: float = thickness / 2.0 + 0.3
 	var local_normal: Vector3 = (panel.global_transform.basis.inverse() * Vector3(face_normal.x, 0.0, face_normal.y)).normalized()
 	var local_tangent_sign: float = 1.0 if (tangent.x if along_x else tangent.y) > 0.0 else -1.0
+	var is_exterior: bool = is_equal_approx(thickness, float(layout_data["ext_wall_thickness"]))
+	# Cut the panel at every room edge, then give each piece the paint of the
+	# smallest room it looks into. One layer per piece: a room inside another
+	# (the WC inside the hall) never gets two coplanar layers that flicker.
+	var cuts: Array[float] = [panel_low, panel_high]
 	for room: Dictionary in rooms:
-		var room_id: String = str(room["id"])
-		if not ROOM_PAINT.has(room_id):
-			continue
-		# The room must be on this face of the wall.
-		var room_low: float = float(room["x0"]) if along_x else float(room["y0"])
-		var room_high: float = float(room["x1"]) if along_x else float(room["y1"])
-		var low: float = maxf(panel_low, room_low)
-		var high: float = minf(panel_high, room_high)
+		for key: String in (["x0", "x1"] if along_x else ["y0", "y1"]):
+			var value: float = float(room[key])
+			if value > panel_low + 0.01 and value < panel_high - 0.01:
+				cuts.append(value)
+	cuts = _unique_sorted(cuts)
+	var pieces: Array = []
+	for index: int in range(cuts.size() - 1):
+		var low: float = cuts[index]
+		var high: float = cuts[index + 1]
 		if high - low < 0.05:
 			continue
 		var mid_along: float = (low + high) / 2.0
 		var probe_point: Vector2 = (Vector2(mid_along, center.y) if along_x else Vector2(center.x, mid_along)) + face_normal * probe_offset
-		if _smallest_room_at(rooms, probe_point).get("id", "") != room_id:
+		var room_id: String = str(_smallest_room_at(rooms, probe_point).get("id", ""))
+		if is_exterior and (room_id == "" or room_id == "balcony"):
+			room_id = FACADE_ID
+		if not ROOM_PAINT.has(room_id) and room_id != FACADE_ID:
 			continue
+		if not pieces.is_empty() and pieces[-1][0] == room_id and is_equal_approx(float(pieces[-1][2]), low):
+			pieces[-1][2] = high
+		else:
+			pieces.append([room_id, low, high])
+	for piece: Array in pieces:
+		var room_id: String = piece[0]
+		var low: float = piece[1]
+		var high: float = piece[2]
+		var mid_along: float = (low + high) / 2.0
 		var paint: MeshInstance3D = MeshInstance3D.new()
 		paint.name = "RoomPaint_%s" % room_id
 		paint.add_to_group("villa_room_paint")
 		var mesh: BoxMesh = BoxMesh.new()
 		mesh.size = Vector3(high - low, height, 0.003)
 		paint.mesh = mesh
-		paint.material_override = HOUSE_MATERIALS.get_material(str(ROOM_PAINT[room_id]))
+		paint.material_override = HOUSE_MATERIALS.get_material("paint_facade" if room_id == FACADE_ID else str(ROOM_PAINT[room_id]))
 		paint.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		panel.add_child(paint)
-		paint.position = local_normal * (thickness / 2.0 + 0.003) + Vector3(1.0, 0.0, 0.0) * (mid_along - panel_center_along) * local_tangent_sign
+		var along_offset: Vector3 = Vector3(1.0, 0.0, 0.0) * (mid_along - panel_center_along) * local_tangent_sign
+		paint.position = local_normal * (thickness / 2.0 + 0.003) + along_offset
+		# Outside, a stone base band runs along the bottom of the ground floor.
+		if room_id == FACADE_ID and floor_index == 0 and is_zero_approx(float(panel.get_meta("bottom", -1.0))):
+			var band: MeshInstance3D = MeshInstance3D.new()
+			band.name = "FacadePlinth"
+			var band_mesh: BoxMesh = BoxMesh.new()
+			band_mesh.size = Vector3(high - low + 0.02, FACADE_PLINTH_HEIGHT, 0.02)
+			band.mesh = band_mesh
+			band.material_override = HOUSE_MATERIALS.get_material("facade_stone")
+			panel.add_child(band)
+			band.position = local_normal * (thickness / 2.0 + 0.016) + along_offset + Vector3(0.0, -height / 2.0 + FACADE_PLINTH_HEIGHT / 2.0, 0.0)
 
 
 func _smallest_room_at(rooms: Array, point: Vector2) -> Dictionary:
@@ -1149,6 +1180,9 @@ func _add_under_stair_enclosure(start_x: float, end_x: float, low_z: float, high
 	)
 
 
+const FOOT_RAIL_SETBACK: float = 0.6
+
+
 func _add_stair_rails(
 	parent: StaticBody3D,
 	ramp_basis: Basis,
@@ -1170,8 +1204,12 @@ func _add_stair_rails(
 		if is_equal_approx(side_z, low_z):
 			var highest_centre_y: float = slab_underside - 0.95 * ramp_basis.y.y - 0.05
 			top_u = maxf(top_u, (ramp_center.y - highest_centre_y) / down_slope)
-		var length: float = ramp_length / 2.0 - top_u
-		var centre_u: float = (top_u + ramp_length / 2.0) / 2.0
+		# The rails stop just above the second step: a box rail running to
+		# the very foot would hang out past the first step at hip height
+		# (its end is cut square to the slope) and stop a player walking up.
+		var bottom_u: float = ramp_length / 2.0 - FOOT_RAIL_SETBACK
+		var length: float = bottom_u - top_u
+		var centre_u: float = (top_u + bottom_u) / 2.0
 		for rail_height: float in [0.55, 0.95]:
 			var rail: StaticBody3D = _add_box_body(
 				"StairRail",
@@ -1182,6 +1220,19 @@ func _add_stair_rails(
 				"villa_stair_railings"
 			)
 			rail.reparent(parent, true)
+		if is_equal_approx(side_z, low_z):
+			# Newel post at the foot, where the hall-side rails begin.
+			# Set just inside the stair edge so it never stands out into the hall.
+			var foot_base: Vector3 = ramp_center + ramp_basis.x * bottom_u + ramp_basis.y * 0.06 + z_offset + Vector3(0.0, 0.0, 0.05)
+			var foot_post: StaticBody3D = _add_box_body(
+				"StairFootNewelPost",
+				foot_base + Vector3.UP * 0.45,
+				Basis.IDENTITY,
+				Vector3(0.09, 1.2, 0.09),
+				rail_material,
+				"villa_stair_railings"
+			)
+			foot_post.reparent(parent, true)
 		if top_u > -ramp_length / 2.0:
 			var post_base: Vector3 = ramp_center + ramp_basis.x * top_u + ramp_basis.y * 0.06 + z_offset
 			var post: StaticBody3D = _add_box_body(

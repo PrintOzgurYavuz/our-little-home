@@ -283,8 +283,8 @@ func _window(local_center: Vector3, on_side: bool) -> void:
 func _build_park(park: Rect2) -> void:
 	var pond_center: Vector2 = Vector2(park.get_center().x, park.position.y + park.size.y * 0.45)
 	var pond_size: Vector2 = Vector2(minf(22.0, park.size.x * 0.3), minf(11.0, park.size.y * 0.4))
-	_part("cylinder", "stone", Vector3(pond_center.x, -0.03, pond_center.y), Vector3(pond_size.x + 1.4, 0.04, pond_size.y + 1.4))
-	_part("cylinder", "pond", Vector3(pond_center.x, -0.02, pond_center.y), Vector3(pond_size.x, 0.04, pond_size.y), Basis.IDENTITY, false)
+	# The water itself is a real, walk-in pool built by VillaGardenExtras
+	# (park_pool_rect); only the paths, trees and reeds around it are here.
 	# Rectangular path loop around the pond, and a link to the back street.
 	var loop: Rect2 = Rect2(pond_center - pond_size / 2.0 - Vector2(6.0, 4.0), pond_size + Vector2(12.0, 8.0))
 	for z: float in [loop.position.y, loop.end.y]:

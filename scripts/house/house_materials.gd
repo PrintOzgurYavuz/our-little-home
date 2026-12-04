@@ -17,6 +17,8 @@ const TEXTURED: Dictionary = {
 	"wall_library": ["Plaster001", 2.5, null, 0.35],
 	"wall_balcony": ["Plaster001", 2.5, null, 0.35],
 	"ceiling": ["Plaster001", 3.0, null, 0.2],
+	"paint_facade": ["Plaster001", 2.0, null, 0.45],
+	"facade_stone": ["Plaster001", 1.2, null, 0.9],
 	"gallery_wall": ["Plaster001", 2.5, null, 0.25],
 	"paint_girl": ["Plaster001", 2.5, null, 0.3],
 	"paint_living": ["Plaster001", 2.5, null, 0.3],
@@ -76,7 +78,13 @@ static func get_material(material_name: String) -> StandardMaterial3D:
 		"wood_trim":
 			material.albedo_color = Color(0.34, 0.22, 0.14)
 		"ceiling":
-			material.albedo_color = Color(0.84, 0.80, 0.71)
+			# Crisp white ceiling paint, cooler than the warm walls.
+			material.albedo_color = Color(0.96, 0.96, 0.95)
+		"paint_facade":
+			material.albedo_color = Color(0.95, 0.92, 0.86)
+		"facade_stone":
+			material.albedo_color = Color(0.55, 0.53, 0.50)
+			material.roughness = 0.9
 		"lamp":
 			material.albedo_color = Color(0.95, 0.79, 0.52)
 			material.emission_enabled = true
@@ -463,7 +471,8 @@ static func get_material(material_name: String) -> StandardMaterial3D:
 			return material
 
 	if TEXTURED.has(material_name):
-		_apply_texture(material, TEXTURED[material_name], material_name.begins_with("paint_"))
+		_apply_texture(material, TEXTURED[material_name], material_name.begins_with("paint_") or material_name in ["ceiling", "facade_stone"])
+	material.resource_name = material_name
 	_materials[material_name] = material
 	return material
 

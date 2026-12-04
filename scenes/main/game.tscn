@@ -20,7 +20,7 @@ environment = ExtResource("9")
 [node name="House" parent="." instance=ExtResource("2")]
 
 [node name="Player" parent="." instance=ExtResource("3")]
-position = Vector3(5, 0.15, 6.4)
+position = Vector3(6.5, 3.15, 5.9)
 
 [node name="PauseMenu" parent="." instance=ExtResource("4")]
 

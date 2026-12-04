@@ -15,8 +15,12 @@ const TEXT_COLOR: Color = Color(0.93, 0.88, 0.76, 1.0)
 const MUTED_COLOR: Color = Color(0.70, 0.72, 0.64, 1.0)
 const ACCENT_COLOR: Color = Color(0.85, 0.66, 0.42, 1.0)
 
-## "list", "add_kind", "add_offline" or "add_shared".
+## "list", "add_kind", "add_offline", "add_shared" or "manage".
 var view: String = "list"
+## The home whose "⋯" settings are open: {"id", "name", "kind": "offline"|"shared", "role"}.
+var _manage_home: Dictionary = {}
+var _confirm_remove: bool = false
+var _rename_edit: LineEdit
 var _title: Label
 var _subtitle: Label
 var _cards: VBoxContainer
@@ -132,6 +136,8 @@ func _refresh() -> void:
 			_build_add_offline()
 		"add_shared":
 			_build_add_shared()
+		"manage":
+			_build_manage()
 		_:
 			_build_list()
 
@@ -152,6 +158,7 @@ func _build_list() -> void:
 		)
 		enter.name = "EnterLocalHomeButton" if home_id == "" else "EnterOfflineHomeButton"
 		enter.pressed.connect(_enter_offline_home.bind(home_id))
+		_add_menu_button(enter, {"id": home_id, "name": str(home["name"]), "kind": "offline", "role": "owner"})
 		count += 1
 
 	if not BackendClient.is_configured:
@@ -191,6 +198,7 @@ func _add_shared_home_card(home: Dictionary) -> void:
 	var enter: Button = _add_home_card("SharedHomeCard", str(home.get("name", "Shared home")), description, "Enter")
 	enter.name = "EnterSharedHomeButton"
 	enter.pressed.connect(_enter_shared_home.bind(home_id))
+	_add_menu_button(enter, {"id": home_id, "name": str(home.get("name", "Shared home")), "kind": "shared", "role": role})
 	if role == "owner":
 		var invite_row: HBoxContainer = HBoxContainer.new()
 		invite_row.add_theme_constant_override("separation", 8)
@@ -208,6 +216,149 @@ func _add_shared_home_card(home: Dictionary) -> void:
 			var copy: Button = _button("Copy", _on_copy_code_pressed)
 			copy.name = "CopyInvitationButton"
 			invite_row.add_child(copy)
+
+
+# --- Home settings ("⋯") ------------------------------------------------------
+
+## Puts a small "⋯" button beside a card's Enter button.
+func _add_menu_button(enter: Button, home: Dictionary) -> void:
+	var menu: Button = Button.new()
+	menu.name = "HomeMenuButton"
+	menu.text = "⋯"
+	menu.tooltip_text = "Rename or remove this home"
+	menu.custom_minimum_size = Vector2(40, 44)
+	menu.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	menu.pressed.connect(open_manage.bind(home))
+	enter.get_parent().add_child(menu)
+
+
+func open_manage(home: Dictionary) -> void:
+	_manage_home = home.duplicate(true)
+	_confirm_remove = false
+	show_view("manage")
+
+
+func _build_manage() -> void:
+	var is_shared: bool = str(_manage_home.get("kind", "")) == "shared"
+	var is_owner: bool = str(_manage_home.get("role", "")) == "owner"
+	var home_id: String = str(_manage_home.get("id", ""))
+	_title.text = str(_manage_home.get("name", "Home"))
+	_subtitle.text = "Shared home settings" if is_shared else "Settings of a home on this computer"
+	_back_button.text = "Back"
+
+	_add_section_title("Name")
+	var rename_row: HBoxContainer = HBoxContainer.new()
+	rename_row.add_theme_constant_override("separation", 8)
+	_cards.add_child(rename_row)
+	_rename_edit = _line_edit("New name", 80)
+	_rename_edit.name = "RenameHomeField"
+	_rename_edit.text = str(_manage_home.get("name", ""))
+	_rename_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rename_row.add_child(_rename_edit)
+	var rename: Button = _button("Rename", _on_rename_pressed)
+	rename.name = "RenameHomeButton"
+	rename.disabled = _busy
+	rename_row.add_child(rename)
+	if is_shared and not is_owner:
+		_rename_edit.editable = false
+		rename.disabled = true
+		_add_note("Only the owner of a shared home can rename it.")
+
+	_add_section_title("Leave this home" if is_shared else "Remove")
+	if not is_shared and home_id == "":
+		_add_note("This home holds your first photos and letters, so it cannot be removed. You can rename it.")
+		return
+	var explain: String
+	if is_shared:
+		explain = "You stop being a member. The home, its photos and letters stay for the others; to come back you need a new invitation. The copy on this computer is moved aside, not deleted."
+	else:
+		explain = "The home leaves this list. Nothing is deleted: its folder is moved to \"homes_removed\" in the game's data folder, so the photos and letters can still be recovered."
+	_add_note(explain)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	_cards.add_child(row)
+	if not _confirm_remove:
+		var remove: Button = _button("Leave home" if is_shared else "Remove home", _on_remove_pressed)
+		remove.name = "RemoveHomeButton"
+		remove.disabled = _busy
+		row.add_child(remove)
+	else:
+		var sure: Label = _label("Are you sure?", 15, ACCENT_COLOR)
+		sure.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(sure)
+		var yes: Button = _button("Yes, leave" if is_shared else "Yes, remove", _on_confirm_remove_pressed)
+		yes.name = "ConfirmRemoveHomeButton"
+		yes.disabled = _busy
+		row.add_child(yes)
+		var keep: Button = _button("Keep it", _on_keep_pressed)
+		keep.name = "KeepHomeButton"
+		row.add_child(keep)
+
+
+func _on_rename_pressed() -> void:
+	if _busy:
+		return
+	var home_id: String = str(_manage_home.get("id", ""))
+	var new_name: String = _rename_edit.text.strip_edges()
+	if str(_manage_home.get("kind", "")) == "shared":
+		_busy = true
+		_status_label.text = "Renaming..."
+		var result: Dictionary = await SessionManager.rename_home(home_id, new_name)
+		_busy = false
+		if not bool(result.get("ok", false)):
+			_status_label.text = "Not renamed: %s" % str(result.get("error", "the server refused it."))
+			return
+	else:
+		var error: String = SaveManager.rename_offline_home(home_id, new_name)
+		if error != "":
+			_status_label.text = error
+			return
+	_manage_home["name"] = new_name
+	_refresh()
+	_status_label.text = "Renamed to \"%s\"." % new_name
+
+
+func _on_remove_pressed() -> void:
+	_confirm_remove = true
+	_refresh()
+
+
+func _on_keep_pressed() -> void:
+	_confirm_remove = false
+	_refresh()
+
+
+func _on_confirm_remove_pressed() -> void:
+	if _busy:
+		return
+	var home_id: String = str(_manage_home.get("id", ""))
+	var home_name: String = str(_manage_home.get("name", "The home"))
+	if str(_manage_home.get("kind", "")) == "shared":
+		_busy = true
+		_status_label.text = "Leaving..."
+		var result: Dictionary = await SessionManager.leave_home(home_id)
+		_busy = false
+		if not bool(result.get("ok", false)):
+			_confirm_remove = false
+			_refresh()
+			_status_label.text = "Not left: %s" % str(result.get("error", "the server refused it."))
+			return
+		if SyncManager.get_home_id() == home_id:
+			SyncManager.stop()
+		if SaveManager.active_home_id == home_id:
+			SaveManager.set_active_home("")
+		var move_error: String = SaveManager.archive_home_folder(home_id)
+		show_view("list")
+		_status_label.text = ("You left \"%s\"." % home_name) + ("" if move_error == "" else " " + move_error)
+		return
+	var error: String = SaveManager.remove_offline_home(home_id)
+	if error != "":
+		_confirm_remove = false
+		_refresh()
+		_status_label.text = error
+		return
+	show_view("list")
+	_status_label.text = "\"%s\" was removed from the list (its folder was kept in homes_removed)." % home_name
 
 
 # --- Add a home ---------------------------------------------------------------
@@ -380,7 +531,7 @@ func _on_back_pressed() -> void:
 	if view == "add_offline" or view == "add_shared":
 		show_view("add_kind")
 		return
-	if view == "add_kind":
+	if view == "add_kind" or view == "manage":
 		show_view("list")
 		return
 	close_panel()

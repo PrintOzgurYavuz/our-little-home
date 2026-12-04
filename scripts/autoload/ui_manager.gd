@@ -164,6 +164,23 @@ func is_memory_ui_open() -> bool:
 	return is_instance_valid(_memory_ui) and _memory_ui.is_open
 
 
+## True while a window is open over the house or a text box has the keyboard:
+## then W/A/S/D and Space belong to the window (typing a letter or a photo's
+## words must never walk the player around).
+func blocks_player_movement() -> bool:
+	if (
+		is_memory_ui_open()
+		or is_photo_viewer_open()
+		or is_letter_ui_open()
+		or is_birthday_ending_open()
+		or is_settings_open()
+		or is_account_panel_open()
+	):
+		return true
+	var focus: Control = get_viewport().gui_get_focus_owner()
+	return focus is LineEdit or focus is TextEdit
+
+
 func _on_memory_ui_closed() -> void:
 	memory_ui_closed.emit()
 

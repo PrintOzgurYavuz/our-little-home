@@ -74,12 +74,18 @@ func _refresh_photo() -> void:
 
 
 ## Shows a push pin at the top centre, for photos on a corkboard.
-func set_pinned(pinned: bool) -> void:
+## style "pin" (corkboard push pin) or "magnet" (fridge door).
+func set_pinned(pinned: bool, style: String = "pin") -> void:
 	_pinned = pinned
+	if style != _pin_style and is_instance_valid(_pin):
+		_pin.queue_free()
+		_pin = null
+	_pin_style = style
 	_update_pin()
 
 
 var _pinned: bool = false
+var _pin_style: String = "pin"
 var _pin: MeshInstance3D
 
 
@@ -93,17 +99,27 @@ func _update_pin() -> void:
 		return
 	if not is_instance_valid(_pin):
 		_pin = MeshInstance3D.new()
-		_pin.name = "PushPin"
-		var head: SphereMesh = SphereMesh.new()
-		head.radius = 0.012
-		head.height = 0.02
-		head.radial_segments = 10
-		head.rings = 5
-		_pin.mesh = head
-		var material: StandardMaterial3D = StandardMaterial3D.new()
-		material.albedo_color = Color(0.78, 0.16, 0.14)
-		material.roughness = 0.35
-		_pin.material_override = material
+		if _pin_style == "magnet":
+			_pin.name = "Magnet"
+			var disc: CylinderMesh = CylinderMesh.new()
+			disc.top_radius = 0.02
+			disc.bottom_radius = 0.02
+			disc.height = 0.012
+			_pin.mesh = disc
+			_pin.rotation.x = PI / 2.0
+			_pin.material_override = load("res://scripts/house/house_materials.gd").get_material("magnet")
+		else:
+			_pin.name = "PushPin"
+			var head: SphereMesh = SphereMesh.new()
+			head.radius = 0.012
+			head.height = 0.02
+			head.radial_segments = 10
+			head.rings = 5
+			_pin.mesh = head
+			var material: StandardMaterial3D = StandardMaterial3D.new()
+			material.albedo_color = Color(0.78, 0.16, 0.14)
+			material.roughness = 0.35
+			_pin.material_override = material
 		_pin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_pin)
 	var card_size: Vector2 = polaroid.get_card_size()

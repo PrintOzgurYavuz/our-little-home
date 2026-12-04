@@ -33,17 +33,20 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector3.ZERO
 		return
 
+	var input_blocked: bool = UIManager.blocks_player_movement()
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
-	elif Input.is_action_just_pressed("jump"):
+	elif Input.is_action_just_pressed("jump") and not input_blocked:
 		velocity.y = jump_velocity
 
-	var input_direction: Vector2 = Input.get_vector(
-		"move_left",
-		"move_right",
-		"move_forward",
-		"move_backward"
-	)
+	var input_direction: Vector2 = Vector2.ZERO
+	if not input_blocked:
+		input_direction = Input.get_vector(
+			"move_left",
+			"move_right",
+			"move_forward",
+			"move_backward"
+		)
 	var movement_direction: Vector3 = (transform.basis * Vector3(input_direction.x, 0.0, input_direction.y)).normalized()
 	if movement_direction != Vector3.ZERO:
 		velocity.x = movement_direction.x * move_speed
@@ -71,7 +74,7 @@ func _update_footsteps() -> void:
 	_step_distance += Vector2(moved.x, moved.z).length()
 	if _step_distance >= FOOTSTEP_DISTANCE:
 		_step_distance = 0.0
-		AudioManager.play_effect(ProceduralAudio.footstep(), AudioManager.SFX_BUS, "footstep", 0.2, randf_range(0.85, 1.15), -6.0)
+		AudioManager.play_effect(ProceduralAudio.footstep(), AudioManager.SFX_BUS, "footstep", 0.2, randf_range(0.93, 1.07), -12.0)
 
 
 func _rotate_view(event: InputEventMouseMotion) -> void:

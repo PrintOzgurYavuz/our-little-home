@@ -49,6 +49,7 @@ var _viewer_card_rotation: float = 0.0
 var _viewer_tween: Tween
 var _delete_dialog: ConfirmationDialog
 var is_viewer_editing: bool = false
+var _viewer_hints: HBoxContainer
 var _edit_photo_button: Button
 var _viewer_edit_box: VBoxContainer
 var _viewer_title_edit: LineEdit
@@ -372,6 +373,7 @@ func _build_photo_inspector() -> void:
 
 	var hints: HBoxContainer = HBoxContainer.new()
 	hints.name = "ViewerButtons"
+	_viewer_hints = hints
 	hints.add_theme_constant_override("separation", 18)
 	hints.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	hints.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -470,6 +472,10 @@ func _set_viewer_editing(editing: bool) -> void:
 		return
 	_viewer_edit_box.visible = editing
 	_viewer_title.visible = not editing
+	# The key hints sit where Cancel/Save appear, and their keys type letters
+	# while editing, so they step aside until the edit is done.
+	if is_instance_valid(_viewer_hints):
+		_viewer_hints.visible = not editing
 	if editing:
 		_viewer_description.visible = false
 	elif _viewer_description.text.strip_edges() != "":

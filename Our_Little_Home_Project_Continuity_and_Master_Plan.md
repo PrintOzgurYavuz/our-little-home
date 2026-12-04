@@ -1889,3 +1889,69 @@ live-testing the existing auth foundation).
     `DisplayServer.get_name()` is not "headless"; the rest of the test
     (library opens, pause kept, closes, reusable) runs everywhere.
     Headless suite now 14/14; windowed run also passes.
+
+### 5 December 2026 --- batch 3 wishes (0.1.6)
+
+Owner's list in `Wish_List_Batch_3.md` (21 items), done in one go.
+
+-   Texture glitches were z-fighting (two different materials on the
+    same plane). New `tools/zfight_probe` lists every such pair; materials
+    now carry their palette name. Fixed: dog bowls (inside raised), the
+    downstairs WC (hall and WC paint lay on the same wall; each wall
+    piece now gets the paint of the smallest room it faces, one layer
+    only), TV unit top, barbecue hood, and smaller ones (fence slats,
+    garage floor, vice, bench legs, lounge rug, car arch, towels, scarf,
+    console legs).
+-   Wardrobes: handles paired on the outer door pairs, single handle on
+    the middle (mirror) door. The boy's and girl's wardrobes and the
+    bathtub faced the wrong way: when two walls are almost equally near,
+    the long side now goes to the wall.
+-   Paint: the upstairs stair wall (room "void") gets the hall paint;
+    ceilings are a soft white (`ceiling`), and the outside walls a warm
+    plaster (`paint_facade`) over a 0.5 m stone plinth (`facade_stone`).
+-   Stairs: the owner's two videos showed the player stopping dead at the
+    foot of the stairs while holding forward. Cause: the hand rails were
+    cut square to the slope, so at the foot their ends stuck out about
+    0.4 m past the first step at hip height. `tools/stair_probe` walks the
+    paths from the videos: the old code stalls at (15.9, 0, 11.4) on every
+    one, the new code on none. Rails now end 0.6 m before the foot
+    (`FOOT_RAIL_SETBACK`) with a newel post inside the stair edge. The
+    hall console that was moved earlier went back to its old place.
+-   Controls: movement and jump are ignored while a photo is edited, a
+    letter is written or any panel or text field has focus
+    (`UIManager.blocks_player_movement`). The photo viewer hides its key
+    hints while editing, so they no longer overlap Cancel/Save.
+-   Footsteps: four soft variants (low-passed heel thump and toe brush)
+    at -12 dB with a little pitch change, instead of the sharp click.
+-   The game starts in the main bedroom next to the bed (6.5, 3.15, 5.9).
+-   My Homes: each home card has a small "⋯" button: rename, and remove
+    (with an "Are you sure?" step). A home on this computer is never
+    deleted: its folder moves to `user://homes_removed/<id>-<time>`. The
+    first device home (the photos made before homes existed) can be
+    renamed but not removed. A shared home can be renamed by its owner
+    and left by any member (new migration
+    `20261206000000_home_rename_leave.sql`, functions `rename_home` and
+    `leave_home`); leaving deletes nothing on the server, and when the
+    owner leaves the longest member becomes owner.
+-   World: the land around the plot is solid ground with collision
+    everywhere (it was a one-sided plane, so from below there was "no
+    ground"). The park pond is a real pool, about 15 x 8 m and 0.6 m
+    deep, with steps; a jump (about 1 m) gets you out anywhere.
+-   Fridge: both fridge doors take photos and letters like a wall, held
+    by a magnet; the strip by the handles stays free.
+-   Letters: the editor no longer picks a pin spot; it offers "Take it in
+    hand and hang it up" (saves, closes, and the letter is in your hands)
+    or the desk drawer. Letters already pinned to a spot stay there
+    ("Leave it where it is").
+-   Corkboards: the pin must be in the cork; the photo or letter may hang
+    over the frame and then lies in front of it (never under).
+-   Tests: headless suite 14/14 (`house_environment_test` now checks the
+    land is solid and allows the fridge surface ids; `homes_menu_test`
+    renames and removes a home and checks the folder is kept;
+    `letter_hanging_test` hangs a letter on the fridge (magnet) and over
+    a corkboard edge; `letter_system_test` checks the editor's "take in
+    hand"). Probes: zfight (only hidden or back-to-back faces left),
+    stair (no stalls on the video paths), escape (no way out of the plot;
+    the probe's outside start point walks on the new solid land).
+    Screenshots: `tools/board_shot` (fridge magnet, letter over a frame)
+    and `tools/shot_capture`.

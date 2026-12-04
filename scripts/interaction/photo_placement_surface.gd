@@ -4,8 +4,14 @@ class_name PhotoPlacementSurface
 const EDGE_CLEARANCE: float = 0.035
 const PLACEMENT_COLLISION_MASK: int = 5
 const FRAME_SAME_FACE_DEPTH: float = 0.12
-## Distance kept between a pinned photo and the inside of a corkboard frame.
-const BOARD_PIN_MARGIN: float = 0.03
+## The pin must stay at least this far inside the cork (the owner's rule:
+## the pin goes into the cork, the photo itself may hang over the edge).
+const BOARD_PIN_MARGIN: float = 0.02
+## Where the pin sits, measured down from the top edge of a photo.
+const PHOTO_PIN_FROM_TOP: float = 0.028
+## A photo that hangs over the frame lies just in front of it, so the frame
+## never covers it (frame front is 0.032 in the board's local Z).
+const BOARD_OVERHANG_Z: float = 0.036
 const BOARD_OUTSIDE_GAP: float = 0.01
 ## Local Z of a photo lying flat on the wall.
 const WALL_PHOTO_Z: float = 0.013
@@ -42,6 +48,11 @@ func _exit_tree() -> void:
 		SaveManager.memories_changed.disconnect(_sync_placed_photos)
 	if SaveManager.letters_changed.is_connected(_sync_placed_letters):
 		SaveManager.letters_changed.disconnect(_sync_placed_letters)
+
+
+## A fridge door: things are held by magnets instead of tape or pins.
+func is_magnetic() -> bool:
+	return bool(get_meta("magnet", false))
 
 
 static func is_letter_id(item_id: String) -> bool:
@@ -125,7 +136,7 @@ func validate_photo_placement(
 			and absf(other_position.y - position.y) < half_extents.y + other_half_extents.y + EDGE_CLEARANCE
 		):
 			return "A letter already hangs there." if is_letter_id(other_id) else "Another photo already occupies that space."
-	var board_error: String = _board_rule_error(position, half_extents) if check_board_rule else ""
+	var board_error: String = _board_rule_error(memory_id, position, rotation.z, photo_scale, half_extents) if check_board_rule else ""
 	if board_error != "":
 		return board_error
 	if _overlaps_obstacle(memory_id, position, rotation, photo_scale):
@@ -158,22 +169,41 @@ func _boards_on_face() -> Array[Dictionary]:
 	return result
 
 
-## The corkboard a photo at this spot lies completely on, or {} when none.
-func _board_holding(position: Vector3, half_extents: Vector2) -> Dictionary:
+## Where the pin of a photo or letter at this spot goes (surface-local XY).
+func pin_point(memory_id: String, position: Vector3, rotation_z: float, photo_scale: Vector3) -> Vector2:
+	var offset: float
+	if is_letter_id(memory_id):
+		offset = LETTER_CARD_SIZE.y * 0.42
+	else:
+		offset = _get_photo_size(memory_id).y * absf(photo_scale.y) / 2.0 - PHOTO_PIN_FROM_TOP
+	return Vector2(position.x, position.y) + Vector2(0.0, offset).rotated(rotation_z)
+
+
+## The corkboard whose cork holds the pin of a photo at this spot, or {}.
+func _board_holding(memory_id: String, position: Vector3, rotation_z: float, photo_scale: Vector3) -> Dictionary:
+	var pin: Vector2 = pin_point(memory_id, position, rotation_z, photo_scale)
 	for entry: Dictionary in _boards_on_face():
 		var center: Vector3 = entry["center"]
 		var room: Vector2 = (entry["inner"] as Vector2) - Vector2.ONE * BOARD_PIN_MARGIN
-		if (
-			absf(position.x - center.x) + half_extents.x <= room.x
-			and absf(position.y - center.y) + half_extents.y <= room.y
-		):
+		if absf(pin.x - center.x) <= room.x and absf(pin.y - center.y) <= room.y:
 			return entry
 	return {}
 
 
-## Photos go either fully on a corkboard's cork (held by a pin, clear of the
-## frame) or fully beside the board; never across or under its frame.
-func _board_rule_error(position: Vector3, half_extents: Vector2) -> String:
+## True when a photo pinned on this board reaches over its cork edge.
+func _overhangs_cork(entry: Dictionary, position: Vector3, half_extents: Vector2) -> bool:
+	var center: Vector3 = entry["center"]
+	var inner: Vector2 = entry["inner"]
+	return (
+		absf(position.x - center.x) + half_extents.x > inner.x
+		or absf(position.y - center.y) + half_extents.y > inner.y
+	)
+
+
+## A photo touching a corkboard must have its pin in the cork; the photo
+## itself may hang over the frame. Beside the board it must stay clear.
+func _board_rule_error(memory_id: String, position: Vector3, rotation_z: float, photo_scale: Vector3, half_extents: Vector2) -> String:
+	var holding: Dictionary = _board_holding(memory_id, position, rotation_z, photo_scale)
 	for entry: Dictionary in _boards_on_face():
 		var center: Vector3 = entry["center"]
 		var outer: Vector2 = entry["outer"]
@@ -181,8 +211,11 @@ func _board_rule_error(position: Vector3, half_extents: Vector2) -> String:
 		var dy: float = absf(position.y - center.y)
 		if dx >= outer.x + half_extents.x + BOARD_OUTSIDE_GAP or dy >= outer.y + half_extents.y + BOARD_OUTSIDE_GAP:
 			continue
-		if _board_holding(position, half_extents) != entry:
-			return "Put the photo fully on the corkboard (it gets a pin) or fully beside it, not over the frame."
+		if holding != entry:
+			if not holding.is_empty():
+				# Pinned on a neighbouring board and hanging over this one.
+				continue
+			return "The pin must go into the cork. The photo may hang over the edge, but not the pin."
 		var board: LetterBoard = entry["board"]
 		for note: PinnedLetter in board.get_pinned_letter_nodes():
 			var note_center: Vector3 = to_local(note.global_position)
@@ -204,12 +237,13 @@ func placement_from_world_position(
 	local_position.z = WALL_LETTER_Z if is_letter else WALL_PHOTO_Z
 	var rotation: Vector3 = Vector3(0.0, 0.0, wrapf(rotation_z, -PI, PI))
 	var photo_scale: Vector3 = Vector3.ONE
-	# On a corkboard the photo lies on the cork, in front of the wall.
-	var board: Dictionary = _board_holding(
-		local_position, _photo_half_extents(memory_id, rotation.z, photo_scale)
-	)
+	# On a corkboard the photo lies on the cork, in front of the wall; one
+	# that hangs over the edge lies in front of the frame so it shows on top.
+	var board: Dictionary = _board_holding(memory_id, local_position, rotation.z, photo_scale)
 	if not board.is_empty():
-		local_position.z = (board["center"] as Vector3).z + LetterBoard.CORK_FRONT_Z + 0.004
+		var half_extents: Vector2 = _photo_half_extents(memory_id, rotation.z, photo_scale)
+		var lift: float = BOARD_OVERHANG_Z if _overhangs_cork(board, local_position, half_extents) else LetterBoard.CORK_FRONT_Z + 0.004
+		local_position.z = (board["center"] as Vector3).z + lift
 	_preview_error = validate_photo_placement(
 		memory_id,
 		_vector3_to_array(local_position),
@@ -311,7 +345,10 @@ func _sync_placed_photos() -> void:
 			memory.placement.get("rotation", [0.0, 0.0, 0.0]),
 			memory.placement.get("scale", [1.0, 1.0, 1.0])
 		)
-		photo.set_pinned(float(memory.placement["position"][2]) > PINNED_PHOTO_MIN_Z)
+		if is_magnetic():
+			photo.set_pinned(true, "magnet")
+		else:
+			photo.set_pinned(float(memory.placement["position"][2]) > PINNED_PHOTO_MIN_Z)
 		_placed_photos[memory.id] = photo
 
 	for memory_id: String in _placed_photos.keys():
@@ -346,7 +383,7 @@ func _sync_placed_letters() -> void:
 		var label: String = letter.open_when_text.strip_edges()
 		if label == "":
 			label = _category_label(letter.category_id)
-		note.setup(letter, label, LETTER_CARD_SIZE, "pin" if on_board else "tape")
+		note.setup(letter, label, LETTER_CARD_SIZE, "magnet" if is_magnetic() else ("pin" if on_board else "tape"))
 		add_child(note)
 		# PinnedLetter is drawn from its middle; the placement is the sheet's centre.
 		note.transform = photo_local_transform(
