@@ -1683,3 +1683,23 @@ live-testing the existing auth foundation).
     by screenshot.
 -   Still open: "Remember this device" stores the refresh token in plain
     local storage; no conflict screen; no member removal.
+
+### 4 December 2026 --- keep signed in securely, sync status in game
+
+-   Chrome with the Claude extension now works for browser tasks (Opera
+    does not: no tab-group API).
+-   Screens checked by screenshot: My Homes signed out/in, account panel
+    signed out/in, pause menu in a shared home.
+-   **Keep me signed in** is on by default and stores the refresh token
+    encrypted (new `scripts/backend/secure_store.gd`: Windows DPAPI via
+    PowerShell on a background thread, macOS Keychain untested). Live
+    check: file version 2 without the plain token, restore after a
+    simulated restart works, sign-out removes the file. Unit checks in
+    `backend_foundation_test`.
+-   Account panel text no longer says letters stay on this device.
+-   Pause menu: sync line ("Everything is in sync (last at HH:MM)",
+    offline/waiting count/problem) and **Sync now**, only in a shared
+    home.
+-   Tests: headless 11/12 (known `memory_ui_flow_test` mouse checks),
+    live sync probe 19/19, server check 28/28; the owner's device-home
+    files unchanged.

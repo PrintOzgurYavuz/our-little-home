@@ -92,6 +92,17 @@ func _run_tests() -> void:
 				"Migration includes %s." % required_sql
 			)
 
+	# "Keep me signed in": the token is encrypted by the system, never plain.
+	if SecureStore.is_available():
+		var secret: String = "test-refresh-" + str(Time.get_ticks_usec())
+		var stored: String = SecureStore.protect(secret)
+		_check(stored != "" and not stored.contains(secret), "The sign-in token is stored encrypted, not as plain text.")
+		_check(SecureStore.unprotect(stored) == secret, "The encrypted sign-in token can be read back on this computer.")
+		_check(SecureStore.unprotect("bm90IGEgcmVhbCBibG9i") == "", "A damaged or foreign token is refused, not returned.")
+		SecureStore.forget()
+	else:
+		print("Secure storage is not available on this OS; tokens are not saved.")
+
 	menu.queue_free()
 	await get_tree().process_frame
 	if _failures == 0:

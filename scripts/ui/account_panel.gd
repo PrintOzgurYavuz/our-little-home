@@ -255,9 +255,10 @@ func _set_busy(busy: bool) -> void:
 
 func _refresh_controls() -> void:
 	var disabled: bool = _busy or SessionManager.auth_state == "loading"
-	$Center/Panel/Margin/Scroll/Contents/AuthForm/RememberDeviceCheck.disabled = (
-		disabled or not BackendClient.is_configured
-	)
+	var remember_check: CheckBox = $Center/Panel/Margin/Scroll/Contents/AuthForm/RememberDeviceCheck
+	remember_check.disabled = disabled or not BackendClient.is_configured or not SecureStore.is_available()
+	if not SecureStore.is_available():
+		remember_check.button_pressed = false
 	$Center/Panel/Margin/Scroll/Contents/AuthForm/AuthButtons/SignInButton.disabled = disabled
 	$Center/Panel/Margin/Scroll/Contents/AuthForm/AuthButtons/RegisterButton.disabled = disabled
 	$Center/Panel/Margin/Scroll/Contents/HomeForm/CreateHomeButton.disabled = disabled

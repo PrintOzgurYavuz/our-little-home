@@ -1,5 +1,8 @@
 extends CanvasLayer
 
+var _sync_label: Label
+var _sync_button: Button
+
 
 func _ready() -> void:
 	$CenterContainer/PausePanel/PauseContents/ResumeButton.pressed.connect(_resume)
@@ -7,7 +10,59 @@ func _ready() -> void:
 	$CenterContainer/PausePanel/PauseContents/MemoriesButton.pressed.connect(UIManager.open_memory_library)
 	$CenterContainer/PausePanel/PauseContents/LettersButton.pressed.connect(UIManager.open_letter_mailbox)
 	$CenterContainer/PausePanel/PauseContents/SettingsButton.pressed.connect(UIManager.open_settings)
+	_build_sync_row()
+	SyncManager.sync_status_changed.connect(_refresh_sync)
+	_refresh_sync()
+
+
+func _exit_tree() -> void:
+	if SyncManager.sync_status_changed.is_connected(_refresh_sync):
+		SyncManager.sync_status_changed.disconnect(_refresh_sync)
 
 
 func _resume() -> void:
 	AppManager.set_paused(false)
+
+
+## Shared homes only: one quiet line about the sync and a "Sync now" button.
+func _build_sync_row() -> void:
+	var contents: VBoxContainer = $CenterContainer/PausePanel/PauseContents
+	_sync_label = Label.new()
+	_sync_label.name = "SyncStatusLabel"
+	_sync_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_sync_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_sync_label.custom_minimum_size.x = 280
+	_sync_label.add_theme_font_size_override("font_size", 13)
+	_sync_label.modulate = Color(1, 1, 1, 0.75)
+	contents.add_child(_sync_label)
+	contents.move_child(_sync_label, 1)
+	_sync_button = Button.new()
+	_sync_button.name = "SyncNowButton"
+	_sync_button.text = "Sync now"
+	_sync_button.pressed.connect(SyncManager.sync_now)
+	contents.add_child(_sync_button)
+	contents.move_child(_sync_button, contents.get_child_count() - 2)
+
+
+func _refresh_sync() -> void:
+	var shared: bool = SyncManager.get_home_id() != ""
+	_sync_label.visible = shared
+	_sync_button.visible = shared
+	if not shared:
+		return
+	_sync_button.disabled = SyncManager.status == "syncing"
+	match SyncManager.status:
+		"syncing":
+			_sync_label.text = "Syncing with your shared home..."
+		"offline":
+			_sync_label.text = "Offline. %s" % _waiting_text("Your changes are safe here and will be sent later.")
+		"error":
+			_sync_label.text = "Sync problem: %s" % SyncManager.detail
+		_:
+			_sync_label.text = _waiting_text("Everything is in sync%s." % (" (last at %s)" % SyncManager.last_synced_at if SyncManager.last_synced_at != "" else ""))
+
+
+func _waiting_text(fallback: String) -> String:
+	if SyncManager.pending_count > 0:
+		return "%d change(s) waiting to be sent." % SyncManager.pending_count
+	return fallback

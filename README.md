@@ -105,9 +105,11 @@ The project uses Godot's `user://` location, outside the installed game:
 - `user://settings.json` — mouse and audio settings.
 - `user://supabase/config.json` — optional development/production project URL
   and public client key; blank/missing configuration disables online features.
-- `user://auth/session.json` — optional remembered refresh token when the
-  player explicitly selects **Remember this device**. This file is not
-  OS-encrypted; do not use that option on a shared/untrusted device.
+- `user://auth/session.json` — the "keep me signed in" refresh token,
+  encrypted by the operating system (Windows DPAPI for the current Windows
+  user; macOS Keychain). On other systems nothing is saved.
+- `user://homes/<home id>/` — a shared home's photos, letters and
+  `sync_state.json`; `conflicts/` keeps versions overwritten by a sync.
 
 Godot resolves `user://` to the current user's application-data directory on
 each operating system. In the editor, use **Project > Open User Data Folder**
@@ -186,10 +188,9 @@ The client contains no project credentials. To enable the account interface:
    home and issue a random, single-use invitation that expires after seven
    days. The second account joins with that code.
 
-Never put a `service_role` or secret key in this game. The optional
-**Remember this device** control saves a refresh token in ordinary
-`user://auth/session.json` storage because platform Keychain/DPAPI integration
-is not implemented. It is not secure storage. See
+Never put a `service_role` or secret key in this game. **Keep me signed in**
+(on by default) stores the refresh token encrypted by the operating system
+(`scripts/backend/secure_store.gd`); the plain token is never written. See
 [`docs/backend_contract.md`](docs/backend_contract.md) before configuring a
 real project.
 

@@ -68,16 +68,17 @@ does not replace RLS. A service-role key bypasses RLS and must never be shipped.
   without login.
 
 Passwords are sent over HTTPS to Supabase Auth and are never saved or logged by
-the game. The access token stays in memory. An unchecked-by-default
-**Remember this device** option stores only the refresh token and minimum user
-identifier/email in `user://auth/session.json`, then refreshes it on the next
-launch. Godot in this project has no platform Keychain/DPAPI integration:
-that file is ordinary local storage, not encrypted secure storage. Do not opt
-in on a shared/untrusted device. Logout attempts server revocation and removes
-the local copy; if local removal fails, the UI reports that explicitly. If
-offline, it also warns that remote revocation could not be confirmed. A
-platform secure-storage integration is a release requirement before offering
-persistent login as secure.
+the game. The access token stays in memory. **Keep me signed in** (on by
+default) saves the refresh token through `SecureStore`: on Windows it is
+encrypted with DPAPI for the current Windows user (PowerShell's
+`ProtectedData`, secret passed by environment variable, never on the command
+line); on macOS it goes to the login Keychain (not tested on a Mac yet). The
+session file (version 2) holds only the encrypted value plus user id/email.
+On other systems the option is disabled and nothing is saved. Older
+plain version-1 files are still read once and rewritten encrypted. Logout
+attempts server revocation and removes the local copy; if local removal
+fails, the UI reports that explicitly. If offline, it also warns that remote
+revocation could not be confirmed.
 
 Expired access tokens are refreshed before authenticated RPCs and retried once
 after an HTTP 401. Invalid refresh credentials sign the account out locally.

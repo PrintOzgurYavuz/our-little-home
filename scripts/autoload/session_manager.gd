@@ -101,7 +101,7 @@ func register_account(
 			"message": status_message,
 		}
 	_remember_device = remember_device
-	var storage_message: String = _persist_or_clear_session()
+	var storage_message: String = await _persist_or_clear_session()
 	_set_state(
 		"authenticated",
 		"Account created and signed in."
@@ -130,7 +130,7 @@ func sign_in(email: String, password: String, remember_device: bool) -> Dictiona
 		_set_state("signed_out", "Supabase returned an unexpected sign-in response.")
 		return {"ok": false, "error": status_message}
 	_remember_device = remember_device
-	var storage_message: String = _persist_or_clear_session()
+	var storage_message: String = await _persist_or_clear_session()
 	_set_state(
 		"authenticated",
 		"Signed in." if storage_message == "" else "Signed in, but %s" % storage_message
@@ -264,7 +264,7 @@ func _restore_saved_session() -> void:
 	if not BackendClient.is_configured:
 		_set_state("offline", BackendClient.configuration_error)
 		return
-	var saved_session: Dictionary = _read_saved_session()
+	var saved_session: Dictionary = await _read_saved_session()
 	if saved_session.has("_error"):
 		_set_state("signed_out", str(saved_session["_error"]))
 		return
@@ -377,7 +377,7 @@ func _refresh_session() -> Dictionary:
 		if clear_error != "":
 			error_message += " " + clear_error
 		return {"ok": false, "status": 502, "error": error_message}
-	var storage_warning: String = _persist_or_clear_session()
+	var storage_warning: String = await _persist_or_clear_session()
 	return {"ok": true, "warning": storage_warning}
 
 
@@ -411,10 +411,19 @@ func _persist_or_clear_session() -> String:
 	if directory_error != OK:
 		push_warning("Could not create session storage directory (error %d)." % directory_error)
 		return "the remembered session could not be stored for restart."
+	if not SecureStore.is_available():
+		# Never write the token in plain text; the player signs in next time.
+		_clear_saved_session()
+		return "this computer has no secure storage, so you will need to sign in again next time."
+	var protected_token: String = await _in_background(SecureStore.protect.bind(str(_session.get("refresh_token", ""))))
+	if protected_token == "":
+		_clear_saved_session()
+		return "the sign-in could not be stored securely, so you will need to sign in again next time."
 	var user_data: Dictionary = get_user()
 	var document: Dictionary = {
-		"version": 1,
-		"refresh_token": str(_session.get("refresh_token", "")),
+		"version": 2,
+		"protection": SecureStore.method(),
+		"refresh_token_protected": protected_token,
 		"user": {
 			"id": str(user_data.get("id", "")),
 			"email": str(user_data.get("email", "")),
@@ -441,12 +450,32 @@ func _read_saved_session() -> Dictionary:
 		return {"_error": "Could not read the saved session. The file was preserved; sign in again."}
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
 	file.close()
-	if not parsed is Dictionary or int(parsed.get("version", 0)) != 1:
+	if not parsed is Dictionary or int(parsed.get("version", 0)) not in [1, 2]:
 		return {"_error": "The saved session is unreadable. Sign in again; the file was preserved."}
+	if int(parsed.get("version", 0)) == 2:
+		var stored: String = str(parsed.get("refresh_token_protected", ""))
+		if str(parsed.get("protection", "")) != SecureStore.method() or stored == "":
+			return {"_error": "The saved sign-in belongs to another kind of computer. Sign in again."}
+		var token: String = await _in_background(SecureStore.unprotect.bind(stored))
+		if token == "":
+			return {"_error": "The saved sign-in could not be unlocked on this computer. Sign in again."}
+		parsed["refresh_token"] = token
 	return parsed
 
 
+## Runs a slow, blocking call (PowerShell/Keychain) on a thread so the game
+## does not stutter, and waits for it without blocking frames.
+func _in_background(call: Callable) -> String:
+	var thread: Thread = Thread.new()
+	if thread.start(call) != OK:
+		return str(call.call())
+	while thread.is_alive():
+		await get_tree().process_frame
+	return str(thread.wait_to_finish())
+
+
 func _clear_saved_session() -> String:
+	SecureStore.forget()
 	if FileAccess.file_exists(SESSION_FILE):
 		var remove_error: Error = DirAccess.remove_absolute(
 			ProjectSettings.globalize_path(SESSION_FILE)

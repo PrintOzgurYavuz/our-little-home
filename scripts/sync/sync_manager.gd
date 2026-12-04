@@ -25,6 +25,7 @@ const BUCKET_READ_PATH: String = "/storage/v1/object/authenticated/home-media/"
 var status: String = "off"
 var detail: String = ""
 var pending_count: int = 0
+## Local time of the last successful sync, "HH:MM".
 var last_synced_at: String = ""
 ## Tests turn the timers off and call sync_now() themselves.
 var automatic: bool = true
@@ -154,7 +155,7 @@ func _sync_once() -> void:
 	if push_error != "":
 		_set_status("offline" if push_error.begins_with("network:") else "error", push_error.trim_prefix("network:"))
 		return
-	last_synced_at = Time.get_datetime_string_from_system(false, true)
+	last_synced_at = Time.get_time_string_from_system().left(5)
 	_set_status("idle", "")
 
 

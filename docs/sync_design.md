@@ -203,10 +203,9 @@ edits make it possible.
 
 ## 9. Security notes
 
--   Still required before release: platform secure storage for the
-    refresh token (Windows DPAPI / macOS Keychain through a GDExtension
-    or a small native helper). Until then "Remember this device" stays
-    labelled as not secure.
+-   Refresh token storage: done (4 Dec 2026) with Windows DPAPI via
+    PowerShell and the macOS Keychain via `security`; see
+    `scripts/backend/secure_store.gd`.
 -   No `service_role` key in the client; the cleanup job runs server-side.
 -   Server-side length limits and shape checks on every RPC; the client is
     not trusted.
@@ -269,5 +268,7 @@ phase 6 hardening beyond secure token storage may slip after it.
     a wiped folder standing in for the second computer). Both need the
     real project and the throw-away accounts, so they are not in the
     normal headless suite.
--   **Not done yet:** secure token storage, conflict screen, leaving or
-    removing members, server cleanup of unused photos.
+-   **Status in game:** the pause menu shows the sync state, the number
+    of waiting changes and a "Sync now" button in a shared home.
+-   **Not done yet:** conflict screen, leaving or removing members,
+    server cleanup of unused photos, a test on a real Mac.
