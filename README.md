@@ -217,18 +217,27 @@ The backend foundation test makes no live Supabase calls.
 
 ## Exporting for Windows and macOS
 
-1. Install the matching Godot 4.7.2 export templates from
-   **Editor > Manage Export Templates**.
-2. Open **Project > Export**, add **Windows Desktop** and **macOS** presets,
-   and select the architectures needed for the intended release.
-3. Export each target from a machine with the appropriate templates and
-   platform signing/notarization setup. For macOS distribution, configure
-   signing and notarization according to the distribution channel.
-4. Test each exported build on its target operating system before release.
+`export_presets.cfg` has a **macOS** preset (universal Intel + Apple
+Silicon, `.zip` with the `.app`, ad-hoc signed, not notarized) and a
+**Windows Desktop** preset (single `.exe` with the game data embedded).
+Tests, tools, docs and the SQL files are excluded from builds.
 
-No export presets or binaries have been produced or verified as part of this
-project setup. Windows and macOS export/runtime readiness is therefore not
-certified.
+1. Install the Godot 4.7.2 export templates (**Editor > Manage Export
+   Templates**, or unpack the official `.tpz` into
+   `%APPDATA%/Godot/export_templates/4.7.2.stable/`).
+2. Put the real client config in `config/supabase.json` (same shape as
+   `config/supabase.example.json`, publishable key only). It is git-ignored
+   and bundled into the build; a `user://supabase/config.json` still wins.
+3. Export from the command line:
+
+```powershell
+& "C:\path\to\Godot_v4.7.2-stable_win64.exe" --headless --path . --export-release "macOS" "build/macos/Our Little Home.zip"
+& "C:\path\to\Godot_v4.7.2-stable_win64.exe" --headless --path . --export-release "Windows Desktop" "build/windows/Our Little Home.exe"
+```
+
+The macOS build is not notarized, so the first launch needs
+**right-click > Open** (or System Settings > Privacy & Security > Open
+Anyway).
 
 ## Known limitations
 
@@ -236,15 +245,12 @@ certified.
   ambience and birthday-specific sounds are not configured yet.
 - The handwriting font is used for letters only; the rest of the UI uses the
   default Godot font.
-- Local memories, photos, letters, and opened state are not shared across
-  devices. The online foundation covers account identity and home membership
-  only; no content synchronization or media upload is implemented.
-- Remembered refresh tokens are stored in a normal user-data JSON file unless
-  a future platform secure-storage integration replaces that implementation.
-- Live Supabase behavior and deployed RLS policies are unverified until real
-  project credentials are configured and the migration is applied.
-- Runtime validation for this task is headless. No visual desktop playthrough,
-  Windows exported build, or macOS build has been verified.
+- Sync covers shared homes only; the home saved on a computer is never
+  uploaded except when it is copied into a newly created shared home.
+- There is no screen yet to choose between two conflicting versions; the
+  overwritten version is kept in `user://homes/<id>/conflicts/`.
+- The macOS Keychain path and the macOS build have not been run on a Mac
+  by the developer.
 
 See [`docs/architecture.md`](docs/architecture.md),
 [`docs/backend_contract.md`](docs/backend_contract.md),

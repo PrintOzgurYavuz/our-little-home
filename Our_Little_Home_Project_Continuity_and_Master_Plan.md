@@ -1703,3 +1703,24 @@ live-testing the existing auth foundation).
 -   Tests: headless 11/12 (known `memory_ui_flow_test` mouse checks),
     live sync probe 19/19, server check 28/28; the owner's device-home
     files unchanged.
+
+### 4 December 2026 --- Windows and Mac builds
+
+-   Naz's computer is a Mac. Export templates 4.7.2 installed; new
+    `export_presets.cfg` with **macOS** (universal, ad-hoc signed, not
+    notarized) and **Windows Desktop** (x86_64, one exe) presets. Tests,
+    tools, docs and SQL are left out of the builds.
+-   `config/supabase.json` (gitignored, publishable key only) is packed
+    into the build; a `user://` config still wins. Project setting
+    "Import ETC2 ASTC" turned on (required for Apple Silicon).
+-   `--self-check` user argument writes `user://self_check.txt`
+    (version, OS, online config, server reachable, secure storage).
+-   Windows build tested: self-check with the user config moved aside
+    gave online_configured=true, server status 200, secure_storage=dpapi;
+    a 12 s windowed run had no script errors.
+-   Mac build: `build/macos/Our Little Home.zip` (82 MB) contains the
+    `.app` with an executable binary, the pck and the bundled config.
+    **Not run on a Mac yet**; Keychain path untested. First launch needs
+    right-click → Open because it is not notarized.
+-   Headless suite after reimport: 11/12 (known `memory_ui_flow_test`
+    mouse-recapture checks).

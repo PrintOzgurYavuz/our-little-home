@@ -8,6 +8,32 @@ var is_paused: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if OS.get_cmdline_user_args().has("--self-check"):
+		_run_self_check.call_deferred()
+
+
+## `<game> -- --self-check`: checks that the online config is bundled and the
+## server answers, writes the result to user://self_check.txt and quits.
+## For checking an exported build without a console (no secrets written).
+func _run_self_check() -> void:
+	var lines: PackedStringArray = []
+	lines.append("version=%s os=%s" % [ProjectSettings.get_setting("application/config/version", ""), OS.get_name()])
+	lines.append("online_configured=%s environment=%s" % [BackendClient.is_configured, BackendClient.environment])
+	if not BackendClient.is_configured:
+		lines.append("config_error=%s" % BackendClient.configuration_error)
+	else:
+		var response: Dictionary = await BackendClient.request_json("/auth/v1/settings", HTTPClient.METHOD_GET)
+		lines.append("server_reachable=%s status=%d" % [bool(response.get("ok", false)), int(response.get("status", 0))])
+	lines.append("secure_storage=%s" % SecureStore.method())
+	var file: FileAccess = FileAccess.open("user://self_check.txt", FileAccess.WRITE)
+	if file != null:
+		file.store_string("
+".join(lines) + "
+")
+		file.close()
+	print("
+".join(lines))
+	get_tree().quit(0)
 
 
 func _unhandled_input(event: InputEvent) -> void:

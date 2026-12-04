@@ -27,3 +27,9 @@ tests/_tmp_*
 Thumbs.db
 desktop.ini
 supabase/apply_in_sql_editor.sql
+
+# Real Supabase client config, bundled into builds only (publishable key; never a secret key)
+config/supabase.json
+
+# Build output
+build/

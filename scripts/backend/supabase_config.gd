@@ -2,13 +2,17 @@ class_name SupabaseConfig
 extends RefCounted
 
 const CONFIG_FILE: String = "user://supabase/config.json"
+## Shipped with exported builds (git-ignored). A user:// file still wins, so a
+## developer can point a build at another project.
+const BUNDLED_CONFIG_FILE: String = "res://config/supabase.json"
 const ENVIRONMENT_VARIABLE_PREFIX: String = "OUR_LITTLE_HOME_SUPABASE_"
 
 
 static func load_config() -> Dictionary:
 	var config_document: Dictionary = {}
-	if FileAccess.file_exists(CONFIG_FILE):
-		var file: FileAccess = FileAccess.open(CONFIG_FILE, FileAccess.READ)
+	var config_path: String = CONFIG_FILE if FileAccess.file_exists(CONFIG_FILE) else BUNDLED_CONFIG_FILE
+	if FileAccess.file_exists(config_path):
+		var file: FileAccess = FileAccess.open(config_path, FileAccess.READ)
 		if file == null:
 			return {"ok": false, "error": "Could not read the Supabase configuration file."}
 		var parsed: Variant = JSON.parse_string(file.get_as_text())
