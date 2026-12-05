@@ -55,7 +55,7 @@ En yeni iş en üstte. Her başlıkta neyin bittiği, neyin denendiği ve neyin 
   - My Homes → Add a home ekranında "Who will you be in this home?" sorusu ve dönen iki önizleme var.
   - Ayarlar'dan da değiştirilebiliyor; değişiklik hemen görünüyor.
 - **Kendini görmek:**
-  - Oyunda **V** tuşu kamerayı omzunun arkasına alıyor. Kamera duvarın içine girmiyor.
+  - Oyunda **V** tuşu kamerayı omzunun arkasına alıyor. Arkada duvar varsa kamera öne çekiliyor; bunu dar bir koridorda gözle denemedim.
   - Normal görünümde kendi gövden görünmüyor ama gölgen yerde.
 - **Çok oyunculu için hazırlık:**
   - Karakterin konumu, yönü ve hızı küçük bir pakete dönüşebiliyor.
