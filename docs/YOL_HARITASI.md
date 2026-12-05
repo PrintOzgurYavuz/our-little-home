@@ -114,4 +114,4 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - **5 Aralık, akşam: Performans kontrolü (2) bitti.**
   - Çizim çağrılarının çoğu güneşin gölgesinden geliyordu.
   - Gölge iki parçaya indirildi; çok küçük eşyalar artık gölge vermiyor, uzaktaki küçük eşyalar çizilmiyor.
-  - Çizim çağrıları %25-63 azaldı ve görüntü aynı kaldı (`docs/PERFORMANCE.md`).
+  - Çizim çağrıları %22-63 azaldı ve görüntü aynı kaldı (`docs/PERFORMANCE.md`).

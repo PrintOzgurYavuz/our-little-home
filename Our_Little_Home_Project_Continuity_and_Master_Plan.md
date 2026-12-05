@@ -2338,5 +2338,5 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 - Changed:
   - The sun's shadow now uses two splits (`house.tscn`).
   - The new `RenderBudget` node (added by `game.gd`): objects under 35 cm cast no sun shadow; objects under 70 cm are not drawn beyond 22 m and those under 1.6 m beyond 45 m. Big objects, meshes with their own range and the player's character are left alone. Later meshes are tuned as they appear.
-- Result: draw calls fell by 25--63% (living room 7,799 → 3,076; upstairs 7,340 → 2,838). Frame times fell by 10--40%. Before/after screenshots look the same apart from a slightly weaker far patio shadow.
+- Result: draw calls fell by 22--63% (living room 7,799 → 3,076; upstairs 7,340 → 2,838). Frame times fell by 7--39%. Before/after screenshots look the same apart from a slightly weaker far patio shadow.
 - New `tests/render_budget_test.tscn` passes, and all 19 other tests pass.
