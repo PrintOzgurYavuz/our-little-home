@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **604** in **299** families (manifest written 2026-12-05 11:15).
+- Assets: **730** in **299** families (manifest written 2026-12-05 11:38).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -18,14 +18,14 @@ Contents:
 
 - [camera](#camera) (5)
 - [armchair](#armchair) (6)
-- [armchair_boho](#armchair-boho) (1)
+- [armchair_boho](#armchair-boho) (3)
 - [armchair_classic](#armchair-classic) (1)
-- [armchair_industrial](#armchair-industrial) (1)
+- [armchair_industrial](#armchair-industrial) (3)
 - [armchair_luxury](#armchair-luxury) (1)
 - [armchair_midcentury](#armchair-midcentury) (3)
 - [armchair_minimal](#armchair-minimal) (3)
 - [armchair_retro](#armchair-retro) (1)
-- [armchair_rustic](#armchair-rustic) (1)
+- [armchair_rustic](#armchair-rustic) (3)
 - [armchair_scandi](#armchair-scandi) (3)
 - [armchair_vintage](#armchair-vintage) (1)
 - [bar_cart](#bar-cart) (2)
@@ -33,108 +33,108 @@ Contents:
 - [bathtub](#bathtub) (2)
 - [bed_bench](#bed-bench) (3)
 - [bed_double](#bed-double) (6)
-- [bed_double_boho](#bed-double-boho) (1)
+- [bed_double_boho](#bed-double-boho) (3)
 - [bed_double_classic](#bed-double-classic) (1)
-- [bed_double_industrial](#bed-double-industrial) (1)
+- [bed_double_industrial](#bed-double-industrial) (3)
 - [bed_double_luxury](#bed-double-luxury) (1)
 - [bed_double_midcentury](#bed-double-midcentury) (3)
 - [bed_double_minimal](#bed-double-minimal) (3)
 - [bed_double_retro](#bed-double-retro) (1)
-- [bed_double_rustic](#bed-double-rustic) (1)
+- [bed_double_rustic](#bed-double-rustic) (3)
 - [bed_double_scandi](#bed-double-scandi) (3)
 - [bed_double_vintage](#bed-double-vintage) (1)
 - [bed_single](#bed-single) (5)
 - [bookshelf](#bookshelf) (4)
-- [bookshelf_boho](#bookshelf-boho) (1)
+- [bookshelf_boho](#bookshelf-boho) (3)
 - [bookshelf_classic](#bookshelf-classic) (1)
-- [bookshelf_industrial](#bookshelf-industrial) (1)
+- [bookshelf_industrial](#bookshelf-industrial) (3)
 - [bookshelf_luxury](#bookshelf-luxury) (1)
 - [bookshelf_midcentury](#bookshelf-midcentury) (3)
 - [bookshelf_minimal](#bookshelf-minimal) (3)
 - [bookshelf_retro](#bookshelf-retro) (1)
-- [bookshelf_rustic](#bookshelf-rustic) (1)
+- [bookshelf_rustic](#bookshelf-rustic) (3)
 - [bookshelf_scandi](#bookshelf-scandi) (3)
 - [bookshelf_vintage](#bookshelf-vintage) (1)
 - [clothes_rail](#clothes-rail) (1)
 - [coat_stand](#coat-stand) (3)
 - [coffee_table](#coffee-table) (5)
-- [coffee_table_boho](#coffee-table-boho) (1)
+- [coffee_table_boho](#coffee-table-boho) (3)
 - [coffee_table_classic](#coffee-table-classic) (1)
-- [coffee_table_industrial](#coffee-table-industrial) (1)
+- [coffee_table_industrial](#coffee-table-industrial) (3)
 - [coffee_table_luxury](#coffee-table-luxury) (1)
 - [coffee_table_midcentury](#coffee-table-midcentury) (3)
 - [coffee_table_minimal](#coffee-table-minimal) (3)
 - [coffee_table_retro](#coffee-table-retro) (1)
-- [coffee_table_rustic](#coffee-table-rustic) (1)
+- [coffee_table_rustic](#coffee-table-rustic) (3)
 - [coffee_table_scandi](#coffee-table-scandi) (3)
 - [coffee_table_vintage](#coffee-table-vintage) (1)
 - [console_table](#console-table) (4)
 - [desk](#desk) (4)
-- [desk_boho](#desk-boho) (1)
+- [desk_boho](#desk-boho) (3)
 - [desk_chair](#desk-chair) (4)
-- [desk_chair_boho](#desk-chair-boho) (1)
+- [desk_chair_boho](#desk-chair-boho) (3)
 - [desk_chair_classic](#desk-chair-classic) (1)
-- [desk_chair_industrial](#desk-chair-industrial) (1)
+- [desk_chair_industrial](#desk-chair-industrial) (3)
 - [desk_chair_luxury](#desk-chair-luxury) (1)
 - [desk_chair_midcentury](#desk-chair-midcentury) (3)
 - [desk_chair_minimal](#desk-chair-minimal) (3)
 - [desk_chair_retro](#desk-chair-retro) (1)
-- [desk_chair_rustic](#desk-chair-rustic) (1)
+- [desk_chair_rustic](#desk-chair-rustic) (3)
 - [desk_chair_scandi](#desk-chair-scandi) (3)
 - [desk_chair_vintage](#desk-chair-vintage) (1)
 - [desk_classic](#desk-classic) (1)
-- [desk_industrial](#desk-industrial) (1)
+- [desk_industrial](#desk-industrial) (3)
 - [desk_luxury](#desk-luxury) (1)
 - [desk_midcentury](#desk-midcentury) (3)
 - [desk_minimal](#desk-minimal) (3)
 - [desk_retro](#desk-retro) (1)
-- [desk_rustic](#desk-rustic) (1)
+- [desk_rustic](#desk-rustic) (3)
 - [desk_scandi](#desk-scandi) (3)
 - [desk_vintage](#desk-vintage) (1)
 - [dining_chair](#dining-chair) (6)
-- [dining_chair_boho](#dining-chair-boho) (1)
+- [dining_chair_boho](#dining-chair-boho) (3)
 - [dining_chair_classic](#dining-chair-classic) (1)
-- [dining_chair_industrial](#dining-chair-industrial) (1)
+- [dining_chair_industrial](#dining-chair-industrial) (3)
 - [dining_chair_luxury](#dining-chair-luxury) (1)
 - [dining_chair_midcentury](#dining-chair-midcentury) (3)
 - [dining_chair_minimal](#dining-chair-minimal) (3)
 - [dining_chair_retro](#dining-chair-retro) (1)
-- [dining_chair_rustic](#dining-chair-rustic) (1)
+- [dining_chair_rustic](#dining-chair-rustic) (3)
 - [dining_chair_scandi](#dining-chair-scandi) (3)
 - [dining_chair_vintage](#dining-chair-vintage) (1)
 - [dining_table](#dining-table) (5)
-- [dining_table_boho](#dining-table-boho) (1)
+- [dining_table_boho](#dining-table-boho) (3)
 - [dining_table_classic](#dining-table-classic) (1)
-- [dining_table_industrial](#dining-table-industrial) (1)
+- [dining_table_industrial](#dining-table-industrial) (3)
 - [dining_table_luxury](#dining-table-luxury) (1)
 - [dining_table_midcentury](#dining-table-midcentury) (3)
 - [dining_table_minimal](#dining-table-minimal) (3)
 - [dining_table_retro](#dining-table-retro) (1)
-- [dining_table_rustic](#dining-table-rustic) (1)
+- [dining_table_rustic](#dining-table-rustic) (3)
 - [dining_table_scandi](#dining-table-scandi) (3)
 - [dining_table_vintage](#dining-table-vintage) (1)
 - [dresser](#dresser) (4)
-- [dresser_boho](#dresser-boho) (1)
+- [dresser_boho](#dresser-boho) (3)
 - [dresser_classic](#dresser-classic) (1)
-- [dresser_industrial](#dresser-industrial) (1)
+- [dresser_industrial](#dresser-industrial) (3)
 - [dresser_luxury](#dresser-luxury) (1)
 - [dresser_midcentury](#dresser-midcentury) (3)
 - [dresser_minimal](#dresser-minimal) (3)
 - [dresser_retro](#dresser-retro) (1)
-- [dresser_rustic](#dresser-rustic) (1)
+- [dresser_rustic](#dresser-rustic) (3)
 - [dresser_scandi](#dresser-scandi) (3)
 - [dresser_vintage](#dresser-vintage) (1)
 - [dressing_table](#dressing-table) (2)
 - [kids_table](#kids-table) (1)
 - [nightstand](#nightstand) (4)
-- [nightstand_boho](#nightstand-boho) (1)
+- [nightstand_boho](#nightstand-boho) (3)
 - [nightstand_classic](#nightstand-classic) (1)
-- [nightstand_industrial](#nightstand-industrial) (1)
+- [nightstand_industrial](#nightstand-industrial) (3)
 - [nightstand_luxury](#nightstand-luxury) (1)
 - [nightstand_midcentury](#nightstand-midcentury) (3)
 - [nightstand_minimal](#nightstand-minimal) (3)
 - [nightstand_retro](#nightstand-retro) (1)
-- [nightstand_rustic](#nightstand-rustic) (1)
+- [nightstand_rustic](#nightstand-rustic) (3)
 - [nightstand_scandi](#nightstand-scandi) (3)
 - [nightstand_vintage](#nightstand-vintage) (1)
 - [piano](#piano) (2)
@@ -142,61 +142,61 @@ Contents:
 - [rocking_chair](#rocking-chair) (1)
 - [shoe_bench](#shoe-bench) (2)
 - [side_table](#side-table) (3)
-- [side_table_boho](#side-table-boho) (1)
+- [side_table_boho](#side-table-boho) (3)
 - [side_table_classic](#side-table-classic) (1)
-- [side_table_industrial](#side-table-industrial) (1)
+- [side_table_industrial](#side-table-industrial) (3)
 - [side_table_luxury](#side-table-luxury) (1)
 - [side_table_midcentury](#side-table-midcentury) (3)
 - [side_table_minimal](#side-table-minimal) (3)
 - [side_table_retro](#side-table-retro) (1)
-- [side_table_rustic](#side-table-rustic) (1)
+- [side_table_rustic](#side-table-rustic) (3)
 - [side_table_scandi](#side-table-scandi) (3)
 - [side_table_vintage](#side-table-vintage) (1)
 - [sideboard](#sideboard) (3)
-- [sideboard_boho](#sideboard-boho) (1)
+- [sideboard_boho](#sideboard-boho) (3)
 - [sideboard_classic](#sideboard-classic) (1)
-- [sideboard_industrial](#sideboard-industrial) (1)
+- [sideboard_industrial](#sideboard-industrial) (3)
 - [sideboard_luxury](#sideboard-luxury) (1)
 - [sideboard_midcentury](#sideboard-midcentury) (3)
 - [sideboard_minimal](#sideboard-minimal) (3)
 - [sideboard_retro](#sideboard-retro) (1)
-- [sideboard_rustic](#sideboard-rustic) (1)
+- [sideboard_rustic](#sideboard-rustic) (3)
 - [sideboard_scandi](#sideboard-scandi) (3)
 - [sideboard_vintage](#sideboard-vintage) (1)
 - [sofa](#sofa) (6)
-- [sofa_boho](#sofa-boho) (1)
+- [sofa_boho](#sofa-boho) (3)
 - [sofa_classic](#sofa-classic) (1)
-- [sofa_industrial](#sofa-industrial) (1)
+- [sofa_industrial](#sofa-industrial) (3)
 - [sofa_luxury](#sofa-luxury) (1)
 - [sofa_midcentury](#sofa-midcentury) (3)
 - [sofa_minimal](#sofa-minimal) (3)
 - [sofa_retro](#sofa-retro) (1)
-- [sofa_rustic](#sofa-rustic) (1)
+- [sofa_rustic](#sofa-rustic) (3)
 - [sofa_scandi](#sofa-scandi) (3)
 - [sofa_vintage](#sofa-vintage) (1)
 - [toilet](#toilet) (2)
 - [toy_chest](#toy-chest) (1)
 - [tv_unit](#tv-unit) (4)
-- [tv_unit_boho](#tv-unit-boho) (1)
+- [tv_unit_boho](#tv-unit-boho) (3)
 - [tv_unit_classic](#tv-unit-classic) (1)
-- [tv_unit_industrial](#tv-unit-industrial) (1)
+- [tv_unit_industrial](#tv-unit-industrial) (3)
 - [tv_unit_luxury](#tv-unit-luxury) (1)
 - [tv_unit_midcentury](#tv-unit-midcentury) (3)
 - [tv_unit_minimal](#tv-unit-minimal) (3)
 - [tv_unit_retro](#tv-unit-retro) (1)
-- [tv_unit_rustic](#tv-unit-rustic) (1)
+- [tv_unit_rustic](#tv-unit-rustic) (3)
 - [tv_unit_scandi](#tv-unit-scandi) (3)
 - [tv_unit_vintage](#tv-unit-vintage) (1)
 - [vanity](#vanity) (4)
 - [wardrobe](#wardrobe) (4)
-- [wardrobe_boho](#wardrobe-boho) (1)
+- [wardrobe_boho](#wardrobe-boho) (3)
 - [wardrobe_classic](#wardrobe-classic) (1)
-- [wardrobe_industrial](#wardrobe-industrial) (1)
+- [wardrobe_industrial](#wardrobe-industrial) (3)
 - [wardrobe_luxury](#wardrobe-luxury) (1)
 - [wardrobe_midcentury](#wardrobe-midcentury) (3)
 - [wardrobe_minimal](#wardrobe-minimal) (3)
 - [wardrobe_retro](#wardrobe-retro) (1)
-- [wardrobe_rustic](#wardrobe-rustic) (1)
+- [wardrobe_rustic](#wardrobe-rustic) (3)
 - [wardrobe_scandi](#wardrobe-scandi) (3)
 - [wardrobe_vintage](#wardrobe-vintage) (1)
 - [coffee_machine](#coffee-machine) (2)
@@ -211,14 +211,14 @@ Contents:
 - [candles](#candles) (2)
 - [easel](#easel) (1)
 - [floor_lamp](#floor-lamp) (6)
-- [floor_lamp_boho](#floor-lamp-boho) (1)
+- [floor_lamp_boho](#floor-lamp-boho) (3)
 - [floor_lamp_classic](#floor-lamp-classic) (1)
-- [floor_lamp_industrial](#floor-lamp-industrial) (1)
+- [floor_lamp_industrial](#floor-lamp-industrial) (3)
 - [floor_lamp_luxury](#floor-lamp-luxury) (1)
 - [floor_lamp_midcentury](#floor-lamp-midcentury) (3)
 - [floor_lamp_minimal](#floor-lamp-minimal) (3)
 - [floor_lamp_retro](#floor-lamp-retro) (1)
-- [floor_lamp_rustic](#floor-lamp-rustic) (1)
+- [floor_lamp_rustic](#floor-lamp-rustic) (3)
 - [floor_lamp_scandi](#floor-lamp-scandi) (3)
 - [floor_lamp_vintage](#floor-lamp-vintage) (1)
 - [floor_mirror](#floor-mirror) (2)
@@ -227,53 +227,53 @@ Contents:
 - [laundry_basket](#laundry-basket) (3)
 - [magazine_rack](#magazine-rack) (2)
 - [party_decor](#party-decor) (2)
-- [pendant_lamp_boho](#pendant-lamp-boho) (1)
+- [pendant_lamp_boho](#pendant-lamp-boho) (3)
 - [pendant_lamp_classic](#pendant-lamp-classic) (1)
-- [pendant_lamp_industrial](#pendant-lamp-industrial) (1)
+- [pendant_lamp_industrial](#pendant-lamp-industrial) (3)
 - [pendant_lamp_luxury](#pendant-lamp-luxury) (1)
 - [pendant_lamp_midcentury](#pendant-lamp-midcentury) (3)
 - [pendant_lamp_minimal](#pendant-lamp-minimal) (3)
 - [pendant_lamp_retro](#pendant-lamp-retro) (1)
-- [pendant_lamp_rustic](#pendant-lamp-rustic) (1)
+- [pendant_lamp_rustic](#pendant-lamp-rustic) (3)
 - [pendant_lamp_scandi](#pendant-lamp-scandi) (3)
 - [pendant_lamp_vintage](#pendant-lamp-vintage) (1)
 - [pet_bed](#pet-bed) (2)
 - [photo_frame](#photo-frame) (4)
 - [record_player](#record-player) (3)
 - [rug](#rug) (6)
-- [rug_boho](#rug-boho) (1)
+- [rug_boho](#rug-boho) (3)
 - [rug_classic](#rug-classic) (1)
-- [rug_industrial](#rug-industrial) (1)
+- [rug_industrial](#rug-industrial) (3)
 - [rug_luxury](#rug-luxury) (1)
 - [rug_midcentury](#rug-midcentury) (3)
 - [rug_minimal](#rug-minimal) (3)
 - [rug_retro](#rug-retro) (1)
-- [rug_rustic](#rug-rustic) (1)
+- [rug_rustic](#rug-rustic) (3)
 - [rug_scandi](#rug-scandi) (3)
 - [rug_vintage](#rug-vintage) (1)
 - [table_lamp](#table-lamp) (6)
-- [table_lamp_boho](#table-lamp-boho) (1)
+- [table_lamp_boho](#table-lamp-boho) (3)
 - [table_lamp_classic](#table-lamp-classic) (1)
-- [table_lamp_industrial](#table-lamp-industrial) (1)
+- [table_lamp_industrial](#table-lamp-industrial) (3)
 - [table_lamp_luxury](#table-lamp-luxury) (1)
 - [table_lamp_midcentury](#table-lamp-midcentury) (3)
 - [table_lamp_minimal](#table-lamp-minimal) (3)
 - [table_lamp_retro](#table-lamp-retro) (1)
-- [table_lamp_rustic](#table-lamp-rustic) (1)
+- [table_lamp_rustic](#table-lamp-rustic) (3)
 - [table_lamp_scandi](#table-lamp-scandi) (3)
 - [table_lamp_vintage](#table-lamp-vintage) (1)
 - [teepee](#teepee) (1)
 - [towel_stand](#towel-stand) (2)
 - [toy](#toy) (6)
 - [vase](#vase) (5)
-- [wall_art_boho](#wall-art-boho) (1)
+- [wall_art_boho](#wall-art-boho) (3)
 - [wall_art_classic](#wall-art-classic) (1)
-- [wall_art_industrial](#wall-art-industrial) (1)
+- [wall_art_industrial](#wall-art-industrial) (3)
 - [wall_art_luxury](#wall-art-luxury) (1)
 - [wall_art_midcentury](#wall-art-midcentury) (3)
 - [wall_art_minimal](#wall-art-minimal) (3)
 - [wall_art_retro](#wall-art-retro) (1)
-- [wall_art_rustic](#wall-art-rustic) (1)
+- [wall_art_rustic](#wall-art-rustic) (3)
 - [wall_art_scandi](#wall-art-scandi) (3)
 - [wall_art_vintage](#wall-art-vintage) (1)
 - [wall_clock](#wall-clock) (3)
@@ -282,14 +282,14 @@ Contents:
 - [christmas_tree](#christmas-tree) (2)
 - [flower_vase](#flower-vase) (5)
 - [plant](#plant) (8)
-- [plant_boho](#plant-boho) (1)
+- [plant_boho](#plant-boho) (3)
 - [plant_classic](#plant-classic) (1)
-- [plant_industrial](#plant-industrial) (1)
+- [plant_industrial](#plant-industrial) (3)
 - [plant_luxury](#plant-luxury) (1)
 - [plant_midcentury](#plant-midcentury) (3)
 - [plant_minimal](#plant-minimal) (3)
 - [plant_retro](#plant-retro) (1)
-- [plant_rustic](#plant-rustic) (1)
+- [plant_rustic](#plant-rustic) (3)
 - [plant_scandi](#plant-scandi) (3)
 - [plant_vintage](#plant-vintage) (1)
 - [planter](#planter) (4)
@@ -371,8 +371,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `armchair_boho_01` | Peacock chair | 1.39 × 0.79 × 1.39 | 1910 | box | generated | ok | ok |
+| `armchair_boho_02` | Hanging egg chair | 0.97 × 0.96 × 1.92 | 1658 | box | generated | ok | ok |
+| `armchair_boho_03` | Peacock chair, plum | 1.39 × 0.79 × 1.39 | 1910 | box | generated | ok | ok |
 
 - `armchair_boho_01` (`assets/models/furniture/armchair_boho_01.glb`): Rattan peacock chair with a fan back and mustard and emerald cushions.
+- `armchair_boho_02` (`assets/models/furniture/armchair_boho_02.glb`): Rattan hanging chair on a black stand.
+- `armchair_boho_03` (`assets/models/furniture/armchair_boho_03.glb`): The peacock chair with plum cushions.
 
 ## armchair_classic
 
@@ -397,8 +401,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `armchair_industrial_01` | Leather sling chair | 0.71 × 0.83 × 0.87 | 636 | box | generated | ok | ok |
+| `armchair_industrial_02` | Riveted steel chair | 0.81 × 0.79 × 0.81 | 1136 | box | generated | ok | ok |
+| `armchair_industrial_03` | Industrial armchair, dark leather | 0.71 × 0.83 × 0.87 | 636 | box | generated | ok | ok |
 
 - `armchair_industrial_01` (`assets/models/furniture/armchair_industrial_01.glb`): Black steel tube chair with a cognac leather sling seat and back.
+- `armchair_industrial_02` (`assets/models/furniture/armchair_industrial_02.glb`): Riveted steel shell chair with a cognac seat.
+- `armchair_industrial_03` (`assets/models/furniture/armchair_industrial_03.glb`): The club chair in dark leather.
 
 ## armchair_luxury
 
@@ -470,8 +478,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `armchair_rustic_01` | Farmhouse wingback | 0.88 × 0.91 × 1.10 | 2456 | box | generated | ok | ok |
+| `armchair_rustic_02` | Log cabin chair | 0.76 × 0.76 × 0.90 | 628 | box | generated | ok | ok |
+| `armchair_rustic_03` | Rustic armchair, sage | 0.88 × 0.91 × 1.10 | 2456 | box | generated | ok | ok |
 
 - `armchair_rustic_01` (`assets/models/furniture/armchair_rustic_01.glb`): Rust wingback with roll arms on bun feet and a plaid pillow.
+- `armchair_rustic_02` (`assets/models/furniture/armchair_rustic_02.glb`): Log-frame cabin chair with cream cushions.
+- `armchair_rustic_03` (`assets/models/furniture/armchair_rustic_03.glb`): The armchair in sage.
 
 ## armchair_scandi
 
@@ -606,8 +618,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bed_double_boho_01` | Rattan arch bed | 1.80 × 2.13 × 1.20 | 2628 | box | generated | ok | ok |
+| `bed_double_boho_02` | Canopy bed | 1.75 × 2.14 × 2.02 | 2252 | box | generated | ok | ok |
+| `bed_double_boho_03` | Arch bed, emerald | 1.80 × 2.13 × 1.20 | 2628 | box | generated | ok | ok |
 
 - `bed_double_boho_01` (`assets/models/furniture/bed_double_boho_01.glb`): Low teak bed with an arched rattan headboard, layered mustard and plum.
+- `bed_double_boho_02` (`assets/models/furniture/bed_double_boho_02.glb`): Teak canopy bed with draped fabric.
+- `bed_double_boho_03` (`assets/models/furniture/bed_double_boho_03.glb`): The arch bed with emerald bedding.
 
 ## bed_double_classic
 
@@ -632,8 +648,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bed_double_industrial_01` | Pipe bed | 1.73 × 2.15 × 1.18 | 2108 | box | generated | ok | ok |
+| `bed_double_industrial_02` | Pipe bed | 1.69 × 2.10 × 1.10 | 1800 | box | generated | ok | ok |
+| `bed_double_industrial_03` | Industrial bed, navy | 1.73 × 2.15 × 1.18 | 2108 | box | generated | ok | ok |
 
 - `bed_double_industrial_01` (`assets/models/furniture/bed_double_industrial_01.glb`): Black steel pipe bed with a plank headboard and grey linen.
+- `bed_double_industrial_02` (`assets/models/furniture/bed_double_industrial_02.glb`): Black pipe bed with a reclaimed headboard.
+- `bed_double_industrial_03` (`assets/models/furniture/bed_double_industrial_03.glb`): The bed with navy bedding.
 
 ## bed_double_luxury
 
@@ -705,8 +725,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bed_double_rustic_01` | Iron farmhouse bed | 1.73 × 2.16 × 1.30 | 2720 | box | generated | ok | ok |
+| `bed_double_rustic_02` | Log bed | 1.82 × 2.17 × 1.10 | 1648 | box | generated | ok | ok |
+| `bed_double_rustic_03` | Iron bed, sage bedding | 1.73 × 2.16 × 1.30 | 2720 | box | generated | ok | ok |
 
 - `bed_double_rustic_01` (`assets/models/furniture/bed_double_rustic_01.glb`): Wrought iron bed with brass finials and a patchwork quilt.
+- `bed_double_rustic_02` (`assets/models/furniture/bed_double_rustic_02.glb`): Log bed with a patchwork quilt.
+- `bed_double_rustic_03` (`assets/models/furniture/bed_double_rustic_03.glb`): The iron bed with sage bedding.
 
 ## bed_double_scandi
 
@@ -789,8 +813,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bookshelf_boho_01` | Bamboo étagère | 0.91 × 0.45 × 1.87 | 6968 | box | generated | ok | ok |
+| `bookshelf_boho_02` | Arched bookcase | 0.90 × 0.45 × 1.90 | 2544 | box | generated | ok | ok |
+| `bookshelf_boho_03` | Etagere, teak | 0.91 × 0.45 × 1.87 | 6968 | box | generated | ok | ok |
 
 - `bookshelf_boho_01` (`assets/models/furniture/bookshelf_boho_01.glb`): Bamboo shelves with baskets, trailing plants, books and pottery.
+- `bookshelf_boho_02` (`assets/models/furniture/bookshelf_boho_02.glb`): Arched teak bookcase with books, a basket and a plant.
+- `bookshelf_boho_03` (`assets/models/furniture/bookshelf_boho_03.glb`): The étagère in teak.
 
 ## bookshelf_classic
 
@@ -815,8 +843,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bookshelf_industrial_01` | Pipe shelving | 1.10 × 0.32 × 2.00 | 2080 | box | generated | ok | ok |
+| `bookshelf_industrial_02` | X-braced shelf | 1.15 × 0.39 × 1.90 | 788 | box | generated | ok | ok |
+| `bookshelf_industrial_03` | X-braced shelf, raw steel | 1.15 × 0.39 × 1.90 | 788 | box | generated | ok | ok |
 
 - `bookshelf_industrial_01` (`assets/models/furniture/bookshelf_industrial_01.glb`): Black pipe shelving with reclaimed plank shelves, books and a bulb.
+- `bookshelf_industrial_02` (`assets/models/furniture/bookshelf_industrial_02.glb`): Black pipe shelf with reclaimed boards and X-bracing.
+- `bookshelf_industrial_03` (`assets/models/furniture/bookshelf_industrial_03.glb`): Raw steel shelf with light oak boards.
 
 ## bookshelf_luxury
 
@@ -888,8 +920,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bookshelf_rustic_01` | Pine bookcase | 1.08 × 0.40 × 1.90 | 1156 | box | generated | ok | ok |
+| `bookshelf_rustic_02` | Pine open shelves | 1.00 × 0.38 × 1.85 | 1484 | box | generated | ok | ok |
+| `bookshelf_rustic_03` | Rustic bookshelf, dark | 1.08 × 0.40 × 1.90 | 1156 | box | generated | ok | ok |
 
 - `bookshelf_rustic_01` (`assets/models/furniture/bookshelf_rustic_01.glb`): Knotty pine bookcase with a crown, baskets, jars and books.
+- `bookshelf_rustic_02` (`assets/models/furniture/bookshelf_rustic_02.glb`): Pine shelves with baskets, plates and books.
+- `bookshelf_rustic_03` (`assets/models/furniture/bookshelf_rustic_03.glb`): The bookshelf in dark wood.
 
 ## bookshelf_scandi
 
@@ -982,8 +1018,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `coffee_table_boho_01` | Moroccan tray table | 0.93 × 0.93 × 0.63 | 1596 | box | generated | ok | ok |
+| `coffee_table_boho_02` | Inlay coffee table | 1.00 × 1.00 × 0.52 | 812 | box | generated | ok | ok |
+| `coffee_table_boho_03` | Tray table, black | 0.93 × 0.93 × 0.63 | 1596 | box | generated | ok | ok |
 
 - `coffee_table_boho_01` (`assets/models/furniture/coffee_table_boho_01.glb`): Engraved brass tray on a folding wood stand with tea glasses and a vase.
+- `coffee_table_boho_02` (`assets/models/furniture/coffee_table_boho_02.glb`): Low teak table with a diamond inlay top.
+- `coffee_table_boho_03` (`assets/models/furniture/coffee_table_boho_03.glb`): The tray table with a black tray.
 
 ## coffee_table_classic
 
@@ -1008,8 +1048,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `coffee_table_industrial_01` | Factory cart table | 1.20 × 0.70 × 0.38 | 1338 | box | generated | ok | ok |
+| `coffee_table_industrial_02` | Factory cart table | 1.20 × 0.74 × 0.41 | 384 | box | generated | ok | ok |
+| `coffee_table_industrial_03` | Industrial table, concrete | 1.20 × 0.70 × 0.38 | 1338 | box | generated | ok | ok |
 
 - `coffee_table_industrial_01` (`assets/models/furniture/coffee_table_industrial_01.glb`): Reclaimed plank coffee table on a steel frame with cast-iron wheels.
+- `coffee_table_industrial_02` (`assets/models/furniture/coffee_table_industrial_02.glb`): Reclaimed cart table with cast wheels.
+- `coffee_table_industrial_03` (`assets/models/furniture/coffee_table_industrial_03.glb`): The coffee table with a concrete top.
 
 ## coffee_table_luxury
 
@@ -1081,8 +1125,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `coffee_table_rustic_01` | Pine X coffee table | 1.30 × 0.70 × 0.71 | 920 | box | generated | ok | ok |
+| `coffee_table_rustic_02` | Stump slab table | 1.00 × 0.77 × 0.40 | 560 | box | generated | ok | ok |
+| `coffee_table_rustic_03` | Rustic coffee table, dark | 1.30 × 0.70 × 0.71 | 920 | box | generated | ok | ok |
 
 - `coffee_table_rustic_01` (`assets/models/furniture/coffee_table_rustic_01.glb`): Chunky knotty pine table with an X front, a basket and an iron lantern.
+- `coffee_table_rustic_02` (`assets/models/furniture/coffee_table_rustic_02.glb`): Live-edge pine slab on a stump.
+- `coffee_table_rustic_03` (`assets/models/furniture/coffee_table_rustic_03.glb`): The coffee table in dark wood.
 
 ## coffee_table_scandi
 
@@ -1163,8 +1211,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_boho_01` | Boho writing desk | 1.27 × 0.68 × 0.96 | 3608 | box | generated | ok | ok |
+| `desk_boho_02` | Rattan drum desk | 1.30 × 0.60 × 1.46 | 1832 | box | generated | ok | ok |
+| `desk_boho_03` | Boho desk, dark | 1.27 × 0.68 × 0.96 | 3608 | box | generated | ok | ok |
 
 - `desk_boho_01` (`assets/models/furniture/desk_boho_01.glb`): Teak desk on wrapped rattan legs with a cane drawer and a pothos.
+- `desk_boho_02` (`assets/models/furniture/desk_boho_02.glb`): Teak top on rattan drum legs with a cactus.
+- `desk_boho_03` (`assets/models/furniture/desk_boho_03.glb`): The boho desk in dark wood.
 
 ## desk_chair
 
@@ -1196,8 +1248,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_chair_boho_01` | Cane-back chair | 0.44 × 0.48 × 0.88 | 704 | box | generated | ok | ok |
+| `desk_chair_boho_02` | Rattan bucket chair | 0.64 × 0.60 × 0.84 | 762 | box | generated | ok | ok |
+| `desk_chair_boho_03` | Cane chair, terracotta | 0.44 × 0.48 × 0.88 | 704 | box | generated | ok | ok |
 
 - `desk_chair_boho_01` (`assets/models/furniture/desk_chair_boho_01.glb`): Teak chair with a cane back and an emerald seat pad.
+- `desk_chair_boho_02` (`assets/models/furniture/desk_chair_boho_02.glb`): Round rattan bucket chair with a plum seat.
+- `desk_chair_boho_03` (`assets/models/furniture/desk_chair_boho_03.glb`): The cane chair with a terracotta pad.
 
 ## desk_chair_classic
 
@@ -1222,8 +1278,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_chair_industrial_01` | Drafting stool | 0.42 × 0.42 × 0.89 | 744 | box | generated | ok | ok |
+| `desk_chair_industrial_02` | Machinist chair | 0.51 × 0.51 × 0.88 | 688 | box | generated | ok | ok |
+| `desk_chair_industrial_03` | Industrial stool, cognac | 0.42 × 0.42 × 0.89 | 744 | box | generated | ok | ok |
 
 - `desk_chair_industrial_01` (`assets/models/furniture/desk_chair_industrial_01.glb`): Wooden drafting stool on a steel crank column with a foot ring.
+- `desk_chair_industrial_02` (`assets/models/furniture/desk_chair_industrial_02.glb`): Adjustable machinist chair with wooden seat and back.
+- `desk_chair_industrial_03` (`assets/models/furniture/desk_chair_industrial_03.glb`): The stool with a cognac seat.
 
 ## desk_chair_luxury
 
@@ -1295,8 +1355,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_chair_rustic_01` | Windsor chair | 0.51 × 0.51 × 0.98 | 736 | box | generated | ok | ok |
+| `desk_chair_rustic_02` | Windsor chair | 0.51 × 0.48 × 0.92 | 520 | box | generated | ok | ok |
+| `desk_chair_rustic_03` | Windsor chair, white | 0.51 × 0.48 × 0.92 | 520 | box | generated | ok | ok |
 
 - `desk_chair_rustic_01` (`assets/models/furniture/desk_chair_rustic_01.glb`): Pine Windsor chair with a bow back and a rust seat pad.
+- `desk_chair_rustic_02` (`assets/models/furniture/desk_chair_rustic_02.glb`): Pine Windsor chair with a spindle back.
+- `desk_chair_rustic_03` (`assets/models/furniture/desk_chair_rustic_03.glb`): White painted Windsor chair.
 
 ## desk_chair_scandi
 
@@ -1351,8 +1415,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_industrial_01` | Pipe desk | 1.40 × 0.65 × 1.07 | 1644 | box | generated | ok | ok |
+| `desk_industrial_02` | Pipe shelf desk | 1.30 × 0.61 × 1.40 | 376 | box | generated | ok | ok |
+| `desk_industrial_03` | Industrial desk, light oak | 1.40 × 0.65 × 1.07 | 1644 | box | generated | ok | ok |
 
 - `desk_industrial_01` (`assets/models/furniture/desk_industrial_01.glb`): Reclaimed plank desk on pipe legs with a shelf, laptop and bulb lamp.
+- `desk_industrial_02` (`assets/models/furniture/desk_industrial_02.glb`): Reclaimed desk with a pipe frame and a shelf above.
+- `desk_industrial_03` (`assets/models/furniture/desk_industrial_03.glb`): The desk with a light oak top.
 
 ## desk_luxury
 
@@ -1424,8 +1492,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_rustic_01` | Farmhouse writing desk | 1.38 × 0.65 × 0.94 | 1094 | box | generated | ok | ok |
+| `desk_rustic_02` | Farmhouse writing desk | 1.25 × 0.65 × 0.94 | 1464 | box | generated | ok | ok |
+| `desk_rustic_03` | Farmhouse desk, sage | 1.25 × 0.65 × 0.94 | 1464 | box | generated | ok | ok |
 
 - `desk_rustic_01` (`assets/models/furniture/desk_rustic_01.glb`): Pine writing desk on turned legs with books and a lantern.
+- `desk_rustic_02` (`assets/models/furniture/desk_rustic_02.glb`): White turned-leg desk with a pine top.
+- `desk_rustic_03` (`assets/models/furniture/desk_rustic_03.glb`): Sage writing desk with a pine top.
 
 ## desk_scandi
 
@@ -1491,8 +1563,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_chair_boho_01` | Rattan loop chair | 0.51 × 0.47 × 0.84 | 808 | box | generated | ok | ok |
+| `dining_chair_boho_02` | Woven seat chair | 0.46 × 0.49 × 0.86 | 1164 | box | generated | ok | ok |
+| `dining_chair_boho_03` | Loop chair, mustard | 0.51 × 0.47 × 0.84 | 808 | box | generated | ok | ok |
 
 - `dining_chair_boho_01` (`assets/models/furniture/dining_chair_boho_01.glb`): Rattan loop-back chair with an emerald seat cushion.
+- `dining_chair_boho_02` (`assets/models/furniture/dining_chair_boho_02.glb`): Teak chair with a woven seat and an emerald cushion.
+- `dining_chair_boho_03` (`assets/models/furniture/dining_chair_boho_03.glb`): The loop chair with a mustard cushion.
 
 ## dining_chair_classic
 
@@ -1517,8 +1593,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_chair_industrial_01` | Metal café chair | 0.46 × 0.50 × 0.83 | 544 | box | generated | ok | ok |
+| `dining_chair_industrial_02` | Steel and plank chair | 0.44 × 0.42 × 0.86 | 96 | box | generated | ok | ok |
+| `dining_chair_industrial_03` | Industrial chair, rust red | 0.46 × 0.50 × 0.83 | 544 | box | generated | ok | ok |
 
 - `dining_chair_industrial_01` (`assets/models/furniture/dining_chair_industrial_01.glb`): Raw steel café chair with a curved back and cross braces.
+- `dining_chair_industrial_02` (`assets/models/furniture/dining_chair_industrial_02.glb`): Steel chair with a reclaimed seat and back.
+- `dining_chair_industrial_03` (`assets/models/furniture/dining_chair_industrial_03.glb`): The metal chair in rust red.
 
 ## dining_chair_luxury
 
@@ -1590,8 +1670,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_chair_rustic_01` | Ladder-back chair | 0.45 × 0.42 × 1.01 | 476 | box | generated | ok | ok |
+| `dining_chair_rustic_02` | Ladder-back chair | 0.45 × 0.45 × 1.04 | 884 | box | generated | ok | ok |
+| `dining_chair_rustic_03` | Rustic chair, sage | 0.45 × 0.42 × 1.01 | 476 | box | generated | ok | ok |
 
 - `dining_chair_rustic_01` (`assets/models/furniture/dining_chair_rustic_01.glb`): Chalk white ladder-back chair with a rush seat.
+- `dining_chair_rustic_02` (`assets/models/furniture/dining_chair_rustic_02.glb`): Pine ladder-back chair with a rush seat.
+- `dining_chair_rustic_03` (`assets/models/furniture/dining_chair_rustic_03.glb`): The painted chair in sage.
 
 ## dining_chair_scandi
 
@@ -1655,8 +1739,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_table_boho_01` | Mango pedestal table | 1.20 × 1.20 × 0.97 | 1368 | box | generated | ok | ok |
+| `dining_table_boho_02` | Carved leg table | 1.90 × 0.90 × 0.96 | 596 | box | generated | ok | ok |
+| `dining_table_boho_03` | Pedestal table, dark | 1.20 × 1.20 × 0.97 | 1368 | box | generated | ok | ok |
 
 - `dining_table_boho_01` (`assets/models/furniture/dining_table_boho_01.glb`): Round mango wood table on a carved hourglass pedestal with candles.
+- `dining_table_boho_02` (`assets/models/furniture/dining_table_boho_02.glb`): Teak table on carved legs with a runner.
+- `dining_table_boho_03` (`assets/models/furniture/dining_table_boho_03.glb`): The pedestal table in dark wood.
 
 ## dining_table_classic
 
@@ -1681,8 +1769,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_table_industrial_01` | Plank trestle table | 2.00 × 0.95 × 0.76 | 608 | box | generated | ok | ok |
+| `dining_table_industrial_02` | X-leg plank table | 2.00 × 0.95 × 0.79 | 640 | box | generated | ok | ok |
+| `dining_table_industrial_03` | Industrial dining table, light oak | 2.00 × 0.95 × 0.76 | 608 | box | generated | ok | ok |
 
 - `dining_table_industrial_01` (`assets/models/furniture/dining_table_industrial_01.glb`): Thick reclaimed plank table on black steel U-legs.
+- `dining_table_industrial_02` (`assets/models/furniture/dining_table_industrial_02.glb`): Reclaimed plank table on black X legs.
+- `dining_table_industrial_03` (`assets/models/furniture/dining_table_industrial_03.glb`): The dining table with a light oak top.
 
 ## dining_table_luxury
 
@@ -1754,8 +1846,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_table_rustic_01` | Farmhouse trestle table | 2.00 × 0.95 × 0.84 | 1344 | box | generated | ok | ok |
+| `dining_table_rustic_02` | Round pedestal table | 1.20 × 1.20 × 0.75 | 1084 | box | generated | ok | ok |
+| `dining_table_rustic_03` | Farmhouse table, dark | 2.00 × 0.95 × 0.84 | 1344 | box | generated | ok | ok |
 
 - `dining_table_rustic_01` (`assets/models/furniture/dining_table_rustic_01.glb`): Thick pine trestle table with a linen runner and a basket.
+- `dining_table_rustic_02` (`assets/models/furniture/dining_table_rustic_02.glb`): Round pine table on a white turned pedestal.
+- `dining_table_rustic_03` (`assets/models/furniture/dining_table_rustic_03.glb`): The trestle table in dark wood.
 
 ## dining_table_scandi
 
@@ -1816,8 +1912,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dresser_boho_01` | Painted teal dresser | 1.02 × 0.51 × 1.32 | 3504 | box | generated | ok | ok |
+| `dresser_boho_02` | Patchwork chest | 1.00 × 0.49 × 0.95 | 1420 | box | generated | ok | ok |
+| `dresser_boho_03` | Painted dresser, plum | 1.02 × 0.51 × 1.32 | 3504 | box | generated | ok | ok |
 
 - `dresser_boho_01` (`assets/models/furniture/dresser_boho_01.glb`): Teal chest with brass knobs, stencilled flowers and a plant.
+- `dresser_boho_02` (`assets/models/furniture/dresser_boho_02.glb`): Chest with jewel-coloured drawer fronts.
+- `dresser_boho_03` (`assets/models/furniture/dresser_boho_03.glb`): The painted dresser in plum.
 
 ## dresser_classic
 
@@ -1842,8 +1942,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dresser_industrial_01` | Apothecary chest | 1.20 × 0.48 × 1.00 | 2796 | box | generated | ok | ok |
+| `dresser_industrial_02` | Plan chest dresser | 1.12 × 0.55 × 0.85 | 1540 | box | generated | ok | ok |
+| `dresser_industrial_03` | Industrial dresser, light oak | 1.20 × 0.48 × 1.00 | 2796 | box | generated | ok | ok |
 
 - `dresser_industrial_01` (`assets/models/furniture/dresser_industrial_01.glb`): Reclaimed apothecary chest with twenty small drawers and labels.
+- `dresser_industrial_02` (`assets/models/furniture/dresser_industrial_02.glb`): Steel plan chest with eight drawers.
+- `dresser_industrial_03` (`assets/models/furniture/dresser_industrial_03.glb`): The dresser in light oak and raw steel.
 
 ## dresser_luxury
 
@@ -1915,8 +2019,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dresser_rustic_01` | Pine chest | 1.04 × 0.52 × 1.05 | 1808 | box | generated | ok | ok |
+| `dresser_rustic_02` | White cup-pull chest | 1.02 × 0.54 × 1.32 | 2028 | box | generated | ok | ok |
+| `dresser_rustic_03` | Cup-pull chest, navy | 1.02 × 0.54 × 1.32 | 2028 | box | generated | ok | ok |
 
 - `dresser_rustic_01` (`assets/models/furniture/dresser_rustic_01.glb`): Knotty pine five-drawer chest with iron cup pulls.
+- `dresser_rustic_02` (`assets/models/furniture/dresser_rustic_02.glb`): Chalk-white chest with a pine top.
+- `dresser_rustic_03` (`assets/models/furniture/dresser_rustic_03.glb`): Navy chest with a pine top.
 
 ## dresser_scandi
 
@@ -2006,8 +2114,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `nightstand_boho_01` | Rattan drum bedside | 0.50 × 0.50 × 0.75 | 2000 | box | generated | ok | ok |
+| `nightstand_boho_02` | Octagon side table | 0.46 × 0.46 × 0.65 | 516 | box | generated | ok | ok |
+| `nightstand_boho_03` | Drum bedside, black lantern | 0.50 × 0.50 × 0.75 | 2000 | box | generated | ok | ok |
 
 - `nightstand_boho_01` (`assets/models/furniture/nightstand_boho_01.glb`): Round woven rattan bedside with a brass lantern.
+- `nightstand_boho_02` (`assets/models/furniture/nightstand_boho_02.glb`): Carved octagonal table with a brass tray.
+- `nightstand_boho_03` (`assets/models/furniture/nightstand_boho_03.glb`): The drum bedside with a black lantern.
 
 ## nightstand_classic
 
@@ -2032,8 +2144,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `nightstand_industrial_01` | Tool cabinet nightstand | 0.46 × 0.39 × 0.77 | 1288 | box | generated | ok | ok |
+| `nightstand_industrial_02` | Locker bedside | 0.44 × 0.41 × 0.60 | 204 | box | generated | ok | ok |
+| `nightstand_industrial_03` | Locker bedside, red | 0.44 × 0.41 × 0.60 | 204 | box | generated | ok | ok |
 
 - `nightstand_industrial_01` (`assets/models/furniture/nightstand_industrial_01.glb`): Rust-red steel tool cabinet on castors with a pipe lamp.
+- `nightstand_industrial_02` (`assets/models/furniture/nightstand_industrial_02.glb`): Navy metal locker bedside with a wood top.
+- `nightstand_industrial_03` (`assets/models/furniture/nightstand_industrial_03.glb`): Red metal locker bedside.
 
 ## nightstand_luxury
 
@@ -2105,8 +2221,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `nightstand_rustic_01` | Pine nightstand | 0.54 × 0.44 × 0.78 | 1040 | box | generated | ok | ok |
+| `nightstand_rustic_02` | Basket bedside | 0.48 × 0.40 × 0.63 | 612 | box | generated | ok | ok |
+| `nightstand_rustic_03` | Rustic bedside, white | 0.54 × 0.44 × 0.78 | 1040 | box | generated | ok | ok |
 
 - `nightstand_rustic_01` (`assets/models/furniture/nightstand_rustic_01.glb`): Pine nightstand on turned legs with a drawer, a basket and a candle jar.
+- `nightstand_rustic_02` (`assets/models/furniture/nightstand_rustic_02.glb`): Pine bedside with a drawer and a basket.
+- `nightstand_rustic_03` (`assets/models/furniture/nightstand_rustic_03.glb`): The bedside painted white.
 
 ## nightstand_scandi
 
@@ -2227,8 +2347,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `side_table_boho_01` | Ceramic garden stool | 0.39 × 0.39 × 0.55 | 1066 | box | generated | ok | ok |
+| `side_table_boho_02` | Leather pouf | 0.55 × 0.55 × 0.37 | 468 | box | generated | ok | ok |
+| `side_table_boho_03` | Pouf, plum | 0.55 × 0.55 × 0.37 | 468 | box | generated | ok | ok |
 
 - `side_table_boho_01` (`assets/models/furniture/side_table_boho_01.glb`): Emerald glazed garden stool with gold studs.
+- `side_table_boho_02` (`assets/models/furniture/side_table_boho_02.glb`): Terracotta stitched pouf.
+- `side_table_boho_03` (`assets/models/furniture/side_table_boho_03.glb`): Plum stitched pouf.
 
 ## side_table_classic
 
@@ -2253,8 +2377,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `side_table_industrial_01` | Oil drum side table | 0.48 × 0.48 × 0.66 | 932 | box | generated | ok | ok |
+| `side_table_industrial_02` | Barrel side table | 0.52 × 0.52 × 0.54 | 568 | box | generated | ok | ok |
+| `side_table_industrial_03` | Barrel side table, blue | 0.52 × 0.52 × 0.54 | 568 | box | generated | ok | ok |
 
 - `side_table_industrial_01` (`assets/models/furniture/side_table_industrial_01.glb`): Rust-red steel drum with a reclaimed wood lid.
+- `side_table_industrial_02` (`assets/models/furniture/side_table_industrial_02.glb`): Rusty steel drum with a reclaimed top.
+- `side_table_industrial_03` (`assets/models/furniture/side_table_industrial_03.glb`): Blue steel drum with a reclaimed top.
 
 ## side_table_luxury
 
@@ -2326,8 +2454,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `side_table_rustic_01` | Tree stump table | 0.40 × 0.39 × 0.68 | 1088 | box | generated | ok | ok |
+| `side_table_rustic_02` | Painted stool table | 0.42 × 0.42 × 0.59 | 264 | box | generated | ok | ok |
+| `side_table_rustic_03` | Painted stool table, sage | 0.42 × 0.42 × 0.59 | 264 | box | generated | ok | ok |
 
 - `side_table_rustic_01` (`assets/models/furniture/side_table_rustic_01.glb`): Bark-sided stump side table with growth rings and lavender.
+- `side_table_rustic_02` (`assets/models/furniture/side_table_rustic_02.glb`): Chalk-white stool table with a pine shelf.
+- `side_table_rustic_03` (`assets/models/furniture/side_table_rustic_03.glb`): Sage stool table with a pine shelf.
 
 ## side_table_scandi
 
@@ -2386,8 +2518,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sideboard_boho_01` | Mosaic sideboard | 1.50 × 0.50 × 1.47 | 2544 | box | generated | ok | ok |
+| `sideboard_boho_02` | Inlay sideboard | 1.62 × 0.51 × 0.85 | 2060 | box | generated | ok | ok |
+| `sideboard_boho_03` | Mosaic sideboard, plum | 1.50 × 0.50 × 1.47 | 2544 | box | generated | ok | ok |
 
 - `sideboard_boho_01` (`assets/models/furniture/sideboard_boho_01.glb`): Sideboard with jewel mosaic doors, a terracotta vase and pampas.
+- `sideboard_boho_02` (`assets/models/furniture/sideboard_boho_02.glb`): Teak sideboard with diamond inlay doors.
+- `sideboard_boho_03` (`assets/models/furniture/sideboard_boho_03.glb`): The mosaic sideboard on plum.
 
 ## sideboard_classic
 
@@ -2412,8 +2548,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sideboard_industrial_01` | Barn-door sideboard | 1.70 × 0.54 × 1.05 | 804 | box | generated | ok | ok |
+| `sideboard_industrial_02` | Mesh door sideboard | 1.62 × 0.49 × 1.05 | 604 | box | generated | ok | ok |
+| `sideboard_industrial_03` | Industrial sideboard, steel | 1.70 × 0.54 × 1.05 | 804 | box | generated | ok | ok |
 
 - `sideboard_industrial_01` (`assets/models/furniture/sideboard_industrial_01.glb`): Reclaimed wood sideboard with sliding barn doors on a black rail.
+- `sideboard_industrial_02` (`assets/models/furniture/sideboard_industrial_02.glb`): Steel sideboard with sliding mesh doors.
+- `sideboard_industrial_03` (`assets/models/furniture/sideboard_industrial_03.glb`): The sideboard with steel panels.
 
 ## sideboard_luxury
 
@@ -2485,8 +2625,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sideboard_rustic_01` | Farmhouse buffet | 1.65 × 0.53 × 1.15 | 3100 | box | generated | ok | ok |
+| `sideboard_rustic_02` | Chicken-wire hutch | 1.52 × 0.54 × 0.90 | 2520 | box | generated | ok | ok |
+| `sideboard_rustic_03` | Rustic sideboard, sage | 1.65 × 0.53 × 1.15 | 3100 | box | generated | ok | ok |
 
 - `sideboard_rustic_01` (`assets/models/furniture/sideboard_rustic_01.glb`): Chalk white buffet with a pine top, plates and a jug of greenery.
+- `sideboard_rustic_02` (`assets/models/furniture/sideboard_rustic_02.glb`): Pine hutch with chicken-wire doors.
+- `sideboard_rustic_03` (`assets/models/furniture/sideboard_rustic_03.glb`): The sideboard painted sage.
 
 ## sideboard_scandi
 
@@ -2552,8 +2696,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sofa_boho_01` | Boho velvet sofa | 2.20 × 0.95 × 0.83 | 2852 | box | generated | ok | ok |
+| `sofa_boho_02` | Floor lounge | 2.20 × 1.00 × 0.60 | 1328 | box | generated | ok | ok |
+| `sofa_boho_03` | Boho sofa, emerald | 2.20 × 0.95 × 0.83 | 2852 | box | generated | ok | ok |
 
 - `sofa_boho_01` (`assets/models/furniture/sofa_boho_01.glb`): Low terracotta velvet sofa piled with jewel pillows and a tasselled kilim throw.
+- `sofa_boho_02` (`assets/models/furniture/sofa_boho_02.glb`): Floor mattress lounge with a bolster and jewel cushions.
+- `sofa_boho_03` (`assets/models/furniture/sofa_boho_03.glb`): The velvet sofa in emerald.
 
 ## sofa_classic
 
@@ -2578,8 +2726,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sofa_industrial_01` | Industrial leather sofa | 2.10 × 0.93 × 0.90 | 3496 | box | generated | ok | ok |
+| `sofa_industrial_02` | Sled base sofa | 2.10 × 0.91 × 0.89 | 2108 | box | generated | ok | ok |
+| `sofa_industrial_03` | Industrial sofa, inverted | 2.10 × 0.93 × 0.90 | 3496 | box | generated | ok | ok |
 
 - `sofa_industrial_01` (`assets/models/furniture/sofa_industrial_01.glb`): Cognac leather sofa with a channel back on a black steel frame.
+- `sofa_industrial_02` (`assets/models/furniture/sofa_industrial_02.glb`): Grey canvas sofa on a black steel sled with a cognac cushion.
+- `sofa_industrial_03` (`assets/models/furniture/sofa_industrial_03.glb`): The sofa with a cognac body and charcoal cushions.
 
 ## sofa_luxury
 
@@ -2651,8 +2803,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sofa_rustic_01` | Farmhouse roll-arm sofa | 2.19 × 0.96 × 0.92 | 3268 | box | generated | ok | ok |
+| `sofa_rustic_02` | Slipcover sofa | 2.14 × 0.96 × 0.84 | 2392 | box | generated | ok | ok |
+| `sofa_rustic_03` | Rustic sofa, navy | 2.19 × 0.96 × 0.92 | 3268 | box | generated | ok | ok |
 
 - `sofa_rustic_01` (`assets/models/furniture/sofa_rustic_01.glb`): Slipcovered linen roll-arm sofa on pine bun feet with plaid pillows and a throw.
+- `sofa_rustic_02` (`assets/models/furniture/sofa_rustic_02.glb`): Linen slipcover sofa with roll arms and plaid pillows.
+- `sofa_rustic_03` (`assets/models/furniture/sofa_rustic_03.glb`): The rustic sofa with navy accents.
 
 ## sofa_scandi
 
@@ -2742,8 +2898,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `tv_unit_boho_01` | Cane TV cabinet | 1.64 × 0.47 × 0.78 | 3916 | box | generated | ok | ok |
+| `tv_unit_boho_02` | Arched teal cabinet | 1.53 × 0.50 × 0.69 | 1184 | box | generated | ok | ok |
+| `tv_unit_boho_03` | Arched cabinet, plum | 1.53 × 0.50 × 0.69 | 1184 | box | generated | ok | ok |
 
 - `tv_unit_boho_01` (`assets/models/furniture/tv_unit_boho_01.glb`): Teak cabinet with cane-webbed doors, a trailing pothos and candles.
+- `tv_unit_boho_02` (`assets/models/furniture/tv_unit_boho_02.glb`): Teal cabinet with mustard arch doors.
+- `tv_unit_boho_03` (`assets/models/furniture/tv_unit_boho_03.glb`): Plum cabinet with terracotta arches.
 
 ## tv_unit_classic
 
@@ -2768,8 +2928,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `tv_unit_industrial_01` | Steel and wood TV console | 1.80 × 0.47 × 0.80 | 1168 | box | generated | ok | ok |
+| `tv_unit_industrial_02` | Hairpin crate console | 1.70 × 0.45 × 0.62 | 536 | box | generated | ok | ok |
+| `tv_unit_industrial_03` | Industrial TV unit, light oak | 1.80 × 0.47 × 0.80 | 1168 | box | generated | ok | ok |
 
 - `tv_unit_industrial_01` (`assets/models/furniture/tv_unit_industrial_01.glb`): Reclaimed wood console with wire-mesh doors on a black steel frame.
+- `tv_unit_industrial_02` (`assets/models/furniture/tv_unit_industrial_02.glb`): Reclaimed console with hairpin legs and crates.
+- `tv_unit_industrial_03` (`assets/models/furniture/tv_unit_industrial_03.glb`): The TV unit in light oak.
 
 ## tv_unit_luxury
 
@@ -2841,8 +3005,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `tv_unit_rustic_01` | Farmhouse console | 1.74 × 0.54 × 0.94 | 724 | box | generated | ok | ok |
+| `tv_unit_rustic_02` | Barn door console | 1.60 × 0.49 × 0.70 | 212 | box | generated | ok | ok |
+| `tv_unit_rustic_03` | Barn door console, navy | 1.60 × 0.49 × 0.70 | 212 | box | generated | ok | ok |
 
 - `tv_unit_rustic_01` (`assets/models/furniture/tv_unit_rustic_01.glb`): Chalk white console with X barn doors, baskets and a pine top.
+- `tv_unit_rustic_02` (`assets/models/furniture/tv_unit_rustic_02.glb`): Pine console with white barn doors on a rail.
+- `tv_unit_rustic_03` (`assets/models/furniture/tv_unit_rustic_03.glb`): Pine console with navy barn doors.
 
 ## tv_unit_scandi
 
@@ -2923,8 +3091,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wardrobe_boho_01` | Cane wardrobe | 1.15 × 0.64 × 1.95 | 2992 | box | generated | ok | ok |
+| `wardrobe_boho_02` | Mustard arch armoire | 1.25 × 0.64 × 2.04 | 1064 | box | generated | ok | ok |
+| `wardrobe_boho_03` | Arch armoire, teal | 1.25 × 0.64 × 2.04 | 1064 | box | generated | ok | ok |
 
 - `wardrobe_boho_01` (`assets/models/furniture/wardrobe_boho_01.glb`): Teak wardrobe with cane-webbed doors on turned legs.
+- `wardrobe_boho_02` (`assets/models/furniture/wardrobe_boho_02.glb`): Mustard armoire with teal arch panels.
+- `wardrobe_boho_03` (`assets/models/furniture/wardrobe_boho_03.glb`): Teal armoire with mustard arches.
 
 ## wardrobe_classic
 
@@ -2949,8 +3121,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wardrobe_industrial_01` | Locker wardrobe | 1.10 × 0.53 × 1.90 | 1164 | box | generated | ok | ok |
+| `wardrobe_industrial_02` | Open clothes rail | 1.26 × 0.50 × 1.81 | 1356 | box | generated | ok | ok |
+| `wardrobe_industrial_03` | Locker wardrobe, navy | 1.10 × 0.53 × 1.90 | 1164 | box | generated | ok | ok |
 
 - `wardrobe_industrial_01` (`assets/models/furniture/wardrobe_industrial_01.glb`): Three-door steel locker wardrobe with vents and number plates.
+- `wardrobe_industrial_02` (`assets/models/furniture/wardrobe_industrial_02.glb`): Pipe clothes rail with a reclaimed base and crates.
+- `wardrobe_industrial_03` (`assets/models/furniture/wardrobe_industrial_03.glb`): The locker wardrobe in navy.
 
 ## wardrobe_luxury
 
@@ -3022,8 +3198,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wardrobe_rustic_01` | Farmhouse armoire | 1.30 × 0.67 × 2.05 | 1016 | box | generated | ok | ok |
+| `wardrobe_rustic_02` | Batten armoire | 1.26 × 0.65 × 2.01 | 372 | box | generated | ok | ok |
+| `wardrobe_rustic_03` | Rustic wardrobe, sage | 1.30 × 0.67 × 2.05 | 1016 | box | generated | ok | ok |
 
 - `wardrobe_rustic_01` (`assets/models/furniture/wardrobe_rustic_01.glb`): Chalk white armoire with a crown and raised panel doors.
+- `wardrobe_rustic_02` (`assets/models/furniture/wardrobe_rustic_02.glb`): Pine armoire with board-and-batten doors.
+- `wardrobe_rustic_03` (`assets/models/furniture/wardrobe_rustic_03.glb`): The wardrobe painted sage.
 
 ## wardrobe_scandi
 
@@ -3253,8 +3433,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `floor_lamp_boho_01` | Rattan ball lamp | 0.53 × 0.53 × 1.61 | 2720 | cylinder | generated | ok | ok |
+| `floor_lamp_boho_02` | Tiered lantern lamp | 0.41 × 0.41 × 1.48 | 1948 | cylinder | generated | ok | ok |
+| `floor_lamp_boho_03` | Ball lamp, dark wicker | 0.53 × 0.53 × 1.61 | 2720 | cylinder | generated | ok | ok |
 
 - `floor_lamp_boho_01` (`assets/models/decor/floor_lamp_boho_01.glb`): Rattan floor lamp with a woven ball shade.
+- `floor_lamp_boho_02` (`assets/models/decor/floor_lamp_boho_02.glb`): Paper and bamboo tiered lantern.
+- `floor_lamp_boho_03` (`assets/models/decor/floor_lamp_boho_03.glb`): The ball lamp in dark wicker.
 
 ## floor_lamp_classic
 
@@ -3279,8 +3463,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `floor_lamp_industrial_01` | Studio tripod lamp | 0.72 × 0.70 × 1.80 | 464 | cylinder | generated | ok | ok |
+| `floor_lamp_industrial_02` | Surveyor tripod lamp | 0.55 × 0.63 × 1.66 | 240 | cylinder | generated | ok | ok |
+| `floor_lamp_industrial_03` | Industrial floor lamp, raw steel | 0.72 × 0.70 × 1.80 | 464 | cylinder | generated | ok | ok |
 
 - `floor_lamp_industrial_01` (`assets/models/decor/floor_lamp_industrial_01.glb`): Black tripod lamp with a steel spotlight drum.
+- `floor_lamp_industrial_02` (`assets/models/decor/floor_lamp_industrial_02.glb`): Black tripod with a steel spotlight head.
+- `floor_lamp_industrial_03` (`assets/models/decor/floor_lamp_industrial_03.glb`): The floor lamp in raw steel.
 
 ## floor_lamp_luxury
 
@@ -3352,8 +3540,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `floor_lamp_rustic_01` | Wrought iron lamp | 0.50 × 0.49 × 1.61 | 984 | cylinder | generated | ok | ok |
+| `floor_lamp_rustic_02` | Iron tripod lamp | 0.48 × 0.46 × 1.73 | 544 | cylinder | generated | ok | ok |
+| `floor_lamp_rustic_03` | Rustic floor lamp, linen | 0.50 × 0.49 × 1.61 | 984 | cylinder | generated | ok | ok |
 
 - `floor_lamp_rustic_01` (`assets/models/decor/floor_lamp_rustic_01.glb`): Twisted wrought iron floor lamp with a burlap drum shade.
+- `floor_lamp_rustic_02` (`assets/models/decor/floor_lamp_rustic_02.glb`): Iron tripod lamp with a linen drum shade.
+- `floor_lamp_rustic_03` (`assets/models/decor/floor_lamp_rustic_03.glb`): The floor lamp with a linen shade.
 
 ## floor_lamp_scandi
 
@@ -3486,8 +3678,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `pendant_lamp_boho_01` | Woven bell pendant | 0.66 × 0.66 × 0.81 | 2266 | none | generated | ok | ok |
+| `pendant_lamp_boho_02` | Moroccan lantern pendant | 0.40 × 0.40 × 0.91 | 1294 | none | generated | ok | ok |
+| `pendant_lamp_boho_03` | Bell pendant, dark | 0.66 × 0.66 × 0.81 | 2266 | none | generated | ok | ok |
 
 - `pendant_lamp_boho_01` (`assets/models/decor/pendant_lamp_boho_01.glb`): Large woven rattan bell pendant.
+- `pendant_lamp_boho_02` (`assets/models/decor/pendant_lamp_boho_02.glb`): Pierced brass lantern pendant.
+- `pendant_lamp_boho_03` (`assets/models/decor/pendant_lamp_boho_03.glb`): The woven bell in dark wicker.
 
 ## pendant_lamp_classic
 
@@ -3514,8 +3710,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `pendant_lamp_industrial_01` | Factory dome pendant | 0.50 × 0.50 × 0.82 | 724 | none | generated | ok | ok |
+| `pendant_lamp_industrial_02` | Enamel warehouse pendant | 0.54 × 0.54 × 0.80 | 530 | none | generated | ok | ok |
+| `pendant_lamp_industrial_03` | Enamel pendant, navy | 0.54 × 0.54 × 0.80 | 530 | none | generated | ok | ok |
 
 - `pendant_lamp_industrial_01` (`assets/models/decor/pendant_lamp_industrial_01.glb`): Black enamel factory dome with an Edison bulb.
+- `pendant_lamp_industrial_02` (`assets/models/decor/pendant_lamp_industrial_02.glb`): Black enamel dome with a white inside.
+- `pendant_lamp_industrial_03` (`assets/models/decor/pendant_lamp_industrial_03.glb`): Navy enamel warehouse pendant.
 
 ## pendant_lamp_luxury
 
@@ -3591,8 +3791,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `pendant_lamp_rustic_01` | Wagon wheel chandelier | 0.85 × 0.85 × 0.78 | 1548 | none | generated | ok | ok |
+| `pendant_lamp_rustic_02` | Wagon wheel chandelier | 0.86 × 0.86 × 0.73 | 1120 | none | generated | ok | ok |
+| `pendant_lamp_rustic_03` | Rustic pendant, rust | 0.85 × 0.85 × 0.78 | 1548 | none | generated | ok | ok |
 
 - `pendant_lamp_rustic_01` (`assets/models/decor/pendant_lamp_rustic_01.glb`): Wagon-wheel chandelier with six candle bulbs on iron chains.
+- `pendant_lamp_rustic_02` (`assets/models/decor/pendant_lamp_rustic_02.glb`): Wagon wheel chandelier with candle bulbs.
+- `pendant_lamp_rustic_03` (`assets/models/decor/pendant_lamp_rustic_03.glb`): The pendant in rust.
 
 ## pendant_lamp_scandi
 
@@ -3713,8 +3917,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `rug_boho_01` | Kilim rug | 2.50 × 1.60 × 0.02 | 1564 | none | generated | ok | ok |
+| `rug_boho_02` | Round jute rug | 2.00 × 2.00 × 0.05 | 876 | none | generated | ok | ok |
+| `rug_boho_03` | Kilim rug, teal | 2.50 × 1.60 × 0.02 | 1564 | none | generated | ok | ok |
 
 - `rug_boho_01` (`assets/models/decor/rug_boho_01.glb`): Rust kilim with stepped diamonds and tasselled ends.
+- `rug_boho_02` (`assets/models/decor/rug_boho_02.glb`): Round jute rug with a jewel border.
+- `rug_boho_03` (`assets/models/decor/rug_boho_03.glb`): The kilim in teal.
 
 ## rug_classic
 
@@ -3739,8 +3947,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `rug_industrial_01` | Faded vintage rug | 2.50 × 1.70 × 0.02 | 1196 | none | generated | ok | ok |
+| `rug_industrial_02` | Faded charcoal rug | 2.50 × 1.70 × 0.01 | 1112 | none | generated | ok | ok |
+| `rug_industrial_03` | Industrial rug, navy | 2.50 × 1.70 × 0.02 | 1196 | none | generated | ok | ok |
 
 - `rug_industrial_01` (`assets/models/decor/rug_industrial_01.glb`): Faded grey rug with rust and charcoal bands and diamonds.
+- `rug_industrial_02` (`assets/models/decor/rug_industrial_02.glb`): Faded charcoal rug with a rust border.
+- `rug_industrial_03` (`assets/models/decor/rug_industrial_03.glb`): The rug with navy accents.
 
 ## rug_luxury
 
@@ -3812,8 +4024,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `rug_rustic_01` | Braided rug | 2.00 × 1.44 × 0.05 | 2316 | none | generated | ok | ok |
+| `rug_rustic_02` | Braided oval rug | 2.46 × 1.82 × 0.04 | 1920 | none | generated | ok | ok |
+| `rug_rustic_03` | Braided rug, sage | 2.46 × 1.82 × 0.04 | 1920 | none | generated | ok | ok |
 
 - `rug_rustic_01` (`assets/models/decor/rug_rustic_01.glb`): Oval braided rug in rust, cream, sage and navy.
+- `rug_rustic_02` (`assets/models/decor/rug_rustic_02.glb`): Braided oval rug in rust, cream and navy.
+- `rug_rustic_03` (`assets/models/decor/rug_rustic_03.glb`): Braided rug in sage, cream and brown.
 
 ## rug_scandi
 
@@ -3878,8 +4094,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `table_lamp_boho_01` | Moroccan lantern lamp | 0.21 × 0.21 × 0.42 | 1266 | cylinder | generated | ok | ok |
+| `table_lamp_boho_02` | Fringed gourd lamp | 0.33 × 0.33 × 0.49 | 758 | cylinder | generated | ok | ok |
+| `table_lamp_boho_03` | Fringed lamp, emerald | 0.33 × 0.33 × 0.49 | 758 | cylinder | generated | ok | ok |
 
 - `table_lamp_boho_01` (`assets/models/decor/table_lamp_boho_01.glb`): Faceted brass lantern lamp with pierced panels.
+- `table_lamp_boho_02` (`assets/models/decor/table_lamp_boho_02.glb`): Terracotta gourd lamp with a fringed shade.
+- `table_lamp_boho_03` (`assets/models/decor/table_lamp_boho_03.glb`): Emerald fringed lamp on a pale gourd.
 
 ## table_lamp_classic
 
@@ -3904,8 +4124,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `table_lamp_industrial_01` | Pipe Edison lamp | 0.27 × 0.14 × 0.40 | 548 | cylinder | generated | ok | ok |
+| `table_lamp_industrial_02` | Pipe fitting lamp | 0.24 × 0.16 × 0.30 | 368 | cylinder | generated | ok | ok |
+| `table_lamp_industrial_03` | Pipe lamp, galvanised | 0.24 × 0.16 × 0.30 | 368 | cylinder | generated | ok | ok |
 
 - `table_lamp_industrial_01` (`assets/models/decor/table_lamp_industrial_01.glb`): Black pipe lamp with a caged Edison bulb on a wood block.
+- `table_lamp_industrial_02` (`assets/models/decor/table_lamp_industrial_02.glb`): Pipe-fitting lamp with an Edison bulb.
+- `table_lamp_industrial_03` (`assets/models/decor/table_lamp_industrial_03.glb`): Galvanised pipe lamp with an Edison bulb.
 
 ## table_lamp_luxury
 
@@ -3977,8 +4201,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `table_lamp_rustic_01` | Crock lamp | 0.34 × 0.34 × 0.50 | 800 | cylinder | generated | ok | ok |
+| `table_lamp_rustic_02` | Mason jar lamp | 0.30 × 0.30 × 0.46 | 752 | cylinder | generated | ok | ok |
+| `table_lamp_rustic_03` | Rustic table lamp, sage | 0.34 × 0.34 × 0.50 | 800 | cylinder | generated | ok | ok |
 
 - `table_lamp_rustic_01` (`assets/models/decor/table_lamp_rustic_01.glb`): Stoneware crock lamp with a blue band and a linen shade.
+- `table_lamp_rustic_02` (`assets/models/decor/table_lamp_rustic_02.glb`): Mason jar lamp with a linen shade.
+- `table_lamp_rustic_03` (`assets/models/decor/table_lamp_rustic_03.glb`): The crock lamp in sage.
 
 ## table_lamp_scandi
 
@@ -4093,8 +4321,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wall_art_boho_01` | Macramé hanging | 0.80 × 0.05 × 0.95 | 1584 | none | generated | ok | ok |
+| `wall_art_boho_02` | Wall baskets | 1.06 × 0.06 × 0.74 | 1080 | none | generated | ok | ok |
+| `wall_art_boho_03` | Macrame hanging, jewel beads | 0.80 × 0.05 × 0.95 | 1584 | none | generated | ok | ok |
 
 - `wall_art_boho_01` (`assets/models/decor/wall_art_boho_01.glb`): Macramé wall hanging on a driftwood dowel with beads.
+- `wall_art_boho_02` (`assets/models/decor/wall_art_boho_02.glb`): Five woven wall plates.
+- `wall_art_boho_03` (`assets/models/decor/wall_art_boho_03.glb`): The hanging with other beads.
 
 ## wall_art_classic
 
@@ -4121,8 +4353,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wall_art_industrial_01` | House blueprint | 0.90 × 0.03 × 0.70 | 228 | none | generated | ok | ok |
+| `wall_art_industrial_02` | Blueprint print | 0.90 × 0.03 × 0.65 | 336 | none | generated | ok | ok |
+| `wall_art_industrial_03` | Industrial print, rust | 0.90 × 0.03 × 0.70 | 228 | none | generated | ok | ok |
 
 - `wall_art_industrial_01` (`assets/models/decor/wall_art_industrial_01.glb`): House blueprint print in a black metal frame.
+- `wall_art_industrial_02` (`assets/models/decor/wall_art_industrial_02.glb`): Blueprint print in a black metal frame.
+- `wall_art_industrial_03` (`assets/models/decor/wall_art_industrial_03.glb`): The print in rust tones.
 
 ## wall_art_luxury
 
@@ -4198,8 +4434,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wall_art_rustic_01` | Eucalyptus wreath | 0.70 × 0.07 × 0.82 | 1120 | none | generated | ok | ok |
+| `wall_art_rustic_02` | Plank wreath sign | 0.90 × 0.07 × 0.43 | 832 | none | generated | ok | ok |
+| `wall_art_rustic_03` | Wreath sign, white | 0.90 × 0.07 × 0.43 | 832 | none | generated | ok | ok |
 
 - `wall_art_rustic_01` (`assets/models/decor/wall_art_rustic_01.glb`): Eucalyptus wreath hanging from a pine plank on a linen ribbon.
+- `wall_art_rustic_02` (`assets/models/decor/wall_art_rustic_02.glb`): Pine plank sign with a painted wreath.
+- `wall_art_rustic_03` (`assets/models/decor/wall_art_rustic_03.glb`): White plank sign with a wreath.
 
 ## wall_art_scandi
 
@@ -4362,8 +4602,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `plant_boho_01` | Bird of paradise | 0.84 × 0.85 × 1.64 | 3988 | cylinder | generated | ok | ok |
+| `plant_boho_02` | Macrame hanger | 0.56 × 0.57 × 1.43 | 3236 | cylinder | generated | ok | ok |
+| `plant_boho_03` | Palm, plum wrap | 0.84 × 0.85 × 1.64 | 3988 | cylinder | generated | ok | ok |
 
 - `plant_boho_01` (`assets/models/plants/plant_boho_01.glb`): Tall palm in a terracotta pot wrapped in macramé.
+- `plant_boho_02` (`assets/models/plants/plant_boho_02.glb`): Hanging macramé planter with a trailing pothos.
+- `plant_boho_03` (`assets/models/plants/plant_boho_03.glb`): The palm with a plum wrap.
 
 ## plant_classic
 
@@ -4388,8 +4632,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `plant_industrial_01` | Fig in concrete | 0.42 × 0.45 × 1.64 | 800 | cylinder | generated | ok | ok |
+| `plant_industrial_02` | Monstera in bucket | 0.92 × 0.94 × 1.13 | 824 | cylinder | generated | ok | ok |
+| `plant_industrial_03` | Industrial plant, black pot | 0.42 × 0.45 × 1.64 | 800 | cylinder | generated | ok | ok |
 
 - `plant_industrial_01` (`assets/models/plants/plant_industrial_01.glb`): Fig tree in a tall concrete cylinder.
+- `plant_industrial_02` (`assets/models/plants/plant_industrial_02.glb`): Monstera in a galvanised bucket.
+- `plant_industrial_03` (`assets/models/plants/plant_industrial_03.glb`): The plant in a black pot.
 
 ## plant_luxury
 
@@ -4461,8 +4709,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `plant_rustic_01` | Olive in a bucket | 0.55 × 0.57 × 1.53 | 1652 | cylinder | generated | ok | ok |
+| `plant_rustic_02` | Lavender crate | 0.42 × 0.28 × 0.58 | 1108 | cylinder | generated | ok | ok |
+| `plant_rustic_03` | White heather crate | 0.42 × 0.28 × 0.58 | 1108 | cylinder | generated | ok | ok |
 
 - `plant_rustic_01` (`assets/models/plants/plant_rustic_01.glb`): Little olive tree in a galvanised bucket.
+- `plant_rustic_02` (`assets/models/plants/plant_rustic_02.glb`): Lavender in a wooden crate.
+- `plant_rustic_03` (`assets/models/plants/plant_rustic_03.glb`): White flowering plant in a crate.
 
 ## plant_scandi
 

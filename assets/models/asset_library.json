@@ -1150,6 +1150,89 @@
    }
   },
   {
+   "id": "floor_lamp_boho_02",
+   "name": "Tiered lantern lamp",
+   "family": "floor_lamp_boho",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Paper and bamboo tiered lantern.",
+   "blend": "assets/blender/decor/floor_lamp_boho.blend",
+   "glb": "assets/models/decor/floor_lamp_boho_02.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_boho_02.glb",
+   "size_m": [
+    0.408,
+    0.408,
+    1.48
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1948,
+   "materials": [
+    "rattan",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_boho_03",
+   "name": "Ball lamp, dark wicker",
+   "family": "floor_lamp_boho",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The ball lamp in dark wicker.",
+   "blend": "assets/blender/decor/floor_lamp_boho.blend",
+   "glb": "assets/models/decor/floor_lamp_boho_03.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_boho_03.glb",
+   "size_m": [
+    0.526,
+    0.526,
+    1.613
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2720,
+   "materials": [
+    "wicker",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_lamp_classic_01",
    "name": "Candlestick floor lamp",
    "family": "floor_lamp_classic",
@@ -1219,6 +1302,90 @@
    "triangles": 464,
    "materials": [
     "metal_black",
+    "steel_raw",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_industrial_02",
+   "name": "Surveyor tripod lamp",
+   "family": "floor_lamp_industrial",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "industrial",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black tripod with a steel spotlight head.",
+   "blend": "assets/blender/decor/floor_lamp_industrial.blend",
+   "glb": "assets/models/decor/floor_lamp_industrial_02.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_industrial_02.glb",
+   "size_m": [
+    0.549,
+    0.633,
+    1.663
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 240,
+   "materials": [
+    "metal_black",
+    "brass",
+    "steel_raw",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_industrial_03",
+   "name": "Industrial floor lamp, raw steel",
+   "family": "floor_lamp_industrial",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "industrial",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The floor lamp in raw steel.",
+   "blend": "assets/blender/decor/floor_lamp_industrial.blend",
+   "glb": "assets/models/decor/floor_lamp_industrial_03.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_industrial_03.glb",
+   "size_m": [
+    0.718,
+    0.703,
+    1.798
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 464,
+   "materials": [
     "steel_raw",
     "lamp_glow"
    ],
@@ -1605,6 +1772,90 @@
    "materials": [
     "metal_black",
     "wicker",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_rustic_02",
+   "name": "Iron tripod lamp",
+   "family": "floor_lamp_rustic",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "rustic",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Iron tripod lamp with a linen drum shade.",
+   "blend": "assets/blender/decor/floor_lamp_rustic.blend",
+   "glb": "assets/models/decor/floor_lamp_rustic_02.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_rustic_02.glb",
+   "size_m": [
+    0.481,
+    0.455,
+    1.729
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 544,
+   "materials": [
+    "metal_black",
+    "linen",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_rustic_03",
+   "name": "Rustic floor lamp, linen",
+   "family": "floor_lamp_rustic",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "rustic",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The floor lamp with a linen shade.",
+   "blend": "assets/blender/decor/floor_lamp_rustic.blend",
+   "glb": "assets/models/decor/floor_lamp_rustic_03.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_rustic_03.glb",
+   "size_m": [
+    0.5,
+    0.488,
+    1.614
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 984,
+   "materials": [
+    "metal_black",
+    "linen",
     "lamp_glow"
    ],
    "collision": "cylinder",
@@ -2328,6 +2579,90 @@
    }
   },
   {
+   "id": "pendant_lamp_boho_02",
+   "name": "Moroccan lantern pendant",
+   "family": "pendant_lamp_boho",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pierced brass lantern pendant.",
+   "blend": "assets/blender/decor/pendant_lamp_boho.blend",
+   "glb": "assets/models/decor/pendant_lamp_boho_02.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_boho_02.glb",
+   "size_m": [
+    0.4,
+    0.4,
+    0.906
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1294,
+   "materials": [
+    "brass",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_boho_03",
+   "name": "Bell pendant, dark",
+   "family": "pendant_lamp_boho",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The woven bell in dark wicker.",
+   "blend": "assets/blender/decor/pendant_lamp_boho.blend",
+   "glb": "assets/models/decor/pendant_lamp_boho_03.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_boho_03.glb",
+   "size_m": [
+    0.661,
+    0.661,
+    0.81
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2266,
+   "materials": [
+    "wicker",
+    "macrame",
+    "wood_mid",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "pendant_lamp_classic_01",
    "name": "Gilt chandelier",
    "family": "pendant_lamp_classic",
@@ -2400,6 +2735,90 @@
     "metal_black",
     "white_paint",
     "brass",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_industrial_02",
+   "name": "Enamel warehouse pendant",
+   "family": "pendant_lamp_industrial",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "industrial",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black enamel dome with a white inside.",
+   "blend": "assets/blender/decor/pendant_lamp_industrial.blend",
+   "glb": "assets/models/decor/pendant_lamp_industrial_02.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_industrial_02.glb",
+   "size_m": [
+    0.54,
+    0.54,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 530,
+   "materials": [
+    "metal_black",
+    "white_paint",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_industrial_03",
+   "name": "Enamel pendant, navy",
+   "family": "pendant_lamp_industrial",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "industrial",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Navy enamel warehouse pendant.",
+   "blend": "assets/blender/decor/pendant_lamp_industrial.blend",
+   "glb": "assets/models/decor/pendant_lamp_industrial_03.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_industrial_03.glb",
+   "size_m": [
+    0.54,
+    0.54,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 530,
+   "materials": [
+    "navy",
+    "white_paint",
     "lamp_glow"
    ],
    "collision": "none",
@@ -2774,6 +3193,92 @@
    "triangles": 1548,
    "materials": [
     "metal_black",
+    "wood_dark",
+    "cream",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_rustic_02",
+   "name": "Wagon wheel chandelier",
+   "family": "pendant_lamp_rustic",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "rustic",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Wagon wheel chandelier with candle bulbs.",
+   "blend": "assets/blender/decor/pendant_lamp_rustic.blend",
+   "glb": "assets/models/decor/pendant_lamp_rustic_02.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_rustic_02.glb",
+   "size_m": [
+    0.86,
+    0.86,
+    0.73
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1120,
+   "materials": [
+    "metal_black",
+    "wood_dark",
+    "cream",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_rustic_03",
+   "name": "Rustic pendant, rust",
+   "family": "pendant_lamp_rustic",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "rustic",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The pendant in rust.",
+   "blend": "assets/blender/decor/pendant_lamp_rustic.blend",
+   "glb": "assets/models/decor/pendant_lamp_rustic_03.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_rustic_03.glb",
+   "size_m": [
+    0.85,
+    0.85,
+    0.78
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1548,
+   "materials": [
+    "rust",
     "wood_dark",
     "cream",
     "lamp_glow"
@@ -3616,6 +4121,93 @@
    }
   },
   {
+   "id": "rug_boho_02",
+   "name": "Round jute rug",
+   "family": "rug_boho",
+   "group": "living",
+   "type": "rug",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round jute rug with a jewel border.",
+   "blend": "assets/blender/decor/rug_boho.blend",
+   "glb": "assets/models/decor/rug_boho_02.glb",
+   "res_path": "res://assets/models/decor/rug_boho_02.glb",
+   "size_m": [
+    2.0,
+    2.0,
+    0.052
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 876,
+   "materials": [
+    "wicker",
+    "terracotta",
+    "emerald",
+    "macrame"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_boho_03",
+   "name": "Kilim rug, teal",
+   "family": "rug_boho",
+   "group": "living",
+   "type": "rug",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The kilim in teal.",
+   "blend": "assets/blender/decor/rug_boho.blend",
+   "glb": "assets/models/decor/rug_boho_03.glb",
+   "res_path": "res://assets/models/decor/rug_boho_03.glb",
+   "size_m": [
+    2.5,
+    1.6,
+    0.016
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1564,
+   "materials": [
+    "teal",
+    "emerald",
+    "macrame",
+    "mustard",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "rug_classic_01",
    "name": "Persian rug",
    "family": "rug_classic",
@@ -3688,6 +4280,91 @@
     "warm_grey",
     "rust",
     "charcoal",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_industrial_02",
+   "name": "Faded charcoal rug",
+   "family": "rug_industrial",
+   "group": "living",
+   "type": "rug",
+   "style": "industrial",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Faded charcoal rug with a rust border.",
+   "blend": "assets/blender/decor/rug_industrial.blend",
+   "glb": "assets/models/decor/rug_industrial_02.glb",
+   "res_path": "res://assets/models/decor/rug_industrial_02.glb",
+   "size_m": [
+    2.5,
+    1.7,
+    0.015
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1112,
+   "materials": [
+    "charcoal",
+    "rust",
+    "warm_grey",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_industrial_03",
+   "name": "Industrial rug, navy",
+   "family": "rug_industrial",
+   "group": "living",
+   "type": "rug",
+   "style": "industrial",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The rug with navy accents.",
+   "blend": "assets/blender/decor/rug_industrial.blend",
+   "glb": "assets/models/decor/rug_industrial_03.glb",
+   "res_path": "res://assets/models/decor/rug_industrial_03.glb",
+   "size_m": [
+    2.5,
+    1.7,
+    0.018
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1196,
+   "materials": [
+    "charcoal",
+    "navy",
     "cream"
    ],
    "collision": "none",
@@ -4072,6 +4749,90 @@
     "sage",
     "navy",
     "wood_mid"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_rustic_02",
+   "name": "Braided oval rug",
+   "family": "rug_rustic",
+   "group": "living",
+   "type": "rug",
+   "style": "rustic",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Braided oval rug in rust, cream and navy.",
+   "blend": "assets/blender/decor/rug_rustic.blend",
+   "glb": "assets/models/decor/rug_rustic_02.glb",
+   "res_path": "res://assets/models/decor/rug_rustic_02.glb",
+   "size_m": [
+    2.457,
+    1.82,
+    0.036
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1920,
+   "materials": [
+    "rust",
+    "cream",
+    "navy"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_rustic_03",
+   "name": "Braided rug, sage",
+   "family": "rug_rustic",
+   "group": "living",
+   "type": "rug",
+   "style": "rustic",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Braided rug in sage, cream and brown.",
+   "blend": "assets/blender/decor/rug_rustic.blend",
+   "glb": "assets/models/decor/rug_rustic_03.glb",
+   "res_path": "res://assets/models/decor/rug_rustic_03.glb",
+   "size_m": [
+    2.457,
+    1.82,
+    0.036
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1920,
+   "materials": [
+    "wood_mid",
+    "cream",
+    "sage"
    ],
    "collision": "none",
    "issues": [],
@@ -4530,6 +5291,93 @@
    }
   },
   {
+   "id": "table_lamp_boho_02",
+   "name": "Fringed gourd lamp",
+   "family": "table_lamp_boho",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Terracotta gourd lamp with a fringed shade.",
+   "blend": "assets/blender/decor/table_lamp_boho.blend",
+   "glb": "assets/models/decor/table_lamp_boho_02.glb",
+   "res_path": "res://assets/models/decor/table_lamp_boho_02.glb",
+   "size_m": [
+    0.327,
+    0.326,
+    0.494
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 758,
+   "materials": [
+    "terracotta",
+    "brass",
+    "mustard",
+    "lamp_glow",
+    "macrame"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_boho_03",
+   "name": "Fringed lamp, emerald",
+   "family": "table_lamp_boho",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Emerald fringed lamp on a pale gourd.",
+   "blend": "assets/blender/decor/table_lamp_boho.blend",
+   "glb": "assets/models/decor/table_lamp_boho_03.glb",
+   "res_path": "res://assets/models/decor/table_lamp_boho_03.glb",
+   "size_m": [
+    0.327,
+    0.326,
+    0.494
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 758,
+   "materials": [
+    "macrame",
+    "brass",
+    "emerald",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "table_lamp_classic_01",
    "name": "Ginger jar lamp",
    "family": "table_lamp_classic",
@@ -4603,6 +5451,90 @@
    "materials": [
     "reclaimed",
     "metal_black",
+    "brass",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_industrial_02",
+   "name": "Pipe fitting lamp",
+   "family": "table_lamp_industrial",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "industrial",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pipe-fitting lamp with an Edison bulb.",
+   "blend": "assets/blender/decor/table_lamp_industrial.blend",
+   "glb": "assets/models/decor/table_lamp_industrial_02.glb",
+   "res_path": "res://assets/models/decor/table_lamp_industrial_02.glb",
+   "size_m": [
+    0.24,
+    0.16,
+    0.305
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 368,
+   "materials": [
+    "metal_black",
+    "brass",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_industrial_03",
+   "name": "Pipe lamp, galvanised",
+   "family": "table_lamp_industrial",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "industrial",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Galvanised pipe lamp with an Edison bulb.",
+   "blend": "assets/blender/decor/table_lamp_industrial.blend",
+   "glb": "assets/models/decor/table_lamp_industrial_03.glb",
+   "res_path": "res://assets/models/decor/table_lamp_industrial_03.glb",
+   "size_m": [
+    0.24,
+    0.16,
+    0.305
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 368,
+   "materials": [
+    "steel_raw",
     "brass",
     "lamp_glow"
    ],
@@ -4982,6 +5914,94 @@
    "materials": [
     "chalk_white",
     "navy",
+    "metal_black",
+    "linen",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_rustic_02",
+   "name": "Mason jar lamp",
+   "family": "table_lamp_rustic",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "rustic",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Mason jar lamp with a linen shade.",
+   "blend": "assets/blender/decor/table_lamp_rustic.blend",
+   "glb": "assets/models/decor/table_lamp_rustic_02.glb",
+   "res_path": "res://assets/models/decor/table_lamp_rustic_02.glb",
+   "size_m": [
+    0.305,
+    0.305,
+    0.464
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 752,
+   "materials": [
+    "knotty_pine",
+    "glass",
+    "metal_black",
+    "linen",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_rustic_03",
+   "name": "Rustic table lamp, sage",
+   "family": "table_lamp_rustic",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "rustic",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The crock lamp in sage.",
+   "blend": "assets/blender/decor/table_lamp_rustic.blend",
+   "glb": "assets/models/decor/table_lamp_rustic_03.glb",
+   "res_path": "res://assets/models/decor/table_lamp_rustic_03.glb",
+   "size_m": [
+    0.345,
+    0.345,
+    0.504
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 800,
+   "materials": [
+    "chalk_white",
+    "sage",
     "metal_black",
     "linen",
     "lamp_glow"
@@ -5780,6 +6800,93 @@
    }
   },
   {
+   "id": "wall_art_boho_02",
+   "name": "Wall baskets",
+   "family": "wall_art_boho",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Five woven wall plates.",
+   "blend": "assets/blender/decor/wall_art_boho.blend",
+   "glb": "assets/models/decor/wall_art_boho_02.glb",
+   "res_path": "res://assets/models/decor/wall_art_boho_02.glb",
+   "size_m": [
+    1.06,
+    0.063,
+    0.74
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1080,
+   "materials": [
+    "wicker",
+    "wood_mid",
+    "rattan",
+    "macrame",
+    "terracotta"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_boho_03",
+   "name": "Macrame hanging, jewel beads",
+   "family": "wall_art_boho",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The hanging with other beads.",
+   "blend": "assets/blender/decor/wall_art_boho.blend",
+   "glb": "assets/models/decor/wall_art_boho_03.glb",
+   "res_path": "res://assets/models/decor/wall_art_boho_03.glb",
+   "size_m": [
+    0.8,
+    0.047,
+    0.953
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1584,
+   "materials": [
+    "wood_mid",
+    "macrame",
+    "emerald",
+    "plum"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "wall_art_classic_01",
    "name": "Gilt landscape",
    "family": "wall_art_classic",
@@ -5854,6 +6961,90 @@
    "materials": [
     "metal_black",
     "navy",
+    "white_paint"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_industrial_02",
+   "name": "Blueprint print",
+   "family": "wall_art_industrial",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "industrial",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Blueprint print in a black metal frame.",
+   "blend": "assets/blender/decor/wall_art_industrial.blend",
+   "glb": "assets/models/decor/wall_art_industrial_02.glb",
+   "res_path": "res://assets/models/decor/wall_art_industrial_02.glb",
+   "size_m": [
+    0.9,
+    0.034,
+    0.65
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 336,
+   "materials": [
+    "metal_black",
+    "navy",
+    "white_paint"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_industrial_03",
+   "name": "Industrial print, rust",
+   "family": "wall_art_industrial",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "industrial",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The print in rust tones.",
+   "blend": "assets/blender/decor/wall_art_industrial.blend",
+   "glb": "assets/models/decor/wall_art_industrial_03.glb",
+   "res_path": "res://assets/models/decor/wall_art_industrial_03.glb",
+   "size_m": [
+    0.9,
+    0.029,
+    0.7
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 228,
+   "materials": [
+    "metal_black",
+    "rust",
     "white_paint"
    ],
    "collision": "none",
@@ -6245,6 +7436,90 @@
     "leaf_light",
     "leaf",
     "wood_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_rustic_02",
+   "name": "Plank wreath sign",
+   "family": "wall_art_rustic",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "rustic",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pine plank sign with a painted wreath.",
+   "blend": "assets/blender/decor/wall_art_rustic.blend",
+   "glb": "assets/models/decor/wall_art_rustic_02.glb",
+   "res_path": "res://assets/models/decor/wall_art_rustic_02.glb",
+   "size_m": [
+    0.9,
+    0.067,
+    0.43
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 832,
+   "materials": [
+    "knotty_pine",
+    "leaf_dark",
+    "rust"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_rustic_03",
+   "name": "Wreath sign, white",
+   "family": "wall_art_rustic",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "rustic",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White plank sign with a wreath.",
+   "blend": "assets/blender/decor/wall_art_rustic.blend",
+   "glb": "assets/models/decor/wall_art_rustic_03.glb",
+   "res_path": "res://assets/models/decor/wall_art_rustic_03.glb",
+   "size_m": [
+    0.9,
+    0.067,
+    0.43
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 832,
+   "materials": [
+    "chalk_white",
+    "leaf_dark",
+    "rust"
    ],
    "collision": "none",
    "issues": [],
@@ -7105,6 +8380,93 @@
    }
   },
   {
+   "id": "armchair_boho_02",
+   "name": "Hanging egg chair",
+   "family": "armchair_boho",
+   "group": "living",
+   "type": "armchair",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rattan hanging chair on a black stand.",
+   "blend": "assets/blender/furniture/armchair_boho.blend",
+   "glb": "assets/models/furniture/armchair_boho_02.glb",
+   "res_path": "res://assets/models/furniture/armchair_boho_02.glb",
+   "size_m": [
+    0.97,
+    0.965,
+    1.924
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1658,
+   "materials": [
+    "metal_black",
+    "rattan",
+    "wicker",
+    "cream",
+    "terracotta"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_boho_03",
+   "name": "Peacock chair, plum",
+   "family": "armchair_boho",
+   "group": "living",
+   "type": "armchair",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The peacock chair with plum cushions.",
+   "blend": "assets/blender/furniture/armchair_boho.blend",
+   "glb": "assets/models/furniture/armchair_boho_03.glb",
+   "res_path": "res://assets/models/furniture/armchair_boho_03.glb",
+   "size_m": [
+    1.388,
+    0.787,
+    1.392
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1910,
+   "materials": [
+    "rattan",
+    "wicker",
+    "plum",
+    "terracotta"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "armchair_classic_01",
    "name": "Damask wingback",
    "family": "armchair_classic",
@@ -7175,6 +8537,91 @@
    "materials": [
     "metal_black",
     "cognac",
+    "brass",
+    "warm_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_industrial_02",
+   "name": "Riveted steel chair",
+   "family": "armchair_industrial",
+   "group": "living",
+   "type": "armchair",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Riveted steel shell chair with a cognac seat.",
+   "blend": "assets/blender/furniture/armchair_industrial.blend",
+   "glb": "assets/models/furniture/armchair_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/armchair_industrial_02.glb",
+   "size_m": [
+    0.815,
+    0.785,
+    0.814
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1136,
+   "materials": [
+    "steel_raw",
+    "metal_black",
+    "cognac"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_industrial_03",
+   "name": "Industrial armchair, dark leather",
+   "family": "armchair_industrial",
+   "group": "living",
+   "type": "armchair",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The club chair in dark leather.",
+   "blend": "assets/blender/furniture/armchair_industrial.blend",
+   "glb": "assets/models/furniture/armchair_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/armchair_industrial_03.glb",
+   "size_m": [
+    0.712,
+    0.832,
+    0.868
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 636,
+   "materials": [
+    "metal_black",
+    "leather_dark",
     "brass",
     "warm_grey"
    ],
@@ -7548,6 +8995,89 @@
    "materials": [
     "knotty_pine",
     "rust",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_rustic_02",
+   "name": "Log cabin chair",
+   "family": "armchair_rustic",
+   "group": "living",
+   "type": "armchair",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Log-frame cabin chair with cream cushions.",
+   "blend": "assets/blender/furniture/armchair_rustic.blend",
+   "glb": "assets/models/furniture/armchair_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/armchair_rustic_02.glb",
+   "size_m": [
+    0.76,
+    0.76,
+    0.902
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 628,
+   "materials": [
+    "knotty_pine",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_rustic_03",
+   "name": "Rustic armchair, sage",
+   "family": "armchair_rustic",
+   "group": "living",
+   "type": "armchair",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The armchair in sage.",
+   "blend": "assets/blender/furniture/armchair_rustic.blend",
+   "glb": "assets/models/furniture/armchair_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/armchair_rustic_03.glb",
+   "size_m": [
+    0.88,
+    0.91,
+    1.1
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2456,
+   "materials": [
+    "knotty_pine",
+    "sage",
     "cream"
    ],
    "collision": "box",
@@ -8505,6 +10035,101 @@
    }
   },
   {
+   "id": "bed_double_boho_02",
+   "name": "Canopy bed",
+   "family": "bed_double_boho",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teak canopy bed with draped fabric.",
+   "blend": "assets/blender/furniture/bed_double_boho.blend",
+   "glb": "assets/models/furniture/bed_double_boho_02.glb",
+   "res_path": "res://assets/models/furniture/bed_double_boho_02.glb",
+   "size_m": [
+    1.75,
+    2.14,
+    2.02
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2252,
+   "materials": [
+    "teak",
+    "macrame",
+    "emerald",
+    "mustard",
+    "plum",
+    "teal",
+    "rust",
+    "terracotta"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_boho_03",
+   "name": "Arch bed, emerald",
+   "family": "bed_double_boho",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The arch bed with emerald bedding.",
+   "blend": "assets/blender/furniture/bed_double_boho.blend",
+   "glb": "assets/models/furniture/bed_double_boho_03.glb",
+   "res_path": "res://assets/models/furniture/bed_double_boho_03.glb",
+   "size_m": [
+    1.8,
+    2.13,
+    1.2
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2628,
+   "materials": [
+    "teak",
+    "macrame",
+    "emerald",
+    "terracotta",
+    "mustard",
+    "rattan",
+    "wicker",
+    "teal",
+    "rust"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bed_double_classic_01",
    "name": "Four-poster bed",
    "family": "bed_double_classic",
@@ -8581,6 +10206,96 @@
     "warm_grey",
     "charcoal",
     "rust"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_industrial_02",
+   "name": "Pipe bed",
+   "family": "bed_double_industrial",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black pipe bed with a reclaimed headboard.",
+   "blend": "assets/blender/furniture/bed_double_industrial.blend",
+   "glb": "assets/models/furniture/bed_double_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/bed_double_industrial_02.glb",
+   "size_m": [
+    1.688,
+    2.1,
+    1.1
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1800,
+   "materials": [
+    "metal_black",
+    "cream",
+    "charcoal",
+    "warm_grey",
+    "rust",
+    "reclaimed"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_industrial_03",
+   "name": "Industrial bed, navy",
+   "family": "bed_double_industrial",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The bed with navy bedding.",
+   "blend": "assets/blender/furniture/bed_double_industrial.blend",
+   "glb": "assets/models/furniture/bed_double_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/bed_double_industrial_03.glb",
+   "size_m": [
+    1.732,
+    2.147,
+    1.177
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2108,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "cream",
+    "warm_grey",
+    "navy",
+    "cognac"
    ],
    "collision": "box",
    "issues": [],
@@ -8977,6 +10692,96 @@
     "rust",
     "navy",
     "damask",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_rustic_02",
+   "name": "Log bed",
+   "family": "bed_double_rustic",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Log bed with a patchwork quilt.",
+   "blend": "assets/blender/furniture/bed_double_rustic.blend",
+   "glb": "assets/models/furniture/bed_double_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/bed_double_rustic_02.glb",
+   "size_m": [
+    1.82,
+    2.17,
+    1.1
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1648,
+   "materials": [
+    "knotty_pine",
+    "wood_dark",
+    "cream",
+    "navy",
+    "rust",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_rustic_03",
+   "name": "Iron bed, sage bedding",
+   "family": "bed_double_rustic",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The iron bed with sage bedding.",
+   "blend": "assets/blender/furniture/bed_double_rustic.blend",
+   "glb": "assets/models/furniture/bed_double_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/bed_double_rustic_03.glb",
+   "size_m": [
+    1.727,
+    2.16,
+    1.305
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2720,
+   "materials": [
+    "metal_black",
+    "brass",
+    "chalk_white",
+    "cream",
+    "rust",
     "sage"
    ],
    "collision": "box",
@@ -9617,6 +11422,107 @@
    }
   },
   {
+   "id": "bookshelf_boho_02",
+   "name": "Arched bookcase",
+   "family": "bookshelf_boho",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Arched teak bookcase with books, a basket and a plant.",
+   "blend": "assets/blender/furniture/bookshelf_boho.blend",
+   "glb": "assets/models/furniture/bookshelf_boho_02.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_boho_02.glb",
+   "size_m": [
+    0.9,
+    0.451,
+    1.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2544,
+   "materials": [
+    "teak",
+    "plum",
+    "mustard",
+    "emerald",
+    "terracotta",
+    "teal",
+    "wicker",
+    "soil",
+    "stem",
+    "leaf_light",
+    "leaf"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_boho_03",
+   "name": "Etagere, teak",
+   "family": "bookshelf_boho",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The \u00e9tag\u00e8re in teak.",
+   "blend": "assets/blender/furniture/bookshelf_boho.blend",
+   "glb": "assets/models/furniture/bookshelf_boho_03.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_boho_03.glb",
+   "size_m": [
+    0.908,
+    0.451,
+    1.871
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 6968,
+   "materials": [
+    "teak",
+    "wicker",
+    "plum",
+    "mustard",
+    "emerald",
+    "terracotta",
+    "soil",
+    "stem",
+    "leaf_light",
+    "leaf",
+    "teal",
+    "macrame"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bookshelf_classic_01",
    "name": "Library bookcase",
    "family": "bookshelf_classic",
@@ -9702,6 +11608,101 @@
     "leaf",
     "brass",
     "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_industrial_02",
+   "name": "X-braced shelf",
+   "family": "bookshelf_industrial",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black pipe shelf with reclaimed boards and X-bracing.",
+   "blend": "assets/blender/furniture/bookshelf_industrial.blend",
+   "glb": "assets/models/furniture/bookshelf_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_industrial_02.glb",
+   "size_m": [
+    1.15,
+    0.39,
+    1.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 788,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "cognac",
+    "charcoal",
+    "cream",
+    "rust",
+    "concrete",
+    "leaf",
+    "steel_raw"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_industrial_03",
+   "name": "X-braced shelf, raw steel",
+   "family": "bookshelf_industrial",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Raw steel shelf with light oak boards.",
+   "blend": "assets/blender/furniture/bookshelf_industrial.blend",
+   "glb": "assets/models/furniture/bookshelf_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_industrial_03.glb",
+   "size_m": [
+    1.15,
+    0.39,
+    1.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 788,
+   "materials": [
+    "steel_raw",
+    "oak",
+    "cognac",
+    "charcoal",
+    "cream",
+    "rust",
+    "concrete",
+    "leaf"
    ],
    "collision": "box",
    "issues": [],
@@ -10109,6 +12110,102 @@
    "triangles": 1156,
    "materials": [
     "knotty_pine",
+    "wood_mid",
+    "wicker",
+    "rust",
+    "cream",
+    "sage",
+    "navy",
+    "glass",
+    "metal_black",
+    "chalk_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_rustic_02",
+   "name": "Pine open shelves",
+   "family": "bookshelf_rustic",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pine shelves with baskets, plates and books.",
+   "blend": "assets/blender/furniture/bookshelf_rustic.blend",
+   "glb": "assets/models/furniture/bookshelf_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_rustic_02.glb",
+   "size_m": [
+    1.0,
+    0.38,
+    1.85
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1484,
+   "materials": [
+    "knotty_pine",
+    "wicker",
+    "chalk_white",
+    "sage",
+    "rust",
+    "navy",
+    "cream",
+    "glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_rustic_03",
+   "name": "Rustic bookshelf, dark",
+   "family": "bookshelf_rustic",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The bookshelf in dark wood.",
+   "blend": "assets/blender/furniture/bookshelf_rustic.blend",
+   "glb": "assets/models/furniture/bookshelf_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_rustic_03.glb",
+   "size_m": [
+    1.08,
+    0.404,
+    1.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1156,
+   "materials": [
+    "wood_dark",
     "wood_mid",
     "wicker",
     "rust",
@@ -10713,6 +12810,93 @@
    }
   },
   {
+   "id": "coffee_table_boho_02",
+   "name": "Inlay coffee table",
+   "family": "coffee_table_boho",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Low teak table with a diamond inlay top.",
+   "blend": "assets/blender/furniture/coffee_table_boho.blend",
+   "glb": "assets/models/furniture/coffee_table_boho_02.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_boho_02.glb",
+   "size_m": [
+    1.0,
+    1.0,
+    0.52
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 812,
+   "materials": [
+    "teak",
+    "macrame",
+    "terracotta",
+    "teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_boho_03",
+   "name": "Tray table, black",
+   "family": "coffee_table_boho",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The tray table with a black tray.",
+   "blend": "assets/blender/furniture/coffee_table_boho.blend",
+   "glb": "assets/models/furniture/coffee_table_boho_03.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_boho_03.glb",
+   "size_m": [
+    0.928,
+    0.928,
+    0.626
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1596,
+   "materials": [
+    "teak",
+    "metal_black",
+    "brass",
+    "teal",
+    "glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "coffee_table_classic_01",
    "name": "Mahogany coffee table",
    "family": "coffee_table_classic",
@@ -10791,6 +12975,93 @@
     "cognac",
     "warm_grey",
     "concrete"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_industrial_02",
+   "name": "Factory cart table",
+   "family": "coffee_table_industrial",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Reclaimed cart table with cast wheels.",
+   "blend": "assets/blender/furniture/coffee_table_industrial.blend",
+   "glb": "assets/models/furniture/coffee_table_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_industrial_02.glb",
+   "size_m": [
+    1.2,
+    0.74,
+    0.409
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 384,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_industrial_03",
+   "name": "Industrial table, concrete",
+   "family": "coffee_table_industrial",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The coffee table with a concrete top.",
+   "blend": "assets/blender/furniture/coffee_table_industrial.blend",
+   "glb": "assets/models/furniture/coffee_table_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_industrial_03.glb",
+   "size_m": [
+    1.2,
+    0.7,
+    0.375
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1338,
+   "materials": [
+    "metal_black",
+    "steel_raw",
+    "concrete",
+    "charcoal",
+    "cognac",
+    "warm_grey"
    ],
    "collision": "box",
    "issues": [],
@@ -11171,6 +13442,92 @@
    "triangles": 920,
    "materials": [
     "knotty_pine",
+    "wicker",
+    "metal_black",
+    "cream",
+    "fire_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_rustic_02",
+   "name": "Stump slab table",
+   "family": "coffee_table_rustic",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Live-edge pine slab on a stump.",
+   "blend": "assets/blender/furniture/coffee_table_rustic.blend",
+   "glb": "assets/models/furniture/coffee_table_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_rustic_02.glb",
+   "size_m": [
+    0.996,
+    0.767,
+    0.404
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 560,
+   "materials": [
+    "wood_dark",
+    "knotty_pine",
+    "wood_mid"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_rustic_03",
+   "name": "Rustic coffee table, dark",
+   "family": "coffee_table_rustic",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The coffee table in dark wood.",
+   "blend": "assets/blender/furniture/coffee_table_rustic.blend",
+   "glb": "assets/models/furniture/coffee_table_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_rustic_03.glb",
+   "size_m": [
+    1.3,
+    0.7,
+    0.71
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 920,
+   "materials": [
+    "wood_dark",
     "wicker",
     "metal_black",
     "cream",
@@ -11729,6 +14086,104 @@
    }
   },
   {
+   "id": "desk_boho_02",
+   "name": "Rattan drum desk",
+   "family": "desk_boho",
+   "group": "study",
+   "type": "desk",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teak top on rattan drum legs with a cactus.",
+   "blend": "assets/blender/furniture/desk_boho.blend",
+   "glb": "assets/models/furniture/desk_boho_02.glb",
+   "res_path": "res://assets/models/furniture/desk_boho_02.glb",
+   "size_m": [
+    1.3,
+    0.6,
+    1.46
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1832,
+   "materials": [
+    "rattan",
+    "wicker",
+    "teak",
+    "terracotta",
+    "soil",
+    "leaf",
+    "plum",
+    "teal",
+    "mustard"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_boho_03",
+   "name": "Boho desk, dark",
+   "family": "desk_boho",
+   "group": "study",
+   "type": "desk",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The boho desk in dark wood.",
+   "blend": "assets/blender/furniture/desk_boho.blend",
+   "glb": "assets/models/furniture/desk_boho_03.glb",
+   "res_path": "res://assets/models/furniture/desk_boho_03.glb",
+   "size_m": [
+    1.267,
+    0.679,
+    0.959
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3608,
+   "materials": [
+    "wood_dark",
+    "rattan",
+    "wicker",
+    "terracotta",
+    "soil",
+    "stem",
+    "leaf_light",
+    "leaf",
+    "plum",
+    "mustard",
+    "emerald"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_chair_01",
    "name": "Ochre task chair",
    "family": "desk_chair",
@@ -11937,6 +14392,91 @@
    }
   },
   {
+   "id": "desk_chair_boho_02",
+   "name": "Rattan bucket chair",
+   "family": "desk_chair_boho",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round rattan bucket chair with a plum seat.",
+   "blend": "assets/blender/furniture/desk_chair_boho.blend",
+   "glb": "assets/models/furniture/desk_chair_boho_02.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_boho_02.glb",
+   "size_m": [
+    0.638,
+    0.6,
+    0.839
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 762,
+   "materials": [
+    "teak",
+    "rattan",
+    "plum"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_boho_03",
+   "name": "Cane chair, terracotta",
+   "family": "desk_chair_boho",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The cane chair with a terracotta pad.",
+   "blend": "assets/blender/furniture/desk_chair_boho.blend",
+   "glb": "assets/models/furniture/desk_chair_boho_03.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_boho_03.glb",
+   "size_m": [
+    0.44,
+    0.478,
+    0.882
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 704,
+   "materials": [
+    "teak",
+    "terracotta",
+    "rattan",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_chair_classic_01",
    "name": "Captain's chair",
    "family": "desk_chair_classic",
@@ -12008,6 +14548,90 @@
     "metal_black",
     "steel_raw",
     "reclaimed"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_industrial_02",
+   "name": "Machinist chair",
+   "family": "desk_chair_industrial",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Adjustable machinist chair with wooden seat and back.",
+   "blend": "assets/blender/furniture/desk_chair_industrial.blend",
+   "glb": "assets/models/furniture/desk_chair_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_industrial_02.glb",
+   "size_m": [
+    0.512,
+    0.512,
+    0.882
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 688,
+   "materials": [
+    "metal_black",
+    "steel_raw",
+    "reclaimed"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_industrial_03",
+   "name": "Industrial stool, cognac",
+   "family": "desk_chair_industrial",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The stool with a cognac seat.",
+   "blend": "assets/blender/furniture/desk_chair_industrial.blend",
+   "glb": "assets/models/furniture/desk_chair_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_industrial_03.glb",
+   "size_m": [
+    0.42,
+    0.42,
+    0.888
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 744,
+   "materials": [
+    "metal_black",
+    "steel_raw",
+    "cognac"
    ],
    "collision": "box",
    "issues": [],
@@ -12397,6 +15021,86 @@
    }
   },
   {
+   "id": "desk_chair_rustic_02",
+   "name": "Windsor chair",
+   "family": "desk_chair_rustic",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pine Windsor chair with a spindle back.",
+   "blend": "assets/blender/furniture/desk_chair_rustic.blend",
+   "glb": "assets/models/furniture/desk_chair_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_rustic_02.glb",
+   "size_m": [
+    0.511,
+    0.48,
+    0.916
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 520,
+   "materials": [
+    "knotty_pine"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_rustic_03",
+   "name": "Windsor chair, white",
+   "family": "desk_chair_rustic",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White painted Windsor chair.",
+   "blend": "assets/blender/furniture/desk_chair_rustic.blend",
+   "glb": "assets/models/furniture/desk_chair_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_rustic_03.glb",
+   "size_m": [
+    0.511,
+    0.48,
+    0.916
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 520,
+   "materials": [
+    "chalk_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_chair_scandi_01",
    "name": "Scandi shell chair",
    "family": "desk_chair_scandi",
@@ -12636,6 +15340,97 @@
    "materials": [
     "metal_black",
     "reclaimed",
+    "steel_raw",
+    "charcoal",
+    "cognac",
+    "cream",
+    "brass",
+    "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_industrial_02",
+   "name": "Pipe shelf desk",
+   "family": "desk_industrial",
+   "group": "study",
+   "type": "desk",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Reclaimed desk with a pipe frame and a shelf above.",
+   "blend": "assets/blender/furniture/desk_industrial.blend",
+   "glb": "assets/models/furniture/desk_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/desk_industrial_02.glb",
+   "size_m": [
+    1.3,
+    0.61,
+    1.395
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 376,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "cognac",
+    "charcoal",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_industrial_03",
+   "name": "Industrial desk, light oak",
+   "family": "desk_industrial",
+   "group": "study",
+   "type": "desk",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The desk with a light oak top.",
+   "blend": "assets/blender/furniture/desk_industrial.blend",
+   "glb": "assets/models/furniture/desk_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/desk_industrial_03.glb",
+   "size_m": [
+    1.4,
+    0.646,
+    1.075
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1644,
+   "materials": [
+    "metal_black",
+    "oak",
     "steel_raw",
     "charcoal",
     "cognac",
@@ -13033,6 +15828,92 @@
     "rust",
     "cream",
     "navy",
+    "glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_rustic_02",
+   "name": "Farmhouse writing desk",
+   "family": "desk_rustic",
+   "group": "study",
+   "type": "desk",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White turned-leg desk with a pine top.",
+   "blend": "assets/blender/furniture/desk_rustic.blend",
+   "glb": "assets/models/furniture/desk_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/desk_rustic_02.glb",
+   "size_m": [
+    1.25,
+    0.65,
+    0.94
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1464,
+   "materials": [
+    "chalk_white",
+    "metal_black",
+    "knotty_pine",
+    "glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_rustic_03",
+   "name": "Farmhouse desk, sage",
+   "family": "desk_rustic",
+   "group": "study",
+   "type": "desk",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Sage writing desk with a pine top.",
+   "blend": "assets/blender/furniture/desk_rustic.blend",
+   "glb": "assets/models/furniture/desk_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/desk_rustic_03.glb",
+   "size_m": [
+    1.25,
+    0.65,
+    0.94
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1464,
+   "materials": [
+    "sage",
+    "metal_black",
+    "knotty_pine",
     "glass"
    ],
    "collision": "box",
@@ -13505,6 +16386,90 @@
    }
   },
   {
+   "id": "dining_chair_boho_02",
+   "name": "Woven seat chair",
+   "family": "dining_chair_boho",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teak chair with a woven seat and an emerald cushion.",
+   "blend": "assets/blender/furniture/dining_chair_boho.blend",
+   "glb": "assets/models/furniture/dining_chair_boho_02.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_boho_02.glb",
+   "size_m": [
+    0.46,
+    0.49,
+    0.86
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1164,
+   "materials": [
+    "teak",
+    "rattan",
+    "emerald"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_boho_03",
+   "name": "Loop chair, mustard",
+   "family": "dining_chair_boho",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The loop chair with a mustard cushion.",
+   "blend": "assets/blender/furniture/dining_chair_boho.blend",
+   "glb": "assets/models/furniture/dining_chair_boho_03.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_boho_03.glb",
+   "size_m": [
+    0.512,
+    0.472,
+    0.837
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 808,
+   "materials": [
+    "rattan",
+    "wicker",
+    "mustard"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_chair_classic_01",
    "name": "Queen Anne chair",
    "family": "dining_chair_classic",
@@ -13573,6 +16538,88 @@
    "triangles": 544,
    "materials": [
     "steel_raw",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_industrial_02",
+   "name": "Steel and plank chair",
+   "family": "dining_chair_industrial",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Steel chair with a reclaimed seat and back.",
+   "blend": "assets/blender/furniture/dining_chair_industrial.blend",
+   "glb": "assets/models/furniture/dining_chair_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_industrial_02.glb",
+   "size_m": [
+    0.44,
+    0.423,
+    0.86
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 96,
+   "materials": [
+    "metal_black",
+    "reclaimed"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_industrial_03",
+   "name": "Industrial chair, rust red",
+   "family": "dining_chair_industrial",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The metal chair in rust red.",
+   "blend": "assets/blender/furniture/dining_chair_industrial.blend",
+   "glb": "assets/models/furniture/dining_chair_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_industrial_03.glb",
+   "size_m": [
+    0.461,
+    0.502,
+    0.827
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 544,
+   "materials": [
+    "rust",
     "metal_black"
    ],
    "collision": "box",
@@ -13944,6 +16991,88 @@
    "triangles": 476,
    "materials": [
     "chalk_white",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_rustic_02",
+   "name": "Ladder-back chair",
+   "family": "dining_chair_rustic",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pine ladder-back chair with a rush seat.",
+   "blend": "assets/blender/furniture/dining_chair_rustic.blend",
+   "glb": "assets/models/furniture/dining_chair_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_rustic_02.glb",
+   "size_m": [
+    0.449,
+    0.446,
+    1.036
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 884,
+   "materials": [
+    "knotty_pine",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_rustic_03",
+   "name": "Rustic chair, sage",
+   "family": "dining_chair_rustic",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The painted chair in sage.",
+   "blend": "assets/blender/furniture/dining_chair_rustic.blend",
+   "glb": "assets/models/furniture/dining_chair_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_rustic_03.glb",
+   "size_m": [
+    0.448,
+    0.424,
+    1.014
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 476,
+   "materials": [
+    "sage",
     "wicker"
    ],
    "collision": "box",
@@ -14366,6 +17495,94 @@
    }
   },
   {
+   "id": "dining_table_boho_02",
+   "name": "Carved leg table",
+   "family": "dining_table_boho",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teak table on carved legs with a runner.",
+   "blend": "assets/blender/furniture/dining_table_boho.blend",
+   "glb": "assets/models/furniture/dining_table_boho_02.glb",
+   "res_path": "res://assets/models/furniture/dining_table_boho_02.glb",
+   "size_m": [
+    1.9,
+    0.9,
+    0.96
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 596,
+   "materials": [
+    "teak",
+    "macrame",
+    "emerald",
+    "mustard",
+    "plum"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_boho_03",
+   "name": "Pedestal table, dark",
+   "family": "dining_table_boho",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The pedestal table in dark wood.",
+   "blend": "assets/blender/furniture/dining_table_boho.blend",
+   "glb": "assets/models/furniture/dining_table_boho_03.glb",
+   "res_path": "res://assets/models/furniture/dining_table_boho_03.glb",
+   "size_m": [
+    1.2,
+    1.2,
+    0.97
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1368,
+   "materials": [
+    "wood_dark",
+    "macrame",
+    "terracotta",
+    "mustard",
+    "plum"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_table_classic_01",
    "name": "Mahogany dining table",
    "family": "dining_table_classic",
@@ -14436,6 +17653,88 @@
    "materials": [
     "metal_black",
     "reclaimed"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_industrial_02",
+   "name": "X-leg plank table",
+   "family": "dining_table_industrial",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Reclaimed plank table on black X legs.",
+   "blend": "assets/blender/furniture/dining_table_industrial.blend",
+   "glb": "assets/models/furniture/dining_table_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/dining_table_industrial_02.glb",
+   "size_m": [
+    2.0,
+    0.95,
+    0.786
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 640,
+   "materials": [
+    "metal_black",
+    "reclaimed"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_industrial_03",
+   "name": "Industrial dining table, light oak",
+   "family": "dining_table_industrial",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The dining table with a light oak top.",
+   "blend": "assets/blender/furniture/dining_table_industrial.blend",
+   "glb": "assets/models/furniture/dining_table_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/dining_table_industrial_03.glb",
+   "size_m": [
+    2.0,
+    0.946,
+    0.76
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 608,
+   "materials": [
+    "metal_black",
+    "oak"
    ],
    "collision": "box",
    "issues": [],
@@ -14807,6 +18106,89 @@
    "triangles": 1344,
    "materials": [
     "knotty_pine",
+    "wood_dark",
+    "linen",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_rustic_02",
+   "name": "Round pedestal table",
+   "family": "dining_table_rustic",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round pine table on a white turned pedestal.",
+   "blend": "assets/blender/furniture/dining_table_rustic.blend",
+   "glb": "assets/models/furniture/dining_table_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/dining_table_rustic_02.glb",
+   "size_m": [
+    1.2,
+    1.2,
+    0.75
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1084,
+   "materials": [
+    "chalk_white",
+    "knotty_pine"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_rustic_03",
+   "name": "Farmhouse table, dark",
+   "family": "dining_table_rustic",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The trestle table in dark wood.",
+   "blend": "assets/blender/furniture/dining_table_rustic.blend",
+   "glb": "assets/models/furniture/dining_table_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/dining_table_rustic_03.glb",
+   "size_m": [
+    2.0,
+    0.946,
+    0.844
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1344,
+   "materials": [
     "wood_dark",
     "linen",
     "wicker"
@@ -15200,6 +18582,98 @@
    }
   },
   {
+   "id": "dresser_boho_02",
+   "name": "Patchwork chest",
+   "family": "dresser_boho",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chest with jewel-coloured drawer fronts.",
+   "blend": "assets/blender/furniture/dresser_boho.blend",
+   "glb": "assets/models/furniture/dresser_boho_02.glb",
+   "res_path": "res://assets/models/furniture/dresser_boho_02.glb",
+   "size_m": [
+    1.0,
+    0.491,
+    0.95
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1420,
+   "materials": [
+    "teak",
+    "emerald",
+    "brass",
+    "mustard",
+    "plum",
+    "terracotta",
+    "teal",
+    "rust"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_boho_03",
+   "name": "Painted dresser, plum",
+   "family": "dresser_boho",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The painted dresser in plum.",
+   "blend": "assets/blender/furniture/dresser_boho.blend",
+   "glb": "assets/models/furniture/dresser_boho_03.glb",
+   "res_path": "res://assets/models/furniture/dresser_boho_03.glb",
+   "size_m": [
+    1.02,
+    0.513,
+    1.32
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3504,
+   "materials": [
+    "teak",
+    "plum",
+    "brass",
+    "mustard",
+    "terracotta",
+    "leaf"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dresser_classic_01",
    "name": "Chest with swing mirror",
    "family": "dresser_classic",
@@ -15272,6 +18746,90 @@
     "metal_black",
     "reclaimed",
     "steel_raw",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_industrial_02",
+   "name": "Plan chest dresser",
+   "family": "dresser_industrial",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Steel plan chest with eight drawers.",
+   "blend": "assets/blender/furniture/dresser_industrial.blend",
+   "glb": "assets/models/furniture/dresser_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/dresser_industrial_02.glb",
+   "size_m": [
+    1.12,
+    0.554,
+    0.85
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1540,
+   "materials": [
+    "metal_black",
+    "steel_raw",
+    "reclaimed"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_industrial_03",
+   "name": "Industrial dresser, light oak",
+   "family": "dresser_industrial",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The dresser in light oak and raw steel.",
+   "blend": "assets/blender/furniture/dresser_industrial.blend",
+   "glb": "assets/models/furniture/dresser_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/dresser_industrial_03.glb",
+   "size_m": [
+    1.2,
+    0.48,
+    1.0
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2796,
+   "materials": [
+    "steel_raw",
+    "oak",
     "cream"
    ],
    "collision": "box",
@@ -15655,6 +19213,92 @@
    "materials": [
     "knotty_pine",
     "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_rustic_02",
+   "name": "White cup-pull chest",
+   "family": "dresser_rustic",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk-white chest with a pine top.",
+   "blend": "assets/blender/furniture/dresser_rustic.blend",
+   "glb": "assets/models/furniture/dresser_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/dresser_rustic_02.glb",
+   "size_m": [
+    1.024,
+    0.536,
+    1.32
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2028,
+   "materials": [
+    "chalk_white",
+    "knotty_pine",
+    "metal_black",
+    "leaf_light"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_rustic_03",
+   "name": "Cup-pull chest, navy",
+   "family": "dresser_rustic",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Navy chest with a pine top.",
+   "blend": "assets/blender/furniture/dresser_rustic.blend",
+   "glb": "assets/models/furniture/dresser_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/dresser_rustic_03.glb",
+   "size_m": [
+    1.024,
+    0.536,
+    1.32
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2028,
+   "materials": [
+    "navy",
+    "knotty_pine",
+    "metal_black",
+    "leaf_light"
    ],
    "collision": "box",
    "issues": [],
@@ -16170,6 +19814,92 @@
    }
   },
   {
+   "id": "nightstand_boho_02",
+   "name": "Octagon side table",
+   "family": "nightstand_boho",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Carved octagonal table with a brass tray.",
+   "blend": "assets/blender/furniture/nightstand_boho.blend",
+   "glb": "assets/models/furniture/nightstand_boho_02.glb",
+   "res_path": "res://assets/models/furniture/nightstand_boho_02.glb",
+   "size_m": [
+    0.46,
+    0.46,
+    0.65
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 516,
+   "materials": [
+    "teak",
+    "macrame",
+    "brass",
+    "glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_boho_03",
+   "name": "Drum bedside, black lantern",
+   "family": "nightstand_boho",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The drum bedside with a black lantern.",
+   "blend": "assets/blender/furniture/nightstand_boho.blend",
+   "glb": "assets/models/furniture/nightstand_boho_03.glb",
+   "res_path": "res://assets/models/furniture/nightstand_boho_03.glb",
+   "size_m": [
+    0.5,
+    0.5,
+    0.75
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2000,
+   "materials": [
+    "rattan",
+    "wicker",
+    "lamp_glow",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "nightstand_classic_01",
    "name": "Mahogany bedside",
    "family": "nightstand_classic",
@@ -16247,6 +19977,94 @@
     "metal_black",
     "brass",
     "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_industrial_02",
+   "name": "Locker bedside",
+   "family": "nightstand_industrial",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Navy metal locker bedside with a wood top.",
+   "blend": "assets/blender/furniture/nightstand_industrial.blend",
+   "glb": "assets/models/furniture/nightstand_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/nightstand_industrial_02.glb",
+   "size_m": [
+    0.44,
+    0.41,
+    0.605
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 204,
+   "materials": [
+    "navy",
+    "metal_black",
+    "charcoal",
+    "steel_raw",
+    "reclaimed"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_industrial_03",
+   "name": "Locker bedside, red",
+   "family": "nightstand_industrial",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Red metal locker bedside.",
+   "blend": "assets/blender/furniture/nightstand_industrial.blend",
+   "glb": "assets/models/furniture/nightstand_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/nightstand_industrial_03.glb",
+   "size_m": [
+    0.44,
+    0.41,
+    0.605
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 204,
+   "materials": [
+    "rust",
+    "metal_black",
+    "charcoal",
+    "steel_raw",
+    "reclaimed"
    ],
    "collision": "box",
    "issues": [],
@@ -16633,6 +20451,92 @@
    "triangles": 1040,
    "materials": [
     "knotty_pine",
+    "metal_black",
+    "wicker",
+    "glass",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_rustic_02",
+   "name": "Basket bedside",
+   "family": "nightstand_rustic",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pine bedside with a drawer and a basket.",
+   "blend": "assets/blender/furniture/nightstand_rustic.blend",
+   "glb": "assets/models/furniture/nightstand_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/nightstand_rustic_02.glb",
+   "size_m": [
+    0.48,
+    0.4,
+    0.63
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 612,
+   "materials": [
+    "knotty_pine",
+    "metal_black",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_rustic_03",
+   "name": "Rustic bedside, white",
+   "family": "nightstand_rustic",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The bedside painted white.",
+   "blend": "assets/blender/furniture/nightstand_rustic.blend",
+   "glb": "assets/models/furniture/nightstand_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/nightstand_rustic_03.glb",
+   "size_m": [
+    0.54,
+    0.44,
+    0.775
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1040,
+   "materials": [
+    "chalk_white",
     "metal_black",
     "wicker",
     "glass",
@@ -17309,6 +21213,88 @@
    }
   },
   {
+   "id": "side_table_boho_02",
+   "name": "Leather pouf",
+   "family": "side_table_boho",
+   "group": "living",
+   "type": "side_table",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Terracotta stitched pouf.",
+   "blend": "assets/blender/furniture/side_table_boho.blend",
+   "glb": "assets/models/furniture/side_table_boho_02.glb",
+   "res_path": "res://assets/models/furniture/side_table_boho_02.glb",
+   "size_m": [
+    0.551,
+    0.55,
+    0.366
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 468,
+   "materials": [
+    "terracotta",
+    "macrame"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "side_table_boho_03",
+   "name": "Pouf, plum",
+   "family": "side_table_boho",
+   "group": "living",
+   "type": "side_table",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Plum stitched pouf.",
+   "blend": "assets/blender/furniture/side_table_boho.blend",
+   "glb": "assets/models/furniture/side_table_boho_03.glb",
+   "res_path": "res://assets/models/furniture/side_table_boho_03.glb",
+   "size_m": [
+    0.551,
+    0.55,
+    0.366
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 468,
+   "materials": [
+    "plum",
+    "macrame"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "side_table_classic_01",
    "name": "Tripod wine table",
    "family": "side_table_classic",
@@ -17380,6 +21366,90 @@
     "steel_raw",
     "reclaimed",
     "glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "side_table_industrial_02",
+   "name": "Barrel side table",
+   "family": "side_table_industrial",
+   "group": "living",
+   "type": "side_table",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rusty steel drum with a reclaimed top.",
+   "blend": "assets/blender/furniture/side_table_industrial.blend",
+   "glb": "assets/models/furniture/side_table_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/side_table_industrial_02.glb",
+   "size_m": [
+    0.52,
+    0.52,
+    0.54
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 568,
+   "materials": [
+    "rust",
+    "metal_black",
+    "reclaimed"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "side_table_industrial_03",
+   "name": "Barrel side table, blue",
+   "family": "side_table_industrial",
+   "group": "living",
+   "type": "side_table",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Blue steel drum with a reclaimed top.",
+   "blend": "assets/blender/furniture/side_table_industrial.blend",
+   "glb": "assets/models/furniture/side_table_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/side_table_industrial_03.glb",
+   "size_m": [
+    0.52,
+    0.52,
+    0.54
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 568,
+   "materials": [
+    "navy",
+    "metal_black",
+    "reclaimed"
    ],
    "collision": "box",
    "issues": [],
@@ -17771,6 +21841,88 @@
    }
   },
   {
+   "id": "side_table_rustic_02",
+   "name": "Painted stool table",
+   "family": "side_table_rustic",
+   "group": "living",
+   "type": "side_table",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk-white stool table with a pine shelf.",
+   "blend": "assets/blender/furniture/side_table_rustic.blend",
+   "glb": "assets/models/furniture/side_table_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/side_table_rustic_02.glb",
+   "size_m": [
+    0.42,
+    0.42,
+    0.591
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 264,
+   "materials": [
+    "chalk_white",
+    "knotty_pine"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "side_table_rustic_03",
+   "name": "Painted stool table, sage",
+   "family": "side_table_rustic",
+   "group": "living",
+   "type": "side_table",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Sage stool table with a pine shelf.",
+   "blend": "assets/blender/furniture/side_table_rustic.blend",
+   "glb": "assets/models/furniture/side_table_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/side_table_rustic_03.glb",
+   "size_m": [
+    0.42,
+    0.42,
+    0.591
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 264,
+   "materials": [
+    "sage",
+    "knotty_pine"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "side_table_scandi_01",
    "name": "Scandi stool table",
    "family": "side_table_scandi",
@@ -18105,6 +22257,96 @@
    }
   },
   {
+   "id": "sideboard_boho_02",
+   "name": "Inlay sideboard",
+   "family": "sideboard_boho",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teak sideboard with diamond inlay doors.",
+   "blend": "assets/blender/furniture/sideboard_boho.blend",
+   "glb": "assets/models/furniture/sideboard_boho_02.glb",
+   "res_path": "res://assets/models/furniture/sideboard_boho_02.glb",
+   "size_m": [
+    1.62,
+    0.513,
+    0.85
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2060,
+   "materials": [
+    "teak",
+    "brass",
+    "macrame"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_boho_03",
+   "name": "Mosaic sideboard, plum",
+   "family": "sideboard_boho",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The mosaic sideboard on plum.",
+   "blend": "assets/blender/furniture/sideboard_boho.blend",
+   "glb": "assets/models/furniture/sideboard_boho_03.glb",
+   "res_path": "res://assets/models/furniture/sideboard_boho_03.glb",
+   "size_m": [
+    1.5,
+    0.5,
+    1.472
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2544,
+   "materials": [
+    "teak",
+    "plum",
+    "mustard",
+    "terracotta",
+    "cream",
+    "emerald",
+    "brass",
+    "stem",
+    "macrame"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "sideboard_classic_01",
    "name": "Mahogany sideboard",
    "family": "sideboard_classic",
@@ -18180,6 +22422,91 @@
     "metal_black",
     "reclaimed",
     "concrete"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_industrial_02",
+   "name": "Mesh door sideboard",
+   "family": "sideboard_industrial",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Steel sideboard with sliding mesh doors.",
+   "blend": "assets/blender/furniture/sideboard_industrial.blend",
+   "glb": "assets/models/furniture/sideboard_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/sideboard_industrial_02.glb",
+   "size_m": [
+    1.618,
+    0.494,
+    1.05
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 604,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "steel_raw",
+    "concrete"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_industrial_03",
+   "name": "Industrial sideboard, steel",
+   "family": "sideboard_industrial",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The sideboard with steel panels.",
+   "blend": "assets/blender/furniture/sideboard_industrial.blend",
+   "glb": "assets/models/furniture/sideboard_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/sideboard_industrial_03.glb",
+   "size_m": [
+    1.7,
+    0.537,
+    1.05
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 804,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "steel_raw"
    ],
    "collision": "box",
    "issues": [],
@@ -18569,6 +22896,94 @@
     "ceramic_white",
     "cream",
     "sage",
+    "leaf_light",
+    "flower_cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_rustic_02",
+   "name": "Chicken-wire hutch",
+   "family": "sideboard_rustic",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pine hutch with chicken-wire doors.",
+   "blend": "assets/blender/furniture/sideboard_rustic.blend",
+   "glb": "assets/models/furniture/sideboard_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/sideboard_rustic_02.glb",
+   "size_m": [
+    1.524,
+    0.535,
+    0.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2520,
+   "materials": [
+    "wood_dark",
+    "knotty_pine",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_rustic_03",
+   "name": "Rustic sideboard, sage",
+   "family": "sideboard_rustic",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The sideboard painted sage.",
+   "blend": "assets/blender/furniture/sideboard_rustic.blend",
+   "glb": "assets/models/furniture/sideboard_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/sideboard_rustic_03.glb",
+   "size_m": [
+    1.65,
+    0.528,
+    1.15
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3100,
+   "materials": [
+    "sage",
+    "knotty_pine",
+    "metal_black",
+    "ceramic_white",
+    "cream",
     "leaf_light",
     "flower_cream"
    ],
@@ -19053,6 +23468,98 @@
    }
   },
   {
+   "id": "sofa_boho_02",
+   "name": "Floor lounge",
+   "family": "sofa_boho",
+   "group": "living",
+   "type": "sofa",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Floor mattress lounge with a bolster and jewel cushions.",
+   "blend": "assets/blender/furniture/sofa_boho.blend",
+   "glb": "assets/models/furniture/sofa_boho_02.glb",
+   "res_path": "res://assets/models/furniture/sofa_boho_02.glb",
+   "size_m": [
+    2.2,
+    1.0,
+    0.603
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1328,
+   "materials": [
+    "rust",
+    "mustard",
+    "plum",
+    "emerald",
+    "terracotta",
+    "teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_boho_03",
+   "name": "Boho sofa, emerald",
+   "family": "sofa_boho",
+   "group": "living",
+   "type": "sofa",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The velvet sofa in emerald.",
+   "blend": "assets/blender/furniture/sofa_boho.blend",
+   "glb": "assets/models/furniture/sofa_boho_03.glb",
+   "res_path": "res://assets/models/furniture/sofa_boho_03.glb",
+   "size_m": [
+    2.2,
+    0.95,
+    0.826
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2852,
+   "materials": [
+    "teak",
+    "emerald",
+    "plum",
+    "macrame",
+    "teal",
+    "rust",
+    "terracotta",
+    "mustard"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "sofa_classic_01",
    "name": "Chesterfield sofa",
    "family": "sofa_classic",
@@ -19126,6 +23633,90 @@
     "cognac",
     "warm_grey",
     "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_industrial_02",
+   "name": "Sled base sofa",
+   "family": "sofa_industrial",
+   "group": "living",
+   "type": "sofa",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Grey canvas sofa on a black steel sled with a cognac cushion.",
+   "blend": "assets/blender/furniture/sofa_industrial.blend",
+   "glb": "assets/models/furniture/sofa_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/sofa_industrial_02.glb",
+   "size_m": [
+    2.1,
+    0.91,
+    0.894
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2108,
+   "materials": [
+    "metal_black",
+    "warm_grey",
+    "cognac"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_industrial_03",
+   "name": "Industrial sofa, inverted",
+   "family": "sofa_industrial",
+   "group": "living",
+   "type": "sofa",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The sofa with a cognac body and charcoal cushions.",
+   "blend": "assets/blender/furniture/sofa_industrial.blend",
+   "glb": "assets/models/furniture/sofa_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/sofa_industrial_03.glb",
+   "size_m": [
+    2.1,
+    0.93,
+    0.896
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3496,
+   "materials": [
+    "metal_black",
+    "charcoal",
+    "cognac"
    ],
    "collision": "box",
    "issues": [],
@@ -19511,6 +24102,92 @@
     "rust",
     "cream",
     "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_rustic_02",
+   "name": "Slipcover sofa",
+   "family": "sofa_rustic",
+   "group": "living",
+   "type": "sofa",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Linen slipcover sofa with roll arms and plaid pillows.",
+   "blend": "assets/blender/furniture/sofa_rustic.blend",
+   "glb": "assets/models/furniture/sofa_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/sofa_rustic_02.glb",
+   "size_m": [
+    2.136,
+    0.96,
+    0.836
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2392,
+   "materials": [
+    "linen",
+    "rust",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_rustic_03",
+   "name": "Rustic sofa, navy",
+   "family": "sofa_rustic",
+   "group": "living",
+   "type": "sofa",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The rustic sofa with navy accents.",
+   "blend": "assets/blender/furniture/sofa_rustic.blend",
+   "glb": "assets/models/furniture/sofa_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/sofa_rustic_03.glb",
+   "size_m": [
+    2.186,
+    0.96,
+    0.916
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3268,
+   "materials": [
+    "knotty_pine",
+    "chalk_white",
+    "navy",
+    "cream",
+    "rust"
    ],
    "collision": "box",
    "issues": [],
@@ -20036,6 +24713,92 @@
    }
   },
   {
+   "id": "tv_unit_boho_02",
+   "name": "Arched teal cabinet",
+   "family": "tv_unit_boho",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teal cabinet with mustard arch doors.",
+   "blend": "assets/blender/furniture/tv_unit_boho.blend",
+   "glb": "assets/models/furniture/tv_unit_boho_02.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_boho_02.glb",
+   "size_m": [
+    1.53,
+    0.5,
+    0.69
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1184,
+   "materials": [
+    "teak",
+    "teal",
+    "mustard",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_boho_03",
+   "name": "Arched cabinet, plum",
+   "family": "tv_unit_boho",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Plum cabinet with terracotta arches.",
+   "blend": "assets/blender/furniture/tv_unit_boho.blend",
+   "glb": "assets/models/furniture/tv_unit_boho_03.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_boho_03.glb",
+   "size_m": [
+    1.53,
+    0.5,
+    0.69
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1184,
+   "materials": [
+    "teak",
+    "plum",
+    "terracotta",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "tv_unit_classic_01",
    "name": "Panelled low cabinet",
    "family": "tv_unit_classic",
@@ -20107,6 +24870,94 @@
    "materials": [
     "metal_black",
     "reclaimed",
+    "charcoal",
+    "cognac",
+    "warm_grey",
+    "concrete"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_industrial_02",
+   "name": "Hairpin crate console",
+   "family": "tv_unit_industrial",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Reclaimed console with hairpin legs and crates.",
+   "blend": "assets/blender/furniture/tv_unit_industrial.blend",
+   "glb": "assets/models/furniture/tv_unit_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_industrial_02.glb",
+   "size_m": [
+    1.7,
+    0.45,
+    0.618
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 536,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "wood_mid",
+    "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_industrial_03",
+   "name": "Industrial TV unit, light oak",
+   "family": "tv_unit_industrial",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The TV unit in light oak.",
+   "blend": "assets/blender/furniture/tv_unit_industrial.blend",
+   "glb": "assets/models/furniture/tv_unit_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_industrial_03.glb",
+   "size_m": [
+    1.8,
+    0.465,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1168,
+   "materials": [
+    "metal_black",
+    "oak",
     "charcoal",
     "cognac",
     "warm_grey",
@@ -20500,6 +25351,92 @@
     "metal_black",
     "wood_dark",
     "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_rustic_02",
+   "name": "Barn door console",
+   "family": "tv_unit_rustic",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pine console with white barn doors on a rail.",
+   "blend": "assets/blender/furniture/tv_unit_rustic.blend",
+   "glb": "assets/models/furniture/tv_unit_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_rustic_02.glb",
+   "size_m": [
+    1.6,
+    0.488,
+    0.7
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 212,
+   "materials": [
+    "knotty_pine",
+    "wood_dark",
+    "chalk_white",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_rustic_03",
+   "name": "Barn door console, navy",
+   "family": "tv_unit_rustic",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pine console with navy barn doors.",
+   "blend": "assets/blender/furniture/tv_unit_rustic.blend",
+   "glb": "assets/models/furniture/tv_unit_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_rustic_03.glb",
+   "size_m": [
+    1.6,
+    0.488,
+    0.7
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 212,
+   "materials": [
+    "knotty_pine",
+    "wood_dark",
+    "navy",
+    "metal_black"
    ],
    "collision": "box",
    "issues": [],
@@ -21075,6 +26012,92 @@
    }
   },
   {
+   "id": "wardrobe_boho_02",
+   "name": "Mustard arch armoire",
+   "family": "wardrobe_boho",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Mustard armoire with teal arch panels.",
+   "blend": "assets/blender/furniture/wardrobe_boho.blend",
+   "glb": "assets/models/furniture/wardrobe_boho_02.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_boho_02.glb",
+   "size_m": [
+    1.25,
+    0.644,
+    2.045
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1064,
+   "materials": [
+    "teak",
+    "mustard",
+    "teal",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_boho_03",
+   "name": "Arch armoire, teal",
+   "family": "wardrobe_boho",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teal armoire with mustard arches.",
+   "blend": "assets/blender/furniture/wardrobe_boho.blend",
+   "glb": "assets/models/furniture/wardrobe_boho_03.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_boho_03.glb",
+   "size_m": [
+    1.25,
+    0.644,
+    2.045
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1064,
+   "materials": [
+    "teak",
+    "teal",
+    "mustard",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "wardrobe_classic_01",
    "name": "Mahogany armoire",
    "family": "wardrobe_classic",
@@ -21144,6 +26167,96 @@
    "materials": [
     "metal_black",
     "steel_raw",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_industrial_02",
+   "name": "Open clothes rail",
+   "family": "wardrobe_industrial",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pipe clothes rail with a reclaimed base and crates.",
+   "blend": "assets/blender/furniture/wardrobe_industrial.blend",
+   "glb": "assets/models/furniture/wardrobe_industrial_02.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_industrial_02.glb",
+   "size_m": [
+    1.258,
+    0.5,
+    1.815
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1356,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "charcoal",
+    "cream",
+    "navy",
+    "rust",
+    "warm_grey",
+    "cognac",
+    "wood_mid"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_industrial_03",
+   "name": "Locker wardrobe, navy",
+   "family": "wardrobe_industrial",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The locker wardrobe in navy.",
+   "blend": "assets/blender/furniture/wardrobe_industrial.blend",
+   "glb": "assets/models/furniture/wardrobe_industrial_03.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_industrial_03.glb",
+   "size_m": [
+    1.1,
+    0.53,
+    1.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1164,
+   "materials": [
+    "metal_black",
+    "navy",
     "brass"
    ],
    "collision": "box",
@@ -21523,6 +26636,89 @@
    "triangles": 1016,
    "materials": [
     "chalk_white",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_rustic_02",
+   "name": "Batten armoire",
+   "family": "wardrobe_rustic",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pine armoire with board-and-batten doors.",
+   "blend": "assets/blender/furniture/wardrobe_rustic.blend",
+   "glb": "assets/models/furniture/wardrobe_rustic_02.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_rustic_02.glb",
+   "size_m": [
+    1.26,
+    0.651,
+    2.01
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 372,
+   "materials": [
+    "knotty_pine",
+    "wood_dark",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_rustic_03",
+   "name": "Rustic wardrobe, sage",
+   "family": "wardrobe_rustic",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The wardrobe painted sage.",
+   "blend": "assets/blender/furniture/wardrobe_rustic.blend",
+   "glb": "assets/models/furniture/wardrobe_rustic_03.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_rustic_03.glb",
+   "size_m": [
+    1.3,
+    0.667,
+    2.05
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1016,
+   "materials": [
+    "sage",
     "metal_black"
    ],
    "collision": "box",
@@ -24429,6 +29625,97 @@
    }
   },
   {
+   "id": "plant_boho_02",
+   "name": "Macrame hanger",
+   "family": "plant_boho",
+   "group": "plants",
+   "type": "plant",
+   "style": "bohemian",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Hanging macram\u00e9 planter with a trailing pothos.",
+   "blend": "assets/blender/plants/plant_boho.blend",
+   "glb": "assets/models/plants/plant_boho_02.glb",
+   "res_path": "res://assets/models/plants/plant_boho_02.glb",
+   "size_m": [
+    0.562,
+    0.568,
+    1.43
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3236,
+   "materials": [
+    "macrame",
+    "wood_mid",
+    "terracotta",
+    "soil",
+    "stem",
+    "leaf_light",
+    "leaf"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_boho_03",
+   "name": "Palm, plum wrap",
+   "family": "plant_boho",
+   "group": "plants",
+   "type": "plant",
+   "style": "bohemian",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The palm with a plum wrap.",
+   "blend": "assets/blender/plants/plant_boho.blend",
+   "glb": "assets/models/plants/plant_boho_03.glb",
+   "res_path": "res://assets/models/plants/plant_boho_03.glb",
+   "size_m": [
+    0.836,
+    0.848,
+    1.643
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3988,
+   "materials": [
+    "terracotta",
+    "soil",
+    "stem",
+    "leaf",
+    "leaf_dark",
+    "plum"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "plant_classic_01",
    "name": "Palm on a stand",
    "family": "plant_classic",
@@ -24502,6 +29789,94 @@
    "triangles": 800,
    "materials": [
     "concrete",
+    "soil",
+    "stem",
+    "leaf",
+    "leaf_dark"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_industrial_02",
+   "name": "Monstera in bucket",
+   "family": "plant_industrial",
+   "group": "plants",
+   "type": "plant",
+   "style": "industrial",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Monstera in a galvanised bucket.",
+   "blend": "assets/blender/plants/plant_industrial.blend",
+   "glb": "assets/models/plants/plant_industrial_02.glb",
+   "res_path": "res://assets/models/plants/plant_industrial_02.glb",
+   "size_m": [
+    0.92,
+    0.94,
+    1.128
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 824,
+   "materials": [
+    "steel_raw",
+    "soil",
+    "stem",
+    "leaf_dark",
+    "leaf"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_industrial_03",
+   "name": "Industrial plant, black pot",
+   "family": "plant_industrial",
+   "group": "plants",
+   "type": "plant",
+   "style": "industrial",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The plant in a black pot.",
+   "blend": "assets/blender/plants/plant_industrial.blend",
+   "glb": "assets/models/plants/plant_industrial_03.glb",
+   "res_path": "res://assets/models/plants/plant_industrial_03.glb",
+   "size_m": [
+    0.418,
+    0.451,
+    1.637
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 800,
+   "materials": [
+    "metal_black",
     "soil",
     "stem",
     "leaf",
@@ -24903,6 +30278,92 @@
     "wood_dark",
     "leaf_light",
     "sage"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_rustic_02",
+   "name": "Lavender crate",
+   "family": "plant_rustic",
+   "group": "plants",
+   "type": "plant",
+   "style": "rustic",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Lavender in a wooden crate.",
+   "blend": "assets/blender/plants/plant_rustic.blend",
+   "glb": "assets/models/plants/plant_rustic_02.glb",
+   "res_path": "res://assets/models/plants/plant_rustic_02.glb",
+   "size_m": [
+    0.42,
+    0.28,
+    0.582
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1108,
+   "materials": [
+    "wood_mid",
+    "soil",
+    "stem",
+    "flower_lilac"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_rustic_03",
+   "name": "White heather crate",
+   "family": "plant_rustic",
+   "group": "plants",
+   "type": "plant",
+   "style": "rustic",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White flowering plant in a crate.",
+   "blend": "assets/blender/plants/plant_rustic.blend",
+   "glb": "assets/models/plants/plant_rustic_03.glb",
+   "res_path": "res://assets/models/plants/plant_rustic_03.glb",
+   "size_m": [
+    0.42,
+    0.28,
+    0.582
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1108,
+   "materials": [
+    "wood_mid",
+    "soil",
+    "stem",
+    "flower_cream"
    ],
    "collision": "cylinder",
    "issues": [],
@@ -25473,7 +30934,7 @@
    }
   }
  ],
- "generated": "2026-12-05 11:15",
+ "generated": "2026-12-05 11:38",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",
