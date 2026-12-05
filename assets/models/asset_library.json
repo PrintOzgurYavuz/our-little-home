@@ -120,6 +120,46 @@
    }
   },
   {
+   "id": "refrigerator_04",
+   "name": "Oak-panel integrated fridge",
+   "family": "refrigerator",
+   "category": "appliances",
+   "room": "kitchen",
+   "replaces": "fridge",
+   "priority": 1,
+   "description": "Fridge hidden behind oak cabinet doors with leather pulls and a top cupboard, front plane at y = -0.325.",
+   "blend": "assets/blender/appliances/refrigerator.blend",
+   "glb": "assets/models/appliances/refrigerator_04.glb",
+   "res_path": "res://assets/models/appliances/refrigerator_04.glb",
+   "size_m": [
+    1.26,
+    0.665,
+    2.05
+   ],
+   "target_m": [
+    1.26,
+    0.65,
+    2.05
+   ],
+   "triangles": 1008,
+   "materials": [
+    "white_paint",
+    "charcoal",
+    "oak",
+    "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "The live fridge carries PhotoPlacementSurface magnet doors (villa.fridge.door.left/right). A swap must keep those surfaces; the doors here sit at the same front plane (y = -0.325).",
+   "anchors": {},
+   "preview": "docs/asset_previews/refrigerator.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "television_01",
    "name": "Slim wall TV",
    "family": "television",
@@ -232,6 +272,45 @@
    "front": "+Z (Godot) / -Y (Blender)",
    "origin": "bottom centre",
    "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/television.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "television_04",
+   "name": "Walnut retro TV",
+   "family": "television",
+   "category": "appliances",
+   "room": "living",
+   "replaces": "A01_living_tv (villa_artworks 'tv' frame)",
+   "priority": 1,
+   "description": "Flat screen in a rounded walnut case on four tapered legs with brass details.",
+   "blend": "assets/blender/appliances/television.blend",
+   "glb": "assets/models/appliances/television_04.glb",
+   "res_path": "res://assets/models/appliances/television_04.glb",
+   "size_m": [
+    1.45,
+    0.272,
+    1.323
+   ],
+   "target_m": [
+    1.47,
+    null,
+    null
+   ],
+   "triangles": 396,
+   "materials": [
+    "wood_walnut",
+    "screen",
+    "brass"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Floor-standing: 1.35 m tall with its legs; for the wall frame use the other three.",
    "anchors": {},
    "preview": "docs/asset_previews/television.jpg",
    "validation": {
@@ -511,6 +590,380 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/laundry_basket.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pet_bed_01",
+   "name": "Plush donut bed",
+   "family": "pet_bed",
+   "category": "decor",
+   "room": "living, bedrooms",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Round pink plush bed with a raised rim, cream centre and a toy bone.",
+   "blend": "assets/blender/decor/pet_bed.blend",
+   "glb": "assets/models/decor/pet_bed_01.glb",
+   "res_path": "res://assets/models/decor/pet_bed_01.glb",
+   "size_m": [
+    0.8,
+    0.704,
+    0.205
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1664,
+   "materials": [
+    "pink_light",
+    "cream",
+    "white_paint"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/pet_bed.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pet_bed_02",
+   "name": "Oak frame pet bed",
+   "family": "pet_bed",
+   "category": "decor",
+   "room": "living, bedrooms",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Little oak bed on legs with a navy cushion, an ochre pillow and a cut-out handle.",
+   "blend": "assets/blender/decor/pet_bed.blend",
+   "glb": "assets/models/decor/pet_bed_02.glb",
+   "res_path": "res://assets/models/decor/pet_bed_02.glb",
+   "size_m": [
+    0.8,
+    0.602,
+    0.31
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1136,
+   "materials": [
+    "oak",
+    "wood_dark",
+    "navy",
+    "ochre"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/pet_bed.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "photo_frame_01",
+   "name": "Oak easel frame",
+   "family": "photo_frame",
+   "category": "decor",
+   "room": "shelves, nightstands, desks",
+   "replaces": "(table photo frames, model only)",
+   "priority": 2,
+   "description": "Oak frame with a cream mat and an easel stand at the back.",
+   "blend": "assets/blender/decor/photo_frame.blend",
+   "glb": "assets/models/decor/photo_frame_01.glb",
+   "res_path": "res://assets/models/decor/photo_frame_01.glb",
+   "size_m": [
+    0.18,
+    0.117,
+    0.237
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 216,
+   "materials": [
+    "oak",
+    "cream",
+    "pink_light",
+    "sage",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "The picture is a painted placeholder; the real photo would be a separate textured quad.",
+   "anchors": {},
+   "preview": "docs/asset_previews/photo_frame.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "photo_frame_02",
+   "name": "Ornate brass oval",
+   "family": "photo_frame",
+   "category": "decor",
+   "room": "shelves, nightstands, desks",
+   "replaces": "(table photo frames, model only)",
+   "priority": 2,
+   "description": "Beaded brass oval frame on a little round foot.",
+   "blend": "assets/blender/decor/photo_frame.blend",
+   "glb": "assets/models/decor/photo_frame_02.glb",
+   "res_path": "res://assets/models/decor/photo_frame_02.glb",
+   "size_m": [
+    0.201,
+    0.12,
+    0.273
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1340,
+   "materials": [
+    "brass",
+    "pink_light",
+    "rose",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "The picture is a painted placeholder; the real photo would be a separate textured quad.",
+   "anchors": {},
+   "preview": "docs/asset_previews/photo_frame.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "photo_frame_03",
+   "name": "Hinged double frame",
+   "family": "photo_frame",
+   "category": "decor",
+   "room": "shelves, nightstands, desks",
+   "replaces": "(table photo frames, model only)",
+   "priority": 2,
+   "description": "Two white frames joined by a brass hinge, folded like an open book.",
+   "blend": "assets/blender/decor/photo_frame.blend",
+   "glb": "assets/models/decor/photo_frame_03.glb",
+   "res_path": "res://assets/models/decor/photo_frame_03.glb",
+   "size_m": [
+    0.248,
+    0.058,
+    0.18
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 268,
+   "materials": [
+    "white_paint",
+    "pink_light",
+    "sage",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "The picture is a painted placeholder; the real photo would be a separate textured quad.",
+   "anchors": {},
+   "preview": "docs/asset_previews/photo_frame.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "photo_frame_04",
+   "name": "Instant photo clip",
+   "family": "photo_frame",
+   "category": "decor",
+   "room": "shelves, nightstands, desks",
+   "replaces": "(table photo frames, model only)",
+   "priority": 2,
+   "description": "Wooden block with a brass wire clip holding a white-bordered instant photo.",
+   "blend": "assets/blender/decor/photo_frame.blend",
+   "glb": "assets/models/decor/photo_frame_04.glb",
+   "res_path": "res://assets/models/decor/photo_frame_04.glb",
+   "size_m": [
+    0.108,
+    0.06,
+    0.227
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 236,
+   "materials": [
+    "wood_light",
+    "brass",
+    "white_paint",
+    "denim",
+    "flower_yellow",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "The picture is a painted placeholder; the real photo would be a separate textured quad.",
+   "anchors": {},
+   "preview": "docs/asset_previews/photo_frame.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "record_player_01",
+   "name": "Walnut turntable",
+   "family": "record_player",
+   "category": "decor",
+   "room": "record corner, living",
+   "replaces": "record player corner (model only)",
+   "priority": 2,
+   "description": "Walnut plinth turntable with a platter, chrome tonearm, two knobs and a smoked lid tilted open.",
+   "blend": "assets/blender/decor/record_player.blend",
+   "glb": "assets/models/decor/record_player_01.glb",
+   "res_path": "res://assets/models/decor/record_player_01.glb",
+   "size_m": [
+    0.45,
+    0.416,
+    0.276
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1216,
+   "materials": [
+    "wood_walnut",
+    "rubber",
+    "metal_black",
+    "metal",
+    "charcoal",
+    "terracotta",
+    "chrome",
+    "lens_glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Model only: the interactive record player keeps its own scene and logic.",
+   "anchors": {},
+   "preview": "docs/asset_previews/record_player.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "record_player_02",
+   "name": "Suitcase record player",
+   "family": "record_player",
+   "category": "decor",
+   "room": "record corner, living",
+   "replaces": "record player corner (model only)",
+   "priority": 2,
+   "description": "Rose suitcase player with its cream-lined lid open, brass latches and a leather handle.",
+   "blend": "assets/blender/decor/record_player.blend",
+   "glb": "assets/models/decor/record_player_02.glb",
+   "res_path": "res://assets/models/decor/record_player_02.glb",
+   "size_m": [
+    0.42,
+    0.393,
+    0.319
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1468,
+   "materials": [
+    "rose",
+    "cream",
+    "metal",
+    "charcoal",
+    "terracotta",
+    "chrome",
+    "linen_shadow",
+    "brass",
+    "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Model only: the interactive record player keeps its own scene and logic.",
+   "anchors": {},
+   "preview": "docs/asset_previews/record_player.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "record_player_03",
+   "name": "Brass horn gramophone",
+   "family": "record_player",
+   "category": "decor",
+   "room": "record corner, living",
+   "replaces": "record player corner (model only)",
+   "priority": 2,
+   "description": "Wooden gramophone box with a crank and a big brass horn.",
+   "blend": "assets/blender/decor/record_player.blend",
+   "glb": "assets/models/decor/record_player_03.glb",
+   "res_path": "res://assets/models/decor/record_player_03.glb",
+   "size_m": [
+    0.499,
+    0.489,
+    0.703
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1384,
+   "materials": [
+    "wood_mid",
+    "wood_dark",
+    "metal",
+    "charcoal",
+    "terracotta",
+    "chrome",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Model only: the interactive record player keeps its own scene and logic.",
+   "anchors": {},
+   "preview": "docs/asset_previews/record_player.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -2735,6 +3188,50 @@
    }
   },
   {
+   "id": "bookshelf_04",
+   "name": "Arched glass bookcase",
+   "family": "bookshelf",
+   "category": "furniture",
+   "room": "study, boy's room, girl's room",
+   "replaces": "bookshelf, shelf_boy",
+   "priority": 2,
+   "description": "Oak bookcase with an arched crown, open glazing-bar doors over full shelves and two drawers below.",
+   "blend": "assets/blender/furniture/bookshelf.blend",
+   "glb": "assets/models/furniture/bookshelf_04.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_04.glb",
+   "size_m": [
+    1.0,
+    0.443,
+    1.98
+   ],
+   "target_m": [
+    1.0,
+    0.42,
+    null
+   ],
+   "triangles": 9820,
+   "materials": [
+    "oak",
+    "wood_dark",
+    "brass",
+    "book_rust",
+    "book_sage",
+    "book_cream",
+    "book_blue",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "coat_stand_01",
    "name": "Turned coat stand",
    "family": "coat_stand",
@@ -3121,6 +3618,46 @@
    }
   },
   {
+   "id": "console_table_04",
+   "name": "Walnut waterfall console",
+   "family": "console_table",
+   "category": "furniture",
+   "room": "halls",
+   "replaces": "console_hall0, hall_console, shoe_bench",
+   "priority": 2,
+   "description": "One bent walnut board forms top and sides, with a slim drawer and a lower shelf with books.",
+   "blend": "assets/blender/furniture/console_table.blend",
+   "glb": "assets/models/furniture/console_table_04.glb",
+   "res_path": "res://assets/models/furniture/console_table_04.glb",
+   "size_m": [
+    1.2,
+    0.403,
+    0.8
+   ],
+   "target_m": [
+    1.2,
+    0.4,
+    0.8
+   ],
+   "triangles": 552,
+   "materials": [
+    "wood_walnut",
+    "wood_dark",
+    "book_blue",
+    "book_cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/console_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_01",
    "name": "Oak writing desk",
    "family": "desk",
@@ -3227,6 +3764,48 @@
    "materials": [
     "wood_light",
     "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.75
+   },
+   "preview": "docs/asset_previews/desk.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_04",
+   "name": "Roll-top writing desk",
+   "family": "desk",
+   "category": "furniture",
+   "room": "study, bedrooms",
+   "replaces": "desk, desk_girl, desk_boy, desk_master",
+   "priority": 2,
+   "description": "Twin drawer pedestals, a leather writing pad and a curved slatted hood over pigeonholes.",
+   "blend": "assets/blender/furniture/desk.blend",
+   "glb": "assets/models/furniture/desk_04.glb",
+   "res_path": "res://assets/models/furniture/desk_04.glb",
+   "size_m": [
+    1.4,
+    0.741,
+    1.161
+   ],
+   "target_m": [
+    1.4,
+    0.7,
+    null
+   ],
+   "triangles": 1784,
+   "materials": [
+    "wood_mid",
+    "brass",
+    "wood_dark",
+    "leather_tan"
    ],
    "collision": "box",
    "issues": [],
@@ -3350,6 +3929,48 @@
     "oak",
     "sage",
     "pink_fabric"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.47
+   },
+   "preview": "docs/asset_previews/desk_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_04",
+   "name": "Cane-back swivel chair",
+   "family": "desk_chair",
+   "category": "furniture",
+   "room": "study, bedrooms",
+   "replaces": "desk_chair, chair_master",
+   "priority": 2,
+   "description": "Oak swivel chair on brass castors with a curved cane back and a linen seat.",
+   "blend": "assets/blender/furniture/desk_chair.blend",
+   "glb": "assets/models/furniture/desk_chair_04.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_04.glb",
+   "size_m": [
+    0.548,
+    0.52,
+    0.9
+   ],
+   "target_m": [
+    0.5,
+    0.5,
+    null
+   ],
+   "triangles": 1524,
+   "materials": [
+    "oak",
+    "brass",
+    "linen",
+    "rattan"
    ],
    "collision": "box",
    "issues": [],
@@ -3909,6 +4530,47 @@
     "rattan",
     "glass",
     "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_04",
+   "name": "Pink scalloped chest",
+   "family": "dresser",
+   "category": "furniture",
+   "room": "master, study, living",
+   "replaces": "dresser_master, dresser_study, sideboard, hall_console (low storage)",
+   "priority": 2,
+   "description": "Blush three-drawer chest with a scalloped apron, brass shell pulls and an oak top.",
+   "blend": "assets/blender/furniture/dresser.blend",
+   "glb": "assets/models/furniture/dresser_04.glb",
+   "res_path": "res://assets/models/furniture/dresser_04.glb",
+   "size_m": [
+    1.23,
+    0.52,
+    0.82
+   ],
+   "target_m": [
+    1.2,
+    0.48,
+    0.82
+   ],
+   "triangles": 1272,
+   "materials": [
+    "wood_light",
+    "pink_light",
+    "oak",
+    "pink_fabric",
+    "brass"
    ],
    "collision": "box",
    "issues": [],
@@ -4853,6 +5515,50 @@
    }
   },
   {
+   "id": "tv_unit_04",
+   "name": "Fluted white media unit",
+   "family": "tv_unit",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "tv_unit",
+   "priority": 1,
+   "description": "White lacquer unit on a recessed plinth with two fluted drawers and an open oak cubby with books and a vase.",
+   "blend": "assets/blender/furniture/tv_unit.blend",
+   "glb": "assets/models/furniture/tv_unit_04.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_04.glb",
+   "size_m": [
+    1.8,
+    0.478,
+    0.5
+   ],
+   "target_m": [
+    1.8,
+    0.45,
+    0.5
+   ],
+   "triangles": 3804,
+   "materials": [
+    "charcoal",
+    "white_paint",
+    "oak",
+    "brass",
+    "book_rust",
+    "book_cream",
+    "book_sage",
+    "ceramic_glaze"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "vanity_01",
    "name": "Oak drawer vanity",
    "family": "vanity",
@@ -4986,6 +5692,52 @@
    }
   },
   {
+   "id": "vanity_04",
+   "name": "Fluted oak vanity",
+   "family": "vanity",
+   "category": "furniture",
+   "room": "ensuite, WC",
+   "replaces": "vanity, sink_wc",
+   "priority": 2,
+   "description": "Fluted oak base with brass bar pulls, travertine top, white vessel basin, a soap jar and a folded towel.",
+   "blend": "assets/blender/furniture/vanity.blend",
+   "glb": "assets/models/furniture/vanity_04.glb",
+   "res_path": "res://assets/models/furniture/vanity_04.glb",
+   "size_m": [
+    1.22,
+    0.541,
+    1.122
+   ],
+   "target_m": [
+    1.2,
+    0.5,
+    null
+   ],
+   "triangles": 1586,
+   "materials": [
+    "oak",
+    "travertine",
+    "brass",
+    "ceramic_white",
+    "glass",
+    "chrome",
+    "ceramic_glaze",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "counter_height": 0.85
+   },
+   "preview": "docs/asset_previews/vanity.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "wardrobe_01",
    "name": "Oak wardrobe",
    "family": "wardrobe",
@@ -5099,6 +5851,46 @@
     "ochre",
     "book_cream",
     "book_sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_04",
+   "name": "Oak rattan wardrobe",
+   "family": "wardrobe",
+   "category": "furniture",
+   "room": "bedrooms",
+   "replaces": "wardrobe_master (as two units), wardrobe_girl, wardrobe_boy",
+   "priority": 2,
+   "description": "Oak wardrobe with woven rattan door panels, a cornice, tapered legs and brass bar pulls.",
+   "blend": "assets/blender/furniture/wardrobe.blend",
+   "glb": "assets/models/furniture/wardrobe_04.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_04.glb",
+   "size_m": [
+    1.04,
+    0.655,
+    2.1
+   ],
+   "target_m": [
+    1.0,
+    0.6,
+    2.1
+   ],
+   "triangles": 1096,
+   "materials": [
+    "oak",
+    "rattan",
+    "wicker",
+    "brass"
    ],
    "collision": "box",
    "issues": [],
@@ -5360,6 +6152,88 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/bird_bath.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dog_house_01",
+   "name": "Sage pitched-roof kennel",
+   "family": "dog_house",
+   "category": "outdoor",
+   "room": "garden",
+   "replaces": "dog house in villa_garden_extras.gd (model only)",
+   "priority": 3,
+   "description": "Sage painted clapboard kennel with a terracotta roof, arched door, and a name plate.",
+   "blend": "assets/blender/outdoor/dog_house.blend",
+   "glb": "assets/models/outdoor/dog_house_01.glb",
+   "res_path": "res://assets/models/outdoor/dog_house_01.glb",
+   "size_m": [
+    1.037,
+    1.28,
+    1.073
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 856,
+   "materials": [
+    "sage",
+    "wood_dark",
+    "terracotta",
+    "charcoal",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dog_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dog_house_02",
+   "name": "Modern slatted kennel",
+   "family": "dog_house",
+   "category": "outdoor",
+   "room": "garden",
+   "replaces": "dog house in villa_garden_extras.gd (model only)",
+   "priority": 3,
+   "description": "Oak slat walls on a white base with black legs, flat charcoal roof and an ochre cushion inside.",
+   "blend": "assets/blender/outdoor/dog_house.blend",
+   "glb": "assets/models/outdoor/dog_house_02.glb",
+   "res_path": "res://assets/models/outdoor/dog_house_02.glb",
+   "size_m": [
+    1.15,
+    1.3,
+    0.825
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 4880,
+   "materials": [
+    "metal_black",
+    "white_paint",
+    "oak",
+    "charcoal",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dog_house.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -7360,7 +8234,7 @@
    }
   }
  ],
- "generated": "2026-12-05 01:52",
+ "generated": "2026-12-05 01:59",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

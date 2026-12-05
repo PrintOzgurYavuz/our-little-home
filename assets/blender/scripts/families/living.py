@@ -259,6 +259,41 @@ def television_03(a):
     a.box("charcoal", (1.4, 0.02, 0.8), (0, 0.03, 0.445), bevel=0.01)
 
 
+def tv_unit_04(a):
+    # White lacquer unit on a recessed plinth: fluted drawers left, open oak cubby right.
+    w, d, h = 1.8, 0.45, 0.5
+    a.box("charcoal", (w - 0.08, d - 0.06, 0.06), (0, 0.0, 0.03), bevel=0.004)
+    zc, bh = 0.06 + (h - 0.06) / 2, h - 0.06
+    a.box("white_paint", (w - 0.6, d, bh), (-0.3, 0, zc), bevel=0.01)
+    a.box("white_paint", (0.6, d, 0.03), (w / 2 - 0.3, 0, h - 0.015), bevel=0.006)
+    a.box("white_paint", (0.6, d, 0.03), (w / 2 - 0.3, 0, 0.075), bevel=0.006)
+    a.box("white_paint", (0.03, d, bh), (w / 2 - 0.015, 0, zc), bevel=0.006)
+    a.box("oak", (0.57, 0.02, bh - 0.06), (w / 2 - 0.315, d / 2 - 0.01, zc))
+    a.box("oak", (0.57, d - 0.03, 0.02), (w / 2 - 0.315, 0.0, 0.3))
+    for k in range(2):
+        cx = -w / 2 + 0.32 + k * 0.58
+        a.box("white_paint", (0.56, 0.02, h - 0.12), (cx, -d / 2 - 0.006, 0.06 + (h - 0.06) / 2), bevel=0.004)
+        for j in range(11):
+            a.box("white_paint", (0.022, 0.012, h - 0.14), (cx - 0.25 + j * 0.05, -d / 2 - 0.018, 0.06 + (h - 0.06) / 2), bevel=0.004)
+        a.box("brass", (0.12, 0.012, 0.012), (cx, -d / 2 - 0.022, h - 0.06), bevel=0.003)
+    for k, mat in enumerate(("book_rust", "book_cream", "book_sage")):
+        a.box(mat, (0.03, 0.26, 0.18), (w / 2 - 0.5 + k * 0.035, -0.02, 0.4), bevel=0.003)
+    a.add(lathe([(0.04, 0.0), (0.07, 0.06), (0.05, 0.14), (0.03, 0.16)], at=(w / 2 - 0.18, -0.02, 0.31), segments=14), "ceramic_glaze")
+
+
+def television_04(a):
+    # Retro-styled flat TV in a walnut case on tapered legs.
+    w = 1.45
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            a.add(tube([(sx * 0.6, sy * 0.12, 0.0), (sx * 0.55, sy * 0.06, 0.42)], 0.016, 8), "wood_walnut")
+    a.box("wood_walnut", (1.2, 0.18, 0.04), (0, 0, 0.44), bevel=0.01)
+    a.box("wood_walnut", (w, 0.09, 0.86), (0, 0.0, 0.46 + 0.43), bevel=0.03)
+    a.box("screen", (w - 0.1, 0.004, 0.76), (0, -0.046, 0.46 + 0.43))
+    a.box("brass", (0.06, 0.006, 0.012), (0, -0.046, 0.48))
+    a.add(cylinder(0.018, 0.012, (w / 2 - 0.08, -0.05, 0.48), segments=12, axis="Y"), "brass")
+
+
 FAMILIES = [
     {"family": "sofa", "group": "living", "category": "furniture", "room": "living", "replaces": "sofa", "priority": 1,
      "target": (2.4, 0.95, 0.85), "tolerance": 0.12, "tri_budget": 9000, "collision": "box",
@@ -317,6 +352,8 @@ FAMILIES = [
           "desc": "Cream painted doors with brass knobs, oak top and an open middle with books."},
          {"id": "tv_unit_03", "name": "Walnut record bench", "build": tv_unit_03,
           "desc": "Low walnut bench on black hairpin legs with cut-out drawers and a record rack."},
+         {"id": "tv_unit_04", "name": "Fluted white media unit", "build": tv_unit_04,
+          "desc": "White lacquer unit on a recessed plinth with two fluted drawers and an open oak cubby with books and a vase."},
      ]},
     {"family": "television", "group": "living", "category": "appliances", "room": "living",
      "replaces": "A01_living_tv (villa_artworks 'tv' frame)", "priority": 1,
@@ -328,5 +365,8 @@ FAMILIES = [
           "desc": "Charcoal set on a rounded pedestal foot for standing on a unit."},
          {"id": "television_03", "name": "Picture-frame TV", "build": television_03,
           "desc": "Oak frame and cream mat so it reads as a picture when off."},
+         {"id": "television_04", "name": "Walnut retro TV", "build": television_04,
+          "desc": "Flat screen in a rounded walnut case on four tapered legs with brass details.",
+          "notes": "Floor-standing: 1.35 m tall with its legs; for the wall frame use the other three."},
      ]},
 ]

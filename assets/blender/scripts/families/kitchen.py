@@ -264,6 +264,21 @@ def bar_stool_04(a):
     a.add(torus(0.17, 0.01, at=(0, 0, 0.24), segments=20, minor_segments=6), "brass")
 
 
+def refrigerator_04(a):
+    # Integrated fridge: oak panel doors like tall cabinets, leather pulls, a top cupboard.
+    w, d, h = 1.26, 0.65, 2.05
+    a.box("white_paint", (w, d - 0.05, h), (0, 0.025, h / 2), bevel=0.006)
+    a.box("charcoal", (w - 0.04, 0.05, 0.08), (0, -d / 2 + 0.05, 0.04))
+    split = 1.72
+    for side in (-1, 1):
+        cx = side * w / 4
+        a.box("oak", (w / 2 - 0.008, 0.05, split - 0.1), (cx, -d / 2 + 0.025, 0.08 + (split - 0.1) / 2), bevel=0.008)
+        a.box("oak", (w / 2 - 0.1, 0.006, split - 0.24), (cx, -d / 2 - 0.002, 0.08 + (split - 0.1) / 2))
+        a.box("oak", (w / 2 - 0.008, 0.05, h - split - 0.02), (cx, -d / 2 + 0.025, split + (h - split) / 2), bevel=0.008)
+        a.box("leather_tan", (0.025, 0.018, 0.3), (side * 0.05, -d / 2 - 0.006, 1.1), bevel=0.006)
+        a.box("leather_tan", (0.12, 0.018, 0.025), (side * 0.12, -d / 2 - 0.006, split + 0.07), bevel=0.006)
+
+
 FAMILIES = [
     {"family": "refrigerator", "group": "kitchen", "category": "appliances", "room": "kitchen", "replaces": "fridge",
      "priority": 1, "target": (1.26, 0.65, 2.05), "tolerance": 0.12, "tri_budget": 4000, "collision": "box",
@@ -275,6 +290,8 @@ FAMILIES = [
           "desc": "Two rounded mint units with chrome lever handles, trim strips, badges and short legs."},
          {"id": "refrigerator_03", "name": "Warm white side-by-side", "build": refrigerator_03,
           "desc": "Tall full-height doors, long stainless bars and a water dispenser niche."},
+         {"id": "refrigerator_04", "name": "Oak-panel integrated fridge", "build": refrigerator_04,
+          "desc": "Fridge hidden behind oak cabinet doors with leather pulls and a top cupboard, front plane at y = -0.325."},
      ]},
     {"family": "dining_table", "group": "kitchen", "category": "furniture", "room": "kitchen / dining",
      "replaces": "dining_table", "priority": 1, "target": (2.4, 1.0, 0.75), "tolerance": 0.1, "tri_budget": 4000,

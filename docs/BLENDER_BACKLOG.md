@@ -148,34 +148,34 @@ Priority, from the top:
 ## Batch 15 — special props (models only, no interaction change)
 
 ### record_player (record player corner, 0.45×0.35×0.15) — new family
-- [ ] `record_player_01` Wooden case turntable with a dust lid.
-- [ ] `record_player_02` Suitcase record player.
-- [ ] `record_player_03` Gramophone with a brass horn.
+- [x] `record_player_01` Wooden case turntable with a dust lid.
+- [x] `record_player_02` Suitcase record player.
+- [x] `record_player_03` Gramophone with a brass horn.
 
 ### photo_frame (table frames, 0.20×0.10×0.25) — new family
-- [ ] `photo_frame_01` Oak frame with a stand.
-- [ ] `photo_frame_02` Brass ornate frame.
-- [ ] `photo_frame_03` Double hinged frame.
-- [ ] `photo_frame_04` Polaroid-style clip stand.
+- [x] `photo_frame_01` Oak frame with a stand.
+- [x] `photo_frame_02` Brass ornate frame.
+- [x] `photo_frame_03` Double hinged frame.
+- [x] `photo_frame_04` Polaroid-style clip stand.
 
 ### dog_house and pet_bed (the garden dog house, 1.00×1.20×1.00) — new families
-- [ ] `dog_house_01` Painted wooden dog house with a pitched roof.
-- [ ] `dog_house_02` Modern flat-roof dog house.
-- [ ] `pet_bed_01` Round plush pet bed.
-- [ ] `pet_bed_02` Wooden-frame pet bed with a cushion.
+- [x] `dog_house_01` Painted wooden dog house with a pitched roof.
+- [x] `dog_house_02` Modern flat-roof dog house.
+- [x] `pet_bed_01` Round plush pet bed.
+- [x] `pet_bed_02` Wooden-frame pet bed with a cushion.
 
 ## Batch 16 — P2 variants
 
-- [ ] `wardrobe_04` Rattan-door wardrobe.
-- [ ] `dresser_04` Pastel six-drawer chest.
-- [ ] `bookshelf_04` Ladder bookshelf.
-- [ ] `desk_04` Roll-top style writing desk.
-- [ ] `desk_chair_04` Cane-back wooden desk chair on castors.
-- [ ] `tv_unit_04` Fluted oak TV console.
-- [ ] `refrigerator_04` Retro rounded fridge in pink.
-- [ ] `television_04` Retro tube TV on legs.
-- [ ] `console_table_04` Half-moon console.
-- [ ] `vanity_04` Marble-top vanity with a wooden base.
+- [x] `wardrobe_04` Oak wardrobe with rattan door panels.
+- [x] `dresser_04` Pink three-drawer chest with a scalloped apron and shell pulls (changed: a six-drawer chest already exists as `dresser_01`).
+- [x] `bookshelf_04` Arched oak bookcase with glazing-bar doors and drawers (changed: a ladder shelf already exists as `bookshelf_02`).
+- [x] `desk_04` Roll-top writing desk.
+- [x] `desk_chair_04` Cane-back oak swivel chair on castors.
+- [x] `tv_unit_04` White fluted media unit with an open oak cubby (changed: slatted oak doors already exist as `tv_unit_01`).
+- [x] `refrigerator_04` Oak-panel integrated fridge (changed: a rounded retro fridge already exists as `refrigerator_02`).
+- [x] `television_04` Walnut-cased flat TV on legs (changed: a tube TV cannot be 1.45 m wide, the family width).
+- [x] `console_table_04` Walnut waterfall console (changed: a half-moon console already exists as `console_table_02`).
+- [x] `vanity_04` Travertine-top vanity on a fluted oak base.
 
 ## Batch 17 — P3 decor variants
 
@@ -228,3 +228,5 @@ Priority, from the top:
 | 2026-12-05 04:10 | towel_stand ×2, laundry_basket ×3, toilet ×2, bathtub ×2 | Batch 12, new module `families/bath_garden.py`. |
 | 2026-12-05 04:35 | park_bench ×3, garden_swing ×2, bird_bath ×2, fire_table ×2, outdoor_rug ×3 | Batch 13 and the rugs of batch 14. |
 | 2026-12-05 05:00 | bbq_04, garden_sofa_04, garden_table_04, garden_lounger_04 | Batch 14. All four ideas changed: the planned ones already existed. |
+| 2026-12-05 05:30 | record_player ×3, photo_frame ×4, dog_house ×2, pet_bed ×2 | Batch 15, new module `families/props.py`. Dog-house roof slope fixed; donut bed centre rebuilt. |
+| 2026-12-05 06:15 | wardrobe_04, dresser_04, bookshelf_04, desk_04, desk_chair_04, tv_unit_04, refrigerator_04, television_04, console_table_04, vanity_04 | Batch 16. Glass panes render opaque, so the bookcase uses open glazing bars; roll-top hood rebuilt; open cubby cut into the TV unit. |

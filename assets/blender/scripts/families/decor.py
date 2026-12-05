@@ -486,6 +486,52 @@ def toy_03(a):
     a.add(torus(0.059, 0.006, at=(0.2, -0.05, 0.06), segments=16, minor_segments=4), "cream")
 
 
+def console_table_04(a):
+    # Waterfall walnut console: one bent board top and sides, a lower shelf and a drawer.
+    w, d, h = 1.2, 0.4, 0.8
+    t = 0.035
+    r = 0.06
+    prof = [(-w / 2, 0.0), (-w / 2 + t, 0.0), (-w / 2 + t, h - t - r)]
+    for k in range(1, 6):
+        ang = math.pi / 2 * k / 6
+        prof.append((-w / 2 + t + r - r * math.cos(ang), h - t - r + r * math.sin(ang)))
+    prof += [(w / 2 - t - r, h - t)]
+    for k in range(1, 6):
+        ang = math.pi / 2 * k / 6
+        prof.append((w / 2 - t - r + r * math.sin(ang), h - t - r + r * math.cos(ang)))
+    prof += [(w / 2 - t, 0.0), (w / 2, 0.0), (w / 2, h - r)]
+    for k in range(1, 6):
+        ang = math.pi / 2 * k / 6
+        prof.append((w / 2 - r + r * math.cos(ang), h - r + r * math.sin(ang)))
+    prof += [(-w / 2 + r, h)]
+    for k in range(1, 6):
+        ang = math.pi / 2 * k / 6
+        prof.append((-w / 2 + r - r * math.sin(ang), h - r + r * math.cos(ang)))
+    a.add(prism(prof, d, at=(0, 0, 0), axis="Y"), "wood_walnut")
+    a.box("wood_walnut", (w - 2 * t, d - 0.03, 0.025), (0, 0.0, 0.18), bevel=0.004)
+    a.box("wood_walnut", (0.5, d - 0.02, 0.1), (0, 0.0, h - t - 0.05), bevel=0.004)
+    a.box("wood_dark", (0.12, 0.006, 0.02), (0, -d / 2 + 0.0, h - t - 0.05))
+    for k, mat in enumerate(("book_blue", "book_cream")):
+        a.box(mat, (0.26, 0.2, 0.035), (-0.3, 0.0, 0.2075 + k * 0.035), rot=(0, 0, 0.1 * k), bevel=0.003)
+
+
+def vanity_04(a):
+    # Travertine top on a fluted oak base with two drawers and a round vessel basin.
+    w, d, h = 1.2, 0.5, 0.85
+    a.box("oak", (w - 0.04, d - 0.04, 0.1), (0, 0.0, 0.05), bevel=0.005)
+    a.box("oak", (w, d, h - 0.14), (0, 0, 0.1 + (h - 0.14) / 2), bevel=0.006)
+    n = 22
+    for k in range(n):
+        x = -w / 2 + 0.03 + k * (w - 0.06) / (n - 1)
+        a.add(cylinder(0.017, h - 0.2, (x, -d / 2 - 0.004, 0.13 + (h - 0.2) / 2), segments=8), "oak")
+    a.box("travertine", (w + 0.02, d + 0.02, 0.04), (0, 0, h - 0.02), bevel=0.006)
+    for x in (-0.3, 0.3):
+        a.box("brass", (0.14, 0.012, 0.014), (x, -d / 2 - 0.025, h - 0.1), bevel=0.003)
+    _basin(a, 0.0, h, "round")
+    a.add(cylinder(0.05, 0.12, (-0.45, 0.1, h + 0.06), segments=14), "ceramic_glaze")
+    a.add(sphere(0.04, (0.45, 0.12, h + 0.03), scale=(1.4, 1, 0.6), segments=10, rings=6), "cream")
+
+
 FAMILIES = [
     {"family": "floor_lamp", "group": "decor", "category": "decor", "room": "living, study, master, girl, upper hall",
      "replaces": "floorlamp_living, floorlamp_study, floorlamp_master, floorlamp_girl, floorlamp_uphall", "priority": 2,
@@ -549,6 +595,8 @@ FAMILIES = [
          {"id": "console_table_01", "name": "Oak and iron console", "build": console_table_01, "desc": "Oak top and shelf on black legs with two baskets."},
          {"id": "console_table_02", "name": "Half-moon console", "build": console_table_02, "desc": "Cream demilune with a drawer and a brass knob."},
          {"id": "console_table_03", "name": "Walnut slat console", "build": console_table_03, "desc": "Two drawers over slatted doors on tapered legs."},
+         {"id": "console_table_04", "name": "Walnut waterfall console", "build": console_table_04,
+          "desc": "One bent walnut board forms top and sides, with a slim drawer and a lower shelf with books."},
      ]},
     {"family": "wall_mirror", "group": "decor", "category": "decor", "room": "hall, bathrooms, bedrooms",
      "replaces": "A09_hall_mirror, vanity mirror", "priority": 2, "target": (None, None, 0.9), "tolerance": 0.12,
@@ -572,6 +620,8 @@ FAMILIES = [
          {"id": "vanity_01", "name": "Oak drawer vanity", "build": vanity_01, "desc": "Four drawers, white top, round vessel basin and chrome tap."},
          {"id": "vanity_02", "name": "Sage door vanity", "build": vanity_02, "desc": "Painted sage doors, stone top with a rectangular basin."},
          {"id": "vanity_03", "name": "Walnut washstand", "build": vanity_03, "desc": "Open walnut stand with baskets, towel bar and a vessel basin."},
+         {"id": "vanity_04", "name": "Fluted oak vanity", "build": vanity_04,
+          "desc": "Fluted oak base with brass bar pulls, travertine top, white vessel basin, a soap jar and a folded towel."},
      ]},
     {"family": "toy", "group": "decor", "category": "decor", "room": "girl's and boy's rooms", "replaces": "_teddy(), ball_boy",
      "priority": 3, "target": (None, None, None), "tolerance": 0.2, "tri_budget": 5000, "collision": "none",

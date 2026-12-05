@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **181** in **53** families (manifest written 2026-12-05 01:52).
+- Assets: **202** in **57** families (manifest written 2026-12-05 01:59).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -23,28 +23,31 @@ Contents:
 - [bed_bench](#bed-bench) (3)
 - [bed_double](#bed-double) (6)
 - [bed_single](#bed-single) (5)
-- [bookshelf](#bookshelf) (3)
+- [bookshelf](#bookshelf) (4)
 - [coat_stand](#coat-stand) (2)
 - [coffee_table](#coffee-table) (5)
-- [console_table](#console-table) (3)
-- [desk](#desk) (3)
-- [desk_chair](#desk-chair) (3)
+- [console_table](#console-table) (4)
+- [desk](#desk) (4)
+- [desk_chair](#desk-chair) (4)
 - [dining_chair](#dining-chair) (6)
 - [dining_table](#dining-table) (5)
-- [dresser](#dresser) (3)
+- [dresser](#dresser) (4)
 - [nightstand](#nightstand) (4)
 - [shoe_bench](#shoe-bench) (2)
 - [side_table](#side-table) (3)
 - [sideboard](#sideboard) (3)
 - [sofa](#sofa) (6)
 - [toilet](#toilet) (2)
-- [tv_unit](#tv-unit) (3)
-- [vanity](#vanity) (3)
-- [wardrobe](#wardrobe) (3)
-- [refrigerator](#refrigerator) (3)
-- [television](#television) (3)
+- [tv_unit](#tv-unit) (4)
+- [vanity](#vanity) (4)
+- [wardrobe](#wardrobe) (4)
+- [refrigerator](#refrigerator) (4)
+- [television](#television) (4)
 - [floor_lamp](#floor-lamp) (4)
 - [laundry_basket](#laundry-basket) (3)
+- [pet_bed](#pet-bed) (2)
+- [photo_frame](#photo-frame) (4)
+- [record_player](#record-player) (3)
 - [rug](#rug) (4)
 - [table_lamp](#table-lamp) (4)
 - [towel_stand](#towel-stand) (2)
@@ -58,6 +61,7 @@ Contents:
 - [planter](#planter) (3)
 - [bbq](#bbq) (4)
 - [bird_bath](#bird-bath) (2)
+- [dog_house](#dog-house) (2)
 - [fire_table](#fire-table) (2)
 - [garden_armchair](#garden-armchair) (2)
 - [garden_chair](#garden-chair) (3)
@@ -227,10 +231,12 @@ Contents:
 | `bookshelf_01` | Oak bookcase | 1.02 × 0.38 × 1.90 | 6862 | box | generated | ok | ok |
 | `bookshelf_02` | Walnut ladder shelf | 1.00 × 0.48 × 1.91 | 4592 | box | generated | ok | ok |
 | `bookshelf_03` | Cube storage | 1.00 × 0.38 × 1.40 | 6060 | box | generated | ok | ok |
+| `bookshelf_04` | Arched glass bookcase | 1.00 × 0.44 × 1.98 | 9820 | box | generated | ok | ok |
 
 - `bookshelf_01` (`assets/models/furniture/bookshelf_01.glb`): Four shelves of mixed books and a glazed jar, 1.9 m tall.
 - `bookshelf_02` (`assets/models/furniture/bookshelf_02.glb`): Leaning ladder rails with shelves narrowing upward, books on each.
 - `bookshelf_03` (`assets/models/furniture/bookshelf_03.glb`): Cream 3x4 cube unit with fabric bins and books, 1.4 m tall (kids' rooms).
+- `bookshelf_04` (`assets/models/furniture/bookshelf_04.glb`): Oak bookcase with an arched crown, open glazing-bar doors over full shelves and two drawers below.
 
 ## coat_stand
 
@@ -280,10 +286,12 @@ Contents:
 | `console_table_01` | Oak and iron console | 1.20 × 0.38 × 0.80 | 480 | box | generated | ok | ok |
 | `console_table_02` | Half-moon console | 1.20 × 0.43 × 0.80 | 436 | box | generated | ok | ok |
 | `console_table_03` | Walnut slat console | 1.22 × 0.39 × 0.80 | 4296 | box | generated | ok | ok |
+| `console_table_04` | Walnut waterfall console | 1.20 × 0.40 × 0.80 | 552 | box | generated | ok | ok |
 
 - `console_table_01` (`assets/models/furniture/console_table_01.glb`): Oak top and shelf on black legs with two baskets.
 - `console_table_02` (`assets/models/furniture/console_table_02.glb`): Cream demilune with a drawer and a brass knob.
 - `console_table_03` (`assets/models/furniture/console_table_03.glb`): Two drawers over slatted doors on tapered legs.
+- `console_table_04` (`assets/models/furniture/console_table_04.glb`): One bent walnut board forms top and sides, with a slim drawer and a lower shelf with books.
 
 ## desk
 
@@ -298,10 +306,12 @@ Contents:
 | `desk_01` | Oak writing desk | 1.40 × 0.70 × 0.75 | 580 | box | generated | ok | ok |
 | `desk_02` | Cream hutch desk | 1.40 × 0.68 × 1.09 | 996 | box | generated | ok | ok |
 | `desk_03` | Trestle desk | 1.40 × 0.70 × 0.76 | 200 | box | generated | ok | ok |
+| `desk_04` | Roll-top writing desk | 1.40 × 0.74 × 1.16 | 1784 | box | generated | ok | ok |
 
 - `desk_01` (`assets/models/furniture/desk_01.glb`): Tapered legs, a drawer box with a brass knob and a modesty board.
 - `desk_02` (`assets/models/furniture/desk_02.glb`): Drawer pedestal, walnut top and a low open hutch shelf.
 - `desk_03` (`assets/models/furniture/desk_03.glb`): Light soft-cornered top on black metal A-frames.
+- `desk_04` (`assets/models/furniture/desk_04.glb`): Twin drawer pedestals, a leather writing pad and a curved slatted hood over pigeonholes.
 
 ## desk_chair
 
@@ -316,10 +326,12 @@ Contents:
 | `desk_chair_01` | Ochre task chair | 0.57 × 0.55 × 0.97 | 1064 | box | generated | ok | ok |
 | `desk_chair_02` | Captain's swivel chair | 0.48 × 0.49 × 0.79 | 776 | box | generated | ok | ok |
 | `desk_chair_03` | Sage school chair | 0.44 × 0.43 × 0.84 | 556 | box | generated | ok | ok |
+| `desk_chair_04` | Cane-back swivel chair | 0.55 × 0.52 × 0.90 | 1524 | box | generated | ok | ok |
 
 - `desk_chair_01` (`assets/models/furniture/desk_chair_01.glb`): Five-star base with castors, upholstered ochre seat and back.
 - `desk_chair_02` (`assets/models/furniture/desk_chair_02.glb`): Round wooden seat on a swivel column with a curved spindle back.
 - `desk_chair_03` (`assets/models/furniture/desk_chair_03.glb`): Rounded sage seat and curved back on oak legs with a pink pad.
+- `desk_chair_04` (`assets/models/furniture/desk_chair_04.glb`): Oak swivel chair on brass castors with a curved cane back and a linen seat.
 
 ## dining_chair
 
@@ -379,10 +391,12 @@ Contents:
 | `dresser_01` | Six-drawer chest | 1.22 × 0.53 × 0.82 | 1776 | box | generated | ok | ok |
 | `dresser_02` | Sage sideboard | 1.22 × 0.51 × 0.80 | 1076 | box | generated | ok | ok |
 | `dresser_03` | Cane and walnut credenza | 1.22 × 0.50 × 0.79 | 1232 | box | generated | ok | ok |
+| `dresser_04` | Pink scalloped chest | 1.23 × 0.52 × 0.82 | 1272 | box | generated | ok | ok |
 
 - `dresser_01` (`assets/models/furniture/dresser_01.glb`): Mid-wood chest with six drawers, brass knobs and tapered legs.
 - `dresser_02` (`assets/models/furniture/dresser_02.glb`): Cream carcass with sage doors and drawers, oak top and plinth, brass bars.
 - `dresser_03` (`assets/models/furniture/dresser_03.glb`): Walnut body, rattan fronts with glass doors, leather pulls, hairpin legs.
+- `dresser_04` (`assets/models/furniture/dresser_04.glb`): Blush three-drawer chest with a scalloped apron, brass shell pulls and an oak top.
 
 ## nightstand
 
@@ -505,10 +519,12 @@ Contents:
 | `tv_unit_01` | Slatted oak media unit | 1.82 × 0.48 × 0.50 | 5868 | box | generated | ok | ok |
 | `tv_unit_02` | Painted media unit | 1.82 × 0.50 × 0.50 | 1096 | box | generated | ok | ok |
 | `tv_unit_03` | Walnut record bench | 1.82 × 0.45 × 0.45 | 740 | box | generated | ok | ok |
+| `tv_unit_04` | Fluted white media unit | 1.80 × 0.48 × 0.50 | 3804 | box | generated | ok | ok |
 
 - `tv_unit_01` (`assets/models/furniture/tv_unit_01.glb`): Three slatted oak doors on tapered legs.
 - `tv_unit_02` (`assets/models/furniture/tv_unit_02.glb`): Cream painted doors with brass knobs, oak top and an open middle with books.
 - `tv_unit_03` (`assets/models/furniture/tv_unit_03.glb`): Low walnut bench on black hairpin legs with cut-out drawers and a record rack.
+- `tv_unit_04` (`assets/models/furniture/tv_unit_04.glb`): White lacquer unit on a recessed plinth with two fluted drawers and an open oak cubby with books and a vase.
 
 ## vanity
 
@@ -523,10 +539,12 @@ Contents:
 | `vanity_01` | Oak drawer vanity | 1.22 × 0.55 × 1.12 | 1246 | box | generated | ok | ok |
 | `vanity_02` | Sage door vanity | 1.22 × 0.55 × 1.12 | 960 | box | generated | ok | ok |
 | `vanity_03` | Walnut washstand | 1.26 × 0.50 × 1.12 | 1294 | box | generated | ok | ok |
+| `vanity_04` | Fluted oak vanity | 1.22 × 0.54 × 1.12 | 1586 | box | generated | ok | ok |
 
 - `vanity_01` (`assets/models/furniture/vanity_01.glb`): Four drawers, white top, round vessel basin and chrome tap.
 - `vanity_02` (`assets/models/furniture/vanity_02.glb`): Painted sage doors, stone top with a rectangular basin.
 - `vanity_03` (`assets/models/furniture/vanity_03.glb`): Open walnut stand with baskets, towel bar and a vessel basin.
+- `vanity_04` (`assets/models/furniture/vanity_04.glb`): Fluted oak base with brass bar pulls, travertine top, white vessel basin, a soap jar and a folded towel.
 
 ## wardrobe
 
@@ -540,10 +558,12 @@ Contents:
 | `wardrobe_01` | Oak wardrobe | 1.02 × 0.64 × 2.10 | 1188 | box | generated | ok | ok |
 | `wardrobe_02` | Painted armoire | 1.05 × 0.65 × 2.11 | 1632 | box | generated | ok | ok |
 | `wardrobe_03` | Open walnut wardrobe | 1.00 × 0.59 × 2.10 | 1108 | box | generated | ok | ok |
+| `wardrobe_04` | Oak rattan wardrobe | 1.04 × 0.66 × 2.10 | 1096 | box | generated | ok | ok |
 
 - `wardrobe_01` (`assets/models/furniture/wardrobe_01.glb`): Two doors over two drawers, leather pulls, recessed plinth.
 - `wardrobe_02` (`assets/models/furniture/wardrobe_02.glb`): Cream doors with blush panels, brass knobs, arched cornice and bun feet.
 - `wardrobe_03` (`assets/models/furniture/wardrobe_03.glb`): Open front with a brass rail of hanging clothes, top shelf boxes and a drawer base.
+- `wardrobe_04` (`assets/models/furniture/wardrobe_04.glb`): Oak wardrobe with woven rattan door panels, a cornice, tapered legs and brass bar pulls.
 
 ## refrigerator
 
@@ -558,10 +578,12 @@ Contents:
 | `refrigerator_01` | Stainless French-door fridge | 1.26 × 0.70 × 2.05 | 732 | box | generated | ok | ok |
 | `refrigerator_02` | Mint retro fridge pair | 1.25 × 0.71 × 2.00 | 1584 | box | generated | ok | ok |
 | `refrigerator_03` | Warm white side-by-side | 1.26 × 0.70 × 2.05 | 780 | box | generated | ok | ok |
+| `refrigerator_04` | Oak-panel integrated fridge | 1.26 × 0.67 × 2.05 | 1008 | box | generated | ok | ok |
 
 - `refrigerator_01` (`assets/models/appliances/refrigerator_01.glb`): Two upper doors over a wide freezer drawer, chrome bar handles and a small display.
 - `refrigerator_02` (`assets/models/appliances/refrigerator_02.glb`): Two rounded mint units with chrome lever handles, trim strips, badges and short legs.
 - `refrigerator_03` (`assets/models/appliances/refrigerator_03.glb`): Tall full-height doors, long stainless bars and a water dispenser niche.
+- `refrigerator_04` (`assets/models/appliances/refrigerator_04.glb`): Fridge hidden behind oak cabinet doors with leather pulls and a top cupboard, front plane at y = -0.325.
 
 ## television
 
@@ -575,10 +597,12 @@ Contents:
 | `television_01` | Slim wall TV | 1.45 × 0.07 × 0.84 | 240 | none | generated | ok | ok |
 | `television_02` | TV on pedestal | 1.45 × 0.30 × 1.02 | 316 | none | generated | ok | ok |
 | `television_03` | Picture-frame TV | 1.50 × 0.07 × 0.89 | 240 | none | generated | ok | ok |
+| `television_04` | Walnut retro TV | 1.45 × 0.27 × 1.32 | 396 | none | generated | ok | ok |
 
 - `television_01` (`assets/models/appliances/television_01.glb`): Thin black bezel and a wall bracket at the back.
 - `television_02` (`assets/models/appliances/television_02.glb`): Charcoal set on a rounded pedestal foot for standing on a unit.
 - `television_03` (`assets/models/appliances/television_03.glb`): Oak frame and cream mat so it reads as a picture when off.
+- `television_04` (`assets/models/appliances/television_04.glb`): Flat screen in a rounded walnut case on four tapered legs with brass details.
 
 ## floor_lamp
 
@@ -616,6 +640,59 @@ Contents:
 - `laundry_basket_01` (`assets/models/decor/laundry_basket_01.glb`): Tapered woven basket with rattan bands, a lid and a wooden knob.
 - `laundry_basket_02` (`assets/models/decor/laundry_basket_02.glb`): Linen bag hung in a crossed oak frame with a pink towel on top.
 - `laundry_basket_03` (`assets/models/decor/laundry_basket_03.glb`): Round-bellied seagrass basket with rope handles and a folded sage towel.
+
+## pet_bed
+
+- Category `decor`, priority P3, room: living, bedrooms.
+- Replaces: (new).
+- Blender source: `assets/blender/decor/pet_bed.blend`.
+- Contact sheet: [pet_bed.jpg](asset_previews/pet_bed.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `pet_bed_01` | Plush donut bed | 0.80 × 0.70 × 0.20 | 1664 | none | generated | ok | ok |
+| `pet_bed_02` | Oak frame pet bed | 0.80 × 0.60 × 0.31 | 1136 | none | generated | ok | ok |
+
+- `pet_bed_01` (`assets/models/decor/pet_bed_01.glb`): Round pink plush bed with a raised rim, cream centre and a toy bone.
+- `pet_bed_02` (`assets/models/decor/pet_bed_02.glb`): Little oak bed on legs with a navy cushion, an ochre pillow and a cut-out handle.
+
+## photo_frame
+
+- Category `decor`, priority P2, room: shelves, nightstands, desks.
+- Replaces: (table photo frames, model only).
+- Blender source: `assets/blender/decor/photo_frame.blend`.
+- Contact sheet: [photo_frame.jpg](asset_previews/photo_frame.jpg)
+- Note: The picture is a painted placeholder; the real photo would be a separate textured quad.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `photo_frame_01` | Oak easel frame | 0.18 × 0.12 × 0.24 | 216 | box | generated | ok | ok |
+| `photo_frame_02` | Ornate brass oval | 0.20 × 0.12 × 0.27 | 1340 | box | generated | ok | ok |
+| `photo_frame_03` | Hinged double frame | 0.25 × 0.06 × 0.18 | 268 | box | generated | ok | ok |
+| `photo_frame_04` | Instant photo clip | 0.11 × 0.06 × 0.23 | 236 | box | generated | ok | ok |
+
+- `photo_frame_01` (`assets/models/decor/photo_frame_01.glb`): Oak frame with a cream mat and an easel stand at the back.
+- `photo_frame_02` (`assets/models/decor/photo_frame_02.glb`): Beaded brass oval frame on a little round foot.
+- `photo_frame_03` (`assets/models/decor/photo_frame_03.glb`): Two white frames joined by a brass hinge, folded like an open book.
+- `photo_frame_04` (`assets/models/decor/photo_frame_04.glb`): Wooden block with a brass wire clip holding a white-bordered instant photo.
+
+## record_player
+
+- Category `decor`, priority P2, room: record corner, living.
+- Replaces: record player corner (model only).
+- Blender source: `assets/blender/decor/record_player.blend`.
+- Contact sheet: [record_player.jpg](asset_previews/record_player.jpg)
+- Note: Model only: the interactive record player keeps its own scene and logic.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `record_player_01` | Walnut turntable | 0.45 × 0.42 × 0.28 | 1216 | box | generated | ok | ok |
+| `record_player_02` | Suitcase record player | 0.42 × 0.39 × 0.32 | 1468 | box | generated | ok | ok |
+| `record_player_03` | Brass horn gramophone | 0.50 × 0.49 × 0.70 | 1384 | box | generated | ok | ok |
+
+- `record_player_01` (`assets/models/decor/record_player_01.glb`): Walnut plinth turntable with a platter, chrome tonearm, two knobs and a smoked lid tilted open.
+- `record_player_02` (`assets/models/decor/record_player_02.glb`): Rose suitcase player with its cream-lined lid open, brass latches and a leather handle.
+- `record_player_03` (`assets/models/decor/record_player_03.glb`): Wooden gramophone box with a crank and a big brass horn.
 
 ## rug
 
@@ -849,6 +926,21 @@ Contents:
 
 - `bird_bath_01` (`assets/models/outdoor/bird_bath_01.glb`): Turned stone plinth, baluster and basin with water and a little robin on the rim.
 - `bird_bath_02` (`assets/models/outdoor/bird_bath_02.glb`): Glazed teal bowl with water and pebbles on a black metal tripod.
+
+## dog_house
+
+- Category `outdoor`, priority P3, room: garden.
+- Replaces: dog house in villa_garden_extras.gd (model only).
+- Blender source: `assets/blender/outdoor/dog_house.blend`.
+- Contact sheet: [dog_house.jpg](asset_previews/dog_house.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dog_house_01` | Sage pitched-roof kennel | 1.04 × 1.28 × 1.07 | 856 | box | generated | ok | ok |
+| `dog_house_02` | Modern slatted kennel | 1.15 × 1.30 × 0.82 | 4880 | box | generated | ok | ok |
+
+- `dog_house_01` (`assets/models/outdoor/dog_house_01.glb`): Sage painted clapboard kennel with a terracotta roof, arched door, and a name plate.
+- `dog_house_02` (`assets/models/outdoor/dog_house_02.glb`): Oak slat walls on a white base with black legs, flat charcoal roof and an ochre cushion inside.
 
 ## fire_table
 

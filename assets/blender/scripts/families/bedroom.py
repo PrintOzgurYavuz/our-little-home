@@ -465,6 +465,136 @@ def desk_chair_03(a):
     a.box("pink_fabric", (0.38, 0.37, 0.03), (0, -0.01, sh + 0.012), bevel=0.012)
 
 
+def wardrobe_04(a):
+    # Oak wardrobe with woven rattan door panels, a cornice and round legs.
+    w, d, h = 1.0, 0.6, 2.1
+    leg_set(a, "oak", w - 0.04, d - 0.04, 0.12, style="tapered", inset=0.05, thick=0.05)
+    a.box("oak", (w, d, h - 0.16), (0, 0, 0.12 + (h - 0.16) / 2), bevel=0.008)
+    a.box("oak", (w + 0.04, d + 0.02, 0.04), (0, 0, h - 0.02), bevel=0.01)
+    for side in (-1, 1):
+        cx = side * w / 4
+        a.box("oak", (w / 2 - 0.008, 0.025, h - 0.2), (cx, -d / 2 - 0.008, 0.12 + (h - 0.2) / 2 + 0.02), bevel=0.006)
+        for zc, ph in ((1.38, 0.88), (0.6, 0.6)):
+            a.box("rattan", (w / 2 - 0.1, 0.008, ph), (cx, -d / 2 - 0.022, zc))
+            for k in range(1, 8):
+                a.box("wicker", (w / 2 - 0.1, 0.004, 0.006), (cx, -d / 2 - 0.027, zc - ph / 2 + k * ph / 8))
+        a.add(cylinder(0.008, 0.18, (side * 0.04, -d / 2 - 0.035, 1.1), segments=8), "brass")
+        for z in (1.01, 1.19):
+            a.add(cylinder(0.006, 0.03, (side * 0.04, -d / 2 - 0.03, z), segments=6, axis="Y"), "brass")
+
+
+def dresser_04(a):
+    # Pastel pink chest: three graduated drawers, scalloped apron, brass shell pulls.
+    w, d, h = 1.2, 0.48, 0.82
+    leg_set(a, "wood_light", w - 0.06, d - 0.06, 0.14, style="tapered", inset=0.04, thick=0.045)
+    a.box("pink_light", (w, d, h - 0.17), (0, 0, 0.14 + (h - 0.17) / 2), bevel=0.01)
+    a.box("oak", (w + 0.03, d + 0.02, 0.03), (0, 0, h - 0.015), bevel=0.008)
+    for k in range(5):
+        x = -w / 2 + 0.12 + k * (w - 0.24) / 4
+        a.add(cylinder(0.06, 0.02, (x, -d / 2 + 0.01, 0.16), segments=16, axis="Y"), "pink_light")
+    zs = [(0.27, 0.2), (0.48, 0.19), (0.67, 0.17)]
+    for zc, fh in zs:
+        a.box("pink_fabric", (w - 0.06, 0.02, fh - 0.01), (0, -d / 2 - 0.006, zc), bevel=0.006)
+        for x in (-0.3, 0.3):
+            shell = lathe([(0.0, 0.0), (0.035, 0.0), (0.038, 0.01), (0.0, 0.014)], segments=12)
+            import bmesh as _b
+            from mathutils import Matrix as _M
+            _b.ops.rotate(shell, cent=(0, 0, 0), matrix=_M.Rotation(math.pi / 2, 3, "X"), verts=shell.verts)
+            _b.ops.scale(shell, vec=Vector((1.0, 1.0, 0.6)), verts=shell.verts)
+            _b.ops.translate(shell, vec=Vector((x, -d / 2 - 0.016, zc)), verts=shell.verts)
+            a.add(shell, "brass")
+
+
+def bookshelf_04(a):
+    # Arched oak bookcase: glass doors above, two drawers below, books behind glass.
+    w, d, h = 1.0, 0.4, 1.95
+    body_h = h - 0.25
+    a.box("oak", (w, 0.02, body_h), (0, d / 2 - 0.01, body_h / 2 + 0.06), bevel=0.004)
+    for sx in (-1, 1):
+        a.box("oak", (0.025, d, body_h), (sx * (w / 2 - 0.0125), 0, body_h / 2 + 0.06), bevel=0.004)
+    a.box("oak", (w, d, 0.3), (0, 0, 0.06 + 0.15), bevel=0.006)
+    arch = [(w / 2, 0.0)] + [(w / 2 * math.cos(math.pi * k / 12), 0.22 * math.sin(math.pi * k / 12)) for k in range(1, 12)] + [(-w / 2, 0.0)]
+    a.add(prism(arch, d, at=(0, 0, h - 0.25 + 0.06), axis="Y"), "oak")
+    a.box("wood_dark", (w - 0.06, 0.03, 0.06), (0, 0, 0.03), bevel=0.004)
+    for x in (-w / 4, w / 4):
+        a.box("oak", (w / 2 - 0.03, 0.02, 0.22), (x, -d / 2 - 0.006, 0.19), bevel=0.005)
+        a.add(sphere(0.016, (x, -d / 2 - 0.03, 0.19), scale=(1, 0.8, 1), segments=10, rings=6), "brass")
+    for side in (-1, 1):
+        cx = side * w / 4
+        zc, ph, pw = 0.36 + 0.675, 1.35, w / 2 - 0.01
+        for dx in (-1, 1):
+            a.box("oak", (0.04, 0.022, ph), (cx + dx * (pw / 2 - 0.02), -d / 2 - 0.006, zc), bevel=0.004)
+        for dz in (-1, 1):
+            a.box("oak", (pw, 0.022, 0.04), (cx, -d / 2 - 0.006, zc + dz * (ph / 2 - 0.02)), bevel=0.004)
+        a.box("oak", (pw - 0.06, 0.016, 0.02), (cx, -d / 2 - 0.006, zc + 0.2))
+        a.box("oak", (pw - 0.06, 0.016, 0.02), (cx, -d / 2 - 0.006, zc - 0.25))
+        a.add(sphere(0.014, (side * 0.04, -d / 2 - 0.03, 1.0), segments=8, rings=5), "brass")
+    for z in (0.33, 0.66, 1.0, 1.33):
+        a.box("oak", (w - 0.04, d - 0.05, 0.02), (0, 0.01, z + 0.02), bevel=0.003)
+        x = -w / 2 + 0.05
+        k = 0
+        mats = ("book_rust", "book_sage", "book_cream", "book_blue", "charcoal", "book_cream")
+        while x < w / 2 - 0.1:
+            bw = 0.03 + 0.012 * ((k * 7) % 3)
+            bh = 0.2 + 0.03 * ((k * 5) % 4)
+            a.box(mats[k % 6], (bw, d - 0.14, bh), (x + bw / 2, 0.03, z + 0.03 + bh / 2), bevel=0.002)
+            x += bw + 0.003
+            k += 1
+            if k % 9 == 0:
+                x += 0.12
+
+
+def desk_04(a):
+    # Roll-top style writing desk: drawer pedestals, a curved tambour hood with pigeonholes.
+    w, d = 1.4, 0.7
+    for sx in (-1, 1):
+        x = sx * (w / 2 - 0.2)
+        a.box("wood_mid", (0.4, d, 0.7), (x, 0, 0.35), bevel=0.008)
+        for k in range(3):
+            a.box("wood_mid", (0.36, 0.02, 0.2), (x, -d / 2 - 0.006, 0.12 + k * 0.22), bevel=0.005)
+            a.add(sphere(0.014, (x, -d / 2 - 0.03, 0.12 + k * 0.22), scale=(1, 0.8, 1), segments=8, rings=5), "brass")
+    a.box("wood_mid", (w, d, 0.04), (0, 0, 0.72), bevel=0.008)
+    cy, cz, ry, rz = 0.33, 0.1, 0.33, 0.32
+    outer = [(cy - ry * math.sin(math.pi / 2 * k / 12), cz + rz * math.cos(math.pi / 2 * k / 12)) for k in range(13)]
+    inner = [(cy - (ry - 0.02) * math.sin(math.pi / 2 * k / 12), cz + (rz - 0.02) * math.cos(math.pi / 2 * k / 12)) for k in range(13)]
+    shell = outer + list(reversed(inner))
+    a.add(prism(shell, w - 0.06, at=(0, 0, 0.74), axis="X"), "wood_mid")
+    for k in range(1, 12):
+        t = math.pi / 2 * k / 12
+        y, z = cy - (ry + 0.001) * math.sin(t), cz + (rz + 0.001) * math.cos(t)
+        a.box("wood_dark", (w - 0.07, 0.004, 0.006), (0, y, 0.74 + z), rot=(t, 0, 0))
+    side = [(cy, 0.0), (cy, cz + rz)] + [(cy - ry * math.sin(math.pi / 2 * k / 12), cz + rz * math.cos(math.pi / 2 * k / 12)) for k in range(1, 13)] + [(0.0, 0.0)]
+    for sx in (-1, 1):
+        a.add(prism(side, 0.03, at=(sx * (w / 2 - 0.015), 0, 0.74), axis="X"), "wood_mid")
+    a.box("wood_mid", (w - 0.06, 0.02, 0.42), (0, 0.34, 0.74 + 0.21))
+    for x in (-0.4, -0.13, 0.13, 0.4):
+        a.box("wood_mid", (0.015, 0.2, 0.25), (x, 0.24, 0.74 + 0.125))
+    a.box("wood_mid", (w - 0.06, 0.2, 0.015), (0, 0.24, 0.74 + 0.13))
+    a.box("leather_tan", (0.6, 0.4, 0.004), (0, -0.1, 0.742))
+
+
+def desk_chair_04(a):
+    # Cane-back oak swivel chair on castors with a linen seat.
+    sh = 0.47
+    for k in range(5):
+        ang = 2 * math.pi * k / 5 + math.pi / 2
+        x, y = math.cos(ang) * 0.26, math.sin(ang) * 0.26
+        a.add(tube([(0, 0, 0.1), (x, y, 0.06)], 0.02, 6), "oak")
+        a.add(sphere(0.028, (x, y, 0.028), scale=(1, 0.7, 1), segments=10, rings=6), "brass")
+    a.add(cylinder(0.03, 0.28, (0, 0, 0.24), segments=12), "brass")
+    a.add(cylinder(0.24, 0.04, (0, 0, sh - 0.04), segments=24, bevel=0.01), "oak")
+    a.add(cushion((0.44, 0.42, 0.06), at=(0, -0.01, sh + 0.0), round_=0.03, crown=0.2), "linen")
+    from parts import arc_wall
+    back = arc_wall(0.25, 0.23, sh + 0.1, sh + 0.42, math.radians(30), math.radians(150), segments=14, top_round=True)
+    a.add(back, "oak")
+    inner = arc_wall(0.243, 0.237, sh + 0.14, sh + 0.38, math.radians(36), math.radians(144), segments=14, top_round=False)
+    bmesh.ops.translate(inner, vec=Vector((0, -0.002, 0)), verts=inner.verts)
+    a.add(inner, "rattan")
+    for ang in (35, 145):
+        r = math.radians(ang)
+        a.add(tube([(math.cos(r) * 0.2, math.sin(r) * 0.2, sh - 0.03), (math.cos(r) * 0.24, math.sin(r) * 0.24, sh + 0.12)], 0.016, 8), "oak")
+
+
 FAMILIES = [
     {"family": "bed_double", "group": "bedroom", "category": "furniture", "room": "master bedroom", "replaces": "bed_master",
      "priority": 1, "target": (2.0, 2.25, None), "tolerance": 0.08, "tri_budget": 9000, "collision": "box",
@@ -524,6 +654,8 @@ FAMILIES = [
           "desc": "Cream doors with blush panels, brass knobs, arched cornice and bun feet."},
          {"id": "wardrobe_03", "name": "Open walnut wardrobe", "build": wardrobe_03,
           "desc": "Open front with a brass rail of hanging clothes, top shelf boxes and a drawer base."},
+         {"id": "wardrobe_04", "name": "Oak rattan wardrobe", "build": wardrobe_04,
+          "desc": "Oak wardrobe with woven rattan door panels, a cornice, tapered legs and brass bar pulls."},
      ]},
     {"family": "dresser", "group": "bedroom", "category": "furniture", "room": "master, study, living",
      "replaces": "dresser_master, dresser_study, sideboard, hall_console (low storage)", "priority": 2,
@@ -535,9 +667,11 @@ FAMILIES = [
           "desc": "Cream carcass with sage doors and drawers, oak top and plinth, brass bars."},
          {"id": "dresser_03", "name": "Cane and walnut credenza", "build": dresser_03,
           "desc": "Walnut body, rattan fronts with glass doors, leather pulls, hairpin legs."},
+         {"id": "dresser_04", "name": "Pink scalloped chest", "build": dresser_04,
+          "desc": "Blush three-drawer chest with a scalloped apron, brass shell pulls and an oak top."},
      ]},
     {"family": "bookshelf", "group": "bedroom", "category": "furniture", "room": "study, boy's room, girl's room",
-     "replaces": "bookshelf, shelf_boy", "priority": 2, "target": (1.0, 0.42, None), "tolerance": 0.15, "tri_budget": 9000,
+     "replaces": "bookshelf, shelf_boy", "priority": 2, "target": (1.0, 0.42, None), "tolerance": 0.15, "tri_budget": 10000,
      "collision": "box",
      "variants": [
          {"id": "bookshelf_01", "name": "Oak bookcase", "build": bookshelf_01,
@@ -546,6 +680,8 @@ FAMILIES = [
           "desc": "Leaning ladder rails with shelves narrowing upward, books on each."},
          {"id": "bookshelf_03", "name": "Cube storage", "build": bookshelf_03,
           "desc": "Cream 3x4 cube unit with fabric bins and books, 1.4 m tall (kids' rooms)."},
+         {"id": "bookshelf_04", "name": "Arched glass bookcase", "build": bookshelf_04,
+          "desc": "Oak bookcase with an arched crown, open glazing-bar doors over full shelves and two drawers below."},
      ]},
     {"family": "desk", "group": "bedroom", "category": "furniture", "room": "study, bedrooms", "replaces": "desk, desk_girl, desk_boy, desk_master",
      "priority": 2, "target": (1.4, 0.7, None), "tolerance": 0.1, "tri_budget": 3000, "collision": "box",
@@ -557,6 +693,8 @@ FAMILIES = [
           "desc": "Drawer pedestal, walnut top and a low open hutch shelf."},
          {"id": "desk_03", "name": "Trestle desk", "build": desk_03,
           "desc": "Light soft-cornered top on black metal A-frames."},
+         {"id": "desk_04", "name": "Roll-top writing desk", "build": desk_04,
+          "desc": "Twin drawer pedestals, a leather writing pad and a curved slatted hood over pigeonholes."},
      ]},
     {"family": "desk_chair", "group": "bedroom", "category": "furniture", "room": "study, bedrooms",
      "replaces": "desk_chair, chair_master", "priority": 2, "target": (0.5, 0.5, None), "tolerance": 0.2,
@@ -568,5 +706,7 @@ FAMILIES = [
           "desc": "Round wooden seat on a swivel column with a curved spindle back."},
          {"id": "desk_chair_03", "name": "Sage school chair", "build": desk_chair_03,
           "desc": "Rounded sage seat and curved back on oak legs with a pink pad."},
+         {"id": "desk_chair_04", "name": "Cane-back swivel chair", "build": desk_chair_04,
+          "desc": "Oak swivel chair on brass castors with a curved cane back and a linen seat."},
      ]},
 ]

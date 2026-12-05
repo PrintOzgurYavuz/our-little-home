@@ -2100,3 +2100,9 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 - Bathrooms (new `families/bath_garden.py`): towel_stand ×2, laundry_basket ×3, toilet ×2, bathtub ×2.
 - Garden: park_bench ×3, garden_swing ×2, bird_bath ×2, fire_table ×2, outdoor_rug ×3; plus bbq_04, garden_sofa_04, garden_table_04, garden_lounger_04.
 - Library now 181 models; verify, Godot import and `asset_library_test` pass.
+
+### 5 December 2026 --- Blender backlog batches 15-16 (21 models, not placed)
+
+- Props (new `families/props.py`): record_player ×3, photo_frame ×4, dog_house ×2, pet_bed ×2. Models only; the interactive record player and frames are unchanged.
+- P2 variants: wardrobe_04, dresser_04, bookshelf_04, desk_04, desk_chair_04, tv_unit_04, refrigerator_04 (doors on the same front plane as the live fridge), television_04, console_table_04, vanity_04.
+- Library now 202 models; verify, Godot import and `asset_library_test` pass.
