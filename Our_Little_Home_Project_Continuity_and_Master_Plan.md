@@ -2136,3 +2136,18 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 - The library now records `type` and `style` for each asset.
 - New `docs/STYLE_LIBRARIES_PLAN.md`: 10 styles × 21 types, about 40 wall finishes and 25 floors, and how a Decorate mode would save choices per room. Purchases are an idea only; no payment code exists.
 - Style 1, minimalist: 21 models (`families/style_minimalist.py`). Library now 289; verify, Godot import and `asset_library_test` pass. Nothing is placed in the villa yet.
+
+### 5 December 2026 --- Style libraries 2-10 (189 models, not placed)
+
+- The user said "finish the models first", so the wall and floor finishes and the Decorate mode wait until all style sets exist.
+- Nine more style sets, 21 types each, every one built, imported into Godot and photographed in the showroom:
+  - Scandinavian, mid-century modern, industrial, rustic, bohemian, modern luxury, classic and traditional, vintage (1900s-1940s), retro (1950s-1990s).
+  - Each set lives in its own module, `assets/blender/scripts/families/style_<name>.py`. Shared builders (rugs, frames, potted plants, cords, books) are in `families/style_common.py`.
+- After the in-game check, several palette colours were too bright under the warm villa light and were darkened:
+  - cognac, reclaimed, knotty pine, mahogany, burgundy, damask, faded rose.
+  - Models that used them were rebuilt.
+- Library now 478 assets: 268 core plus 210 style models.
+  - verify, Godot import and `asset_library_test` pass.
+  - Nothing is placed in the villa yet.
+- Next, when the user decides: second variants per style, then the wall paint and floor finishes and the Decorate mode.
+  - The Decorate mode changes the villa and the save data, so it needs a new dated backup first.
