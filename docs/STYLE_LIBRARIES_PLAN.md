@@ -84,3 +84,4 @@ These are **materials**, not models. Each finish gets an id, a name, a style tag
 | 2026-12-05 | Style 4, industrial: 21 types (`families/style_industrial.py`); cognac and reclaimed darkened after the in-game check. Library 352. |
 | 2026-12-05 | Style 5, rustic: 21 types (`families/style_rustic.py`); knotty pine darkened after the in-game check. Library 373. |
 | 2026-12-05 | Style 6, bohemian: 21 types (`families/style_bohemian.py`): peacock chair, cane fronts, kilim, macramé, mosaic sideboard. Library 394. |
+| 2026-12-05 | Style 7, modern luxury: 21 types (`families/style_luxury.py`): curved channel sofa, marble nesting tables, fluted walnut, gold ring chandelier; wardrobe given smoked-glass panels after the in-game check. Library 415. |

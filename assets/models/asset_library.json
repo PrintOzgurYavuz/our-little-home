@@ -1192,6 +1192,48 @@
    }
   },
   {
+   "id": "floor_lamp_luxury_01",
+   "name": "Marble arc lamp",
+   "family": "floor_lamp_luxury",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "modern_luxury",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Gold arc lamp on a marble block with a dome shade.",
+   "blend": "assets/blender/decor/floor_lamp_luxury.blend",
+   "glb": "assets/models/decor/floor_lamp_luxury_01.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_luxury_01.glb",
+   "size_m": [
+    0.4,
+    1.1,
+    1.879
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 604,
+   "materials": [
+    "marble",
+    "gold",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_luxury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_lamp_midcentury_01",
    "name": "Three-cone floor lamp",
    "family": "floor_lamp_midcentury",
@@ -1938,6 +1980,47 @@
    "notes": "Ceiling lamp: the top of the model touches the ceiling.",
    "anchors": {},
    "preview": "docs/asset_previews/pendant_lamp_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_luxury_01",
+   "name": "Globe ring chandelier",
+   "family": "pendant_lamp_luxury",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "modern_luxury",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Two-tier gold ring chandelier with opal globes.",
+   "blend": "assets/blender/decor/pendant_lamp_luxury.blend",
+   "glb": "assets/models/decor/pendant_lamp_luxury_01.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_luxury_01.glb",
+   "size_m": [
+    0.887,
+    0.85,
+    0.63
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3288,
+   "materials": [
+    "gold",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -2810,6 +2893,47 @@
    }
   },
   {
+   "id": "rug_luxury_01",
+   "name": "Deco navy rug",
+   "family": "rug_luxury",
+   "group": "living",
+   "type": "rug",
+   "style": "modern_luxury",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Navy rug with a fine double border and an art deco fan.",
+   "blend": "assets/blender/decor/rug_luxury.blend",
+   "glb": "assets/models/decor/rug_luxury_01.glb",
+   "res_path": "res://assets/models/decor/rug_luxury_01.glb",
+   "size_m": [
+    2.6,
+    1.8,
+    0.018
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 688,
+   "materials": [
+    "velvet_navy",
+    "damask"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_luxury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "rug_midcentury_01",
    "name": "Circles rug",
    "family": "rug_midcentury",
@@ -3295,6 +3419,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/table_lamp_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_luxury_01",
+   "name": "Opal globe lamp",
+   "family": "table_lamp_luxury",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "modern_luxury",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Marble base, gold stem and an opal glass globe.",
+   "blend": "assets/blender/decor/table_lamp_luxury.blend",
+   "glb": "assets/models/decor/table_lamp_luxury_01.glb",
+   "res_path": "res://assets/models/decor/table_lamp_luxury_01.glb",
+   "size_m": [
+    0.24,
+    0.24,
+    0.53
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 812,
+   "materials": [
+    "marble",
+    "gold",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -4120,6 +4286,49 @@
    "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
    "anchors": {},
    "preview": "docs/asset_previews/wall_art_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_luxury_01",
+   "name": "Gallery canvas",
+   "family": "wall_art_luxury",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "modern_luxury",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Large canvas with blush and emerald shapes in a slim gold frame.",
+   "blend": "assets/blender/decor/wall_art_luxury.blend",
+   "glb": "assets/models/decor/wall_art_luxury_01.glb",
+   "res_path": "res://assets/models/decor/wall_art_luxury_01.glb",
+   "size_m": [
+    0.9,
+    0.049,
+    1.1
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 336,
+   "materials": [
+    "gold",
+    "cream",
+    "velvet_blush",
+    "velvet_emerald"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -5015,6 +5224,47 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/armchair_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_luxury_01",
+   "name": "Velvet shell chair",
+   "family": "armchair_luxury",
+   "group": "living",
+   "type": "armchair",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Blush velvet channel-back shell chair on a gold swivel disc.",
+   "blend": "assets/blender/furniture/armchair_luxury.blend",
+   "glb": "assets/models/furniture/armchair_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/armchair_luxury_01.glb",
+   "size_m": [
+    0.8,
+    0.76,
+    0.863
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1868,
+   "materials": [
+    "gold",
+    "velvet_blush"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -6008,6 +6258,50 @@
    }
   },
   {
+   "id": "bed_double_luxury_01",
+   "name": "Blush channel bed",
+   "family": "bed_double_luxury",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Blush velvet bed with a tall channel-tufted headboard.",
+   "blend": "assets/blender/furniture/bed_double_luxury.blend",
+   "glb": "assets/models/furniture/bed_double_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/bed_double_luxury_01.glb",
+   "size_m": [
+    2.02,
+    2.225,
+    1.223
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3384,
+   "materials": [
+    "gold",
+    "velvet_blush",
+    "white_paint",
+    "cream",
+    "velvet_emerald"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_luxury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bed_double_midcentury_01",
    "name": "Walnut platform bed",
    "family": "bed_double_midcentury",
@@ -6688,6 +6982,52 @@
    }
   },
   {
+   "id": "bookshelf_luxury_01",
+   "name": "Gold glass \u00e9tag\u00e8re",
+   "family": "bookshelf_luxury",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Gold frame shelves with smoked glass, books, vases and a ring sculpture.",
+   "blend": "assets/blender/furniture/bookshelf_luxury.blend",
+   "glb": "assets/models/furniture/bookshelf_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_luxury_01.glb",
+   "size_m": [
+    1.0,
+    0.38,
+    1.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1568,
+   "materials": [
+    "gold",
+    "smoked_glass",
+    "velvet_navy",
+    "cream",
+    "velvet_emerald",
+    "velvet_blush",
+    "marble"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_luxury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bookshelf_midcentury_01",
    "name": "Walnut wall unit",
    "family": "bookshelf_midcentury",
@@ -7315,6 +7655,52 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/coffee_table_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_luxury_01",
+   "name": "Marble nesting tables",
+   "family": "coffee_table_luxury",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pair of round marble tables on gold drums with books and a bowl.",
+   "blend": "assets/blender/furniture/coffee_table_luxury.blend",
+   "glb": "assets/models/furniture/coffee_table_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_luxury_01.glb",
+   "size_m": [
+    1.37,
+    1.1,
+    0.6
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1892,
+   "materials": [
+    "gold",
+    "brass",
+    "marble",
+    "marble_vein",
+    "velvet_navy",
+    "cream",
+    "velvet_emerald"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -8112,6 +8498,47 @@
    }
   },
   {
+   "id": "desk_chair_luxury_01",
+   "name": "Velvet swivel chair",
+   "family": "desk_chair_luxury",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Emerald velvet tub chair on a gold pedestal.",
+   "blend": "assets/blender/furniture/desk_chair_luxury.blend",
+   "glb": "assets/models/furniture/desk_chair_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_luxury_01.glb",
+   "size_m": [
+    0.6,
+    0.57,
+    0.833
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1372,
+   "materials": [
+    "gold",
+    "velvet_emerald"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_luxury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_chair_midcentury_01",
    "name": "Shell swivel chair",
    "family": "desk_chair_midcentury",
@@ -8321,6 +8748,52 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/desk_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_luxury_01",
+   "name": "Marble writing desk",
+   "family": "desk_luxury",
+   "group": "study",
+   "type": "desk",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Marble desk on gold sled legs with a walnut drawer and a lamp.",
+   "blend": "assets/blender/furniture/desk_luxury.blend",
+   "glb": "assets/models/furniture/desk_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/desk_luxury_01.glb",
+   "size_m": [
+    1.4,
+    0.65,
+    1.196
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 668,
+   "materials": [
+    "gold",
+    "wood_walnut",
+    "marble",
+    "marble_vein",
+    "velvet_navy",
+    "cream",
+    "velvet_emerald"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -8822,6 +9295,47 @@
    }
   },
   {
+   "id": "dining_chair_luxury_01",
+   "name": "Navy channel chair",
+   "family": "dining_chair_luxury",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Navy velvet channel-back dining chair on gold legs.",
+   "blend": "assets/blender/furniture/dining_chair_luxury.blend",
+   "glb": "assets/models/furniture/dining_chair_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_luxury_01.glb",
+   "size_m": [
+    0.514,
+    0.51,
+    0.933
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 788,
+   "materials": [
+    "gold",
+    "velvet_navy"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_luxury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_chair_midcentury_01",
    "name": "Shell dining chair",
    "family": "dining_chair_midcentury",
@@ -9272,6 +9786,49 @@
    }
   },
   {
+   "id": "dining_table_luxury_01",
+   "name": "Oval marble table",
+   "family": "dining_table_luxury",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Oval marble table on twin walnut pedestals with gold collars.",
+   "blend": "assets/blender/furniture/dining_table_luxury.blend",
+   "glb": "assets/models/furniture/dining_table_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/dining_table_luxury_01.glb",
+   "size_m": [
+    2.1,
+    1.05,
+    0.98
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1840,
+   "materials": [
+    "marble",
+    "marble_vein",
+    "wood_walnut",
+    "gold"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_luxury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_table_midcentury_01",
    "name": "Walnut racetrack table",
    "family": "dining_table_midcentury",
@@ -9684,6 +10241,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/dresser_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_luxury_01",
+   "name": "Navy lacquer dresser",
+   "family": "dresser_luxury",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Navy six-drawer dresser with gold bars and a round gold mirror.",
+   "blend": "assets/blender/furniture/dresser_luxury.blend",
+   "glb": "assets/models/furniture/dresser_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/dresser_luxury_01.glb",
+   "size_m": [
+    1.32,
+    0.534,
+    1.62
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2152,
+   "materials": [
+    "gold",
+    "velvet_navy",
+    "marble",
+    "mirror"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -10228,6 +10828,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/nightstand_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_luxury_01",
+   "name": "Marble-top bedside",
+   "family": "nightstand_luxury",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut bedside with a marble top, gold legs and a globe lamp.",
+   "blend": "assets/blender/furniture/nightstand_luxury.blend",
+   "glb": "assets/models/furniture/nightstand_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/nightstand_luxury_01.glb",
+   "size_m": [
+    0.57,
+    0.474,
+    0.84
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1032,
+   "materials": [
+    "gold",
+    "wood_walnut",
+    "marble",
+    "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -10939,6 +11582,49 @@
    }
   },
   {
+   "id": "side_table_luxury_01",
+   "name": "Gold cube side table",
+   "family": "side_table_luxury",
+   "group": "living",
+   "type": "side_table",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Gold frame cube with a smoked glass top and a marble shelf.",
+   "blend": "assets/blender/furniture/side_table_luxury.blend",
+   "glb": "assets/models/furniture/side_table_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/side_table_luxury_01.glb",
+   "size_m": [
+    0.45,
+    0.45,
+    0.72
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 456,
+   "materials": [
+    "gold",
+    "smoked_glass",
+    "marble",
+    "velvet_emerald"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_luxury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "side_table_midcentury_01",
    "name": "Hairpin side table",
    "family": "side_table_midcentury",
@@ -11312,6 +11998,51 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sideboard_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_luxury_01",
+   "name": "Fluted marble sideboard",
+   "family": "sideboard_luxury",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Fluted walnut sideboard with a marble top and gold legs.",
+   "blend": "assets/blender/furniture/sideboard_luxury.blend",
+   "glb": "assets/models/furniture/sideboard_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/sideboard_luxury_01.glb",
+   "size_m": [
+    1.72,
+    0.515,
+    1.25
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2080,
+   "materials": [
+    "gold",
+    "wood_walnut",
+    "marble",
+    "marble_vein",
+    "velvet_blush",
+    "smoked_glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -11830,6 +12561,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sofa_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_luxury_01",
+   "name": "Curved velvet sofa",
+   "family": "sofa_luxury",
+   "group": "living",
+   "type": "sofa",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Curved emerald velvet sofa with a channel-tufted back on a gold plinth.",
+   "blend": "assets/blender/furniture/sofa_luxury.blend",
+   "glb": "assets/models/furniture/sofa_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/sofa_luxury_01.glb",
+   "size_m": [
+    2.26,
+    1.036,
+    0.91
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2264,
+   "materials": [
+    "gold",
+    "velvet_emerald",
+    "velvet_blush",
+    "velvet_navy"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -12391,6 +13165,50 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/tv_unit_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_luxury_01",
+   "name": "Fluted media console",
+   "family": "tv_unit_luxury",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Fluted walnut console with a marble top on a gold plinth.",
+   "blend": "assets/blender/furniture/tv_unit_luxury.blend",
+   "glb": "assets/models/furniture/tv_unit_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_luxury_01.glb",
+   "size_m": [
+    1.92,
+    0.505,
+    0.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2260,
+   "materials": [
+    "gold",
+    "wood_walnut",
+    "marble",
+    "marble_vein",
+    "smoked_glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -12998,6 +13816,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/wardrobe_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_luxury_01",
+   "name": "Smoked glass wardrobe",
+   "family": "wardrobe_luxury",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "modern_luxury",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut wardrobe with gold-framed smoked glass doors.",
+   "blend": "assets/blender/furniture/wardrobe_luxury.blend",
+   "glb": "assets/models/furniture/wardrobe_luxury_01.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_luxury_01.glb",
+   "size_m": [
+    1.32,
+    0.69,
+    2.1
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 892,
+   "materials": [
+    "gold",
+    "wood_walnut",
+    "glass",
+    "smoked_glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -15939,6 +16800,51 @@
    }
   },
   {
+   "id": "plant_luxury_01",
+   "name": "Olive in white planter",
+   "family": "plant_luxury",
+   "group": "plants",
+   "type": "plant",
+   "style": "modern_luxury",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Olive tree in a tall white planter on a gold ring.",
+   "blend": "assets/blender/plants/plant_luxury.blend",
+   "glb": "assets/models/plants/plant_luxury_01.glb",
+   "res_path": "res://assets/models/plants/plant_luxury_01.glb",
+   "size_m": [
+    0.757,
+    0.775,
+    2.066
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1740,
+   "materials": [
+    "matte_white",
+    "soil",
+    "wood_dark",
+    "leaf_light",
+    "sage",
+    "gold"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_luxury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "plant_midcentury_01",
    "name": "Monstera on a stand",
    "family": "plant_midcentury",
@@ -16495,7 +17401,7 @@
    }
   }
  ],
- "generated": "2026-12-05 09:41",
+ "generated": "2026-12-05 09:47",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

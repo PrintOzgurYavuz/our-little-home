@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **394** in **215** families (manifest written 2026-12-05 09:41).
+- Assets: **415** in **236** families (manifest written 2026-12-05 09:47).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -20,6 +20,7 @@ Contents:
 - [armchair](#armchair) (6)
 - [armchair_boho](#armchair-boho) (1)
 - [armchair_industrial](#armchair-industrial) (1)
+- [armchair_luxury](#armchair-luxury) (1)
 - [armchair_midcentury](#armchair-midcentury) (1)
 - [armchair_minimal](#armchair-minimal) (1)
 - [armchair_rustic](#armchair-rustic) (1)
@@ -31,6 +32,7 @@ Contents:
 - [bed_double](#bed-double) (6)
 - [bed_double_boho](#bed-double-boho) (1)
 - [bed_double_industrial](#bed-double-industrial) (1)
+- [bed_double_luxury](#bed-double-luxury) (1)
 - [bed_double_midcentury](#bed-double-midcentury) (1)
 - [bed_double_minimal](#bed-double-minimal) (1)
 - [bed_double_rustic](#bed-double-rustic) (1)
@@ -39,6 +41,7 @@ Contents:
 - [bookshelf](#bookshelf) (4)
 - [bookshelf_boho](#bookshelf-boho) (1)
 - [bookshelf_industrial](#bookshelf-industrial) (1)
+- [bookshelf_luxury](#bookshelf-luxury) (1)
 - [bookshelf_midcentury](#bookshelf-midcentury) (1)
 - [bookshelf_minimal](#bookshelf-minimal) (1)
 - [bookshelf_rustic](#bookshelf-rustic) (1)
@@ -48,6 +51,7 @@ Contents:
 - [coffee_table](#coffee-table) (5)
 - [coffee_table_boho](#coffee-table-boho) (1)
 - [coffee_table_industrial](#coffee-table-industrial) (1)
+- [coffee_table_luxury](#coffee-table-luxury) (1)
 - [coffee_table_midcentury](#coffee-table-midcentury) (1)
 - [coffee_table_minimal](#coffee-table-minimal) (1)
 - [coffee_table_rustic](#coffee-table-rustic) (1)
@@ -58,11 +62,13 @@ Contents:
 - [desk_chair](#desk-chair) (4)
 - [desk_chair_boho](#desk-chair-boho) (1)
 - [desk_chair_industrial](#desk-chair-industrial) (1)
+- [desk_chair_luxury](#desk-chair-luxury) (1)
 - [desk_chair_midcentury](#desk-chair-midcentury) (1)
 - [desk_chair_minimal](#desk-chair-minimal) (1)
 - [desk_chair_rustic](#desk-chair-rustic) (1)
 - [desk_chair_scandi](#desk-chair-scandi) (1)
 - [desk_industrial](#desk-industrial) (1)
+- [desk_luxury](#desk-luxury) (1)
 - [desk_midcentury](#desk-midcentury) (1)
 - [desk_minimal](#desk-minimal) (1)
 - [desk_rustic](#desk-rustic) (1)
@@ -70,6 +76,7 @@ Contents:
 - [dining_chair](#dining-chair) (6)
 - [dining_chair_boho](#dining-chair-boho) (1)
 - [dining_chair_industrial](#dining-chair-industrial) (1)
+- [dining_chair_luxury](#dining-chair-luxury) (1)
 - [dining_chair_midcentury](#dining-chair-midcentury) (1)
 - [dining_chair_minimal](#dining-chair-minimal) (1)
 - [dining_chair_rustic](#dining-chair-rustic) (1)
@@ -77,6 +84,7 @@ Contents:
 - [dining_table](#dining-table) (5)
 - [dining_table_boho](#dining-table-boho) (1)
 - [dining_table_industrial](#dining-table-industrial) (1)
+- [dining_table_luxury](#dining-table-luxury) (1)
 - [dining_table_midcentury](#dining-table-midcentury) (1)
 - [dining_table_minimal](#dining-table-minimal) (1)
 - [dining_table_rustic](#dining-table-rustic) (1)
@@ -84,6 +92,7 @@ Contents:
 - [dresser](#dresser) (4)
 - [dresser_boho](#dresser-boho) (1)
 - [dresser_industrial](#dresser-industrial) (1)
+- [dresser_luxury](#dresser-luxury) (1)
 - [dresser_midcentury](#dresser-midcentury) (1)
 - [dresser_minimal](#dresser-minimal) (1)
 - [dresser_rustic](#dresser-rustic) (1)
@@ -93,6 +102,7 @@ Contents:
 - [nightstand](#nightstand) (4)
 - [nightstand_boho](#nightstand-boho) (1)
 - [nightstand_industrial](#nightstand-industrial) (1)
+- [nightstand_luxury](#nightstand-luxury) (1)
 - [nightstand_midcentury](#nightstand-midcentury) (1)
 - [nightstand_minimal](#nightstand-minimal) (1)
 - [nightstand_rustic](#nightstand-rustic) (1)
@@ -104,6 +114,7 @@ Contents:
 - [side_table](#side-table) (3)
 - [side_table_boho](#side-table-boho) (1)
 - [side_table_industrial](#side-table-industrial) (1)
+- [side_table_luxury](#side-table-luxury) (1)
 - [side_table_midcentury](#side-table-midcentury) (1)
 - [side_table_minimal](#side-table-minimal) (1)
 - [side_table_rustic](#side-table-rustic) (1)
@@ -111,6 +122,7 @@ Contents:
 - [sideboard](#sideboard) (3)
 - [sideboard_boho](#sideboard-boho) (1)
 - [sideboard_industrial](#sideboard-industrial) (1)
+- [sideboard_luxury](#sideboard-luxury) (1)
 - [sideboard_midcentury](#sideboard-midcentury) (1)
 - [sideboard_minimal](#sideboard-minimal) (1)
 - [sideboard_rustic](#sideboard-rustic) (1)
@@ -118,6 +130,7 @@ Contents:
 - [sofa](#sofa) (6)
 - [sofa_boho](#sofa-boho) (1)
 - [sofa_industrial](#sofa-industrial) (1)
+- [sofa_luxury](#sofa-luxury) (1)
 - [sofa_midcentury](#sofa-midcentury) (1)
 - [sofa_minimal](#sofa-minimal) (1)
 - [sofa_rustic](#sofa-rustic) (1)
@@ -127,6 +140,7 @@ Contents:
 - [tv_unit](#tv-unit) (4)
 - [tv_unit_boho](#tv-unit-boho) (1)
 - [tv_unit_industrial](#tv-unit-industrial) (1)
+- [tv_unit_luxury](#tv-unit-luxury) (1)
 - [tv_unit_midcentury](#tv-unit-midcentury) (1)
 - [tv_unit_minimal](#tv-unit-minimal) (1)
 - [tv_unit_rustic](#tv-unit-rustic) (1)
@@ -135,6 +149,7 @@ Contents:
 - [wardrobe](#wardrobe) (4)
 - [wardrobe_boho](#wardrobe-boho) (1)
 - [wardrobe_industrial](#wardrobe-industrial) (1)
+- [wardrobe_luxury](#wardrobe-luxury) (1)
 - [wardrobe_midcentury](#wardrobe-midcentury) (1)
 - [wardrobe_minimal](#wardrobe-minimal) (1)
 - [wardrobe_rustic](#wardrobe-rustic) (1)
@@ -153,6 +168,7 @@ Contents:
 - [floor_lamp](#floor-lamp) (6)
 - [floor_lamp_boho](#floor-lamp-boho) (1)
 - [floor_lamp_industrial](#floor-lamp-industrial) (1)
+- [floor_lamp_luxury](#floor-lamp-luxury) (1)
 - [floor_lamp_midcentury](#floor-lamp-midcentury) (1)
 - [floor_lamp_minimal](#floor-lamp-minimal) (1)
 - [floor_lamp_rustic](#floor-lamp-rustic) (1)
@@ -165,6 +181,7 @@ Contents:
 - [party_decor](#party-decor) (2)
 - [pendant_lamp_boho](#pendant-lamp-boho) (1)
 - [pendant_lamp_industrial](#pendant-lamp-industrial) (1)
+- [pendant_lamp_luxury](#pendant-lamp-luxury) (1)
 - [pendant_lamp_midcentury](#pendant-lamp-midcentury) (1)
 - [pendant_lamp_minimal](#pendant-lamp-minimal) (1)
 - [pendant_lamp_rustic](#pendant-lamp-rustic) (1)
@@ -175,6 +192,7 @@ Contents:
 - [rug](#rug) (6)
 - [rug_boho](#rug-boho) (1)
 - [rug_industrial](#rug-industrial) (1)
+- [rug_luxury](#rug-luxury) (1)
 - [rug_midcentury](#rug-midcentury) (1)
 - [rug_minimal](#rug-minimal) (1)
 - [rug_rustic](#rug-rustic) (1)
@@ -182,6 +200,7 @@ Contents:
 - [table_lamp](#table-lamp) (6)
 - [table_lamp_boho](#table-lamp-boho) (1)
 - [table_lamp_industrial](#table-lamp-industrial) (1)
+- [table_lamp_luxury](#table-lamp-luxury) (1)
 - [table_lamp_midcentury](#table-lamp-midcentury) (1)
 - [table_lamp_minimal](#table-lamp-minimal) (1)
 - [table_lamp_rustic](#table-lamp-rustic) (1)
@@ -192,6 +211,7 @@ Contents:
 - [vase](#vase) (5)
 - [wall_art_boho](#wall-art-boho) (1)
 - [wall_art_industrial](#wall-art-industrial) (1)
+- [wall_art_luxury](#wall-art-luxury) (1)
 - [wall_art_midcentury](#wall-art-midcentury) (1)
 - [wall_art_minimal](#wall-art-minimal) (1)
 - [wall_art_rustic](#wall-art-rustic) (1)
@@ -204,6 +224,7 @@ Contents:
 - [plant](#plant) (8)
 - [plant_boho](#plant-boho) (1)
 - [plant_industrial](#plant-industrial) (1)
+- [plant_luxury](#plant-luxury) (1)
 - [plant_midcentury](#plant-midcentury) (1)
 - [plant_minimal](#plant-minimal) (1)
 - [plant_rustic](#plant-rustic) (1)
@@ -302,6 +323,19 @@ Contents:
 | `armchair_industrial_01` | Leather sling chair | 0.71 × 0.83 × 0.87 | 636 | box | generated | ok | ok |
 
 - `armchair_industrial_01` (`assets/models/furniture/armchair_industrial_01.glb`): Black steel tube chair with a cognac leather sling seat and back.
+
+## armchair_luxury
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/armchair_luxury.blend`.
+- Contact sheet: [armchair_luxury.jpg](asset_previews/armchair_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `armchair_luxury_01` | Velvet shell chair | 0.80 × 0.76 × 0.86 | 1868 | box | generated | ok | ok |
+
+- `armchair_luxury_01` (`assets/models/furniture/armchair_luxury_01.glb`): Blush velvet channel-back shell chair on a gold swivel disc.
 
 ## armchair_midcentury
 
@@ -474,6 +508,19 @@ Contents:
 
 - `bed_double_industrial_01` (`assets/models/furniture/bed_double_industrial_01.glb`): Black steel pipe bed with a plank headboard and grey linen.
 
+## bed_double_luxury
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bed_double_luxury.blend`.
+- Contact sheet: [bed_double_luxury.jpg](asset_previews/bed_double_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bed_double_luxury_01` | Blush channel bed | 2.02 × 2.23 × 1.22 | 3384 | box | generated | ok | ok |
+
+- `bed_double_luxury_01` (`assets/models/furniture/bed_double_luxury_01.glb`): Blush velvet bed with a tall channel-tufted headboard.
+
 ## bed_double_midcentury
 
 - Category `furniture`, priority P3, room: bedroom.
@@ -592,6 +639,19 @@ Contents:
 | `bookshelf_industrial_01` | Pipe shelving | 1.10 × 0.32 × 2.00 | 2080 | box | generated | ok | ok |
 
 - `bookshelf_industrial_01` (`assets/models/furniture/bookshelf_industrial_01.glb`): Black pipe shelving with reclaimed plank shelves, books and a bulb.
+
+## bookshelf_luxury
+
+- Category `furniture`, priority P3, room: living, study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bookshelf_luxury.blend`.
+- Contact sheet: [bookshelf_luxury.jpg](asset_previews/bookshelf_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bookshelf_luxury_01` | Gold glass étagère | 1.00 × 0.38 × 1.90 | 1568 | box | generated | ok | ok |
+
+- `bookshelf_luxury_01` (`assets/models/furniture/bookshelf_luxury_01.glb`): Gold frame shelves with smoked glass, books, vases and a ring sculpture.
 
 ## bookshelf_midcentury
 
@@ -721,6 +781,19 @@ Contents:
 | `coffee_table_industrial_01` | Factory cart table | 1.20 × 0.70 × 0.38 | 1338 | box | generated | ok | ok |
 
 - `coffee_table_industrial_01` (`assets/models/furniture/coffee_table_industrial_01.glb`): Reclaimed plank coffee table on a steel frame with cast-iron wheels.
+
+## coffee_table_luxury
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/coffee_table_luxury.blend`.
+- Contact sheet: [coffee_table_luxury.jpg](asset_previews/coffee_table_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `coffee_table_luxury_01` | Marble nesting tables | 1.37 × 1.10 × 0.60 | 1892 | box | generated | ok | ok |
+
+- `coffee_table_luxury_01` (`assets/models/furniture/coffee_table_luxury_01.glb`): Pair of round marble tables on gold drums with books and a bowl.
 
 ## coffee_table_midcentury
 
@@ -872,6 +945,19 @@ Contents:
 
 - `desk_chair_industrial_01` (`assets/models/furniture/desk_chair_industrial_01.glb`): Wooden drafting stool on a steel crank column with a foot ring.
 
+## desk_chair_luxury
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_chair_luxury.blend`.
+- Contact sheet: [desk_chair_luxury.jpg](asset_previews/desk_chair_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_chair_luxury_01` | Velvet swivel chair | 0.60 × 0.57 × 0.83 | 1372 | box | generated | ok | ok |
+
+- `desk_chair_luxury_01` (`assets/models/furniture/desk_chair_luxury_01.glb`): Emerald velvet tub chair on a gold pedestal.
+
 ## desk_chair_midcentury
 
 - Category `furniture`, priority P3, room: study.
@@ -936,6 +1022,19 @@ Contents:
 | `desk_industrial_01` | Pipe desk | 1.40 × 0.65 × 1.07 | 1644 | box | generated | ok | ok |
 
 - `desk_industrial_01` (`assets/models/furniture/desk_industrial_01.glb`): Reclaimed plank desk on pipe legs with a shelf, laptop and bulb lamp.
+
+## desk_luxury
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_luxury.blend`.
+- Contact sheet: [desk_luxury.jpg](asset_previews/desk_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_luxury_01` | Marble writing desk | 1.40 × 0.65 × 1.20 | 668 | box | generated | ok | ok |
+
+- `desk_luxury_01` (`assets/models/furniture/desk_luxury_01.glb`): Marble desk on gold sled legs with a walnut drawer and a lamp.
 
 ## desk_midcentury
 
@@ -1039,6 +1138,19 @@ Contents:
 
 - `dining_chair_industrial_01` (`assets/models/furniture/dining_chair_industrial_01.glb`): Raw steel café chair with a curved back and cross braces.
 
+## dining_chair_luxury
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_chair_luxury.blend`.
+- Contact sheet: [dining_chair_luxury.jpg](asset_previews/dining_chair_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_chair_luxury_01` | Navy channel chair | 0.51 × 0.51 × 0.93 | 788 | box | generated | ok | ok |
+
+- `dining_chair_luxury_01` (`assets/models/furniture/dining_chair_luxury_01.glb`): Navy velvet channel-back dining chair on gold legs.
+
 ## dining_chair_midcentury
 
 - Category `furniture`, priority P3, room: dining.
@@ -1139,6 +1251,19 @@ Contents:
 
 - `dining_table_industrial_01` (`assets/models/furniture/dining_table_industrial_01.glb`): Thick reclaimed plank table on black steel U-legs.
 
+## dining_table_luxury
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_table_luxury.blend`.
+- Contact sheet: [dining_table_luxury.jpg](asset_previews/dining_table_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_table_luxury_01` | Oval marble table | 2.10 × 1.05 × 0.98 | 1840 | box | generated | ok | ok |
+
+- `dining_table_luxury_01` (`assets/models/furniture/dining_table_luxury_01.glb`): Oval marble table on twin walnut pedestals with gold collars.
+
 ## dining_table_midcentury
 
 - Category `furniture`, priority P3, room: dining.
@@ -1235,6 +1360,19 @@ Contents:
 | `dresser_industrial_01` | Apothecary chest | 1.20 × 0.48 × 1.00 | 2796 | box | generated | ok | ok |
 
 - `dresser_industrial_01` (`assets/models/furniture/dresser_industrial_01.glb`): Reclaimed apothecary chest with twenty small drawers and labels.
+
+## dresser_luxury
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dresser_luxury.blend`.
+- Contact sheet: [dresser_luxury.jpg](asset_previews/dresser_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dresser_luxury_01` | Navy lacquer dresser | 1.32 × 0.53 × 1.62 | 2152 | box | generated | ok | ok |
+
+- `dresser_luxury_01` (`assets/models/furniture/dresser_luxury_01.glb`): Navy six-drawer dresser with gold bars and a round gold mirror.
 
 ## dresser_midcentury
 
@@ -1361,6 +1499,19 @@ Contents:
 | `nightstand_industrial_01` | Tool cabinet nightstand | 0.46 × 0.39 × 0.77 | 1288 | box | generated | ok | ok |
 
 - `nightstand_industrial_01` (`assets/models/furniture/nightstand_industrial_01.glb`): Rust-red steel tool cabinet on castors with a pipe lamp.
+
+## nightstand_luxury
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/nightstand_luxury.blend`.
+- Contact sheet: [nightstand_luxury.jpg](asset_previews/nightstand_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `nightstand_luxury_01` | Marble-top bedside | 0.57 × 0.47 × 0.84 | 1032 | box | generated | ok | ok |
+
+- `nightstand_luxury_01` (`assets/models/furniture/nightstand_luxury_01.glb`): Walnut bedside with a marble top, gold legs and a globe lamp.
 
 ## nightstand_midcentury
 
@@ -1519,6 +1670,19 @@ Contents:
 
 - `side_table_industrial_01` (`assets/models/furniture/side_table_industrial_01.glb`): Rust-red steel drum with a reclaimed wood lid.
 
+## side_table_luxury
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/side_table_luxury.blend`.
+- Contact sheet: [side_table_luxury.jpg](asset_previews/side_table_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `side_table_luxury_01` | Gold cube side table | 0.45 × 0.45 × 0.72 | 456 | box | generated | ok | ok |
+
+- `side_table_luxury_01` (`assets/models/furniture/side_table_luxury_01.glb`): Gold frame cube with a smoked glass top and a marble shelf.
+
 ## side_table_midcentury
 
 - Category `furniture`, priority P3, room: living.
@@ -1613,6 +1777,19 @@ Contents:
 | `sideboard_industrial_01` | Barn-door sideboard | 1.70 × 0.54 × 1.05 | 804 | box | generated | ok | ok |
 
 - `sideboard_industrial_01` (`assets/models/furniture/sideboard_industrial_01.glb`): Reclaimed wood sideboard with sliding barn doors on a black rail.
+
+## sideboard_luxury
+
+- Category `furniture`, priority P3, room: dining, living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sideboard_luxury.blend`.
+- Contact sheet: [sideboard_luxury.jpg](asset_previews/sideboard_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sideboard_luxury_01` | Fluted marble sideboard | 1.72 × 0.52 × 1.25 | 2080 | box | generated | ok | ok |
+
+- `sideboard_luxury_01` (`assets/models/furniture/sideboard_luxury_01.glb`): Fluted walnut sideboard with a marble top and gold legs.
 
 ## sideboard_midcentury
 
@@ -1715,6 +1892,19 @@ Contents:
 | `sofa_industrial_01` | Industrial leather sofa | 2.10 × 0.93 × 0.90 | 3496 | box | generated | ok | ok |
 
 - `sofa_industrial_01` (`assets/models/furniture/sofa_industrial_01.glb`): Cognac leather sofa with a channel back on a black steel frame.
+
+## sofa_luxury
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sofa_luxury.blend`.
+- Contact sheet: [sofa_luxury.jpg](asset_previews/sofa_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sofa_luxury_01` | Curved velvet sofa | 2.26 × 1.04 × 0.91 | 2264 | box | generated | ok | ok |
+
+- `sofa_luxury_01` (`assets/models/furniture/sofa_luxury_01.glb`): Curved emerald velvet sofa with a channel-tufted back on a gold plinth.
 
 ## sofa_midcentury
 
@@ -1842,6 +2032,19 @@ Contents:
 
 - `tv_unit_industrial_01` (`assets/models/furniture/tv_unit_industrial_01.glb`): Reclaimed wood console with wire-mesh doors on a black steel frame.
 
+## tv_unit_luxury
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/tv_unit_luxury.blend`.
+- Contact sheet: [tv_unit_luxury.jpg](asset_previews/tv_unit_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `tv_unit_luxury_01` | Fluted media console | 1.92 × 0.51 × 0.90 | 2260 | box | generated | ok | ok |
+
+- `tv_unit_luxury_01` (`assets/models/furniture/tv_unit_luxury_01.glb`): Fluted walnut console with a marble top on a gold plinth.
+
 ## tv_unit_midcentury
 
 - Category `furniture`, priority P3, room: living.
@@ -1958,6 +2161,19 @@ Contents:
 | `wardrobe_industrial_01` | Locker wardrobe | 1.10 × 0.53 × 1.90 | 1164 | box | generated | ok | ok |
 
 - `wardrobe_industrial_01` (`assets/models/furniture/wardrobe_industrial_01.glb`): Three-door steel locker wardrobe with vents and number plates.
+
+## wardrobe_luxury
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/wardrobe_luxury.blend`.
+- Contact sheet: [wardrobe_luxury.jpg](asset_previews/wardrobe_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wardrobe_luxury_01` | Smoked glass wardrobe | 1.32 × 0.69 × 2.10 | 892 | box | generated | ok | ok |
+
+- `wardrobe_luxury_01` (`assets/models/furniture/wardrobe_luxury_01.glb`): Walnut wardrobe with gold-framed smoked glass doors.
 
 ## wardrobe_midcentury
 
@@ -2225,6 +2441,19 @@ Contents:
 
 - `floor_lamp_industrial_01` (`assets/models/decor/floor_lamp_industrial_01.glb`): Black tripod lamp with a steel spotlight drum.
 
+## floor_lamp_luxury
+
+- Category `decor`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/floor_lamp_luxury.blend`.
+- Contact sheet: [floor_lamp_luxury.jpg](asset_previews/floor_lamp_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `floor_lamp_luxury_01` | Marble arc lamp | 0.40 × 1.10 × 1.88 | 604 | cylinder | generated | ok | ok |
+
+- `floor_lamp_luxury_01` (`assets/models/decor/floor_lamp_luxury_01.glb`): Gold arc lamp on a marble block with a dome shade.
+
 ## floor_lamp_midcentury
 
 - Category `decor`, priority P3, room: living.
@@ -2395,6 +2624,20 @@ Contents:
 
 - `pendant_lamp_industrial_01` (`assets/models/decor/pendant_lamp_industrial_01.glb`): Black enamel factory dome with an Edison bulb.
 
+## pendant_lamp_luxury
+
+- Category `decor`, priority P3, room: ceiling.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/pendant_lamp_luxury.blend`.
+- Contact sheet: [pendant_lamp_luxury.jpg](asset_previews/pendant_lamp_luxury.jpg)
+- Note: Ceiling lamp: the top of the model touches the ceiling.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `pendant_lamp_luxury_01` | Globe ring chandelier | 0.89 × 0.85 × 0.63 | 3288 | none | generated | ok | ok |
+
+- `pendant_lamp_luxury_01` (`assets/models/decor/pendant_lamp_luxury_01.glb`): Two-tier gold ring chandelier with opal globes.
+
 ## pendant_lamp_midcentury
 
 - Category `decor`, priority P3, room: ceiling.
@@ -2553,6 +2796,19 @@ Contents:
 
 - `rug_industrial_01` (`assets/models/decor/rug_industrial_01.glb`): Faded grey rug with rust and charcoal bands and diamonds.
 
+## rug_luxury
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/rug_luxury.blend`.
+- Contact sheet: [rug_luxury.jpg](asset_previews/rug_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `rug_luxury_01` | Deco navy rug | 2.60 × 1.80 × 0.02 | 688 | none | generated | ok | ok |
+
+- `rug_luxury_01` (`assets/models/decor/rug_luxury_01.glb`): Navy rug with a fine double border and an art deco fan.
+
 ## rug_midcentury
 
 - Category `decor`, priority P3, room: living, bedroom.
@@ -2653,6 +2909,19 @@ Contents:
 | `table_lamp_industrial_01` | Pipe Edison lamp | 0.27 × 0.14 × 0.40 | 548 | cylinder | generated | ok | ok |
 
 - `table_lamp_industrial_01` (`assets/models/decor/table_lamp_industrial_01.glb`): Black pipe lamp with a caged Edison bulb on a wood block.
+
+## table_lamp_luxury
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/table_lamp_luxury.blend`.
+- Contact sheet: [table_lamp_luxury.jpg](asset_previews/table_lamp_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `table_lamp_luxury_01` | Opal globe lamp | 0.24 × 0.24 × 0.53 | 812 | cylinder | generated | ok | ok |
+
+- `table_lamp_luxury_01` (`assets/models/decor/table_lamp_luxury_01.glb`): Marble base, gold stem and an opal glass globe.
 
 ## table_lamp_midcentury
 
@@ -2805,6 +3074,20 @@ Contents:
 | `wall_art_industrial_01` | House blueprint | 0.90 × 0.03 × 0.70 | 228 | none | generated | ok | ok |
 
 - `wall_art_industrial_01` (`assets/models/decor/wall_art_industrial_01.glb`): House blueprint print in a black metal frame.
+
+## wall_art_luxury
+
+- Category `decor`, priority P3, room: any wall.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/wall_art_luxury.blend`.
+- Contact sheet: [wall_art_luxury.jpg](asset_previews/wall_art_luxury.jpg)
+- Note: Hangs on a wall; origin at the bottom centre, back at +Y.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wall_art_luxury_01` | Gallery canvas | 0.90 × 0.05 × 1.10 | 336 | none | generated | ok | ok |
+
+- `wall_art_luxury_01` (`assets/models/decor/wall_art_luxury_01.glb`): Large canvas with blush and emerald shapes in a slim gold frame.
 
 ## wall_art_midcentury
 
@@ -3005,6 +3288,19 @@ Contents:
 | `plant_industrial_01` | Fig in concrete | 0.42 × 0.45 × 1.64 | 800 | cylinder | generated | ok | ok |
 
 - `plant_industrial_01` (`assets/models/plants/plant_industrial_01.glb`): Fig tree in a tall concrete cylinder.
+
+## plant_luxury
+
+- Category `plants`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/plants/plant_luxury.blend`.
+- Contact sheet: [plant_luxury.jpg](asset_previews/plant_luxury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `plant_luxury_01` | Olive in white planter | 0.76 × 0.78 × 2.07 | 1740 | cylinder | generated | ok | ok |
+
+- `plant_luxury_01` (`assets/models/plants/plant_luxury_01.glb`): Olive tree in a tall white planter on a gold ring.
 
 ## plant_midcentury
 
