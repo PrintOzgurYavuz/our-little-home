@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **260** in **81** families (manifest written 2026-12-05 02:17).
+- Assets: **268** in **89** families (manifest written 2026-12-05 02:19).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -87,16 +87,24 @@ Contents:
 - [bird_bath](#bird-bath) (2)
 - [dog_house](#dog-house) (2)
 - [fire_table](#fire-table) (2)
+- [fountain](#fountain) (1)
 - [garden_armchair](#garden-armchair) (2)
 - [garden_chair](#garden-chair) (3)
+- [garden_gnome](#garden-gnome) (1)
 - [garden_lantern](#garden-lantern) (4)
 - [garden_lounger](#garden-lounger) (4)
 - [garden_sofa](#garden-sofa) (4)
 - [garden_swing](#garden-swing) (2)
 - [garden_table](#garden-table) (4)
+- [hammock](#hammock) (1)
+- [mailbox](#mailbox) (1)
 - [outdoor_rug](#outdoor-rug) (3)
 - [parasol](#parasol) (3)
 - [park_bench](#park-bench) (3)
+- [potting_bench](#potting-bench) (1)
+- [rose_arch](#rose-arch) (1)
+- [watering_can](#watering-can) (1)
+- [wheelbarrow](#wheelbarrow) (1)
 
 ## camera
 
@@ -1359,6 +1367,19 @@ Contents:
 - `fire_table_01` (`assets/models/outdoor/fire_table_01.glb`): Square concrete table with a black burner tray, lava stones and low flames.
 - `fire_table_02` (`assets/models/outdoor/fire_table_02.glb`): Wide rust-coloured bowl on three black legs with crossed logs and flames.
 
+## fountain
+
+- Category `outdoor`, priority P3, room: garden.
+- Replaces: (new).
+- Blender source: `assets/blender/outdoor/fountain.blend`.
+- Contact sheet: [fountain.jpg](asset_previews/fountain.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `fountain_01` | Tiered stone fountain | 1.52 × 1.52 × 1.36 | 1722 | cylinder | generated | ok | ok |
+
+- `fountain_01` (`assets/models/outdoor/fountain_01.glb`): Two-tier stone fountain with water in the basins, falling streams and ripples.
+
 ## garden_armchair
 
 - Category `outdoor`, priority P2, room: lounge corner, pool deck.
@@ -1391,6 +1412,19 @@ Contents:
 - `garden_chair_01` (`assets/models/outdoor/garden_chair_01.glb`): Black metal X frame with teak seat and back slats.
 - `garden_chair_02` (`assets/models/outdoor/garden_chair_02.glb`): Sage tube frame with cream cord seat and back and a terracotta pad.
 - `garden_chair_03` (`assets/models/outdoor/garden_chair_03.glb`): Rounded cream seat with a curved low back on tapered legs.
+
+## garden_gnome
+
+- Category `outdoor`, priority P5, room: garden.
+- Replaces: (new).
+- Blender source: `assets/blender/outdoor/garden_gnome.blend`.
+- Contact sheet: [garden_gnome.jpg](asset_previews/garden_gnome.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `garden_gnome_01` | Garden gnome | 0.21 × 0.20 × 0.43 | 1320 | none | generated | ok | ok |
+
+- `garden_gnome_01` (`assets/models/outdoor/garden_gnome_01.glb`): Little gnome with a red hat, white beard and a lantern.
 
 ## garden_lantern
 
@@ -1486,6 +1520,33 @@ Contents:
 - `garden_table_03` (`assets/models/outdoor/garden_table_03.glb`): Light wood picnic table with attached benches and A-frame legs.
 - `garden_table_04` (`assets/models/outdoor/garden_table_04.glb`): White cast-metal oval table with a lattice top, curved legs and a ring stretcher.
 
+## hammock
+
+- Category `outdoor`, priority P3, room: garden.
+- Replaces: (new).
+- Blender source: `assets/blender/outdoor/hammock.blend`.
+- Contact sheet: [hammock.jpg](asset_previews/hammock.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `hammock_01` | Hammock on a stand | 2.99 × 0.92 × 1.22 | 1720 | box | generated | ok | ok |
+
+- `hammock_01` (`assets/models/outdoor/hammock_01.glb`): Striped fabric hammock with a pillow on a curved teak stand.
+
+## mailbox
+
+- Category `outdoor`, priority P5, room: front garden.
+- Replaces: (new).
+- Blender source: `assets/blender/outdoor/mailbox.blend`.
+- Contact sheet: [mailbox.jpg](asset_previews/mailbox.jpg)
+- Note: Model only; no mail logic.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `mailbox_01` | Post mailbox | 0.22 × 0.46 × 1.42 | 348 | box | generated | ok | ok |
+
+- `mailbox_01` (`assets/models/outdoor/mailbox_01.glb`): Round-topped sage mailbox with a red flag on a white post.
+
 ## outdoor_rug
 
 - Category `outdoor`, priority P3, room: pergola, terrace, balcony.
@@ -1537,3 +1598,56 @@ Contents:
 - `park_bench_01` (`assets/models/outdoor/park_bench_01.glb`): Black scrolled cast-iron ends with teak slats on the seat and the reclined back.
 - `park_bench_02` (`assets/models/outdoor/park_bench_02.glb`): Teak bench with curved arms, a slatted back and a striped seat cushion.
 - `park_bench_03` (`assets/models/outdoor/park_bench_03.glb`): Backless bench: a thick teak plank on two stone blocks with an ochre cushion.
+
+## potting_bench
+
+- Category `outdoor`, priority P4, room: garden.
+- Replaces: (new).
+- Blender source: `assets/blender/outdoor/potting_bench.blend`.
+- Contact sheet: [potting_bench.jpg](asset_previews/potting_bench.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `potting_bench_01` | Potting bench | 1.20 × 0.50 × 1.45 | 5096 | box | generated | ok | ok |
+
+- `potting_bench_01` (`assets/models/outdoor/potting_bench_01.glb`): Potting bench with herb pots on a back shelf, a seed tray, tools and stacked pots.
+
+## rose_arch
+
+- Category `outdoor`, priority P3, room: garden path.
+- Replaces: (new).
+- Blender source: `assets/blender/outdoor/rose_arch.blend`.
+- Contact sheet: [rose_arch.jpg](asset_previews/rose_arch.jpg)
+- Note: Walk-through: give it side colliders only if needed.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `rose_arch_01` | Rose arch | 1.48 × 0.73 × 2.40 | 13256 | none | generated | ok | ok |
+
+- `rose_arch_01` (`assets/models/outdoor/rose_arch_01.glb`): Black iron garden arch smothered in climbing roses in pink and cream.
+
+## watering_can
+
+- Category `outdoor`, priority P4, room: garden.
+- Replaces: (new).
+- Blender source: `assets/blender/outdoor/watering_can.blend`.
+- Contact sheet: [watering_can.jpg](asset_previews/watering_can.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `watering_can_01` | Zinc watering can | 0.56 × 0.22 × 0.35 | 782 | box | generated | ok | ok |
+
+- `watering_can_01` (`assets/models/outdoor/watering_can_01.glb`): Galvanised watering can with a long spout and rose head.
+
+## wheelbarrow
+
+- Category `outdoor`, priority P4, room: garden.
+- Replaces: (new).
+- Blender source: `assets/blender/outdoor/wheelbarrow.blend`.
+- Contact sheet: [wheelbarrow.jpg](asset_previews/wheelbarrow.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wheelbarrow_01` | Wheelbarrow of flowers | 0.65 × 1.67 × 0.65 | 3696 | box | generated | ok | ok |
+
+- `wheelbarrow_01` (`assets/models/outdoor/wheelbarrow_01.glb`): Wooden wheelbarrow carrying three terracotta pots of flowers.

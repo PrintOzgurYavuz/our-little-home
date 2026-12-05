@@ -281,14 +281,14 @@ Priority, from the top:
 
 ## Batch 24 — garden extras
 
-- [ ] `hammock_01` Rope hammock on a wooden stand.
-- [ ] `rose_arch_01` Garden arch covered with climbing roses.
-- [ ] `fountain_01` Tiered stone fountain with water.
-- [ ] `wheelbarrow_01` Wooden wheelbarrow with flower pots.
-- [ ] `watering_can_01` Zinc watering can.
-- [ ] `potting_bench_01` Potting bench with pots and tools.
-- [ ] `mailbox_01` Post-mounted mailbox (model only).
-- [ ] `garden_gnome_01` Small garden gnome.
+- [x] `hammock_01` Rope hammock on a wooden stand.
+- [x] `rose_arch_01` Garden arch covered with climbing roses.
+- [x] `fountain_01` Tiered stone fountain with water.
+- [x] `wheelbarrow_01` Wooden wheelbarrow with flower pots.
+- [x] `watering_can_01` Zinc watering can.
+- [x] `potting_bench_01` Potting bench with pots and tools.
+- [x] `mailbox_01` Post-mounted mailbox (model only).
+- [x] `garden_gnome_01` Small garden gnome.
 
 ---
 
@@ -313,3 +313,4 @@ Priority, from the top:
 | 2026-12-05 09:00 | dressing_table ×2, floor_mirror ×2, clothes_rail_01 | Batch 21. |
 | 2026-12-05 09:25 | teepee_01, toy_chest_01, kids_table_01, rocking_chair_01, easel_01 | Batch 22. |
 | 2026-12-05 09:50 | coffee_machine ×2, kettle_01, toaster_01, stand_mixer_01, fruit_bowl_01, bread_board_01 | Batch 23. |
+| 2026-12-05 10:20 | hammock, rose_arch, fountain, wheelbarrow, watering_can, potting_bench, mailbox, garden_gnome | Batch 24. Rose arch foliage rebuilt denser with bigger roses (budget 16000). All 24 batches done. |

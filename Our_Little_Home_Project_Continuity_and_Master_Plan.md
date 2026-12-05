@@ -2111,3 +2111,17 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 
 - Decor variants: floor_lamp_05-06, table_lamp_05-06, rug_05-06, plant_06-08, flower_vase_05, vase_04-05, wall_mirror_04, toy_04-06, coat_stand_03; outdoor planter_04, parasol_03, garden_lantern_04.
 - Library now 222 models; verify, Godot import and `asset_library_test` pass.
+
+### 5 December 2026 --- Blender backlog batches 18-24 (54 models, not placed)
+
+- Batch 18 seasonal (in `families/props.py`): christmas_tree ×2, gift_box ×2, candles ×2.
+- New module `families/party_home.py`:
+  - Batch 19, the birthday: birthday_cake ×2, balloons ×2 (heart balloons built from stacked heart prisms), party_decor ×2 (bunting, champagne bucket).
+  - Batch 20, living: pouf ×3, bar_cart ×2, piano ×2, magazine_rack ×2.
+  - Batch 21, bedroom: dressing_table ×2, floor_mirror ×2, clothes_rail_01.
+  - Batch 22, children's rooms: teepee_01, toy_chest_01, kids_table_01, rocking_chair_01, easel_01.
+  - Batch 23, kitchen counter: coffee_machine ×2, kettle_01, toaster_01, stand_mixer_01, fruit_bowl_01, bread_board_01.
+  - Batch 24, garden: hammock_01, rose_arch_01, fountain_01, wheelbarrow_01, watering_can_01, potting_bench_01, mailbox_01 (model only), garden_gnome_01.
+- Every item in `docs/BLENDER_BACKLOG.md` is now ticked.
+- Library now 268 models; verify, Godot import and `asset_library_test` pass.
+- Visual checks come only from Blender Workbench contact sheets. Nothing is placed in the villa, and no game logic changed.

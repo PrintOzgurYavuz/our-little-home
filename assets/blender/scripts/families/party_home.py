@@ -800,6 +800,219 @@ def bread_board_01(a):
     a.box("wood_dark", (0.1, 0.022, 0.016), (0.16, -0.1, 0.03), bevel=0.005)
 
 
+# --- Garden extras ---------------------------------------------------------------------
+
+
+def _tpot(a, x, y, z, r, h, mat="terracotta", plant=None, seed=1):
+    a.add(lathe([(r * 0.72, 0.0), (r, h)], at=(x, y, z), segments=14), mat)
+    a.add(torus(r, 0.01, at=(x, y, z + h), segments=14, minor_segments=4), mat)
+    a.add(cylinder(r * 0.95, 0.01, (x, y, z + h - 0.015), segments=14), "soil")
+    if plant == "flowers":
+        rr = rng(seed)
+        for k in range(5):
+            ang = 2 * math.pi * k / 5 + rr.uniform(0, 0.5)
+            px, py = x + math.cos(ang) * r * 0.5, y + math.sin(ang) * r * 0.5
+            a.add(sphere(r * 0.45, (px, py, z + h + r * 0.2), segments=8, rings=5), ("leaf", "leaf_light")[k % 2])
+            a.add(sphere(r * 0.3, (px, py, z + h + r * 0.5), segments=8, rings=5), ("flower_pink", "flower_cream", "flower_lilac", "flower_orange", "flower_pink")[(k + seed) % 5])
+    elif plant == "herb":
+        leaf_crown(a, seed, (x, y, z + h - 0.01), 7, r * 1.6, r * 0.5, pitch=(0.2, 0.8))
+
+
+def _rose(a, x, y, z, mat, r=0.03):
+    a.add(sphere(r, (x, y, z), scale=(1, 1, 0.8), segments=8, rings=5), mat)
+    a.add(torus(r * 0.75, r * 0.35, at=(x, y, z - r * 0.15), segments=8, minor_segments=4), mat)
+
+
+def hammock_01(a):
+    # Striped fabric hammock with a pillow, on a curved laminated wood stand.
+    for sy in (-1, 1):
+        a.box("teak", (2.2, 0.08, 0.08), (0, sy * 0.42, 0.04), bevel=0.01)
+    a.box("teak", (0.08, 0.92, 0.06), (0, 0, 0.11), bevel=0.01)
+    for sx in (-1, 1):
+        pts = [(sx * (1.05 + 0.42 * (k / 8) ** 1.4), 0.0, 0.08 + 1.1 * math.sin(math.pi / 2 * k / 8)) for k in range(9)]
+        for sy in (-1, 1):
+            a.add(tube([(p[0], sy * 0.42 * (1 - k / 8) , p[2]) for k, p in enumerate(pts)], 0.04, 8), "teak")
+        a.add(cylinder(0.025, 0.1, (sx * 1.47, 0.0, 1.16), segments=8), "metal_black")
+    # Spreader bars, ropes, sagging bed.
+    nx, ny = 14, 6
+    bm = bmesh.new()
+    top, bot = [], []
+    for i in range(nx + 1):
+        u = -1 + 2 * i / nx
+        row_t, row_b = [], []
+        for j in range(ny + 1):
+            v = -1 + 2 * j / ny
+            x, y = u * 0.95, v * 0.42 * (1 - 0.08 * abs(u))
+            z = 0.88 - 0.4 * (1 - u * u) - 0.05 * (v * v) * (1 - u * u)
+            row_t.append(bm.verts.new((x, y, z + 0.01)))
+            row_b.append(bm.verts.new((x, y, z - 0.01)))
+        top.append(row_t)
+        bot.append(row_b)
+    for i in range(nx):
+        for j in range(ny):
+            bm.faces.new((top[i][j], top[i + 1][j], top[i + 1][j + 1], top[i][j + 1]))
+            bm.faces.new((bot[i][j], bot[i][j + 1], bot[i + 1][j + 1], bot[i + 1][j]))
+    for i in range(nx):
+        bm.faces.new((top[i][0], bot[i][0], bot[i + 1][0], top[i + 1][0]))
+        bm.faces.new((top[i][ny], top[i + 1][ny], bot[i + 1][ny], bot[i][ny]))
+    for i in (0, nx):
+        for j in range(ny):
+            bm.faces.new((top[i][j], top[i][j + 1], bot[i][j + 1], bot[i][j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    a.add(bm, "outdoor_stripe")
+    for sx in (-1, 1):
+        a.add(cylinder(0.015, 0.92, (sx * 0.97, 0.0, 0.89), segments=8, axis="Y"), "teak")
+        for k in range(5):
+            y = -0.4 + k * 0.2
+            a.add(tube([(sx * 0.97, y, 0.89), (sx * 1.45, 0.0, 1.12)], 0.004, 4), "linen")
+    a.add(cushion((0.22, 0.5, 0.12), (-0.72, 0.0, 0.66), round_=0.05, crown=0.3, rot=(0, 0.5, 0)), "cream")
+
+
+def rose_arch_01(a):
+    # Black iron garden arch with lattice sides, smothered in climbing roses.
+    w, d, h = 1.2, 0.45, 2.3
+    r = w / 2
+    for sy in (-1, 1):
+        y = sy * d / 2
+        arc = [(r * math.cos(math.pi * k / 16), y, h - r + r * math.sin(math.pi * k / 16)) for k in range(17)]
+        a.add(tube([(r, y, 0.0)] + arc + [(-r, y, 0.0)], 0.014, 6), "metal_black")
+    for sx in (-1, 1):
+        for k in range(5):
+            z = 0.25 + k * 0.32
+            a.add(cylinder(0.008, d, (sx * r, 0, z), segments=6, axis="Y"), "metal_black")
+        a.add(tube([(sx * r, -d / 2, 0.1), (sx * r, d / 2, 1.5)], 0.006, 4), "metal_black")
+        a.add(tube([(sx * r, d / 2, 0.1), (sx * r, -d / 2, 1.5)], 0.006, 4), "metal_black")
+    for k in range(1, 16, 2):
+        ang = math.pi * k / 16
+        a.add(cylinder(0.008, d, (r * math.cos(ang), 0, h - r + r * math.sin(ang)), segments=6, axis="Y"), "metal_black")
+    rr = rng(24)
+    # Foliage clumps and roses climbing up both sides and over the top.
+    path = [(r, z) for z in (0.3, 0.7, 1.1, 1.5)] + [(r * math.cos(math.pi * k / 10), h - r + r * math.sin(math.pi * k / 10)) for k in range(0, 11)] + [(-r, z) for z in (1.4, 1.0, 0.6)]
+    for k, (x, z) in enumerate(path):
+        for _ in range(3):
+            y = rr.uniform(-d / 2 - 0.03, d / 2 + 0.03)
+            a.add(sphere(rr.uniform(0.06, 0.085), (x + rr.uniform(-0.06, 0.06), y, z + rr.uniform(-0.06, 0.06)), scale=(1, 1.15, 0.8),
+                         rot=(0, 0, rr.uniform(0, 3)), segments=10, rings=6), ("leaf", "leaf_dark", "leaf_light")[rr.randrange(3)])
+        for _ in range(3):
+            y = rr.choice((-1, 1)) * (d / 2 + 0.07) + rr.uniform(-0.03, 0.03)
+            _rose(a, x + rr.uniform(-0.08, 0.08), y, z + rr.uniform(-0.08, 0.08), ("flower_pink", "rose", "flower_cream")[rr.randrange(3)], r=0.04)
+    for sx in (-1, 1):
+        a.add(cylinder(0.12, 0.05, (sx * r, 0, 0.025), segments=12), "soil")
+
+
+def fountain_01(a):
+    # Two-tier stone fountain: wide basin of water, fluted column, upper bowl and a pineapple finial.
+    a.add(lathe([(0.0, 0.0), (0.72, 0.0), (0.75, 0.05), (0.72, 0.4), (0.76, 0.44), (0.66, 0.46), (0.64, 0.12), (0.0, 0.12)], segments=36), "stone")
+    a.add(cylinder(0.66, 0.02, (0, 0, 0.36), segments=36), "glass")
+    a.add(lathe([(0.16, 0.0), (0.12, 0.08), (0.09, 0.3), (0.12, 0.5), (0.14, 0.56)], at=(0, 0, 0.36), segments=16), "stone")
+    a.add(lathe([(0.0, 0.0), (0.12, 0.0), (0.36, 0.12), (0.4, 0.16), (0.37, 0.17), (0.0, 0.1)], at=(0, 0, 0.9), segments=28), "stone")
+    a.add(cylinder(0.34, 0.012, (0, 0, 1.04), segments=28), "glass")
+    a.add(lathe([(0.06, 0.0), (0.04, 0.12), (0.06, 0.2), (0.0, 0.32)], at=(0, 0, 1.04), segments=12), "stone")
+    for k in range(8):
+        ang = 2 * math.pi * k / 8
+        c, s = math.cos(ang), math.sin(ang)
+        a.add(tube([(c * 0.4, s * 0.4, 1.06), (c * 0.44, s * 0.44, 0.9), (c * 0.46, s * 0.46, 0.38)], 0.008, 4), "glass")
+    for k in range(3):
+        a.add(torus(0.15 + 0.1 * k, 0.006, at=(0, 0, 0.372), segments=24, minor_segments=3), "white_paint")
+
+
+def wheelbarrow_01(a):
+    # Wooden wheelbarrow with a spoked front wheel, carrying three pots of flowers.
+    a.add(torus(0.17, 0.025, at=(0, -0.62, 0.2), segments=20, minor_segments=6, rot=(0, math.pi / 2, 0)), "rubber")
+    a.add(cylinder(0.04, 0.06, (0, -0.62, 0.2), segments=12, axis="X"), "metal_black")
+    for k in range(6):
+        a.box("metal_black", (0.012, 0.3, 0.012), (0, -0.62, 0.2), rot=(math.pi * k / 6, 0, 0))
+    for sx in (-1, 1):
+        a.add(tube([(sx * 0.05, -0.62, 0.2), (sx * 0.22, -0.2, 0.38), (sx * 0.28, 0.4, 0.5), (sx * 0.3, 0.75, 0.6)], 0.022, 8), "wood_mid")
+        a.add(cylinder(0.026, 0.14, (sx * 0.3, 0.78, 0.61), segments=8, axis="Y", rot=(0.12, 0, 0)), "charcoal")
+        a.add(tube([(sx * 0.24, 0.3, 0.42), (sx * 0.27, 0.36, 0.0)], 0.018, 8), "wood_mid")
+    # Slatted tray.
+    a.box("wood_light", (0.5, 0.55, 0.025), (0, -0.05, 0.4), bevel=0.004)
+    for sx in (-1, 1):
+        a.box("wood_light", (0.025, 0.62, 0.2), (sx * 0.27, -0.05, 0.5), rot=(0, sx * 0.15, 0), bevel=0.004)
+    a.box("wood_light", (0.58, 0.025, 0.2), (0, -0.37, 0.5), rot=(-0.3, 0, 0), bevel=0.004)
+    a.box("wood_light", (0.56, 0.025, 0.18), (0, 0.255, 0.49), bevel=0.004)
+    for k, (x, y) in enumerate(((-0.12, -0.15), (0.12, -0.12), (0.0, 0.1))):
+        _tpot(a, x, y, 0.413, 0.09, 0.15, plant="flowers", seed=k + 3)
+
+
+def watering_can_01(a):
+    # Galvanised watering can: oval body, long spout with a rose head and a top handle.
+    body = lathe([(0.1, 0.0), (0.11, 0.02), (0.11, 0.22), (0.1, 0.24), (0.04, 0.26), (0.0, 0.26)], segments=24)
+    bmesh.ops.scale(body, vec=Vector((1.15, 0.8, 1.0)), verts=body.verts)
+    a.add(body, "stainless")
+    a.add(torus(0.105, 0.007, at=(0, 0, 0.02), segments=24, minor_segments=4), "metal")
+    a.add(torus(0.105, 0.007, at=(0, 0, 0.22), segments=24, minor_segments=4), "metal")
+    a.add(tube([(-0.11, 0.0, 0.05), (-0.25, 0.0, 0.2), (-0.33, 0.0, 0.29)], 0.016, 8), "stainless")
+    a.add(cylinder(0.035, 0.03, (-0.345, 0.0, 0.305), r2=0.02, segments=12, rot=(0, -0.9, 0)), "metal")
+    a.add(tube([(0.12, 0.0, 0.2), (0.1, 0.0, 0.32), (-0.02, 0.0, 0.34), (-0.06, 0.0, 0.26)], 0.011, 6), "stainless")
+    a.add(tube([(0.13, 0.0, 0.18), (0.18, 0.0, 0.14), (0.13, 0.0, 0.06)], 0.01, 6), "stainless")
+
+
+def potting_bench_01(a):
+    # Weathered potting bench: worktop, slatted lower shelf, back with a shelf of pots, hooks and tools.
+    w, d = 1.2, 0.5
+    a.box("wood_light", (w, d, 0.035), (0, 0, 0.88), bevel=0.004)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            hgt = 1.45 if sy > 0 else 0.88
+            a.box("wood_mid", (0.05, 0.05, hgt), (sx * (w / 2 - 0.03), sy * (d / 2 - 0.03), hgt / 2), bevel=0.004)
+    for k in range(5):
+        a.box("wood_mid", (w - 0.08, 0.08, 0.02), (0, -0.19 + k * 0.095, 0.22), bevel=0.003)
+    a.box("wood_light", (w, 0.02, 0.5), (0, d / 2 - 0.015, 1.15), bevel=0.003)
+    a.box("wood_light", (w, 0.16, 0.025), (0, d / 2 - 0.1, 1.3), bevel=0.003)
+    for k in range(4):
+        _tpot(a, -0.4 + k * 0.26, d / 2 - 0.1, 1.3125, 0.05, 0.08, plant="herb" if k % 2 else None, seed=k)
+    for k in range(3):
+        _tpot(a, -0.35 + k * 0.1, -0.05 + 0.08 * (k % 2), 0.2325, 0.07, 0.1, plant=None)
+    _tpot(a, 0.2, -0.05, 0.8975, 0.1, 0.14, plant="flowers", seed=7)
+    a.box("wood_mid", (0.32, 0.2, 0.04), (-0.25, -0.02, 0.918), bevel=0.003)
+    for k in range(6):
+        leaf_crown(a, 30 + k, (-0.36 + (k % 3) * 0.1, -0.06 + (k // 3) * 0.08, 0.93), 3, 0.04, 0.02, pitch=(0.3, 0.7))
+    a.add(tube([(0.42, -0.1, 0.9), (0.52, -0.15, 0.9)], 0.012, 6), "wood_dark")
+    a.box("stainless", (0.1, 0.05, 0.008), (0.36, -0.08, 0.9), rot=(0, 0, 0.45), bevel=0.003)
+    for k, x in enumerate((-0.3, 0.0, 0.3)):
+        a.add(cylinder(0.006, 0.04, (x, d / 2 - 0.045, 1.05), segments=6, axis="Y"), "metal_black")
+    a.add(tube([(-0.3, d / 2 - 0.06, 1.05), (-0.3, d / 2 - 0.06, 0.95)], 0.008, 6), "wood_dark")
+    a.box("stainless", (0.06, 0.012, 0.1), (-0.3, d / 2 - 0.06, 0.9), bevel=0.003)
+    a.add(torus(0.08, 0.012, at=(0.3, d / 2 - 0.06, 1.0), segments=14, minor_segments=4, rot=(math.pi / 2, 0, 0)), "leaf")
+
+
+def mailbox_01(a):
+    # Post-mounted mailbox: round-topped sage box with a red flag on a white post.
+    a.box("white_paint", (0.09, 0.09, 1.1), (0, 0.05, 0.55), bevel=0.006)
+    a.box("white_paint", (0.18, 0.3, 0.03), (0, 0.0, 1.115), bevel=0.004)
+    prof = [(0.1, 0.0)] + [(0.1 * math.cos(math.pi * k / 10), 0.16 + 0.1 * math.sin(math.pi * k / 10)) for k in range(11)] + [(-0.1, 0.0)]
+    a.add(prism([(u, v + 1.13) for u, v in prof], 0.44, at=(0, -0.02, 0), axis="Y"), "sage")
+    a.add(prism([(u * 1.04, v * 1.02 + 1.128) for u, v in prof], 0.014, at=(0, -0.245, 0), axis="Y"), "leaf_dark")
+    a.box("brass", (0.04, 0.012, 0.012), (0, -0.258, 1.36))
+    a.box("rust", (0.012, 0.012, 0.18), (0.108, 0.05, 1.33))
+    a.box("rust", (0.006, 0.08, 0.05), (0.108, 0.02, 1.39))
+
+
+def garden_gnome_01(a):
+    # Small garden gnome: red pointed hat, white beard, blue coat, brown boots, holding a lantern.
+    for sx in (-1, 1):
+        a.add(sphere(0.035, (sx * 0.04, -0.02, 0.025), scale=(1, 1.4, 0.7), segments=10, rings=6), "wood_dark")
+    a.add(lathe([(0.09, 0.03), (0.085, 0.12), (0.065, 0.19), (0.0, 0.21)], segments=18), "denim")
+    a.add(torus(0.075, 0.012, at=(0, 0, 0.12), segments=18, minor_segments=4), "leather_dark")
+    a.add(sphere(0.055, (0, 0, 0.24), segments=14, rings=10), "pink_light")
+    a.add(sphere(0.016, (0, -0.055, 0.24), segments=8, rings=5), "rose")
+    for sx in (-1, 1):
+        a.add(sphere(0.008, (sx * 0.022, -0.048, 0.26), segments=6, rings=4), "charcoal")
+    a.add(lathe([(0.0, 0.0), (0.05, 0.03), (0.055, 0.08), (0.0, 0.12)], at=(0, -0.035, 0.12), segments=12, rot=(0.15, 0, 0)), "white_paint")
+    hat = lathe([(0.065, 0.0), (0.05, 0.06), (0.025, 0.12), (0.0, 0.17)], segments=16)
+    bmesh.ops.rotate(hat, cent=(0, 0, 0), matrix=Matrix.Rotation(0.25, 3, "Y"), verts=hat.verts)
+    bmesh.ops.translate(hat, vec=Vector((0, 0, 0.265)), verts=hat.verts)
+    a.add(hat, "rust")
+    for sx in (-1, 1):
+        a.add(tube([(sx * 0.07, 0.0, 0.17), (sx * 0.09, -0.04, 0.12), (sx * 0.06, -0.07, 0.1)], 0.018, 6), "denim")
+        a.add(sphere(0.018, (sx * 0.06, -0.075, 0.1), segments=8, rings=5), "pink_light")
+    a.add(tube([(0.06, -0.08, 0.1), (0.07, -0.09, 0.03)], 0.003, 4), "metal_black")
+    a.box("metal_black", (0.035, 0.035, 0.05), (0.07, -0.09, 0.025), bevel=0.004)
+    a.add(cylinder(0.012, 0.03, (0.07, -0.09, 0.025), segments=8), "fire_glow")
+
+
 FAMILIES = [
     {"family": "birthday_cake", "group": "party", "category": "decor", "room": "kitchen, dining table",
      "replaces": "(new: the birthday)", "priority": 2,
@@ -945,5 +1158,55 @@ FAMILIES = [
      "target": (None, None, None), "tolerance": 0.15, "tri_budget": 1500, "collision": "box",
      "variants": [
          {"id": "bread_board_01", "name": "Bread board", "build": bread_board_01, "desc": "Oak board with a scored sourdough loaf, two slices and a bread knife."},
+     ]},
+    {"family": "hammock", "group": "garden_extras", "category": "outdoor", "room": "garden",
+     "replaces": "(new)", "priority": 3,
+     "target": (3.0, 1.0, 1.2), "tolerance": 0.12, "tri_budget": 3500, "collision": "box",
+     "variants": [
+         {"id": "hammock_01", "name": "Hammock on a stand", "build": hammock_01, "desc": "Striped fabric hammock with a pillow on a curved teak stand."},
+     ]},
+    {"family": "rose_arch", "group": "garden_extras", "category": "outdoor", "room": "garden path",
+     "replaces": "(new)", "priority": 3,
+     "target": (1.3, None, 2.3), "tolerance": 0.15, "tri_budget": 16000, "collision": "none",
+     "notes": "Walk-through: give it side colliders only if needed.",
+     "variants": [
+         {"id": "rose_arch_01", "name": "Rose arch", "build": rose_arch_01, "desc": "Black iron garden arch smothered in climbing roses in pink and cream."},
+     ]},
+    {"family": "fountain", "group": "garden_extras", "category": "outdoor", "room": "garden",
+     "replaces": "(new)", "priority": 3,
+     "target": (1.5, 1.5, 1.4), "tolerance": 0.12, "tri_budget": 5000, "collision": "cylinder",
+     "variants": [
+         {"id": "fountain_01", "name": "Tiered stone fountain", "build": fountain_01, "desc": "Two-tier stone fountain with water in the basins, falling streams and ripples."},
+     ]},
+    {"family": "wheelbarrow", "group": "garden_extras", "category": "outdoor", "room": "garden",
+     "replaces": "(new)", "priority": 4,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 4500, "collision": "box",
+     "variants": [
+         {"id": "wheelbarrow_01", "name": "Wheelbarrow of flowers", "build": wheelbarrow_01, "desc": "Wooden wheelbarrow carrying three terracotta pots of flowers."},
+     ]},
+    {"family": "watering_can", "group": "garden_extras", "category": "outdoor", "room": "garden",
+     "replaces": "(new)", "priority": 4,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 1500, "collision": "box",
+     "variants": [
+         {"id": "watering_can_01", "name": "Zinc watering can", "build": watering_can_01, "desc": "Galvanised watering can with a long spout and rose head."},
+     ]},
+    {"family": "potting_bench", "group": "garden_extras", "category": "outdoor", "room": "garden",
+     "replaces": "(new)", "priority": 4,
+     "target": (1.2, 0.5, 1.45), "tolerance": 0.12, "tri_budget": 6000, "collision": "box",
+     "variants": [
+         {"id": "potting_bench_01", "name": "Potting bench", "build": potting_bench_01, "desc": "Potting bench with herb pots on a back shelf, a seed tray, tools and stacked pots."},
+     ]},
+    {"family": "mailbox", "group": "garden_extras", "category": "outdoor", "room": "front garden",
+     "replaces": "(new)", "priority": 5,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 800, "collision": "box",
+     "notes": "Model only; no mail logic.",
+     "variants": [
+         {"id": "mailbox_01", "name": "Post mailbox", "build": mailbox_01, "desc": "Round-topped sage mailbox with a red flag on a white post."},
+     ]},
+    {"family": "garden_gnome", "group": "garden_extras", "category": "outdoor", "room": "garden",
+     "replaces": "(new)", "priority": 5,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 2000, "collision": "none",
+     "variants": [
+         {"id": "garden_gnome_01", "name": "Garden gnome", "build": garden_gnome_01, "desc": "Little gnome with a red hat, white beard and a lantern."},
      ]},
 ]
