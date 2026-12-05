@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **415** in **236** families (manifest written 2026-12-05 09:47).
+- Assets: **436** in **257** families (manifest written 2026-12-05 09:58).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -19,6 +19,7 @@ Contents:
 - [camera](#camera) (5)
 - [armchair](#armchair) (6)
 - [armchair_boho](#armchair-boho) (1)
+- [armchair_classic](#armchair-classic) (1)
 - [armchair_industrial](#armchair-industrial) (1)
 - [armchair_luxury](#armchair-luxury) (1)
 - [armchair_midcentury](#armchair-midcentury) (1)
@@ -31,6 +32,7 @@ Contents:
 - [bed_bench](#bed-bench) (3)
 - [bed_double](#bed-double) (6)
 - [bed_double_boho](#bed-double-boho) (1)
+- [bed_double_classic](#bed-double-classic) (1)
 - [bed_double_industrial](#bed-double-industrial) (1)
 - [bed_double_luxury](#bed-double-luxury) (1)
 - [bed_double_midcentury](#bed-double-midcentury) (1)
@@ -40,6 +42,7 @@ Contents:
 - [bed_single](#bed-single) (5)
 - [bookshelf](#bookshelf) (4)
 - [bookshelf_boho](#bookshelf-boho) (1)
+- [bookshelf_classic](#bookshelf-classic) (1)
 - [bookshelf_industrial](#bookshelf-industrial) (1)
 - [bookshelf_luxury](#bookshelf-luxury) (1)
 - [bookshelf_midcentury](#bookshelf-midcentury) (1)
@@ -50,6 +53,7 @@ Contents:
 - [coat_stand](#coat-stand) (3)
 - [coffee_table](#coffee-table) (5)
 - [coffee_table_boho](#coffee-table-boho) (1)
+- [coffee_table_classic](#coffee-table-classic) (1)
 - [coffee_table_industrial](#coffee-table-industrial) (1)
 - [coffee_table_luxury](#coffee-table-luxury) (1)
 - [coffee_table_midcentury](#coffee-table-midcentury) (1)
@@ -61,12 +65,14 @@ Contents:
 - [desk_boho](#desk-boho) (1)
 - [desk_chair](#desk-chair) (4)
 - [desk_chair_boho](#desk-chair-boho) (1)
+- [desk_chair_classic](#desk-chair-classic) (1)
 - [desk_chair_industrial](#desk-chair-industrial) (1)
 - [desk_chair_luxury](#desk-chair-luxury) (1)
 - [desk_chair_midcentury](#desk-chair-midcentury) (1)
 - [desk_chair_minimal](#desk-chair-minimal) (1)
 - [desk_chair_rustic](#desk-chair-rustic) (1)
 - [desk_chair_scandi](#desk-chair-scandi) (1)
+- [desk_classic](#desk-classic) (1)
 - [desk_industrial](#desk-industrial) (1)
 - [desk_luxury](#desk-luxury) (1)
 - [desk_midcentury](#desk-midcentury) (1)
@@ -75,6 +81,7 @@ Contents:
 - [desk_scandi](#desk-scandi) (1)
 - [dining_chair](#dining-chair) (6)
 - [dining_chair_boho](#dining-chair-boho) (1)
+- [dining_chair_classic](#dining-chair-classic) (1)
 - [dining_chair_industrial](#dining-chair-industrial) (1)
 - [dining_chair_luxury](#dining-chair-luxury) (1)
 - [dining_chair_midcentury](#dining-chair-midcentury) (1)
@@ -83,6 +90,7 @@ Contents:
 - [dining_chair_scandi](#dining-chair-scandi) (1)
 - [dining_table](#dining-table) (5)
 - [dining_table_boho](#dining-table-boho) (1)
+- [dining_table_classic](#dining-table-classic) (1)
 - [dining_table_industrial](#dining-table-industrial) (1)
 - [dining_table_luxury](#dining-table-luxury) (1)
 - [dining_table_midcentury](#dining-table-midcentury) (1)
@@ -91,6 +99,7 @@ Contents:
 - [dining_table_scandi](#dining-table-scandi) (1)
 - [dresser](#dresser) (4)
 - [dresser_boho](#dresser-boho) (1)
+- [dresser_classic](#dresser-classic) (1)
 - [dresser_industrial](#dresser-industrial) (1)
 - [dresser_luxury](#dresser-luxury) (1)
 - [dresser_midcentury](#dresser-midcentury) (1)
@@ -101,6 +110,7 @@ Contents:
 - [kids_table](#kids-table) (1)
 - [nightstand](#nightstand) (4)
 - [nightstand_boho](#nightstand-boho) (1)
+- [nightstand_classic](#nightstand-classic) (1)
 - [nightstand_industrial](#nightstand-industrial) (1)
 - [nightstand_luxury](#nightstand-luxury) (1)
 - [nightstand_midcentury](#nightstand-midcentury) (1)
@@ -113,6 +123,7 @@ Contents:
 - [shoe_bench](#shoe-bench) (2)
 - [side_table](#side-table) (3)
 - [side_table_boho](#side-table-boho) (1)
+- [side_table_classic](#side-table-classic) (1)
 - [side_table_industrial](#side-table-industrial) (1)
 - [side_table_luxury](#side-table-luxury) (1)
 - [side_table_midcentury](#side-table-midcentury) (1)
@@ -121,6 +132,7 @@ Contents:
 - [side_table_scandi](#side-table-scandi) (1)
 - [sideboard](#sideboard) (3)
 - [sideboard_boho](#sideboard-boho) (1)
+- [sideboard_classic](#sideboard-classic) (1)
 - [sideboard_industrial](#sideboard-industrial) (1)
 - [sideboard_luxury](#sideboard-luxury) (1)
 - [sideboard_midcentury](#sideboard-midcentury) (1)
@@ -129,6 +141,7 @@ Contents:
 - [sideboard_scandi](#sideboard-scandi) (1)
 - [sofa](#sofa) (6)
 - [sofa_boho](#sofa-boho) (1)
+- [sofa_classic](#sofa-classic) (1)
 - [sofa_industrial](#sofa-industrial) (1)
 - [sofa_luxury](#sofa-luxury) (1)
 - [sofa_midcentury](#sofa-midcentury) (1)
@@ -139,6 +152,7 @@ Contents:
 - [toy_chest](#toy-chest) (1)
 - [tv_unit](#tv-unit) (4)
 - [tv_unit_boho](#tv-unit-boho) (1)
+- [tv_unit_classic](#tv-unit-classic) (1)
 - [tv_unit_industrial](#tv-unit-industrial) (1)
 - [tv_unit_luxury](#tv-unit-luxury) (1)
 - [tv_unit_midcentury](#tv-unit-midcentury) (1)
@@ -148,6 +162,7 @@ Contents:
 - [vanity](#vanity) (4)
 - [wardrobe](#wardrobe) (4)
 - [wardrobe_boho](#wardrobe-boho) (1)
+- [wardrobe_classic](#wardrobe-classic) (1)
 - [wardrobe_industrial](#wardrobe-industrial) (1)
 - [wardrobe_luxury](#wardrobe-luxury) (1)
 - [wardrobe_midcentury](#wardrobe-midcentury) (1)
@@ -167,6 +182,7 @@ Contents:
 - [easel](#easel) (1)
 - [floor_lamp](#floor-lamp) (6)
 - [floor_lamp_boho](#floor-lamp-boho) (1)
+- [floor_lamp_classic](#floor-lamp-classic) (1)
 - [floor_lamp_industrial](#floor-lamp-industrial) (1)
 - [floor_lamp_luxury](#floor-lamp-luxury) (1)
 - [floor_lamp_midcentury](#floor-lamp-midcentury) (1)
@@ -180,6 +196,7 @@ Contents:
 - [magazine_rack](#magazine-rack) (2)
 - [party_decor](#party-decor) (2)
 - [pendant_lamp_boho](#pendant-lamp-boho) (1)
+- [pendant_lamp_classic](#pendant-lamp-classic) (1)
 - [pendant_lamp_industrial](#pendant-lamp-industrial) (1)
 - [pendant_lamp_luxury](#pendant-lamp-luxury) (1)
 - [pendant_lamp_midcentury](#pendant-lamp-midcentury) (1)
@@ -191,6 +208,7 @@ Contents:
 - [record_player](#record-player) (3)
 - [rug](#rug) (6)
 - [rug_boho](#rug-boho) (1)
+- [rug_classic](#rug-classic) (1)
 - [rug_industrial](#rug-industrial) (1)
 - [rug_luxury](#rug-luxury) (1)
 - [rug_midcentury](#rug-midcentury) (1)
@@ -199,6 +217,7 @@ Contents:
 - [rug_scandi](#rug-scandi) (1)
 - [table_lamp](#table-lamp) (6)
 - [table_lamp_boho](#table-lamp-boho) (1)
+- [table_lamp_classic](#table-lamp-classic) (1)
 - [table_lamp_industrial](#table-lamp-industrial) (1)
 - [table_lamp_luxury](#table-lamp-luxury) (1)
 - [table_lamp_midcentury](#table-lamp-midcentury) (1)
@@ -210,6 +229,7 @@ Contents:
 - [toy](#toy) (6)
 - [vase](#vase) (5)
 - [wall_art_boho](#wall-art-boho) (1)
+- [wall_art_classic](#wall-art-classic) (1)
 - [wall_art_industrial](#wall-art-industrial) (1)
 - [wall_art_luxury](#wall-art-luxury) (1)
 - [wall_art_midcentury](#wall-art-midcentury) (1)
@@ -223,6 +243,7 @@ Contents:
 - [flower_vase](#flower-vase) (5)
 - [plant](#plant) (8)
 - [plant_boho](#plant-boho) (1)
+- [plant_classic](#plant-classic) (1)
 - [plant_industrial](#plant-industrial) (1)
 - [plant_luxury](#plant-luxury) (1)
 - [plant_midcentury](#plant-midcentury) (1)
@@ -310,6 +331,19 @@ Contents:
 | `armchair_boho_01` | Peacock chair | 1.39 × 0.79 × 1.39 | 1910 | box | generated | ok | ok |
 
 - `armchair_boho_01` (`assets/models/furniture/armchair_boho_01.glb`): Rattan peacock chair with a fan back and mustard and emerald cushions.
+
+## armchair_classic
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/armchair_classic.blend`.
+- Contact sheet: [armchair_classic.jpg](asset_previews/armchair_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `armchair_classic_01` | Damask wingback | 0.89 × 0.91 × 1.15 | 2440 | box | generated | ok | ok |
+
+- `armchair_classic_01` (`assets/models/furniture/armchair_classic_01.glb`): Damask wingback chair with rolled arms on turned mahogany legs.
 
 ## armchair_industrial
 
@@ -495,6 +529,19 @@ Contents:
 
 - `bed_double_boho_01` (`assets/models/furniture/bed_double_boho_01.glb`): Low teak bed with an arched rattan headboard, layered mustard and plum.
 
+## bed_double_classic
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bed_double_classic.blend`.
+- Contact sheet: [bed_double_classic.jpg](asset_previews/bed_double_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bed_double_classic_01` | Four-poster bed | 1.84 × 2.29 × 2.18 | 5360 | box | generated | ok | ok |
+
+- `bed_double_classic_01` (`assets/models/furniture/bed_double_classic_01.glb`): Mahogany four-poster with a panelled headboard and damask bedding.
+
 ## bed_double_industrial
 
 - Category `furniture`, priority P3, room: bedroom.
@@ -626,6 +673,19 @@ Contents:
 | `bookshelf_boho_01` | Bamboo étagère | 0.91 × 0.45 × 1.87 | 6968 | box | generated | ok | ok |
 
 - `bookshelf_boho_01` (`assets/models/furniture/bookshelf_boho_01.glb`): Bamboo shelves with baskets, trailing plants, books and pottery.
+
+## bookshelf_classic
+
+- Category `furniture`, priority P3, room: living, study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bookshelf_classic.blend`.
+- Contact sheet: [bookshelf_classic.jpg](asset_previews/bookshelf_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bookshelf_classic_01` | Library bookcase | 1.19 × 0.45 × 2.00 | 3072 | box | generated | ok | ok |
+
+- `bookshelf_classic_01` (`assets/models/furniture/bookshelf_classic_01.glb`): Tall mahogany bookcase with a cornice, books and a panelled cupboard.
 
 ## bookshelf_industrial
 
@@ -768,6 +828,19 @@ Contents:
 | `coffee_table_boho_01` | Moroccan tray table | 0.93 × 0.93 × 0.63 | 1596 | box | generated | ok | ok |
 
 - `coffee_table_boho_01` (`assets/models/furniture/coffee_table_boho_01.glb`): Engraved brass tray on a folding wood stand with tea glasses and a vase.
+
+## coffee_table_classic
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/coffee_table_classic.blend`.
+- Contact sheet: [coffee_table_classic.jpg](asset_previews/coffee_table_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `coffee_table_classic_01` | Mahogany coffee table | 1.20 × 0.65 × 0.70 | 1508 | box | generated | ok | ok |
+
+- `coffee_table_classic_01` (`assets/models/furniture/coffee_table_classic_01.glb`): Mahogany table with turned legs, a shelf and a silver tea tray.
 
 ## coffee_table_industrial
 
@@ -932,6 +1005,19 @@ Contents:
 
 - `desk_chair_boho_01` (`assets/models/furniture/desk_chair_boho_01.glb`): Teak chair with a cane back and an emerald seat pad.
 
+## desk_chair_classic
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_chair_classic.blend`.
+- Contact sheet: [desk_chair_classic.jpg](asset_previews/desk_chair_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_chair_classic_01` | Captain's chair | 0.60 × 0.57 × 0.86 | 1692 | box | generated | ok | ok |
+
+- `desk_chair_classic_01` (`assets/models/furniture/desk_chair_classic_01.glb`): Buttoned leather swivel chair on a brass-capped base.
+
 ## desk_chair_industrial
 
 - Category `furniture`, priority P3, room: study.
@@ -1009,6 +1095,19 @@ Contents:
 | `desk_chair_scandi_01` | Scandi shell chair | 0.50 × 0.50 × 0.75 | 512 | box | generated | ok | ok |
 
 - `desk_chair_scandi_01` (`assets/models/furniture/desk_chair_scandi_01.glb`): White shell chair on birch legs with a sage seat pad.
+
+## desk_classic
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_classic.blend`.
+- Contact sheet: [desk_classic.jpg](asset_previews/desk_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_classic_01` | Partners' desk | 1.52 × 0.78 × 1.12 | 1864 | box | generated | ok | ok |
+
+- `desk_classic_01` (`assets/models/furniture/desk_classic_01.glb`): Pedestal desk with a green leather top and a banker's lamp.
 
 ## desk_industrial
 
@@ -1125,6 +1224,19 @@ Contents:
 
 - `dining_chair_boho_01` (`assets/models/furniture/dining_chair_boho_01.glb`): Rattan loop-back chair with an emerald seat cushion.
 
+## dining_chair_classic
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_chair_classic.blend`.
+- Contact sheet: [dining_chair_classic.jpg](asset_previews/dining_chair_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_chair_classic_01` | Queen Anne chair | 0.48 × 0.52 × 1.02 | 1160 | box | generated | ok | ok |
+
+- `dining_chair_classic_01` (`assets/models/furniture/dining_chair_classic_01.glb`): Mahogany chair with a vase splat back and a damask seat.
+
 ## dining_chair_industrial
 
 - Category `furniture`, priority P3, room: dining.
@@ -1238,6 +1350,19 @@ Contents:
 
 - `dining_table_boho_01` (`assets/models/furniture/dining_table_boho_01.glb`): Round mango wood table on a carved hourglass pedestal with candles.
 
+## dining_table_classic
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_table_classic.blend`.
+- Contact sheet: [dining_table_classic.jpg](asset_previews/dining_table_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_table_classic_01` | Mahogany dining table | 2.00 × 1.00 × 1.17 | 1762 | box | generated | ok | ok |
+
+- `dining_table_classic_01` (`assets/models/furniture/dining_table_classic_01.glb`): Turned-leg mahogany table with a brass candelabra.
+
 ## dining_table_industrial
 
 - Category `furniture`, priority P3, room: dining.
@@ -1347,6 +1472,19 @@ Contents:
 | `dresser_boho_01` | Painted teal dresser | 1.02 × 0.51 × 1.32 | 3504 | box | generated | ok | ok |
 
 - `dresser_boho_01` (`assets/models/furniture/dresser_boho_01.glb`): Teal chest with brass knobs, stencilled flowers and a plant.
+
+## dresser_classic
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dresser_classic.blend`.
+- Contact sheet: [dresser_classic.jpg](asset_previews/dresser_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dresser_classic_01` | Chest with swing mirror | 1.09 × 0.55 × 1.47 | 2860 | box | generated | ok | ok |
+
+- `dresser_classic_01` (`assets/models/furniture/dresser_classic_01.glb`): Graduated mahogany drawers with bail pulls and an oval mirror.
 
 ## dresser_industrial
 
@@ -1486,6 +1624,19 @@ Contents:
 | `nightstand_boho_01` | Rattan drum bedside | 0.50 × 0.50 × 0.75 | 2000 | box | generated | ok | ok |
 
 - `nightstand_boho_01` (`assets/models/furniture/nightstand_boho_01.glb`): Round woven rattan bedside with a brass lantern.
+
+## nightstand_classic
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/nightstand_classic.blend`.
+- Contact sheet: [nightstand_classic.jpg](asset_previews/nightstand_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `nightstand_classic_01` | Mahogany bedside | 0.53 × 0.47 × 1.00 | 2260 | box | generated | ok | ok |
+
+- `nightstand_classic_01` (`assets/models/furniture/nightstand_classic_01.glb`): Drawer over a panelled door with a ginger-jar lamp.
 
 ## nightstand_industrial
 
@@ -1657,6 +1808,19 @@ Contents:
 
 - `side_table_boho_01` (`assets/models/furniture/side_table_boho_01.glb`): Emerald glazed garden stool with gold studs.
 
+## side_table_classic
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/side_table_classic.blend`.
+- Contact sheet: [side_table_classic.jpg](asset_previews/side_table_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `side_table_classic_01` | Tripod wine table | 0.56 × 0.56 × 0.84 | 1096 | box | generated | ok | ok |
+
+- `side_table_classic_01` (`assets/models/furniture/side_table_classic_01.glb`): Round tilt-top table on a turned column with three curved feet.
+
 ## side_table_industrial
 
 - Category `furniture`, priority P3, room: living.
@@ -1764,6 +1928,19 @@ Contents:
 | `sideboard_boho_01` | Mosaic sideboard | 1.50 × 0.50 × 1.47 | 2544 | box | generated | ok | ok |
 
 - `sideboard_boho_01` (`assets/models/furniture/sideboard_boho_01.glb`): Sideboard with jewel mosaic doors, a terracotta vase and pampas.
+
+## sideboard_classic
+
+- Category `furniture`, priority P3, room: dining, living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sideboard_classic.blend`.
+- Contact sheet: [sideboard_classic.jpg](asset_previews/sideboard_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sideboard_classic_01` | Mahogany sideboard | 1.74 × 0.55 × 1.37 | 4220 | box | generated | ok | ok |
+
+- `sideboard_classic_01` (`assets/models/furniture/sideboard_classic_01.glb`): Drawers over panelled doors, a fruit bowl and a candelabra.
 
 ## sideboard_industrial
 
@@ -1879,6 +2056,19 @@ Contents:
 | `sofa_boho_01` | Boho velvet sofa | 2.20 × 0.95 × 0.83 | 2852 | box | generated | ok | ok |
 
 - `sofa_boho_01` (`assets/models/furniture/sofa_boho_01.glb`): Low terracotta velvet sofa piled with jewel pillows and a tasselled kilim throw.
+
+## sofa_classic
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sofa_classic.blend`.
+- Contact sheet: [sofa_classic.jpg](asset_previews/sofa_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sofa_classic_01` | Chesterfield sofa | 2.24 × 0.96 × 0.92 | 3728 | box | generated | ok | ok |
+
+- `sofa_classic_01` (`assets/models/furniture/sofa_classic_01.glb`): Burgundy Chesterfield with rolled arms, a buttoned back and damask pillows.
 
 ## sofa_industrial
 
@@ -2019,6 +2209,19 @@ Contents:
 
 - `tv_unit_boho_01` (`assets/models/furniture/tv_unit_boho_01.glb`): Teak cabinet with cane-webbed doors, a trailing pothos and candles.
 
+## tv_unit_classic
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/tv_unit_classic.blend`.
+- Contact sheet: [tv_unit_classic.jpg](asset_previews/tv_unit_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `tv_unit_classic_01` | Panelled low cabinet | 1.64 × 0.53 × 1.06 | 4268 | box | generated | ok | ok |
+
+- `tv_unit_classic_01` (`assets/models/furniture/tv_unit_classic_01.glb`): Mahogany cabinet with raised-panel doors, drawers and candlesticks.
+
 ## tv_unit_industrial
 
 - Category `furniture`, priority P3, room: living.
@@ -2148,6 +2351,19 @@ Contents:
 | `wardrobe_boho_01` | Cane wardrobe | 1.15 × 0.64 × 1.95 | 2992 | box | generated | ok | ok |
 
 - `wardrobe_boho_01` (`assets/models/furniture/wardrobe_boho_01.glb`): Teak wardrobe with cane-webbed doors on turned legs.
+
+## wardrobe_classic
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/wardrobe_classic.blend`.
+- Contact sheet: [wardrobe_classic.jpg](asset_previews/wardrobe_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wardrobe_classic_01` | Mahogany armoire | 1.34 × 0.65 × 2.03 | 3796 | box | generated | ok | ok |
+
+- `wardrobe_classic_01` (`assets/models/furniture/wardrobe_classic_01.glb`): Armoire with a cornice, raised-panel doors and drawers on bun feet.
 
 ## wardrobe_industrial
 
@@ -2428,6 +2644,19 @@ Contents:
 
 - `floor_lamp_boho_01` (`assets/models/decor/floor_lamp_boho_01.glb`): Rattan floor lamp with a woven ball shade.
 
+## floor_lamp_classic
+
+- Category `decor`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/floor_lamp_classic.blend`.
+- Contact sheet: [floor_lamp_classic.jpg](asset_previews/floor_lamp_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `floor_lamp_classic_01` | Candlestick floor lamp | 0.48 × 0.48 × 1.56 | 906 | cylinder | generated | ok | ok |
+
+- `floor_lamp_classic_01` (`assets/models/decor/floor_lamp_classic_01.glb`): Brass candlestick floor lamp with a pleated shade.
+
 ## floor_lamp_industrial
 
 - Category `decor`, priority P3, room: living.
@@ -2610,6 +2839,20 @@ Contents:
 
 - `pendant_lamp_boho_01` (`assets/models/decor/pendant_lamp_boho_01.glb`): Large woven rattan bell pendant.
 
+## pendant_lamp_classic
+
+- Category `decor`, priority P3, room: ceiling.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/pendant_lamp_classic.blend`.
+- Contact sheet: [pendant_lamp_classic.jpg](asset_previews/pendant_lamp_classic.jpg)
+- Note: Ceiling lamp: the top of the model touches the ceiling.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `pendant_lamp_classic_01` | Gilt chandelier | 0.77 × 0.77 × 0.80 | 1856 | none | generated | ok | ok |
+
+- `pendant_lamp_classic_01` (`assets/models/decor/pendant_lamp_classic_01.glb`): Eight-arm gilt candle chandelier with crystal drops.
+
 ## pendant_lamp_industrial
 
 - Category `decor`, priority P3, room: ceiling.
@@ -2783,6 +3026,19 @@ Contents:
 
 - `rug_boho_01` (`assets/models/decor/rug_boho_01.glb`): Rust kilim with stepped diamonds and tasselled ends.
 
+## rug_classic
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/rug_classic.blend`.
+- Contact sheet: [rug_classic.jpg](asset_previews/rug_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `rug_classic_01` | Persian rug | 2.80 × 2.00 × 0.02 | 956 | none | generated | ok | ok |
+
+- `rug_classic_01` (`assets/models/decor/rug_classic_01.glb`): Burgundy Persian rug with a navy border and a medallion.
+
 ## rug_industrial
 
 - Category `decor`, priority P3, room: living, bedroom.
@@ -2896,6 +3152,19 @@ Contents:
 | `table_lamp_boho_01` | Moroccan lantern lamp | 0.21 × 0.21 × 0.42 | 1266 | cylinder | generated | ok | ok |
 
 - `table_lamp_boho_01` (`assets/models/decor/table_lamp_boho_01.glb`): Faceted brass lantern lamp with pierced panels.
+
+## table_lamp_classic
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/table_lamp_classic.blend`.
+- Contact sheet: [table_lamp_classic.jpg](asset_previews/table_lamp_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `table_lamp_classic_01` | Ginger jar lamp | 0.34 × 0.34 × 0.62 | 1396 | cylinder | generated | ok | ok |
+
+- `table_lamp_classic_01` (`assets/models/decor/table_lamp_classic_01.glb`): Blue and white ginger-jar lamp with a pleated shade.
 
 ## table_lamp_industrial
 
@@ -3060,6 +3329,20 @@ Contents:
 | `wall_art_boho_01` | Macramé hanging | 0.80 × 0.05 × 0.95 | 1584 | none | generated | ok | ok |
 
 - `wall_art_boho_01` (`assets/models/decor/wall_art_boho_01.glb`): Macramé wall hanging on a driftwood dowel with beads.
+
+## wall_art_classic
+
+- Category `decor`, priority P3, room: any wall.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/wall_art_classic.blend`.
+- Contact sheet: [wall_art_classic.jpg](asset_previews/wall_art_classic.jpg)
+- Note: Hangs on a wall; origin at the bottom centre, back at +Y.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wall_art_classic_01` | Gilt landscape | 1.00 × 0.10 × 0.80 | 512 | none | generated | ok | ok |
+
+- `wall_art_classic_01` (`assets/models/decor/wall_art_classic_01.glb`): Oil landscape in a deep carved gilt frame.
 
 ## wall_art_industrial
 
@@ -3275,6 +3558,19 @@ Contents:
 | `plant_boho_01` | Bird of paradise | 0.84 × 0.85 × 1.64 | 3988 | cylinder | generated | ok | ok |
 
 - `plant_boho_01` (`assets/models/plants/plant_boho_01.glb`): Tall palm in a terracotta pot wrapped in macramé.
+
+## plant_classic
+
+- Category `plants`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/plants/plant_classic.blend`.
+- Contact sheet: [plant_classic.jpg](asset_previews/plant_classic.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `plant_classic_01` | Palm on a stand | 0.64 × 0.64 × 1.71 | 4512 | cylinder | generated | ok | ok |
+
+- `plant_classic_01` (`assets/models/plants/plant_classic_01.glb`): Kentia palm in a blue and white jardinière on a turned stand.
 
 ## plant_industrial
 

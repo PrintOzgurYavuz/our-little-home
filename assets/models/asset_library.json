@@ -1150,6 +1150,48 @@
    }
   },
   {
+   "id": "floor_lamp_classic_01",
+   "name": "Candlestick floor lamp",
+   "family": "floor_lamp_classic",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "classic",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Brass candlestick floor lamp with a pleated shade.",
+   "blend": "assets/blender/decor/floor_lamp_classic.blend",
+   "glb": "assets/models/decor/floor_lamp_classic_01.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_classic_01.glb",
+   "size_m": [
+    0.483,
+    0.483,
+    1.564
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 906,
+   "materials": [
+    "brass",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_classic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_lamp_industrial_01",
    "name": "Studio tripod lamp",
    "family": "floor_lamp_industrial",
@@ -1937,6 +1979,49 @@
    "notes": "Ceiling lamp: the top of the model touches the ceiling.",
    "anchors": {},
    "preview": "docs/asset_previews/pendant_lamp_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_classic_01",
+   "name": "Gilt chandelier",
+   "family": "pendant_lamp_classic",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "classic",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Eight-arm gilt candle chandelier with crystal drops.",
+   "blend": "assets/blender/decor/pendant_lamp_classic.blend",
+   "glb": "assets/models/decor/pendant_lamp_classic_01.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_classic_01.glb",
+   "size_m": [
+    0.768,
+    0.77,
+    0.795
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1856,
+   "materials": [
+    "gold",
+    "glass",
+    "cream",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -2850,6 +2935,49 @@
    }
   },
   {
+   "id": "rug_classic_01",
+   "name": "Persian rug",
+   "family": "rug_classic",
+   "group": "living",
+   "type": "rug",
+   "style": "classic",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Burgundy Persian rug with a navy border and a medallion.",
+   "blend": "assets/blender/decor/rug_classic.blend",
+   "glb": "assets/models/decor/rug_classic_01.glb",
+   "res_path": "res://assets/models/decor/rug_classic_01.glb",
+   "size_m": [
+    2.8,
+    2.0,
+    0.016
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 956,
+   "materials": [
+    "burgundy",
+    "velvet_navy",
+    "damask",
+    "deco_green"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_classic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "rug_industrial_01",
    "name": "Faded vintage rug",
    "family": "rug_industrial",
@@ -3376,6 +3504,51 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/table_lamp_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_classic_01",
+   "name": "Ginger jar lamp",
+   "family": "table_lamp_classic",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "classic",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Blue and white ginger-jar lamp with a pleated shade.",
+   "blend": "assets/blender/decor/table_lamp_classic.blend",
+   "glb": "assets/models/decor/table_lamp_classic_01.glb",
+   "res_path": "res://assets/models/decor/table_lamp_classic_01.glb",
+   "size_m": [
+    0.345,
+    0.345,
+    0.624
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1396,
+   "materials": [
+    "wood_walnut",
+    "ceramic_white",
+    "velvet_navy",
+    "brass",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -4244,6 +4417,52 @@
    "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
    "anchors": {},
    "preview": "docs/asset_previews/wall_art_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_classic_01",
+   "name": "Gilt landscape",
+   "family": "wall_art_classic",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "classic",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Oil landscape in a deep carved gilt frame.",
+   "blend": "assets/blender/decor/wall_art_classic.blend",
+   "glb": "assets/models/decor/wall_art_classic_01.glb",
+   "res_path": "res://assets/models/decor/wall_art_classic_01.glb",
+   "size_m": [
+    1.0,
+    0.095,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 512,
+   "materials": [
+    "gold",
+    "dusty_blue",
+    "deco_green",
+    "avocado",
+    "cream",
+    "leaf_dark",
+    "wood_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -5181,6 +5400,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/armchair_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_classic_01",
+   "name": "Damask wingback",
+   "family": "armchair_classic",
+   "group": "living",
+   "type": "armchair",
+   "style": "classic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Damask wingback chair with rolled arms on turned mahogany legs.",
+   "blend": "assets/blender/furniture/armchair_classic.blend",
+   "glb": "assets/models/furniture/armchair_classic_01.glb",
+   "res_path": "res://assets/models/furniture/armchair_classic_01.glb",
+   "size_m": [
+    0.888,
+    0.91,
+    1.15
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2440,
+   "materials": [
+    "mahogany",
+    "damask",
+    "burgundy"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -6213,6 +6474,50 @@
    }
   },
   {
+   "id": "bed_double_classic_01",
+   "name": "Four-poster bed",
+   "family": "bed_double_classic",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "classic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Mahogany four-poster with a panelled headboard and damask bedding.",
+   "blend": "assets/blender/furniture/bed_double_classic.blend",
+   "glb": "assets/models/furniture/bed_double_classic_01.glb",
+   "res_path": "res://assets/models/furniture/bed_double_classic_01.glb",
+   "size_m": [
+    1.84,
+    2.285,
+    2.182
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 5360,
+   "materials": [
+    "mahogany",
+    "cream",
+    "damask",
+    "burgundy",
+    "deco_green"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_classic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bed_double_industrial_01",
    "name": "Pipe bed",
    "family": "bed_double_industrial",
@@ -6931,6 +7236,53 @@
    }
   },
   {
+   "id": "bookshelf_classic_01",
+   "name": "Library bookcase",
+   "family": "bookshelf_classic",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "classic",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Tall mahogany bookcase with a cornice, books and a panelled cupboard.",
+   "blend": "assets/blender/furniture/bookshelf_classic.blend",
+   "glb": "assets/models/furniture/bookshelf_classic_01.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_classic_01.glb",
+   "size_m": [
+    1.19,
+    0.45,
+    2.0
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3072,
+   "materials": [
+    "mahogany",
+    "brass",
+    "burgundy",
+    "deco_green",
+    "damask",
+    "velvet_navy",
+    "leather_dark",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_classic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bookshelf_industrial_01",
    "name": "Pipe shelving",
    "family": "bookshelf_industrial",
@@ -7609,6 +7961,51 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/coffee_table_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_classic_01",
+   "name": "Mahogany coffee table",
+   "family": "coffee_table_classic",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "classic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Mahogany table with turned legs, a shelf and a silver tea tray.",
+   "blend": "assets/blender/furniture/coffee_table_classic.blend",
+   "glb": "assets/models/furniture/coffee_table_classic_01.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_classic_01.glb",
+   "size_m": [
+    1.2,
+    0.65,
+    0.7
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1508,
+   "materials": [
+    "mahogany",
+    "chrome",
+    "ceramic_white",
+    "burgundy",
+    "deco_green",
+    "damask"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -8456,6 +8853,48 @@
    }
   },
   {
+   "id": "desk_chair_classic_01",
+   "name": "Captain's chair",
+   "family": "desk_chair_classic",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "classic",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Buttoned leather swivel chair on a brass-capped base.",
+   "blend": "assets/blender/furniture/desk_chair_classic.blend",
+   "glb": "assets/models/furniture/desk_chair_classic_01.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_classic_01.glb",
+   "size_m": [
+    0.598,
+    0.57,
+    0.858
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1692,
+   "materials": [
+    "mahogany",
+    "brass",
+    "leather_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_classic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_chair_industrial_01",
    "name": "Drafting stool",
    "family": "desk_chair_industrial",
@@ -8701,6 +9140,52 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/desk_chair_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_classic_01",
+   "name": "Partners' desk",
+   "family": "desk_classic",
+   "group": "study",
+   "type": "desk",
+   "style": "classic",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pedestal desk with a green leather top and a banker's lamp.",
+   "blend": "assets/blender/furniture/desk_classic.blend",
+   "glb": "assets/models/furniture/desk_classic_01.glb",
+   "res_path": "res://assets/models/furniture/desk_classic_01.glb",
+   "size_m": [
+    1.52,
+    0.778,
+    1.12
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1864,
+   "materials": [
+    "mahogany",
+    "brass",
+    "deco_green",
+    "gold",
+    "burgundy",
+    "leather_dark",
+    "damask"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -9254,6 +9739,47 @@
    }
   },
   {
+   "id": "dining_chair_classic_01",
+   "name": "Queen Anne chair",
+   "family": "dining_chair_classic",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "classic",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Mahogany chair with a vase splat back and a damask seat.",
+   "blend": "assets/blender/furniture/dining_chair_classic.blend",
+   "glb": "assets/models/furniture/dining_chair_classic_01.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_classic_01.glb",
+   "size_m": [
+    0.48,
+    0.522,
+    1.022
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1160,
+   "materials": [
+    "mahogany",
+    "damask"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_classic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_chair_industrial_01",
    "name": "Metal caf\u00e9 chair",
    "family": "dining_chair_industrial",
@@ -9745,6 +10271,48 @@
    }
   },
   {
+   "id": "dining_table_classic_01",
+   "name": "Mahogany dining table",
+   "family": "dining_table_classic",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "classic",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Turned-leg mahogany table with a brass candelabra.",
+   "blend": "assets/blender/furniture/dining_table_classic.blend",
+   "glb": "assets/models/furniture/dining_table_classic_01.glb",
+   "res_path": "res://assets/models/furniture/dining_table_classic_01.glb",
+   "size_m": [
+    2.0,
+    1.0,
+    1.17
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1762,
+   "materials": [
+    "mahogany",
+    "brass",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_classic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_table_industrial_01",
    "name": "Plank trestle table",
    "family": "dining_table_industrial",
@@ -10198,6 +10766,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/dresser_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_classic_01",
+   "name": "Chest with swing mirror",
+   "family": "dresser_classic",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "classic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Graduated mahogany drawers with bail pulls and an oval mirror.",
+   "blend": "assets/blender/furniture/dresser_classic.blend",
+   "glb": "assets/models/furniture/dresser_classic_01.glb",
+   "res_path": "res://assets/models/furniture/dresser_classic_01.glb",
+   "size_m": [
+    1.09,
+    0.545,
+    1.47
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2860,
+   "materials": [
+    "mahogany",
+    "brass",
+    "mirror",
+    "chrome"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -10782,6 +11393,50 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/nightstand_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_classic_01",
+   "name": "Mahogany bedside",
+   "family": "nightstand_classic",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "classic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Drawer over a panelled door with a ginger-jar lamp.",
+   "blend": "assets/blender/furniture/nightstand_classic.blend",
+   "glb": "assets/models/furniture/nightstand_classic_01.glb",
+   "res_path": "res://assets/models/furniture/nightstand_classic_01.glb",
+   "size_m": [
+    0.53,
+    0.468,
+    1.004
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2260,
+   "materials": [
+    "mahogany",
+    "brass",
+    "ceramic_white",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -11539,6 +12194,47 @@
    }
   },
   {
+   "id": "side_table_classic_01",
+   "name": "Tripod wine table",
+   "family": "side_table_classic",
+   "group": "living",
+   "type": "side_table",
+   "style": "classic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round tilt-top table on a turned column with three curved feet.",
+   "blend": "assets/blender/furniture/side_table_classic.blend",
+   "glb": "assets/models/furniture/side_table_classic_01.glb",
+   "res_path": "res://assets/models/furniture/side_table_classic_01.glb",
+   "size_m": [
+    0.56,
+    0.56,
+    0.839
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1096,
+   "materials": [
+    "mahogany",
+    "ceramic_blue"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_classic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "side_table_industrial_01",
    "name": "Oil drum side table",
    "family": "side_table_industrial",
@@ -11956,6 +12652,52 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sideboard_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_classic_01",
+   "name": "Mahogany sideboard",
+   "family": "sideboard_classic",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "classic",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Drawers over panelled doors, a fruit bowl and a candelabra.",
+   "blend": "assets/blender/furniture/sideboard_classic.blend",
+   "glb": "assets/models/furniture/sideboard_classic_01.glb",
+   "res_path": "res://assets/models/furniture/sideboard_classic_01.glb",
+   "size_m": [
+    1.74,
+    0.548,
+    1.37
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 4220,
+   "materials": [
+    "mahogany",
+    "brass",
+    "chrome",
+    "flower_orange",
+    "leaf_light",
+    "burgundy",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -12518,6 +13260,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sofa_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_classic_01",
+   "name": "Chesterfield sofa",
+   "family": "sofa_classic",
+   "group": "living",
+   "type": "sofa",
+   "style": "classic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Burgundy Chesterfield with rolled arms, a buttoned back and damask pillows.",
+   "blend": "assets/blender/furniture/sofa_classic.blend",
+   "glb": "assets/models/furniture/sofa_classic_01.glb",
+   "res_path": "res://assets/models/furniture/sofa_classic_01.glb",
+   "size_m": [
+    2.24,
+    0.96,
+    0.916
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3728,
+   "materials": [
+    "mahogany",
+    "burgundy",
+    "damask",
+    "gold"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -13120,6 +13905,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/tv_unit_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_classic_01",
+   "name": "Panelled low cabinet",
+   "family": "tv_unit_classic",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "classic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Mahogany cabinet with raised-panel doors, drawers and candlesticks.",
+   "blend": "assets/blender/furniture/tv_unit_classic.blend",
+   "glb": "assets/models/furniture/tv_unit_classic_01.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_classic_01.glb",
+   "size_m": [
+    1.64,
+    0.528,
+    1.06
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 4268,
+   "materials": [
+    "mahogany",
+    "brass",
+    "ceramic_blue",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -13774,6 +14602,47 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/wardrobe_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_classic_01",
+   "name": "Mahogany armoire",
+   "family": "wardrobe_classic",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "classic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Armoire with a cornice, raised-panel doors and drawers on bun feet.",
+   "blend": "assets/blender/furniture/wardrobe_classic.blend",
+   "glb": "assets/models/furniture/wardrobe_classic_01.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_classic_01.glb",
+   "size_m": [
+    1.34,
+    0.65,
+    2.03
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3796,
+   "materials": [
+    "mahogany",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -16756,6 +17625,52 @@
    }
   },
   {
+   "id": "plant_classic_01",
+   "name": "Palm on a stand",
+   "family": "plant_classic",
+   "group": "plants",
+   "type": "plant",
+   "style": "classic",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Kentia palm in a blue and white jardini\u00e8re on a turned stand.",
+   "blend": "assets/blender/plants/plant_classic.blend",
+   "glb": "assets/models/plants/plant_classic_01.glb",
+   "res_path": "res://assets/models/plants/plant_classic_01.glb",
+   "size_m": [
+    0.636,
+    0.644,
+    1.706
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 4512,
+   "materials": [
+    "mahogany",
+    "ceramic_white",
+    "soil",
+    "stem",
+    "leaf",
+    "leaf_dark",
+    "velvet_navy"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_classic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "plant_industrial_01",
    "name": "Fig in concrete",
    "family": "plant_industrial",
@@ -17401,7 +18316,7 @@
    }
   }
  ],
- "generated": "2026-12-05 09:47",
+ "generated": "2026-12-05 09:58",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",
