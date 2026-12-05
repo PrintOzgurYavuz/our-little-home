@@ -2224,3 +2224,35 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - KayKit pieces cannot be customised per part.
   - Glowing parts are locked.
   - There is no sync to the partner's device.
+
+### 5 December 2026 --- Extra decoration: 71 models (not placed)
+
+- The user asked to keep producing in Blender, with extra decoration pieces. Blender 5.3 was opened on the desktop, and the new `cloche.blend` was left open there.
+- New module `assets/blender/scripts/families/decor_extras.py`. It has 14 families and 71 models, all in category `decor`:
+  - cushions (8): piped linen, buttoned velvet, ticking stripe, cable knit, mustard lumbar, round pleated, kilim, sheepskin
+  - throws (4)
+  - book stacks (6)
+  - candle holders (6)
+  - decorative trays (5)
+  - sculptures (8)
+  - baskets (5)
+  - lanterns (4)
+  - table clocks (4)
+  - desk pieces (5): globe, hourglass, pen cup, letter rack, notebook and magnifier
+  - cloches and terrariums (4)
+  - kitchen jars (4)
+  - bookends (4)
+  - wall hangings (4)
+- New palette material `clear_glass`. It is see-through: alpha 0.28, exported as glTF BLEND, and imported by Godot as transparent.
+  - The older `glass` stays opaque, so the 58 models that use it keep their look.
+  - `clear_glass` is added to the slot rules in `content/materials.json` (glass slot).
+- Fixes after the contact sheets and the Godot showroom:
+  - cushion patterns sat inside the cushion and were moved onto the surface;
+  - the marble half-moon bookends were lying flat and now stand upright;
+  - the plate wall got bolder rims.
+- Checks:
+  - `verify_exports` reports 969 assets with 0 problems.
+  - Godot import works.
+  - `asset_library_test` (969 assets) and `material_customization_test` pass.
+  - Showroom pages were checked for cushions, book stacks, candle holders, cloches and lanterns.
+- Library now 969 assets. Nothing is placed in the villa yet.

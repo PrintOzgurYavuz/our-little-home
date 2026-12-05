@@ -220,7 +220,7 @@ SOURCE = {
     "stone": "stone", "marble": "stone", "marble_vein": "stone", "travertine": "stone",
     "concrete": "concrete",
     "ceramic_white": "ceramic", "ceramic_glaze": "ceramic", "ceramic_blue": "ceramic",
-    "glass": "glass", "smoked_glass": "glass",
+    "glass": "glass", "smoked_glass": "glass", "clear_glass": "glass",
     "laminate_white": "plastic", "red_vinyl": "plastic", "retro_yellow": "plastic",
     "memphis_pink": "plastic", "memphis_teal": "plastic", "rubber": "plastic",
     "appliance": "painted", "appliance_mint": "painted", "appliance_cream": "painted",

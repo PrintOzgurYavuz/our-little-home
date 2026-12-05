@@ -703,6 +703,442 @@
    }
   },
   {
+   "id": "book_stack_01",
+   "name": "Books with brass orb",
+   "family": "book_stack",
+   "group": "decor_extras",
+   "type": "book_stack",
+   "style": "core",
+   "category": "decor",
+   "room": "coffee tables, shelves, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Three big books with a brass sphere on top.",
+   "blend": "assets/blender/decor/book_stack.blend",
+   "glb": "assets/models/decor/book_stack_01.glb",
+   "res_path": "res://assets/models/decor/book_stack_01.glb",
+   "size_m": [
+    0.338,
+    0.264,
+    0.195
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 708,
+   "materials": [
+    "book_blue",
+    "book_cream",
+    "charcoal",
+    "brass"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/book_stack.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "book_stack_02",
+   "name": "Books with fern",
+   "family": "book_stack",
+   "group": "decor_extras",
+   "type": "book_stack",
+   "style": "core",
+   "category": "decor",
+   "room": "coffee tables, shelves, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Two books and a little potted fern.",
+   "blend": "assets/blender/decor/book_stack.blend",
+   "glb": "assets/models/decor/book_stack_02.glb",
+   "res_path": "res://assets/models/decor/book_stack_02.glb",
+   "size_m": [
+    0.326,
+    0.278,
+    0.217
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 700,
+   "materials": [
+    "book_sage",
+    "book_cream",
+    "book_rust",
+    "ceramic_white",
+    "soil",
+    "leaf",
+    "leaf_light"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/book_stack.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "book_stack_03",
+   "name": "Books with hurricane",
+   "family": "book_stack",
+   "group": "decor_extras",
+   "type": "book_stack",
+   "style": "core",
+   "category": "decor",
+   "room": "coffee tables, shelves, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Books under a glass hurricane with a pillar candle.",
+   "blend": "assets/blender/decor/book_stack.blend",
+   "glb": "assets/models/decor/book_stack_03.glb",
+   "res_path": "res://assets/models/decor/book_stack_03.glb",
+   "size_m": [
+    0.3,
+    0.236,
+    0.245
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 640,
+   "materials": [
+    "book_cream",
+    "charcoal",
+    "clear_glass",
+    "cream",
+    "fire_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/book_stack.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "book_stack_04",
+   "name": "Books between bookends",
+   "family": "book_stack",
+   "group": "decor_extras",
+   "type": "book_stack",
+   "style": "core",
+   "category": "decor",
+   "room": "coffee tables, shelves, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "A row of books held by walnut bookends.",
+   "blend": "assets/blender/decor/book_stack.blend",
+   "glb": "assets/models/decor/book_stack_04.glb",
+   "res_path": "res://assets/models/decor/book_stack_04.glb",
+   "size_m": [
+    0.32,
+    0.15,
+    0.242
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1260,
+   "materials": [
+    "wood_walnut",
+    "book_rust",
+    "book_cream",
+    "book_sage",
+    "book_blue",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/book_stack.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "book_stack_05",
+   "name": "Magazines and glasses",
+   "family": "book_stack",
+   "group": "decor_extras",
+   "type": "book_stack",
+   "style": "core",
+   "category": "decor",
+   "room": "coffee tables, shelves, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Fanned magazines, a book and reading glasses.",
+   "blend": "assets/blender/decor/book_stack.blend",
+   "glb": "assets/models/decor/book_stack_05.glb",
+   "res_path": "res://assets/models/decor/book_stack_05.glb",
+   "size_m": [
+    0.293,
+    0.334,
+    0.056
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 448,
+   "materials": [
+    "dusty_blue",
+    "rose",
+    "cream",
+    "book_blue",
+    "book_cream",
+    "metal_black"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/book_stack.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "book_stack_06",
+   "name": "Leaning books with bud vase",
+   "family": "book_stack",
+   "group": "decor_extras",
+   "type": "book_stack",
+   "style": "core",
+   "category": "decor",
+   "room": "coffee tables, shelves, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Leaning books beside a terracotta bud vase.",
+   "blend": "assets/blender/decor/book_stack.blend",
+   "glb": "assets/models/decor/book_stack_06.glb",
+   "res_path": "res://assets/models/decor/book_stack_06.glb",
+   "size_m": [
+    0.3,
+    0.22,
+    0.321
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 634,
+   "materials": [
+    "charcoal",
+    "book_cream",
+    "book_sage",
+    "terracotta",
+    "stem",
+    "leaf_light"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/book_stack.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookend_01",
+   "name": "Marble half-moons",
+   "family": "bookend",
+   "group": "decor_extras",
+   "type": "bookend",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "A pair of white marble half-moon bookends.",
+   "blend": "assets/blender/decor/bookend.blend",
+   "glb": "assets/models/decor/bookend_01.glb",
+   "res_path": "res://assets/models/decor/bookend_01.glb",
+   "size_m": [
+    0.36,
+    0.12,
+    0.16
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 112,
+   "materials": [
+    "marble"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookend.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookend_02",
+   "name": "Brass triangles",
+   "family": "bookend",
+   "group": "decor_extras",
+   "type": "bookend",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "A pair of brass and black triangle bookends.",
+   "blend": "assets/blender/decor/bookend.blend",
+   "glb": "assets/models/decor/bookend_02.glb",
+   "res_path": "res://assets/models/decor/bookend_02.glb",
+   "size_m": [
+    0.36,
+    0.12,
+    0.16
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 56,
+   "materials": [
+    "brass",
+    "metal_black"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookend.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookend_03",
+   "name": "Oak arches with books",
+   "family": "bookend",
+   "group": "decor_extras",
+   "type": "bookend",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Oak arch bookends holding seven books.",
+   "blend": "assets/blender/decor/bookend.blend",
+   "glb": "assets/models/decor/bookend_03.glb",
+   "res_path": "res://assets/models/decor/bookend_03.glb",
+   "size_m": [
+    0.34,
+    0.14,
+    0.21
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 936,
+   "materials": [
+    "oak",
+    "book_blue",
+    "book_cream",
+    "book_rust",
+    "book_sage",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookend.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookend_04",
+   "name": "Concrete cubes",
+   "family": "bookend",
+   "group": "decor_extras",
+   "type": "bookend",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Concrete cube bookends with a little cactus.",
+   "blend": "assets/blender/decor/bookend.blend",
+   "glb": "assets/models/decor/bookend_04.glb",
+   "res_path": "res://assets/models/decor/bookend_04.glb",
+   "size_m": [
+    0.36,
+    0.1,
+    0.191
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 488,
+   "materials": [
+    "concrete",
+    "terracotta",
+    "leaf"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookend.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bread_board_01",
    "name": "Bread board",
    "family": "bread_board",
@@ -739,6 +1175,260 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/bread_board.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "candle_holder_01",
+   "name": "Brass candlestick trio",
+   "family": "candle_holder",
+   "group": "decor_extras",
+   "type": "candle_holder",
+   "style": "core",
+   "category": "decor",
+   "room": "tables, mantels, shelves",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Three turned brass candlesticks with cream tapers.",
+   "blend": "assets/blender/decor/candle_holder.blend",
+   "glb": "assets/models/decor/candle_holder_01.glb",
+   "res_path": "res://assets/models/decor/candle_holder_01.glb",
+   "size_m": [
+    0.22,
+    0.08,
+    0.426
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1152,
+   "materials": [
+    "brass",
+    "cream",
+    "fire_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Flames use the glowing fire_glow material; add a small OmniLight3D for real light.",
+   "anchors": {},
+   "preview": "docs/asset_previews/candle_holder.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "candle_holder_02",
+   "name": "Glass hurricane",
+   "family": "candle_holder",
+   "group": "decor_extras",
+   "type": "candle_holder",
+   "style": "core",
+   "category": "decor",
+   "room": "tables, mantels, shelves",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Glass hurricane on a wooden base with a pillar candle.",
+   "blend": "assets/blender/decor/candle_holder.blend",
+   "glb": "assets/models/decor/candle_holder_02.glb",
+   "res_path": "res://assets/models/decor/candle_holder_02.glb",
+   "size_m": [
+    0.2,
+    0.2,
+    0.33
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 728,
+   "materials": [
+    "wood_mid",
+    "clear_glass",
+    "cream",
+    "fire_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Flames use the glowing fire_glow material; add a small OmniLight3D for real light.",
+   "anchors": {},
+   "preview": "docs/asset_previews/candle_holder.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "candle_holder_03",
+   "name": "Ceramic chamberstick",
+   "family": "candle_holder",
+   "group": "decor_extras",
+   "type": "candle_holder",
+   "style": "core",
+   "category": "decor",
+   "room": "tables, mantels, shelves",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Glazed chamberstick with a finger loop and a taper.",
+   "blend": "assets/blender/decor/candle_holder.blend",
+   "glb": "assets/models/decor/candle_holder_03.glb",
+   "res_path": "res://assets/models/decor/candle_holder_03.glb",
+   "size_m": [
+    0.207,
+    0.17,
+    0.223
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 526,
+   "materials": [
+    "ceramic_glaze",
+    "cream",
+    "fire_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Flames use the glowing fire_glow material; add a small OmniLight3D for real light.",
+   "anchors": {},
+   "preview": "docs/asset_previews/candle_holder.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "candle_holder_04",
+   "name": "Tealight trio",
+   "family": "candle_holder",
+   "group": "decor_extras",
+   "type": "candle_holder",
+   "style": "core",
+   "category": "decor",
+   "room": "tables, mantels, shelves",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Three smoked tealight glasses on a marble slab.",
+   "blend": "assets/blender/decor/candle_holder.blend",
+   "glb": "assets/models/decor/candle_holder_04.glb",
+   "res_path": "res://assets/models/decor/candle_holder_04.glb",
+   "size_m": [
+    0.3,
+    0.11,
+    0.085
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 612,
+   "materials": [
+    "marble",
+    "smoked_glass",
+    "cream",
+    "fire_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Flames use the glowing fire_glow material; add a small OmniLight3D for real light.",
+   "anchors": {},
+   "preview": "docs/asset_previews/candle_holder.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "candle_holder_05",
+   "name": "Iron candelabra",
+   "family": "candle_holder",
+   "group": "decor_extras",
+   "type": "candle_holder",
+   "style": "core",
+   "category": "decor",
+   "room": "tables, mantels, shelves",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Black iron five-arm candelabra with tapers.",
+   "blend": "assets/blender/decor/candle_holder.blend",
+   "glb": "assets/models/decor/candle_holder_05.glb",
+   "res_path": "res://assets/models/decor/candle_holder_05.glb",
+   "size_m": [
+    0.36,
+    0.16,
+    0.454
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1160,
+   "materials": [
+    "metal_black",
+    "cream",
+    "fire_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Flames use the glowing fire_glow material; add a small OmniLight3D for real light.",
+   "anchors": {},
+   "preview": "docs/asset_previews/candle_holder.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "candle_holder_06",
+   "name": "Oak pillar holders",
+   "family": "candle_holder",
+   "group": "decor_extras",
+   "type": "candle_holder",
+   "style": "core",
+   "category": "decor",
+   "room": "tables, mantels, shelves",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "A pair of chunky turned oak holders with pillar candles.",
+   "blend": "assets/blender/decor/candle_holder.blend",
+   "glb": "assets/models/decor/candle_holder_06.glb",
+   "res_path": "res://assets/models/decor/candle_holder_06.glb",
+   "size_m": [
+    0.216,
+    0.096,
+    0.255
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 944,
+   "materials": [
+    "oak",
+    "cream",
+    "fire_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Flames use the glowing fire_glow material; add a small OmniLight3D for real light.",
+   "anchors": {},
+   "preview": "docs/asset_previews/candle_holder.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -823,6 +1513,1156 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/candles.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "cloche_01",
+   "name": "Succulent cloche",
+   "family": "cloche",
+   "group": "decor_extras",
+   "type": "cloche",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, tables",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Glass dome on oak over a little succulent.",
+   "blend": "assets/blender/decor/cloche.blend",
+   "glb": "assets/models/decor/cloche_01.glb",
+   "res_path": "res://assets/models/decor/cloche_01.glb",
+   "size_m": [
+    0.22,
+    0.22,
+    0.26
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1818,
+   "materials": [
+    "oak",
+    "terracotta",
+    "soil",
+    "leaf_light",
+    "clear_glass"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/cloche.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "cloche_02",
+   "name": "Geometric terrarium",
+   "family": "cloche",
+   "group": "decor_extras",
+   "type": "cloche",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, tables",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Brass hexagon terrarium with ferns and moss.",
+   "blend": "assets/blender/decor/cloche.blend",
+   "glb": "assets/models/decor/cloche_02.glb",
+   "res_path": "res://assets/models/decor/cloche_02.glb",
+   "size_m": [
+    0.232,
+    0.197,
+    0.262
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 860,
+   "materials": [
+    "brass",
+    "soil",
+    "leaf",
+    "leaf_light",
+    "leaf_dark",
+    "stone"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/cloche.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "cloche_03",
+   "name": "Bottle garden",
+   "family": "cloche",
+   "group": "decor_extras",
+   "type": "cloche",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, tables",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Round glass bottle garden with a cork stopper.",
+   "blend": "assets/blender/decor/cloche.blend",
+   "glb": "assets/models/decor/cloche_03.glb",
+   "res_path": "res://assets/models/decor/cloche_03.glb",
+   "size_m": [
+    0.26,
+    0.262,
+    0.4
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1108,
+   "materials": [
+    "wood_mid",
+    "clear_glass",
+    "wood_light",
+    "soil",
+    "leaf",
+    "leaf_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/cloche.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "cloche_04",
+   "name": "Rose bell jar",
+   "family": "cloche",
+   "group": "decor_extras",
+   "type": "cloche",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, tables",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Bell jar over a single dried rose.",
+   "blend": "assets/blender/decor/cloche.blend",
+   "glb": "assets/models/decor/cloche_04.glb",
+   "res_path": "res://assets/models/decor/cloche_04.glb",
+   "size_m": [
+    0.15,
+    0.15,
+    0.282
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1242,
+   "materials": [
+    "marble",
+    "stem",
+    "leaf_dark",
+    "faded_rose",
+    "clear_glass",
+    "brass"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/cloche.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "cushion_01",
+   "name": "Piped linen cushion",
+   "family": "cushion",
+   "group": "decor_extras",
+   "type": "cushion",
+   "style": "core",
+   "category": "decor",
+   "room": "sofas, armchairs, beds",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Natural linen square with sage piping.",
+   "blend": "assets/blender/decor/cushion.blend",
+   "glb": "assets/models/decor/cushion_01.glb",
+   "res_path": "res://assets/models/decor/cushion_01.glb",
+   "size_m": [
+    0.462,
+    0.158,
+    0.462
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 372,
+   "materials": [
+    "linen",
+    "sage"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Standing upright; lean against a sofa back or bed headboard.",
+   "anchors": {},
+   "preview": "docs/asset_previews/cushion.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "cushion_02",
+   "name": "Buttoned velvet cushion",
+   "family": "cushion",
+   "group": "decor_extras",
+   "type": "cushion",
+   "style": "core",
+   "category": "decor",
+   "room": "sofas, armchairs, beds",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Plump emerald velvet with a deep centre button.",
+   "blend": "assets/blender/decor/cushion.blend",
+   "glb": "assets/models/decor/cushion_02.glb",
+   "res_path": "res://assets/models/decor/cushion_02.glb",
+   "size_m": [
+    0.45,
+    0.182,
+    0.45
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 388,
+   "materials": [
+    "velvet_emerald"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Standing upright; lean against a sofa back or bed headboard.",
+   "anchors": {},
+   "preview": "docs/asset_previews/cushion.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "cushion_03",
+   "name": "Ticking stripe cushion",
+   "family": "cushion",
+   "group": "decor_extras",
+   "type": "cushion",
+   "style": "core",
+   "category": "decor",
+   "room": "sofas, armchairs, beds",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Cream cotton with dusty blue stripes.",
+   "blend": "assets/blender/decor/cushion.blend",
+   "glb": "assets/models/decor/cushion_03.glb",
+   "res_path": "res://assets/models/decor/cushion_03.glb",
+   "size_m": [
+    0.45,
+    0.153,
+    0.45
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 272,
+   "materials": [
+    "cream",
+    "dusty_blue"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Standing upright; lean against a sofa back or bed headboard.",
+   "anchors": {},
+   "preview": "docs/asset_previews/cushion.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "cushion_04",
+   "name": "Cable knit cushion",
+   "family": "cushion",
+   "group": "decor_extras",
+   "type": "cushion",
+   "style": "core",
+   "category": "decor",
+   "room": "sofas, armchairs, beds",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Chunky cream knit with raised cables.",
+   "blend": "assets/blender/decor/cushion.blend",
+   "glb": "assets/models/decor/cushion_04.glb",
+   "res_path": "res://assets/models/decor/cushion_04.glb",
+   "size_m": [
+    0.45,
+    0.166,
+    0.45
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 700,
+   "materials": [
+    "cream",
+    "matte_white"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Standing upright; lean against a sofa back or bed headboard.",
+   "anchors": {},
+   "preview": "docs/asset_previews/cushion.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "cushion_05",
+   "name": "Mustard lumbar cushion",
+   "family": "cushion",
+   "group": "decor_extras",
+   "type": "cushion",
+   "style": "core",
+   "category": "decor",
+   "room": "sofas, armchairs, beds",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Long mustard cushion with a terracotta band and tassels.",
+   "blend": "assets/blender/decor/cushion.blend",
+   "glb": "assets/models/decor/cushion_05.glb",
+   "res_path": "res://assets/models/decor/cushion_05.glb",
+   "size_m": [
+    0.568,
+    0.138,
+    0.3
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 480,
+   "materials": [
+    "mustard",
+    "terracotta"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Standing upright; lean against a sofa back or bed headboard.",
+   "anchors": {},
+   "preview": "docs/asset_previews/cushion.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "cushion_06",
+   "name": "Round pleated cushion",
+   "family": "cushion",
+   "group": "decor_extras",
+   "type": "cushion",
+   "style": "core",
+   "category": "decor",
+   "room": "sofas, armchairs, beds",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Blush velvet round with pleats to a button.",
+   "blend": "assets/blender/decor/cushion.blend",
+   "glb": "assets/models/decor/cushion_06.glb",
+   "res_path": "res://assets/models/decor/cushion_06.glb",
+   "size_m": [
+    0.42,
+    0.148,
+    0.42
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 612,
+   "materials": [
+    "velvet_blush",
+    "pink_light"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Standing upright; lean against a sofa back or bed headboard.",
+   "anchors": {},
+   "preview": "docs/asset_previews/cushion.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "cushion_07",
+   "name": "Kilim cushion",
+   "family": "cushion",
+   "group": "decor_extras",
+   "type": "cushion",
+   "style": "core",
+   "category": "decor",
+   "room": "sofas, armchairs, beds",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Terracotta weave with ochre and navy diamonds and corner tassels.",
+   "blend": "assets/blender/decor/cushion.blend",
+   "glb": "assets/models/decor/cushion_07.glb",
+   "res_path": "res://assets/models/decor/cushion_07.glb",
+   "size_m": [
+    0.458,
+    0.151,
+    0.475
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 628,
+   "materials": [
+    "terracotta",
+    "ochre",
+    "navy"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Standing upright; lean against a sofa back or bed headboard.",
+   "anchors": {},
+   "preview": "docs/asset_previews/cushion.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "cushion_08",
+   "name": "Sheepskin cushion",
+   "family": "cushion",
+   "group": "decor_extras",
+   "type": "cushion",
+   "style": "core",
+   "category": "decor",
+   "room": "sofas, armchairs, beds",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Fluffy cream sheepskin cushion.",
+   "blend": "assets/blender/decor/cushion.blend",
+   "glb": "assets/models/decor/cushion_08.glb",
+   "res_path": "res://assets/models/decor/cushion_08.glb",
+   "size_m": [
+    0.42,
+    0.189,
+    0.42
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1844,
+   "materials": [
+    "sheepskin"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Standing upright; lean against a sofa back or bed headboard.",
+   "anchors": {},
+   "preview": "docs/asset_previews/cushion.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "deco_basket_01",
+   "name": "Seagrass belly basket",
+   "family": "deco_basket",
+   "group": "decor_extras",
+   "type": "deco_basket",
+   "style": "core",
+   "category": "decor",
+   "room": "living, bedrooms, bathroom",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Round seagrass basket with rope handles.",
+   "blend": "assets/blender/decor/deco_basket.blend",
+   "glb": "assets/models/decor/deco_basket_01.glb",
+   "res_path": "res://assets/models/decor/deco_basket_01.glb",
+   "size_m": [
+    0.414,
+    0.411,
+    0.313
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2710,
+   "materials": [
+    "rattan",
+    "wicker",
+    "macrame"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/deco_basket.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "deco_basket_02",
+   "name": "Wire towel basket",
+   "family": "deco_basket",
+   "group": "decor_extras",
+   "type": "deco_basket",
+   "style": "core",
+   "category": "decor",
+   "room": "living, bedrooms, bathroom",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Black wire basket of rolled towels.",
+   "blend": "assets/blender/decor/deco_basket.blend",
+   "glb": "assets/models/decor/deco_basket_02.glb",
+   "res_path": "res://assets/models/decor/deco_basket_02.glb",
+   "size_m": [
+    0.388,
+    0.288,
+    0.229
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 568,
+   "materials": [
+    "metal_black",
+    "cream",
+    "sage"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/deco_basket.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "deco_basket_03",
+   "name": "Log basket with blanket",
+   "family": "deco_basket",
+   "group": "decor_extras",
+   "type": "deco_basket",
+   "style": "core",
+   "category": "decor",
+   "room": "living, bedrooms, bathroom",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Tall woven basket with a rust blanket.",
+   "blend": "assets/blender/decor/deco_basket.blend",
+   "glb": "assets/models/decor/deco_basket_03.glb",
+   "res_path": "res://assets/models/decor/deco_basket_03.glb",
+   "size_m": [
+    0.404,
+    0.404,
+    0.518
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2876,
+   "materials": [
+    "wicker",
+    "rust"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/deco_basket.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "deco_basket_04",
+   "name": "Lidded rattan basket",
+   "family": "deco_basket",
+   "group": "decor_extras",
+   "type": "deco_basket",
+   "style": "core",
+   "category": "decor",
+   "room": "living, bedrooms, bathroom",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Small rattan basket with a lid and leather tab.",
+   "blend": "assets/blender/decor/deco_basket.blend",
+   "glb": "assets/models/decor/deco_basket_04.glb",
+   "res_path": "res://assets/models/decor/deco_basket_04.glb",
+   "size_m": [
+    0.244,
+    0.25,
+    0.17
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2044,
+   "materials": [
+    "rattan",
+    "wicker",
+    "leather_tan",
+    "brass"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/deco_basket.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "deco_basket_05",
+   "name": "Striped rope basket",
+   "family": "deco_basket",
+   "group": "decor_extras",
+   "type": "deco_basket",
+   "style": "core",
+   "category": "decor",
+   "room": "living, bedrooms, bathroom",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Cotton rope basket with charcoal bands.",
+   "blend": "assets/blender/decor/deco_basket.blend",
+   "glb": "assets/models/decor/deco_basket_05.glb",
+   "res_path": "res://assets/models/decor/deco_basket_05.glb",
+   "size_m": [
+    0.364,
+    0.364,
+    0.27
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2428,
+   "materials": [
+    "macrame",
+    "charcoal",
+    "leather_dark"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/deco_basket.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "deco_tray_01",
+   "name": "Marble vanity tray",
+   "family": "deco_tray",
+   "group": "decor_extras",
+   "type": "deco_tray",
+   "style": "core",
+   "category": "decor",
+   "room": "coffee tables, dressers, kitchen",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "White marble tray with perfume bottles and a dish.",
+   "blend": "assets/blender/decor/deco_tray.blend",
+   "glb": "assets/models/decor/deco_tray_01.glb",
+   "res_path": "res://assets/models/decor/deco_tray_01.glb",
+   "size_m": [
+    0.33,
+    0.19,
+    0.153
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1006,
+   "materials": [
+    "marble",
+    "clear_glass",
+    "gold",
+    "ceramic_white"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/deco_tray.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "deco_tray_02",
+   "name": "Rattan tray with mugs",
+   "family": "deco_tray",
+   "group": "decor_extras",
+   "type": "deco_tray",
+   "style": "core",
+   "category": "decor",
+   "room": "coffee tables, dressers, kitchen",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Round rattan tray with two mugs.",
+   "blend": "assets/blender/decor/deco_tray.blend",
+   "glb": "assets/models/decor/deco_tray_02.glb",
+   "res_path": "res://assets/models/decor/deco_tray_02.glb",
+   "size_m": [
+    0.378,
+    0.378,
+    0.1
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1228,
+   "materials": [
+    "rattan",
+    "wicker",
+    "ceramic_white",
+    "wood_dark",
+    "terracotta"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/deco_tray.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "deco_tray_03",
+   "name": "Walnut tea tray",
+   "family": "deco_tray",
+   "group": "decor_extras",
+   "type": "deco_tray",
+   "style": "core",
+   "category": "decor",
+   "room": "coffee tables, dressers, kitchen",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Walnut serving tray with a blue teapot and cups.",
+   "blend": "assets/blender/decor/deco_tray.blend",
+   "glb": "assets/models/decor/deco_tray_03.glb",
+   "res_path": "res://assets/models/decor/deco_tray_03.glb",
+   "size_m": [
+    0.472,
+    0.312,
+    0.162
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 922,
+   "materials": [
+    "wood_walnut",
+    "ceramic_blue",
+    "ceramic_white"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/deco_tray.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "deco_tray_04",
+   "name": "Brass carafe tray",
+   "family": "deco_tray",
+   "group": "decor_extras",
+   "type": "deco_tray",
+   "style": "core",
+   "category": "decor",
+   "room": "coffee tables, dressers, kitchen",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Round brass tray with a glass carafe and two glasses.",
+   "blend": "assets/blender/decor/deco_tray.blend",
+   "glb": "assets/models/decor/deco_tray_04.glb",
+   "res_path": "res://assets/models/decor/deco_tray_04.glb",
+   "size_m": [
+    0.348,
+    0.348,
+    0.206
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 770,
+   "materials": [
+    "brass",
+    "clear_glass"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/deco_tray.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "deco_tray_05",
+   "name": "Lacquer catch-all tray",
+   "family": "deco_tray",
+   "group": "decor_extras",
+   "type": "deco_tray",
+   "style": "core",
+   "category": "decor",
+   "room": "coffee tables, dressers, kitchen",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Black tray with a candle, a small bowl and a remote.",
+   "blend": "assets/blender/decor/deco_tray.blend",
+   "glb": "assets/models/decor/deco_tray_05.glb",
+   "res_path": "res://assets/models/decor/deco_tray_05.glb",
+   "size_m": [
+    0.37,
+    0.21,
+    0.113
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 818,
+   "materials": [
+    "charcoal",
+    "matte_white",
+    "fire_glow",
+    "ceramic_glaze"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/deco_tray.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_decor_01",
+   "name": "Desk globe",
+   "family": "desk_decor",
+   "group": "decor_extras",
+   "type": "desk_decor",
+   "style": "core",
+   "category": "decor",
+   "room": "study, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Blue globe on a walnut stand with a brass meridian.",
+   "blend": "assets/blender/decor/desk_decor.blend",
+   "glb": "assets/models/decor/desk_decor_01.glb",
+   "res_path": "res://assets/models/decor/desk_decor_01.glb",
+   "size_m": [
+    0.259,
+    0.24,
+    0.355
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1500,
+   "materials": [
+    "wood_walnut",
+    "dusty_blue",
+    "sage",
+    "brass"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_decor.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_decor_02",
+   "name": "Hourglass",
+   "family": "desk_decor",
+   "group": "decor_extras",
+   "type": "desk_decor",
+   "style": "core",
+   "category": "decor",
+   "room": "study, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Glass hourglass in a walnut frame.",
+   "blend": "assets/blender/decor/desk_decor.blend",
+   "glb": "assets/models/decor/desk_decor_02.glb",
+   "res_path": "res://assets/models/decor/desk_decor_02.glb",
+   "size_m": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 932,
+   "materials": [
+    "wood_walnut",
+    "clear_glass",
+    "travertine"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_decor.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_decor_03",
+   "name": "Pen cup",
+   "family": "desk_decor",
+   "group": "decor_extras",
+   "type": "desk_decor",
+   "style": "core",
+   "category": "decor",
+   "room": "study, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Terracotta cup of coloured pencils and a ruler.",
+   "blend": "assets/blender/decor/desk_decor.blend",
+   "glb": "assets/models/decor/desk_decor_03.glb",
+   "res_path": "res://assets/models/decor/desk_decor_03.glb",
+   "size_m": [
+    0.098,
+    0.094,
+    0.207
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 252,
+   "materials": [
+    "terracotta",
+    "mustard",
+    "wood_light",
+    "sage",
+    "rose",
+    "charcoal",
+    "dusty_blue",
+    "oak"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_decor.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_decor_04",
+   "name": "Letter rack",
+   "family": "desk_decor",
+   "group": "decor_extras",
+   "type": "desk_decor",
+   "style": "core",
+   "category": "decor",
+   "room": "study, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Oak letter rack with envelopes and a postcard.",
+   "blend": "assets/blender/decor/desk_decor.blend",
+   "glb": "assets/models/decor/desk_decor_04.glb",
+   "res_path": "res://assets/models/decor/desk_decor_04.glb",
+   "size_m": [
+    0.22,
+    0.121,
+    0.135
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 480,
+   "materials": [
+    "oak",
+    "cream",
+    "pink_light",
+    "white_paint",
+    "dusty_blue"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_decor.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_decor_05",
+   "name": "Notebook and magnifier",
+   "family": "desk_decor",
+   "group": "decor_extras",
+   "type": "desk_decor",
+   "style": "core",
+   "category": "decor",
+   "room": "study, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Leather notebook, brass magnifier and a glass paperweight.",
+   "blend": "assets/blender/decor/desk_decor.blend",
+   "glb": "assets/models/decor/desk_decor_05.glb",
+   "res_path": "res://assets/models/decor/desk_decor_05.glb",
+   "size_m": [
+    0.289,
+    0.21,
+    0.053
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 868,
+   "materials": [
+    "leather_tan",
+    "book_cream",
+    "brass",
+    "clear_glass",
+    "wood_dark",
+    "teal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_decor.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -2582,6 +4422,177 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/gift_box.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "lantern_01",
+   "name": "Black metal lantern",
+   "family": "lantern",
+   "group": "decor_extras",
+   "type": "lantern",
+   "style": "core",
+   "category": "decor",
+   "room": "floors, terrace, mantels",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Black lantern with glass panes and a pillar candle.",
+   "blend": "assets/blender/decor/lantern.blend",
+   "glb": "assets/models/decor/lantern_01.glb",
+   "res_path": "res://assets/models/decor/lantern_01.glb",
+   "size_m": [
+    0.18,
+    0.18,
+    0.404
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 712,
+   "materials": [
+    "metal_black",
+    "clear_glass",
+    "cream",
+    "fire_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/lantern.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "lantern_02",
+   "name": "Moroccan lantern",
+   "family": "lantern",
+   "group": "decor_extras",
+   "type": "lantern",
+   "style": "core",
+   "category": "decor",
+   "room": "floors, terrace, mantels",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Brass lantern with smoked glass and a pointed dome.",
+   "blend": "assets/blender/decor/lantern.blend",
+   "glb": "assets/models/decor/lantern_02.glb",
+   "res_path": "res://assets/models/decor/lantern_02.glb",
+   "size_m": [
+    0.19,
+    0.19,
+    0.384
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 414,
+   "materials": [
+    "brass",
+    "smoked_glass",
+    "fire_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/lantern.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "lantern_03",
+   "name": "Whitewashed lantern",
+   "family": "lantern",
+   "group": "decor_extras",
+   "type": "lantern",
+   "style": "core",
+   "category": "decor",
+   "room": "floors, terrace, mantels",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "White wooden lantern with a rope handle and two candles.",
+   "blend": "assets/blender/decor/lantern.blend",
+   "glb": "assets/models/decor/lantern_03.glb",
+   "res_path": "res://assets/models/decor/lantern_03.glb",
+   "size_m": [
+    0.22,
+    0.22,
+    0.427
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 964,
+   "materials": [
+    "chalk_white",
+    "clear_glass",
+    "macrame",
+    "cream",
+    "fire_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/lantern.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "lantern_04",
+   "name": "Paper floor lantern",
+   "family": "lantern",
+   "group": "decor_extras",
+   "type": "lantern",
+   "style": "core",
+   "category": "decor",
+   "room": "floors, terrace, mantels",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Round ribbed paper lantern on three short legs.",
+   "blend": "assets/blender/decor/lantern.blend",
+   "glb": "assets/models/decor/lantern_04.glb",
+   "res_path": "res://assets/models/decor/lantern_04.glb",
+   "size_m": [
+    0.429,
+    0.429,
+    0.462
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1880,
+   "materials": [
+    "wood_mid",
+    "lamp_glow",
+    "lampshade"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/lantern.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -6032,6 +8043,688 @@
    }
   },
   {
+   "id": "sculpture_01",
+   "name": "Brass ring sculpture",
+   "family": "sculpture",
+   "group": "decor_extras",
+   "type": "sculpture",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, sideboards, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Brass ring standing on a travertine block.",
+   "blend": "assets/blender/decor/sculpture.blend",
+   "glb": "assets/models/decor/sculpture_01.glb",
+   "res_path": "res://assets/models/decor/sculpture_01.glb",
+   "size_m": [
+    0.224,
+    0.08,
+    0.264
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 684,
+   "materials": [
+    "travertine",
+    "brass"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sculpture.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sculpture_02",
+   "name": "Pebble cairn",
+   "family": "sculpture",
+   "group": "decor_extras",
+   "type": "sculpture",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, sideboards, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Five balanced stones in greys.",
+   "blend": "assets/blender/decor/sculpture.blend",
+   "glb": "assets/models/decor/sculpture_02.glb",
+   "res_path": "res://assets/models/decor/sculpture_02.glb",
+   "size_m": [
+    0.158,
+    0.142,
+    0.249
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 980,
+   "materials": [
+    "stone",
+    "charcoal",
+    "concrete",
+    "warm_grey"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sculpture.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sculpture_03",
+   "name": "Faceted orb",
+   "family": "sculpture",
+   "group": "decor_extras",
+   "type": "sculpture",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, sideboards, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Faceted white ceramic orb on a walnut plinth.",
+   "blend": "assets/blender/decor/sculpture.blend",
+   "glb": "assets/models/decor/sculpture_03.glb",
+   "res_path": "res://assets/models/decor/sculpture_03.glb",
+   "size_m": [
+    0.143,
+    0.136,
+    0.195
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 184,
+   "materials": [
+    "wood_walnut",
+    "ceramic_white"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sculpture.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sculpture_04",
+   "name": "Wooden bird",
+   "family": "sculpture",
+   "group": "decor_extras",
+   "type": "sculpture",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, sideboards, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Carved oak bird on a little stand.",
+   "blend": "assets/blender/decor/sculpture.blend",
+   "glb": "assets/models/decor/sculpture_04.glb",
+   "res_path": "res://assets/models/decor/sculpture_04.glb",
+   "size_m": [
+    0.241,
+    0.08,
+    0.155
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 522,
+   "materials": [
+    "oak",
+    "ochre",
+    "wood_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sculpture.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sculpture_05",
+   "name": "Knot sculpture",
+   "family": "sculpture",
+   "group": "decor_extras",
+   "type": "sculpture",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, sideboards, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Black trefoil knot on a marble disc.",
+   "blend": "assets/blender/decor/sculpture.blend",
+   "glb": "assets/models/decor/sculpture_05.glb",
+   "res_path": "res://assets/models/decor/sculpture_05.glb",
+   "size_m": [
+    0.14,
+    0.14,
+    0.174
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1512,
+   "materials": [
+    "marble",
+    "metal_black"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sculpture.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sculpture_06",
+   "name": "Leaning arches",
+   "family": "sculpture",
+   "group": "decor_extras",
+   "type": "sculpture",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, sideboards, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Two terracotta and cream arches leaning together.",
+   "blend": "assets/blender/decor/sculpture.blend",
+   "glb": "assets/models/decor/sculpture_06.glb",
+   "res_path": "res://assets/models/decor/sculpture_06.glb",
+   "size_m": [
+    0.183,
+    0.109,
+    0.18
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 200,
+   "materials": [
+    "terracotta",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sculpture.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sculpture_07",
+   "name": "Disc column",
+   "family": "sculpture",
+   "group": "decor_extras",
+   "type": "sculpture",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, sideboards, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Stacked discs in sage, cream and terracotta.",
+   "blend": "assets/blender/decor/sculpture.blend",
+   "glb": "assets/models/decor/sculpture_07.glb",
+   "res_path": "res://assets/models/decor/sculpture_07.glb",
+   "size_m": [
+    0.12,
+    0.12,
+    0.225
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1704,
+   "materials": [
+    "sage",
+    "cream",
+    "terracotta"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sculpture.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sculpture_08",
+   "name": "Walnut wave",
+   "family": "sculpture",
+   "group": "decor_extras",
+   "type": "sculpture",
+   "style": "core",
+   "category": "decor",
+   "room": "shelves, sideboards, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Twisted walnut ribbon on a travertine base.",
+   "blend": "assets/blender/decor/sculpture.blend",
+   "glb": "assets/models/decor/sculpture_08.glb",
+   "res_path": "res://assets/models/decor/sculpture_08.glb",
+   "size_m": [
+    0.256,
+    0.14,
+    0.24
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 332,
+   "materials": [
+    "wood_walnut",
+    "travertine"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sculpture.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "storage_jar_01",
+   "name": "Pantry jars",
+   "family": "storage_jar",
+   "group": "decor_extras",
+   "type": "storage_jar",
+   "style": "core",
+   "category": "decor",
+   "room": "kitchen",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Three glass jars with oak lids: pasta, lentils and coffee.",
+   "blend": "assets/blender/decor/storage_jar.blend",
+   "glb": "assets/models/decor/storage_jar_01.glb",
+   "res_path": "res://assets/models/decor/storage_jar_01.glb",
+   "size_m": [
+    0.29,
+    0.09,
+    0.245
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1086,
+   "materials": [
+    "clear_glass",
+    "ochre",
+    "oak",
+    "rust",
+    "wood_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/storage_jar.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "storage_jar_02",
+   "name": "Canister trio",
+   "family": "storage_jar",
+   "group": "decor_extras",
+   "type": "storage_jar",
+   "style": "core",
+   "category": "decor",
+   "room": "kitchen",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Cream, sage and terracotta canisters with brass knobs.",
+   "blend": "assets/blender/decor/storage_jar.blend",
+   "glb": "assets/models/decor/storage_jar_02.glb",
+   "res_path": "res://assets/models/decor/storage_jar_02.glb",
+   "size_m": [
+    0.319,
+    0.128,
+    0.222
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1338,
+   "materials": [
+    "cream",
+    "brass",
+    "sage",
+    "terracotta"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/storage_jar.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "storage_jar_03",
+   "name": "Oil and vinegar",
+   "family": "storage_jar",
+   "group": "decor_extras",
+   "type": "storage_jar",
+   "style": "core",
+   "category": "decor",
+   "room": "kitchen",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Two glass bottles on a slate board.",
+   "blend": "assets/blender/decor/storage_jar.blend",
+   "glb": "assets/models/decor/storage_jar_03.glb",
+   "res_path": "res://assets/models/decor/storage_jar_03.glb",
+   "size_m": [
+    0.24,
+    0.12,
+    0.272
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 524,
+   "materials": [
+    "charcoal",
+    "smoked_glass",
+    "brass",
+    "clear_glass",
+    "wood_dark",
+    "ochre"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/storage_jar.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "storage_jar_04",
+   "name": "Spice rack",
+   "family": "storage_jar",
+   "group": "decor_extras",
+   "type": "storage_jar",
+   "style": "core",
+   "category": "decor",
+   "room": "kitchen",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Oak two-tier rack of little spice jars.",
+   "blend": "assets/blender/decor/storage_jar.blend",
+   "glb": "assets/models/decor/storage_jar_04.glb",
+   "res_path": "res://assets/models/decor/storage_jar_04.glb",
+   "size_m": [
+    0.3,
+    0.1,
+    0.201
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1544,
+   "materials": [
+    "oak",
+    "clear_glass",
+    "rust",
+    "metal_black",
+    "ochre",
+    "leaf",
+    "burnt_orange",
+    "stone",
+    "leaf_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/storage_jar.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_clock_01",
+   "name": "Twin-bell alarm clock",
+   "family": "table_clock",
+   "group": "decor_extras",
+   "type": "table_clock",
+   "style": "core",
+   "category": "decor",
+   "room": "nightstands, mantels, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Mint alarm clock with chrome bells.",
+   "blend": "assets/blender/decor/table_clock.blend",
+   "glb": "assets/models/decor/table_clock_01.glb",
+   "res_path": "res://assets/models/decor/table_clock_01.glb",
+   "size_m": [
+    0.132,
+    0.054,
+    0.154
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 920,
+   "materials": [
+    "appliance_mint",
+    "cream",
+    "charcoal",
+    "chrome"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_clock.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_clock_02",
+   "name": "Walnut mantel clock",
+   "family": "table_clock",
+   "group": "decor_extras",
+   "type": "table_clock",
+   "style": "core",
+   "category": "decor",
+   "room": "nightstands, mantels, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Arched walnut mantel clock with a brass bezel.",
+   "blend": "assets/blender/decor/table_clock.blend",
+   "glb": "assets/models/decor/table_clock_02.glb",
+   "res_path": "res://assets/models/decor/table_clock_02.glb",
+   "size_m": [
+    0.29,
+    0.1,
+    0.22
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 720,
+   "materials": [
+    "wood_walnut",
+    "brass",
+    "cream",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_clock.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_clock_03",
+   "name": "Concrete cube clock",
+   "family": "table_clock",
+   "group": "decor_extras",
+   "type": "table_clock",
+   "style": "core",
+   "category": "decor",
+   "room": "nightstands, mantels, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Minimal concrete cube with black hands.",
+   "blend": "assets/blender/decor/table_clock.blend",
+   "glb": "assets/models/decor/table_clock_03.glb",
+   "res_path": "res://assets/models/decor/table_clock_03.glb",
+   "size_m": [
+    0.12,
+    0.087,
+    0.12
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 384,
+   "materials": [
+    "concrete",
+    "metal_black"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_clock.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_clock_04",
+   "name": "Carriage clock",
+   "family": "table_clock",
+   "group": "decor_extras",
+   "type": "table_clock",
+   "style": "core",
+   "category": "decor",
+   "room": "nightstands, mantels, desks",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Brass carriage clock with glass sides.",
+   "blend": "assets/blender/decor/table_clock.blend",
+   "glb": "assets/models/decor/table_clock_04.glb",
+   "res_path": "res://assets/models/decor/table_clock_04.glb",
+   "size_m": [
+    0.12,
+    0.1,
+    0.168
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 652,
+   "materials": [
+    "brass",
+    "clear_glass",
+    "white_paint",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_clock.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "table_lamp_01",
    "name": "Glazed gourd lamp",
    "family": "table_lamp",
@@ -7582,6 +10275,171 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/teepee.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "throw_blanket_01",
+   "name": "Fringed linen throw",
+   "family": "throw_blanket",
+   "group": "decor_extras",
+   "type": "throw_blanket",
+   "style": "core",
+   "category": "decor",
+   "room": "sofas, beds, baskets",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Folded oatmeal throw with fringed ends.",
+   "blend": "assets/blender/decor/throw_blanket.blend",
+   "glb": "assets/models/decor/throw_blanket_01.glb",
+   "res_path": "res://assets/models/decor/throw_blanket_01.glb",
+   "size_m": [
+    0.5,
+    0.443,
+    0.071
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 972,
+   "materials": [
+    "linen"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/throw_blanket.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "throw_blanket_02",
+   "name": "Plaid wool throw",
+   "family": "throw_blanket",
+   "group": "decor_extras",
+   "type": "throw_blanket",
+   "style": "core",
+   "category": "decor",
+   "room": "sofas, beds, baskets",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Folded rust wool with charcoal and cream checks.",
+   "blend": "assets/blender/decor/throw_blanket.blend",
+   "glb": "assets/models/decor/throw_blanket_02.glb",
+   "res_path": "res://assets/models/decor/throw_blanket_02.glb",
+   "size_m": [
+    0.5,
+    0.396,
+    0.071
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 864,
+   "materials": [
+    "rust",
+    "charcoal",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/throw_blanket.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "throw_blanket_03",
+   "name": "Rolled knit throw",
+   "family": "throw_blanket",
+   "group": "decor_extras",
+   "type": "throw_blanket",
+   "style": "core",
+   "category": "decor",
+   "room": "sofas, beds, baskets",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Chunky cream knit rolled up with cable rings.",
+   "blend": "assets/blender/decor/throw_blanket.blend",
+   "glb": "assets/models/decor/throw_blanket_03.glb",
+   "res_path": "res://assets/models/decor/throw_blanket_03.glb",
+   "size_m": [
+    0.532,
+    0.222,
+    0.222
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1176,
+   "materials": [
+    "cream",
+    "matte_white"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/throw_blanket.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "throw_blanket_04",
+   "name": "Stacked throws",
+   "family": "throw_blanket",
+   "group": "decor_extras",
+   "type": "throw_blanket",
+   "style": "core",
+   "category": "decor",
+   "room": "sofas, beds, baskets",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Sage linen folded on a dusty blue waffle throw.",
+   "blend": "assets/blender/decor/throw_blanket.blend",
+   "glb": "assets/models/decor/throw_blanket_04.glb",
+   "res_path": "res://assets/models/decor/throw_blanket_04.glb",
+   "size_m": [
+    0.5,
+    0.387,
+    0.103
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1244,
+   "materials": [
+    "dusty_blue",
+    "sage",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/throw_blanket.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -9517,6 +12375,181 @@
    "notes": "Wall mounted, face toward the room.",
    "anchors": {},
    "preview": "docs/asset_previews/wall_clock.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_hanging_01",
+   "name": "Macrame hanging",
+   "family": "wall_hanging",
+   "group": "decor_extras",
+   "type": "wall_hanging",
+   "style": "core",
+   "category": "decor",
+   "room": "walls",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Cotton macrame on a driftwood dowel.",
+   "blend": "assets/blender/decor/wall_hanging.blend",
+   "glb": "assets/models/decor/wall_hanging_01.glb",
+   "res_path": "res://assets/models/decor/wall_hanging_01.glb",
+   "size_m": [
+    0.62,
+    0.033,
+    0.833
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2568,
+   "materials": [
+    "wood_light",
+    "macrame"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs flat on a wall; the back is at +Y in Blender.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_hanging.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_hanging_02",
+   "name": "Arch tapestry",
+   "family": "wall_hanging",
+   "group": "decor_extras",
+   "type": "wall_hanging",
+   "style": "core",
+   "category": "decor",
+   "room": "walls",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Cream weave with rust and ochre arches and tassels.",
+   "blend": "assets/blender/decor/wall_hanging.blend",
+   "glb": "assets/models/decor/wall_hanging_02.glb",
+   "res_path": "res://assets/models/decor/wall_hanging_02.glb",
+   "size_m": [
+    0.6,
+    0.028,
+    0.76
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1140,
+   "materials": [
+    "wood_dark",
+    "cream",
+    "rust",
+    "ochre",
+    "terracotta"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs flat on a wall; the back is at +Y in Blender.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_hanging.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_hanging_03",
+   "name": "Plate wall",
+   "family": "wall_hanging",
+   "group": "decor_extras",
+   "type": "wall_hanging",
+   "style": "core",
+   "category": "decor",
+   "room": "walls",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Three painted plates in blue, terracotta and sage.",
+   "blend": "assets/blender/decor/wall_hanging.blend",
+   "glb": "assets/models/decor/wall_hanging_03.glb",
+   "res_path": "res://assets/models/decor/wall_hanging_03.glb",
+   "size_m": [
+    0.65,
+    0.023,
+    0.56
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1974,
+   "materials": [
+    "ceramic_white",
+    "ceramic_blue",
+    "cream",
+    "terracotta",
+    "sage"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs flat on a wall; the back is at +Y in Blender.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_hanging.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_hanging_04",
+   "name": "Pennant garland",
+   "family": "wall_hanging",
+   "group": "decor_extras",
+   "type": "wall_hanging",
+   "style": "core",
+   "category": "decor",
+   "room": "walls",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "A swag of little fabric flags.",
+   "blend": "assets/blender/decor/wall_hanging.blend",
+   "glb": "assets/models/decor/wall_hanging_04.glb",
+   "res_path": "res://assets/models/decor/wall_hanging_04.glb",
+   "size_m": [
+    1.202,
+    0.006,
+    0.233
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 188,
+   "materials": [
+    "macrame",
+    "rose",
+    "cream",
+    "sage",
+    "mustard",
+    "dusty_blue",
+    "terracotta"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs flat on a wall; the back is at +Y in Blender.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_hanging.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -38172,7 +41205,7 @@
    }
   }
  ],
- "generated": "2026-12-05 12:06",
+ "generated": "2026-12-05 14:30",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

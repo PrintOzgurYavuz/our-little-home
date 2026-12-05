@@ -128,7 +128,13 @@ PALETTE = {
     "memphis_pink": ((0.95, 0.52, 0.66), 0.6, 0.0, 0.0),
     "memphis_teal": ((0.20, 0.70, 0.68), 0.6, 0.0, 0.0),
     "laminate_white": ((0.95, 0.95, 0.93), 0.4, 0.0, 0.0),
+    # See-through glass (decor_extras). The older "glass" stays opaque so the
+    # models built with it keep their look.
+    "clear_glass": ((0.82, 0.90, 0.92), 0.05, 0.0, 0.0),
 }
+
+## Palette materials that are partly see-through: name -> alpha.
+ALPHA = {"clear_glass": 0.28}
 
 
 def srgb_to_linear(c):
@@ -156,6 +162,17 @@ def material(name):
     if emit > 0.0:
         bsdf.inputs["Emission Color"].default_value = (lin[0], lin[1], lin[2], 1.0)
         bsdf.inputs["Emission Strength"].default_value = emit
+    if name in ALPHA:
+        # Exported to glTF as alphaMode BLEND; Godot imports it as transparent.
+        bsdf.inputs["Alpha"].default_value = ALPHA[name]
+        mat.diffuse_color = (lin[0], lin[1], lin[2], ALPHA[name])
+        if hasattr(mat, "surface_render_method"):
+            mat.surface_render_method = "BLENDED"
+        if hasattr(mat, "blend_method"):
+            try:
+                mat.blend_method = "BLEND"
+            except (TypeError, AttributeError):
+                pass
     return mat
 
 
