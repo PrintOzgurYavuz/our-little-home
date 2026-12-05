@@ -14,6 +14,16 @@ class_name FurniturePlaces
 ## content/furniture_places.json. Villa furniture places get their metas here
 ## from the rules file; outdoor builders tag their own nodes.
 ##
+## Kind rules may also say:
+##   fit "face": things on a wall (pictures, mirrors); the model is fitted by
+##     the place's width and height, its depth does not count.
+##   anchor "bottom" (default), "center" or "top": which height of the model
+##     sits at the place's origin (a picture's centre, a pendant's top at the
+##     ceiling).
+##   wall true: the model's back touches the place's back side (flat on the wall).
+## A place's footprint and back_direction are in the place node's own space
+## (the same as world space for unturned nodes).
+##
 ## The chosen model is a CustomizableObject with the object id
 ## "<place_id>:<asset_id>", so material choices are kept per place and per
 ## model (switching back to a model brings its colours back).
@@ -119,8 +129,11 @@ static func models_of_kind(kind: String) -> Array[String]:
 		return result
 	var families: Array = rule.get("families", [])
 	var types: Array = rule.get("types", [])
+	var only: Array = rule.get("only", [])
 	ASSET_CATALOG.ensure_loaded()
 	for asset_id: String in ASSET_CATALOG.all_ids():
+		if not only.is_empty() and not only.has(asset_id):
+			continue
 		var entry: Dictionary = ASSET_CATALOG.get_entry(asset_id)
 		if str(entry.get("family", "")) in families or (str(entry.get("type", "")) != "" and str(entry.get("type", "")) in types):
 			if str(entry.get("res_path", "")) != "":
@@ -146,6 +159,10 @@ static func fit_scale(asset_id: String, footprint: Vector3, back: Vector3, fit_m
 	var turned: bool = absf(back.x) > 0.5
 	var target_width: float = footprint.z if turned else footprint.x
 	var target_depth: float = footprint.x if turned else footprint.z
+	if fit_mode == "face":
+		if float(size[2]) <= 0.0:
+			return 1.0
+		return minf(1.0, minf(target_width * OVERHANG / float(size[0]), footprint.y * OVERHANG / float(size[2])))
 	return minf(1.0, minf(target_width * OVERHANG / float(size[0]), target_depth * OVERHANG / float(size[1])))
 
 
@@ -521,6 +538,9 @@ func _add_choice(node: Node3D, place_id: String, asset_id: String) -> float:
 			target_width = target_depth
 			target_depth = swap
 		scale = Vector3(target_width / bounds.size.x, 1.0, target_depth / bounds.size.z)
+	elif fit_mode == "face":
+		var face_factor: float = minf(1.0, minf(target_width * OVERHANG / bounds.size.x, footprint.y * OVERHANG / bounds.size.y))
+		scale = Vector3.ONE * face_factor
 	else:
 		var factor: float = minf(1.0, minf(target_width * OVERHANG / bounds.size.x, target_depth * OVERHANG / bounds.size.z))
 		scale = Vector3.ONE * factor
@@ -530,7 +550,18 @@ func _add_choice(node: Node3D, place_id: String, asset_id: String) -> float:
 	node.add_child(holder)
 	var center: Vector3 = bounds.get_center() * scale
 	object.scale = scale
-	object.position = Vector3(-center.x, -bounds.position.y * scale.y, -center.z)
+	var rule: Dictionary = kind_rule(place_kind(place_id))
+	var lift: float = -bounds.position.y * scale.y
+	match str(rule.get("anchor", "bottom")):
+		"center":
+			lift = -center.y
+		"top":
+			lift = -bounds.end.y * scale.y
+	var forward: float = -center.z
+	if bool(rule.get("wall", false)):
+		# Back flat against the place's back side (the wall).
+		forward = -center.z - target_depth / 2.0 + bounds.size.z * scale.z / 2.0
+	object.position = Vector3(-center.x, lift, forward)
 	holder.add_child(object)
 	return bounds.size.y * scale.y
 

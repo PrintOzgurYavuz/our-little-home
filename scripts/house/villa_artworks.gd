@@ -4,6 +4,11 @@ extends RefCounted
 ## (value 4) so the photo placement query (mask 5) refuses photos on top of
 ## it; the player (mask 1) never touches it.
 ##
+## Each piece is also a furniture place (kind wall_art, the TV tv_screen), so
+## the Home Studio can hang another picture, mirror or clock there. The place
+## is the piece's own body, turned to face the room: its footprint and back
+## are in that turned space (width, height, depth; back = -Z, the wall).
+##
 ## Entry: {id, floor, axis ("x" = wall line x = fixed, "y" = line y = fixed),
 ## fixed, normal (+1/-1, the side the art faces), along (centre along the
 ## wall), y (centre height above the floor), w, h, art, frame}.
@@ -30,6 +35,8 @@ func build(parent: Node3D, layout_data: Dictionary) -> void:
 		var entry: Dictionary = entry_variant
 		var thickness: float = _wall_thickness(layout_data, entry)
 		_build_piece(root, entry, floor_height, thickness)
+	if parent.is_inside_tree():
+		parent.get_tree().call_group.call_deferred(FurniturePlaces.GROUP, "collect_places")
 
 
 func _wall_thickness(layout_data: Dictionary, entry: Dictionary) -> float:
@@ -101,6 +108,19 @@ func _build_piece(root: Node3D, entry: Dictionary, floor_height: float, thicknes
 	body.add_child(canvas)
 	if art == "tv":
 		_part(body, "PowerLight", Vector3(width * 0.42, -height / 2.0 + 0.008, depth / 2.0 + 0.004), Vector3(0.012, 0.006, 0.004), HOUSE_MATERIALS.get_material("lamp_glow"))
+
+	for child: Node in body.get_children():
+		if child is MeshInstance3D:
+			child.set_meta("furniture_part", "base")
+	var piece_id: String = str(entry["id"])
+	var parts: PackedStringArray = piece_id.split("_")
+	body.set_meta("place_id", piece_id)
+	body.set_meta("place_kind", "tv_screen" if art == "tv" else "wall_art")
+	body.set_meta("place_name", "Television" if art == "tv" else ("Mirror" if art == "mirror" else "Picture (%s)" % art.replace("_", " ")))
+	body.set_meta("place_room", parts[1] if parts.size() > 2 else "")
+	body.set_meta("footprint", Vector3(width, height, depth))
+	body.set_meta("back_direction", Vector3(0.0, 0.0, -1.0))
+	body.add_to_group(FurniturePlaces.PLACE_GROUP)
 
 	var collision: CollisionShape3D = CollisionShape3D.new()
 	var shape: BoxShape3D = BoxShape3D.new()

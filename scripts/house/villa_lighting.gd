@@ -4,6 +4,10 @@ class_name VillaLighting
 ## Warm interior lamps: one ceiling lamp (visible shade + OmniLight3D) per
 ## lived-in room from villa_layout.json. Shadows stay off to keep the light
 ## count cheap on the Compatibility renderer.
+##
+## Each lamp's cord and shade are a furniture place ("ceiling_lamp_<room>",
+## kind ceiling_lamp), so the Home Studio can hang another lamp there; the
+## light itself stays.
 
 const LAYOUT_PATH: String = "res://content/architecture/villa_layout.json"
 const HOUSE_MATERIALS = preload("res://scripts/house/house_materials.gd")
@@ -36,10 +40,13 @@ func _ready() -> void:
 			var area: float = absf((end - start).x * (end - start).y)
 			var ceiling_y: float = float(floor_key) * floor_height + wall_height
 			_add_lamp(room_id, floor_key, (start + end) / 2.0, ceiling_y, area)
+	# The places are made after the furniture places were collected.
+	get_tree().call_group.call_deferred(FurniturePlaces.GROUP, "collect_places")
 
 
 func _add_lamp(room_id: String, floor_key: String, center: Vector2, ceiling_y: float, area: float) -> void:
 	var lamp_y: float = ceiling_y - LAMP_DROP
+	var first_part: int = get_child_count()
 	var cord: MeshInstance3D = MeshInstance3D.new()
 	cord.name = "LampCord_%s" % room_id
 	var cord_mesh: CylinderMesh = CylinderMesh.new()
@@ -63,6 +70,9 @@ func _add_lamp(room_id: String, floor_key: String, center: Vector2, ceiling_y: f
 	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	shade.position = Vector3(center.x, lamp_y, center.y)
 	add_child(shade)
+	# The place's origin is the ceiling point; a new lamp hangs from it.
+	FurniturePlaces.wrap_place(self, first_part, "ceiling_lamp_%s" % room_id, "ceiling_lamp", "Ceiling lamp", room_id,
+		Vector3(center.x, ceiling_y, center.y), Vector3(0.9, LAMP_DROP + 0.4, 0.9), Vector3(0.0, 0.0, -1.0))
 	var light: OmniLight3D = OmniLight3D.new()
 	light.name = "RoomLight_%s_%s" % [floor_key, room_id]
 	light.add_to_group("villa_room_lights")

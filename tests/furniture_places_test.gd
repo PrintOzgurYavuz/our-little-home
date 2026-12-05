@@ -58,8 +58,13 @@ func _check_rules() -> void:
 		_check(place_id in ids, "Rule place '%s' must exist in the villa layout." % place_id)
 		var kind: String = str(FurniturePlaces.layout_place_rule(place_id).get("kind", ""))
 		_check(not FurniturePlaces.kind_rule(kind).is_empty(), "Place '%s' has an unknown kind '%s'." % [place_id, kind])
-	for locked: String in ["fridge", "counter_east", "island", "shower_base"]:
-		_check(FurniturePlaces.layout_place_rule(locked).is_empty(), "'%s' must stay out of Furnish." % locked)
+	# Every piece of the layout can be changed now (the kitchen, fridge, island,
+	# shower, runners, kids' shelves and ball were fixed before 5 Dec 2026).
+	for item_id: Variant in ids:
+		_check(not FurniturePlaces.layout_place_rule(str(item_id)).is_empty(), "'%s' should be a place." % item_id)
+	for kind: String in ["kitchen_run", "kitchen_island", "shower", "basin", "low_shelf", "ball", "runner", "bath_mat", "ceiling_lamp", "wall_art", "garden_tree", "record_cabinet", "speaker", "fridge", "wall_shelf", "tv_screen", "parasol", "outdoor_rug"]:
+		_check(FurniturePlaces.models_of_kind(kind).size() >= 2, "Kind '%s' should offer models (%d)." % [kind, FurniturePlaces.models_of_kind(kind).size()])
+	_check(FurniturePlaces.models_of_kind("tv_screen") == ["television_01", "television_03"], "Only wall TVs should hang on the wall.")
 	var sofas: Array[String] = FurniturePlaces.models_of_kind("sofa")
 	_check(sofas.size() >= 30, "Sofas should offer the whole library (have %d)." % sofas.size())
 	_check(not sofas.is_empty() and FurniturePlaces.style_of(sofas[0]) == "core", "The house collection comes first.")

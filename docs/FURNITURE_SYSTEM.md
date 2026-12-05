@@ -10,7 +10,17 @@ Furnish lets the player choose which library model stands at each furniture plac
   - Outdoor places are made in code with `FurniturePlaces.wrap_place(...)`:
     - in `villa_exterior.gd`: two pool loungers;
     - in `villa_garden_extras.gd`: two lounge sofas, two lounge armchairs and the fire table.
-- **Locked pieces.** These have no place: the kitchen run, the island, the fridge (it holds the photo doors), the shower, the hall and landing runners, the bath mat, the small WC basin, and the kids' shelves and football.
+- **More places (5 Dec 2026).** Since the evening of 5 Dec nearly everything is a place (89 places, 54 kinds):
+  - indoor: the kitchen run, the island, the fridge (its photo doors stay as `fixture` children), the shower, the WC basin, the kids' shelves and football, the bath mat and the hall and landing runners, every ceiling lamp (`villa_lighting.gd`, the light itself stays), every wall picture, mirror and clock, and the TV screen (`villa_artworks.gd`);
+  - outdoor: the pool side table and parasol, the garden trees (`villa_exterior.gd`), the lounge rug, the record cabinet and the speaker (`villa_garden_extras.gd`).
+  - Their new models come from the Blender family file `assets/blender/scripts/families/home_fixed.py` (13 families, 51 models).
+  - Still fixed: photo strings and string lights, photos, letters and their boards, photo cameras, doors, stairs and the birthday gift.
+- **Rule fields of a kind** (in `content/furniture_places.json`):
+  - `fit: "face"` scales by width and height (wall things); `"stretch"` spreads rugs;
+  - `anchor: bottom | center | top` sets which part of the model meets the place's base (top for ceiling lamps, centre for wall art);
+  - `wall: true` puts the model's back flat on the place's back;
+  - `only: [asset ids]` limits the kind to exact models (the TV offers two screens).
+- **Children of a place** carry `furniture_part`: `base` is hidden when a model is chosen, `decor` follows the decor rule, `fixture` always stays.
 - **The original piece is only hidden.** "Original" brings back exactly what the house had before. A home with no choices looks exactly as it did before Furnish existed.
 - **Placing a model:**
   - The model is centred on the place's footprint, standing on the floor, with its back to the same side as the original piece.

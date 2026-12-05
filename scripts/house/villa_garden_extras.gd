@@ -433,7 +433,10 @@ func _cable(from: Vector3, to: Vector3) -> void:
 
 func _lounge_corner(center: Vector2) -> void:
 	_visual_box("LoungePad", Vector3(center.x, 0.0, center.y), Vector3(4.4, 0.05, 4.0), "stone")
+	var rug_first: int = get_child_count()
 	_visual_box("LoungeRug", Vector3(center.x, 0.03, center.y), Vector3(2.8, 0.01, 2.16), "rug_accent")
+	FurniturePlaces.wrap_place(self, rug_first, "lounge_rug", "outdoor_rug", "Lounge rug", "garden",
+		Vector3(center.x, 0.025, center.y), Vector3(2.8, 0.02, 2.16), Vector3(0, 0, -1))
 	# L-shaped rattan sofa along the west and north sides of the pad.
 	var west_x: float = center.x - 1.6
 	var north_z: float = center.y - 1.45
@@ -515,6 +518,7 @@ func _barbecue(base: Vector3) -> void:
 # --- Record player by the pool ------------------------------------------------
 
 func _record_player_corner(base: Vector3) -> void:
+	var first_part: int = get_child_count()
 	_box_body("RecordCabinet", base + Vector3(0.0, 0.3, 0.0), Vector3(0.95, 0.6, 0.45), "wood_plank_dark", "villa_exterior", true)
 	for leg: Vector2 in [Vector2(-0.4, -0.17), Vector2(0.4, -0.17), Vector2(-0.4, 0.17), Vector2(0.4, 0.17)]:
 		_visual_box("CabinetLeg", base + Vector3(leg.x, 0.04, leg.y), Vector3(0.04, 0.08, 0.04), "gold")
@@ -522,15 +526,21 @@ func _record_player_corner(base: Vector3) -> void:
 	for record: int in range(9):
 		_visual_box("RecordSleeve", base + Vector3(-0.38 + float(record) * 0.035, 0.32, 0.05), Vector3(0.012, 0.31, 0.31),
 			["book_rust", "ochre", "book_blue", "book_sage", "book_cream"][record % 5])
+	# The cabinet (top at 0.60, where the record player stands) can be swapped.
+	FurniturePlaces.wrap_place(self, first_part, "record_cabinet", "record_cabinet", "Record cabinet", "garden",
+		base, Vector3(0.95, 0.6, 0.45), Vector3(0, 0, -1))
 	var player: RecordPlayer = RecordPlayer.new()
 	player.name = "RecordPlayer"
 	add_child(player)
 	player.position = base + Vector3(0.12, 0.6, 0.0)
 	player.build()
 	# A small speaker beside it.
+	first_part = get_child_count()
 	_box_body("Speaker", base + Vector3(0.75, 0.32, 0.0), Vector3(0.3, 0.64, 0.28), "wood_trim", "villa_exterior", true)
 	_cylinder_x_visual("SpeakerCone", base + Vector3(0.75, 0.42, 0.145), 0.09, 0.01, "charcoal", true)
 	_cylinder_x_visual("SpeakerTweeter", base + Vector3(0.75, 0.56, 0.145), 0.035, 0.01, "charcoal", true)
+	FurniturePlaces.wrap_place(self, first_part, "garden_speaker", "speaker", "Speaker", "garden",
+		base + Vector3(0.75, 0.0, 0.0), Vector3(0.3, 0.64, 0.28), Vector3(0, 0, -1))
 
 
 # --- Dog house --------------------------------------------------------------

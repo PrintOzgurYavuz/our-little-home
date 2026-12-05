@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "notes": "Furnish: which library models each furniture place accepts. kinds: families (exact asset family) and types (style-library 'type'); fit 'fit' keeps the model's proportions and shrinks it into the place, 'stretch' spreads a rug over it. min_fit drops models that would have to shrink more than that. Places are villa_layout.json furniture ids; pieces not listed (kitchen run, island, fridge, shower, hall runners, small WC basin) keep their original look. Outdoor places are built in code by FurniturePlaces. decor: what happens to the dressing built on the original piece (lamps, books, bedding) when a model is chosen: 'move' lifts it to the new top, 'hide' hides it (the model has its own), 'keep' leaves it where it is.",
+ "notes": "Home Studio: which library models each furniture place accepts. kinds: families (exact asset family), types (style-library 'type'), optional only (just these asset ids); fit 'fit' keeps the model's proportions and shrinks it into the place, 'stretch' spreads a rug over it, 'face' fits a wall piece by width and height; anchor 'bottom' (default), 'center' or 'top' says which height of the model sits at the place's origin; wall true puts the model's back flat on the wall. min_fit drops models that would have to shrink more than that. Places are villa_layout.json furniture ids; ceiling lamps, wall art and outdoor places are made in code by their builders (FurniturePlaces.wrap_place). decor: what happens to the dressing built on the original piece (lamps, books, bedding) when a model is chosen: 'move' lifts it to the new top, 'hide' hides it (the model has its own), 'keep' leaves it where it is. Only the photo strings, string lights, photos, letters and their boards, the photo cameras, doors, stairs and the birthday gift stay fixed.",
  "styles": {
   "core": "House collection",
   "minimalist": "Minimalist",
@@ -388,6 +388,182 @@
    "types": [],
    "fit": "fit",
    "decor": "move"
+  },
+  "fridge": {
+   "name": "Fridge",
+   "families": [
+    "refrigerator"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "kitchen_run": {
+   "name": "Kitchen",
+   "families": [
+    "kitchen_run"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "hide"
+  },
+  "kitchen_island": {
+   "name": "Kitchen island",
+   "families": [
+    "kitchen_island"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "shower": {
+   "name": "Shower",
+   "families": [
+    "shower"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "basin": {
+   "name": "Basin",
+   "families": [
+    "wc_basin"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "wall_shelf": {
+   "name": "Wall shelf",
+   "families": [
+    "wall_shelf"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "hide",
+   "wall": true
+  },
+  "low_shelf": {
+   "name": "Low shelf",
+   "families": [
+    "low_shelf"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "hide"
+  },
+  "ball": {
+   "name": "Ball",
+   "families": [
+    "toy_ball"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "runner": {
+   "name": "Runner",
+   "families": [
+    "runner"
+   ],
+   "types": [],
+   "fit": "stretch",
+   "decor": "keep"
+  },
+  "bath_mat": {
+   "name": "Bath mat",
+   "families": [
+    "bath_mat"
+   ],
+   "types": [],
+   "fit": "stretch",
+   "decor": "keep"
+  },
+  "ceiling_lamp": {
+   "name": "Ceiling lamp",
+   "families": [
+    "ceiling_lamp"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep",
+   "anchor": "top"
+  },
+  "wall_art": {
+   "name": "Wall art",
+   "families": [
+    "framed_art",
+    "wall_hanging",
+    "wall_mirror",
+    "wall_clock"
+   ],
+   "types": [],
+   "fit": "face",
+   "decor": "keep",
+   "anchor": "center",
+   "wall": true
+  },
+  "tv_screen": {
+   "name": "Television",
+   "families": [
+    "television"
+   ],
+   "only": [
+    "television_01",
+    "television_03"
+   ],
+   "types": [],
+   "fit": "face",
+   "decor": "keep",
+   "anchor": "center",
+   "wall": true
+  },
+  "garden_tree": {
+   "name": "Tree",
+   "families": [
+    "garden_tree"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "parasol": {
+   "name": "Parasol",
+   "families": [
+    "parasol"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "outdoor_rug": {
+   "name": "Outdoor rug",
+   "families": [
+    "outdoor_rug",
+    "rug"
+   ],
+   "types": [],
+   "fit": "stretch",
+   "decor": "keep"
+  },
+  "record_cabinet": {
+   "name": "Record cabinet",
+   "families": [
+    "record_cabinet"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "speaker": {
+   "name": "Speaker",
+   "families": [
+    "speaker"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
   }
  },
  "places": {
@@ -698,6 +874,54 @@
   "plant_bath": {
    "kind": "plant",
    "name": "Plant"
+  },
+  "counter_east": {
+   "kind": "kitchen_run",
+   "name": "Kitchen"
+  },
+  "fridge": {
+   "kind": "fridge",
+   "name": "Fridge"
+  },
+  "island": {
+   "kind": "kitchen_island",
+   "name": "Kitchen island"
+  },
+  "shower_base": {
+   "kind": "shower",
+   "name": "Shower"
+  },
+  "sink_wc": {
+   "kind": "basin",
+   "name": "Basin"
+  },
+  "shelf_girl": {
+   "kind": "wall_shelf",
+   "name": "Wall shelves"
+  },
+  "shelf_boy": {
+   "kind": "low_shelf",
+   "name": "Low shelf"
+  },
+  "ball_boy": {
+   "kind": "ball",
+   "name": "Ball"
+  },
+  "rug_bath": {
+   "kind": "bath_mat",
+   "name": "Bath mat"
+  },
+  "rug_hall_entry": {
+   "kind": "runner",
+   "name": "Entrance runner"
+  },
+  "rug_hall_e": {
+   "kind": "runner",
+   "name": "Hall runner"
+  },
+  "rug_uphall": {
+   "kind": "runner",
+   "name": "Landing runner"
   }
  }
 }

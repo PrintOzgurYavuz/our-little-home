@@ -88,6 +88,8 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	var hidden_outside: bool = false
 	var shown_sofa: bool = false
 	for entry: Array in view._meshes:
+		if not is_instance_valid(entry[0]):
+			continue  # Freed since (a piece rebuilt its model).
 		var geometry: GeometryInstance3D = entry[0]
 		var box: AABB = entry[1]
 		if geometry.is_in_group("villa_ceilings") and box.get_center().x < 8.0 and box.get_center().z < 7.0:
@@ -130,7 +132,7 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 		else:
 			without.append(place_id)
 	print("Original pieces with surfaces: %d of %d (without: %s)" % [with_slots, studio.places.place_ids().size(), ", ".join(without)])
-	_check(with_slots * 2 > studio.places.place_ids().size(), "Most original pieces should offer surfaces.")
+	_check(without.is_empty(), "Every original piece should offer surfaces (without: %s)." % ", ".join(without))
 
 	# The original sofa's own fabric can change too (no library model needed).
 	var original: CustomizableObject = studio.places.materials_object("sofa")
@@ -266,6 +268,38 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	_check(reachable * 10 >= total_places * 8, "Most pieces should still be pickable at their middle (%d of %d)." % [reachable, total_places])
 	studio.open_room(studio._room_by_id("living"))
 
+	# Long walls are drawn clipped to the room.
+	var wall_box: MeshInstance3D = MeshInstance3D.new()
+	var long_mesh: BoxMesh = BoxMesh.new()
+	long_mesh.size = Vector3(10.0, 3.0, 0.2)
+	wall_box.mesh = long_mesh
+	add_child(wall_box)
+	wall_box.global_position = Vector3(3.0, 1.5, 0.0)
+	var clipped: MeshInstance3D = DesignRoomView.clipped_copy(wall_box, Rect2(0.0, -1.0, 2.0, 2.0))
+	var clipped_box: AABB = clipped.mesh.get_aabb() if clipped != null else AABB()
+	_check(clipped != null and is_equal_approx(clipped_box.position.x, 0.0) and is_equal_approx(clipped_box.end.x, 2.0) and is_equal_approx(clipped_box.size.y, 3.0), "A long wall should be cut at the room edge (%s)." % clipped_box)
+	if clipped != null:
+		clipped.free()
+	wall_box.queue_free()
+	var clipped_rooms: int = 0
+	var outside: int = 0
+	for room_entry: Dictionary in studio.rooms:
+		if bool(room_entry.get("outdoor", false)):
+			continue
+		studio.open_room(room_entry)
+		await get_tree().process_frame
+		if studio.room_view.clipped_count() > 0:
+			clipped_rooms += 1
+		var area: Rect2 = (room_entry["rect"] as Rect2).grow(DesignRoomView.ROOM_MARGIN + 0.01)
+		for copy: Node in studio.room_view.find_children("Clipped_*", "MeshInstance3D", false, false):
+			var copy_box: AABB = (copy as MeshInstance3D).mesh.get_aabb()
+			if not area.encloses(Rect2(copy_box.position.x, copy_box.position.z, copy_box.size.x, copy_box.size.z)):
+				outside += 1
+	print("Rooms with clipped long meshes: ", clipped_rooms)
+	_check(clipped_rooms >= 3, "Long walls should be clipped in several rooms (%d)." % clipped_rooms)
+	_check(outside == 0, "No clipped copy should reach past its room (%d)." % outside)
+	studio.open_room(studio._room_by_id("living"))
+
 	# Leaving: everything cut away comes back; the player's camera returns.
 	await studio._close_now()
 	_check(not studio.is_open and player_camera.current, "Leaving should give the player's camera back.")
@@ -276,6 +310,8 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 		if (node as GeometryInstance3D).material_overlay != null and (node as GeometryInstance3D).material_overlay.resource_name == "":
 			pass
 	_check(leftover == 0, "No mesh should stay cut away after leaving (%d did)." % leftover)
+	await get_tree().process_frame
+	_check(studio.room_view.find_children("Clipped_*", "MeshInstance3D", false, false).is_empty(), "Clipped copies should be gone after leaving.")
 	_check(studio.lock.state == "idle", "Leaving should release the lock.")
 	_check(SaveManager.set_furniture_choice("sofa", "") == "", "With nobody editing, the local home may still be changed by tools.")
 

@@ -17,6 +17,12 @@ class_name DesignRoomView
 ## camera finds the nearest one; colliders of cut-away walls are switched off.
 ## Fixed things inside the room get colliders too ("blockers"), which catch the
 ## ray and give no target, so nothing is picked through them.
+##
+## Long walls: a wall (or floor) that runs on past the room would show its far
+## end beside the room. Such a mesh is drawn by a copy clipped to the room's
+## edges (ROOM_MARGIN outside its walls) while the original moves to the hidden
+## layer; the copy follows the original's materials (finish previews) and is
+## freed on leave().
 
 signal hover_changed(target: Dictionary)
 
@@ -29,6 +35,10 @@ const WALL_CUT: float = 0.14
 const ROOM_MARGIN: float = 0.3
 ## Outdoors, anything that starts this high above the ground is cut away.
 const OUTDOOR_CUT_HEIGHT: float = 2.6
+## A mesh reaching this far past the room's margin is drawn clipped.
+const CLIP_OVERHANG: float = 0.05
+## Meshes with more triangles than this are left whole (clipping is done on the CPU).
+const CLIP_MAX_TRIANGLES: int = 20000
 ## Fixed meshes smaller than this (longest side, metres) do not block picks.
 const MIN_BLOCKER_SIZE: float = 0.4
 const HIGHLIGHT_SHADER: Shader = preload("res://shaders/design_highlight.gdshader")
@@ -51,6 +61,10 @@ var _body_keys: Dictionary = {}
 ## Colliders of fixed things in the room (kitchen run, shower, built-ins) that
 ## cannot be changed but must not be clicked through.
 var _blockers: Array[StaticBody3D] = []
+## original MeshInstance3D -> its clipped copy (null when it needed none).
+var _clipped: Dictionary = {}
+## original -> its own layers, to give back on leave().
+var _clip_layers: Dictionary = {}
 var _hovered: String = ""
 var _selected: String = ""
 var _hover_material: ShaderMaterial
@@ -89,6 +103,14 @@ func enter(next_room: Dictionary, camera: Camera3D) -> void:
 func leave() -> void:
 	set_hovered("")
 	set_selected("")
+	for node: Variant in _clip_layers.keys():
+		if is_instance_valid(node):
+			(node as GeometryInstance3D).layers = int(_clip_layers[node])
+	_clip_layers = {}
+	for copy: Variant in _clipped.values():
+		if is_instance_valid(copy):
+			(copy as Node).queue_free()
+	_clipped = {}
 	for node: Variant in _hidden.keys():
 		if is_instance_valid(node):
 			(node as GeometryInstance3D).layers = int(_hidden[node])
@@ -190,7 +212,130 @@ func update_cutaway(force: bool = false) -> void:
 			elif (sides & 8) != 0 and centre.z > rect.end.y - WALL_CUT:
 				hide = true
 		_set_hidden(geometry, hide, int(entry[2]))
+		if not outdoor:
+			_update_clip(geometry, box, hide, int(entry[2]), area)
 	_refresh_pick_layers()
+
+
+## Shows a long mesh through a copy clipped to the room area (made once per room).
+func _update_clip(geometry: GeometryInstance3D, box: AABB, hide: bool, original_layers: int, area: Rect2) -> void:
+	if not geometry is MeshInstance3D:
+		return
+	var copy: MeshInstance3D = null
+	if _clipped.has(geometry):
+		copy = _clipped[geometry] as MeshInstance3D
+	elif not hide:
+		var overhang: bool = box.position.x < area.position.x - CLIP_OVERHANG or box.end.x > area.end.x + CLIP_OVERHANG \
+			or box.position.z < area.position.y - CLIP_OVERHANG or box.end.z > area.end.y + CLIP_OVERHANG
+		if overhang and not _in_place(geometry) and (geometry as MeshInstance3D).skin == null:
+			copy = clipped_copy(geometry as MeshInstance3D, area)
+			if copy != null:
+				copy.layers = original_layers
+				add_child(copy)
+				copy.top_level = true
+				copy.global_transform = Transform3D.IDENTITY
+		_clipped[geometry] = copy
+	if copy == null:
+		return
+	copy.visible = not hide
+	if not hide:
+		if not _clip_layers.has(geometry):
+			_clip_layers[geometry] = original_layers
+		geometry.layers = HIDDEN_LAYER
+
+
+## A copy of a mesh in world space with everything outside area (x, z) cut off,
+## or null when nothing is left or the mesh is too big to clip.
+static func clipped_copy(source: MeshInstance3D, area: Rect2) -> MeshInstance3D:
+	var mesh: Mesh = source.mesh
+	if mesh == null:
+		return null
+	var to_world: Transform3D = source.global_transform
+	var normal_basis: Basis = to_world.basis.inverse().transposed()
+	var result: ArrayMesh = ArrayMesh.new()
+	var materials: Array[Material] = []
+	var surface_map: Array[int] = []
+	var triangles: int = 0
+	for surface: int in mesh.get_surface_count():
+		if mesh is ArrayMesh and (mesh as ArrayMesh).surface_get_primitive_type(surface) != Mesh.PRIMITIVE_TRIANGLES:
+			return null
+		var arrays: Array = mesh.surface_get_arrays(surface)
+		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+		var count: int = indices.size() if not indices.is_empty() else vertices.size()
+		triangles += count / 3
+		if triangles > CLIP_MAX_TRIANGLES:
+			return null
+		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL] if arrays[Mesh.ARRAY_NORMAL] != null else PackedVector3Array()
+		var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV] if arrays[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
+		var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR] if arrays[Mesh.ARRAY_COLOR] != null else PackedColorArray()
+		var tool: SurfaceTool = SurfaceTool.new()
+		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var added: int = 0
+		for corner: int in range(0, count - 2, 3):
+			var polygon: Array = []
+			for k: int in 3:
+				var index: int = indices[corner + k] if not indices.is_empty() else corner + k
+				polygon.append({
+					"p": to_world * vertices[index],
+					"n": (normal_basis * normals[index]).normalized() if not normals.is_empty() else Vector3.UP,
+					"uv": uvs[index] if not uvs.is_empty() else Vector2.ZERO,
+					"c": colors[index] if not colors.is_empty() else Color.WHITE,
+				})
+			polygon = _clip_polygon(polygon, 0, area.position.x, 1.0)
+			polygon = _clip_polygon(polygon, 0, area.end.x, -1.0)
+			polygon = _clip_polygon(polygon, 2, area.position.y, 1.0)
+			polygon = _clip_polygon(polygon, 2, area.end.y, -1.0)
+			for fan: int in range(1, polygon.size() - 1):
+				for vertex: Dictionary in [polygon[0], polygon[fan], polygon[fan + 1]]:
+					tool.set_normal(vertex["n"])
+					tool.set_uv(vertex["uv"])
+					if not colors.is_empty():
+						tool.set_color(vertex["c"])
+					tool.add_vertex(vertex["p"])
+				added += 1
+		if added == 0:
+			continue
+		if not uvs.is_empty():
+			tool.generate_tangents()
+		tool.commit(result)
+		materials.append(source.get_active_material(surface))
+		surface_map.append(surface)
+	if result.get_surface_count() == 0:
+		return null
+	var copy: MeshInstance3D = MeshInstance3D.new()
+	copy.name = "Clipped_%s" % source.name
+	copy.mesh = result
+	for surface: int in materials.size():
+		copy.set_surface_override_material(surface, materials[surface])
+	copy.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	copy.set_meta("clip_source", source)
+	copy.set_meta("surface_map", surface_map)
+	return copy
+
+
+## Keeps the part of a convex polygon on one side of the plane axis = value
+## (side 1: values above it stay; -1: values below it stay).
+static func _clip_polygon(polygon: Array, axis: int, value: float, side: float) -> Array:
+	if polygon.is_empty():
+		return polygon
+	var result: Array = []
+	for index: int in polygon.size():
+		var current: Dictionary = polygon[index]
+		var following: Dictionary = polygon[(index + 1) % polygon.size()]
+		var current_in: float = ((current["p"] as Vector3)[axis] - value) * side
+		var following_in: float = ((following["p"] as Vector3)[axis] - value) * side
+		if current_in >= 0.0:
+			result.append(current)
+		if (current_in >= 0.0) != (following_in >= 0.0):
+			var t: float = current_in / (current_in - following_in)
+			result.append({
+				"p": (current["p"] as Vector3).lerp(following["p"], t),
+				"n": (current["n"] as Vector3).lerp(following["n"], t).normalized(),
+				"uv": (current["uv"] as Vector2).lerp(following["uv"], t),
+				"c": (current["c"] as Color).lerp(following["c"], t),
+			})
+	return result
 
 
 func _set_hidden(geometry: GeometryInstance3D, hide: bool, original: int) -> void:
@@ -210,6 +355,35 @@ func is_cut(geometry: GeometryInstance3D) -> bool:
 func _process(_delta: float) -> void:
 	if not room.is_empty():
 		update_cutaway()
+		_sync_clipped()
+
+
+## Copies follow their originals' look (a wall finish being previewed, a highlight).
+func _sync_clipped() -> void:
+	for source: Variant in _clipped:
+		var copy: MeshInstance3D = _clipped[source] as MeshInstance3D
+		if copy == null or not is_instance_valid(copy) or not is_instance_valid(source):
+			continue
+		var original: MeshInstance3D = source as MeshInstance3D
+		copy.material_overlay = original.material_overlay
+		var surface_map: Array = copy.get_meta("surface_map", [])
+		for surface: int in surface_map.size():
+			var material: Material = original.get_active_material(int(surface_map[surface]))
+			if copy.get_surface_override_material(surface) != material:
+				copy.set_surface_override_material(surface, material)
+
+
+func clipped_count() -> int:
+	var count: int = 0
+	for copy: Variant in _clipped.values():
+		if copy != null and is_instance_valid(copy) and (copy as Node3D).visible:
+			count += 1
+	return count
+
+
+func clipped_copy_of(source: MeshInstance3D) -> MeshInstance3D:
+	var copy: Variant = _clipped.get(source)
+	return copy as MeshInstance3D if copy != null and is_instance_valid(copy) else null
 
 
 # --- Picking ------------------------------------------------------------------

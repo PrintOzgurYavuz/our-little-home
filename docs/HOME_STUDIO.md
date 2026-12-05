@@ -163,8 +163,8 @@ Nothing new is stored.
 
 ## Known limits
 
-- **Three original pieces have no surfaces to colour** (towel stand, laundry basket, coat stand).
-- **Long walls are not clipped.** A wall that runs past the room is shown whole, so its end can stick out beside the room.
-- **Fixed things catch clicks only inside the room.** Since 5 Dec 2026, fixed things standing inside a room (the kitchen run, the shower, the computer) block the mouse, so nothing is picked through them. Things hung on walls or touching them do not block.
+- **What stays fixed on purpose.** Photo strings and string lights, the photos and letters with their boards, the photo cameras, doors, stairs and the birthday gift. Everything else in the house and garden is a furniture place (see `docs/FURNITURE_SYSTEM.md`) and can change model and materials. Fixed things standing inside a room block the mouse, so nothing is picked through them; things hung on walls or touching them do not block.
+- **Long meshes are clipped on the CPU.** A wall, floor or skirting that runs past the room is drawn by a clipped copy (`DesignRoomView.clipped_copy`, four vertical planes at the room rectangle plus 0.3 m). Meshes with more than 20 000 triangles are left whole. The copies follow the original's material previews and are freed on leaving.
+- **Ceiling lamps hang above the room centre.** In the studio they can be picked from above; a thing standing right under a lamp may need a turn of the camera to pick.
 - **Far views can lose small things.** In the garden, small objects far from the camera can disappear, because of the draw distances in `RenderBudget`.
 - **Rooms that change in another way** (for example a photo hung by the partner) appear in the studio, but the room picture is renewed only when the studio changes that room.

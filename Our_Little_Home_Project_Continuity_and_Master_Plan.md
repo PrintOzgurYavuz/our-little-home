@@ -2262,7 +2262,7 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 - The user asked for a system to choose, for every place in the house, which library model stands there (sofas, loungers and the rest). They asked me to decide the plan myself and keep going without questions.
   - The plan is in `docs/YOL_HARITASI.md`.
   - The user's idea of shops in the neighbourhood buildings is listed there as a later idea.
-  - A running report for the user is in `docs/SENIN_ICIN_RAPOR.md`.
+  - A running report for the user was kept in `docs/SENIN_ICIN_RAPOR.md` (deleted on the evening of 5 Dec 2026 at the user's request; it is in git history).
 - Backup first:
   - Tag `backup-2026-12-05-pre-furnish`.
   - Folder `C:\Users\yavuz\OurLittleHome_Backups\2026-12-05_pre-furnish\`, which holds a git bundle and a save-data zip.
@@ -2440,3 +2440,19 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 - **Removed.** `DecoratePanel`, `FurnishPanel` and `tools/furnish_shot`; references in `game.tscn`, `game.gd`, `UIManager`, the pause menu, tests and `tools/decor_shot.gd`.
 - Checks: `avatar_test` (sides, no names, every kind, main-menu screen saves), `live_home_test` (collision, Paused on pause, bye and quiet), full suite of 23 tests; screenshots of the chooser screens.
 - Not done: collision and Paused seen in two real windows.
+
+### 5 December 2026 --- Nearly everything can change; original pieces all colourable; long walls clipped
+
+- Request: everything in the house should be changeable except the ropes, with Blender alternatives for the fixed things; and fix the two studio limits (three original pieces without materials, long walls shown whole).
+- **New models.** `assets/blender/scripts/families/home_fixed.py`, 13 families, 51 models: kitchen_run, kitchen_island, shower, wc_basin, low_shelf, toy_ball, runner, bath_mat, ceiling_lamp, framed_art, garden_tree, record_cabinet, speaker. Library: 1020 assets, all verified by `verify_exports.py`; thumbnails made.
+- **New places and kinds** (89 places, 54 kinds):
+  - layout items: counter_east, fridge, island, shower_base, sink_wc, shelf_girl, shelf_boy, ball_boy, rug_bath, rug_hall_entry, rug_hall_e, rug_uphall;
+  - ceiling lamps per room (`villa_lighting.gd`), wall art and the TV (`villa_artworks.gd`), pool side table, parasol and garden trees (`villa_exterior.gd`), lounge rug, record cabinet and speaker (`villa_garden_extras.gd`).
+  - Rule fields `fit: "face"`, `anchor`, `wall`, `only` in `FurniturePlaces`; `furniture_part` `fixture` for things that always stay (the fridge's photo doors).
+  - Explicit back directions for counter_east, fridge, island and shelf_girl, found from studio close-ups.
+- Still fixed on purpose: photo strings and string lights, photos, letters and their boards, photo cameras, doors, stairs, the birthday gift.
+- **Original pieces:** decor-kind items tag their room decor as `base`, so every original piece now has surfaces to colour (137/137).
+- **Clipping:** `DesignRoomView` draws long meshes of indoor rooms as world-space clipped copies (Sutherland–Hodgman on four vertical planes, room plus 0.3 m); originals move to a hidden layer and come back on leaving. 11 rooms have clipped meshes.
+- Checks: `furniture_places_test` (every layout item is a place, each new kind offers at least two models, TV offers exactly two), `design_studio_test` (137/137 surfaces, clip unit test, no copy outside its room, copies freed), full suite of 23 tests; `tools/fixed_pieces_shot.tscn` before/after and close-up shots.
+- `docs/SENIN_ICIN_RAPOR.md` deleted at the user's request.
+

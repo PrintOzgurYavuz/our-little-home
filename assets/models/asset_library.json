@@ -285,6 +285,133 @@
    }
   },
   {
+   "id": "speaker_01",
+   "name": "Walnut speaker",
+   "family": "speaker",
+   "group": "home_fixed",
+   "type": "speaker",
+   "style": "core",
+   "category": "appliances",
+   "room": "garden",
+   "replaces": "Speaker",
+   "priority": 3,
+   "description": "Walnut box with a grey fabric front.",
+   "blend": "assets/blender/appliances/speaker.blend",
+   "glb": "assets/models/appliances/speaker_01.glb",
+   "res_path": "res://assets/models/appliances/speaker_01.glb",
+   "size_m": [
+    0.3,
+    0.286,
+    0.64
+   ],
+   "target_m": [
+    0.3,
+    0.28,
+    0.64
+   ],
+   "triangles": 120,
+   "materials": [
+    "wood_walnut",
+    "felt_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/speaker.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "speaker_02",
+   "name": "Cream retro speaker",
+   "family": "speaker",
+   "group": "home_fixed",
+   "type": "speaker",
+   "style": "core",
+   "category": "appliances",
+   "room": "garden",
+   "replaces": "Speaker",
+   "priority": 3,
+   "description": "Cream speaker with two drivers on short legs.",
+   "blend": "assets/blender/appliances/speaker.blend",
+   "glb": "assets/models/appliances/speaker_02.glb",
+   "res_path": "res://assets/models/appliances/speaker_02.glb",
+   "size_m": [
+    0.3,
+    0.296,
+    0.64
+   ],
+   "target_m": [
+    0.3,
+    0.28,
+    0.64
+   ],
+   "triangles": 388,
+   "materials": [
+    "wood_mid",
+    "appliance_cream",
+    "charcoal",
+    "metal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/speaker.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "speaker_03",
+   "name": "Black and oak tower",
+   "family": "speaker",
+   "group": "home_fixed",
+   "type": "speaker",
+   "style": "core",
+   "category": "appliances",
+   "room": "garden",
+   "replaces": "Speaker",
+   "priority": 3,
+   "description": "Black tower with oak sides and three drivers.",
+   "blend": "assets/blender/appliances/speaker.blend",
+   "glb": "assets/models/appliances/speaker_03.glb",
+   "res_path": "res://assets/models/appliances/speaker_03.glb",
+   "size_m": [
+    0.3,
+    0.296,
+    0.64
+   ],
+   "target_m": [
+    0.3,
+    0.28,
+    0.64
+   ],
+   "triangles": 660,
+   "materials": [
+    "charcoal",
+    "oak",
+    "metal_black",
+    "metal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/speaker.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "stand_mixer_01",
    "name": "Mint stand mixer",
    "family": "stand_mixer",
@@ -601,6 +728,128 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/balloons.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bath_mat_01",
+   "name": "Soft white bath mat",
+   "family": "bath_mat",
+   "group": "home_fixed",
+   "type": "bath_mat",
+   "style": "core",
+   "category": "decor",
+   "room": "ensuite",
+   "replaces": "rug_bath",
+   "priority": 3,
+   "description": "Thick white mat with grey bands.",
+   "blend": "assets/blender/decor/bath_mat.blend",
+   "glb": "assets/models/decor/bath_mat_01.glb",
+   "res_path": "res://assets/models/decor/bath_mat_01.glb",
+   "size_m": [
+    0.7,
+    1.1,
+    0.024
+   ],
+   "target_m": [
+    0.7,
+    1.1,
+    null
+   ],
+   "triangles": 100,
+   "materials": [
+    "sheepskin",
+    "warm_grey"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bath_mat.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bath_mat_02",
+   "name": "Teak bath mat",
+   "family": "bath_mat",
+   "group": "home_fixed",
+   "type": "bath_mat",
+   "style": "core",
+   "category": "decor",
+   "room": "ensuite",
+   "replaces": "rug_bath",
+   "priority": 3,
+   "description": "Slatted teak mat.",
+   "blend": "assets/blender/decor/bath_mat.blend",
+   "glb": "assets/models/decor/bath_mat_02.glb",
+   "res_path": "res://assets/models/decor/bath_mat_02.glb",
+   "size_m": [
+    0.7,
+    1.1,
+    0.033
+   ],
+   "target_m": [
+    0.7,
+    1.1,
+    null
+   ],
+   "triangles": 996,
+   "materials": [
+    "teak"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bath_mat.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bath_mat_03",
+   "name": "Blush pebble mat",
+   "family": "bath_mat",
+   "group": "home_fixed",
+   "type": "bath_mat",
+   "style": "core",
+   "category": "decor",
+   "room": "ensuite",
+   "replaces": "rug_bath",
+   "priority": 3,
+   "description": "Rounded blush mat with pebble shapes.",
+   "blend": "assets/blender/decor/bath_mat.blend",
+   "glb": "assets/models/decor/bath_mat_03.glb",
+   "res_path": "res://assets/models/decor/bath_mat_03.glb",
+   "size_m": [
+    0.7,
+    1.1,
+    0.022
+   ],
+   "target_m": [
+    0.7,
+    1.1,
+    null
+   ],
+   "triangles": 948,
+   "materials": [
+    "velvet_blush",
+    "pink_light"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bath_mat.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -1513,6 +1762,218 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/candles.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "ceiling_lamp_01",
+   "name": "Black dome pendant",
+   "family": "ceiling_lamp",
+   "group": "home_fixed",
+   "type": "ceiling_lamp",
+   "style": "core",
+   "category": "decor",
+   "room": "every room",
+   "replaces": "LampShade_*",
+   "priority": 1,
+   "description": "Matte black metal dome.",
+   "blend": "assets/blender/decor/ceiling_lamp.blend",
+   "glb": "assets/models/decor/ceiling_lamp_01.glb",
+   "res_path": "res://assets/models/decor/ceiling_lamp_01.glb",
+   "size_m": [
+    0.48,
+    0.48,
+    0.75
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 368,
+   "materials": [
+    "metal_black",
+    "charcoal",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs from the ceiling: the top of the model is the ceiling plate.",
+   "anchors": {},
+   "preview": "docs/asset_previews/ceiling_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "ceiling_lamp_02",
+   "name": "Opal globe pendant",
+   "family": "ceiling_lamp",
+   "group": "home_fixed",
+   "type": "ceiling_lamp",
+   "style": "core",
+   "category": "decor",
+   "room": "every room",
+   "replaces": "LampShade_*",
+   "priority": 1,
+   "description": "Glowing glass globe on a brass rod.",
+   "blend": "assets/blender/decor/ceiling_lamp.blend",
+   "glb": "assets/models/decor/ceiling_lamp_02.glb",
+   "res_path": "res://assets/models/decor/ceiling_lamp_02.glb",
+   "size_m": [
+    0.36,
+    0.36,
+    0.75
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 772,
+   "materials": [
+    "brass",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs from the ceiling: the top of the model is the ceiling plate.",
+   "anchors": {},
+   "preview": "docs/asset_previews/ceiling_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "ceiling_lamp_03",
+   "name": "Rattan drum pendant",
+   "family": "ceiling_lamp",
+   "group": "home_fixed",
+   "type": "ceiling_lamp",
+   "style": "core",
+   "category": "decor",
+   "room": "every room",
+   "replaces": "LampShade_*",
+   "priority": 1,
+   "description": "Woven rattan drum.",
+   "blend": "assets/blender/decor/ceiling_lamp.blend",
+   "glb": "assets/models/decor/ceiling_lamp_03.glb",
+   "res_path": "res://assets/models/decor/ceiling_lamp_03.glb",
+   "size_m": [
+    0.503,
+    0.503,
+    0.714
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 728,
+   "materials": [
+    "wood_light",
+    "charcoal",
+    "rattan",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs from the ceiling: the top of the model is the ceiling plate.",
+   "anchors": {},
+   "preview": "docs/asset_previews/ceiling_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "ceiling_lamp_04",
+   "name": "Three brass bells",
+   "family": "ceiling_lamp",
+   "group": "home_fixed",
+   "type": "ceiling_lamp",
+   "style": "core",
+   "category": "decor",
+   "room": "every room",
+   "replaces": "LampShade_*",
+   "priority": 1,
+   "description": "Three small brass pendants on a round plate.",
+   "blend": "assets/blender/decor/ceiling_lamp.blend",
+   "glb": "assets/models/decor/ceiling_lamp_04.glb",
+   "res_path": "res://assets/models/decor/ceiling_lamp_04.glb",
+   "size_m": [
+    0.48,
+    0.48,
+    0.435
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 722,
+   "materials": [
+    "brass",
+    "charcoal",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs from the ceiling: the top of the model is the ceiling plate.",
+   "anchors": {},
+   "preview": "docs/asset_previews/ceiling_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "ceiling_lamp_05",
+   "name": "Pleated linen drum",
+   "family": "ceiling_lamp",
+   "group": "home_fixed",
+   "type": "ceiling_lamp",
+   "style": "core",
+   "category": "decor",
+   "room": "every room",
+   "replaces": "LampShade_*",
+   "priority": 1,
+   "description": "Pleated linen shade on a short cord.",
+   "blend": "assets/blender/decor/ceiling_lamp.blend",
+   "glb": "assets/models/decor/ceiling_lamp_05.glb",
+   "res_path": "res://assets/models/decor/ceiling_lamp_05.glb",
+   "size_m": [
+    0.483,
+    0.483,
+    0.634
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 528,
+   "materials": [
+    "white_paint",
+    "charcoal",
+    "lampshade",
+    "lamp_glow",
+    "brass"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs from the ceiling: the top of the model is the ceiling plate.",
+   "anchors": {},
+   "preview": "docs/asset_previews/ceiling_lamp.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -4296,6 +4757,359 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/floor_mirror.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "framed_art_01",
+   "name": "Three arches print",
+   "family": "framed_art",
+   "group": "home_fixed",
+   "type": "framed_art",
+   "style": "core",
+   "category": "decor",
+   "room": "every room",
+   "replaces": "A01-A20 artworks",
+   "priority": 1,
+   "description": "Nested arches in terracotta, ochre and blush, oak frame.",
+   "blend": "assets/blender/decor/framed_art.blend",
+   "glb": "assets/models/decor/framed_art_01.glb",
+   "res_path": "res://assets/models/decor/framed_art_01.glb",
+   "size_m": [
+    0.6,
+    0.039,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 336,
+   "materials": [
+    "oak",
+    "cream",
+    "terracotta",
+    "ochre",
+    "velvet_blush"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Wall mounted: the back goes flat against the wall.",
+   "anchors": {},
+   "preview": "docs/asset_previews/framed_art.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "framed_art_02",
+   "name": "Sun over hills print",
+   "family": "framed_art",
+   "group": "home_fixed",
+   "type": "framed_art",
+   "style": "core",
+   "category": "decor",
+   "room": "every room",
+   "replaces": "A01-A20 artworks",
+   "priority": 1,
+   "description": "Layered green hills under a yellow sun, black frame.",
+   "blend": "assets/blender/decor/framed_art.blend",
+   "glb": "assets/models/decor/framed_art_02.glb",
+   "res_path": "res://assets/models/decor/framed_art_02.glb",
+   "size_m": [
+    1.2,
+    0.039,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 252,
+   "materials": [
+    "metal_black",
+    "pink_light",
+    "mustard",
+    "sage",
+    "deco_green"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Wall mounted: the back goes flat against the wall.",
+   "anchors": {},
+   "preview": "docs/asset_previews/framed_art.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "framed_art_03",
+   "name": "Bold stripes print",
+   "family": "framed_art",
+   "group": "home_fixed",
+   "type": "framed_art",
+   "style": "core",
+   "category": "decor",
+   "room": "every room",
+   "replaces": "A01-A20 artworks",
+   "priority": 1,
+   "description": "Navy, orange, teal and mustard stripes in a white frame.",
+   "blend": "assets/blender/decor/framed_art.blend",
+   "glb": "assets/models/decor/framed_art_03.glb",
+   "res_path": "res://assets/models/decor/framed_art_03.glb",
+   "size_m": [
+    0.7,
+    0.038,
+    0.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 180,
+   "materials": [
+    "white_paint",
+    "linen",
+    "cream",
+    "navy",
+    "burnt_orange",
+    "teal",
+    "mustard"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Wall mounted: the back goes flat against the wall.",
+   "anchors": {},
+   "preview": "docs/asset_previews/framed_art.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "framed_art_04",
+   "name": "Circles print",
+   "family": "framed_art",
+   "group": "home_fixed",
+   "type": "framed_art",
+   "style": "core",
+   "category": "decor",
+   "room": "every room",
+   "replaces": "A01-A20 artworks",
+   "priority": 1,
+   "description": "Overlapping circles in a gold frame.",
+   "blend": "assets/blender/decor/framed_art.blend",
+   "glb": "assets/models/decor/framed_art_04.glb",
+   "res_path": "res://assets/models/decor/framed_art_04.glb",
+   "size_m": [
+    0.8,
+    0.039,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 444,
+   "materials": [
+    "gold",
+    "chalk_white",
+    "dusty_blue",
+    "faded_rose",
+    "ochre"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Wall mounted: the back goes flat against the wall.",
+   "anchors": {},
+   "preview": "docs/asset_previews/framed_art.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "framed_art_05",
+   "name": "Big leaf print",
+   "family": "framed_art",
+   "group": "home_fixed",
+   "type": "framed_art",
+   "style": "core",
+   "category": "decor",
+   "room": "every room",
+   "replaces": "A01-A20 artworks",
+   "priority": 1,
+   "description": "One green leaf in a walnut frame.",
+   "blend": "assets/blender/decor/framed_art.blend",
+   "glb": "assets/models/decor/framed_art_05.glb",
+   "res_path": "res://assets/models/decor/framed_art_05.glb",
+   "size_m": [
+    0.6,
+    0.038,
+    0.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 224,
+   "materials": [
+    "wood_walnut",
+    "cream",
+    "leaf",
+    "leaf_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Wall mounted: the back goes flat against the wall.",
+   "anchors": {},
+   "preview": "docs/asset_previews/framed_art.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "framed_art_06",
+   "name": "Mountains at dusk print",
+   "family": "framed_art",
+   "group": "home_fixed",
+   "type": "framed_art",
+   "style": "core",
+   "category": "decor",
+   "room": "every room",
+   "replaces": "A01-A20 artworks",
+   "priority": 1,
+   "description": "Navy peaks under a pale moon, black frame.",
+   "blend": "assets/blender/decor/framed_art.blend",
+   "glb": "assets/models/decor/framed_art_06.glb",
+   "res_path": "res://assets/models/decor/framed_art_06.glb",
+   "size_m": [
+    1.0,
+    0.041,
+    0.7
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 224,
+   "materials": [
+    "metal_black",
+    "dusty_blue",
+    "cream",
+    "navy",
+    "velvet_navy",
+    "chalk_white"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Wall mounted: the back goes flat against the wall.",
+   "anchors": {},
+   "preview": "docs/asset_previews/framed_art.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "framed_art_07",
+   "name": "Checker print",
+   "family": "framed_art",
+   "group": "home_fixed",
+   "type": "framed_art",
+   "style": "core",
+   "category": "decor",
+   "room": "every room",
+   "replaces": "A01-A20 artworks",
+   "priority": 1,
+   "description": "Sage and terracotta checks in an oak frame.",
+   "blend": "assets/blender/decor/framed_art.blend",
+   "glb": "assets/models/decor/framed_art_07.glb",
+   "res_path": "res://assets/models/decor/framed_art_07.glb",
+   "size_m": [
+    0.7,
+    0.038,
+    0.7
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 216,
+   "materials": [
+    "oak",
+    "cream",
+    "terracotta",
+    "sage"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Wall mounted: the back goes flat against the wall.",
+   "anchors": {},
+   "preview": "docs/asset_previews/framed_art.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "framed_art_08",
+   "name": "Soft shapes print",
+   "family": "framed_art",
+   "group": "home_fixed",
+   "type": "framed_art",
+   "style": "core",
+   "category": "decor",
+   "room": "every room",
+   "replaces": "A01-A20 artworks",
+   "priority": 1,
+   "description": "Plum, blush and mustard shapes in a white frame.",
+   "blend": "assets/blender/decor/framed_art.blend",
+   "glb": "assets/models/decor/framed_art_08.glb",
+   "res_path": "res://assets/models/decor/framed_art_08.glb",
+   "size_m": [
+    0.6,
+    0.039,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 348,
+   "materials": [
+    "white_paint",
+    "pink_light",
+    "plum",
+    "velvet_blush",
+    "mustard"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Wall mounted: the back goes flat against the wall.",
+   "anchors": {},
+   "preview": "docs/asset_previews/framed_art.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -8043,6 +8857,171 @@
    }
   },
   {
+   "id": "runner_01",
+   "name": "Cream runner with terracotta border",
+   "family": "runner",
+   "group": "home_fixed",
+   "type": "runner",
+   "style": "core",
+   "category": "decor",
+   "room": "hall, upper hall",
+   "replaces": "rug_hall_entry, rug_hall_e, rug_uphall",
+   "priority": 2,
+   "description": "Wool runner with a terracotta border.",
+   "blend": "assets/blender/decor/runner.blend",
+   "glb": "assets/models/decor/runner_01.glb",
+   "res_path": "res://assets/models/decor/runner_01.glb",
+   "size_m": [
+    1.0,
+    4.0,
+    0.015
+   ],
+   "target_m": [
+    1.0,
+    4.0,
+    null
+   ],
+   "triangles": 156,
+   "materials": [
+    "rug_wool",
+    "terracotta"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Stretched over the place like the other rugs.",
+   "anchors": {},
+   "preview": "docs/asset_previews/runner.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "runner_02",
+   "name": "Navy diamond runner",
+   "family": "runner",
+   "group": "home_fixed",
+   "type": "runner",
+   "style": "core",
+   "category": "decor",
+   "room": "hall, upper hall",
+   "replaces": "rug_hall_entry, rug_hall_e, rug_uphall",
+   "priority": 2,
+   "description": "Navy with cream diamonds and tassels.",
+   "blend": "assets/blender/decor/runner.blend",
+   "glb": "assets/models/decor/runner_02.glb",
+   "res_path": "res://assets/models/decor/runner_02.glb",
+   "size_m": [
+    1.0,
+    4.09,
+    0.015
+   ],
+   "target_m": [
+    1.0,
+    4.0,
+    null
+   ],
+   "triangles": 732,
+   "materials": [
+    "navy",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Stretched over the place like the other rugs.",
+   "anchors": {},
+   "preview": "docs/asset_previews/runner.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "runner_03",
+   "name": "Sage striped runner",
+   "family": "runner",
+   "group": "home_fixed",
+   "type": "runner",
+   "style": "core",
+   "category": "decor",
+   "room": "hall, upper hall",
+   "replaces": "rug_hall_entry, rug_hall_e, rug_uphall",
+   "priority": 2,
+   "description": "Sage with ochre bands.",
+   "blend": "assets/blender/decor/runner.blend",
+   "glb": "assets/models/decor/runner_03.glb",
+   "res_path": "res://assets/models/decor/runner_03.glb",
+   "size_m": [
+    1.0,
+    4.0,
+    0.015
+   ],
+   "target_m": [
+    1.0,
+    4.0,
+    null
+   ],
+   "triangles": 192,
+   "materials": [
+    "sage",
+    "ochre",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Stretched over the place like the other rugs.",
+   "anchors": {},
+   "preview": "docs/asset_previews/runner.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "runner_04",
+   "name": "Jute runner",
+   "family": "runner",
+   "group": "home_fixed",
+   "type": "runner",
+   "style": "core",
+   "category": "decor",
+   "room": "hall, upper hall",
+   "replaces": "rug_hall_entry, rug_hall_e, rug_uphall",
+   "priority": 2,
+   "description": "Woven look with a black edge.",
+   "blend": "assets/blender/decor/runner.blend",
+   "glb": "assets/models/decor/runner_04.glb",
+   "res_path": "res://assets/models/decor/runner_04.glb",
+   "size_m": [
+    1.0,
+    4.0,
+    0.015
+   ],
+   "target_m": [
+    1.0,
+    4.0,
+    null
+   ],
+   "triangles": 156,
+   "materials": [
+    "wicker",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Stretched over the place like the other rugs.",
+   "anchors": {},
+   "preview": "docs/asset_previews/runner.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "sculpture_01",
    "name": "Brass ring sculpture",
    "family": "sculpture",
@@ -10772,6 +11751,173 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/toy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "toy_ball_01",
+   "name": "Football",
+   "family": "toy_ball",
+   "group": "home_fixed",
+   "type": "toy_ball",
+   "style": "core",
+   "category": "decor",
+   "room": "boy",
+   "replaces": "ball_boy",
+   "priority": 3,
+   "description": "Black and white football.",
+   "blend": "assets/blender/decor/toy_ball.blend",
+   "glb": "assets/models/decor/toy_ball_01.glb",
+   "res_path": "res://assets/models/decor/toy_ball_01.glb",
+   "size_m": [
+    0.217,
+    0.22,
+    0.227
+   ],
+   "target_m": [
+    0.22,
+    0.22,
+    0.22
+   ],
+   "triangles": 908,
+   "materials": [
+    "matte_white",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/toy_ball.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "toy_ball_02",
+   "name": "Basketball",
+   "family": "toy_ball",
+   "group": "home_fixed",
+   "type": "toy_ball",
+   "style": "core",
+   "category": "decor",
+   "room": "boy",
+   "replaces": "ball_boy",
+   "priority": 3,
+   "description": "Orange basketball with dark seams.",
+   "blend": "assets/blender/decor/toy_ball.blend",
+   "glb": "assets/models/decor/toy_ball_02.glb",
+   "res_path": "res://assets/models/decor/toy_ball_02.glb",
+   "size_m": [
+    0.227,
+    0.227,
+    0.227
+   ],
+   "target_m": [
+    0.22,
+    0.22,
+    0.22
+   ],
+   "triangles": 1068,
+   "materials": [
+    "burnt_orange",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/toy_ball.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "toy_ball_03",
+   "name": "Beach ball",
+   "family": "toy_ball",
+   "group": "home_fixed",
+   "type": "toy_ball",
+   "style": "core",
+   "category": "decor",
+   "room": "boy",
+   "replaces": "ball_boy",
+   "priority": 3,
+   "description": "White ball with red, yellow and teal stripes.",
+   "blend": "assets/blender/decor/toy_ball.blend",
+   "glb": "assets/models/decor/toy_ball_03.glb",
+   "res_path": "res://assets/models/decor/toy_ball_03.glb",
+   "size_m": [
+    0.239,
+    0.22,
+    0.239
+   ],
+   "target_m": [
+    0.22,
+    0.22,
+    0.22
+   ],
+   "triangles": 1260,
+   "materials": [
+    "matte_white",
+    "red_vinyl",
+    "retro_yellow",
+    "memphis_teal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/toy_ball.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "toy_ball_04",
+   "name": "Volleyball",
+   "family": "toy_ball",
+   "group": "home_fixed",
+   "type": "toy_ball",
+   "style": "core",
+   "category": "decor",
+   "room": "boy",
+   "replaces": "ball_boy",
+   "priority": 3,
+   "description": "Cream ball with blue and yellow bands.",
+   "blend": "assets/blender/decor/toy_ball.blend",
+   "glb": "assets/models/decor/toy_ball_04.glb",
+   "res_path": "res://assets/models/decor/toy_ball_04.glb",
+   "size_m": [
+    0.237,
+    0.237,
+    0.237
+   ],
+   "target_m": [
+    0.22,
+    0.22,
+    0.22
+   ],
+   "triangles": 972,
+   "materials": [
+    "cream",
+    "dusty_blue",
+    "mustard"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/toy_ball.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -27467,6 +28613,534 @@
    }
   },
   {
+   "id": "kitchen_island_01",
+   "name": "Marble waterfall island",
+   "family": "kitchen_island",
+   "group": "home_fixed",
+   "type": "kitchen_island",
+   "style": "core",
+   "category": "furniture",
+   "room": "kitchen",
+   "replaces": "island",
+   "priority": 1,
+   "description": "White marble running down both ends, sage doors.",
+   "blend": "assets/blender/furniture/kitchen_island.blend",
+   "glb": "assets/models/furniture/kitchen_island_01.glb",
+   "res_path": "res://assets/models/furniture/kitchen_island_01.glb",
+   "size_m": [
+    2.6,
+    1.218,
+    0.92
+   ],
+   "target_m": [
+    2.6,
+    1.2,
+    0.92
+   ],
+   "triangles": 956,
+   "materials": [
+    "marble",
+    "sage",
+    "charcoal",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.92
+   },
+   "preview": "docs/asset_previews/kitchen_island.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "kitchen_island_02",
+   "name": "Butcher-block island",
+   "family": "kitchen_island",
+   "group": "home_fixed",
+   "type": "kitchen_island",
+   "style": "core",
+   "category": "furniture",
+   "room": "kitchen",
+   "replaces": "island",
+   "priority": 1,
+   "description": "Oak top on a cream body with open end shelves.",
+   "blend": "assets/blender/furniture/kitchen_island.blend",
+   "glb": "assets/models/furniture/kitchen_island_02.glb",
+   "res_path": "res://assets/models/furniture/kitchen_island_02.glb",
+   "size_m": [
+    2.6,
+    1.221,
+    0.92
+   ],
+   "target_m": [
+    2.6,
+    1.2,
+    0.92
+   ],
+   "triangles": 724,
+   "materials": [
+    "oak",
+    "cream",
+    "charcoal",
+    "wood_dark",
+    "ceramic_glaze"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.92
+   },
+   "preview": "docs/asset_previews/kitchen_island.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "kitchen_island_03",
+   "name": "Concrete island on legs",
+   "family": "kitchen_island",
+   "group": "home_fixed",
+   "type": "kitchen_island",
+   "style": "core",
+   "category": "furniture",
+   "room": "kitchen",
+   "replaces": "island",
+   "priority": 1,
+   "description": "Concrete slab on a walnut body standing on black legs.",
+   "blend": "assets/blender/furniture/kitchen_island.blend",
+   "glb": "assets/models/furniture/kitchen_island_03.glb",
+   "res_path": "res://assets/models/furniture/kitchen_island_03.glb",
+   "size_m": [
+    2.6,
+    1.218,
+    0.92
+   ],
+   "target_m": [
+    2.6,
+    1.2,
+    0.92
+   ],
+   "triangles": 916,
+   "materials": [
+    "concrete",
+    "wood_walnut",
+    "metal_black",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.92
+   },
+   "preview": "docs/asset_previews/kitchen_island.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "kitchen_island_04",
+   "name": "Navy two-tone island",
+   "family": "kitchen_island",
+   "group": "home_fixed",
+   "type": "kitchen_island",
+   "style": "core",
+   "category": "furniture",
+   "room": "kitchen",
+   "replaces": "island",
+   "priority": 1,
+   "description": "Navy body with a white top and steel pulls.",
+   "blend": "assets/blender/furniture/kitchen_island.blend",
+   "glb": "assets/models/furniture/kitchen_island_04.glb",
+   "res_path": "res://assets/models/furniture/kitchen_island_04.glb",
+   "size_m": [
+    2.6,
+    1.21,
+    0.92
+   ],
+   "target_m": [
+    2.6,
+    1.2,
+    0.92
+   ],
+   "triangles": 612,
+   "materials": [
+    "laminate_white",
+    "navy",
+    "charcoal",
+    "stainless"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.92
+   },
+   "preview": "docs/asset_previews/kitchen_island.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "kitchen_run_01",
+   "name": "Sage shaker kitchen",
+   "family": "kitchen_run",
+   "group": "home_fixed",
+   "type": "kitchen_run",
+   "style": "core",
+   "category": "furniture",
+   "room": "kitchen",
+   "replaces": "counter_east",
+   "priority": 1,
+   "description": "Sage fronts with brass knobs, an oak worktop and cream wall units.",
+   "blend": "assets/blender/furniture/kitchen_run.blend",
+   "glb": "assets/models/furniture/kitchen_run_01.glb",
+   "res_path": "res://assets/models/furniture/kitchen_run_01.glb",
+   "size_m": [
+    4.8,
+    0.663,
+    2.45
+   ],
+   "target_m": [
+    4.8,
+    0.65,
+    2.3
+   ],
+   "triangles": 5388,
+   "materials": [
+    "sage",
+    "oak",
+    "brass",
+    "stainless",
+    "smoked_glass",
+    "screen",
+    "charcoal",
+    "metal",
+    "ceramic_white",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Base units, worktop, sink, hob and oven, splashback, hood and wall units in one piece; worktop at 0.90.",
+   "anchors": {},
+   "preview": "docs/asset_previews/kitchen_run.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "kitchen_run_02",
+   "name": "White kitchen with open shelves",
+   "family": "kitchen_run",
+   "group": "home_fixed",
+   "type": "kitchen_run",
+   "style": "core",
+   "category": "furniture",
+   "room": "kitchen",
+   "replaces": "counter_east",
+   "priority": 1,
+   "description": "Handleless white fronts, a marble worktop and open oak shelves.",
+   "blend": "assets/blender/furniture/kitchen_run.blend",
+   "glb": "assets/models/furniture/kitchen_run_02.glb",
+   "res_path": "res://assets/models/furniture/kitchen_run_02.glb",
+   "size_m": [
+    4.8,
+    0.663,
+    2.45
+   ],
+   "target_m": [
+    4.8,
+    0.65,
+    2.3
+   ],
+   "triangles": 4700,
+   "materials": [
+    "laminate_white",
+    "marble",
+    "stainless",
+    "smoked_glass",
+    "screen",
+    "charcoal",
+    "metal",
+    "chrome",
+    "matte_white",
+    "oak",
+    "ceramic_glaze",
+    "ceramic_white",
+    "clear_glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Base units, worktop, sink, hob and oven, splashback, hood and wall units in one piece; worktop at 0.90.",
+   "anchors": {},
+   "preview": "docs/asset_previews/kitchen_run.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "kitchen_run_03",
+   "name": "Walnut and concrete kitchen",
+   "family": "kitchen_run",
+   "group": "home_fixed",
+   "type": "kitchen_run",
+   "style": "core",
+   "category": "furniture",
+   "room": "kitchen",
+   "replaces": "counter_east",
+   "priority": 1,
+   "description": "Walnut fronts, a concrete worktop, black pulls and a black hood.",
+   "blend": "assets/blender/furniture/kitchen_run.blend",
+   "glb": "assets/models/furniture/kitchen_run_03.glb",
+   "res_path": "res://assets/models/furniture/kitchen_run_03.glb",
+   "size_m": [
+    4.8,
+    0.663,
+    2.45
+   ],
+   "target_m": [
+    4.8,
+    0.65,
+    2.3
+   ],
+   "triangles": 4332,
+   "materials": [
+    "wood_walnut",
+    "concrete",
+    "metal_black",
+    "stainless",
+    "smoked_glass",
+    "screen",
+    "charcoal",
+    "metal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Base units, worktop, sink, hob and oven, splashback, hood and wall units in one piece; worktop at 0.90.",
+   "anchors": {},
+   "preview": "docs/asset_previews/kitchen_run.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "kitchen_run_04",
+   "name": "Navy kitchen with glass units",
+   "family": "kitchen_run",
+   "group": "home_fixed",
+   "type": "kitchen_run",
+   "style": "core",
+   "category": "furniture",
+   "room": "kitchen",
+   "replaces": "counter_east",
+   "priority": 1,
+   "description": "Navy fronts, white marble, brass bars and glass-fronted wall units.",
+   "blend": "assets/blender/furniture/kitchen_run.blend",
+   "glb": "assets/models/furniture/kitchen_run_04.glb",
+   "res_path": "res://assets/models/furniture/kitchen_run_04.glb",
+   "size_m": [
+    4.8,
+    0.663,
+    2.45
+   ],
+   "target_m": [
+    4.8,
+    0.65,
+    2.3
+   ],
+   "triangles": 4304,
+   "materials": [
+    "navy",
+    "marble",
+    "brass",
+    "stainless",
+    "smoked_glass",
+    "screen",
+    "charcoal",
+    "metal",
+    "ceramic_white",
+    "clear_glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Base units, worktop, sink, hob and oven, splashback, hood and wall units in one piece; worktop at 0.90.",
+   "anchors": {},
+   "preview": "docs/asset_previews/kitchen_run.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "low_shelf_01",
+   "name": "White cube shelf",
+   "family": "low_shelf",
+   "group": "home_fixed",
+   "type": "low_shelf",
+   "style": "core",
+   "category": "furniture",
+   "room": "boy, girl",
+   "replaces": "shelf_boy",
+   "priority": 2,
+   "description": "Six cubes with books, baskets and a toy car.",
+   "blend": "assets/blender/furniture/low_shelf.blend",
+   "glb": "assets/models/furniture/low_shelf_01.glb",
+   "res_path": "res://assets/models/furniture/low_shelf_01.glb",
+   "size_m": [
+    1.4,
+    0.35,
+    1.0
+   ],
+   "target_m": [
+    1.4,
+    0.35,
+    1.0
+   ],
+   "triangles": 3192,
+   "materials": [
+    "matte_white",
+    "book_sage",
+    "book_blue",
+    "book_rust",
+    "book_cream",
+    "teal",
+    "mustard",
+    "wicker",
+    "pink_light",
+    "red_vinyl",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/low_shelf.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "low_shelf_02",
+   "name": "Oak shelf with tubs",
+   "family": "low_shelf",
+   "group": "home_fixed",
+   "type": "low_shelf",
+   "style": "core",
+   "category": "furniture",
+   "room": "boy, girl",
+   "replaces": "shelf_boy",
+   "priority": 2,
+   "description": "Three oak boards, coloured tubs, books and a plant.",
+   "blend": "assets/blender/furniture/low_shelf.blend",
+   "glb": "assets/models/furniture/low_shelf_02.glb",
+   "res_path": "res://assets/models/furniture/low_shelf_02.glb",
+   "size_m": [
+    1.4,
+    0.35,
+    1.01
+   ],
+   "target_m": [
+    1.4,
+    0.35,
+    1.0
+   ],
+   "triangles": 3196,
+   "materials": [
+    "oak",
+    "dusty_blue",
+    "mustard",
+    "sage",
+    "book_blue",
+    "book_cream",
+    "book_sage",
+    "book_rust",
+    "teal",
+    "terracotta",
+    "ceramic_white",
+    "leaf"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/low_shelf.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "low_shelf_03",
+   "name": "House-shaped bookcase",
+   "family": "low_shelf",
+   "group": "home_fixed",
+   "type": "low_shelf",
+   "style": "core",
+   "category": "furniture",
+   "room": "boy, girl",
+   "replaces": "shelf_boy",
+   "priority": 2,
+   "description": "Navy bookcase with a pitched roof and two shelves.",
+   "blend": "assets/blender/furniture/low_shelf.blend",
+   "glb": "assets/models/furniture/low_shelf_03.glb",
+   "res_path": "res://assets/models/furniture/low_shelf_03.glb",
+   "size_m": [
+    1.407,
+    0.35,
+    1.012
+   ],
+   "target_m": [
+    1.4,
+    0.35,
+    1.0
+   ],
+   "triangles": 4172,
+   "materials": [
+    "navy",
+    "white_paint",
+    "teal",
+    "book_cream",
+    "book_rust",
+    "mustard",
+    "book_blue",
+    "book_sage",
+    "retro_yellow",
+    "red_vinyl"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/low_shelf.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "nightstand_01",
    "name": "Oak drawer nightstand",
    "family": "nightstand",
@@ -29122,6 +30796,148 @@
    }
   },
   {
+   "id": "record_cabinet_01",
+   "name": "Walnut record cabinet",
+   "family": "record_cabinet",
+   "group": "home_fixed",
+   "type": "record_cabinet",
+   "style": "core",
+   "category": "furniture",
+   "room": "garden",
+   "replaces": "RecordCabinet",
+   "priority": 2,
+   "description": "Mid-century walnut on brass-tipped legs, open record shelf.",
+   "blend": "assets/blender/furniture/record_cabinet.blend",
+   "glb": "assets/models/furniture/record_cabinet_01.glb",
+   "res_path": "res://assets/models/furniture/record_cabinet_01.glb",
+   "size_m": [
+    0.95,
+    0.462,
+    0.6
+   ],
+   "target_m": [
+    0.95,
+    0.45,
+    0.6
+   ],
+   "triangles": 620,
+   "materials": [
+    "wood_walnut",
+    "brass",
+    "book_rust",
+    "ochre",
+    "book_blue",
+    "book_sage",
+    "book_cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Top at 0.60 so the record player stays on it.",
+   "anchors": {
+    "top_height": 0.6
+   },
+   "preview": "docs/asset_previews/record_cabinet.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "record_cabinet_02",
+   "name": "Oak and rattan cabinet",
+   "family": "record_cabinet",
+   "group": "home_fixed",
+   "type": "record_cabinet",
+   "style": "core",
+   "category": "furniture",
+   "room": "garden",
+   "replaces": "RecordCabinet",
+   "priority": 2,
+   "description": "Oak cabinet with rattan doors on a plinth.",
+   "blend": "assets/blender/furniture/record_cabinet.blend",
+   "glb": "assets/models/furniture/record_cabinet_02.glb",
+   "res_path": "res://assets/models/furniture/record_cabinet_02.glb",
+   "size_m": [
+    0.95,
+    0.493,
+    0.6
+   ],
+   "target_m": [
+    0.95,
+    0.45,
+    0.6
+   ],
+   "triangles": 488,
+   "materials": [
+    "wood_dark",
+    "oak",
+    "rattan",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Top at 0.60 so the record player stays on it.",
+   "anchors": {
+    "top_height": 0.6
+   },
+   "preview": "docs/asset_previews/record_cabinet.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "record_cabinet_03",
+   "name": "White and brass cabinet",
+   "family": "record_cabinet",
+   "group": "home_fixed",
+   "type": "record_cabinet",
+   "style": "core",
+   "category": "furniture",
+   "room": "garden",
+   "replaces": "RecordCabinet",
+   "priority": 2,
+   "description": "White cabinet, brass edges and an open record cube.",
+   "blend": "assets/blender/furniture/record_cabinet.blend",
+   "glb": "assets/models/furniture/record_cabinet_03.glb",
+   "res_path": "res://assets/models/furniture/record_cabinet_03.glb",
+   "size_m": [
+    0.96,
+    0.484,
+    0.6
+   ],
+   "target_m": [
+    0.95,
+    0.45,
+    0.6
+   ],
+   "triangles": 384,
+   "materials": [
+    "brass",
+    "matte_white",
+    "wood_dark",
+    "book_rust",
+    "ochre",
+    "book_blue",
+    "book_sage",
+    "book_cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Top at 0.60 so the record player stays on it.",
+   "anchors": {
+    "top_height": 0.6
+   },
+   "preview": "docs/asset_previews/record_cabinet.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "rocking_chair_01",
    "name": "Oak rocking chair",
    "family": "rocking_chair",
@@ -29245,6 +31061,139 @@
     "seat_height": 0.45
    },
    "preview": "docs/asset_previews/shoe_bench.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "shower_01",
+   "name": "White shower with rain head",
+   "family": "shower",
+   "group": "home_fixed",
+   "type": "shower",
+   "style": "core",
+   "category": "furniture",
+   "room": "ensuite",
+   "replaces": "shower_base",
+   "priority": 1,
+   "description": "White tray, chrome rain head, clear glass.",
+   "blend": "assets/blender/furniture/shower.blend",
+   "glb": "assets/models/furniture/shower_01.glb",
+   "res_path": "res://assets/models/furniture/shower_01.glb",
+   "size_m": [
+    1.312,
+    1.3,
+    2.062
+   ],
+   "target_m": [
+    1.3,
+    1.3,
+    null
+   ],
+   "triangles": 588,
+   "materials": [
+    "ceramic_white",
+    "chrome",
+    "clear_glass",
+    "pink_light",
+    "sage"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Fittings on the back wall (+Z back in Godot); glass panel on the front, entry open on the right.",
+   "anchors": {},
+   "preview": "docs/asset_previews/shower.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "shower_02",
+   "name": "Travertine shower in brass",
+   "family": "shower",
+   "group": "home_fixed",
+   "type": "shower",
+   "style": "core",
+   "category": "furniture",
+   "room": "ensuite",
+   "replaces": "shower_base",
+   "priority": 1,
+   "description": "Stone tray, brass fittings and a teak duckboard.",
+   "blend": "assets/blender/furniture/shower.blend",
+   "glb": "assets/models/furniture/shower_02.glb",
+   "res_path": "res://assets/models/furniture/shower_02.glb",
+   "size_m": [
+    1.312,
+    1.3,
+    2.062
+   ],
+   "target_m": [
+    1.3,
+    1.3,
+    null
+   ],
+   "triangles": 1560,
+   "materials": [
+    "travertine",
+    "brass",
+    "teak",
+    "clear_glass",
+    "pink_light",
+    "sage"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Fittings on the back wall (+Z back in Godot); glass panel on the front, entry open on the right.",
+   "anchors": {},
+   "preview": "docs/asset_previews/shower.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "shower_03",
+   "name": "Black grid-glass shower",
+   "family": "shower",
+   "group": "home_fixed",
+   "type": "shower",
+   "style": "core",
+   "category": "furniture",
+   "room": "ensuite",
+   "replaces": "shower_base",
+   "priority": 1,
+   "description": "Black-framed glass, grey tray and a hand shower.",
+   "blend": "assets/blender/furniture/shower.blend",
+   "glb": "assets/models/furniture/shower_03.glb",
+   "res_path": "res://assets/models/furniture/shower_03.glb",
+   "size_m": [
+    1.312,
+    1.3,
+    2.05
+   ],
+   "target_m": [
+    1.3,
+    1.3,
+    null
+   ],
+   "triangles": 592,
+   "materials": [
+    "concrete",
+    "metal_black",
+    "clear_glass",
+    "pink_light",
+    "sage"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Fittings on the back wall (+Z back in Godot); glass panel on the front, entry open on the right.",
+   "anchors": {},
+   "preview": "docs/asset_previews/shower.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -36812,6 +38761,136 @@
    }
   },
   {
+   "id": "wc_basin_01",
+   "name": "Pedestal basin",
+   "family": "wc_basin",
+   "group": "home_fixed",
+   "type": "wc_basin",
+   "style": "core",
+   "category": "furniture",
+   "room": "wc",
+   "replaces": "sink_wc",
+   "priority": 1,
+   "description": "Classic white pedestal basin with a chrome tap.",
+   "blend": "assets/blender/furniture/wc_basin.blend",
+   "glb": "assets/models/furniture/wc_basin_01.glb",
+   "res_path": "res://assets/models/furniture/wc_basin_01.glb",
+   "size_m": [
+    0.55,
+    0.4,
+    0.921
+   ],
+   "target_m": [
+    0.55,
+    0.42,
+    null
+   ],
+   "triangles": 378,
+   "materials": [
+    "ceramic_white",
+    "charcoal",
+    "chrome"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wc_basin.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wc_basin_02",
+   "name": "Bowl on an oak shelf",
+   "family": "wc_basin",
+   "group": "home_fixed",
+   "type": "wc_basin",
+   "style": "core",
+   "category": "furniture",
+   "room": "wc",
+   "replaces": "sink_wc",
+   "priority": 1,
+   "description": "Glazed bowl on a floating oak shelf with a towel.",
+   "blend": "assets/blender/furniture/wc_basin.blend",
+   "glb": "assets/models/furniture/wc_basin_02.glb",
+   "res_path": "res://assets/models/furniture/wc_basin_02.glb",
+   "size_m": [
+    0.55,
+    0.43,
+    0.846
+   ],
+   "target_m": [
+    0.55,
+    0.42,
+    null
+   ],
+   "triangles": 686,
+   "materials": [
+    "oak",
+    "ceramic_glaze",
+    "brass",
+    "linen",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wc_basin.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wc_basin_03",
+   "name": "Marble basin stand",
+   "family": "wc_basin",
+   "group": "home_fixed",
+   "type": "wc_basin",
+   "style": "core",
+   "category": "furniture",
+   "room": "wc",
+   "replaces": "sink_wc",
+   "priority": 1,
+   "description": "Marble top on black legs with a basket below.",
+   "blend": "assets/blender/furniture/wc_basin.blend",
+   "glb": "assets/models/furniture/wc_basin_03.glb",
+   "res_path": "res://assets/models/furniture/wc_basin_03.glb",
+   "size_m": [
+    0.55,
+    0.42,
+    0.881
+   ],
+   "target_m": [
+    0.55,
+    0.42,
+    null
+   ],
+   "triangles": 496,
+   "materials": [
+    "metal_black",
+    "wicker",
+    "marble",
+    "ceramic_white",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wc_basin.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bbq_01",
    "name": "Gas grill cart",
    "family": "bbq",
@@ -39160,6 +41239,175 @@
    }
   },
   {
+   "id": "garden_tree_01",
+   "name": "Round broadleaf tree",
+   "family": "garden_tree",
+   "group": "home_fixed",
+   "type": "garden_tree",
+   "style": "core",
+   "category": "plants",
+   "room": "garden",
+   "replaces": "Tree_*",
+   "priority": 2,
+   "description": "Three soft canopy blobs on a dark trunk.",
+   "blend": "assets/blender/plants/garden_tree.blend",
+   "glb": "assets/models/plants/garden_tree_01.glb",
+   "res_path": "res://assets/models/plants/garden_tree_01.glb",
+   "size_m": [
+    3.051,
+    2.925,
+    4.375
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 396,
+   "materials": [
+    "wood_dark",
+    "leaf",
+    "leaf_light",
+    "leaf_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_tree.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_tree_02",
+   "name": "Conifer",
+   "family": "garden_tree",
+   "group": "home_fixed",
+   "type": "garden_tree",
+   "style": "core",
+   "category": "plants",
+   "room": "garden",
+   "replaces": "Tree_*",
+   "priority": 2,
+   "description": "Stacked green cones.",
+   "blend": "assets/blender/plants/garden_tree.blend",
+   "glb": "assets/models/plants/garden_tree_02.glb",
+   "res_path": "res://assets/models/plants/garden_tree_02.glb",
+   "size_m": [
+    2.8,
+    2.8,
+    4.55
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 212,
+   "materials": [
+    "wood_dark",
+    "leaf_dark",
+    "leaf"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_tree.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_tree_03",
+   "name": "Birch",
+   "family": "garden_tree",
+   "group": "home_fixed",
+   "type": "garden_tree",
+   "style": "core",
+   "category": "plants",
+   "room": "garden",
+   "replaces": "Tree_*",
+   "priority": 2,
+   "description": "White trunk with dark marks and a light crown.",
+   "blend": "assets/blender/plants/garden_tree.blend",
+   "glb": "assets/models/plants/garden_tree_03.glb",
+   "res_path": "res://assets/models/plants/garden_tree_03.glb",
+   "size_m": [
+    2.437,
+    2.162,
+    4.7
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 612,
+   "materials": [
+    "chalk_white",
+    "charcoal",
+    "leaf_light"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_tree.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_tree_04",
+   "name": "Orange tree",
+   "family": "garden_tree",
+   "group": "home_fixed",
+   "type": "garden_tree",
+   "style": "core",
+   "category": "plants",
+   "room": "garden",
+   "replaces": "Tree_*",
+   "priority": 2,
+   "description": "Round crown with oranges.",
+   "blend": "assets/blender/plants/garden_tree.blend",
+   "glb": "assets/models/plants/garden_tree_04.glb",
+   "res_path": "res://assets/models/plants/garden_tree_04.glb",
+   "size_m": [
+    2.523,
+    2.526,
+    3.825
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1228,
+   "materials": [
+    "wood_mid",
+    "leaf",
+    "flower_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_tree.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "plant_01",
    "name": "Fiddle-leaf tree",
    "family": "plant",
@@ -41205,7 +43453,7 @@
    }
   }
  ],
- "generated": "2026-12-05 14:30",
+ "generated": "2026-12-05 22:59",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

@@ -270,8 +270,12 @@ func _lounger(base: Vector3) -> void:
 
 ## Small slatted table with a parasol between the two loungers.
 func _lounger_side_table(base: Vector3) -> void:
+	var first_part: int = get_child_count()
 	_box_body("LoungerTable", base + Vector3(0.0, 0.2, 0.0), Vector3(0.42, 0.4, 0.42), "wood_trim", "villa_exterior")
 	_visual_box("LoungerTableTop", base + Vector3(0.0, 0.41, 0.0), Vector3(0.46, 0.03, 0.46), "wood_plank_light")
+	FurniturePlaces.wrap_place(self, first_part, "pool_side_table", "side_table", "Pool side table", "garden",
+		base, Vector3(0.46, 0.43, 0.46), Vector3(-1.0, 0.0, 0.0))
+	first_part = get_child_count()
 	_visual_box("ParasolPole", base + Vector3(0.0, 1.2, 0.0), Vector3(0.04, 2.4, 0.04), "wood_trim")
 	var canopy: MeshInstance3D = MeshInstance3D.new()
 	canopy.name = "ParasolCanopy"
@@ -284,6 +288,8 @@ func _lounger_side_table(base: Vector3) -> void:
 	canopy.material_override = HOUSE_MATERIALS.get_material("parasol")
 	canopy.position = base + Vector3(0.0, 2.3, 0.0)
 	add_child(canopy)
+	FurniturePlaces.wrap_place(self, first_part, "pool_parasol", "parasol", "Parasol", "garden",
+		base, Vector3(2.5, 2.5, 2.5), Vector3(-1.0, 0.0, 0.0))
 
 
 func _build_path(points_variant: Variant) -> void:
@@ -403,6 +409,18 @@ func _build_tree(tree_index: int, plot_point: Vector2) -> void:
 		canopy.material_override = HOUSE_MATERIALS.get_material("foliage" if blob_index != 1 else "foliage_light")
 		canopy.position = (blob[0] as Vector3) * Vector3(1.0, 1.0, 1.0)
 		trunk.add_child(canopy)
+	# The tree is a furniture place: the trunk's collision stays, its meshes
+	# can be swapped for another tree.
+	for child: Node in trunk.get_children():
+		if child is MeshInstance3D:
+			child.set_meta("furniture_part", "base")
+	trunk.set_meta("place_id", "garden_tree_%d" % tree_index)
+	trunk.set_meta("place_kind", "garden_tree")
+	trunk.set_meta("place_name", "Tree %d" % tree_index)
+	trunk.set_meta("place_room", "garden")
+	trunk.set_meta("footprint", Vector3(3.2, trunk_height + 2.0, 3.2) * scale_variation)
+	trunk.set_meta("back_direction", Vector3(0.0, 0.0, -1.0))
+	trunk.add_to_group(FurniturePlaces.PLACE_GROUP)
 
 
 ## Invisible walls on the plot's sides; the north side is open through the

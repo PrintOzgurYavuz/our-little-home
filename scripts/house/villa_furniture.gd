@@ -54,7 +54,7 @@ const CHAIR_MODEL_HEIGHT: float = 0.9
 const BED_MATTRESS_RATIO: float = 0.73
 static var _model_cache: Dictionary = {}
 ## Kinds whose back is turned to the nearest wall of their room automatically.
-const _WALL_KINDS: Array[String] = ["nightstand", "cabinet", "wardrobe", "bookshelf", "toilet", "vanity", "media", "console", "bathtub"]
+const _WALL_KINDS: Array[String] = ["nightstand", "cabinet", "wardrobe", "bookshelf", "toilet", "vanity", "media", "console", "bathtub", "shower", "decor"]
 ## floor index -> Array of room Rect2 (plan x/y), filled by build().
 var _rooms: Dictionary = {}
 ## furniture id -> {"floor": int, "rect": Rect2}
@@ -147,10 +147,13 @@ func _build_item(root: Node3D, item: Dictionary, floor_height: float) -> void:
 	_tag_children(node, first_part, "base")
 	var first_decor: int = node.get_child_count()
 	_add_room_decor(node, item_id, size)
-	_tag_children(node, first_decor, "decor")
-	# Window curtains belong to the wall, not to the desk under them.
+	# Pieces made only of "decor" (a coat stand, the kids' shelves, a ball) are
+	# the piece itself: they are swapped and coloured like any original.
+	_tag_children(node, first_decor, "base" if _kind(item_id) == "decor" else "decor")
+	# Window curtains belong to the wall, not to the desk under them; the
+	# fridge doors' photo surfaces stay where they are whatever fridge stands there.
 	for child: Node in node.get_children():
-		if str(child.name).begins_with("Curtain"):
+		if str(child.name).begins_with("Curtain") or child is PhotoPlacementSurface:
 			child.set_meta("furniture_part", "fixture")
 	if bool(item.get("collision", true)) and not item_id.begins_with("rug") and not _OPEN_IDS.has(item_id):
 		var collision_height: float = size.y * (0.42 if _kind(item_id) == "plant" else 1.0)
@@ -343,8 +346,15 @@ func _back_direction(item_id: String) -> Vector3:
 			return Vector3(0.0, 0.0, 1.0)
 		"sofa", "balcony_chair2", "bed_boy", "chair_boy", "chair_master":
 			return Vector3(1.0, 0.0, 0.0)
-		"balcony_chair1", "bed_girl", "armchair_girl", "chair_girl":
+		"balcony_chair1", "bed_girl", "armchair_girl", "chair_girl", "shelf_girl":
 			return Vector3(-1.0, 0.0, 0.0)
+		# The kitchen run and the fridge stand against the east wall and face
+		# west; the island's seating side (the back of its models) faces the
+		# stools in the south.
+		"counter_east", "fridge":
+			return Vector3(1.0, 0.0, 0.0)
+		"island":
+			return Vector3(0.0, 0.0, 1.0)
 		_:
 			if _kind(item_id) in _WALL_KINDS:
 				return _nearest_wall_direction(item_id)
