@@ -10,7 +10,48 @@ En yeni iş en üstte. Her başlıkta neyin bittiği, neyin denendiği ve neyin 
 
 1. **Ses üretimi:** Ücretsiz yerel modeller (müzik için ACE-Step 1.5, efekt için Stable Audio Open Small) kurulsun mu? Sen müsait olana kadar bekliyorum. Ayrıntısı aşağıda, "Ses ve sesli konuşma" başlığında.
 2. **Telefondan iş bırakma:** `docs/INBOX.md` dosyası açılsın mı? Ayrıntısı aşağıda, "Telefondan iş bırakmak" başlığında.
-3. **Karakter tasarımı:** Karakterlerin görünüşünü kendim seçtim. Saç, kıyafet ve ten rengini kolayca değiştirebilirim; beğenmediğin bir şey olursa söyle.
+3. **Karakter tasarımı:** Karakterler artık Blender'da. Görünüşlerini yine ben seçtim; saç, kıyafet ve ten rengini script'ten kolayca değiştirebilirim.
+4. **Eski Furnish ve Decorate panelleri:** Menüden kaldırıldılar, kodda duruyorlar. Home Studio'yu deneyip beğenirsen kodu da silerim.
+
+---
+
+## 5 Aralık, gece geç: Home Studio (eşya değiştirmenin yeni hali)
+
+- **Nasıl açılır:** Çalışma odasındaki masada artık bir bilgisayar var. Ona bakıp **E**'ye bas. Karakter odada kalıyor, sadece kamera değişiyor. Duraklatma menüsündeki Furnish ve Decorate düğmeleri kalktı.
+- **Oda kartları:** Her oda (11 iç oda, balkon, bahçe ve havuz) bir kart. Kartta odanın o anki gerçek görüntüsü ve "10 eşya · duvar ve zemin" gibi bir özet var.
+- **Odanın 3B görünümü:**
+  - Karta tıklayınca gerçek oda yukarıdan, çapraz açıdan görünüyor.
+  - Kamera tarafındaki duvarlar, tavan ve komşu odalar kesiliyor. Bahçede çatı ve üst kat kesiliyor.
+  - Sağ sürükle: döndür. Tekerlek: yakınlaştır. Orta sürükle: kaydır. Esc: geri.
+- **Eşya seçme:**
+  - Farenin altındaki eşya mavi parlıyor ve adı çıkıyor. Tıklayınca sağda o eşyaya özel panel açılıyor.
+  - Kanepe için modeller (resimli, stile göre süzülebilir) ve malzemeler var: kumaş, ahşap, metal.
+  - Duvara ya da zemine tıklayınca kaplamalar çıkıyor.
+  - Her eşya sadece kendi seçeneklerini gösteriyor.
+- **Önizleme:** Her tıklama evde hemen görünüyor ama kaydedilmiyor. **Apply** kaydediyor, **Discard** geri alıyor. Uygulanmamış değişiklikle çıkarken soruyor.
+- **Tek kişi düzenler:**
+  - Biri bilgisayardayken diğeri odalara bakabiliyor ama değiştiremiyor; senin verdiğin mesaj gösteriliyor.
+  - Kilit süreli: oyun çökerse ya da internet koparsa en geç 45 saniyede kendiliğinden açılıyor. Süresi dolmuş kilitle hiçbir şey kaydedilemiyor.
+  - Ortak evde kilit Supabase'de tutuluyor. Sunucu da kilit sahibi olmayanın yazmasını reddediyor.
+  - Ortak ev internetsizken sadece bakılabiliyor. Böyle olmasa ikinizin aynı anda değiştirip değiştirmediği bilinemezdi.
+- **Senkronda kural değişti:** Eskiden aynı eşyayı ikiniz değiştirirseniz son eşitlenen kazanıyordu. Artık sunucuda önce onaylanan kazanıyor, diğeri bir yedek dosyada saklanıyor. Senin "onaylanmış değişikliğin üstüne yazılmasın" isteğin bu.
+- **Denendi:**
+  - Yeni testte şunların hepsi gerçek kamera ve fizikle geçti: oda bulma, kesme, fareyle bulma, vurgulama, panel, önizleme, uygulama, vazgeçme ve çıkınca her şeyin geri gelmesi.
+  - Senin 7 kilit senaryon hem bu bilgisayardaki kilitle hem SQL'i taklit eden sahte sunucuyla geçti.
+  - Oyunda ekran görüntüleri aldım: bilgisayar, kartlar, salon, kanepe paneli, duvar boyası, yatak odası, bahçe, balkon.
+- **Dürüst sınırlar:**
+  - Evin orijinal (kodla yapılmış) eşyalarında malzeme seçimi yok. Önce kütüphaneden bir model seçince açılıyor.
+  - Odadan taşan uzun duvarlar bütün görünüyor.
+  - İki ayrı bilgisayarla canlı kilit denemesi aşağıda ayrıca yazıyor.
+- **Ayrıntı:** `docs/HOME_STUDIO.md`.
+
+## 5 Aralık, gece: Karakterler Blender'da, koşu hızı, elde fotoğraf, gölgeler
+
+- **Karakterler:** Kodla yaptıklarımı attım. İki karakteri Blender'da modelledim; iskelet ve 6 animasyon var (durma, yürüme, koşma ve bunların elde bir şey tutan halleri).
+- **Koşu ve yön:** Animasyon hızı gerçek hareket hızına bağlı, ayaklar kaymıyor. Gövde artık farenin değil gittiğin yönün tarafına dönüyor (A ile sola gidince sola dönüyor).
+- **Fotoğraf:** Fotoğraf ya da mektup alınca arkadan görünüm (V) kapanmıyor; karakter onu iki eliyle göğsünün önünde tutuyor. Birinci şahısta eskisi gibi gözünün önünde.
+- **Gölgeler ve dokular:** Gölge yeniden 4 parça, mesafe 45 m, geçişler yumuşak. Bütün dokulara 16x anizotropik süzme eklendi; zemin birkaç metre ötede bulanıklaşmıyor.
+- **Denendi:** Karakter testi yeni modele göre yeniden yazıldı ve geçti. Oyunda ekran görüntüleri alındı: sağa yürürken dönme ve elde fotoğraf.
 
 ---
 

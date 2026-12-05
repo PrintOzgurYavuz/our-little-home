@@ -8,6 +8,7 @@ extends Node
 @onready var decorate_panel: DecoratePanel = $DecoratePanel
 var material_panel: MaterialPanel
 var furnish_panel: FurnishPanel
+var design_studio: DesignStudio
 
 
 func _ready() -> void:
@@ -29,6 +30,11 @@ func _ready() -> void:
 	furnish_panel.name = "FurnishPanel"
 	add_child(furnish_panel)
 	UIManager.register_furnish_panel(furnish_panel)
+	# The Home Studio and its computer on the Study desk.
+	design_studio = DesignStudio.new()
+	add_child(design_studio)
+	UIManager.register_design_studio(design_studio)
+	_place_design_computer.call_deferred()
 	# Fewer draw calls for small things (shadows, far away); see RenderBudget.
 	add_child(RenderBudget.new())
 	AppManager.set_paused(false)
@@ -44,3 +50,20 @@ func _exit_tree() -> void:
 	UIManager.unregister_decorate_panel(decorate_panel)
 	UIManager.unregister_material_panel(material_panel)
 	UIManager.unregister_furnish_panel(furnish_panel)
+	UIManager.unregister_design_studio(design_studio)
+
+
+## The computer stands on the Study desk, in front of the window, facing the
+## chair. Where the desk is comes from the furniture place "desk".
+func _place_design_computer() -> void:
+	if get_tree().get_first_node_in_group("design_computer") != null:
+		return
+	var places: FurniturePlaces = get_tree().get_first_node_in_group(FurniturePlaces.GROUP) as FurniturePlaces
+	if places == null or not places.has_place("desk"):
+		return
+	var desk: Node3D = places.place_node("desk")
+	var footprint: Vector3 = desk.get_meta("footprint", Vector3(2.6, 0.75, 0.7))
+	var computer: DesignComputer = DesignComputer.new()
+	add_child(computer)
+	# Left of the laptop, a little back from the front edge.
+	computer.global_position = desk.global_position + Vector3(-0.15, footprint.y, 0.08)

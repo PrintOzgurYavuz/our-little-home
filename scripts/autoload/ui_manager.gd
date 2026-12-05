@@ -143,6 +143,32 @@ func is_furnish_open() -> bool:
 	return is_instance_valid(_furnish_panel) and _furnish_panel.is_open
 
 
+var _design_studio: DesignStudio
+
+
+func register_design_studio(design_studio: DesignStudio) -> void:
+	_design_studio = design_studio
+
+
+func unregister_design_studio(design_studio: DesignStudio) -> void:
+	if _design_studio == design_studio:
+		_design_studio = null
+
+
+## Opens the Home Studio (the Study computer), optionally on one furniture place.
+func open_design_studio(focus_place: String = "") -> void:
+	if is_instance_valid(_design_studio) and not AppManager.is_paused:
+		_design_studio.open_studio(focus_place)
+
+
+func is_design_studio_open() -> bool:
+	return is_instance_valid(_design_studio) and _design_studio.is_open
+
+
+func get_design_studio() -> DesignStudio:
+	return _design_studio
+
+
 func register_account_panel(account_panel: Control) -> void:
 	_account_panel = account_panel
 
@@ -181,6 +207,8 @@ func close_topmost_overlay() -> bool:
 		close_birthday_ending()
 	elif is_camera_import_open():
 		cancel_camera_import()
+	elif is_design_studio_open():
+		_design_studio.go_back()
 	elif is_account_panel_open():
 		close_account_panel()
 	elif is_decorate_open():
@@ -275,6 +303,7 @@ func blocks_player_movement() -> bool:
 		or is_decorate_open()
 		or is_furnish_open()
 		or is_material_panel_open()
+		or is_design_studio_open()
 	):
 		return true
 	var focus: Control = get_viewport().gui_get_focus_owner()

@@ -64,6 +64,10 @@ var _conflicted_frame_ids: Dictionary = {}
 var active_home_id: String = ""
 ## Signed-in account id while a shared home is open; new letters get it as author.
 var current_user_id: String = ""
+## Set by the game to DesignLock.write_guard: returns "" when a furniture,
+## finish or material choice may be written now, else why not. Changes that
+## come from the partner through sync (apply_remote_choices) do not ask.
+var design_write_guard: Callable
 var _memory_file: String = DATA_FILE
 var _media_directory: String = MEDIA_DIRECTORY
 var _letter_file: String = LETTER_DATA_FILE
@@ -1751,6 +1755,9 @@ func set_room_finish(room_id: String, wall_id: String, floor_id: String) -> Stri
 		return "Unknown floor finish '%s'." % floor_id
 	if not _decor_store_writable:
 		return "Decoration choices are read-only because the saved file could not be read safely."
+	var guard_error: String = _design_write_error()
+	if guard_error != "":
+		return guard_error
 	var next: Dictionary = _room_finishes.duplicate(true)
 	if wall_id == "" and floor_id == "":
 		next.erase(room_id)
@@ -1840,6 +1847,9 @@ func get_all_object_materials() -> Dictionary:
 func set_object_materials(object_id: String, asset_id: String, slots: Dictionary) -> String:
 	if not is_valid_object_key(object_id):
 		return "That object id is not valid."
+	var guard_error: String = _design_write_error()
+	if guard_error != "":
+		return guard_error
 	if asset_id != "" and not is_valid_object_key(asset_id):
 		return "That asset id is not valid."
 	if slots.size() > MAX_OBJECT_MATERIAL_SLOTS:
@@ -1983,6 +1993,9 @@ func set_furniture_choices(changes: Dictionary) -> String:
 		return "Too many furniture places."
 	if not _furniture_writable:
 		return "Furniture choices are read-only because the saved file could not be read safely."
+	var guard_error: String = _design_write_error()
+	if guard_error != "":
+		return guard_error
 	var error: String = _write_document_store(_furniture_file, {"schema_version": 1, "places": next}, "furniture")
 	if error != "":
 		return error
@@ -1990,6 +2003,10 @@ func set_furniture_choices(changes: Dictionary) -> String:
 	for place_id: String in changes:
 		furniture_choices_changed.emit(place_id)
 	return ""
+
+
+func _design_write_error() -> String:
+	return str(design_write_guard.call()) if design_write_guard.is_valid() else ""
 
 
 func set_furniture_choice(place_id: String, asset_id: String) -> String:

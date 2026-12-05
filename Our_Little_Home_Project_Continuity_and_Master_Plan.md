@@ -2374,3 +2374,28 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - `tests/avatar_test.tscn` was rewritten for the Blender models: animations, speed, facing, holding, photo in hands. It passes.
   - The other 21 tests pass. `material_customization_test` failed once in the full run; it passed twice alone.
   - Screenshots with `tools/avatar_shot.tscn` and `tools/avatar_game_shot.tscn`.
+
+### 5 December 2026 --- Home Studio: change the home at the Study computer
+
+- The user disliked the menu-based Furnish and sent a long brief:
+  - an in-game 3D home-design experience at a computer in the Study;
+  - room cards, then the real room in 3D with orbit, zoom and pan;
+  - hover highlighting and per-object panels for models and materials;
+  - preview, apply and cancel, with persistence;
+  - an exclusive editing lock with a lease, ownership checked on commit, no stale locks, and server-side enforcement for the two-account home.
+- Backup first: tag `backup-2026-12-05-pre-design-studio`, folder `C:\Users\yavuz\OurLittleHome_Backups\2026-12-05_pre-design-studio\` (git bundle and save-data zip).
+- Built (details in `docs/HOME_STUDIO.md`):
+  - `DesignComputer` on the Study desk. The room cards use live pictures.
+  - `DesignRoomView` (cutaway by render layer, trimesh picking colliders, highlight overlay), `DesignCamera` and `DesignStudio`.
+  - Rooms are found by `DesignRooms` from the villa layout and the furniture places.
+  - Models, materials and finishes use the existing `FurniturePlaces`, `CustomizableObject` and `VillaDecor` systems and the same save files.
+- Lock:
+  - `DesignLock`: a 45 s lease renewed every 12 s. In shared homes it lives in Supabase; for homes kept on one computer it is a local folder created atomically.
+  - `SaveManager.design_write_guard` checks every furniture, finish and material write.
+  - New migration `20261208000000_home_design_lock.sql`: the lock table and functions, plus `put_home_choices` refusing writes while someone else holds a live lock.
+- Sync: for the same key, the change confirmed on the server now wins over an unsent local change. The local one is kept as a conflict copy. `choice_sync_test` was updated.
+- The pause menu lost Decorate and Furnish; the old panels stay in the code. Aiming at a library piece and pressing E opens the studio on it.
+- Checks:
+  - New `tests/design_studio_test.tscn` passes. It covers rooms, cutaway, picking, hover, panel, preview, discard and apply, the restore on leave, and the seven lock scenarios with the local lease and with a fake server.
+  - The other 21 tests pass. `material_customization_test` prints "passed" and then segfaults on quit (exit 139); it also did so with tonight's changes set aside, so the crash is not from the studio work.
+  - Screenshots in the real game with `tools/design_studio_shot.tscn`.

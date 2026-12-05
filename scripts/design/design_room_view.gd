@@ -1,0 +1,412 @@
+extends Node3D
+class_name DesignRoomView
+## Shows one real room of the house to the Home Studio camera and finds what
+## the mouse points at. Nothing is copied: the studio camera looks at the
+## actual house, so every preview is the real house changing.
+##
+## Cutaway: meshes outside the room, the ceiling and everything above it, and
+## the walls on the camera's side are moved to a render layer the studio
+## camera does not draw (HIDDEN_LAYER). Their own layers come back on leave().
+## Visibility itself is not touched, so Furnish (which hides original pieces)
+## and the cutaway never fight. Hidden meshes still cast their shadows, so the
+## room keeps its real light.
+##
+## Picking: invisible trimesh colliders on PICK_LAYER, made from the meshes of
+## each furniture place, the room's wall paint and its floor, built when the
+## room is entered and rebuilt when a place changes. A physics ray from the
+## camera finds the nearest one; colliders of cut-away walls are switched off.
+
+signal hover_changed(target: Dictionary)
+
+const HIDDEN_LAYER: int = 1 << 19
+const PICK_LAYER: int = 1 << 19
+const PICK_LENGTH: float = 200.0
+## A mesh whose centre is this close to a wall line on the camera's side
+## (or beyond it) is cut away: the wall itself, its paint and what hangs on it.
+const WALL_CUT: float = 0.14
+const ROOM_MARGIN: float = 0.3
+## Outdoors, anything that starts this high above the ground is cut away.
+const OUTDOOR_CUT_HEIGHT: float = 2.6
+const HIGHLIGHT_SHADER: Shader = preload("res://shaders/design_highlight.gdshader")
+
+var room: Dictionary = {}
+var places: FurniturePlaces
+## The node whose meshes may be cut away (the game scene).
+var scene_root: Node
+## Meshes of the player's own body are never cut or picked.
+var skip_root: Node
+
+var _camera: Camera3D
+## [GeometryInstance3D, AABB, original layers]
+var _meshes: Array = []
+var _hidden: Dictionary = {}
+var _cut_mask: int = -1
+## target key -> {"target": Dictionary, "bodies": Array[StaticBody3D], "meshes": Array}
+var _pickables: Dictionary = {}
+var _body_keys: Dictionary = {}
+var _hovered: String = ""
+var _selected: String = ""
+var _hover_material: ShaderMaterial
+var _select_material: ShaderMaterial
+
+
+func _init() -> void:
+	name = "DesignRoomView"
+	_hover_material = ShaderMaterial.new()
+	_hover_material.shader = HIGHLIGHT_SHADER
+	_hover_material.set_shader_parameter("tint", Color(0.55, 0.8, 1.0, 1.0))
+	_hover_material.set_shader_parameter("strength", 1.0)
+	_select_material = ShaderMaterial.new()
+	_select_material.shader = HIGHLIGHT_SHADER
+	_select_material.set_shader_parameter("tint", Color(0.45, 1.0, 0.7, 1.0))
+	_select_material.set_shader_parameter("strength", 1.0)
+
+
+func is_active() -> bool:
+	return not room.is_empty()
+
+
+func enter(next_room: Dictionary, camera: Camera3D) -> void:
+	leave()
+	room = next_room
+	_camera = camera
+	_camera.cull_mask = 0xFFFFF & ~HIDDEN_LAYER
+	_collect_meshes()
+	_cut_mask = -1
+	update_cutaway(true)
+	_build_pickables()
+	if places != null and not places.place_changed.is_connected(_on_place_changed):
+		places.place_changed.connect(_on_place_changed)
+
+
+func leave() -> void:
+	set_hovered("")
+	set_selected("")
+	for node: Variant in _hidden.keys():
+		if is_instance_valid(node):
+			(node as GeometryInstance3D).layers = int(_hidden[node])
+	_hidden = {}
+	_meshes = []
+	for key: String in _pickables.keys():
+		_free_pickable(key)
+	_pickables = {}
+	_body_keys = {}
+	if places != null and places.place_changed.is_connected(_on_place_changed):
+		places.place_changed.disconnect(_on_place_changed)
+	room = {}
+
+
+func _exit_tree() -> void:
+	leave()
+
+
+# --- Cutaway ------------------------------------------------------------------
+
+func _collect_meshes() -> void:
+	_meshes = []
+	if scene_root == null:
+		return
+	for node: Node in scene_root.find_children("*", "GeometryInstance3D", true, false):
+		var geometry: GeometryInstance3D = node as GeometryInstance3D
+		if skip_root != null and (geometry == skip_root or skip_root.is_ancestor_of(geometry)):
+			continue
+		if is_ancestor_of(geometry):
+			continue
+		var box: AABB = geometry.global_transform * geometry.get_aabb()
+		_meshes.append([geometry, box, geometry.layers])
+
+
+## Which sides of the room the camera is beyond: bit 0 west (-X), 1 east (+X),
+## 2 north (-Z), 3 south (+Z).
+func _camera_sides() -> int:
+	if _camera == null or bool(room.get("outdoor", false)):
+		return 0 if _camera == null else 16
+	var rect: Rect2 = room["rect"]
+	var eye: Vector3 = _camera.global_position
+	# A side is cut when the camera is beyond it, or above the room on its
+	# third (looking down from above the ceiling line, near walls block too).
+	var mask: int = 0
+	if eye.x < rect.position.x + rect.size.x * 0.3:
+		mask |= 1
+	if eye.x > rect.end.x - rect.size.x * 0.3:
+		mask |= 2
+	if eye.z < rect.position.y + rect.size.y * 0.3:
+		mask |= 4
+	if eye.z > rect.end.y - rect.size.y * 0.3:
+		mask |= 8
+	return mask
+
+
+func update_cutaway(force: bool = false) -> void:
+	if room.is_empty():
+		return
+	var sides: int = _camera_sides()
+	if sides == _cut_mask and not force:
+		return
+	_cut_mask = sides
+	var outdoor: bool = bool(room.get("outdoor", false))
+	var rect: Rect2 = room["rect"]
+	var low: float = float(room["floor_y"])
+	var high: float = low + float(room["height"])
+	var area: Rect2 = rect.grow(ROOM_MARGIN)
+	for entry: Array in _meshes:
+		var geometry: GeometryInstance3D = entry[0]
+		if not is_instance_valid(geometry):
+			continue
+		var box: AABB = entry[1]
+		var hide: bool = false
+		if outdoor and str(room.get("id", "")) != "balcony" and box.position.y > low + OUTDOOR_CUT_HEIGHT:
+			# Roofs, the upper floor and the balcony would hide the garden.
+			hide = true
+		elif not outdoor:
+			var centre: Vector3 = box.get_center()
+			var flat: Rect2 = Rect2(box.position.x, box.position.z, box.size.x, box.size.z)
+			if box.position.y >= high - 0.15 or geometry.is_in_group("villa_ceilings"):
+				hide = true
+			elif box.end.y <= low - 0.35:
+				hide = true
+			elif not flat.intersects(area, true):
+				hide = true
+			elif (sides & 1) != 0 and centre.x < rect.position.x + WALL_CUT:
+				hide = true
+			elif (sides & 2) != 0 and centre.x > rect.end.x - WALL_CUT:
+				hide = true
+			elif (sides & 4) != 0 and centre.z < rect.position.y + WALL_CUT:
+				hide = true
+			elif (sides & 8) != 0 and centre.z > rect.end.y - WALL_CUT:
+				hide = true
+		_set_hidden(geometry, hide, int(entry[2]))
+	_refresh_pick_layers()
+
+
+func _set_hidden(geometry: GeometryInstance3D, hide: bool, original: int) -> void:
+	if hide:
+		if not _hidden.has(geometry):
+			_hidden[geometry] = original
+		geometry.layers = HIDDEN_LAYER
+	elif _hidden.has(geometry):
+		geometry.layers = int(_hidden[geometry])
+		_hidden.erase(geometry)
+
+
+func is_cut(geometry: GeometryInstance3D) -> bool:
+	return _hidden.has(geometry)
+
+
+func _process(_delta: float) -> void:
+	if not room.is_empty():
+		update_cutaway()
+
+
+# --- Picking ------------------------------------------------------------------
+
+## A target: {"type": "place"|"wall"|"floor", "id": place or room id, "name": text}.
+static func key_of(target: Dictionary) -> String:
+	return "" if target.is_empty() else "%s:%s" % [target.get("type", ""), target.get("id", "")]
+
+
+func _build_pickables() -> void:
+	if places != null:
+		for place_id: String in room.get("places", []):
+			_build_place(place_id)
+	if bool(room.get("finishes", false)) and scene_root != null:
+		var room_id: String = str(room["id"])
+		var walls: Array = []
+		for node: Node in scene_root.get_tree().get_nodes_in_group("villa_room_paint"):
+			if str(node.get_meta("room_id", "")) == room_id and node is MeshInstance3D:
+				walls.append(node)
+		_add_pickable({"type": "wall", "id": room_id, "name": "Walls"}, walls)
+		var floors: Array = []
+		for node: Node in scene_root.get_tree().get_nodes_in_group("villa_floors"):
+			if str(node.get_meta("room_id", "")) != room_id:
+				continue
+			if node is MeshInstance3D:
+				floors.append(node)
+			for child: Node in node.find_children("*", "MeshInstance3D", true, false):
+				floors.append(child)
+		_add_pickable({"type": "floor", "id": room_id, "name": "Floor"}, floors)
+	_refresh_pick_layers()
+
+
+func _build_place(place_id: String) -> void:
+	var node: Node3D = places.place_node(place_id)
+	if node == null:
+		return
+	var meshes: Array = []
+	for child: Node in node.find_children("*", "MeshInstance3D", true, false):
+		var mesh_instance: MeshInstance3D = child as MeshInstance3D
+		if mesh_instance.is_visible_in_tree() and mesh_instance.mesh != null:
+			meshes.append(mesh_instance)
+	_add_pickable({"type": "place", "id": place_id, "name": places.place_name(place_id)}, meshes)
+
+
+func _add_pickable(target: Dictionary, meshes: Array) -> void:
+	var key: String = key_of(target)
+	_free_pickable(key)
+	var bodies: Array[StaticBody3D] = []
+	for mesh_variant: Variant in meshes:
+		var mesh_instance: MeshInstance3D = mesh_variant
+		if mesh_instance.mesh == null:
+			continue
+		var shape: Shape3D = mesh_instance.mesh.create_trimesh_shape()
+		if shape == null:
+			continue
+		var body: StaticBody3D = StaticBody3D.new()
+		body.name = "Pick"
+		body.collision_layer = PICK_LAYER
+		body.collision_mask = 0
+		body.set_meta("design_mesh", mesh_instance)
+		var collider: CollisionShape3D = CollisionShape3D.new()
+		collider.shape = shape
+		body.add_child(collider)
+		add_child(body)
+		body.global_transform = mesh_instance.global_transform
+		bodies.append(body)
+		_body_keys[body.get_instance_id()] = key
+	_pickables[key] = {"target": target, "bodies": bodies, "meshes": meshes}
+
+
+func _free_pickable(key: String) -> void:
+	if not _pickables.has(key):
+		return
+	for body: StaticBody3D in _pickables[key]["bodies"]:
+		if is_instance_valid(body):
+			_body_keys.erase(body.get_instance_id())
+			body.queue_free()
+	_clear_overlay(key)
+	_pickables.erase(key)
+
+
+## Cut-away walls must not be picked through.
+func _refresh_pick_layers() -> void:
+	for key: String in _pickables:
+		for body: StaticBody3D in _pickables[key]["bodies"]:
+			if not is_instance_valid(body):
+				continue
+			var mesh_instance: Variant = body.get_meta("design_mesh", null)
+			var cut: bool = is_instance_valid(mesh_instance) and _hidden.has(mesh_instance)
+			body.collision_layer = 0 if cut else PICK_LAYER
+
+
+func _on_place_changed(place_id: String) -> void:
+	if place_id in room.get("places", []):
+		var key: String = key_of({"type": "place", "id": place_id})
+		var was_hovered: bool = _hovered == key
+		var was_selected: bool = _selected == key
+		_clear_overlay(key)
+		# New meshes appear a frame later (the old model is freed then).
+		await get_tree().process_frame
+		if room.is_empty():
+			return
+		_build_place(place_id)
+		_refresh_pick_layers()
+		if was_selected:
+			_apply_overlay(key, _select_material)
+		elif was_hovered:
+			_apply_overlay(key, _hover_material)
+
+
+## What is under a screen point, or {}.
+func pick(screen_point: Vector2) -> Dictionary:
+	if _camera == null or room.is_empty() or not is_inside_tree():
+		return {}
+	var from: Vector3 = _camera.project_ray_origin(screen_point)
+	var to: Vector3 = from + _camera.project_ray_normal(screen_point) * PICK_LENGTH
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, PICK_LAYER)
+	query.collide_with_areas = false
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty() or not hit.get("collider") is Object:
+		return {}
+	var key: String = str(_body_keys.get((hit["collider"] as Object).get_instance_id(), ""))
+	return (_pickables[key]["target"] as Dictionary).duplicate() if _pickables.has(key) else {}
+
+
+func pickable_targets() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for key: String in _pickables:
+		result.append((_pickables[key]["target"] as Dictionary).duplicate())
+	return result
+
+
+## The middle of a target on screen (for tests and tools).
+func screen_point_of(target: Dictionary) -> Vector2:
+	var key: String = key_of(target)
+	if not _pickables.has(key) or _camera == null:
+		return Vector2(-1.0, -1.0)
+	var box: AABB = AABB()
+	var first: bool = true
+	for mesh_variant: Variant in _pickables[key]["meshes"]:
+		if not is_instance_valid(mesh_variant):
+			continue
+		var mesh_instance: MeshInstance3D = mesh_variant
+		if _hidden.has(mesh_instance):
+			continue
+		var mesh_box: AABB = mesh_instance.global_transform * mesh_instance.get_aabb()
+		box = mesh_box if first else box.merge(mesh_box)
+		first = false
+	if first:
+		return Vector2(-1.0, -1.0)
+	var point: Vector3 = box.get_center()
+	if key.begins_with("place:"):
+		point.y = box.position.y + box.size.y * 0.7
+	return _camera.unproject_position(point)
+
+
+# --- Highlight ------------------------------------------------------------------
+
+func set_hovered(key: String) -> void:
+	if key == _hovered:
+		return
+	if _hovered != "" and _hovered != _selected:
+		_clear_overlay(_hovered)
+	_hovered = key
+	if _hovered != "" and _hovered != _selected:
+		_apply_overlay(_hovered, _hover_material)
+	hover_changed.emit((_pickables[key]["target"] as Dictionary).duplicate() if _pickables.has(key) else {})
+
+
+func set_selected(key: String) -> void:
+	if key == _selected:
+		return
+	if _selected != "":
+		_clear_overlay(_selected)
+		if _selected == _hovered:
+			_apply_overlay(_selected, _hover_material)
+	_selected = key
+	if _selected != "":
+		_apply_overlay(_selected, _select_material)
+
+
+func get_hovered() -> String:
+	return _hovered
+
+
+func get_selected() -> String:
+	return _selected
+
+
+func _apply_overlay(key: String, material: Material) -> void:
+	if not _pickables.has(key):
+		return
+	for mesh_variant: Variant in _pickables[key]["meshes"]:
+		if is_instance_valid(mesh_variant):
+			(mesh_variant as GeometryInstance3D).material_overlay = material
+
+
+func _clear_overlay(key: String) -> void:
+	if not _pickables.has(key):
+		return
+	for mesh_variant: Variant in _pickables[key]["meshes"]:
+		if is_instance_valid(mesh_variant):
+			var geometry: GeometryInstance3D = mesh_variant
+			if geometry.material_overlay == _hover_material or geometry.material_overlay == _select_material:
+				geometry.material_overlay = null
+
+
+func has_overlay(key: String) -> bool:
+	if not _pickables.has(key):
+		return false
+	for mesh_variant: Variant in _pickables[key]["meshes"]:
+		if is_instance_valid(mesh_variant) and (mesh_variant as GeometryInstance3D).material_overlay != null:
+			return true
+	return false

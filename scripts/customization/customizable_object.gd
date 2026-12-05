@@ -286,7 +286,7 @@ func _add_interaction_box() -> void:
 	body.name = "CustomizeTarget"
 	body.customizable = self
 	body.display_name = display_name
-	body.interaction_prompt = "Change the materials of the %s" % display_name.to_lower()
+	body.interaction_prompt = "Change the %s" % display_name.to_lower()
 	var shape: CollisionShape3D = CollisionShape3D.new()
 	var box: BoxShape3D = BoxShape3D.new()
 	box.size = bounds.size

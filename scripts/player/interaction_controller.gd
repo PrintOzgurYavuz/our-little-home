@@ -87,6 +87,11 @@ func _process(_delta: float) -> void:
 		_update_target(null)
 		return
 
+	if UIManager.is_design_studio_open():
+		if is_instance_valid(carry_controller):
+			carry_controller.clear_placement_preview()
+		_update_target(null)
+		return
 	if UIManager.is_material_panel_open() or interaction_hud.is_panel_open:
 		if is_instance_valid(carry_controller):
 			carry_controller.clear_placement_preview()
@@ -141,7 +146,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and (event as InputEventKey).echo:
 		return
-	if UIManager.is_settings_open() or UIManager.is_account_panel_open() or UIManager.is_material_panel_open():
+	if UIManager.is_settings_open() or UIManager.is_account_panel_open() or UIManager.is_material_panel_open() or UIManager.is_design_studio_open():
 		return
 
 	if UIManager.is_photo_viewer_open():
@@ -199,6 +204,7 @@ func _is_gameplay_input_blocked() -> bool:
 		or UIManager.is_settings_open()
 		or UIManager.is_account_panel_open()
 		or UIManager.is_material_panel_open()
+		or UIManager.is_design_studio_open()
 		or interaction_hud.is_panel_open
 	)
 

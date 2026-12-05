@@ -79,6 +79,26 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
   - Gerçek iki bilgisayarda deneme yapılmalı.
 - **Tahmini iş:** 2-3 gün. Önce Furnish, Decorate ve malzeme seçimlerinin normal eşitlemesi gerekiyor; o, sıradaki 4. madde.
 
+### Faz 3b: Karakterler Blender'da (5 Aralık gece, senin geri bildirimin)
+
+- [x] İki karakter Blender'da modellendi, iskelet ve 6 animasyon eklendi (Idle, Walk, Run ve elde tutma halleri). Kodla kurulan eski karakterler kalktı.
+- [x] Animasyon hızı hareket hızına bağlı; gövde gidilen yöne dönüyor.
+- [x] Fotoğraf ya da mektup alınca arkadan görünüm kalıyor; karakter onu iki eliyle tutuyor.
+- [x] Gölgeler ve dokular uzakta da daha net.
+
+### Faz 4: Home Studio (5 Aralık gece, senin uzun isteğin)
+
+- [x] Tarihli yedek: `backup-2026-12-05-pre-design-studio`.
+- [x] Çalışma odasındaki masada bilgisayar; E ile açılıyor.
+- [x] Oda kartları (canlı oda resmiyle), odanın gerçek 3B görünümü, duvar kesme, döndürme, yakınlaştırma, kaydırma.
+- [x] Fareyle vurgulama ve tıklayınca eşyaya özel panel: modeller, malzemeler; duvar ve zemin kaplamaları.
+- [x] Önizleme, Uygula, Vazgeç; kaydedilen her şey yeniden başlatınca da duruyor.
+- [x] Tek kişi düzenler: süreli kilit (sunucuda ve bu bilgisayarda), sunucu da yazmayı reddediyor.
+- [x] Senkronda "sunucuda onaylanan değişiklik kazanır" kuralı.
+- [ ] Sunucu kilidinin canlı kurulumu ve iki hesapla canlı deneme (aşağıdaki ilerleme notuna bak).
+- [ ] Orijinal (kodla yapılmış) eşyalara malzeme seçimi; şimdilik önce kütüphaneden bir model seçmek gerekiyor.
+- [ ] Eski Furnish ve Decorate panellerini koddan tamamen kaldırmak (şimdilik menüde yoklar, kodda duruyorlar).
+
 ## Sonraki fikirler (şimdi yapılmayacak)
 
 - **Dükkan binaları (senin fikrin):** Mahalledeki bazı binalar dükkan olur; içine girip eşyayı orada görür ve seçersin.

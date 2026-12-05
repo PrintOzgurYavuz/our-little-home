@@ -738,9 +738,13 @@ func _pull_choices(home_id: String) -> String:
 			var local_dirty: bool = local_hash != str(entry.get("hash", ""))
 			entry["rev"] = int(row.get("revision", 0))
 			if local_dirty and local_hash != remote_hash:
-				# Changed here too: keep ours, it is sent in the push step.
-				known[choice_id] = entry
-				continue
+				# Changed here too, but the partner's change was confirmed on
+				# the server after ours was made: theirs wins (a confirmed
+				# change is never overwritten). Ours is kept as a conflict copy.
+				_save_conflict_copy(home_id, "choice", {
+					"id": choice_id.replace("/", "_"), "store": store, "key": key,
+					"ours": (snapshots[store] as Dictionary).get(key), "theirs": value,
+				})
 			entry["hash"] = remote_hash
 			known[choice_id] = entry
 			if local_hash != remote_hash:

@@ -81,15 +81,23 @@ func _run_tests() -> void:
 	_check(furniture_signals.has("sofa") and furniture_signals.has("armchair_left"), "The house should be told which places changed.")
 	_check(SyncManager._dirty_choices().is_empty(), "Received changes should not be sent back.")
 
-	# 4. Both changed the same place: ours is kept and sent (last to sync wins).
+	# 4. Both changed the same place: the partner's confirmed change wins and
+	# ours is kept only as a conflict copy (never overwrite a confirmed change).
 	_check(SaveManager.set_furniture_choice("sofa", asset_a) == "", "Changing the sofa again should work.")
 	_server_put("furniture", "sofa", asset_b)
 	_server_put("furniture", "armchair_left", asset_b)
 	_check(await SyncManager._pull_choices(HOME_ID) == "", "Pulling during a local change should work.")
-	_check(SaveManager.get_furniture_choice("sofa") == asset_a, "Our unsent change should be kept.")
+	_check(SaveManager.get_furniture_choice("sofa") == asset_b, "The partner's confirmed change should win.")
 	_check(SaveManager.get_furniture_choice("armchair_left") == asset_b, "Other places should still update.")
+	_check(SyncManager._dirty_choices().is_empty(), "Nothing of ours should wait to overwrite it.")
 	_check(await SyncManager._push_choices(HOME_ID) == "", "Pushing after a clash should work.")
-	_check(_rows["furniture/sofa"]["value"] == asset_a, "Our change should win on the server.")
+	_check(_rows["furniture/sofa"]["value"] == asset_b, "The server should keep the partner's change.")
+	var conflict_folder: String = SaveManager.get_home_directory(HOME_ID).path_join("conflicts")
+	var conflict_files: PackedStringArray = DirAccess.get_files_at(conflict_folder)
+	var has_copy: bool = false
+	for file_name: String in conflict_files:
+		has_copy = has_copy or file_name.begins_with("choice_furniture_sofa")
+	_check(has_copy, "Our lost change should be kept as a conflict copy.")
 
 	# 5. Back to original here reaches the server as null.
 	_check(SaveManager.set_furniture_choice("armchair_left", "") == "", "Going back to the original should work.")
@@ -108,7 +116,7 @@ func _run_tests() -> void:
 
 	# 7. A server without the functions: choices stay local, no error.
 	_fail_next = "missing"
-	SaveManager.set_furniture_choice("sofa", asset_b)
+	SaveManager.set_furniture_choice("sofa", asset_a)
 	_check(await SyncManager._push_choices(HOME_ID) == "", "A server without choice sync should not be an error.")
 	_check(SyncManager.choices_unavailable, "Choice sync should switch itself off on such a server.")
 	_check(SyncManager._dirty_choices().is_empty(), "No waiting choices are counted while it is off.")
@@ -117,7 +125,7 @@ func _run_tests() -> void:
 	_fail_next = "network"
 	_check((await SyncManager._push_choices(HOME_ID)).begins_with("network:"), "A network error should be reported as offline.")
 	_check(await SyncManager._push_choices(HOME_ID) == "", "The next push should send it.")
-	_check(_rows["furniture/sofa"]["value"] == asset_b, "The waiting change should arrive later.")
+	_check(_rows["furniture/sofa"]["value"] == asset_a, "The waiting change should arrive later.")
 
 	# Clean up.
 	SyncManager.choice_rpc_override = Callable()
