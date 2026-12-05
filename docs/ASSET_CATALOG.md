@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **331** in **152** families (manifest written 2026-12-05 09:26).
+- Assets: **352** in **173** families (manifest written 2026-12-05 09:30).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -18,6 +18,7 @@ Contents:
 
 - [camera](#camera) (5)
 - [armchair](#armchair) (6)
+- [armchair_industrial](#armchair-industrial) (1)
 - [armchair_midcentury](#armchair-midcentury) (1)
 - [armchair_minimal](#armchair-minimal) (1)
 - [armchair_scandi](#armchair-scandi) (1)
@@ -26,44 +27,53 @@ Contents:
 - [bathtub](#bathtub) (2)
 - [bed_bench](#bed-bench) (3)
 - [bed_double](#bed-double) (6)
+- [bed_double_industrial](#bed-double-industrial) (1)
 - [bed_double_midcentury](#bed-double-midcentury) (1)
 - [bed_double_minimal](#bed-double-minimal) (1)
 - [bed_double_scandi](#bed-double-scandi) (1)
 - [bed_single](#bed-single) (5)
 - [bookshelf](#bookshelf) (4)
+- [bookshelf_industrial](#bookshelf-industrial) (1)
 - [bookshelf_midcentury](#bookshelf-midcentury) (1)
 - [bookshelf_minimal](#bookshelf-minimal) (1)
 - [bookshelf_scandi](#bookshelf-scandi) (1)
 - [clothes_rail](#clothes-rail) (1)
 - [coat_stand](#coat-stand) (3)
 - [coffee_table](#coffee-table) (5)
+- [coffee_table_industrial](#coffee-table-industrial) (1)
 - [coffee_table_midcentury](#coffee-table-midcentury) (1)
 - [coffee_table_minimal](#coffee-table-minimal) (1)
 - [coffee_table_scandi](#coffee-table-scandi) (1)
 - [console_table](#console-table) (4)
 - [desk](#desk) (4)
 - [desk_chair](#desk-chair) (4)
+- [desk_chair_industrial](#desk-chair-industrial) (1)
 - [desk_chair_midcentury](#desk-chair-midcentury) (1)
 - [desk_chair_minimal](#desk-chair-minimal) (1)
 - [desk_chair_scandi](#desk-chair-scandi) (1)
+- [desk_industrial](#desk-industrial) (1)
 - [desk_midcentury](#desk-midcentury) (1)
 - [desk_minimal](#desk-minimal) (1)
 - [desk_scandi](#desk-scandi) (1)
 - [dining_chair](#dining-chair) (6)
+- [dining_chair_industrial](#dining-chair-industrial) (1)
 - [dining_chair_midcentury](#dining-chair-midcentury) (1)
 - [dining_chair_minimal](#dining-chair-minimal) (1)
 - [dining_chair_scandi](#dining-chair-scandi) (1)
 - [dining_table](#dining-table) (5)
+- [dining_table_industrial](#dining-table-industrial) (1)
 - [dining_table_midcentury](#dining-table-midcentury) (1)
 - [dining_table_minimal](#dining-table-minimal) (1)
 - [dining_table_scandi](#dining-table-scandi) (1)
 - [dresser](#dresser) (4)
+- [dresser_industrial](#dresser-industrial) (1)
 - [dresser_midcentury](#dresser-midcentury) (1)
 - [dresser_minimal](#dresser-minimal) (1)
 - [dresser_scandi](#dresser-scandi) (1)
 - [dressing_table](#dressing-table) (2)
 - [kids_table](#kids-table) (1)
 - [nightstand](#nightstand) (4)
+- [nightstand_industrial](#nightstand-industrial) (1)
 - [nightstand_midcentury](#nightstand-midcentury) (1)
 - [nightstand_minimal](#nightstand-minimal) (1)
 - [nightstand_scandi](#nightstand-scandi) (1)
@@ -72,25 +82,30 @@ Contents:
 - [rocking_chair](#rocking-chair) (1)
 - [shoe_bench](#shoe-bench) (2)
 - [side_table](#side-table) (3)
+- [side_table_industrial](#side-table-industrial) (1)
 - [side_table_midcentury](#side-table-midcentury) (1)
 - [side_table_minimal](#side-table-minimal) (1)
 - [side_table_scandi](#side-table-scandi) (1)
 - [sideboard](#sideboard) (3)
+- [sideboard_industrial](#sideboard-industrial) (1)
 - [sideboard_midcentury](#sideboard-midcentury) (1)
 - [sideboard_minimal](#sideboard-minimal) (1)
 - [sideboard_scandi](#sideboard-scandi) (1)
 - [sofa](#sofa) (6)
+- [sofa_industrial](#sofa-industrial) (1)
 - [sofa_midcentury](#sofa-midcentury) (1)
 - [sofa_minimal](#sofa-minimal) (1)
 - [sofa_scandi](#sofa-scandi) (1)
 - [toilet](#toilet) (2)
 - [toy_chest](#toy-chest) (1)
 - [tv_unit](#tv-unit) (4)
+- [tv_unit_industrial](#tv-unit-industrial) (1)
 - [tv_unit_midcentury](#tv-unit-midcentury) (1)
 - [tv_unit_minimal](#tv-unit-minimal) (1)
 - [tv_unit_scandi](#tv-unit-scandi) (1)
 - [vanity](#vanity) (4)
 - [wardrobe](#wardrobe) (4)
+- [wardrobe_industrial](#wardrobe-industrial) (1)
 - [wardrobe_midcentury](#wardrobe-midcentury) (1)
 - [wardrobe_minimal](#wardrobe-minimal) (1)
 - [wardrobe_scandi](#wardrobe-scandi) (1)
@@ -106,6 +121,7 @@ Contents:
 - [candles](#candles) (2)
 - [easel](#easel) (1)
 - [floor_lamp](#floor-lamp) (6)
+- [floor_lamp_industrial](#floor-lamp-industrial) (1)
 - [floor_lamp_midcentury](#floor-lamp-midcentury) (1)
 - [floor_lamp_minimal](#floor-lamp-minimal) (1)
 - [floor_lamp_scandi](#floor-lamp-scandi) (1)
@@ -115,6 +131,7 @@ Contents:
 - [laundry_basket](#laundry-basket) (3)
 - [magazine_rack](#magazine-rack) (2)
 - [party_decor](#party-decor) (2)
+- [pendant_lamp_industrial](#pendant-lamp-industrial) (1)
 - [pendant_lamp_midcentury](#pendant-lamp-midcentury) (1)
 - [pendant_lamp_minimal](#pendant-lamp-minimal) (1)
 - [pendant_lamp_scandi](#pendant-lamp-scandi) (1)
@@ -122,10 +139,12 @@ Contents:
 - [photo_frame](#photo-frame) (4)
 - [record_player](#record-player) (3)
 - [rug](#rug) (6)
+- [rug_industrial](#rug-industrial) (1)
 - [rug_midcentury](#rug-midcentury) (1)
 - [rug_minimal](#rug-minimal) (1)
 - [rug_scandi](#rug-scandi) (1)
 - [table_lamp](#table-lamp) (6)
+- [table_lamp_industrial](#table-lamp-industrial) (1)
 - [table_lamp_midcentury](#table-lamp-midcentury) (1)
 - [table_lamp_minimal](#table-lamp-minimal) (1)
 - [table_lamp_scandi](#table-lamp-scandi) (1)
@@ -133,6 +152,7 @@ Contents:
 - [towel_stand](#towel-stand) (2)
 - [toy](#toy) (6)
 - [vase](#vase) (5)
+- [wall_art_industrial](#wall-art-industrial) (1)
 - [wall_art_midcentury](#wall-art-midcentury) (1)
 - [wall_art_minimal](#wall-art-minimal) (1)
 - [wall_art_scandi](#wall-art-scandi) (1)
@@ -142,6 +162,7 @@ Contents:
 - [christmas_tree](#christmas-tree) (2)
 - [flower_vase](#flower-vase) (5)
 - [plant](#plant) (8)
+- [plant_industrial](#plant-industrial) (1)
 - [plant_midcentury](#plant-midcentury) (1)
 - [plant_minimal](#plant-minimal) (1)
 - [plant_scandi](#plant-scandi) (1)
@@ -213,6 +234,19 @@ Contents:
 - `armchair_04` (`assets/models/furniture/armchair_04.glb`): Straight oak frame with woven cane panels and linen cushions.
 - `armchair_05` (`assets/models/furniture/armchair_05.glb`): Soft pink boucle shell and seat on a round brass swivel base.
 - `armchair_06` (`assets/models/furniture/armchair_06.glb`): Open oak frame with a tan leather sling seat and a cream lumbar pillow.
+
+## armchair_industrial
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/armchair_industrial.blend`.
+- Contact sheet: [armchair_industrial.jpg](asset_previews/armchair_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `armchair_industrial_01` | Leather sling chair | 0.71 × 0.83 × 0.87 | 636 | box | generated | ok | ok |
+
+- `armchair_industrial_01` (`assets/models/furniture/armchair_industrial_01.glb`): Black steel tube chair with a cognac leather sling seat and back.
 
 ## armchair_midcentury
 
@@ -346,6 +380,19 @@ Contents:
 - `bed_double_05` (`assets/models/furniture/bed_double_05.glb`): Tall rounded navy velvet headboard with side wings and brass studs, on bun feet.
 - `bed_double_06` (`assets/models/furniture/bed_double_06.glb`): Turned oak posts and canopy frame with cream drapes tied at each post; blush bedding.
 
+## bed_double_industrial
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bed_double_industrial.blend`.
+- Contact sheet: [bed_double_industrial.jpg](asset_previews/bed_double_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bed_double_industrial_01` | Pipe bed | 1.73 × 2.15 × 1.18 | 2108 | box | generated | ok | ok |
+
+- `bed_double_industrial_01` (`assets/models/furniture/bed_double_industrial_01.glb`): Black steel pipe bed with a plank headboard and grey linen.
+
 ## bed_double_midcentury
 
 - Category `furniture`, priority P3, room: bedroom.
@@ -425,6 +472,19 @@ Contents:
 - `bookshelf_02` (`assets/models/furniture/bookshelf_02.glb`): Leaning ladder rails with shelves narrowing upward, books on each.
 - `bookshelf_03` (`assets/models/furniture/bookshelf_03.glb`): Cream 3x4 cube unit with fabric bins and books, 1.4 m tall (kids' rooms).
 - `bookshelf_04` (`assets/models/furniture/bookshelf_04.glb`): Oak bookcase with an arched crown, open glazing-bar doors over full shelves and two drawers below.
+
+## bookshelf_industrial
+
+- Category `furniture`, priority P3, room: living, study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bookshelf_industrial.blend`.
+- Contact sheet: [bookshelf_industrial.jpg](asset_previews/bookshelf_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bookshelf_industrial_01` | Pipe shelving | 1.10 × 0.32 × 2.00 | 2080 | box | generated | ok | ok |
+
+- `bookshelf_industrial_01` (`assets/models/furniture/bookshelf_industrial_01.glb`): Black pipe shelving with reclaimed plank shelves, books and a bulb.
 
 ## bookshelf_midcentury
 
@@ -515,6 +575,19 @@ Contents:
 - `coffee_table_03` (`assets/models/furniture/coffee_table_03.glb`): Chunky light-wood trunk with two woven basket drawers.
 - `coffee_table_04` (`assets/models/furniture/coffee_table_04.glb`): Rounded travertine top on a solid racetrack pedestal with two fine grooves.
 - `coffee_table_05` (`assets/models/furniture/coffee_table_05.glb`): Round oak tripod table with a lower black table tucked under one side.
+
+## coffee_table_industrial
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/coffee_table_industrial.blend`.
+- Contact sheet: [coffee_table_industrial.jpg](asset_previews/coffee_table_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `coffee_table_industrial_01` | Factory cart table | 1.20 × 0.70 × 0.38 | 1338 | box | generated | ok | ok |
+
+- `coffee_table_industrial_01` (`assets/models/furniture/coffee_table_industrial_01.glb`): Reclaimed plank coffee table on a steel frame with cast-iron wheels.
 
 ## coffee_table_midcentury
 
@@ -614,6 +687,19 @@ Contents:
 - `desk_chair_03` (`assets/models/furniture/desk_chair_03.glb`): Rounded sage seat and curved back on oak legs with a pink pad.
 - `desk_chair_04` (`assets/models/furniture/desk_chair_04.glb`): Oak swivel chair on brass castors with a curved cane back and a linen seat.
 
+## desk_chair_industrial
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_chair_industrial.blend`.
+- Contact sheet: [desk_chair_industrial.jpg](asset_previews/desk_chair_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_chair_industrial_01` | Drafting stool | 0.42 × 0.42 × 0.89 | 744 | box | generated | ok | ok |
+
+- `desk_chair_industrial_01` (`assets/models/furniture/desk_chair_industrial_01.glb`): Wooden drafting stool on a steel crank column with a foot ring.
+
 ## desk_chair_midcentury
 
 - Category `furniture`, priority P3, room: study.
@@ -652,6 +738,19 @@ Contents:
 | `desk_chair_scandi_01` | Scandi shell chair | 0.50 × 0.50 × 0.75 | 512 | box | generated | ok | ok |
 
 - `desk_chair_scandi_01` (`assets/models/furniture/desk_chair_scandi_01.glb`): White shell chair on birch legs with a sage seat pad.
+
+## desk_industrial
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_industrial.blend`.
+- Contact sheet: [desk_industrial.jpg](asset_previews/desk_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_industrial_01` | Pipe desk | 1.40 × 0.65 × 1.07 | 1644 | box | generated | ok | ok |
+
+- `desk_industrial_01` (`assets/models/furniture/desk_industrial_01.glb`): Reclaimed plank desk on pipe legs with a shelf, laptop and bulb lamp.
 
 ## desk_midcentury
 
@@ -716,6 +815,19 @@ Contents:
 - `dining_chair_05` (`assets/models/furniture/dining_chair_05.glb`): Painted sage frame with three curved back slats, ball finials and a woven rush seat.
 - `dining_chair_06` (`assets/models/furniture/dining_chair_06.glb`): Upholstered rose seat and curved wrap-around back on walnut legs.
 
+## dining_chair_industrial
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_chair_industrial.blend`.
+- Contact sheet: [dining_chair_industrial.jpg](asset_previews/dining_chair_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_chair_industrial_01` | Metal café chair | 0.46 × 0.50 × 0.83 | 544 | box | generated | ok | ok |
+
+- `dining_chair_industrial_01` (`assets/models/furniture/dining_chair_industrial_01.glb`): Raw steel café chair with a curved back and cross braces.
+
 ## dining_chair_midcentury
 
 - Category `furniture`, priority P3, room: dining.
@@ -777,6 +889,19 @@ Contents:
 - `dining_table_04` (`assets/models/furniture/dining_table_04.glb`): Pale plank top on two X-crossed sawhorse frames with stretchers.
 - `dining_table_05` (`assets/models/furniture/dining_table_05.glb`): Chunky oak top with breadboard ends on black steel frame legs.
 
+## dining_table_industrial
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_table_industrial.blend`.
+- Contact sheet: [dining_table_industrial.jpg](asset_previews/dining_table_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_table_industrial_01` | Plank trestle table | 2.00 × 0.95 × 0.76 | 608 | box | generated | ok | ok |
+
+- `dining_table_industrial_01` (`assets/models/furniture/dining_table_industrial_01.glb`): Thick reclaimed plank table on black steel U-legs.
+
 ## dining_table_midcentury
 
 - Category `furniture`, priority P3, room: dining.
@@ -834,6 +959,19 @@ Contents:
 - `dresser_02` (`assets/models/furniture/dresser_02.glb`): Cream carcass with sage doors and drawers, oak top and plinth, brass bars.
 - `dresser_03` (`assets/models/furniture/dresser_03.glb`): Walnut body, rattan fronts with glass doors, leather pulls, hairpin legs.
 - `dresser_04` (`assets/models/furniture/dresser_04.glb`): Blush three-drawer chest with a scalloped apron, brass shell pulls and an oak top.
+
+## dresser_industrial
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dresser_industrial.blend`.
+- Contact sheet: [dresser_industrial.jpg](asset_previews/dresser_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dresser_industrial_01` | Apothecary chest | 1.20 × 0.48 × 1.00 | 2796 | box | generated | ok | ok |
+
+- `dresser_industrial_01` (`assets/models/furniture/dresser_industrial_01.glb`): Reclaimed apothecary chest with twenty small drawers and labels.
 
 ## dresser_midcentury
 
@@ -921,6 +1059,19 @@ Contents:
 - `nightstand_02` (`assets/models/furniture/nightstand_02.glb`): Cream chest with ceramic knobs on bun feet.
 - `nightstand_03` (`assets/models/furniture/nightstand_03.glb`): Round top and lower shelf on three splayed legs.
 - `nightstand_04` (`assets/models/furniture/nightstand_04.glb`): Soft-cornered cream box with one drawer and an open niche on slim brass legs, oak top.
+
+## nightstand_industrial
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/nightstand_industrial.blend`.
+- Contact sheet: [nightstand_industrial.jpg](asset_previews/nightstand_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `nightstand_industrial_01` | Tool cabinet nightstand | 0.46 × 0.39 × 0.77 | 1288 | box | generated | ok | ok |
+
+- `nightstand_industrial_01` (`assets/models/furniture/nightstand_industrial_01.glb`): Rust-red steel tool cabinet on castors with a pipe lamp.
 
 ## nightstand_midcentury
 
@@ -1040,6 +1191,19 @@ Contents:
 - `side_table_02` (`assets/models/furniture/side_table_02.glb`): Woven rattan barrel with banding and a wooden lid.
 - `side_table_03` (`assets/models/furniture/side_table_03.glb`): Black metal C frame with a rounded walnut top that can slide over an arm.
 
+## side_table_industrial
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/side_table_industrial.blend`.
+- Contact sheet: [side_table_industrial.jpg](asset_previews/side_table_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `side_table_industrial_01` | Oil drum side table | 0.48 × 0.48 × 0.66 | 932 | box | generated | ok | ok |
+
+- `side_table_industrial_01` (`assets/models/furniture/side_table_industrial_01.glb`): Rust-red steel drum with a reclaimed wood lid.
+
 ## side_table_midcentury
 
 - Category `furniture`, priority P3, room: living.
@@ -1095,6 +1259,19 @@ Contents:
 - `sideboard_01` (`assets/models/furniture/sideboard_01.glb`): Four fluted slat doors on tapered oak legs with slim brass pulls.
 - `sideboard_02` (`assets/models/furniture/sideboard_02.glb`): Two doors either side of three drawers with cut-out pulls, on black hairpin legs.
 - `sideboard_03` (`assets/models/furniture/sideboard_03.glb`): Painted cream buffet with glass doors over drawers, oak top, turned feet and plates inside.
+
+## sideboard_industrial
+
+- Category `furniture`, priority P3, room: dining, living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sideboard_industrial.blend`.
+- Contact sheet: [sideboard_industrial.jpg](asset_previews/sideboard_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sideboard_industrial_01` | Barn-door sideboard | 1.70 × 0.54 × 1.05 | 804 | box | generated | ok | ok |
+
+- `sideboard_industrial_01` (`assets/models/furniture/sideboard_industrial_01.glb`): Reclaimed wood sideboard with sliding barn doors on a black rail.
 
 ## sideboard_midcentury
 
@@ -1158,6 +1335,19 @@ Contents:
 - `sofa_04` (`assets/models/furniture/sofa_04.glb`): Low plinth base, deep sloped arms, channel-tufted back and one long bench cushion; three accent pillows.
 - `sofa_05` (`assets/models/furniture/sofa_05.glb`): Low track arms with corduroy wales, channel back, three seat cushions on a walnut plinth.
 - `sofa_06` (`assets/models/furniture/sofa_06.glb`): Rolled arms level with the back, button-tufted tan leather, turned dark feet.
+
+## sofa_industrial
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sofa_industrial.blend`.
+- Contact sheet: [sofa_industrial.jpg](asset_previews/sofa_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sofa_industrial_01` | Industrial leather sofa | 2.10 × 0.93 × 0.90 | 3496 | box | generated | ok | ok |
+
+- `sofa_industrial_01` (`assets/models/furniture/sofa_industrial_01.glb`): Cognac leather sofa with a channel back on a black steel frame.
 
 ## sofa_midcentury
 
@@ -1246,6 +1436,19 @@ Contents:
 - `tv_unit_03` (`assets/models/furniture/tv_unit_03.glb`): Low walnut bench on black hairpin legs with cut-out drawers and a record rack.
 - `tv_unit_04` (`assets/models/furniture/tv_unit_04.glb`): White lacquer unit on a recessed plinth with two fluted drawers and an open oak cubby with books and a vase.
 
+## tv_unit_industrial
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/tv_unit_industrial.blend`.
+- Contact sheet: [tv_unit_industrial.jpg](asset_previews/tv_unit_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `tv_unit_industrial_01` | Steel and wood TV console | 1.80 × 0.47 × 0.80 | 1168 | box | generated | ok | ok |
+
+- `tv_unit_industrial_01` (`assets/models/furniture/tv_unit_industrial_01.glb`): Reclaimed wood console with wire-mesh doors on a black steel frame.
+
 ## tv_unit_midcentury
 
 - Category `furniture`, priority P3, room: living.
@@ -1323,6 +1526,19 @@ Contents:
 - `wardrobe_02` (`assets/models/furniture/wardrobe_02.glb`): Cream doors with blush panels, brass knobs, arched cornice and bun feet.
 - `wardrobe_03` (`assets/models/furniture/wardrobe_03.glb`): Open front with a brass rail of hanging clothes, top shelf boxes and a drawer base.
 - `wardrobe_04` (`assets/models/furniture/wardrobe_04.glb`): Oak wardrobe with woven rattan door panels, a cornice, tapered legs and brass bar pulls.
+
+## wardrobe_industrial
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/wardrobe_industrial.blend`.
+- Contact sheet: [wardrobe_industrial.jpg](asset_previews/wardrobe_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wardrobe_industrial_01` | Locker wardrobe | 1.10 × 0.53 × 1.90 | 1164 | box | generated | ok | ok |
+
+- `wardrobe_industrial_01` (`assets/models/furniture/wardrobe_industrial_01.glb`): Three-door steel locker wardrobe with vents and number plates.
 
 ## wardrobe_midcentury
 
@@ -1551,6 +1767,19 @@ Contents:
 - `floor_lamp_05` (`assets/models/decor/floor_lamp_05.glb`): Glowing opal globe on a slim brass stem with a travertine base.
 - `floor_lamp_06` (`assets/models/decor/floor_lamp_06.glb`): Flared blush column under a big pink dome that glows from below.
 
+## floor_lamp_industrial
+
+- Category `decor`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/floor_lamp_industrial.blend`.
+- Contact sheet: [floor_lamp_industrial.jpg](asset_previews/floor_lamp_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `floor_lamp_industrial_01` | Studio tripod lamp | 0.72 × 0.70 × 1.80 | 464 | cylinder | generated | ok | ok |
+
+- `floor_lamp_industrial_01` (`assets/models/decor/floor_lamp_industrial_01.glb`): Black tripod lamp with a steel spotlight drum.
+
 ## floor_lamp_midcentury
 
 - Category `decor`, priority P3, room: living.
@@ -1680,6 +1909,20 @@ Contents:
 - `party_decor_01` (`assets/models/decor/party_decor_01.glb`): Colourful pennant garland strung between two white posts on stone feet.
 - `party_decor_02` (`assets/models/decor/party_decor_02.glb`): Brass ice bucket with a bottle on a tray beside two filled coupe glasses.
 
+## pendant_lamp_industrial
+
+- Category `decor`, priority P3, room: ceiling.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/pendant_lamp_industrial.blend`.
+- Contact sheet: [pendant_lamp_industrial.jpg](asset_previews/pendant_lamp_industrial.jpg)
+- Note: Ceiling lamp: the top of the model touches the ceiling.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `pendant_lamp_industrial_01` | Factory dome pendant | 0.50 × 0.50 × 0.82 | 724 | none | generated | ok | ok |
+
+- `pendant_lamp_industrial_01` (`assets/models/decor/pendant_lamp_industrial_01.glb`): Black enamel factory dome with an Edison bulb.
+
 ## pendant_lamp_midcentury
 
 - Category `decor`, priority P3, room: ceiling.
@@ -1798,6 +2041,19 @@ Contents:
 - `rug_05` (`assets/models/decor/rug_05.glb`): Cream oval with a rose scalloped edge and a sage medallion.
 - `rug_06` (`assets/models/decor/rug_06.glb`): Sage and cream checks with a narrow cream border.
 
+## rug_industrial
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/rug_industrial.blend`.
+- Contact sheet: [rug_industrial.jpg](asset_previews/rug_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `rug_industrial_01` | Faded vintage rug | 2.50 × 1.70 × 0.02 | 1196 | none | generated | ok | ok |
+
+- `rug_industrial_01` (`assets/models/decor/rug_industrial_01.glb`): Faded grey rug with rust and charcoal bands and diamonds.
+
 ## rug_midcentury
 
 - Category `decor`, priority P3, room: living, bedroom.
@@ -1859,6 +2115,19 @@ Contents:
 - `table_lamp_04` (`assets/models/decor/table_lamp_04.glb`): Cream house with a pink roof and glowing windows.
 - `table_lamp_05` (`assets/models/decor/table_lamp_05.glb`): Turned brass candlestick base with a pleated cream shade.
 - `table_lamp_06` (`assets/models/decor/table_lamp_06.glb`): Glowing cratered moon on a little walnut stand: a night light for the children's rooms.
+
+## table_lamp_industrial
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/table_lamp_industrial.blend`.
+- Contact sheet: [table_lamp_industrial.jpg](asset_previews/table_lamp_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `table_lamp_industrial_01` | Pipe Edison lamp | 0.27 × 0.14 × 0.40 | 548 | cylinder | generated | ok | ok |
+
+- `table_lamp_industrial_01` (`assets/models/decor/table_lamp_industrial_01.glb`): Black pipe lamp with a caged Edison bulb on a wood block.
 
 ## table_lamp_midcentury
 
@@ -1970,6 +2239,20 @@ Contents:
 - `vase_03` (`assets/models/decor/vase_03.glb`): Round ribbed vase in warm ochre.
 - `vase_04` (`assets/models/decor/vase_04.glb`): Terracotta amphora with ribbing and two loop handles.
 - `vase_05` (`assets/models/decor/vase_05.glb`): Footed fluted teal bowl piled with lemons and one leaf.
+
+## wall_art_industrial
+
+- Category `decor`, priority P3, room: any wall.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/wall_art_industrial.blend`.
+- Contact sheet: [wall_art_industrial.jpg](asset_previews/wall_art_industrial.jpg)
+- Note: Hangs on a wall; origin at the bottom centre, back at +Y.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wall_art_industrial_01` | House blueprint | 0.90 × 0.03 × 0.70 | 228 | none | generated | ok | ok |
+
+- `wall_art_industrial_01` (`assets/models/decor/wall_art_industrial_01.glb`): House blueprint print in a black metal frame.
 
 ## wall_art_midcentury
 
@@ -2130,6 +2413,19 @@ Contents:
 - `plant_06` (`assets/models/plants/plant_06.glb`): Tall stems of big paddle leaves and one orange flower in a terracotta pot.
 - `plant_07` (`assets/models/plants/plant_07.glb`): Single trunk with broad dark leaves in a white belly pot.
 - `plant_08` (`assets/models/plants/plant_08.glb`): Branched column cactus, a barrel cactus and a small one in a concrete trough, two with flowers.
+
+## plant_industrial
+
+- Category `plants`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/plants/plant_industrial.blend`.
+- Contact sheet: [plant_industrial.jpg](asset_previews/plant_industrial.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `plant_industrial_01` | Fig in concrete | 0.42 × 0.45 × 1.64 | 800 | cylinder | generated | ok | ok |
+
+- `plant_industrial_01` (`assets/models/plants/plant_industrial_01.glb`): Fig tree in a tall concrete cylinder.
 
 ## plant_midcentury
 

@@ -1109,6 +1109,48 @@
    }
   },
   {
+   "id": "floor_lamp_industrial_01",
+   "name": "Studio tripod lamp",
+   "family": "floor_lamp_industrial",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "industrial",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black tripod lamp with a steel spotlight drum.",
+   "blend": "assets/blender/decor/floor_lamp_industrial.blend",
+   "glb": "assets/models/decor/floor_lamp_industrial_01.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_industrial_01.glb",
+   "size_m": [
+    0.718,
+    0.703,
+    1.798
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 464,
+   "materials": [
+    "metal_black",
+    "steel_raw",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_lamp_midcentury_01",
    "name": "Three-cone floor lamp",
    "family": "floor_lamp_midcentury",
@@ -1727,6 +1769,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/party_decor.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_industrial_01",
+   "name": "Factory dome pendant",
+   "family": "pendant_lamp_industrial",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "industrial",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black enamel factory dome with an Edison bulb.",
+   "blend": "assets/blender/decor/pendant_lamp_industrial.blend",
+   "glb": "assets/models/decor/pendant_lamp_industrial_01.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_industrial_01.glb",
+   "size_m": [
+    0.5,
+    0.5,
+    0.825
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 724,
+   "materials": [
+    "metal_black",
+    "white_paint",
+    "brass",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -2468,6 +2553,49 @@
    }
   },
   {
+   "id": "rug_industrial_01",
+   "name": "Faded vintage rug",
+   "family": "rug_industrial",
+   "group": "living",
+   "type": "rug",
+   "style": "industrial",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Faded grey rug with rust and charcoal bands and diamonds.",
+   "blend": "assets/blender/decor/rug_industrial.blend",
+   "glb": "assets/models/decor/rug_industrial_01.glb",
+   "res_path": "res://assets/models/decor/rug_industrial_01.glb",
+   "size_m": [
+    2.5,
+    1.7,
+    0.018
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1196,
+   "materials": [
+    "warm_grey",
+    "rust",
+    "charcoal",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "rug_midcentury_01",
    "name": "Circles rug",
    "family": "rug_midcentury",
@@ -2825,6 +2953,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/table_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_industrial_01",
+   "name": "Pipe Edison lamp",
+   "family": "table_lamp_industrial",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "industrial",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black pipe lamp with a caged Edison bulb on a wood block.",
+   "blend": "assets/blender/decor/table_lamp_industrial.blend",
+   "glb": "assets/models/decor/table_lamp_industrial_01.glb",
+   "res_path": "res://assets/models/decor/table_lamp_industrial_01.glb",
+   "size_m": [
+    0.273,
+    0.14,
+    0.4
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 548,
+   "materials": [
+    "reclaimed",
+    "metal_black",
+    "brass",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -3521,6 +3692,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_industrial_01",
+   "name": "House blueprint",
+   "family": "wall_art_industrial",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "industrial",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "House blueprint print in a black metal frame.",
+   "blend": "assets/blender/decor/wall_art_industrial.blend",
+   "glb": "assets/models/decor/wall_art_industrial_01.glb",
+   "res_path": "res://assets/models/decor/wall_art_industrial_01.glb",
+   "size_m": [
+    0.9,
+    0.029,
+    0.7
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 228,
+   "materials": [
+    "metal_black",
+    "navy",
+    "white_paint"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -4285,6 +4498,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/armchair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_industrial_01",
+   "name": "Leather sling chair",
+   "family": "armchair_industrial",
+   "group": "living",
+   "type": "armchair",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black steel tube chair with a cognac leather sling seat and back.",
+   "blend": "assets/blender/furniture/armchair_industrial.blend",
+   "glb": "assets/models/furniture/armchair_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/armchair_industrial_01.glb",
+   "size_m": [
+    0.712,
+    0.832,
+    0.868
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 636,
+   "materials": [
+    "metal_black",
+    "cognac",
+    "brass",
+    "warm_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -5143,6 +5399,51 @@
    }
   },
   {
+   "id": "bed_double_industrial_01",
+   "name": "Pipe bed",
+   "family": "bed_double_industrial",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black steel pipe bed with a plank headboard and grey linen.",
+   "blend": "assets/blender/furniture/bed_double_industrial.blend",
+   "glb": "assets/models/furniture/bed_double_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/bed_double_industrial_01.glb",
+   "size_m": [
+    1.732,
+    2.147,
+    1.177
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2108,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "cream",
+    "warm_grey",
+    "charcoal",
+    "rust"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bed_double_midcentury_01",
    "name": "Walnut platform bed",
    "family": "bed_double_midcentury",
@@ -5674,6 +5975,57 @@
    }
   },
   {
+   "id": "bookshelf_industrial_01",
+   "name": "Pipe shelving",
+   "family": "bookshelf_industrial",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black pipe shelving with reclaimed plank shelves, books and a bulb.",
+   "blend": "assets/blender/furniture/bookshelf_industrial.blend",
+   "glb": "assets/models/furniture/bookshelf_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_industrial_01.glb",
+   "size_m": [
+    1.1,
+    0.316,
+    1.995
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2080,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "charcoal",
+    "cognac",
+    "warm_grey",
+    "cream",
+    "rust",
+    "steel_raw",
+    "concrete",
+    "leaf",
+    "brass",
+    "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bookshelf_midcentury_01",
    "name": "Walnut wall unit",
    "family": "bookshelf_midcentury",
@@ -6162,6 +6514,52 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/coffee_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_industrial_01",
+   "name": "Factory cart table",
+   "family": "coffee_table_industrial",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Reclaimed plank coffee table on a steel frame with cast-iron wheels.",
+   "blend": "assets/blender/furniture/coffee_table_industrial.blend",
+   "glb": "assets/models/furniture/coffee_table_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_industrial_01.glb",
+   "size_m": [
+    1.2,
+    0.7,
+    0.375
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1338,
+   "materials": [
+    "metal_black",
+    "steel_raw",
+    "reclaimed",
+    "charcoal",
+    "cognac",
+    "warm_grey",
+    "concrete"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -6780,6 +7178,48 @@
    }
   },
   {
+   "id": "desk_chair_industrial_01",
+   "name": "Drafting stool",
+   "family": "desk_chair_industrial",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Wooden drafting stool on a steel crank column with a foot ring.",
+   "blend": "assets/blender/furniture/desk_chair_industrial.blend",
+   "glb": "assets/models/furniture/desk_chair_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_industrial_01.glb",
+   "size_m": [
+    0.42,
+    0.42,
+    0.888
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 744,
+   "materials": [
+    "metal_black",
+    "steel_raw",
+    "reclaimed"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_chair_midcentury_01",
    "name": "Shell swivel chair",
    "family": "desk_chair_midcentury",
@@ -6901,6 +7341,53 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/desk_chair_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_industrial_01",
+   "name": "Pipe desk",
+   "family": "desk_industrial",
+   "group": "study",
+   "type": "desk",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Reclaimed plank desk on pipe legs with a shelf, laptop and bulb lamp.",
+   "blend": "assets/blender/furniture/desk_industrial.blend",
+   "glb": "assets/models/furniture/desk_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/desk_industrial_01.glb",
+   "size_m": [
+    1.4,
+    0.646,
+    1.075
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1644,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "steel_raw",
+    "charcoal",
+    "cognac",
+    "cream",
+    "brass",
+    "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -7274,6 +7761,47 @@
    }
   },
   {
+   "id": "dining_chair_industrial_01",
+   "name": "Metal caf\u00e9 chair",
+   "family": "dining_chair_industrial",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Raw steel caf\u00e9 chair with a curved back and cross braces.",
+   "blend": "assets/blender/furniture/dining_chair_industrial.blend",
+   "glb": "assets/models/furniture/dining_chair_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_industrial_01.glb",
+   "size_m": [
+    0.461,
+    0.502,
+    0.827
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 544,
+   "materials": [
+    "steel_raw",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_chair_midcentury_01",
    "name": "Shell dining chair",
    "family": "dining_chair_midcentury",
@@ -7597,6 +8125,47 @@
    }
   },
   {
+   "id": "dining_table_industrial_01",
+   "name": "Plank trestle table",
+   "family": "dining_table_industrial",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Thick reclaimed plank table on black steel U-legs.",
+   "blend": "assets/blender/furniture/dining_table_industrial.blend",
+   "glb": "assets/models/furniture/dining_table_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/dining_table_industrial_01.glb",
+   "size_m": [
+    2.0,
+    0.946,
+    0.76
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 608,
+   "materials": [
+    "metal_black",
+    "reclaimed"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_table_midcentury_01",
    "name": "Walnut racetrack table",
    "family": "dining_table_midcentury",
@@ -7878,6 +8447,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/dresser.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_industrial_01",
+   "name": "Apothecary chest",
+   "family": "dresser_industrial",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Reclaimed apothecary chest with twenty small drawers and labels.",
+   "blend": "assets/blender/furniture/dresser_industrial.blend",
+   "glb": "assets/models/furniture/dresser_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/dresser_industrial_01.glb",
+   "size_m": [
+    1.2,
+    0.48,
+    1.0
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2796,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "steel_raw",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -8292,6 +8904,52 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/nightstand.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_industrial_01",
+   "name": "Tool cabinet nightstand",
+   "family": "nightstand_industrial",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rust-red steel tool cabinet on castors with a pipe lamp.",
+   "blend": "assets/blender/furniture/nightstand_industrial.blend",
+   "glb": "assets/models/furniture/nightstand_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/nightstand_industrial_01.glb",
+   "size_m": [
+    0.46,
+    0.39,
+    0.77
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1288,
+   "materials": [
+    "rubber",
+    "rust",
+    "steel_raw",
+    "cream",
+    "metal_black",
+    "brass",
+    "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -8874,6 +9532,49 @@
    }
   },
   {
+   "id": "side_table_industrial_01",
+   "name": "Oil drum side table",
+   "family": "side_table_industrial",
+   "group": "living",
+   "type": "side_table",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rust-red steel drum with a reclaimed wood lid.",
+   "blend": "assets/blender/furniture/side_table_industrial.blend",
+   "glb": "assets/models/furniture/side_table_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/side_table_industrial_01.glb",
+   "size_m": [
+    0.48,
+    0.48,
+    0.66
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 932,
+   "materials": [
+    "rust",
+    "steel_raw",
+    "reclaimed",
+    "glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "side_table_midcentury_01",
    "name": "Hairpin side table",
    "family": "side_table_midcentury",
@@ -9112,6 +9813,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sideboard.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_industrial_01",
+   "name": "Barn-door sideboard",
+   "family": "sideboard_industrial",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Reclaimed wood sideboard with sliding barn doors on a black rail.",
+   "blend": "assets/blender/furniture/sideboard_industrial.blend",
+   "glb": "assets/models/furniture/sideboard_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/sideboard_industrial_01.glb",
+   "size_m": [
+    1.7,
+    0.537,
+    1.05
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 804,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "concrete"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -9493,6 +10236,49 @@
     "seat_height": 0.44
    },
    "preview": "docs/asset_previews/sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_industrial_01",
+   "name": "Industrial leather sofa",
+   "family": "sofa_industrial",
+   "group": "living",
+   "type": "sofa",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Cognac leather sofa with a channel back on a black steel frame.",
+   "blend": "assets/blender/furniture/sofa_industrial.blend",
+   "glb": "assets/models/furniture/sofa_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/sofa_industrial_01.glb",
+   "size_m": [
+    2.1,
+    0.93,
+    0.896
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3496,
+   "materials": [
+    "metal_black",
+    "cognac",
+    "warm_grey",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -9917,6 +10703,51 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/tv_unit.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_industrial_01",
+   "name": "Steel and wood TV console",
+   "family": "tv_unit_industrial",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Reclaimed wood console with wire-mesh doors on a black steel frame.",
+   "blend": "assets/blender/furniture/tv_unit_industrial.blend",
+   "glb": "assets/models/furniture/tv_unit_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_industrial_01.glb",
+   "size_m": [
+    1.8,
+    0.465,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1168,
+   "materials": [
+    "metal_black",
+    "reclaimed",
+    "charcoal",
+    "cognac",
+    "warm_grey",
+    "concrete"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -10395,6 +11226,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/wardrobe.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_industrial_01",
+   "name": "Locker wardrobe",
+   "family": "wardrobe_industrial",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "industrial",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Three-door steel locker wardrobe with vents and number plates.",
+   "blend": "assets/blender/furniture/wardrobe_industrial.blend",
+   "glb": "assets/models/furniture/wardrobe_industrial_01.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_industrial_01.glb",
+   "size_m": [
+    1.1,
+    0.53,
+    1.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1164,
+   "materials": [
+    "metal_black",
+    "steel_raw",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -13206,6 +14079,50 @@
    }
   },
   {
+   "id": "plant_industrial_01",
+   "name": "Fig in concrete",
+   "family": "plant_industrial",
+   "group": "plants",
+   "type": "plant",
+   "style": "industrial",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Fig tree in a tall concrete cylinder.",
+   "blend": "assets/blender/plants/plant_industrial.blend",
+   "glb": "assets/models/plants/plant_industrial_01.glb",
+   "res_path": "res://assets/models/plants/plant_industrial_01.glb",
+   "size_m": [
+    0.418,
+    0.451,
+    1.637
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 800,
+   "materials": [
+    "concrete",
+    "soil",
+    "stem",
+    "leaf",
+    "leaf_dark"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_industrial.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "plant_midcentury_01",
    "name": "Monstera on a stand",
    "family": "plant_midcentury",
@@ -13718,7 +14635,7 @@
    }
   }
  ],
- "generated": "2026-12-05 09:26",
+ "generated": "2026-12-05 09:30",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

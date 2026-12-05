@@ -81,3 +81,4 @@ These are **materials**, not models. Each finish gets an id, a name, a style tag
 | 2026-12-05 | Style 1, minimalist: all 21 types built (`families/style_minimalist.py`), checked in the showroom. Library 289. |
 | 2026-12-05 | Style 2, Scandinavian: 21 types (`families/style_scandinavian.py`, shared helpers in `families/style_common.py`). Library 310. |
 | 2026-12-05 | Style 3, mid-century modern: 21 types (`families/style_midcentury.py`). Library 331. |
+| 2026-12-05 | Style 4, industrial: 21 types (`families/style_industrial.py`); cognac and reclaimed darkened after the in-game check. Library 352. |
