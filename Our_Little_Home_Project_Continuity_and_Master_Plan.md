@@ -2302,3 +2302,15 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - Choices are not synced to the partner's device.
   - Things placed by other systems on furniture (cameras, letters) keep their height.
   - Library lamps do not light the room.
+
+### 5 December 2026 --- Furnish follow-ups: lamp shades, decor check
+
+- Lamp shades can now change in the material panel and keep glowing.
+  - `lampshade` is a new slot-only category `shade` in `content/materials.json` (made by `tools/make_materials.py`). It accepts fabric, paint and fibre.
+  - `MaterialLibrary.get_glow_material` builds a shared glowing copy as bright as the imported shade. The shared fabric itself never glows.
+  - `material_customization_test` checks this. A dark test render showed navy, sage and terracotta shades glowing.
+- The four decor families never looked at in Godot (table clocks, desk pieces, storage jars, bookends) were checked in the showroom. No problems were found.
+- Not done on purpose: aiming at furniture and pressing E to open Furnish. A target box around each piece could block the cameras, letters and memory objects on it. Furnish opens from the pause menu instead.
+- Pushed to GitHub: the material system, extra decoration, Furnish and the `backup-2026-12-05-pre-furnish` tag.
+- Furnish "Whole room": pressing Try again with the same style now moves every place to its next variant of that style. This is covered by `furniture_places_test`.
+- An occasional exit code 139 in `release_settings_test` (and once in `material_customization_test`) was traced. The test quits while `SessionManager._in_background` still runs its sign-in restore thread. Godot warns "A Thread object is being destroyed without its completion having been realized". The code is from before Furnish and was left unchanged; it only affects quitting mid-restore.

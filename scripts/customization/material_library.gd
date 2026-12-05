@@ -14,9 +14,12 @@ const AUTO: String = "auto"
 
 static var _loaded: bool = false
 static var load_error: String = ""
+const GLOW_SLOT: String = "shade"
 static var _categories: Dictionary = {}
 static var _category_order: Array[String] = []
 static var _compatibility: Dictionary = {}
+## Slot categories that are not library categories ("shade": glowing lamp shades).
+static var _slot_only: Dictionary = {}
 static var _source_rules: Dictionary = {}
 static var _soft_words: Array[String] = []
 static var _by_id: Dictionary = {}
@@ -49,6 +52,7 @@ static func ensure_loaded() -> bool:
 		_category_order.append(str(key))
 		_by_category[str(key)] = [] as Array[Dictionary]
 	_compatibility = data.get("slot_compatibility", {}) if data.get("slot_compatibility") is Dictionary else {}
+	_slot_only = data.get("slot_only_categories", {}) if data.get("slot_only_categories") is Dictionary else {}
 	_source_rules = data.get("source_materials", {}) if data.get("source_materials") is Dictionary else {}
 	for word: Variant in data.get("soft_words", []):
 		_soft_words.append(str(word))
@@ -95,7 +99,7 @@ static func category_ids() -> Array[String]:
 
 static func category_name(category: String) -> String:
 	ensure_loaded()
-	return str(_categories.get(category, category.capitalize()))
+	return str(_categories.get(category, _slot_only.get(category, category.capitalize())))
 
 
 static func has_material(material_id: String) -> bool:
@@ -147,7 +151,7 @@ static func slot_category_for(source_name: String, asset_hint: String = "", sour
 			return ""
 		if str(rule) == AUTO:
 			return "fabric" if is_soft_asset(asset_hint) else "painted"
-		return str(rule) if _categories.has(str(rule)) else ""
+		return str(rule) if _categories.has(str(rule)) or _slot_only.has(str(rule)) else ""
 	# A material the rules do not know (a future model): guess from how it looks.
 	if source is BaseMaterial3D:
 		var base: BaseMaterial3D = source
@@ -174,6 +178,29 @@ static func is_soft_asset(asset_hint: String) -> bool:
 static func swatch_color(material_id: String) -> Color:
 	var entry: Dictionary = get_entry(material_id)
 	return _colour(entry["color"]) if not entry.is_empty() else Color(0.5, 0.5, 0.5)
+
+
+## True for slots whose surface glows (lamp shades): they show a glowing copy.
+static func is_glowing_slot(slot_category: String) -> bool:
+	return slot_category == GLOW_SLOT
+
+
+## A glowing copy of a library material for lamp shades, shared per id and
+## brightness. energy follows the shade's own imported glow.
+static func get_glow_material(material_id: String, energy: float = 0.4) -> Material:
+	var key: String = "%s@glow%.2f" % [material_id, energy]
+	if _materials.has(key):
+		return _materials[key]
+	var base: StandardMaterial3D = get_material(material_id) as StandardMaterial3D
+	if base == null:
+		return null
+	var glow: StandardMaterial3D = base.duplicate() as StandardMaterial3D
+	glow.resource_name = key
+	glow.emission_enabled = true
+	glow.emission = Color(base.albedo_color.r, base.albedo_color.g, base.albedo_color.b)
+	glow.emission_energy_multiplier = energy
+	_materials[key] = glow
+	return glow
 
 
 ## Shared material for an id, or null for an unknown id.

@@ -57,7 +57,10 @@ UIManager                         open/close/is_open, Esc closes it, blocks move
 - **Slot rules** (`source_materials`) cover all 106 palette names. Each name is one of three things:
   - A category, for example `oak` → wood.
   - `auto`: colour names used both for upholstery and for paint, such as `cream` or `sage`. These become **fabric** on soft furniture (sofa, armchair, bed, rug, chair, …) and **painted** everywhere else.
-  - Locked (`null`): light bulbs, shades and screens (they glow), plants, books, mirrors and camera parts.
+  - Locked (`null`): light bulbs and screens (they glow), plants, books, mirrors and camera parts.
+  - `shade` (lamp shades, added on 5 December 2026): a slot-only category.
+    - It accepts fabric, paint and fibre.
+    - The shade shows a glowing copy of the chosen material (`MaterialLibrary.get_glow_material`). The copy is as bright as the imported shade, so the lamp keeps glowing in its new colour.
 - A material name the rules do not know (a future model) is guessed from how it looks:
   - glowing → locked
   - see-through → glass
@@ -184,7 +187,7 @@ The test fails when the material-applying line is broken on purpose (checked onc
 
 - **Only pieces chosen in Furnish are customisable in the villa.** Since 5 December 2026, Furnish (`docs/FURNITURE_SYSTEM.md`) places library models at the villa's furniture places as `CustomizableObject`s with the id `<place>:<asset>`. Its "Change materials" button opens this panel. The original KayKit pieces stay as they are.
 - **The KayKit pieces in the villa cannot be customised per part** (one texture atlas). They could get a single "whole piece" slot, but that would flatten their detail, so it was not done.
-- **Glowing parts are locked.** Changing a lamp shade's fabric would lose its glow. Supporting it needs a material that keeps the emission.
+- **Bulbs, screens and fire stay locked.** Lamp shades can change since 5 December 2026 and keep glowing.
 - **Colours look brighter in direct sun** on the terrace than in the warm indoor light. Judge colours indoors.
 - **Hard-to-reach surfaces.** The aim box covers the whole piece, and the eye is about 2.4 m above the terrace floor. Low or far pieces need the player to look well down. The automatic aim check stood 1.6 m from the sofa and looked 50° down.
 - **No sync yet.** Object choices stay on this device, like Decorate. They are not synced to the partner's device.
@@ -193,6 +196,6 @@ The test fails when the material-applying line is broken on purpose (checked onc
 
 1. Done on 5 December 2026: Furnish places library pieces in the villa (`docs/FURNITURE_SYSTEM.md`).
 2. Optional: a "whole piece" tint slot for KayKit models, or retire them.
-3. A material for glowing parts that keeps the emission, so lamp shades can change.
+3. Done: lamp shades change and keep glowing (`shade` slots).
 4. Sync `object_materials.json` and `decor.json` with Supabase per record, using `updated_at`.
 5. Patterned materials (stripes, check, terrazzo) through the existing `finish_pattern.gdshader`, in object space.

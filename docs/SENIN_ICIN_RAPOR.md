@@ -14,6 +14,20 @@ En yeni iş en üstte. Her başlıkta neyin bittiği, neyin denendiği ve neyin 
 
 ---
 
+## 5 Aralık, akşam: Furnish sonrası ekstralar (Faz 2) — bitti
+
+- **Abajurlar değişebiliyor.**
+  - Malzeme panelinde lamba abajuruna kumaş, boya ya da hasır seçilebiliyor ve abajur ışık vermeye devam ediyor.
+  - Testle ve karanlık bir deneme sahnesinde gözle kontrol ettim: lacivert, adaçayı ve kiremit renkli abajurlar ışık veriyor.
+- **"Whole room" varyantları:** Aynı stilde "Try"a tekrar basınca odadaki her yer o stilin 2. sonra 3. varyantına geçiyor.
+- **Dört dekor ailesi kontrol edildi:** saatler, masa objeleri, kavanozlar ve kitap destekleri Godot'da sorunsuz görünüyor.
+- **GitHub:** bekleyen commitler ve yedek etiketi gönderildi. itch.io'ya bir şey yüklenmedi.
+- **Bilerek yapmadığım:** Eşyaya bakıp E'ye basınca Furnish'in açılması. Eşyanın etrafına konacak hedef kutusu, üstündeki kamera, mektup ve anı nesnelerine erişimi engelleyebilirdi. Furnish duraklatma menüsünden açılıyor.
+- **Test çökmesinin sebebi:**
+  - Bazı testler "geçti" yazdıktan sonra ara sıra çöküyordu. Sebebi: test kapanırken oyunun açılışta başlattığı oturum hatırlama iş parçacığı hâlâ çalışıyor.
+  - Bu eski bir kod ve bugünkü işle ilgisi yok gibi görünüyor. Giriş sistemine dokunduğu için değiştirmedim.
+  - Sadece kapanış anını etkiliyor. Gerçek oyunda bir soruna yol açıp açmadığından emin değilim.
+
 ## 5 Aralık, öğleden sonra: Eşya seçme sistemi (Furnish) — bitti
 
 İsteğin: evdeki her yer için (koltuk, şezlong vb.) kütüphanedeki modellerden istediğimizi seçebilmek. Dükkan binası fikrin `docs/YOL_HARITASI.md` içinde "Sonraki fikirler" listesinde; kısa değerlendirmemi de oraya yazdım.
@@ -44,7 +58,7 @@ En yeni iş en üstte. Her başlıkta neyin bittiği, neyin denendiği ve neyin 
 - **Bulup düzelttiğim sorun:** Rafları olan yüksek masalarda masa lambası ve laptop havada kalıyordu. Artık gizleniyorlar; perdeler yerinde kalıyor.
 
 **Emin olmadığım ve eksik olanlar**
-- İki test bazen "geçti" yazdıktan sonra kapanırken çöküyor (çıkış kodu 139). Tekrar çalıştırınca temiz kapandı. Bu değişiklikten önce de olup olmadığından emin değilim.
+- İki test bazen "geçti" yazdıktan sonra kapanırken çöküyor (çıkış kodu 139). Sebebini sonradan buldum; yukarıdaki "Faz 2" bölümünde.
 - Kameralar ve mektuplar gibi başka sistemlerin eşya üstüne koyduğu şeyler eski yükseklikte kalıyor. Kontrol ettiğim odalarda sorun görmedim.
 - Kütüphanedeki lambalar odayı aydınlatmıyor. Işık, eski lambanın yerinden gelmeye devam ediyor.
 - Seçimler partnerin cihazına henüz gitmiyor.

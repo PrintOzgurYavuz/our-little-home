@@ -65,7 +65,15 @@
    "decorative",
    "painted",
    "metal"
+  ],
+  "shade": [
+   "fabric",
+   "painted",
+   "natural"
   ]
+ },
+ "slot_only_categories": {
+  "shade": "Lamp shade"
  },
  "soft_words": [
   "sofa",
@@ -177,7 +185,7 @@
   "faded_rose": "auto",
   "avocado": "auto",
   "lamp_glow": null,
-  "lampshade": null,
+  "lampshade": "shade",
   "fire_glow": null,
   "screen": null,
   "screen_on": null,

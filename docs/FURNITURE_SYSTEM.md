@@ -76,7 +76,10 @@ villa_furniture.gd                tags each piece: facing, footprint, nearest wa
   - Pick a room and a place. The place menu shows each place with the piece it has now.
   - "All styles" or one style filters the models.
   - Click a model (first tile: "Original") and it appears in the house at once.
-- **Whole room:** pick a style and press **Try**. Every place of the room gets its first model of that style; places with no model of that style keep theirs. "Original pieces" puts the originals back.
+- **Whole room:** pick a style and press **Try**.
+  - Every place of the room gets its first model of that style; places with no model of that style keep theirs.
+  - Pressing **Try** again with the same style moves every place to its next model of the style (variant 2, then 3, then back to 1).
+  - "Original pieces" puts the originals back.
 - **Buttons:**
   - **Keep this look** saves every previewed place.
   - **Undo** goes back to the kept look.
@@ -107,7 +110,7 @@ villa_furniture.gd                tags each piece: facing, footprint, nearest wa
 ## Known limitations
 
 - **Things placed by other systems stay where they were.** Photo cameras, letters and memory objects that sit on a piece keep their height. Most library pieces are within a few centimetres of the originals, but a much taller or lower piece could leave such an object floating or sunk. None was seen in the checked rooms.
-- **The whole-room style takes the first model of a style for each place.** Variants 2 and 3 are chosen by hand.
+- **The whole-room style moves all places of the room through the variants together.** To mix variants, choose places one by one.
 - **Some places have few models.** A place offers only what fits:
   - the balcony table offers one garden table;
   - the toilets, bathtub and washstand offer two to four models each.

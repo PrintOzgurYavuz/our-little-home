@@ -30,7 +30,8 @@ var _materials_button: Button
 var _close_button: Button
 var _icons: Dictionary = {}
 var _opened_from_pause: bool = false
-var _reopen_after_materials: bool = false
+## Pressing Try again with the same style in the same room shows its next variant.
+var _room_style_round: Dictionary = {}
 
 
 func _ready() -> void:
@@ -131,16 +132,24 @@ func preview_model(asset_id: String) -> String:
 	return ""
 
 
-## Tries one style on every place of the room: each place gets its first
-## model of that style (places with none keep what they show).
+## Tries one style on every place of the room. The first try gives each place
+## its first model of that style; trying the same style again moves every place
+## on to its next model of the style (variant 2, 3, then back to 1). Places with
+## no model of the style keep what they show.
 func preview_room_style(style: String) -> int:
+	var key: String = "%s/%s" % [room_id, style]
+	var round_index: int = int(_room_style_round.get(key, -1)) + 1
+	_room_style_round[key] = round_index
 	var changed: int = 0
 	for id: String in _places.places_in_room(room_id):
+		var of_style: Array[String] = []
 		for asset_id: String in _places.candidates(id):
 			if FurniturePlaces.style_of(asset_id) == style:
-				if _places.preview(id, asset_id) == "":
-					changed += 1
-				break
+				of_style.append(asset_id)
+		if of_style.is_empty():
+			continue
+		if _places.preview(id, of_style[round_index % of_style.size()]) == "":
+			changed += 1
 	_refresh_place_labels()
 	_refresh_grid_selection()
 	_refresh_status()

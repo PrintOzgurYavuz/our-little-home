@@ -239,10 +239,17 @@ func shown_material(slot_id: String, index: int = 0) -> Material:
 
 
 func _show(slot_id: String, material_id: String) -> void:
+	var glowing: bool = MATERIAL_LIBRARY.is_glowing_slot(slot_category(slot_id))
 	var material: Material = null if material_id == ORIGINAL else MATERIAL_LIBRARY.get_material(material_id)
 	for target: Array in _slots[slot_id]["targets"]:
 		var mesh_instance: MeshInstance3D = target[0]
 		if not is_instance_valid(mesh_instance):
+			continue
+		if glowing and material_id != ORIGINAL:
+			# Lamp shades keep glowing as brightly as the imported shade did.
+			var source: BaseMaterial3D = mesh_instance.mesh.surface_get_material(int(target[1])) as BaseMaterial3D
+			var energy: float = source.emission_energy_multiplier if source != null and source.emission_enabled else 0.4
+			mesh_instance.set_surface_override_material(int(target[1]), MATERIAL_LIBRARY.get_glow_material(material_id, energy))
 			continue
 		# "Original" puts back whatever override the scene itself had (usually none).
 		mesh_instance.set_surface_override_material(int(target[1]), material if material != null else target[2])

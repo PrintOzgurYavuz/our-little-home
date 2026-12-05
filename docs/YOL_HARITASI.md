@@ -52,10 +52,10 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 
 ### Faz 2: İzin gerektirmeyen ekstralar (Faz 1 bitip zaman kalırsa)
 
-- [ ] Görsel olarak hiç bakılmamış 4 dekor ailesi (saat, masa objesi, kavanoz, kitap desteği) için showroom kontrolü.
-- [ ] Bekleyen commitleri GitHub'a gönderme (itch.io yok).
-- [ ] Furnish açıkken eşyaya bakıp E'ye basınca o yerin seçilmesi.
-- [ ] Işığı koruyan abajur malzemesi, böylece lamba abajurları da değişebilir.
+- [x] Görsel olarak hiç bakılmamış 4 dekor ailesi (saat, masa objesi, kavanoz, kitap desteği) için showroom kontrolü.
+- [x] Bekleyen commitleri GitHub'a gönderme (itch.io yok).
+- [ ] Furnish açıkken eşyaya bakıp E'ye basınca o yerin seçilmesi. Yapmamaya karar verdim: eşyanın etrafına konacak hedef kutusu, üstündeki kamera, mektup ve anı nesnelerinin önünü kesebilir. Duraklatma menüsünden açmak daha güvenli.
+- [x] Işığı koruyan abajur malzemesi, böylece lamba abajurları da değişebilir.
 
 ## Sonraki fikirler (şimdi yapılmayacak)
 
@@ -82,3 +82,8 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
   - Ayrıntı: `docs/FURNITURE_SYSTEM.md`.
   - Ekran görüntülerinde bir sorun bulup düzelttim: raflı yüksek masalarda masa lambası ve laptop havada kalıyordu. Artık böyle masalarda gizleniyorlar; perdeler yerinde kalıyor.
 - Sırada Faz 2 var.
+- **5 Aralık, akşam: Faz 2 bitti.**
+  - Saat, masa objesi, kavanoz ve kitap desteği ailelerine Godot'da baktım, sorun görmedim.
+  - Commitler GitHub'a gönderildi.
+  - Abajurlar artık malzeme panelinde değişebiliyor ve ışık vermeye devam ediyor. Bunu testle doğruladım; karanlık bir deneme sahnesinde de baktım: lacivert, adaçayı ve kiremit renkli abajurlar ışık veriyor.
+  - "Bakıp E'ye basma" özelliğini bilerek yapmadım, gerekçesi yukarıda.

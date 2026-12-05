@@ -45,7 +45,11 @@ COMPATIBILITY = {
     "concrete": ["concrete", "stone"],
     "natural": ["natural", "wood"],
     "decorative": ["decorative", "painted", "metal"],
+    # Slot-only category: glowing lamp shades take fabric, paint or fibre and
+    # keep glowing (the game builds a glowing copy of the chosen material).
+    "shade": ["fabric", "painted", "natural"],
 }
+SLOT_ONLY = {"shade": "Lamp shade"}
 
 # Relief borrowed from the CC0 textures already in assets/textures.
 RELIEF = {
@@ -234,7 +238,7 @@ SOURCE = {
     "teal": "auto", "burnt_orange": "auto", "chalk_white": "auto", "emerald": "auto",
     "plum": "auto", "burgundy": "auto", "faded_rose": "auto", "avocado": "auto",
     # Locked: lights and screens (emission), plants, books, mirrors, camera parts.
-    "lamp_glow": LOCKED, "lampshade": LOCKED, "fire_glow": LOCKED, "screen": LOCKED,
+    "lamp_glow": LOCKED, "lampshade": "shade", "fire_glow": LOCKED, "screen": LOCKED,
     "screen_on": LOCKED, "flash_white": LOCKED, "lens_glass": LOCKED, "mirror": LOCKED,
     "leaf": LOCKED, "leaf_light": LOCKED, "leaf_dark": LOCKED, "stem": LOCKED, "soil": LOCKED,
     "flower_pink": LOCKED, "flower_cream": LOCKED, "flower_orange": LOCKED,
@@ -253,11 +257,12 @@ def main(out):
     for m in materials:
         assert m["category"] in CATEGORIES
     for k, v in SOURCE.items():
-        assert v in (None, "auto") or v in CATEGORIES, k
+        assert v in (None, "auto") or v in CATEGORIES or v in SLOT_ONLY, k
     data = {
         "schema_version": 1,
         "categories": CATEGORIES,
         "slot_compatibility": COMPATIBILITY,
+        "slot_only_categories": SLOT_ONLY,
         "soft_words": SOFT_WORDS,
         "source_materials": SOURCE,
         "materials": materials,

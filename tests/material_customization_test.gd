@@ -77,6 +77,10 @@ func _check_slot_rules() -> void:
 	_check(CustomizableObject.slot_id_for("linen.001") == "linen", "Blender suffixes must be removed from slot ids.")
 
 
+func _fail_missing_shade() -> void:
+	_check(false, "table_lamp_01 should have a lampshade slot.")
+
+
 func _check_objects() -> void:
 	var sofa_a: CustomizableObject = CustomizableObject.from_asset("test:sofa_a", "sofa_01")
 	var sofa_b: CustomizableObject = CustomizableObject.from_asset("test:sofa_b", "sofa_01")
@@ -91,7 +95,19 @@ func _check_objects() -> void:
 	_check(sofa_a.slot_ids() == ["wood_mid", "linen", "pink_fabric", "ochre"], "The sofa must have its four material slots (has %s)." % str(sofa_a.slot_ids()))
 	_check(sofa_a.slot_category("wood_mid") == "wood" and sofa_a.slot_category("linen") == "fabric", "Sofa slots must have the right categories.")
 	_check(sofa_a.slot_category("ochre") == "fabric", "An 'auto' colour on a sofa must be fabric.")
-	_check(not lamp.has_slot("lamp_glow") and not lamp.has_slot("lampshade"), "Glowing lamp parts must not be slots.")
+	_check(not lamp.has_slot("lamp_glow"), "The glowing bulb must not be a slot.")
+	# Lamp shades can change and keep glowing.
+	if lamp.has_slot("lampshade"):
+		_check(lamp.slot_category("lampshade") == "shade", "A lamp shade is a shade slot.")
+		_check(lamp.can_use("lampshade", "fabric_velvet_navy") and not lamp.can_use("lampshade", "metal_brass"), "A shade takes fabric, not metal.")
+		_check(lamp.preview_material("lampshade", "fabric_velvet_navy") == "", "A shade can preview fabric.")
+		var shade: StandardMaterial3D = lamp.shown_material("lampshade") as StandardMaterial3D
+		var navy: StandardMaterial3D = MATERIAL_LIBRARY.get_material("fabric_velvet_navy") as StandardMaterial3D
+		_check(shade != null and shade.emission_enabled and shade.albedo_color == navy.albedo_color, "The new shade must keep glowing in its new colour.")
+		_check(not navy.emission_enabled, "The shared fabric itself must not start glowing.")
+		lamp.discard_preview()
+	else:
+		_fail_missing_shade()
 	_check(lamp.has_slot("brass") and lamp.slot_category("brass") == "metal", "The lamp's brass must be a metal slot.")
 	_check(sofa_a.get_node_or_null("CustomizeTarget") is CustomizeTarget, "The object must add an aimable target.")
 	var target: CustomizeTarget = sofa_a.get_node_or_null("CustomizeTarget") as CustomizeTarget
