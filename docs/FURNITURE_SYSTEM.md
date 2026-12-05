@@ -66,7 +66,7 @@ villa_furniture.gd                tags each piece: facing, footprint, nearest wa
   - the model must exist in the catalogue
   - whether the model suits the place is checked by `FurniturePlaces`
 - **Unknown or unsuitable models** already in the file are kept but not shown, so an older game does not lose a newer game's choices.
-- **Future sync:** each place has its own `updated_at`, so a later Supabase sync can merge per place.
+- **Sync:** each place is synced on its own (`home_choices`), so two people changing different places never clash.
 - **No other store changes.** Memories, letters, photos, settings, decor and object materials are untouched.
 
 ## The panel
@@ -115,4 +115,4 @@ villa_furniture.gd                tags each piece: facing, footprint, nearest wa
   - the balcony table offers one garden table;
   - the toilets, bathtub and washstand offer two to four models each.
 - **Library lamps do not light the room.** The room light stays where the original lamp's light was.
-- **Choices stay on this device**, like Decorate and the object materials. They are not synced to the partner's device yet.
+- **Shared homes:** choices, Decorate and object materials sync with the partner's computer through Supabase (`home_choices`; see `docs/sync_design.md`). Furnish choices in a home kept only on this computer stay here.

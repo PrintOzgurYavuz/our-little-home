@@ -272,3 +272,23 @@ phase 6 hardening beyond secure token storage may slip after it.
     of waiting changes and a "Sync now" button in a shared home.
 -   **Not done yet:** conflict screen, leaving or removing members,
     server cleanup of unused photos, a test on a real Mac.
+
+## Choices: Furnish, Decorate and object materials (5 December 2026)
+
+-   **Server:** `supabase/migrations/20261207000000_home_choices.sql` adds the table `home_choices`. It only adds; no existing table or function changes.
+    -   One row per choice: `(home_id, store, key) → value jsonb`.
+        -   `store` is `furniture`, `finishes` or `materials`.
+        -   `key` is a place, room or object id.
+        -   `value` is null for "back to the original".
+    -   Rows are never deleted, so going back to the original also reaches the partner.
+    -   Revisions come from the same `home_change_seq`.
+    -   Members can read the rows. Writes go only through `put_home_choices(p_home_id, p_changes)`, which takes up to 300 changes and checks the store, key, type and a 4 KB limit.
+    -   Reads go through `get_home_choices(p_home_id, p_since, p_limit)`, which is paged.
+-   **Client:** `SyncManager._pull_choices` and `_push_choices` run after the memories and letters pull and push. `sync_state.json` keeps `choices` (`"store/key" → {rev, hash}`) and `choice_revision`.
+    -   **Per key:** if this computer has no unsent change, the server's value is taken. Otherwise this computer's value is kept and sent: last to sync wins, as for memories.
+    -   **Signals:** `SaveManager.apply_remote_choices(store, changes)` writes each store once and sends the usual signals. The house refurnishes and repaints at once.
+    -   **Unknown ids:** model, finish or material ids this game does not know are kept, as in local saves.
+    -   **Waiting count:** the pause menu's "waiting" count includes unsent choices.
+    -   **Older server:** if the server does not have the two functions yet (404 / PGRST202), choice sync switches itself off for the session. Memories and letters keep syncing.
+-   **Tests:** `tests/choice_sync_test.tscn` runs against a fake server in the test. It covers sending, receiving, a clash, back-to-original, a malformed row, paging, a server without the functions, and a network error.
+-   `supabase/apply_in_sql_editor.sql` is the first-setup script and still holds only the first two migrations. Apply the later migrations in order after it.

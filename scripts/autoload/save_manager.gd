@@ -2044,3 +2044,117 @@ func _clean_furniture_choices(places: Dictionary) -> Dictionary:
 		var updated: Variant = entry.get("updated_at", "")
 		result[key] = {"asset_id": asset, "updated_at": updated if updated is String else ""}
 	return result
+
+
+# --- Choices sync (Furnish, Decorate, object materials) ---------------------------
+
+const CHOICE_STORES: PackedStringArray = ["furniture", "finishes", "materials"]
+
+
+## The current choices of one store as plain values for syncing:
+## furniture: place_id -> asset_id; finishes: room_id -> {"wall", "floor"};
+## materials: object_id -> {"asset_id", "slots"}.
+func get_choice_snapshot(store: String) -> Dictionary:
+	var result: Dictionary = {}
+	match store:
+		"furniture":
+			for place_id: String in _furniture_choices:
+				result[place_id] = str(_furniture_choices[place_id]["asset_id"])
+		"finishes":
+			for room_id: String in _room_finishes:
+				var entry: Dictionary = _room_finishes[room_id]
+				result[room_id] = {"wall": str(entry.get("wall", "")), "floor": str(entry.get("floor", ""))}
+		"materials":
+			for object_id: String in _object_materials:
+				var item: Dictionary = _object_materials[object_id]
+				result[object_id] = {"asset_id": str(item.get("asset_id", "")), "slots": (item["slots"] as Dictionary).duplicate()}
+	return result
+
+
+## Applies choices that came from the partner's computer: key -> value, where
+## null means back to the original. Malformed values are skipped; unknown model
+## or material ids are kept like any saved choice (a newer game may know them).
+## One write per store. Returns "" or an error; on error nothing changes.
+func apply_remote_choices(store: String, changes: Dictionary) -> String:
+	if changes.is_empty():
+		return ""
+	match store:
+		"furniture":
+			if not _furniture_writable:
+				return "Furniture choices are read-only because the saved file could not be read safely."
+			var places: Dictionary = _furniture_choices.duplicate(true)
+			var stamp: String = _utc_timestamp()
+			var touched: Array[String] = []
+			for key: Variant in changes:
+				if not key is String or not is_valid_object_key(key):
+					continue
+				var value: Variant = changes[key]
+				if value == null or (value is String and value == ""):
+					places.erase(key)
+				elif value is String and is_valid_object_key(value):
+					places[key] = {"asset_id": value, "updated_at": stamp}
+				else:
+					continue
+				touched.append(key)
+			if places.size() > MAX_FURNITURE_PLACES:
+				return "Too many furniture places."
+			var error: String = _write_document_store(_furniture_file, {"schema_version": 1, "places": places}, "furniture")
+			if error != "":
+				return error
+			_furniture_choices = places
+			for key: String in touched:
+				furniture_choices_changed.emit(key)
+		"finishes":
+			if not _decor_store_writable:
+				return "Decoration choices are read-only because the saved file could not be read safely."
+			var rooms: Dictionary = _room_finishes.duplicate(true)
+			for key: Variant in changes:
+				if not key is String or not is_valid_room_key(key):
+					continue
+				var value: Variant = changes[key]
+				if value == null:
+					rooms.erase(key)
+				elif value is Dictionary:
+					var cleaned: Dictionary = _clean_room_finishes({key: value})
+					if cleaned.has(key):
+						rooms[key] = cleaned[key]
+					else:
+						rooms.erase(key)
+			var finish_error: String = _write_document_store(_decor_file, {"schema_version": 1, "rooms": rooms}, "decoration")
+			if finish_error != "":
+				return finish_error
+			_room_finishes = rooms
+			room_finishes_changed.emit()
+		"materials":
+			if not _object_materials_writable:
+				return "Object materials are read-only because the saved file could not be read safely."
+			var objects: Dictionary = _object_materials.duplicate(true)
+			var changed_objects: Array[String] = []
+			for key: Variant in changes:
+				if not key is String or not is_valid_object_key(key):
+					continue
+				var value: Variant = changes[key]
+				if value == null:
+					objects.erase(key)
+				elif value is Dictionary:
+					var entry: Dictionary = (value as Dictionary).duplicate()
+					entry["updated_at"] = _utc_timestamp()
+					var cleaned_objects: Dictionary = _clean_object_materials({key: entry})
+					if cleaned_objects.has(key):
+						objects[key] = cleaned_objects[key]
+					else:
+						objects.erase(key)
+				else:
+					continue
+				changed_objects.append(key)
+			var material_error: String = _write_document_store(
+				_object_materials_file, {"schema_version": 1, "objects": objects}, "object material"
+			)
+			if material_error != "":
+				return material_error
+			_object_materials = objects
+			for key: String in changed_objects:
+				object_materials_changed.emit(key)
+		_:
+			return "Unknown kind of choice '%s'." % store
+	return ""

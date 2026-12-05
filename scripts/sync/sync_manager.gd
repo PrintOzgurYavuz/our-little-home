@@ -53,6 +53,9 @@ func _ready() -> void:
 	add_child(_change_timer)
 	SaveManager.memories_changed.connect(_on_local_change)
 	SaveManager.letters_changed.connect(_on_local_change)
+	SaveManager.furniture_choices_changed.connect(_on_local_choice_change)
+	SaveManager.room_finishes_changed.connect(_on_local_change)
+	SaveManager.object_materials_changed.connect(_on_local_choice_change)
 	SessionManager.session_changed.connect(_on_session_changed)
 
 
@@ -117,6 +120,10 @@ func _on_local_change() -> void:
 		_change_timer.start()
 
 
+func _on_local_choice_change(_id: String) -> void:
+	_on_local_change()
+
+
 func _on_session_changed() -> void:
 	if _home_id != "" and not SessionManager.is_authenticated() and SessionManager.auth_state == "signed_out":
 		_set_status("offline", "Signed out. Changes stay on this computer until you sign in again.")
@@ -148,9 +155,20 @@ func _sync_once() -> void:
 		_save_state()
 		_set_status("offline" if pull_error.begins_with("network:") else "error", pull_error.trim_prefix("network:"))
 		return
+	var choices_pull_error: String = await _pull_choices(home_id)
+	if home_id != _home_id:
+		return
+	if choices_pull_error != "":
+		_save_state()
+		_set_status("offline" if choices_pull_error.begins_with("network:") else "error", choices_pull_error.trim_prefix("network:"))
+		return
 	var push_error: String = await _push(home_id, user_id)
 	if home_id != _home_id:
 		return
+	if push_error == "":
+		push_error = await _push_choices(home_id)
+		if home_id != _home_id:
+			return
 	_save_state()
 	_refresh_pending()
 	if push_error != "":
@@ -655,9 +673,160 @@ func _refresh_pending() -> void:
 	for letter_id: String in letters_known.keys():
 		if not bool((letters_known[letter_id] as Dictionary).get("deleted", false)) and SaveManager.get_letter(letter_id) == null:
 			count += 1
+	count += _dirty_choices().size()
 	if count != pending_count:
 		pending_count = count
 		sync_status_changed.emit()
+
+
+# --- Furnish, Decorate and object-material choices -------------------------------
+# One row per choice on the server (home_choices). Per key: if this computer has
+# no unsent change, the server's value is taken; otherwise this computer's
+# value is sent (last to sync wins). Values: see SaveManager.get_choice_snapshot.
+
+const CHOICE_PAGE_SIZE: int = 300
+
+
+## True while the server has no home_choices functions yet (an older
+## database): memories and letters keep syncing, choices stay local.
+var choices_unavailable: bool = false
+## Tests put a fake server here: func(name: String, payload: Dictionary) -> Dictionary.
+var choice_rpc_override: Callable
+
+
+func _choice_rpc(function_name: String, payload: Dictionary) -> Dictionary:
+	if choice_rpc_override.is_valid():
+		return await choice_rpc_override.call(function_name, payload)
+	return await SessionManager.call_rpc(function_name, payload)
+
+
+func _pull_choices(home_id: String) -> String:
+	if choices_unavailable:
+		return ""
+	while true:
+		var response: Dictionary = await _choice_rpc("get_home_choices", {
+			"p_home_id": home_id,
+			"p_since": int(_state.get("choice_revision", 0)),
+			"p_limit": CHOICE_PAGE_SIZE,
+		})
+		if home_id != _home_id:
+			return ""
+		if not bool(response.get("ok", false)):
+			if _is_missing_function(response):
+				choices_unavailable = true
+				push_warning("The server has no choice sync yet; Furnish, Decorate and material choices stay on this computer.")
+				return ""
+			return _error_text(response)
+		var data: Dictionary = response.get("data", {}) if response.get("data") is Dictionary else {}
+		var known: Dictionary = _state["choices"]
+		var snapshots: Dictionary = {}
+		var changes: Dictionary = {}
+		for row: Variant in data.get("choices", []):
+			if not row is Dictionary:
+				continue
+			var store: String = str(row.get("store", ""))
+			var key: String = str(row.get("key", ""))
+			if not SaveManager.CHOICE_STORES.has(store) or key == "":
+				continue
+			if not snapshots.has(store):
+				snapshots[store] = SaveManager.get_choice_snapshot(store)
+			var choice_id: String = store + "/" + key
+			var value: Variant = row.get("value")
+			var remote_hash: String = _choice_hash(value)
+			var local_hash: String = _choice_hash((snapshots[store] as Dictionary).get(key))
+			var entry: Dictionary = known.get(choice_id, {})
+			var local_dirty: bool = local_hash != str(entry.get("hash", ""))
+			entry["rev"] = int(row.get("revision", 0))
+			if local_dirty and local_hash != remote_hash:
+				# Changed here too: keep ours, it is sent in the push step.
+				known[choice_id] = entry
+				continue
+			entry["hash"] = remote_hash
+			known[choice_id] = entry
+			if local_hash != remote_hash:
+				if not changes.has(store):
+					changes[store] = {}
+				(changes[store] as Dictionary)[key] = value
+		for store: String in changes:
+			_applying = true
+			var apply_error: String = SaveManager.apply_remote_choices(store, changes[store])
+			_applying = false
+			if apply_error != "":
+				return apply_error
+			# Store what was really kept (malformed values are dropped).
+			var applied: Dictionary = SaveManager.get_choice_snapshot(store)
+			for key: String in (changes[store] as Dictionary):
+				(known[store + "/" + key] as Dictionary)["hash"] = _choice_hash(applied.get(key))
+		_state["choice_revision"] = int(data.get("max_revision", _state.get("choice_revision", 0)))
+		if not bool(data.get("has_more", false)):
+			break
+	return ""
+
+
+func _push_choices(home_id: String) -> String:
+	if choices_unavailable:
+		return ""
+	var dirty: Array[Dictionary] = _dirty_choices()
+	var known: Dictionary = _state["choices"]
+	var start: int = 0
+	while start < dirty.size():
+		var batch: Array[Dictionary] = dirty.slice(start, start + CHOICE_PAGE_SIZE)
+		var payload: Array = []
+		for change: Dictionary in batch:
+			payload.append({"store": change["store"], "key": change["key"], "value": change["value"]})
+		var response: Dictionary = await _choice_rpc("put_home_choices", {"p_home_id": home_id, "p_changes": payload})
+		if home_id != _home_id:
+			return ""
+		if not bool(response.get("ok", false)):
+			if _is_missing_function(response):
+				choices_unavailable = true
+				return ""
+			return _error_text(response)
+		var revisions: Dictionary = {}
+		var data: Dictionary = response.get("data", {}) if response.get("data") is Dictionary else {}
+		for written: Variant in data.get("written", []):
+			if written is Dictionary:
+				revisions[str(written.get("store", "")) + "/" + str(written.get("key", ""))] = int(written.get("revision", 0))
+		for change: Dictionary in batch:
+			var choice_id: String = str(change["store"]) + "/" + str(change["key"])
+			known[choice_id] = {"rev": int(revisions.get(choice_id, 0)), "hash": str(change["hash"])}
+		start += CHOICE_PAGE_SIZE
+	return ""
+
+
+## Local choices that differ from what was last sent or received.
+func _dirty_choices() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if choices_unavailable or _state.is_empty() or not _state.get("choices") is Dictionary:
+		return result
+	var known: Dictionary = _state["choices"]
+	for store: String in SaveManager.CHOICE_STORES:
+		var snapshot: Dictionary = SaveManager.get_choice_snapshot(store)
+		var keys: Dictionary = {}
+		for key: String in snapshot:
+			keys[key] = true
+		for choice_id: String in known:
+			if choice_id.begins_with(store + "/"):
+				keys[choice_id.trim_prefix(store + "/")] = true
+		for key: String in keys:
+			var value: Variant = snapshot.get(key)
+			var hash_value: String = _choice_hash(value)
+			if hash_value != str((known.get(store + "/" + key, {}) as Dictionary).get("hash", "")):
+				result.append({"store": store, "key": key, "value": value, "hash": hash_value})
+	return result
+
+
+## "" for "no choice" (the original), otherwise a hash of the value.
+func _choice_hash(value: Variant) -> String:
+	if value == null or (value is String and value == ""):
+		return ""
+	return JSON.stringify(value, "", true).md5_text()
+
+
+func _is_missing_function(response: Dictionary) -> bool:
+	var status_code: int = int(response.get("status", 0))
+	var text: String = str(response.get("error", "")) + " " + str(response.get("code", ""))
+	return status_code == 404 or text.contains("PGRST202") or text.contains("Could not find the function")
 
 
 func _state_path() -> String:
@@ -671,10 +840,11 @@ func _load_state() -> Dictionary:
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 		if parsed is Dictionary:
 			state = parsed
-	for key: String in ["memories", "letters", "reads", "missing_media"]:
+	for key: String in ["memories", "letters", "reads", "missing_media", "choices"]:
 		if not state.get(key) is Dictionary:
 			state[key] = {}
 	state["last_revision"] = int(state.get("last_revision", 0))
+	state["choice_revision"] = int(state.get("choice_revision", 0))
 	return state
 
 

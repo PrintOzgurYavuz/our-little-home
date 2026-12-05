@@ -2340,3 +2340,15 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - The new `RenderBudget` node (added by `game.gd`): objects under 35 cm cast no sun shadow; objects under 70 cm are not drawn beyond 22 m and those under 1.6 m beyond 45 m. Big objects, meshes with their own range and the player's character are left alone. Later meshes are tuned as they appear.
 - Result: draw calls fell by 22--63% (living room 7,799 → 3,076; upstairs 7,340 → 2,838). Frame times fell by 7--39%. Before/after screenshots look the same apart from a slightly weaker far patio shadow.
 - New `tests/render_budget_test.tscn` passes, and all 19 other tests pass.
+
+### 5 December 2026 --- Furnish, Decorate and material choices sync in shared homes
+
+- The user asked for the choices to reach the partner's computer (roadmap item 4).
+- Server: new migration `supabase/migrations/20261207000000_home_choices.sql`. It adds the table `home_choices` (one row per choice, value null = original, never deleted) and the functions `put_home_choices` and `get_home_choices`. It only adds; nothing existing changes.
+- Client:
+  - `SyncManager` pulls and pushes choices after memories and letters.
+  - Per key: the server's value is taken unless this computer has an unsent change; then ours is sent (last to sync wins).
+  - `SaveManager.get_choice_snapshot` and `apply_remote_choices` write each store once and send the usual signals, so the house changes at once.
+  - The waiting count includes choices.
+  - A server without the new functions switches choice sync off without breaking the rest.
+- Checks: the new `tests/choice_sync_test.tscn` (fake server) passes. Details in `docs/sync_design.md`.
