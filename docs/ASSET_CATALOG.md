@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **310** in **131** families (manifest written 2026-12-05 09:23).
+- Assets: **331** in **152** families (manifest written 2026-12-05 09:26).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -18,6 +18,7 @@ Contents:
 
 - [camera](#camera) (5)
 - [armchair](#armchair) (6)
+- [armchair_midcentury](#armchair-midcentury) (1)
 - [armchair_minimal](#armchair-minimal) (1)
 - [armchair_scandi](#armchair-scandi) (1)
 - [bar_cart](#bar-cart) (2)
@@ -25,36 +26,45 @@ Contents:
 - [bathtub](#bathtub) (2)
 - [bed_bench](#bed-bench) (3)
 - [bed_double](#bed-double) (6)
+- [bed_double_midcentury](#bed-double-midcentury) (1)
 - [bed_double_minimal](#bed-double-minimal) (1)
 - [bed_double_scandi](#bed-double-scandi) (1)
 - [bed_single](#bed-single) (5)
 - [bookshelf](#bookshelf) (4)
+- [bookshelf_midcentury](#bookshelf-midcentury) (1)
 - [bookshelf_minimal](#bookshelf-minimal) (1)
 - [bookshelf_scandi](#bookshelf-scandi) (1)
 - [clothes_rail](#clothes-rail) (1)
 - [coat_stand](#coat-stand) (3)
 - [coffee_table](#coffee-table) (5)
+- [coffee_table_midcentury](#coffee-table-midcentury) (1)
 - [coffee_table_minimal](#coffee-table-minimal) (1)
 - [coffee_table_scandi](#coffee-table-scandi) (1)
 - [console_table](#console-table) (4)
 - [desk](#desk) (4)
 - [desk_chair](#desk-chair) (4)
+- [desk_chair_midcentury](#desk-chair-midcentury) (1)
 - [desk_chair_minimal](#desk-chair-minimal) (1)
 - [desk_chair_scandi](#desk-chair-scandi) (1)
+- [desk_midcentury](#desk-midcentury) (1)
 - [desk_minimal](#desk-minimal) (1)
 - [desk_scandi](#desk-scandi) (1)
 - [dining_chair](#dining-chair) (6)
+- [dining_chair_midcentury](#dining-chair-midcentury) (1)
 - [dining_chair_minimal](#dining-chair-minimal) (1)
 - [dining_chair_scandi](#dining-chair-scandi) (1)
 - [dining_table](#dining-table) (5)
+- [dining_table_midcentury](#dining-table-midcentury) (1)
 - [dining_table_minimal](#dining-table-minimal) (1)
 - [dining_table_scandi](#dining-table-scandi) (1)
 - [dresser](#dresser) (4)
+- [dresser_midcentury](#dresser-midcentury) (1)
 - [dresser_minimal](#dresser-minimal) (1)
 - [dresser_scandi](#dresser-scandi) (1)
 - [dressing_table](#dressing-table) (2)
 - [kids_table](#kids-table) (1)
 - [nightstand](#nightstand) (4)
+- [nightstand_midcentury](#nightstand-midcentury) (1)
 - [nightstand_minimal](#nightstand-minimal) (1)
 - [nightstand_scandi](#nightstand-scandi) (1)
 - [piano](#piano) (2)
@@ -62,21 +72,26 @@ Contents:
 - [rocking_chair](#rocking-chair) (1)
 - [shoe_bench](#shoe-bench) (2)
 - [side_table](#side-table) (3)
+- [side_table_midcentury](#side-table-midcentury) (1)
 - [side_table_minimal](#side-table-minimal) (1)
 - [side_table_scandi](#side-table-scandi) (1)
 - [sideboard](#sideboard) (3)
+- [sideboard_midcentury](#sideboard-midcentury) (1)
 - [sideboard_minimal](#sideboard-minimal) (1)
 - [sideboard_scandi](#sideboard-scandi) (1)
 - [sofa](#sofa) (6)
+- [sofa_midcentury](#sofa-midcentury) (1)
 - [sofa_minimal](#sofa-minimal) (1)
 - [sofa_scandi](#sofa-scandi) (1)
 - [toilet](#toilet) (2)
 - [toy_chest](#toy-chest) (1)
 - [tv_unit](#tv-unit) (4)
+- [tv_unit_midcentury](#tv-unit-midcentury) (1)
 - [tv_unit_minimal](#tv-unit-minimal) (1)
 - [tv_unit_scandi](#tv-unit-scandi) (1)
 - [vanity](#vanity) (4)
 - [wardrobe](#wardrobe) (4)
+- [wardrobe_midcentury](#wardrobe-midcentury) (1)
 - [wardrobe_minimal](#wardrobe-minimal) (1)
 - [wardrobe_scandi](#wardrobe-scandi) (1)
 - [coffee_machine](#coffee-machine) (2)
@@ -91,6 +106,7 @@ Contents:
 - [candles](#candles) (2)
 - [easel](#easel) (1)
 - [floor_lamp](#floor-lamp) (6)
+- [floor_lamp_midcentury](#floor-lamp-midcentury) (1)
 - [floor_lamp_minimal](#floor-lamp-minimal) (1)
 - [floor_lamp_scandi](#floor-lamp-scandi) (1)
 - [floor_mirror](#floor-mirror) (2)
@@ -99,21 +115,25 @@ Contents:
 - [laundry_basket](#laundry-basket) (3)
 - [magazine_rack](#magazine-rack) (2)
 - [party_decor](#party-decor) (2)
+- [pendant_lamp_midcentury](#pendant-lamp-midcentury) (1)
 - [pendant_lamp_minimal](#pendant-lamp-minimal) (1)
 - [pendant_lamp_scandi](#pendant-lamp-scandi) (1)
 - [pet_bed](#pet-bed) (2)
 - [photo_frame](#photo-frame) (4)
 - [record_player](#record-player) (3)
 - [rug](#rug) (6)
+- [rug_midcentury](#rug-midcentury) (1)
 - [rug_minimal](#rug-minimal) (1)
 - [rug_scandi](#rug-scandi) (1)
 - [table_lamp](#table-lamp) (6)
+- [table_lamp_midcentury](#table-lamp-midcentury) (1)
 - [table_lamp_minimal](#table-lamp-minimal) (1)
 - [table_lamp_scandi](#table-lamp-scandi) (1)
 - [teepee](#teepee) (1)
 - [towel_stand](#towel-stand) (2)
 - [toy](#toy) (6)
 - [vase](#vase) (5)
+- [wall_art_midcentury](#wall-art-midcentury) (1)
 - [wall_art_minimal](#wall-art-minimal) (1)
 - [wall_art_scandi](#wall-art-scandi) (1)
 - [wall_clock](#wall-clock) (3)
@@ -122,6 +142,7 @@ Contents:
 - [christmas_tree](#christmas-tree) (2)
 - [flower_vase](#flower-vase) (5)
 - [plant](#plant) (8)
+- [plant_midcentury](#plant-midcentury) (1)
 - [plant_minimal](#plant-minimal) (1)
 - [plant_scandi](#plant-scandi) (1)
 - [planter](#planter) (4)
@@ -192,6 +213,19 @@ Contents:
 - `armchair_04` (`assets/models/furniture/armchair_04.glb`): Straight oak frame with woven cane panels and linen cushions.
 - `armchair_05` (`assets/models/furniture/armchair_05.glb`): Soft pink boucle shell and seat on a round brass swivel base.
 - `armchair_06` (`assets/models/furniture/armchair_06.glb`): Open oak frame with a tan leather sling seat and a cream lumbar pillow.
+
+## armchair_midcentury
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/armchair_midcentury.blend`.
+- Contact sheet: [armchair_midcentury.jpg](asset_previews/armchair_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `armchair_midcentury_01` | Lounge chair and ottoman | 0.86 × 1.45 × 1.10 | 2024 | box | generated | ok | ok |
+
+- `armchair_midcentury_01` (`assets/models/furniture/armchair_midcentury_01.glb`): Walnut-shell lounge chair with dark leather cushions and its ottoman on swivel bases.
 
 ## armchair_minimal
 
@@ -312,6 +346,19 @@ Contents:
 - `bed_double_05` (`assets/models/furniture/bed_double_05.glb`): Tall rounded navy velvet headboard with side wings and brass studs, on bun feet.
 - `bed_double_06` (`assets/models/furniture/bed_double_06.glb`): Turned oak posts and canopy frame with cream drapes tied at each post; blush bedding.
 
+## bed_double_midcentury
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bed_double_midcentury.blend`.
+- Contact sheet: [bed_double_midcentury.jpg](asset_previews/bed_double_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bed_double_midcentury_01` | Walnut platform bed | 2.70 × 2.10 × 0.90 | 2184 | box | generated | ok | ok |
+
+- `bed_double_midcentury_01` (`assets/models/furniture/bed_double_midcentury_01.glb`): Low walnut bed with a wide headboard and built-in side shelves, teal duvet.
+
 ## bed_double_minimal
 
 - Category `furniture`, priority P3, room: bedroom.
@@ -378,6 +425,19 @@ Contents:
 - `bookshelf_02` (`assets/models/furniture/bookshelf_02.glb`): Leaning ladder rails with shelves narrowing upward, books on each.
 - `bookshelf_03` (`assets/models/furniture/bookshelf_03.glb`): Cream 3x4 cube unit with fabric bins and books, 1.4 m tall (kids' rooms).
 - `bookshelf_04` (`assets/models/furniture/bookshelf_04.glb`): Oak bookcase with an arched crown, open glazing-bar doors over full shelves and two drawers below.
+
+## bookshelf_midcentury
+
+- Category `furniture`, priority P3, room: living, study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bookshelf_midcentury.blend`.
+- Contact sheet: [bookshelf_midcentury.jpg](asset_previews/bookshelf_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bookshelf_midcentury_01` | Walnut wall unit | 1.00 × 0.34 × 1.90 | 1336 | box | generated | ok | ok |
+
+- `bookshelf_midcentury_01` (`assets/models/furniture/bookshelf_midcentury_01.glb`): Ladder-frame walnut unit with a mustard drop-front, books and ceramics.
 
 ## bookshelf_minimal
 
@@ -455,6 +515,19 @@ Contents:
 - `coffee_table_03` (`assets/models/furniture/coffee_table_03.glb`): Chunky light-wood trunk with two woven basket drawers.
 - `coffee_table_04` (`assets/models/furniture/coffee_table_04.glb`): Rounded travertine top on a solid racetrack pedestal with two fine grooves.
 - `coffee_table_05` (`assets/models/furniture/coffee_table_05.glb`): Round oak tripod table with a lower black table tucked under one side.
+
+## coffee_table_midcentury
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/coffee_table_midcentury.blend`.
+- Contact sheet: [coffee_table_midcentury.jpg](asset_previews/coffee_table_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `coffee_table_midcentury_01` | Surfboard coffee table | 1.40 × 0.61 × 0.59 | 592 | box | generated | ok | ok |
+
+- `coffee_table_midcentury_01` (`assets/models/furniture/coffee_table_midcentury_01.glb`): Walnut surfboard table on splayed legs with a vase, a book and a record.
 
 ## coffee_table_minimal
 
@@ -541,6 +614,19 @@ Contents:
 - `desk_chair_03` (`assets/models/furniture/desk_chair_03.glb`): Rounded sage seat and curved back on oak legs with a pink pad.
 - `desk_chair_04` (`assets/models/furniture/desk_chair_04.glb`): Oak swivel chair on brass castors with a curved cane back and a linen seat.
 
+## desk_chair_midcentury
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_chair_midcentury.blend`.
+- Contact sheet: [desk_chair_midcentury.jpg](asset_previews/desk_chair_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_chair_midcentury_01` | Shell swivel chair | 0.61 × 0.58 × 0.82 | 1156 | box | generated | ok | ok |
+
+- `desk_chair_midcentury_01` (`assets/models/furniture/desk_chair_midcentury_01.glb`): Teal moulded shell on a five-star swivel base.
+
 ## desk_chair_minimal
 
 - Category `furniture`, priority P3, room: study.
@@ -566,6 +652,19 @@ Contents:
 | `desk_chair_scandi_01` | Scandi shell chair | 0.50 × 0.50 × 0.75 | 512 | box | generated | ok | ok |
 
 - `desk_chair_scandi_01` (`assets/models/furniture/desk_chair_scandi_01.glb`): White shell chair on birch legs with a sage seat pad.
+
+## desk_midcentury
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_midcentury.blend`.
+- Contact sheet: [desk_midcentury.jpg](asset_previews/desk_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_midcentury_01` | Walnut desk | 1.34 × 0.66 × 1.09 | 600 | box | generated | ok | ok |
+
+- `desk_midcentury_01` (`assets/models/furniture/desk_midcentury_01.glb`): Walnut desk with a floating mustard drawer pod and a brass lamp.
 
 ## desk_minimal
 
@@ -617,6 +716,19 @@ Contents:
 - `dining_chair_05` (`assets/models/furniture/dining_chair_05.glb`): Painted sage frame with three curved back slats, ball finials and a woven rush seat.
 - `dining_chair_06` (`assets/models/furniture/dining_chair_06.glb`): Upholstered rose seat and curved wrap-around back on walnut legs.
 
+## dining_chair_midcentury
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_chair_midcentury.blend`.
+- Contact sheet: [dining_chair_midcentury.jpg](asset_previews/dining_chair_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_chair_midcentury_01` | Shell dining chair | 0.52 × 0.55 × 0.82 | 848 | box | generated | ok | ok |
+
+- `dining_chair_midcentury_01` (`assets/models/furniture/dining_chair_midcentury_01.glb`): Mustard moulded shell chair on walnut dowel legs with wire braces.
+
 ## dining_chair_minimal
 
 - Category `furniture`, priority P3, room: dining.
@@ -665,6 +777,19 @@ Contents:
 - `dining_table_04` (`assets/models/furniture/dining_table_04.glb`): Pale plank top on two X-crossed sawhorse frames with stretchers.
 - `dining_table_05` (`assets/models/furniture/dining_table_05.glb`): Chunky oak top with breadboard ends on black steel frame legs.
 
+## dining_table_midcentury
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_table_midcentury.blend`.
+- Contact sheet: [dining_table_midcentury.jpg](asset_previews/dining_table_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_table_midcentury_01` | Walnut racetrack table | 1.90 × 0.95 × 0.81 | 490 | box | generated | ok | ok |
+
+- `dining_table_midcentury_01` (`assets/models/furniture/dining_table_midcentury_01.glb`): Racetrack walnut dining table on splayed legs with a teal bowl.
+
 ## dining_table_minimal
 
 - Category `furniture`, priority P3, room: dining.
@@ -709,6 +834,19 @@ Contents:
 - `dresser_02` (`assets/models/furniture/dresser_02.glb`): Cream carcass with sage doors and drawers, oak top and plinth, brass bars.
 - `dresser_03` (`assets/models/furniture/dresser_03.glb`): Walnut body, rattan fronts with glass doors, leather pulls, hairpin legs.
 - `dresser_04` (`assets/models/furniture/dresser_04.glb`): Blush three-drawer chest with a scalloped apron, brass shell pulls and an oak top.
+
+## dresser_midcentury
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dresser_midcentury.blend`.
+- Contact sheet: [dresser_midcentury.jpg](asset_previews/dresser_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dresser_midcentury_01` | Walnut lowboy | 1.52 × 0.49 × 1.07 | 1216 | box | generated | ok | ok |
+
+- `dresser_midcentury_01` (`assets/models/furniture/dresser_midcentury_01.glb`): Six-drawer walnut lowboy with a teal vase and a record.
 
 ## dresser_minimal
 
@@ -783,6 +921,19 @@ Contents:
 - `nightstand_02` (`assets/models/furniture/nightstand_02.glb`): Cream chest with ceramic knobs on bun feet.
 - `nightstand_03` (`assets/models/furniture/nightstand_03.glb`): Round top and lower shelf on three splayed legs.
 - `nightstand_04` (`assets/models/furniture/nightstand_04.glb`): Soft-cornered cream box with one drawer and an open niche on slim brass legs, oak top.
+
+## nightstand_midcentury
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/nightstand_midcentury.blend`.
+- Contact sheet: [nightstand_midcentury.jpg](asset_previews/nightstand_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `nightstand_midcentury_01` | Mid-century nightstand | 0.50 × 0.42 × 0.72 | 750 | box | generated | ok | ok |
+
+- `nightstand_midcentury_01` (`assets/models/furniture/nightstand_midcentury_01.glb`): Walnut nightstand with an orange drawer, cubby and mushroom lamp.
 
 ## nightstand_minimal
 
@@ -889,6 +1040,19 @@ Contents:
 - `side_table_02` (`assets/models/furniture/side_table_02.glb`): Woven rattan barrel with banding and a wooden lid.
 - `side_table_03` (`assets/models/furniture/side_table_03.glb`): Black metal C frame with a rounded walnut top that can slide over an arm.
 
+## side_table_midcentury
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/side_table_midcentury.blend`.
+- Contact sheet: [side_table_midcentury.jpg](asset_previews/side_table_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `side_table_midcentury_01` | Hairpin side table | 0.48 × 0.48 × 0.67 | 664 | box | generated | ok | ok |
+
+- `side_table_midcentury_01` (`assets/models/furniture/side_table_midcentury_01.glb`): Round walnut side table on brass hairpin legs.
+
 ## side_table_minimal
 
 - Category `furniture`, priority P3, room: living.
@@ -931,6 +1095,19 @@ Contents:
 - `sideboard_01` (`assets/models/furniture/sideboard_01.glb`): Four fluted slat doors on tapered oak legs with slim brass pulls.
 - `sideboard_02` (`assets/models/furniture/sideboard_02.glb`): Two doors either side of three drawers with cut-out pulls, on black hairpin legs.
 - `sideboard_03` (`assets/models/furniture/sideboard_03.glb`): Painted cream buffet with glass doors over drawers, oak top, turned feet and plates inside.
+
+## sideboard_midcentury
+
+- Category `furniture`, priority P3, room: dining, living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sideboard_midcentury.blend`.
+- Contact sheet: [sideboard_midcentury.jpg](asset_previews/sideboard_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sideboard_midcentury_01` | Walnut sideboard | 1.62 × 0.51 × 0.99 | 1488 | box | generated | ok | ok |
+
+- `sideboard_midcentury_01` (`assets/models/furniture/sideboard_midcentury_01.glb`): Walnut sideboard with orange drawer fronts and brass pulls.
 
 ## sideboard_minimal
 
@@ -981,6 +1158,19 @@ Contents:
 - `sofa_04` (`assets/models/furniture/sofa_04.glb`): Low plinth base, deep sloped arms, channel-tufted back and one long bench cushion; three accent pillows.
 - `sofa_05` (`assets/models/furniture/sofa_05.glb`): Low track arms with corduroy wales, channel back, three seat cushions on a walnut plinth.
 - `sofa_06` (`assets/models/furniture/sofa_06.glb`): Rolled arms level with the back, button-tufted tan leather, turned dark feet.
+
+## sofa_midcentury
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sofa_midcentury.blend`.
+- Contact sheet: [sofa_midcentury.jpg](asset_previews/sofa_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sofa_midcentury_01` | Mid-century sofa | 2.12 × 0.88 × 0.90 | 2044 | box | generated | ok | ok |
+
+- `sofa_midcentury_01` (`assets/models/furniture/sofa_midcentury_01.glb`): Mustard sofa on a walnut frame with tapered legs, bolster arms and buttoned back.
 
 ## sofa_minimal
 
@@ -1056,6 +1246,19 @@ Contents:
 - `tv_unit_03` (`assets/models/furniture/tv_unit_03.glb`): Low walnut bench on black hairpin legs with cut-out drawers and a record rack.
 - `tv_unit_04` (`assets/models/furniture/tv_unit_04.glb`): White lacquer unit on a recessed plinth with two fluted drawers and an open oak cubby with books and a vase.
 
+## tv_unit_midcentury
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/tv_unit_midcentury.blend`.
+- Contact sheet: [tv_unit_midcentury.jpg](asset_previews/tv_unit_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `tv_unit_midcentury_01` | Walnut credenza | 1.90 × 0.47 × 0.92 | 992 | box | generated | ok | ok |
+
+- `tv_unit_midcentury_01` (`assets/models/furniture/tv_unit_midcentury_01.glb`): Long walnut credenza with teal sliding doors, a slatted centre and a record player.
+
 ## tv_unit_minimal
 
 - Category `furniture`, priority P3, room: living.
@@ -1120,6 +1323,19 @@ Contents:
 - `wardrobe_02` (`assets/models/furniture/wardrobe_02.glb`): Cream doors with blush panels, brass knobs, arched cornice and bun feet.
 - `wardrobe_03` (`assets/models/furniture/wardrobe_03.glb`): Open front with a brass rail of hanging clothes, top shelf boxes and a drawer base.
 - `wardrobe_04` (`assets/models/furniture/wardrobe_04.glb`): Oak wardrobe with woven rattan door panels, a cornice, tapered legs and brass bar pulls.
+
+## wardrobe_midcentury
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/wardrobe_midcentury.blend`.
+- Contact sheet: [wardrobe_midcentury.jpg](asset_previews/wardrobe_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wardrobe_midcentury_01` | Walnut wardrobe | 1.22 × 0.63 × 1.95 | 668 | box | generated | ok | ok |
+
+- `wardrobe_midcentury_01` (`assets/models/furniture/wardrobe_midcentury_01.glb`): Walnut two-door wardrobe with brass bar pulls on tapered legs.
 
 ## wardrobe_minimal
 
@@ -1335,6 +1551,19 @@ Contents:
 - `floor_lamp_05` (`assets/models/decor/floor_lamp_05.glb`): Glowing opal globe on a slim brass stem with a travertine base.
 - `floor_lamp_06` (`assets/models/decor/floor_lamp_06.glb`): Flared blush column under a big pink dome that glows from below.
 
+## floor_lamp_midcentury
+
+- Category `decor`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/floor_lamp_midcentury.blend`.
+- Contact sheet: [floor_lamp_midcentury.jpg](asset_previews/floor_lamp_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `floor_lamp_midcentury_01` | Three-cone floor lamp | 0.73 × 0.71 × 1.70 | 568 | cylinder | generated | ok | ok |
+
+- `floor_lamp_midcentury_01` (`assets/models/decor/floor_lamp_midcentury_01.glb`): Brass floor lamp with teal, mustard and orange cone shades on a walnut tripod.
+
 ## floor_lamp_minimal
 
 - Category `decor`, priority P3, room: living.
@@ -1451,6 +1680,20 @@ Contents:
 - `party_decor_01` (`assets/models/decor/party_decor_01.glb`): Colourful pennant garland strung between two white posts on stone feet.
 - `party_decor_02` (`assets/models/decor/party_decor_02.glb`): Brass ice bucket with a bottle on a tray beside two filled coupe glasses.
 
+## pendant_lamp_midcentury
+
+- Category `decor`, priority P3, room: ceiling.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/pendant_lamp_midcentury.blend`.
+- Contact sheet: [pendant_lamp_midcentury.jpg](asset_previews/pendant_lamp_midcentury.jpg)
+- Note: Ceiling lamp: the top of the model touches the ceiling.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `pendant_lamp_midcentury_01` | Sputnik chandelier | 0.83 × 0.82 × 0.93 | 1700 | none | generated | ok | ok |
+
+- `pendant_lamp_midcentury_01` (`assets/models/decor/pendant_lamp_midcentury_01.glb`): Brass sputnik chandelier with glowing bulb tips.
+
 ## pendant_lamp_minimal
 
 - Category `decor`, priority P3, room: ceiling.
@@ -1555,6 +1798,19 @@ Contents:
 - `rug_05` (`assets/models/decor/rug_05.glb`): Cream oval with a rose scalloped edge and a sage medallion.
 - `rug_06` (`assets/models/decor/rug_06.glb`): Sage and cream checks with a narrow cream border.
 
+## rug_midcentury
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/rug_midcentury.blend`.
+- Contact sheet: [rug_midcentury.jpg](asset_previews/rug_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `rug_midcentury_01` | Circles rug | 2.40 × 1.70 × 0.03 | 1352 | none | generated | ok | ok |
+
+- `rug_midcentury_01` (`assets/models/decor/rug_midcentury_01.glb`): Cream rug with circles in mustard, teal and orange.
+
 ## rug_minimal
 
 - Category `decor`, priority P3, room: living, bedroom.
@@ -1603,6 +1859,19 @@ Contents:
 - `table_lamp_04` (`assets/models/decor/table_lamp_04.glb`): Cream house with a pink roof and glowing windows.
 - `table_lamp_05` (`assets/models/decor/table_lamp_05.glb`): Turned brass candlestick base with a pleated cream shade.
 - `table_lamp_06` (`assets/models/decor/table_lamp_06.glb`): Glowing cratered moon on a little walnut stand: a night light for the children's rooms.
+
+## table_lamp_midcentury
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/table_lamp_midcentury.blend`.
+- Contact sheet: [table_lamp_midcentury.jpg](asset_previews/table_lamp_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `table_lamp_midcentury_01` | Mushroom lamp | 0.36 × 0.36 × 0.38 | 490 | cylinder | generated | ok | ok |
+
+- `table_lamp_midcentury_01` (`assets/models/decor/table_lamp_midcentury_01.glb`): Orange dome mushroom lamp on a white ceramic stem.
 
 ## table_lamp_minimal
 
@@ -1701,6 +1970,20 @@ Contents:
 - `vase_03` (`assets/models/decor/vase_03.glb`): Round ribbed vase in warm ochre.
 - `vase_04` (`assets/models/decor/vase_04.glb`): Terracotta amphora with ribbing and two loop handles.
 - `vase_05` (`assets/models/decor/vase_05.glb`): Footed fluted teal bowl piled with lemons and one leaf.
+
+## wall_art_midcentury
+
+- Category `decor`, priority P3, room: any wall.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/wall_art_midcentury.blend`.
+- Contact sheet: [wall_art_midcentury.jpg](asset_previews/wall_art_midcentury.jpg)
+- Note: Hangs on a wall; origin at the bottom centre, back at +Y.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wall_art_midcentury_01` | Abstract circles print | 0.70 × 0.03 × 0.90 | 344 | none | generated | ok | ok |
+
+- `wall_art_midcentury_01` (`assets/models/decor/wall_art_midcentury_01.glb`): Circles and half-moons print in a walnut frame.
 
 ## wall_art_minimal
 
@@ -1847,6 +2130,19 @@ Contents:
 - `plant_06` (`assets/models/plants/plant_06.glb`): Tall stems of big paddle leaves and one orange flower in a terracotta pot.
 - `plant_07` (`assets/models/plants/plant_07.glb`): Single trunk with broad dark leaves in a white belly pot.
 - `plant_08` (`assets/models/plants/plant_08.glb`): Branched column cactus, a barrel cactus and a small one in a concrete trough, two with flowers.
+
+## plant_midcentury
+
+- Category `plants`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/plants/plant_midcentury.blend`.
+- Contact sheet: [plant_midcentury.jpg](asset_previews/plant_midcentury.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `plant_midcentury_01` | Monstera on a stand | 1.07 × 1.05 × 1.49 | 1044 | cylinder | generated | ok | ok |
+
+- `plant_midcentury_01` (`assets/models/plants/plant_midcentury_01.glb`): Monstera in a white pot on a walnut tripod plant stand.
 
 ## plant_minimal
 

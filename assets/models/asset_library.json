@@ -1109,6 +1109,50 @@
    }
   },
   {
+   "id": "floor_lamp_midcentury_01",
+   "name": "Three-cone floor lamp",
+   "family": "floor_lamp_midcentury",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Brass floor lamp with teal, mustard and orange cone shades on a walnut tripod.",
+   "blend": "assets/blender/decor/floor_lamp_midcentury.blend",
+   "glb": "assets/models/decor/floor_lamp_midcentury_01.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_midcentury_01.glb",
+   "size_m": [
+    0.727,
+    0.713,
+    1.701
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 568,
+   "materials": [
+    "wood_walnut",
+    "brass",
+    "teal",
+    "mustard",
+    "burnt_orange"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_lamp_minimal_01",
    "name": "Minimal arc floor lamp",
    "family": "floor_lamp_minimal",
@@ -1683,6 +1727,47 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/party_decor.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_midcentury_01",
+   "name": "Sputnik chandelier",
+   "family": "pendant_lamp_midcentury",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Brass sputnik chandelier with glowing bulb tips.",
+   "blend": "assets/blender/decor/pendant_lamp_midcentury.blend",
+   "glb": "assets/models/decor/pendant_lamp_midcentury_01.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_midcentury_01.glb",
+   "size_m": [
+    0.835,
+    0.818,
+    0.925
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1700,
+   "materials": [
+    "brass",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -2383,6 +2468,50 @@
    }
   },
   {
+   "id": "rug_midcentury_01",
+   "name": "Circles rug",
+   "family": "rug_midcentury",
+   "group": "living",
+   "type": "rug",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Cream rug with circles in mustard, teal and orange.",
+   "blend": "assets/blender/decor/rug_midcentury.blend",
+   "glb": "assets/models/decor/rug_midcentury_01.glb",
+   "res_path": "res://assets/models/decor/rug_midcentury_01.glb",
+   "size_m": [
+    2.4,
+    1.7,
+    0.026
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1352,
+   "materials": [
+    "cream",
+    "wood_walnut",
+    "mustard",
+    "teal",
+    "burnt_orange"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "rug_minimal_01",
    "name": "Minimal grey rug",
    "family": "rug_minimal",
@@ -2696,6 +2825,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/table_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_midcentury_01",
+   "name": "Mushroom lamp",
+   "family": "table_lamp_midcentury",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Orange dome mushroom lamp on a white ceramic stem.",
+   "blend": "assets/blender/decor/table_lamp_midcentury.blend",
+   "glb": "assets/models/decor/table_lamp_midcentury_01.glb",
+   "res_path": "res://assets/models/decor/table_lamp_midcentury_01.glb",
+   "size_m": [
+    0.36,
+    0.36,
+    0.38
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 490,
+   "materials": [
+    "ceramic_white",
+    "burnt_orange",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -3350,6 +3521,51 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_midcentury_01",
+   "name": "Abstract circles print",
+   "family": "wall_art_midcentury",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Circles and half-moons print in a walnut frame.",
+   "blend": "assets/blender/decor/wall_art_midcentury.blend",
+   "glb": "assets/models/decor/wall_art_midcentury_01.glb",
+   "res_path": "res://assets/models/decor/wall_art_midcentury_01.glb",
+   "size_m": [
+    0.7,
+    0.034,
+    0.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 344,
+   "materials": [
+    "wood_walnut",
+    "cream",
+    "mustard",
+    "teal",
+    "burnt_orange",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -4069,6 +4285,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/armchair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_midcentury_01",
+   "name": "Lounge chair and ottoman",
+   "family": "armchair_midcentury",
+   "group": "living",
+   "type": "armchair",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut-shell lounge chair with dark leather cushions and its ottoman on swivel bases.",
+   "blend": "assets/blender/furniture/armchair_midcentury.blend",
+   "glb": "assets/models/furniture/armchair_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/armchair_midcentury_01.glb",
+   "size_m": [
+    0.86,
+    1.447,
+    1.101
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2024,
+   "materials": [
+    "metal_black",
+    "wood_walnut",
+    "leather_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -4885,6 +5143,50 @@
    }
   },
   {
+   "id": "bed_double_midcentury_01",
+   "name": "Walnut platform bed",
+   "family": "bed_double_midcentury",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Low walnut bed with a wide headboard and built-in side shelves, teal duvet.",
+   "blend": "assets/blender/furniture/bed_double_midcentury.blend",
+   "glb": "assets/models/furniture/bed_double_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/bed_double_midcentury_01.glb",
+   "size_m": [
+    2.7,
+    2.105,
+    0.897
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2184,
+   "materials": [
+    "wood_walnut",
+    "cream",
+    "teal",
+    "burnt_orange",
+    "mustard"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bed_double_minimal_01",
    "name": "Minimal platform bed",
    "family": "bed_double_minimal",
@@ -5372,6 +5674,52 @@
    }
   },
   {
+   "id": "bookshelf_midcentury_01",
+   "name": "Walnut wall unit",
+   "family": "bookshelf_midcentury",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Ladder-frame walnut unit with a mustard drop-front, books and ceramics.",
+   "blend": "assets/blender/furniture/bookshelf_midcentury.blend",
+   "glb": "assets/models/furniture/bookshelf_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_midcentury_01.glb",
+   "size_m": [
+    1.0,
+    0.335,
+    1.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1336,
+   "materials": [
+    "wood_walnut",
+    "mustard",
+    "brass",
+    "teal",
+    "burnt_orange",
+    "cream",
+    "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bookshelf_minimal_01",
    "name": "Minimal steel bookshelf",
    "family": "bookshelf_minimal",
@@ -5814,6 +6162,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/coffee_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_midcentury_01",
+   "name": "Surfboard coffee table",
+   "family": "coffee_table_midcentury",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut surfboard table on splayed legs with a vase, a book and a record.",
+   "blend": "assets/blender/furniture/coffee_table_midcentury.blend",
+   "glb": "assets/models/furniture/coffee_table_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_midcentury_01.glb",
+   "size_m": [
+    1.4,
+    0.607,
+    0.595
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 592,
+   "materials": [
+    "wood_walnut",
+    "burnt_orange",
+    "teal",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -6389,6 +6780,48 @@
    }
   },
   {
+   "id": "desk_chair_midcentury_01",
+   "name": "Shell swivel chair",
+   "family": "desk_chair_midcentury",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teal moulded shell on a five-star swivel base.",
+   "blend": "assets/blender/furniture/desk_chair_midcentury.blend",
+   "glb": "assets/models/furniture/desk_chair_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_midcentury_01.glb",
+   "size_m": [
+    0.612,
+    0.585,
+    0.82
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1156,
+   "materials": [
+    "metal_black",
+    "rubber",
+    "teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_chair_minimal_01",
    "name": "Minimal felt task chair",
    "family": "desk_chair_minimal",
@@ -6468,6 +6901,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/desk_chair_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_midcentury_01",
+   "name": "Walnut desk",
+   "family": "desk_midcentury",
+   "group": "study",
+   "type": "desk",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut desk with a floating mustard drawer pod and a brass lamp.",
+   "blend": "assets/blender/furniture/desk_midcentury.blend",
+   "glb": "assets/models/furniture/desk_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/desk_midcentury_01.glb",
+   "size_m": [
+    1.338,
+    0.66,
+    1.089
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 600,
+   "materials": [
+    "wood_walnut",
+    "mustard",
+    "brass",
+    "teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -6798,6 +7274,48 @@
    }
   },
   {
+   "id": "dining_chair_midcentury_01",
+   "name": "Shell dining chair",
+   "family": "dining_chair_midcentury",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Mustard moulded shell chair on walnut dowel legs with wire braces.",
+   "blend": "assets/blender/furniture/dining_chair_midcentury.blend",
+   "glb": "assets/models/furniture/dining_chair_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_midcentury_01.glb",
+   "size_m": [
+    0.515,
+    0.55,
+    0.824
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 848,
+   "materials": [
+    "wood_walnut",
+    "metal_black",
+    "mustard"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_chair_minimal_01",
    "name": "Minimal dining chair",
    "family": "dining_chair_minimal",
@@ -7079,6 +7597,47 @@
    }
   },
   {
+   "id": "dining_table_midcentury_01",
+   "name": "Walnut racetrack table",
+   "family": "dining_table_midcentury",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Racetrack walnut dining table on splayed legs with a teal bowl.",
+   "blend": "assets/blender/furniture/dining_table_midcentury.blend",
+   "glb": "assets/models/furniture/dining_table_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/dining_table_midcentury_01.glb",
+   "size_m": [
+    1.9,
+    0.95,
+    0.809
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 490,
+   "materials": [
+    "wood_walnut",
+    "teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_table_minimal_01",
    "name": "Minimal dining table",
    "family": "dining_table_minimal",
@@ -7319,6 +7878,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/dresser.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_midcentury_01",
+   "name": "Walnut lowboy",
+   "family": "dresser_midcentury",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Six-drawer walnut lowboy with a teal vase and a record.",
+   "blend": "assets/blender/furniture/dresser_midcentury.blend",
+   "glb": "assets/models/furniture/dresser_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/dresser_midcentury_01.glb",
+   "size_m": [
+    1.52,
+    0.49,
+    1.07
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1216,
+   "materials": [
+    "wood_walnut",
+    "wood_dark",
+    "teal",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -7690,6 +8292,52 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/nightstand.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_midcentury_01",
+   "name": "Mid-century nightstand",
+   "family": "nightstand_midcentury",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut nightstand with an orange drawer, cubby and mushroom lamp.",
+   "blend": "assets/blender/furniture/nightstand_midcentury.blend",
+   "glb": "assets/models/furniture/nightstand_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/nightstand_midcentury_01.glb",
+   "size_m": [
+    0.5,
+    0.417,
+    0.719
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 750,
+   "materials": [
+    "wood_walnut",
+    "burnt_orange",
+    "brass",
+    "wood_dark",
+    "ceramic_white",
+    "mustard",
+    "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -8226,6 +8874,48 @@
    }
   },
   {
+   "id": "side_table_midcentury_01",
+   "name": "Hairpin side table",
+   "family": "side_table_midcentury",
+   "group": "living",
+   "type": "side_table",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round walnut side table on brass hairpin legs.",
+   "blend": "assets/blender/furniture/side_table_midcentury.blend",
+   "glb": "assets/models/furniture/side_table_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/side_table_midcentury_01.glb",
+   "size_m": [
+    0.48,
+    0.48,
+    0.665
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 664,
+   "materials": [
+    "wood_walnut",
+    "brass",
+    "teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "side_table_minimal_01",
    "name": "Minimal pedestal side table",
    "family": "side_table_minimal",
@@ -8422,6 +9112,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sideboard.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_midcentury_01",
+   "name": "Walnut sideboard",
+   "family": "sideboard_midcentury",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut sideboard with orange drawer fronts and brass pulls.",
+   "blend": "assets/blender/furniture/sideboard_midcentury.blend",
+   "glb": "assets/models/furniture/sideboard_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/sideboard_midcentury_01.glb",
+   "size_m": [
+    1.62,
+    0.514,
+    0.988
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1488,
+   "materials": [
+    "wood_walnut",
+    "brass",
+    "burnt_orange",
+    "teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -8760,6 +9493,49 @@
     "seat_height": 0.44
    },
    "preview": "docs/asset_previews/sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_midcentury_01",
+   "name": "Mid-century sofa",
+   "family": "sofa_midcentury",
+   "group": "living",
+   "type": "sofa",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Mustard sofa on a walnut frame with tapered legs, bolster arms and buttoned back.",
+   "blend": "assets/blender/furniture/sofa_midcentury.blend",
+   "glb": "assets/models/furniture/sofa_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/sofa_midcentury_01.glb",
+   "size_m": [
+    2.12,
+    0.875,
+    0.896
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2044,
+   "materials": [
+    "wood_walnut",
+    "mustard",
+    "teal",
+    "burnt_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -9141,6 +9917,51 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/tv_unit.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_midcentury_01",
+   "name": "Walnut credenza",
+   "family": "tv_unit_midcentury",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Long walnut credenza with teal sliding doors, a slatted centre and a record player.",
+   "blend": "assets/blender/furniture/tv_unit_midcentury.blend",
+   "glb": "assets/models/furniture/tv_unit_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_midcentury_01.glb",
+   "size_m": [
+    1.9,
+    0.474,
+    0.919
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 992,
+   "materials": [
+    "wood_walnut",
+    "teal",
+    "brass",
+    "wood_dark",
+    "charcoal",
+    "mustard"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -9574,6 +10395,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/wardrobe.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_midcentury_01",
+   "name": "Walnut wardrobe",
+   "family": "wardrobe_midcentury",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut two-door wardrobe with brass bar pulls on tapered legs.",
+   "blend": "assets/blender/furniture/wardrobe_midcentury.blend",
+   "glb": "assets/models/furniture/wardrobe_midcentury_01.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_midcentury_01.glb",
+   "size_m": [
+    1.22,
+    0.634,
+    1.95
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 668,
+   "materials": [
+    "wood_walnut",
+    "brass",
+    "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -12343,6 +13206,51 @@
    }
   },
   {
+   "id": "plant_midcentury_01",
+   "name": "Monstera on a stand",
+   "family": "plant_midcentury",
+   "group": "plants",
+   "type": "plant",
+   "style": "mid_century",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Monstera in a white pot on a walnut tripod plant stand.",
+   "blend": "assets/blender/plants/plant_midcentury.blend",
+   "glb": "assets/models/plants/plant_midcentury_01.glb",
+   "res_path": "res://assets/models/plants/plant_midcentury_01.glb",
+   "size_m": [
+    1.069,
+    1.053,
+    1.493
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1044,
+   "materials": [
+    "wood_walnut",
+    "ceramic_white",
+    "soil",
+    "stem",
+    "leaf_dark",
+    "leaf"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "plant_minimal_01",
    "name": "Snake plant",
    "family": "plant_minimal",
@@ -12810,7 +13718,7 @@
    }
   }
  ],
- "generated": "2026-12-05 09:23",
+ "generated": "2026-12-05 09:26",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",
