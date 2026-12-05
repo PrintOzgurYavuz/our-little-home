@@ -108,4 +108,5 @@ rotation = Vector3(-0.38, -2.5, 0)
 light_color = Color(1, 0.76, 0.52, 1)
 light_energy = 1.15
 shadow_enabled = true
+directional_shadow_mode = 1
 directional_shadow_max_distance = 60.0

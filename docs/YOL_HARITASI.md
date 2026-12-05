@@ -92,7 +92,7 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - Serbest yerleştirme: yeni bir yere eşya ekleme, taşıma, döndürme. Bu çok daha büyük bir iş.
 - Ses üretimi (ACE-Step ve Stable Audio Open Small); senin kararını bekliyor.
 - Telefondan iş bırakma (`docs/INBOX.md`); senin kararını bekliyor.
-- Mobil sürüm için performans hafifletme.
+- Mobil sürüm için performans hafifletme. İlk adım atıldı: `docs/PERFORMANCE.md`.
 
 ## İlerleme notları
 
@@ -111,3 +111,7 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - **5 Aralık, akşam: Faz 3 (karakter) bitti.**
   - İki karakter, seçim ekranları ve V görünümü hazır; testler geçiyor ve ekran görüntüleriyle baktım.
   - Sırada performans kontrolü (2) ve Furnish/Decorate/malzeme eşitlemesi (4) var.
+- **5 Aralık, akşam: Performans kontrolü (2) bitti.**
+  - Çizim çağrılarının çoğu güneşin gölgesinden geliyordu.
+  - Gölge iki parçaya indirildi; çok küçük eşyalar artık gölge vermiyor, uzaktaki küçük eşyalar çizilmiyor.
+  - Çizim çağrıları %25-63 azaldı ve görüntü aynı kaldı (`docs/PERFORMANCE.md`).

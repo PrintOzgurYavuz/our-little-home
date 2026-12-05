@@ -2330,3 +2330,13 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - New `tests/avatar_test.tscn` passes; all 18 other tests pass (`release_settings_test` again printed "passed" and then exited with 139, the known thread-on-quit crash).
   - Screenshots with `tools/avatar_shot.tscn` and `tools/avatar_game_shot.tscn`: both characters front, face, side walking and back; in the living room and the street in third person; first person looking down; the Settings panel. The Settings panel first ran off a 720-pixel-high window and was made more compact.
 - Not done yet: sending the avatar state between the two computers (live presence). See `docs/YOL_HARITASI.md`.
+
+### 5 December 2026 --- Performance check: fewer draw calls
+
+- The user asked for a performance check (roadmap item 2). Details and numbers are in `docs/PERFORMANCE.md`.
+- `tools/perf_probe.tscn` measures frame time, draw calls and objects at seven places. Up to 7,800 draw calls per frame were found, about 85% of them from the sun's four-split shadow map.
+- Changed:
+  - The sun's shadow now uses two splits (`house.tscn`).
+  - The new `RenderBudget` node (added by `game.gd`): objects under 35 cm cast no sun shadow; objects under 70 cm are not drawn beyond 22 m and those under 1.6 m beyond 45 m. Big objects, meshes with their own range and the player's character are left alone. Later meshes are tuned as they appear.
+- Result: draw calls fell by 25--63% (living room 7,799 → 3,076; upstairs 7,340 → 2,838). Frame times fell by 10--40%. Before/after screenshots look the same apart from a slightly weaker far patio shadow.
+- New `tests/render_budget_test.tscn` passes, and all 19 other tests pass.

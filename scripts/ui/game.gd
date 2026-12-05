@@ -29,6 +29,8 @@ func _ready() -> void:
 	furnish_panel.name = "FurnishPanel"
 	add_child(furnish_panel)
 	UIManager.register_furnish_panel(furnish_panel)
+	# Fewer draw calls for small things (shadows, far away); see RenderBudget.
+	add_child(RenderBudget.new())
 	AppManager.set_paused(false)
 	AudioManager.start_background_music()
 
