@@ -16,7 +16,8 @@ Experiments (only for that run, nothing is saved): `noshadow`, `split2`, `smalln
 
 ## What was changed
 
-- **Sun shadow with two splits instead of four** (`scenes/house/house.tscn`, `directional_shadow_mode = 1`). Nearby shadows look the same in the screenshots.
+- **Sun shadow** (`scenes/house/house.tscn`): first two splits instead of four. The player saw blurry shadows a few metres away, so on 5 Dec 2026 it went back to **four splits**, with the shadow distance cut to **45 m** and `blend_splits` on (no visible seam between splits). The living room is now about 5,300 draw calls and 7.5 ms. Most of the saving still comes from `RenderBudget` below.
+- **Texture sharpness**: anisotropic filtering 16x for every texture (`project.godot`), and `RenderBudget` switches textured materials of the house to the anisotropic filter. Floors and decks no longer blur into a flat colour a few metres away.
 - **`RenderBudget`** (`scripts/house/render_budget.gd`), added by `game.gd`:
   - Objects smaller than 35 cm (diagonal) no longer cast sun shadows.
   - Objects smaller than 70 cm are not drawn beyond 22 m. Those up to 1.6 m are not drawn beyond 45 m. This matters from the garden and the street.
@@ -26,7 +27,7 @@ Experiments (only for that run, nothing is saved): `noshadow`, `split2`, `smalln
 
 | Place | Draw calls before | after | Frame time before (ms) | after |
 |---|---|---|---|---|
-| Living room | 7,799 | 3,076 | 8.6 | 5.5 |
+| Living room | 7,799 | 3,076 (two splits; 5,300 with four) | 8.6 | 5.5 (7.5 with four) |
 | Kitchen | 2,023 | 1,567 | 4.1 | 3.8 |
 | Hall | 4,166 | 2,857 | 6.7 | 5.6 |
 | Upstairs | 7,340 | 2,838 | 7.9 | 4.8 |

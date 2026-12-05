@@ -1,5 +1,7 @@
 extends Node
-## Checks the player's character: both kinds build, walking moves the limbs,
+## Checks the player's character: both Blender models load with their
+## animations, the animation follows speed and the body turns to the movement,
+## the holding pose and photo in hands work,
 ## the network state round-trips, the setting is validated and saved, the
 ## player carries the avatar (shadow only in first person, seen from behind
 ## with V) and both choosers offer the two characters. The settings file is
@@ -19,44 +21,58 @@ func _run_tests() -> void:
 	var settings_backup_before: Dictionary = _snapshot_file(SaveManager.SETTINGS_FILE + ".bak")
 	var kind_before: String = SaveManager.get_avatar_kind()
 
-	# Both kinds build with their joints.
+	# Both kinds load the Blender model with a skeleton and six animations.
 	for kind: String in Avatar.KINDS:
 		var avatar: Avatar = Avatar.new(kind)
 		add_child(avatar)
 		await get_tree().process_frame
-		for joint: String in ["Body/Spine", "Body/Spine/Head", "Body/Spine/ArmLeft", "Body/Spine/ArmRight", "Body/LegLeft", "Body/LegRight"]:
-			_check(avatar.get_node_or_null(joint) != null, "%s avatar should have %s." % [kind, joint])
-		var has_long_hair: bool = avatar.find_child("HairLong", true, false) != null
-		_check(has_long_hair == (kind == "female"), "Only the female avatar should have long hair.")
-		var has_skirt: bool = avatar.find_child("Skirt", true, false) != null
-		_check(has_skirt == (kind == "female"), "Only the female avatar should wear a skirt.")
+		_check(avatar.find_children("*", "Skeleton3D", true, false).size() == 1, "%s avatar should have one skeleton." % kind)
+		var players: Array[Node] = avatar.find_children("*", "AnimationPlayer", true, false)
+		_check(players.size() == 1, "%s avatar should have an AnimationPlayer." % kind)
+		if players.size() == 1:
+			for animation_name: String in ["Idle", "Walk", "Run", "HoldIdle", "HoldWalk", "HoldRun"]:
+				_check((players[0] as AnimationPlayer).has_animation(animation_name), "%s avatar should have the %s animation." % [kind, animation_name])
 		var top: float = _top_of(avatar)
-		_check(top > 1.65 and top < 1.85, "%s avatar should be about 1.7 m tall (got %.2f)." % [kind, top])
+		_check(top > 1.6 and top < 1.9, "%s avatar should be about 1.7 m tall (got %.2f)." % [kind, top])
+		_check(avatar.get_animation_name() == "Idle", "A standing avatar should play Idle.")
 		avatar.queue_free()
 	_check(Avatar.clean_kind("robot") == Avatar.DEFAULT_KIND, "Unknown kinds should fall back to the default.")
 
-	# Walking swings the legs in opposite directions; standing brings them back.
+	# Animation follows speed; the body turns towards the movement.
 	var walker: Avatar = Avatar.new("male")
 	add_child(walker)
-	walker.set_motion(4.5, true)
-	for i: int in 40:
+	await get_tree().process_frame
+	walker.set_motion(1.4, true, Vector3(0.0, 0.0, -1.0))
+	await get_tree().process_frame
+	_check(walker.get_animation_name() == "Walk", "Slow movement should play Walk (got %s)." % walker.get_animation_name())
+	_check(absf(walker.get_animation_speed() - 1.0) < 0.05, "Walk at 1.4 m/s should play at normal speed.")
+	walker.set_motion(0.7, true, Vector3(0.0, 0.0, -1.0))
+	await get_tree().process_frame
+	_check(walker.get_animation_speed() < 0.6, "Slower walking should slow the animation.")
+	walker.set_motion(4.5, true, Vector3(1.0, 0.0, 0.0))
+	for i: int in 60:
 		await get_tree().process_frame
-	var leg_left: Node3D = walker.get_node("Body/LegLeft")
-	var leg_right: Node3D = walker.get_node("Body/LegRight")
-	var swung: bool = false
-	for i: int in 30:
+	_check(walker.get_animation_name() == "Run", "Fast movement should play Run.")
+	var run_rate: float = walker.get_animation_speed() * Avatar.RUN_STRIDE / Avatar.RUN_CYCLE
+	_check(absf(run_rate - 4.5) < 0.3, "Run should cover the ground it moves over (%.2f m/s)." % run_rate)
+	_check(absf(angle_difference(walker.get_facing(), -PI / 2.0)) < 0.1, "Moving right should turn the body right (facing %.2f)." % walker.get_facing())
+	walker.set_motion(4.5, false, Vector3(1.0, 0.0, 0.0))
+	await get_tree().process_frame
+	_check(walker.get_animation_name() == "Idle", "In the air the run should stop.")
+	walker.set_holding(true)
+	walker.set_motion(1.4, true, Vector3(1.0, 0.0, 0.0))
+	for i: int in 60:
 		await get_tree().process_frame
-		if absf(leg_left.rotation.x) > 0.1 and signf(leg_left.rotation.x) != signf(leg_right.rotation.x):
-			swung = true
-	_check(swung, "Walking should swing the legs opposite each other.")
+	_check(walker.get_animation_name() == "HoldWalk", "Holding something should use the hold animations.")
+	_check(absf(walker.get_facing()) < 0.1, "Holding something should face forward.")
+	var hold: Transform3D = walker.get_hold_transform()
+	var hold_local: Vector3 = walker.to_local(hold.origin)
+	_check(hold_local.y > 0.8 and hold_local.y < 1.5 and hold_local.z < -0.1, "The held photo should be in front of the chest (got %s)." % hold_local)
+	walker.set_holding(false)
 	walker.set_motion(0.0, true)
-	for i: int in 90:
-		await get_tree().process_frame
-	_check(absf(leg_left.rotation.x) < 0.05, "Standing still should bring the legs back together.")
 	walker.set_kind("female")
 	await get_tree().process_frame
-	_check(walker.find_child("HairLong", true, false) != null, "set_kind should rebuild the body as the other kind.")
-	_check(walker.get_node("Body").get_child_count() > 0, "The rebuilt body should have parts.")
+	_check(walker.kind == "female" and walker.find_children("*", "Skeleton3D", true, false).size() == 1, "set_kind should load the other model.")
 
 	# Network state round trip (for the partner's avatar later).
 	walker.global_position = Vector3(1.0, 0.0, 2.0)
@@ -100,15 +116,35 @@ func _run_tests() -> void:
 	_check(player != null and player.avatar != null, "The player should carry an avatar.")
 	if player != null and player.avatar != null:
 		_check(player.avatar.kind == "male", "The player's avatar should follow the setting.")
-		var face: MeshInstance3D = player.avatar.find_child("Face", true, false) as MeshInstance3D
+		var face: MeshInstance3D = player.avatar.find_children("*", "MeshInstance3D", true, false).front() as MeshInstance3D
 		_check(face != null and face.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY, "In first person the body should only cast its shadow.")
 		SaveManager.set_avatar_kind("female")
 		await get_tree().process_frame
 		_check(player.avatar.kind == "female", "Changing the setting should change the player's avatar at once.")
 		player.set_third_person(true)
 		await get_tree().process_frame
-		face = player.avatar.find_child("Face", true, false) as MeshInstance3D
+		face = player.avatar.find_children("*", "MeshInstance3D", true, false).front() as MeshInstance3D
 		_check(face != null and face.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON, "In third person the body should be seen.")
+		var carry: PhotoCarryController = player.photo_carry_controller
+		var memories: Array[MemoryRecord] = SaveManager.get_all_memories()
+		if not memories.is_empty() and not carry.start_carry(memories[0].id).has("error"):
+			for i: int in 3:
+				await get_tree().process_frame
+			_check(player.third_person, "Taking a photo should keep the view from behind.")
+			_check(player.avatar.holding, "Carrying a photo should show the holding pose.")
+			var polaroid: Node3D = carry.get_child(0) as Node3D
+			_check(polaroid.top_level and polaroid.global_position.distance_to(player.avatar.get_hold_transform().origin) < 0.05, "In the view from behind the photo should be in the hands.")
+			player.set_third_person(false)
+			for i: int in 2:
+				await get_tree().process_frame
+			_check(not polaroid.top_level and polaroid.position.is_equal_approx(PhotoCarryController.POLAROID_EYE_POSITION), "In first person the photo should go back before the eyes.")
+			carry.clear_carry()
+			await get_tree().process_frame
+			_check(not player.avatar.holding, "Putting the photo away should end the holding pose.")
+			player.set_third_person(true)
+			await get_tree().process_frame
+		else:
+			print("No memory to carry in this save; the photo-in-hands check was skipped.")
 		_check(player.camera.position.z > 0.3, "In third person the camera should sit behind the player.")
 		var ray: RayCast3D = player.get_node("Camera3D/InteractionController/RayCast3D")
 		_check(ray.target_position.length() > PlayerController.INTERACTION_DISTANCE, "The reach should grow by the camera distance in third person.")

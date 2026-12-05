@@ -8,24 +8,31 @@ The player has a visible body. It is chosen when a home is created and can be ch
   - Woman: long dark brown hair with face-framing locks, a dusty-rose jumper, an oatmeal skirt.
   - Man: short dark hair with a soft quiff, a sage-green jumper, beige trousers.
 - About 1.72 m tall, so the eyes sit near the first-person camera (1.6 m).
-- They are built in code from capsules, spheres and boxes (`scripts/player/avatar.gd`), not imported from Blender. Each body part hangs from a joint (hips, shoulders, neck), which makes simple animation easy and keeps them light: about 25 small meshes and 8 shared materials each.
+- **Made in Blender** (since 5 Dec 2026) by `assets/blender/scripts/build_characters.py`, which builds, rigs, animates and exports both:
+  ```
+  blender -b --factory-startup -P assets/blender/scripts/build_characters.py -- <project folder>
+  ```
+  - Output: `assets/characters/woman.glb` and `man.glb`, plus the `.blend` files in `assets/blender/characters/` for editing by hand.
+  - The body is a Skin-modifier figure, smoothed (Subdivision level 2); head, eyes, hair and skirt are separate parts joined into one mesh. Colours are material slots (skin, hair, top, bottom, shoes, eyes, cheeks).
+  - An 18-bone skeleton (hips, spine, chest, neck, head, shoulders, arms, hands, legs, feet), with weights from the distance to each bone.
 
 ## Animation
 
-All of it is procedural in `Avatar._process`:
+Six animations made in Blender (24 fps): **Idle** (breathing, slight sway), **Walk**, **Run**, and **HoldIdle**, **HoldWalk**, **HoldRun** with both hands held in front of the chest.
 
-- **Walking:** legs and arms swing in opposite directions, with a small bob and body twist. The swing grows with speed, and the cycle follows the distance walked (1.25 m per two steps), so the feet do not slide much.
-- **Standing:** breathing, a slight arm sway, a slow head turn and blinking every 2.5 to 5.5 seconds.
-- **In the air:** arms lift and the legs bend a little.
+- `Avatar` (`scripts/player/avatar.gd`) picks one by speed: standing, walking below 2.6 m/s, running above.
+- **Playback follows speed:** one Walk cycle covers 1.4 m and one Run cycle 3.6 m. The animation speed is set so the feet cover the ground the body moves over (no sliding, and no fast run at walking speed).
+- **Facing:** the body turns smoothly towards where the player moves (strafing left turns it left), not only where the mouse looks. While holding something it faces forward.
+- Changes blend over 0.22 s.
 
 ## In the game
 
-- `PlayerController` adds an `Avatar` child and calls `set_motion(speed, on_floor)` every physics frame.
+- `PlayerController` adds an `Avatar` child and calls `set_motion(speed, on_floor, direction)` every physics frame.
 - **First person:** the body only casts a shadow, so it never blocks the view but its shadow is on the floor.
 - **V** switches to a view from behind the right shoulder and back.
   - The camera is pulled in before walls (a physics ray), so it does not go through them indoors.
   - The interaction reach grows by the camera distance, so E reaches the same things as from the eyes. The player's own body is excluded from the ray.
-  - Picking up a photo returns to first person, because a carried photo is held in front of the eyes.
+  - Picking up a photo or a letter keeps this view: the character holds it in both hands in front of the chest (the Hold animations). In first person it is held before the eyes as before.
 - **Choice:**
   - My Homes → Add a home → "Just for me" or "Shared with someone": "Who will you be in this home?" with two turning previews (`AvatarChooser`). The choice is saved when the home is created.
   - Settings has the same two cards. A change shows at once.

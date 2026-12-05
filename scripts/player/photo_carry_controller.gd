@@ -19,9 +19,9 @@ var _target_placement_rotation: float = 0.0
 func _ready() -> void:
 	_polaroid = POLAROID_SCENE.instantiate() as PolaroidPhoto
 	add_child(_polaroid)
-	_polaroid.position = Vector3(0.32, -0.28, -0.82)
-	_polaroid.rotation_degrees = Vector3(-8.0, -12.0, 7.0)
-	_polaroid.scale = Vector3.ONE * 0.72
+	_polaroid.position = POLAROID_EYE_POSITION
+	_polaroid.rotation_degrees = POLAROID_EYE_ROTATION
+	_polaroid.scale = Vector3.ONE * POLAROID_EYE_SCALE
 	_polaroid.hide()
 	_placement_preview = POLAROID_SCENE.instantiate() as PolaroidPhoto
 	add_child(_placement_preview)
@@ -29,7 +29,45 @@ func _ready() -> void:
 	_placement_preview.hide()
 
 
+## In the view from behind (V) the carried photo or letter sits in the
+## character's hands; in first person it is held in front of the eyes.
+const POLAROID_EYE_POSITION: Vector3 = Vector3(0.32, -0.28, -0.82)
+const POLAROID_EYE_ROTATION: Vector3 = Vector3(-8.0, -12.0, 7.0)
+const POLAROID_EYE_SCALE: float = 0.72
+const LETTER_EYE_POSITION: Vector3 = Vector3(0.3, -0.26, -0.7)
+const LETTER_EYE_ROTATION: Vector3 = Vector3(-14.0, -12.0, 6.0)
+const HAND_SCALE: float = 0.6
+
+
+## The player's own character when the view from behind is on, else null.
+func _hand_avatar() -> Avatar:
+	var player: PlayerController = get_parent().get_parent() as PlayerController if get_parent() != null else null
+	if player == null or not player.third_person or not is_instance_valid(player.avatar):
+		return null
+	return player.avatar
+
+
+func _place_in_hands() -> void:
+	var avatar: Avatar = _hand_avatar()
+	for visual: Node3D in [_polaroid, _letter_in_hand]:
+		if not is_instance_valid(visual) or not visual.visible:
+			continue
+		var is_letter: bool = visual == _letter_in_hand
+		if avatar != null:
+			visual.top_level = true
+			var hold: Transform3D = avatar.get_hold_transform()
+			visual.global_transform = Transform3D(hold.basis.scaled(Vector3.ONE * HAND_SCALE), hold.origin)
+		elif visual.top_level:
+			visual.top_level = false
+			visual.transform = Transform3D.IDENTITY
+			visual.position = LETTER_EYE_POSITION if is_letter else POLAROID_EYE_POSITION
+			visual.rotation_degrees = LETTER_EYE_ROTATION if is_letter else POLAROID_EYE_ROTATION
+			visual.scale = Vector3.ONE * (1.0 if is_letter else POLAROID_EYE_SCALE)
+
+
 func _process(delta: float) -> void:
+	if is_carrying():
+		_place_in_hands()
 	if (
 		not is_carrying()
 		or AppManager.is_paused
@@ -85,8 +123,8 @@ func start_letter_carry(letter_id: String, initial_rotation: float = 0.0) -> Dic
 	_target_placement_rotation = _placement_rotation
 	_letter_in_hand = _make_letter_visual(letter, "LetterInHand")
 	add_child(_letter_in_hand)
-	_letter_in_hand.position = Vector3(0.3, -0.26, -0.7)
-	_letter_in_hand.rotation_degrees = Vector3(-14.0, -12.0, 6.0)
+	_letter_in_hand.position = LETTER_EYE_POSITION
+	_letter_in_hand.rotation_degrees = LETTER_EYE_ROTATION
 	_letter_preview = _make_letter_visual(letter, "LetterPreview")
 	add_child(_letter_preview)
 	_letter_preview.top_level = true

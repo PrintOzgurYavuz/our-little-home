@@ -55,12 +55,9 @@ func set_third_person(enabled: bool) -> void:
 
 
 func _process(_delta: float) -> void:
-	if third_person:
-		var carry: PhotoCarryController = photo_carry_controller
-		if is_instance_valid(carry) and carry.is_carrying():
-			# A carried photo is held in front of the eyes, so look from them.
-			set_third_person(false)
-			return
+	var carrying: bool = is_instance_valid(photo_carry_controller) and photo_carry_controller.is_carrying()
+	if is_instance_valid(avatar) and avatar.holding != carrying:
+		avatar.set_holding(carrying)
 	_update_camera()
 
 
@@ -139,7 +136,9 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	if is_instance_valid(avatar):
-		avatar.set_motion(Vector2(velocity.x, velocity.z).length(), is_on_floor())
+		# The body turns towards where it walks, in the player's own space.
+		var local_direction: Vector3 = Vector3(input_direction.x, 0.0, input_direction.y)
+		avatar.set_motion(Vector2(velocity.x, velocity.z).length(), is_on_floor(), local_direction)
 	_update_footsteps()
 
 

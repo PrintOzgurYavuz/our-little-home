@@ -2353,3 +2353,24 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - A server without the new functions switches choice sync off without breaking the rest.
 - Checks: the new `tests/choice_sync_test.tscn` (fake server) passes. Details in `docs/sync_design.md`.
 - Applied live the same evening: the user signed in to the Supabase dashboard in Chrome, and the migration was run in the SQL Editor ("Success. No rows returned"). The dashboard warned about a destructive operation; this came from `drop policy if exists` on the new table's own policy. `tools/live_sync_probe.tscn` gained choice checks (sent, received, changed by the partner, back to original after a fresh download); all 33 checks passed with the two test accounts.
+
+### 5 December 2026 --- Characters remade in Blender; sharper shadows; photo in hands
+
+- User feedback after playing:
+  - shadows and textures blur a few metres away;
+  - the run is too fast and the body does not turn where it walks;
+  - picking up a photo leaves the view from behind, and there is no holding pose;
+  - the code-built characters were not wanted: they should be made in Blender with real animations.
+- Shadows: back to four splits, with the distance cut to 45 m and `blend_splits` on. Textures use 16x anisotropic filtering (`project.godot`, and `RenderBudget` switches textured house materials to it). See `docs/PERFORMANCE.md`.
+- Characters:
+  - `assets/blender/scripts/build_characters.py` (Blender 5.3) builds, rigs (18 bones) and animates both characters and exports `assets/characters/woman.glb` and `man.glb`.
+  - The animations are Idle, Walk, Run, HoldIdle, HoldWalk and HoldRun. `.blend` copies are in `assets/blender/characters/`.
+  - `Avatar` was rewritten to load them. The animation speed follows the movement speed (Walk 1.4 m and Run 3.6 m per cycle), and the body turns smoothly towards the movement direction.
+- Photo in hands:
+  - `PlayerController` no longer leaves the view from behind when something is carried.
+  - The avatar switches to the Hold animations, and `PhotoCarryController` puts the photo or letter between the hands (`Avatar.get_hold_transform()`).
+  - In first person, the photo goes back before the eyes.
+- Checks:
+  - `tests/avatar_test.tscn` was rewritten for the Blender models: animations, speed, facing, holding, photo in hands. It passes.
+  - The other 21 tests pass. `material_customization_test` failed once in the full run; it passed twice alone.
+  - Screenshots with `tools/avatar_shot.tscn` and `tools/avatar_game_shot.tscn`.

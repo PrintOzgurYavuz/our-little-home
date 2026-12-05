@@ -6,7 +6,9 @@ class_name RenderBudget
 ##   - stops tiny objects (cups, books, frames' trims...) casting sun shadows;
 ##   - hides small objects beyond 22 m and medium ones beyond 45 m, with a
 ##     short fade margin, so the garden and the street draw less of the house;
-##   - tunes meshes added later too (Furnish models, decor, photos).
+##   - tunes meshes added later too (Furnish models, decor, photos);
+##   - turns on anisotropic filtering for textured materials, so floors,
+##     decks and grass stay sharp at a low angle further away.
 ## Meshes that already have a visibility range, and the player's own body,
 ## are left alone.
 
@@ -60,7 +62,10 @@ static func tune_tree(root: Node) -> int:
 
 ## Returns true when the mesh was changed.
 static func tune(mesh: MeshInstance3D) -> bool:
-	if mesh.mesh == null or mesh.visibility_range_end > 0.0 or _skipped(mesh):
+	if mesh.mesh == null or _skipped(mesh):
+		return false
+	_sharpen_materials(mesh)
+	if mesh.visibility_range_end > 0.0:
 		return false
 	var size: float = (mesh.global_transform * mesh.get_aabb()).size.length()
 	if size <= 0.0 or size >= MEDIUM_SIZE:
@@ -71,6 +76,33 @@ static func tune(mesh: MeshInstance3D) -> bool:
 	mesh.visibility_range_end_margin = RANGE_MARGIN
 	mesh.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 	return true
+
+
+static var _sharpened: Dictionary = {}
+
+
+static func _sharpen_materials(mesh: MeshInstance3D) -> void:
+	var materials: Array[Material] = []
+	if mesh.material_override != null:
+		materials.append(mesh.material_override)
+	for index: int in mesh.mesh.get_surface_count():
+		var surface: Material = mesh.get_active_material(index)
+		if surface != null:
+			materials.append(surface)
+	for material: Material in materials:
+		if not material is BaseMaterial3D:
+			continue
+		var base: BaseMaterial3D = material as BaseMaterial3D
+		var key: int = base.get_instance_id()
+		if _sharpened.has(key):
+			continue
+		_sharpened[key] = true
+		if base.albedo_texture == null:
+			continue
+		if base.texture_filter == BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS:
+			base.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		elif base.texture_filter == BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS:
+			base.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC
 
 
 static func _skipped(node: Node) -> bool:
