@@ -1320,6 +1320,94 @@
    }
   },
   {
+   "id": "floor_lamp_midcentury_02",
+   "name": "Three cone floor lamp",
+   "family": "floor_lamp_midcentury",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Brass floor lamp with three coloured cones.",
+   "blend": "assets/blender/decor/floor_lamp_midcentury.blend",
+   "glb": "assets/models/decor/floor_lamp_midcentury_02.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_midcentury_02.glb",
+   "size_m": [
+    0.686,
+    0.623,
+    1.51
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 556,
+   "materials": [
+    "metal_black",
+    "brass",
+    "mustard",
+    "lamp_glow",
+    "teal",
+    "burnt_orange"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_midcentury_03",
+   "name": "Mid-century lamp, recoloured",
+   "family": "floor_lamp_midcentury",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The floor lamp in other colours.",
+   "blend": "assets/blender/decor/floor_lamp_midcentury.blend",
+   "glb": "assets/models/decor/floor_lamp_midcentury_03.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_midcentury_03.glb",
+   "size_m": [
+    0.727,
+    0.713,
+    1.701
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 568,
+   "materials": [
+    "wood_walnut",
+    "brass",
+    "mustard",
+    "teal"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_lamp_minimal_01",
    "name": "Minimal arc floor lamp",
    "family": "floor_lamp_minimal",
@@ -1342,11 +1430,93 @@
    "target_m": [
     null,
     null,
-    1.8
+    null
    ],
    "triangles": 502,
    "materials": [
     "metal_black",
+    "matte_white",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_minimal_02",
+   "name": "Light bar floor lamp",
+   "family": "floor_lamp_minimal",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Slim black light bar on a round base.",
+   "blend": "assets/blender/decor/floor_lamp_minimal.blend",
+   "glb": "assets/models/decor/floor_lamp_minimal_02.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_minimal_02.glb",
+   "size_m": [
+    0.3,
+    0.3,
+    1.72
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 132,
+   "materials": [
+    "metal_black",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_minimal_03",
+   "name": "Minimal arc lamp, white",
+   "family": "floor_lamp_minimal",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White tube arc lamp.",
+   "blend": "assets/blender/decor/floor_lamp_minimal.blend",
+   "glb": "assets/models/decor/floor_lamp_minimal_03.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_minimal_03.glb",
+   "size_m": [
+    0.576,
+    0.3,
+    1.762
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 502,
+   "materials": [
     "matte_white",
     "lamp_glow"
    ],
@@ -1476,6 +1646,92 @@
    "triangles": 568,
    "materials": [
     "birch",
+    "brass",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_scandi_02",
+   "name": "Tripod drum lamp",
+   "family": "floor_lamp_scandi",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Birch tripod lamp with a linen drum shade.",
+   "blend": "assets/blender/decor/floor_lamp_scandi.blend",
+   "glb": "assets/models/decor/floor_lamp_scandi_02.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_scandi_02.glb",
+   "size_m": [
+    0.557,
+    0.551,
+    1.508
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 560,
+   "materials": [
+    "birch",
+    "brass",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_scandi_03",
+   "name": "Scandi floor lamp, white",
+   "family": "floor_lamp_scandi",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The floor lamp in white.",
+   "blend": "assets/blender/decor/floor_lamp_scandi.blend",
+   "glb": "assets/models/decor/floor_lamp_scandi_03.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_scandi_03.glb",
+   "size_m": [
+    0.551,
+    0.537,
+    1.638
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 568,
+   "materials": [
+    "matte_white",
     "brass",
     "lampshade",
     "lamp_glow"
@@ -2240,6 +2496,89 @@
    }
   },
   {
+   "id": "pendant_lamp_midcentury_02",
+   "name": "Brass saucer pendant",
+   "family": "pendant_lamp_midcentury",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Brass saucer pendant with a white diffuser.",
+   "blend": "assets/blender/decor/pendant_lamp_midcentury.blend",
+   "glb": "assets/models/decor/pendant_lamp_midcentury_02.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_midcentury_02.glb",
+   "size_m": [
+    0.6,
+    0.6,
+    0.828
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 558,
+   "materials": [
+    "brass",
+    "charcoal",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_midcentury_03",
+   "name": "Sputnik pendant, black",
+   "family": "pendant_lamp_midcentury",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The sputnik pendant in black.",
+   "blend": "assets/blender/decor/pendant_lamp_midcentury.blend",
+   "glb": "assets/models/decor/pendant_lamp_midcentury_03.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_midcentury_03.glb",
+   "size_m": [
+    0.835,
+    0.818,
+    0.925
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1700,
+   "materials": [
+    "metal_black",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "pendant_lamp_minimal_01",
    "name": "Minimal cone pendant",
    "family": "pendant_lamp_minimal",
@@ -2262,11 +2601,94 @@
    "target_m": [
     null,
     null,
-    1.0
+    null
    ],
    "triangles": 392,
    "materials": [
     "matte_white",
+    "charcoal",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_minimal_02",
+   "name": "Black disc pendant",
+   "family": "pendant_lamp_minimal",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Flat black disc pendant.",
+   "blend": "assets/blender/decor/pendant_lamp_minimal.blend",
+   "glb": "assets/models/decor/pendant_lamp_minimal_02.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_minimal_02.glb",
+   "size_m": [
+    0.5,
+    0.5,
+    0.934
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 712,
+   "materials": [
+    "metal_black",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_minimal_03",
+   "name": "Minimal pendant, black",
+   "family": "pendant_lamp_minimal",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The cylinder pendant in black.",
+   "blend": "assets/blender/decor/pendant_lamp_minimal.blend",
+   "glb": "assets/models/decor/pendant_lamp_minimal_03.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_minimal_03.glb",
+   "size_m": [
+    0.4,
+    0.4,
+    0.865
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 392,
+   "materials": [
+    "metal_black",
     "charcoal",
     "lamp_glow"
    ],
@@ -2395,6 +2817,92 @@
    "triangles": 1120,
    "materials": [
     "matte_white",
+    "lampshade",
+    "linen_shadow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_scandi_02",
+   "name": "Wicker dome pendant",
+   "family": "pendant_lamp_scandi",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Woven wicker dome pendant.",
+   "blend": "assets/blender/decor/pendant_lamp_scandi.blend",
+   "glb": "assets/models/decor/pendant_lamp_scandi_02.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_scandi_02.glb",
+   "size_m": [
+    0.528,
+    0.528,
+    0.82
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1046,
+   "materials": [
+    "matte_white",
+    "linen",
+    "wicker",
+    "lamp_glow",
+    "wood_mid"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_scandi_03",
+   "name": "Scandi pendant, sage",
+   "family": "pendant_lamp_scandi",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The paper pendant with a sage cap.",
+   "blend": "assets/blender/decor/pendant_lamp_scandi.blend",
+   "glb": "assets/models/decor/pendant_lamp_scandi_03.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_scandi_03.glb",
+   "size_m": [
+    0.51,
+    0.51,
+    0.98
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1120,
+   "materials": [
+    "sage",
     "lampshade",
     "linen_shadow"
    ],
@@ -3279,6 +3787,94 @@
    }
   },
   {
+   "id": "rug_midcentury_02",
+   "name": "Abstract blob rug",
+   "family": "rug_midcentury",
+   "group": "living",
+   "type": "rug",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Cream rug with mustard, teal and orange shapes.",
+   "blend": "assets/blender/decor/rug_midcentury.blend",
+   "glb": "assets/models/decor/rug_midcentury_02.glb",
+   "res_path": "res://assets/models/decor/rug_midcentury_02.glb",
+   "size_m": [
+    2.4,
+    1.7,
+    0.015
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 364,
+   "materials": [
+    "cream",
+    "wood_walnut",
+    "mustard",
+    "teal",
+    "burnt_orange"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_midcentury_03",
+   "name": "Mid-century rug, teal",
+   "family": "rug_midcentury",
+   "group": "living",
+   "type": "rug",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The geometric rug on teal.",
+   "blend": "assets/blender/decor/rug_midcentury.blend",
+   "glb": "assets/models/decor/rug_midcentury_03.glb",
+   "res_path": "res://assets/models/decor/rug_midcentury_03.glb",
+   "size_m": [
+    2.4,
+    1.7,
+    0.026
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1352,
+   "materials": [
+    "teal",
+    "wood_walnut",
+    "mustard",
+    "cream",
+    "burnt_orange"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "rug_minimal_01",
    "name": "Minimal grey rug",
    "family": "rug_minimal",
@@ -3299,14 +3895,96 @@
     0.014
    ],
    "target_m": [
-    2.4,
-    1.7,
+    null,
+    null,
     null
    ],
    "triangles": 120,
    "materials": [
     "felt_grey",
     "warm_grey"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_minimal_02",
+   "name": "Ivory line rug",
+   "family": "rug_minimal",
+   "group": "living",
+   "type": "rug",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Ivory rug with one charcoal line.",
+   "blend": "assets/blender/decor/rug_minimal.blend",
+   "glb": "assets/models/decor/rug_minimal_02.glb",
+   "res_path": "res://assets/models/decor/rug_minimal_02.glb",
+   "size_m": [
+    2.4,
+    1.6,
+    0.015
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 56,
+   "materials": [
+    "boucle",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_minimal_03",
+   "name": "Minimal rug, sand",
+   "family": "rug_minimal",
+   "group": "living",
+   "type": "rug",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The plain rug in sand tones.",
+   "blend": "assets/blender/decor/rug_minimal.blend",
+   "glb": "assets/models/decor/rug_minimal_03.glb",
+   "res_path": "res://assets/models/decor/rug_minimal_03.glb",
+   "size_m": [
+    2.4,
+    1.7,
+    0.014
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 120,
+   "materials": [
+    "linen",
+    "ash"
    ],
    "collision": "none",
    "issues": [],
@@ -3436,6 +4114,90 @@
     "sheepskin",
     "felt_grey",
     "dusty_blue"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_scandi_02",
+   "name": "Striped wool rug",
+   "family": "rug_scandi",
+   "group": "living",
+   "type": "rug",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Wool rug with sage and blue stripes and fringes.",
+   "blend": "assets/blender/decor/rug_scandi.blend",
+   "glb": "assets/models/decor/rug_scandi_02.glb",
+   "res_path": "res://assets/models/decor/rug_scandi_02.glb",
+   "size_m": [
+    2.5,
+    1.7,
+    0.015
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1076,
+   "materials": [
+    "rug_wool",
+    "sage",
+    "dusty_blue"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_scandi_03",
+   "name": "Scandi rug, sage",
+   "family": "rug_scandi",
+   "group": "living",
+   "type": "rug",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The rug in sage and wool.",
+   "blend": "assets/blender/decor/rug_scandi.blend",
+   "glb": "assets/models/decor/rug_scandi_03.glb",
+   "res_path": "res://assets/models/decor/rug_scandi_03.glb",
+   "size_m": [
+    2.5,
+    1.7,
+    0.015
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1220,
+   "materials": [
+    "rug_wool",
+    "felt_grey",
+    "sage"
    ],
    "collision": "none",
    "issues": [],
@@ -3940,6 +4702,91 @@
    }
   },
   {
+   "id": "table_lamp_midcentury_02",
+   "name": "Teak gourd lamp",
+   "family": "table_lamp_midcentury",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teak gourd lamp with a cream shade.",
+   "blend": "assets/blender/decor/table_lamp_midcentury.blend",
+   "glb": "assets/models/decor/table_lamp_midcentury_02.glb",
+   "res_path": "res://assets/models/decor/table_lamp_midcentury_02.glb",
+   "size_m": [
+    0.325,
+    0.325,
+    0.504
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 714,
+   "materials": [
+    "teak",
+    "brass",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_midcentury_03",
+   "name": "Mid-century table lamp, teal",
+   "family": "table_lamp_midcentury",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The ceramic lamp in teal.",
+   "blend": "assets/blender/decor/table_lamp_midcentury.blend",
+   "glb": "assets/models/decor/table_lamp_midcentury_03.glb",
+   "res_path": "res://assets/models/decor/table_lamp_midcentury_03.glb",
+   "size_m": [
+    0.36,
+    0.36,
+    0.38
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 490,
+   "materials": [
+    "ceramic_white",
+    "teal",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "table_lamp_minimal_01",
    "name": "Minimal globe lamp",
    "family": "table_lamp_minimal",
@@ -3967,6 +4814,90 @@
    "triangles": 596,
    "materials": [
     "metal_black",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_minimal_02",
+   "name": "Concrete drum lamp",
+   "family": "table_lamp_minimal",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "bedroom, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Concrete base with a white drum shade.",
+   "blend": "assets/blender/decor/table_lamp_minimal.blend",
+   "glb": "assets/models/decor/table_lamp_minimal_02.glb",
+   "res_path": "res://assets/models/decor/table_lamp_minimal_02.glb",
+   "size_m": [
+    0.305,
+    0.305,
+    0.424
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 568,
+   "materials": [
+    "concrete",
+    "metal_black",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_minimal_03",
+   "name": "Minimal globe lamp, ash",
+   "family": "table_lamp_minimal",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "bedroom, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White globe on an ash base.",
+   "blend": "assets/blender/decor/table_lamp_minimal.blend",
+   "glb": "assets/models/decor/table_lamp_minimal_03.glb",
+   "res_path": "res://assets/models/decor/table_lamp_minimal_03.glb",
+   "size_m": [
+    0.24,
+    0.24,
+    0.35
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 596,
+   "materials": [
+    "ash",
     "lamp_glow"
    ],
    "collision": "cylinder",
@@ -4096,6 +5027,88 @@
     "sage",
     "brass",
     "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_scandi_02",
+   "name": "Ceramic mushroom lamp",
+   "family": "table_lamp_scandi",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White ceramic mushroom lamp.",
+   "blend": "assets/blender/decor/table_lamp_scandi.blend",
+   "glb": "assets/models/decor/table_lamp_scandi_02.glb",
+   "res_path": "res://assets/models/decor/table_lamp_scandi_02.glb",
+   "size_m": [
+    0.34,
+    0.34,
+    0.38
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 450,
+   "materials": [
+    "ceramic_white",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_scandi_03",
+   "name": "Mushroom lamp, sage",
+   "family": "table_lamp_scandi",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Sage ceramic mushroom lamp.",
+   "blend": "assets/blender/decor/table_lamp_scandi.blend",
+   "glb": "assets/models/decor/table_lamp_scandi_03.glb",
+   "res_path": "res://assets/models/decor/table_lamp_scandi_03.glb",
+   "size_m": [
+    0.34,
+    0.34,
+    0.38
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 450,
+   "materials": [
+    "sage",
     "lamp_glow"
    ],
    "collision": "cylinder",
@@ -4943,6 +5956,93 @@
    }
   },
   {
+   "id": "wall_art_midcentury_02",
+   "name": "Starburst clock",
+   "family": "wall_art_midcentury",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut and brass starburst wall clock.",
+   "blend": "assets/blender/decor/wall_art_midcentury.blend",
+   "glb": "assets/models/decor/wall_art_midcentury_02.glb",
+   "res_path": "res://assets/models/decor/wall_art_midcentury_02.glb",
+   "size_m": [
+    0.802,
+    0.046,
+    0.702
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1144,
+   "materials": [
+    "wood_walnut",
+    "cream",
+    "brass",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_midcentury_03",
+   "name": "Mid-century print, recoloured",
+   "family": "wall_art_midcentury",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "mid_century",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The abstract print in other colours.",
+   "blend": "assets/blender/decor/wall_art_midcentury.blend",
+   "glb": "assets/models/decor/wall_art_midcentury_03.glb",
+   "res_path": "res://assets/models/decor/wall_art_midcentury_03.glb",
+   "size_m": [
+    0.7,
+    0.034,
+    0.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 344,
+   "materials": [
+    "wood_walnut",
+    "cream",
+    "teal",
+    "burnt_orange",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "wall_art_minimal_01",
    "name": "Minimal ink arc print",
    "family": "wall_art_minimal",
@@ -4963,15 +6063,99 @@
     1.0
    ],
    "target_m": [
-    0.8,
     null,
-    1.0
+    null,
+    null
    ],
    "triangles": 172,
    "materials": [
     "metal_black",
     "matte_white",
     "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_minimal_02",
+   "name": "Line drawing",
+   "family": "wall_art_minimal",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "A single continuous-line drawing.",
+   "blend": "assets/blender/decor/wall_art_minimal.blend",
+   "glb": "assets/models/decor/wall_art_minimal_02.glb",
+   "res_path": "res://assets/models/decor/wall_art_minimal_02.glb",
+   "size_m": [
+    0.6,
+    0.029,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 240,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_minimal_03",
+   "name": "Minimal print, ash frame",
+   "family": "wall_art_minimal",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The block print in an ash frame.",
+   "blend": "assets/blender/decor/wall_art_minimal.blend",
+   "glb": "assets/models/decor/wall_art_minimal_03.glb",
+   "res_path": "res://assets/models/decor/wall_art_minimal_03.glb",
+   "size_m": [
+    0.8,
+    0.036,
+    1.0
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 172,
+   "materials": [
+    "ash",
+    "matte_white",
+    "warm_grey"
    ],
    "collision": "none",
    "issues": [],
@@ -5103,6 +6287,92 @@
     "birch",
     "matte_white",
     "sage",
+    "leaf_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_scandi_02",
+   "name": "Botanical trio",
+   "family": "wall_art_scandi",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Three small birch-framed botanical prints.",
+   "blend": "assets/blender/decor/wall_art_scandi.blend",
+   "glb": "assets/models/decor/wall_art_scandi_02.glb",
+   "res_path": "res://assets/models/decor/wall_art_scandi_02.glb",
+   "size_m": [
+    0.84,
+    0.034,
+    0.32
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 936,
+   "materials": [
+    "birch",
+    "matte_white",
+    "sage",
+    "leaf_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_scandi_03",
+   "name": "Scandi print, blue",
+   "family": "wall_art_scandi",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The print in dusty blue.",
+   "blend": "assets/blender/decor/wall_art_scandi.blend",
+   "glb": "assets/models/decor/wall_art_scandi_03.glb",
+   "res_path": "res://assets/models/decor/wall_art_scandi_03.glb",
+   "size_m": [
+    0.5,
+    0.031,
+    0.7
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 300,
+   "materials": [
+    "birch",
+    "matte_white",
+    "dusty_blue",
     "leaf_dark"
    ],
    "collision": "none",
@@ -6003,6 +7273,89 @@
    }
   },
   {
+   "id": "armchair_midcentury_02",
+   "name": "Walnut easy chair",
+   "family": "armchair_midcentury",
+   "group": "living",
+   "type": "armchair",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut easy chair with wooden arms and a mustard seat.",
+   "blend": "assets/blender/furniture/armchair_midcentury.blend",
+   "glb": "assets/models/furniture/armchair_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/armchair_midcentury_02.glb",
+   "size_m": [
+    0.76,
+    0.79,
+    0.824
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1276,
+   "materials": [
+    "wood_walnut",
+    "mustard"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_midcentury_03",
+   "name": "Lounge chair, tan leather",
+   "family": "armchair_midcentury",
+   "group": "living",
+   "type": "armchair",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The lounge chair in tan leather.",
+   "blend": "assets/blender/furniture/armchair_midcentury.blend",
+   "glb": "assets/models/furniture/armchair_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/armchair_midcentury_03.glb",
+   "size_m": [
+    0.86,
+    1.447,
+    1.101
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2024,
+   "materials": [
+    "metal_black",
+    "wood_walnut",
+    "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "armchair_minimal_01",
    "name": "Minimal cube armchair",
    "family": "armchair_minimal",
@@ -6023,14 +7376,96 @@
     0.691
    ],
    "target_m": [
-    0.82,
-    0.85,
+    null,
+    null,
     null
    ],
    "triangles": 872,
    "materials": [
     "metal_black",
     "warm_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_minimal_02",
+   "name": "Sled lounge chair",
+   "family": "armchair_minimal",
+   "group": "living",
+   "type": "armchair",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Linen lounge block on a black steel sled.",
+   "blend": "assets/blender/furniture/armchair_minimal.blend",
+   "glb": "assets/models/furniture/armchair_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/armchair_minimal_02.glb",
+   "size_m": [
+    0.744,
+    0.782,
+    0.83
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 652,
+   "materials": [
+    "metal_black",
+    "linen"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_minimal_03",
+   "name": "Minimal cube armchair, boucle",
+   "family": "armchair_minimal",
+   "group": "living",
+   "type": "armchair",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The cube armchair in ivory boucle.",
+   "blend": "assets/blender/furniture/armchair_minimal.blend",
+   "glb": "assets/models/furniture/armchair_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/armchair_minimal_03.glb",
+   "size_m": [
+    0.82,
+    0.85,
+    0.691
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 872,
+   "materials": [
+    "metal_black",
+    "boucle"
    ],
    "collision": "box",
    "issues": [],
@@ -6155,6 +7590,89 @@
    "materials": [
     "birch",
     "dusty_blue",
+    "sheepskin"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_scandi_02",
+   "name": "Oak lounge chair",
+   "family": "armchair_scandi",
+   "group": "living",
+   "type": "armchair",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Low oak lounge chair with sage cushions.",
+   "blend": "assets/blender/furniture/armchair_scandi.blend",
+   "glb": "assets/models/furniture/armchair_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/armchair_scandi_02.glb",
+   "size_m": [
+    0.66,
+    0.745,
+    0.862
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1168,
+   "materials": [
+    "oak",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_scandi_03",
+   "name": "Scandi armchair, sage",
+   "family": "armchair_scandi",
+   "group": "living",
+   "type": "armchair",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The armchair in sage.",
+   "blend": "assets/blender/furniture/armchair_scandi.blend",
+   "glb": "assets/models/furniture/armchair_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/armchair_scandi_03.glb",
+   "size_m": [
+    0.73,
+    0.82,
+    0.947
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1328,
+   "materials": [
+    "birch",
+    "sage",
     "sheepskin"
    ],
    "collision": "box",
@@ -7164,6 +8682,92 @@
    }
   },
   {
+   "id": "bed_double_midcentury_02",
+   "name": "Teak panel bed",
+   "family": "bed_double_midcentury",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teak bed with a wide panel headboard and side tables.",
+   "blend": "assets/blender/furniture/bed_double_midcentury.blend",
+   "glb": "assets/models/furniture/bed_double_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/bed_double_midcentury_02.glb",
+   "size_m": [
+    2.5,
+    2.11,
+    0.901
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1760,
+   "materials": [
+    "teak",
+    "cream",
+    "burnt_orange",
+    "teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_midcentury_03",
+   "name": "Mid-century bed, recoloured",
+   "family": "bed_double_midcentury",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The bed with other bedding.",
+   "blend": "assets/blender/furniture/bed_double_midcentury.blend",
+   "glb": "assets/models/furniture/bed_double_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/bed_double_midcentury_03.glb",
+   "size_m": [
+    2.7,
+    2.105,
+    0.897
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2184,
+   "materials": [
+    "wood_walnut",
+    "cream",
+    "mustard",
+    "teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bed_double_minimal_01",
    "name": "Minimal platform bed",
    "family": "bed_double_minimal",
@@ -7195,6 +8799,93 @@
     "matte_white",
     "linen",
     "warm_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_minimal_02",
+   "name": "Floating box bed",
+   "family": "bed_double_minimal",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White box bed with warm grey linen.",
+   "blend": "assets/blender/furniture/bed_double_minimal.blend",
+   "glb": "assets/models/furniture/bed_double_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/bed_double_minimal_02.glb",
+   "size_m": [
+    1.75,
+    2.205,
+    0.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1412,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "warm_grey",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_minimal_03",
+   "name": "Minimal platform bed, dark oak",
+   "family": "bed_double_minimal",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The platform bed in dark oak.",
+   "blend": "assets/blender/furniture/bed_double_minimal.blend",
+   "glb": "assets/models/furniture/bed_double_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/bed_double_minimal_03.glb",
+   "size_m": [
+    1.9,
+    2.205,
+    0.975
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1088,
+   "materials": [
+    "metal_black",
+    "wood_dark",
+    "matte_white",
+    "linen",
+    "felt_grey"
    ],
    "collision": "box",
    "issues": [],
@@ -7331,6 +9022,94 @@
     "sage",
     "sheepskin",
     "dusty_blue"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_scandi_02",
+   "name": "Spindle bed",
+   "family": "bed_double_scandi",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Oak bed with a spindle headboard and blue bedding.",
+   "blend": "assets/blender/furniture/bed_double_scandi.blend",
+   "glb": "assets/models/furniture/bed_double_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/bed_double_scandi_02.glb",
+   "size_m": [
+    1.68,
+    2.08,
+    1.05
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1876,
+   "materials": [
+    "oak",
+    "matte_white",
+    "dusty_blue",
+    "sage",
+    "sheepskin"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_scandi_03",
+   "name": "Spindle bed, sage",
+   "family": "bed_double_scandi",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The spindle bed with sage bedding.",
+   "blend": "assets/blender/furniture/bed_double_scandi.blend",
+   "glb": "assets/models/furniture/bed_double_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/bed_double_scandi_03.glb",
+   "size_m": [
+    1.68,
+    2.08,
+    1.05
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1876,
+   "materials": [
+    "oak",
+    "matte_white",
+    "sage",
+    "dusty_blue",
+    "sheepskin"
    ],
    "collision": "box",
    "issues": [],
@@ -8028,6 +9807,97 @@
    }
   },
   {
+   "id": "bookshelf_midcentury_02",
+   "name": "Wall system shelving",
+   "family": "bookshelf_midcentury",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut wall system with a cabinet, shelves and books.",
+   "blend": "assets/blender/furniture/bookshelf_midcentury.blend",
+   "glb": "assets/models/furniture/bookshelf_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_midcentury_02.glb",
+   "size_m": [
+    1.2,
+    0.36,
+    1.952
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 664,
+   "materials": [
+    "charcoal",
+    "wood_walnut",
+    "teal",
+    "mustard",
+    "burnt_orange",
+    "cream",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_midcentury_03",
+   "name": "Wall system, orange",
+   "family": "bookshelf_midcentury",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The wall system with an orange door.",
+   "blend": "assets/blender/furniture/bookshelf_midcentury.blend",
+   "glb": "assets/models/furniture/bookshelf_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_midcentury_03.glb",
+   "size_m": [
+    1.2,
+    0.36,
+    1.952
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 664,
+   "materials": [
+    "charcoal",
+    "wood_walnut",
+    "burnt_orange",
+    "mustard",
+    "cream",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bookshelf_minimal_01",
    "name": "Minimal steel bookshelf",
    "family": "bookshelf_minimal",
@@ -8048,14 +9918,103 @@
     1.9
    ],
    "target_m": [
-    0.9,
-    0.35,
-    1.9
+    null,
+    null,
+    null
    ],
    "triangles": 472,
    "materials": [
     "metal_black",
     "ash",
+    "matte_white",
+    "warm_grey",
+    "linen",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_minimal_02",
+   "name": "White grid shelf",
+   "family": "bookshelf_minimal",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White box grid with books, a vase and a sphere.",
+   "blend": "assets/blender/furniture/bookshelf_minimal.blend",
+   "glb": "assets/models/furniture/bookshelf_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_minimal_02.glb",
+   "size_m": [
+    1.025,
+    0.33,
+    1.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 536,
+   "materials": [
+    "matte_white",
+    "warm_grey",
+    "charcoal",
+    "linen",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_minimal_03",
+   "name": "Minimal steel bookshelf, dark oak",
+   "family": "bookshelf_minimal",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black frame with dark oak shelves.",
+   "blend": "assets/blender/furniture/bookshelf_minimal.blend",
+   "glb": "assets/models/furniture/bookshelf_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_minimal_03.glb",
+   "size_m": [
+    0.9,
+    0.35,
+    1.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 472,
+   "materials": [
+    "metal_black",
+    "wood_dark",
     "matte_white",
     "warm_grey",
     "linen",
@@ -8202,6 +10161,96 @@
     "dusty_blue",
     "matte_white",
     "sage",
+    "wicker",
+    "linen",
+    "leaf"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_scandi_02",
+   "name": "Birch ladder shelf",
+   "family": "bookshelf_scandi",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Leaning birch ladder shelf with books and a plant.",
+   "blend": "assets/blender/furniture/bookshelf_scandi.blend",
+   "glb": "assets/models/furniture/bookshelf_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_scandi_02.glb",
+   "size_m": [
+    0.744,
+    0.503,
+    1.81
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 376,
+   "materials": [
+    "birch",
+    "dusty_blue",
+    "sage",
+    "linen",
+    "ceramic_white",
+    "leaf"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_scandi_03",
+   "name": "Scandi bookshelf, oak",
+   "family": "bookshelf_scandi",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The bookshelf in oak.",
+   "blend": "assets/blender/furniture/bookshelf_scandi.blend",
+   "glb": "assets/models/furniture/bookshelf_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_scandi_03.glb",
+   "size_m": [
+    0.84,
+    0.546,
+    1.808
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1180,
+   "materials": [
+    "oak",
+    "sage",
+    "matte_white",
     "wicker",
     "linen",
     "leaf"
@@ -8844,6 +10893,88 @@
    }
   },
   {
+   "id": "coffee_table_midcentury_02",
+   "name": "Surfboard table",
+   "family": "coffee_table_midcentury",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Long racetrack walnut table on splayed legs.",
+   "blend": "assets/blender/furniture/coffee_table_midcentury.blend",
+   "glb": "assets/models/furniture/coffee_table_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_midcentury_02.glb",
+   "size_m": [
+    1.4,
+    0.5,
+    0.453
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 404,
+   "materials": [
+    "wood_walnut",
+    "burnt_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_midcentury_03",
+   "name": "Surfboard table, teak",
+   "family": "coffee_table_midcentury",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The surfboard table in teak.",
+   "blend": "assets/blender/furniture/coffee_table_midcentury.blend",
+   "glb": "assets/models/furniture/coffee_table_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_midcentury_03.glb",
+   "size_m": [
+    1.4,
+    0.5,
+    0.453
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 404,
+   "materials": [
+    "teak",
+    "burnt_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "coffee_table_minimal_01",
    "name": "Minimal slab coffee table",
    "family": "coffee_table_minimal",
@@ -8864,8 +10995,8 @@
     0.41
    ],
    "target_m": [
-    1.2,
-    0.6,
+    null,
+    null,
     null
    ],
    "triangles": 426,
@@ -8873,6 +11004,88 @@
     "metal_black",
     "matte_white",
     "warm_grey",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_minimal_02",
+   "name": "Travertine drum table",
+   "family": "coffee_table_minimal",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round travertine drum coffee table.",
+   "blend": "assets/blender/furniture/coffee_table_minimal.blend",
+   "glb": "assets/models/furniture/coffee_table_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_minimal_02.glb",
+   "size_m": [
+    0.84,
+    0.84,
+    0.38
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 552,
+   "materials": [
+    "travertine",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_minimal_03",
+   "name": "Concrete drum table",
+   "family": "coffee_table_minimal",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round concrete drum coffee table.",
+   "blend": "assets/blender/furniture/coffee_table_minimal.blend",
+   "glb": "assets/models/furniture/coffee_table_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_minimal_03.glb",
+   "size_m": [
+    0.84,
+    0.84,
+    0.38
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 552,
+   "materials": [
+    "concrete",
     "ceramic_white"
    ],
    "collision": "box",
@@ -9003,6 +11216,91 @@
    "materials": [
     "birch",
     "matte_white",
+    "sage",
+    "dusty_blue"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_scandi_02",
+   "name": "Oval oak table",
+   "family": "coffee_table_scandi",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Oval oak table with a white shelf.",
+   "blend": "assets/blender/furniture/coffee_table_scandi.blend",
+   "glb": "assets/models/furniture/coffee_table_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_scandi_02.glb",
+   "size_m": [
+    1.15,
+    0.62,
+    0.66
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1024,
+   "materials": [
+    "oak",
+    "matte_white",
+    "dusty_blue",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_scandi_03",
+   "name": "Scandi coffee table, oak",
+   "family": "coffee_table_scandi",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The coffee table in oak and sage.",
+   "blend": "assets/blender/furniture/coffee_table_scandi.blend",
+   "glb": "assets/models/furniture/coffee_table_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_scandi_03.glb",
+   "size_m": [
+    0.904,
+    0.904,
+    0.547
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1412,
+   "materials": [
+    "oak",
     "sage",
     "dusty_blue"
    ],
@@ -9806,6 +12104,90 @@
    }
   },
   {
+   "id": "desk_chair_midcentury_02",
+   "name": "Ply shell swivel chair",
+   "family": "desk_chair_midcentury",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut shell on a four-star base with a tan pad.",
+   "blend": "assets/blender/furniture/desk_chair_midcentury.blend",
+   "glb": "assets/models/furniture/desk_chair_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_midcentury_02.glb",
+   "size_m": [
+    0.52,
+    0.5,
+    0.803
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 984,
+   "materials": [
+    "chrome",
+    "wood_walnut",
+    "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_midcentury_03",
+   "name": "Mid-century task chair, mustard",
+   "family": "desk_chair_midcentury",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The task chair in mustard.",
+   "blend": "assets/blender/furniture/desk_chair_midcentury.blend",
+   "glb": "assets/models/furniture/desk_chair_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_midcentury_03.glb",
+   "size_m": [
+    0.612,
+    0.585,
+    0.82
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1156,
+   "materials": [
+    "metal_black",
+    "rubber",
+    "mustard"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_chair_minimal_01",
    "name": "Minimal felt task chair",
    "family": "desk_chair_minimal",
@@ -9835,6 +12217,89 @@
     "metal_black",
     "rubber",
     "felt_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_minimal_02",
+   "name": "Cantilever chair",
+   "family": "desk_chair_minimal",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black steel cantilever chair with felt pads.",
+   "blend": "assets/blender/furniture/desk_chair_minimal.blend",
+   "glb": "assets/models/furniture/desk_chair_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_minimal_02.glb",
+   "size_m": [
+    0.466,
+    0.52,
+    0.873
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 348,
+   "materials": [
+    "metal_black",
+    "felt_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_minimal_03",
+   "name": "Minimal task chair, linen",
+   "family": "desk_chair_minimal",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The task chair in linen felt.",
+   "blend": "assets/blender/furniture/desk_chair_minimal.blend",
+   "glb": "assets/models/furniture/desk_chair_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_minimal_03.glb",
+   "size_m": [
+    0.48,
+    0.467,
+    0.717
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 588,
+   "materials": [
+    "metal_black",
+    "rubber",
+    "linen"
    ],
    "collision": "box",
    "issues": [],
@@ -9961,6 +12426,88 @@
     "birch",
     "matte_white",
     "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_scandi_02",
+   "name": "Shell chair on dowels",
+   "family": "desk_chair_scandi",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White moulded shell on oak dowel legs.",
+   "blend": "assets/blender/furniture/desk_chair_scandi.blend",
+   "glb": "assets/models/furniture/desk_chair_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_scandi_02.glb",
+   "size_m": [
+    0.5,
+    0.485,
+    0.791
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 632,
+   "materials": [
+    "oak",
+    "matte_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_scandi_03",
+   "name": "Shell chair, blue",
+   "family": "desk_chair_scandi",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Dusty blue shell on oak legs.",
+   "blend": "assets/blender/furniture/desk_chair_scandi.blend",
+   "glb": "assets/models/furniture/desk_chair_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_scandi_03.glb",
+   "size_m": [
+    0.5,
+    0.485,
+    0.791
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 632,
+   "materials": [
+    "oak",
+    "dusty_blue"
    ],
    "collision": "box",
    "issues": [],
@@ -10197,6 +12744,92 @@
    }
   },
   {
+   "id": "desk_midcentury_02",
+   "name": "Hairpin desk",
+   "family": "desk_midcentury",
+   "group": "study",
+   "type": "desk",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut desk on hairpin legs with a drawer box and lamp.",
+   "blend": "assets/blender/furniture/desk_midcentury.blend",
+   "glb": "assets/models/furniture/desk_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/desk_midcentury_02.glb",
+   "size_m": [
+    1.25,
+    0.6,
+    1.093
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 426,
+   "materials": [
+    "metal_black",
+    "wood_walnut",
+    "brass",
+    "mustard"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_midcentury_03",
+   "name": "Mid-century desk, recoloured",
+   "family": "desk_midcentury",
+   "group": "study",
+   "type": "desk",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The desk with swapped accents.",
+   "blend": "assets/blender/furniture/desk_midcentury.blend",
+   "glb": "assets/models/furniture/desk_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/desk_midcentury_03.glb",
+   "size_m": [
+    1.338,
+    0.66,
+    1.089
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 600,
+   "materials": [
+    "wood_walnut",
+    "teal",
+    "brass",
+    "mustard"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_minimal_01",
    "name": "Minimal desk",
    "family": "desk_minimal",
@@ -10217,14 +12850,98 @@
     0.776
    ],
    "target_m": [
-    1.4,
-    0.65,
-    0.76
+    null,
+    null,
+    null
    ],
    "triangles": 300,
    "materials": [
     "metal_black",
     "matte_white",
+    "warm_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_minimal_02",
+   "name": "Trestle desk",
+   "family": "desk_minimal",
+   "group": "study",
+   "type": "desk",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Ash top on black A-frame trestles.",
+   "blend": "assets/blender/furniture/desk_minimal.blend",
+   "glb": "assets/models/furniture/desk_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/desk_minimal_02.glb",
+   "size_m": [
+    1.4,
+    0.65,
+    0.765
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 288,
+   "materials": [
+    "metal_black",
+    "ash",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_minimal_03",
+   "name": "Minimal desk, ash",
+   "family": "desk_minimal",
+   "group": "study",
+   "type": "desk",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The sled desk with an ash top.",
+   "blend": "assets/blender/furniture/desk_minimal.blend",
+   "glb": "assets/models/furniture/desk_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/desk_minimal_03.glb",
+   "size_m": [
+    1.4,
+    0.65,
+    0.776
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 300,
+   "materials": [
+    "metal_black",
+    "ash",
     "warm_grey"
    ],
    "collision": "box",
@@ -10359,6 +13076,93 @@
     "birch",
     "matte_white",
     "dusty_blue",
+    "sage",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_scandi_02",
+   "name": "Hutch desk",
+   "family": "desk_scandi",
+   "group": "study",
+   "type": "desk",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White desk with an oak top and a shelf hutch.",
+   "blend": "assets/blender/furniture/desk_scandi.blend",
+   "glb": "assets/models/furniture/desk_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/desk_scandi_02.glb",
+   "size_m": [
+    1.15,
+    0.58,
+    1.26
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 316,
+   "materials": [
+    "oak",
+    "matte_white",
+    "dusty_blue",
+    "sage",
+    "linen"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_scandi_03",
+   "name": "Scandi desk, sage",
+   "family": "desk_scandi",
+   "group": "study",
+   "type": "desk",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The desk with sage details.",
+   "blend": "assets/blender/furniture/desk_scandi.blend",
+   "glb": "assets/models/furniture/desk_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/desk_scandi_03.glb",
+   "size_m": [
+    1.2,
+    0.6,
+    1.14
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 436,
+   "materials": [
+    "birch",
+    "matte_white",
     "sage",
     "ceramic_white"
    ],
@@ -10866,6 +13670,89 @@
    }
   },
   {
+   "id": "dining_chair_midcentury_02",
+   "name": "Wire chair",
+   "family": "dining_chair_midcentury",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black wire shell chair with a teal pad.",
+   "blend": "assets/blender/furniture/dining_chair_midcentury.blend",
+   "glb": "assets/models/furniture/dining_chair_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_midcentury_02.glb",
+   "size_m": [
+    0.498,
+    0.48,
+    0.793
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 540,
+   "materials": [
+    "metal_black",
+    "teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_midcentury_03",
+   "name": "Mid-century chair, teal",
+   "family": "dining_chair_midcentury",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The dining chair with a teal seat.",
+   "blend": "assets/blender/furniture/dining_chair_midcentury.blend",
+   "glb": "assets/models/furniture/dining_chair_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_midcentury_03.glb",
+   "size_m": [
+    0.515,
+    0.55,
+    0.824
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 848,
+   "materials": [
+    "wood_walnut",
+    "metal_black",
+    "teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_chair_minimal_01",
    "name": "Minimal dining chair",
    "family": "dining_chair_minimal",
@@ -10886,14 +13773,96 @@
     0.82
    ],
    "target_m": [
-    0.44,
-    0.44,
-    0.82
+    null,
+    null,
+    null
    ],
    "triangles": 288,
    "materials": [
     "metal_black",
     "ash"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_minimal_02",
+   "name": "Steel and felt chair",
+   "family": "dining_chair_minimal",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black steel frame with felt seat and back.",
+   "blend": "assets/blender/furniture/dining_chair_minimal.blend",
+   "glb": "assets/models/furniture/dining_chair_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_minimal_02.glb",
+   "size_m": [
+    0.44,
+    0.451,
+    0.85
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 288,
+   "materials": [
+    "metal_black",
+    "felt_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_minimal_03",
+   "name": "Minimal dining chair, dark oak",
+   "family": "dining_chair_minimal",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The ash chair in dark oak.",
+   "blend": "assets/blender/furniture/dining_chair_minimal.blend",
+   "glb": "assets/models/furniture/dining_chair_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_minimal_03.glb",
+   "size_m": [
+    0.44,
+    0.44,
+    0.82
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 288,
+   "materials": [
+    "metal_black",
+    "wood_dark"
    ],
    "collision": "box",
    "issues": [],
@@ -11016,6 +13985,88 @@
    "triangles": 536,
    "materials": [
     "birch",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_scandi_02",
+   "name": "Paper cord chair",
+   "family": "dining_chair_scandi",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Oak chair with a woven seat and a back rail.",
+   "blend": "assets/blender/furniture/dining_chair_scandi.blend",
+   "glb": "assets/models/furniture/dining_chair_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_scandi_02.glb",
+   "size_m": [
+    0.46,
+    0.46,
+    0.845
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 332,
+   "materials": [
+    "oak",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_scandi_03",
+   "name": "Scandi chair, white",
+   "family": "dining_chair_scandi",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The spindle chair painted white.",
+   "blend": "assets/blender/furniture/dining_chair_scandi.blend",
+   "glb": "assets/models/furniture/dining_chair_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_scandi_03.glb",
+   "size_m": [
+    0.452,
+    0.476,
+    0.801
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 536,
+   "materials": [
+    "matte_white",
     "wicker"
    ],
    "collision": "box",
@@ -11482,6 +14533,87 @@
    }
   },
   {
+   "id": "dining_table_midcentury_02",
+   "name": "Round star-base table",
+   "family": "dining_table_midcentury",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round walnut table on a four-star pedestal.",
+   "blend": "assets/blender/furniture/dining_table_midcentury.blend",
+   "glb": "assets/models/furniture/dining_table_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/dining_table_midcentury_02.glb",
+   "size_m": [
+    1.15,
+    1.15,
+    0.756
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 704,
+   "materials": [
+    "wood_walnut"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_midcentury_03",
+   "name": "Mid-century dining table, teak",
+   "family": "dining_table_midcentury",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The dining table in teak.",
+   "blend": "assets/blender/furniture/dining_table_midcentury.blend",
+   "glb": "assets/models/furniture/dining_table_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/dining_table_midcentury_03.glb",
+   "size_m": [
+    1.9,
+    0.95,
+    0.809
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 490,
+   "materials": [
+    "teak",
+    "mustard"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_table_minimal_01",
    "name": "Minimal dining table",
    "family": "dining_table_minimal",
@@ -11502,14 +14634,96 @@
     0.75
    ],
    "target_m": [
-    1.8,
-    0.9,
-    0.75
+    null,
+    null,
+    null
    ],
    "triangles": 180,
    "materials": [
     "metal_black",
     "ash"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_minimal_02",
+   "name": "Round pedestal table",
+   "family": "dining_table_minimal",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round white top on a black column.",
+   "blend": "assets/blender/furniture/dining_table_minimal.blend",
+   "glb": "assets/models/furniture/dining_table_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/dining_table_minimal_02.glb",
+   "size_m": [
+    1.1,
+    1.1,
+    0.75
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 644,
+   "materials": [
+    "metal_black",
+    "matte_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_minimal_03",
+   "name": "Minimal dining table, white",
+   "family": "dining_table_minimal",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The slab table with a white top.",
+   "blend": "assets/blender/furniture/dining_table_minimal.blend",
+   "glb": "assets/models/furniture/dining_table_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/dining_table_minimal_03.glb",
+   "size_m": [
+    1.8,
+    0.9,
+    0.75
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 180,
+   "materials": [
+    "metal_black",
+    "matte_white"
    ],
    "collision": "box",
    "issues": [],
@@ -11636,6 +14850,91 @@
    "triangles": 928,
    "materials": [
     "birch",
+    "ceramic_white",
+    "rust",
+    "flower_yellow",
+    "leaf_light"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_scandi_02",
+   "name": "Round birch table",
+   "family": "dining_table_scandi",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round birch table on splayed legs.",
+   "blend": "assets/blender/furniture/dining_table_scandi.blend",
+   "glb": "assets/models/furniture/dining_table_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/dining_table_scandi_02.glb",
+   "size_m": [
+    1.2,
+    1.2,
+    0.972
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 840,
+   "materials": [
+    "birch",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_scandi_03",
+   "name": "Scandi dining table, oak",
+   "family": "dining_table_scandi",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The dining table in oak.",
+   "blend": "assets/blender/furniture/dining_table_scandi.blend",
+   "glb": "assets/models/furniture/dining_table_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/dining_table_scandi_03.glb",
+   "size_m": [
+    1.8,
+    0.9,
+    0.824
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 928,
+   "materials": [
+    "oak",
     "ceramic_white",
     "rust",
     "flower_yellow",
@@ -12073,6 +15372,91 @@
    }
   },
   {
+   "id": "dresser_midcentury_02",
+   "name": "Nine-drawer dresser",
+   "family": "dresser_midcentury",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Long low teak dresser with brass pulls.",
+   "blend": "assets/blender/furniture/dresser_midcentury.blend",
+   "glb": "assets/models/furniture/dresser_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/dresser_midcentury_02.glb",
+   "size_m": [
+    1.62,
+    0.524,
+    1.024
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1836,
+   "materials": [
+    "teak",
+    "brass",
+    "teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_midcentury_03",
+   "name": "Mid-century dresser, orange",
+   "family": "dresser_midcentury",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The dresser with orange accents.",
+   "blend": "assets/blender/furniture/dresser_midcentury.blend",
+   "glb": "assets/models/furniture/dresser_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/dresser_midcentury_03.glb",
+   "size_m": [
+    1.52,
+    0.49,
+    1.07
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1216,
+   "materials": [
+    "wood_walnut",
+    "wood_dark",
+    "burnt_orange",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dresser_minimal_01",
    "name": "Minimal ash dresser",
    "family": "dresser_minimal",
@@ -12093,15 +15477,99 @@
     0.8
    ],
    "target_m": [
-    1.2,
-    0.45,
-    0.8
+    null,
+    null,
+    null
    ],
    "triangles": 300,
    "materials": [
     "metal_black",
     "ash",
     "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_minimal_02",
+   "name": "Low white chest",
+   "family": "dresser_minimal",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Low white six-drawer chest with an ash top.",
+   "blend": "assets/blender/furniture/dresser_minimal.blend",
+   "glb": "assets/models/furniture/dresser_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/dresser_minimal_02.glb",
+   "size_m": [
+    1.42,
+    0.476,
+    0.62
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 972,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "ash"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_minimal_03",
+   "name": "Minimal dresser, white",
+   "family": "dresser_minimal",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The ash dresser in white.",
+   "blend": "assets/blender/furniture/dresser_minimal.blend",
+   "glb": "assets/models/furniture/dresser_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/dresser_minimal_03.glb",
+   "size_m": [
+    1.2,
+    0.472,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 300,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "warm_grey"
    ],
    "collision": "box",
    "issues": [],
@@ -12230,6 +15698,90 @@
     "matte_white",
     "wood_dark",
     "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_scandi_02",
+   "name": "Sage chest",
+   "family": "dresser_scandi",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Sage painted chest with an oak top.",
+   "blend": "assets/blender/furniture/dresser_scandi.blend",
+   "glb": "assets/models/furniture/dresser_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/dresser_scandi_02.glb",
+   "size_m": [
+    0.92,
+    0.513,
+    1.08
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1384,
+   "materials": [
+    "oak",
+    "sage",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_scandi_03",
+   "name": "Painted chest, blue",
+   "family": "dresser_scandi",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Dusty blue chest with an oak top.",
+   "blend": "assets/blender/furniture/dresser_scandi.blend",
+   "glb": "assets/models/furniture/dresser_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/dresser_scandi_03.glb",
+   "size_m": [
+    0.92,
+    0.513,
+    1.08
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1384,
+   "materials": [
+    "oak",
+    "dusty_blue",
+    "ceramic_white"
    ],
    "collision": "box",
    "issues": [],
@@ -12797,6 +16349,90 @@
    }
   },
   {
+   "id": "nightstand_midcentury_02",
+   "name": "Walnut niche bedside",
+   "family": "nightstand_midcentury",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut bedside with a drawer and an open niche.",
+   "blend": "assets/blender/furniture/nightstand_midcentury.blend",
+   "glb": "assets/models/furniture/nightstand_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/nightstand_midcentury_02.glb",
+   "size_m": [
+    0.52,
+    0.454,
+    0.554
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 536,
+   "materials": [
+    "wood_walnut",
+    "brass",
+    "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_midcentury_03",
+   "name": "Niche bedside, teak",
+   "family": "nightstand_midcentury",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The niche bedside in teak.",
+   "blend": "assets/blender/furniture/nightstand_midcentury.blend",
+   "glb": "assets/models/furniture/nightstand_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/nightstand_midcentury_03.glb",
+   "size_m": [
+    0.52,
+    0.454,
+    0.554
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 536,
+   "materials": [
+    "teak",
+    "brass",
+    "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "nightstand_minimal_01",
    "name": "Minimal nightstand",
    "family": "nightstand_minimal",
@@ -12817,14 +16453,101 @@
     0.56
    ],
    "target_m": [
-    0.45,
-    0.38,
+    null,
+    null,
     null
    ],
    "triangles": 448,
    "materials": [
     "metal_black",
     "matte_white",
+    "warm_grey",
+    "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_minimal_02",
+   "name": "Cube bedside",
+   "family": "nightstand_minimal",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Small white cube with one drawer.",
+   "blend": "assets/blender/furniture/nightstand_minimal.blend",
+   "glb": "assets/models/furniture/nightstand_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/nightstand_minimal_02.glb",
+   "size_m": [
+    0.42,
+    0.385,
+    0.64
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 156,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "warm_grey",
+    "charcoal",
+    "linen"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_minimal_03",
+   "name": "Minimal bedside, ash",
+   "family": "nightstand_minimal",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The bedside in ash.",
+   "blend": "assets/blender/furniture/nightstand_minimal.blend",
+   "glb": "assets/models/furniture/nightstand_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/nightstand_minimal_03.glb",
+   "size_m": [
+    0.45,
+    0.401,
+    0.56
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 448,
+   "materials": [
+    "metal_black",
+    "ash",
     "warm_grey",
     "lamp_glow"
    ],
@@ -12955,6 +16678,92 @@
    "materials": [
     "birch",
     "matte_white",
+    "wood_dark",
+    "sage",
+    "lampshade",
+    "linen_shadow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_scandi_02",
+   "name": "Round bedside",
+   "family": "nightstand_scandi",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round white bedside on three birch legs.",
+   "blend": "assets/blender/furniture/nightstand_scandi.blend",
+   "glb": "assets/models/furniture/nightstand_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/nightstand_scandi_02.glb",
+   "size_m": [
+    0.46,
+    0.465,
+    0.556
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 760,
+   "materials": [
+    "birch",
+    "matte_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_scandi_03",
+   "name": "Scandi bedside, blue",
+   "family": "nightstand_scandi",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The bedside in dusty blue.",
+   "blend": "assets/blender/furniture/nightstand_scandi.blend",
+   "glb": "assets/models/furniture/nightstand_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/nightstand_scandi_03.glb",
+   "size_m": [
+    0.47,
+    0.433,
+    0.82
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1712,
+   "materials": [
+    "birch",
+    "dusty_blue",
     "wood_dark",
     "sage",
     "lampshade",
@@ -13669,6 +17478,89 @@
    }
   },
   {
+   "id": "side_table_midcentury_02",
+   "name": "Two-tier tripod table",
+   "family": "side_table_midcentury",
+   "group": "living",
+   "type": "side_table",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Two walnut tiers on a tripod with a brass ring.",
+   "blend": "assets/blender/furniture/side_table_midcentury.blend",
+   "glb": "assets/models/furniture/side_table_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/side_table_midcentury_02.glb",
+   "size_m": [
+    0.48,
+    0.48,
+    0.574
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 796,
+   "materials": [
+    "wood_walnut",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "side_table_midcentury_03",
+   "name": "Mid-century side table, orange",
+   "family": "side_table_midcentury",
+   "group": "living",
+   "type": "side_table",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The side table with an orange top.",
+   "blend": "assets/blender/furniture/side_table_midcentury.blend",
+   "glb": "assets/models/furniture/side_table_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/side_table_midcentury_03.glb",
+   "size_m": [
+    0.48,
+    0.48,
+    0.665
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 664,
+   "materials": [
+    "wood_walnut",
+    "brass",
+    "burnt_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "side_table_minimal_01",
    "name": "Minimal pedestal side table",
    "family": "side_table_minimal",
@@ -13689,14 +17581,96 @@
     0.535
    ],
    "target_m": [
-    0.44,
-    0.44,
-    0.535
+    null,
+    null,
+    null
    ],
    "triangles": 532,
    "materials": [
     "metal_black",
     "ash"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "side_table_minimal_02",
+   "name": "Concrete cube table",
+   "family": "side_table_minimal",
+   "group": "living",
+   "type": "side_table",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Concrete cube side table.",
+   "blend": "assets/blender/furniture/side_table_minimal.blend",
+   "glb": "assets/models/furniture/side_table_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/side_table_minimal_02.glb",
+   "size_m": [
+    0.4,
+    0.4,
+    0.48
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 120,
+   "materials": [
+    "concrete",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "side_table_minimal_03",
+   "name": "Minimal pedestal table, white",
+   "family": "side_table_minimal",
+   "group": "living",
+   "type": "side_table",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round white top on a black stem.",
+   "blend": "assets/blender/furniture/side_table_minimal.blend",
+   "glb": "assets/models/furniture/side_table_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/side_table_minimal_03.glb",
+   "size_m": [
+    0.44,
+    0.44,
+    0.535
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 532,
+   "materials": [
+    "metal_black",
+    "matte_white"
    ],
    "collision": "box",
    "issues": [],
@@ -13825,6 +17799,88 @@
    "materials": [
     "birch",
     "lampshade"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "side_table_scandi_02",
+   "name": "Tray stool table",
+   "family": "side_table_scandi",
+   "group": "living",
+   "type": "side_table",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White tray top on three birch legs.",
+   "blend": "assets/blender/furniture/side_table_scandi.blend",
+   "glb": "assets/models/furniture/side_table_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/side_table_scandi_02.glb",
+   "size_m": [
+    0.44,
+    0.44,
+    0.541
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 340,
+   "materials": [
+    "birch",
+    "matte_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "side_table_scandi_03",
+   "name": "Tray stool table, sage",
+   "family": "side_table_scandi",
+   "group": "living",
+   "type": "side_table",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Sage tray top on three birch legs.",
+   "blend": "assets/blender/furniture/side_table_scandi.blend",
+   "glb": "assets/models/furniture/side_table_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/side_table_scandi_03.glb",
+   "size_m": [
+    0.44,
+    0.44,
+    0.541
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 340,
+   "materials": [
+    "birch",
+    "sage"
    ],
    "collision": "box",
    "issues": [],
@@ -14225,6 +18281,90 @@
    }
   },
   {
+   "id": "sideboard_midcentury_02",
+   "name": "Teak credenza",
+   "family": "sideboard_midcentury",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teak credenza with mustard doors and brass pulls.",
+   "blend": "assets/blender/furniture/sideboard_midcentury.blend",
+   "glb": "assets/models/furniture/sideboard_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/sideboard_midcentury_02.glb",
+   "size_m": [
+    1.82,
+    0.504,
+    0.724
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 804,
+   "materials": [
+    "teak",
+    "mustard",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_midcentury_03",
+   "name": "Teak credenza, teal",
+   "family": "sideboard_midcentury",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teak credenza with teal doors.",
+   "blend": "assets/blender/furniture/sideboard_midcentury.blend",
+   "glb": "assets/models/furniture/sideboard_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/sideboard_midcentury_03.glb",
+   "size_m": [
+    1.82,
+    0.504,
+    0.724
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 804,
+   "materials": [
+    "teak",
+    "teal",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "sideboard_minimal_01",
    "name": "Minimal sideboard",
    "family": "sideboard_minimal",
@@ -14245,14 +18385,99 @@
     1.1
    ],
    "target_m": [
-    1.8,
-    0.45,
+    null,
+    null,
     null
    ],
    "triangles": 500,
    "materials": [
     "metal_black",
     "matte_white",
+    "warm_grey",
+    "ash"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_minimal_02",
+   "name": "Low ash sideboard",
+   "family": "sideboard_minimal",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Long low ash sideboard with cut-out pulls.",
+   "blend": "assets/blender/furniture/sideboard_minimal.blend",
+   "glb": "assets/models/furniture/sideboard_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/sideboard_minimal_02.glb",
+   "size_m": [
+    1.92,
+    0.48,
+    0.62
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 804,
+   "materials": [
+    "metal_black",
+    "ash",
+    "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_minimal_03",
+   "name": "Minimal sideboard, charcoal",
+   "family": "sideboard_minimal",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The sideboard in charcoal.",
+   "blend": "assets/blender/furniture/sideboard_minimal.blend",
+   "glb": "assets/models/furniture/sideboard_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/sideboard_minimal_03.glb",
+   "size_m": [
+    1.8,
+    0.471,
+    1.1
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 500,
+   "materials": [
+    "metal_black",
+    "charcoal",
     "warm_grey",
     "ash"
    ],
@@ -14390,6 +18615,88 @@
     "dusty_blue",
     "lampshade",
     "linen_shadow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_scandi_02",
+   "name": "Oak top sideboard",
+   "family": "sideboard_scandi",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White sideboard with drawers and oak knobs.",
+   "blend": "assets/blender/furniture/sideboard_scandi.blend",
+   "glb": "assets/models/furniture/sideboard_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/sideboard_scandi_02.glb",
+   "size_m": [
+    1.52,
+    0.503,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1540,
+   "materials": [
+    "oak",
+    "matte_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_scandi_03",
+   "name": "Oak top sideboard, sage",
+   "family": "sideboard_scandi",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Sage sideboard with oak top and knobs.",
+   "blend": "assets/blender/furniture/sideboard_scandi.blend",
+   "glb": "assets/models/furniture/sideboard_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/sideboard_scandi_03.glb",
+   "size_m": [
+    1.52,
+    0.503,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1540,
+   "materials": [
+    "oak",
+    "sage"
    ],
    "collision": "box",
    "issues": [],
@@ -14918,6 +19225,91 @@
    }
   },
   {
+   "id": "sofa_midcentury_02",
+   "name": "Channel back sofa",
+   "family": "sofa_midcentury",
+   "group": "living",
+   "type": "sofa",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Long teal sofa with a channel back on splayed walnut legs.",
+   "blend": "assets/blender/furniture/sofa_midcentury.blend",
+   "glb": "assets/models/furniture/sofa_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/sofa_midcentury_02.glb",
+   "size_m": [
+    2.3,
+    0.86,
+    0.85
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3720,
+   "materials": [
+    "wood_walnut",
+    "teal",
+    "mustard"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_midcentury_03",
+   "name": "Mid-century sofa, teal",
+   "family": "sofa_midcentury",
+   "group": "living",
+   "type": "sofa",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The sofa with teal and mustard swapped.",
+   "blend": "assets/blender/furniture/sofa_midcentury.blend",
+   "glb": "assets/models/furniture/sofa_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/sofa_midcentury_03.glb",
+   "size_m": [
+    2.12,
+    0.875,
+    0.896
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2044,
+   "materials": [
+    "wood_walnut",
+    "teal",
+    "mustard",
+    "burnt_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "sofa_minimal_01",
    "name": "Minimal low sofa",
    "family": "sofa_minimal",
@@ -14938,8 +19330,8 @@
     0.817
    ],
    "target_m": [
-    2.2,
-    0.95,
+    null,
+    null,
     null
    ],
    "triangles": 1248,
@@ -14947,6 +19339,90 @@
     "metal_black",
     "warm_grey",
     "linen",
+    "matte_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_minimal_02",
+   "name": "Boucle track sofa",
+   "family": "sofa_minimal",
+   "group": "living",
+   "type": "sofa",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Low boucle two-seater with track arms on a black plinth.",
+   "blend": "assets/blender/furniture/sofa_minimal.blend",
+   "glb": "assets/models/furniture/sofa_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/sofa_minimal_02.glb",
+   "size_m": [
+    2.0,
+    0.96,
+    0.7
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1156,
+   "materials": [
+    "metal_black",
+    "boucle"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_minimal_03",
+   "name": "Minimal low sofa, charcoal",
+   "family": "sofa_minimal",
+   "group": "living",
+   "type": "sofa",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The low sofa in charcoal felt.",
+   "blend": "assets/blender/furniture/sofa_minimal.blend",
+   "glb": "assets/models/furniture/sofa_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/sofa_minimal_03.glb",
+   "size_m": [
+    2.2,
+    0.95,
+    0.817
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1248,
+   "materials": [
+    "metal_black",
+    "charcoal",
+    "felt_grey",
     "matte_white"
    ],
    "collision": "box",
@@ -15077,6 +19553,91 @@
     "birch",
     "linen",
     "sage",
+    "dusty_blue",
+    "sheepskin"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_scandi_02",
+   "name": "Oak frame sofa",
+   "family": "sofa_scandi",
+   "group": "living",
+   "type": "sofa",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Dusty blue two-seater in an oak frame with a sheepskin.",
+   "blend": "assets/blender/furniture/sofa_scandi.blend",
+   "glb": "assets/models/furniture/sofa_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/sofa_scandi_02.glb",
+   "size_m": [
+    2.0,
+    0.86,
+    0.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1948,
+   "materials": [
+    "oak",
+    "dusty_blue",
+    "sheepskin"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_scandi_03",
+   "name": "Scandi sofa, blue grey",
+   "family": "sofa_scandi",
+   "group": "living",
+   "type": "sofa",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The Scandinavian sofa in blue and grey.",
+   "blend": "assets/blender/furniture/sofa_scandi.blend",
+   "glb": "assets/models/furniture/sofa_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/sofa_scandi_03.glb",
+   "size_m": [
+    2.1,
+    0.964,
+    0.876
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2428,
+   "materials": [
+    "birch",
+    "felt_grey",
     "dusty_blue",
     "sheepskin"
    ],
@@ -15652,6 +20213,90 @@
    }
   },
   {
+   "id": "tv_unit_midcentury_02",
+   "name": "Ribbed media unit",
+   "family": "tv_unit_midcentury",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Low walnut unit with ribbed doors.",
+   "blend": "assets/blender/furniture/tv_unit_midcentury.blend",
+   "glb": "assets/models/furniture/tv_unit_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_midcentury_02.glb",
+   "size_m": [
+    1.82,
+    0.483,
+    0.554
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 4248,
+   "materials": [
+    "wood_walnut"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_midcentury_03",
+   "name": "Mid-century TV unit, mustard",
+   "family": "tv_unit_midcentury",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The TV unit with mustard doors.",
+   "blend": "assets/blender/furniture/tv_unit_midcentury.blend",
+   "glb": "assets/models/furniture/tv_unit_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_midcentury_03.glb",
+   "size_m": [
+    1.9,
+    0.474,
+    0.919
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 992,
+   "materials": [
+    "wood_walnut",
+    "mustard",
+    "brass",
+    "wood_dark",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "tv_unit_minimal_01",
    "name": "Minimal low TV board",
    "family": "tv_unit_minimal",
@@ -15672,9 +20317,9 @@
     0.42
    ],
    "target_m": [
-    1.8,
-    0.4,
-    0.42
+    null,
+    null,
+    null
    ],
    "triangles": 336,
    "materials": [
@@ -15682,6 +20327,90 @@
     "matte_white",
     "warm_grey",
     "ash"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_minimal_02",
+   "name": "White open-bay TV board",
+   "family": "tv_unit_minimal",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Long white board with an open centre bay.",
+   "blend": "assets/blender/furniture/tv_unit_minimal.blend",
+   "glb": "assets/models/furniture/tv_unit_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_minimal_02.glb",
+   "size_m": [
+    2.02,
+    0.426,
+    0.4
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 564,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_minimal_03",
+   "name": "Ash open-bay TV board",
+   "family": "tv_unit_minimal",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Long ash board with an open centre bay.",
+   "blend": "assets/blender/furniture/tv_unit_minimal.blend",
+   "glb": "assets/models/furniture/tv_unit_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_minimal_03.glb",
+   "size_m": [
+    2.02,
+    0.426,
+    0.4
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 564,
+   "materials": [
+    "metal_black",
+    "ash",
+    "wood_dark"
    ],
    "collision": "box",
    "issues": [],
@@ -15816,6 +20545,90 @@
     "dusty_blue",
     "sage",
     "matte_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_scandi_02",
+   "name": "Slatted TV unit",
+   "family": "tv_unit_scandi",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White unit on oak legs with slatted oak doors.",
+   "blend": "assets/blender/furniture/tv_unit_scandi.blend",
+   "glb": "assets/models/furniture/tv_unit_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_scandi_02.glb",
+   "size_m": [
+    1.62,
+    0.433,
+    0.55
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3624,
+   "materials": [
+    "oak",
+    "matte_white",
+    "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_scandi_03",
+   "name": "Slatted TV unit, blue",
+   "family": "tv_unit_scandi",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Dusty blue unit with slatted oak doors.",
+   "blend": "assets/blender/furniture/tv_unit_scandi.blend",
+   "glb": "assets/models/furniture/tv_unit_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_scandi_03.glb",
+   "size_m": [
+    1.62,
+    0.433,
+    0.55
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3624,
+   "materials": [
+    "oak",
+    "dusty_blue",
+    "wood_dark"
    ],
    "collision": "box",
    "issues": [],
@@ -16430,6 +21243,90 @@
    }
   },
   {
+   "id": "wardrobe_midcentury_02",
+   "name": "Teal door wardrobe",
+   "family": "wardrobe_midcentury",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut wardrobe with teal doors.",
+   "blend": "assets/blender/furniture/wardrobe_midcentury.blend",
+   "glb": "assets/models/furniture/wardrobe_midcentury_02.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_midcentury_02.glb",
+   "size_m": [
+    1.22,
+    0.654,
+    1.955
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 960,
+   "materials": [
+    "wood_walnut",
+    "teal",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_midcentury_03",
+   "name": "Wardrobe, mustard doors",
+   "family": "wardrobe_midcentury",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "mid_century",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut wardrobe with mustard doors.",
+   "blend": "assets/blender/furniture/wardrobe_midcentury.blend",
+   "glb": "assets/models/furniture/wardrobe_midcentury_03.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_midcentury_03.glb",
+   "size_m": [
+    1.22,
+    0.654,
+    1.955
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 960,
+   "materials": [
+    "wood_walnut",
+    "mustard",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "wardrobe_minimal_01",
    "name": "Minimal wardrobe",
    "family": "wardrobe_minimal",
@@ -16450,14 +21347,97 @@
     2.2
    ],
    "target_m": [
-    1.5,
-    0.6,
-    2.2
+    null,
+    null,
+    null
    ],
    "triangles": 192,
    "materials": [
     "metal_black",
     "matte_white",
+    "warm_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_minimal_02",
+   "name": "Ash sliding wardrobe",
+   "family": "wardrobe_minimal",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Two ash sliding doors in a white carcass.",
+   "blend": "assets/blender/furniture/wardrobe_minimal.blend",
+   "glb": "assets/models/furniture/wardrobe_minimal_02.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_minimal_02.glb",
+   "size_m": [
+    1.6,
+    0.673,
+    2.2
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 156,
+   "materials": [
+    "matte_white",
+    "ash",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_minimal_03",
+   "name": "Minimal wardrobe, grey",
+   "family": "wardrobe_minimal",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The handleless wardrobe in warm grey.",
+   "blend": "assets/blender/furniture/wardrobe_minimal.blend",
+   "glb": "assets/models/furniture/wardrobe_minimal_03.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_minimal_03.glb",
+   "size_m": [
+    1.5,
+    0.623,
+    2.2
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 192,
+   "materials": [
+    "metal_black",
     "warm_grey"
    ],
    "collision": "box",
@@ -16585,6 +21565,88 @@
    "materials": [
     "birch",
     "matte_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_scandi_02",
+   "name": "Birch knob wardrobe",
+   "family": "wardrobe_scandi",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Birch wardrobe with round pulls and base drawers.",
+   "blend": "assets/blender/furniture/wardrobe_scandi.blend",
+   "glb": "assets/models/furniture/wardrobe_scandi_02.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_scandi_02.glb",
+   "size_m": [
+    1.22,
+    0.653,
+    2.0
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1304,
+   "materials": [
+    "birch",
+    "wood_mid"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_scandi_03",
+   "name": "Scandi wardrobe, sage",
+   "family": "wardrobe_scandi",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The wardrobe with sage fronts.",
+   "blend": "assets/blender/furniture/wardrobe_scandi.blend",
+   "glb": "assets/models/furniture/wardrobe_scandi_03.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_scandi_03.glb",
+   "size_m": [
+    1.22,
+    0.633,
+    2.0
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 832,
+   "materials": [
+    "birch",
+    "sage"
    ],
    "collision": "box",
    "issues": [],
@@ -19547,6 +24609,96 @@
    }
   },
   {
+   "id": "plant_midcentury_02",
+   "name": "Fiddle fig on legs",
+   "family": "plant_midcentury",
+   "group": "plants",
+   "type": "plant",
+   "style": "mid_century",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Fiddle leaf fig in a planter on walnut legs.",
+   "blend": "assets/blender/plants/plant_midcentury.blend",
+   "glb": "assets/models/plants/plant_midcentury_02.glb",
+   "res_path": "res://assets/models/plants/plant_midcentury_02.glb",
+   "size_m": [
+    0.454,
+    0.388,
+    1.698
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 944,
+   "materials": [
+    "wood_walnut",
+    "ceramic_white",
+    "soil",
+    "stem",
+    "leaf",
+    "leaf_dark"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_midcentury_03",
+   "name": "Fiddle fig, mustard pot",
+   "family": "plant_midcentury",
+   "group": "plants",
+   "type": "plant",
+   "style": "mid_century",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Fiddle leaf fig in a mustard planter.",
+   "blend": "assets/blender/plants/plant_midcentury.blend",
+   "glb": "assets/models/plants/plant_midcentury_03.glb",
+   "res_path": "res://assets/models/plants/plant_midcentury_03.glb",
+   "size_m": [
+    0.454,
+    0.388,
+    1.698
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 944,
+   "materials": [
+    "wood_walnut",
+    "mustard",
+    "soil",
+    "stem",
+    "leaf",
+    "leaf_dark"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_midcentury.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "plant_minimal_01",
    "name": "Snake plant",
    "family": "plant_minimal",
@@ -19577,6 +24729,92 @@
     "soil",
     "leaf_dark",
     "leaf"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_minimal_02",
+   "name": "Snake plant, concrete",
+   "family": "plant_minimal",
+   "group": "plants",
+   "type": "plant",
+   "style": "minimalist",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Snake plant in a tall concrete cylinder.",
+   "blend": "assets/blender/plants/plant_minimal.blend",
+   "glb": "assets/models/plants/plant_minimal_02.glb",
+   "res_path": "res://assets/models/plants/plant_minimal_02.glb",
+   "size_m": [
+    0.35,
+    0.38,
+    1.43
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1104,
+   "materials": [
+    "concrete",
+    "soil",
+    "stem",
+    "macrame"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_minimal_03",
+   "name": "Snake plant, black",
+   "family": "plant_minimal",
+   "group": "plants",
+   "type": "plant",
+   "style": "minimalist",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Snake plant in a black cylinder.",
+   "blend": "assets/blender/plants/plant_minimal.blend",
+   "glb": "assets/models/plants/plant_minimal_03.glb",
+   "res_path": "res://assets/models/plants/plant_minimal_03.glb",
+   "size_m": [
+    0.35,
+    0.38,
+    1.43
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1104,
+   "materials": [
+    "metal_black",
+    "soil",
+    "stem",
+    "macrame"
    ],
    "collision": "cylinder",
    "issues": [],
@@ -19705,6 +24943,94 @@
    "triangles": 1120,
    "materials": [
     "wicker",
+    "soil",
+    "stem",
+    "leaf",
+    "leaf_dark"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_scandi_02",
+   "name": "Olive in white pot",
+   "family": "plant_scandi",
+   "group": "plants",
+   "type": "plant",
+   "style": "scandinavian",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Olive tree in a white ceramic pot.",
+   "blend": "assets/blender/plants/plant_scandi.blend",
+   "glb": "assets/models/plants/plant_scandi_02.glb",
+   "res_path": "res://assets/models/plants/plant_scandi_02.glb",
+   "size_m": [
+    0.62,
+    0.734,
+    1.645
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1704,
+   "materials": [
+    "ceramic_white",
+    "soil",
+    "wood_dark",
+    "leaf_light",
+    "sage"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_scandi_03",
+   "name": "Scandi plant, white pot",
+   "family": "plant_scandi",
+   "group": "plants",
+   "type": "plant",
+   "style": "scandinavian",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The tall plant in a white pot.",
+   "blend": "assets/blender/plants/plant_scandi.blend",
+   "glb": "assets/models/plants/plant_scandi_03.glb",
+   "res_path": "res://assets/models/plants/plant_scandi_03.glb",
+   "size_m": [
+    0.471,
+    0.469,
+    1.621
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1120,
+   "materials": [
+    "ceramic_white",
     "soil",
     "stem",
     "leaf",
@@ -20147,7 +25473,7 @@
    }
   }
  ],
- "generated": "2026-12-05 10:13",
+ "generated": "2026-12-05 11:15",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

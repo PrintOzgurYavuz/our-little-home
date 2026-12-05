@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **478** in **299** families (manifest written 2026-12-05 10:13).
+- Assets: **604** in **299** families (manifest written 2026-12-05 11:15).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -22,11 +22,11 @@ Contents:
 - [armchair_classic](#armchair-classic) (1)
 - [armchair_industrial](#armchair-industrial) (1)
 - [armchair_luxury](#armchair-luxury) (1)
-- [armchair_midcentury](#armchair-midcentury) (1)
-- [armchair_minimal](#armchair-minimal) (1)
+- [armchair_midcentury](#armchair-midcentury) (3)
+- [armchair_minimal](#armchair-minimal) (3)
 - [armchair_retro](#armchair-retro) (1)
 - [armchair_rustic](#armchair-rustic) (1)
-- [armchair_scandi](#armchair-scandi) (1)
+- [armchair_scandi](#armchair-scandi) (3)
 - [armchair_vintage](#armchair-vintage) (1)
 - [bar_cart](#bar-cart) (2)
 - [bar_stool](#bar-stool) (4)
@@ -37,11 +37,11 @@ Contents:
 - [bed_double_classic](#bed-double-classic) (1)
 - [bed_double_industrial](#bed-double-industrial) (1)
 - [bed_double_luxury](#bed-double-luxury) (1)
-- [bed_double_midcentury](#bed-double-midcentury) (1)
-- [bed_double_minimal](#bed-double-minimal) (1)
+- [bed_double_midcentury](#bed-double-midcentury) (3)
+- [bed_double_minimal](#bed-double-minimal) (3)
 - [bed_double_retro](#bed-double-retro) (1)
 - [bed_double_rustic](#bed-double-rustic) (1)
-- [bed_double_scandi](#bed-double-scandi) (1)
+- [bed_double_scandi](#bed-double-scandi) (3)
 - [bed_double_vintage](#bed-double-vintage) (1)
 - [bed_single](#bed-single) (5)
 - [bookshelf](#bookshelf) (4)
@@ -49,11 +49,11 @@ Contents:
 - [bookshelf_classic](#bookshelf-classic) (1)
 - [bookshelf_industrial](#bookshelf-industrial) (1)
 - [bookshelf_luxury](#bookshelf-luxury) (1)
-- [bookshelf_midcentury](#bookshelf-midcentury) (1)
-- [bookshelf_minimal](#bookshelf-minimal) (1)
+- [bookshelf_midcentury](#bookshelf-midcentury) (3)
+- [bookshelf_minimal](#bookshelf-minimal) (3)
 - [bookshelf_retro](#bookshelf-retro) (1)
 - [bookshelf_rustic](#bookshelf-rustic) (1)
-- [bookshelf_scandi](#bookshelf-scandi) (1)
+- [bookshelf_scandi](#bookshelf-scandi) (3)
 - [bookshelf_vintage](#bookshelf-vintage) (1)
 - [clothes_rail](#clothes-rail) (1)
 - [coat_stand](#coat-stand) (3)
@@ -62,11 +62,11 @@ Contents:
 - [coffee_table_classic](#coffee-table-classic) (1)
 - [coffee_table_industrial](#coffee-table-industrial) (1)
 - [coffee_table_luxury](#coffee-table-luxury) (1)
-- [coffee_table_midcentury](#coffee-table-midcentury) (1)
-- [coffee_table_minimal](#coffee-table-minimal) (1)
+- [coffee_table_midcentury](#coffee-table-midcentury) (3)
+- [coffee_table_minimal](#coffee-table-minimal) (3)
 - [coffee_table_retro](#coffee-table-retro) (1)
 - [coffee_table_rustic](#coffee-table-rustic) (1)
-- [coffee_table_scandi](#coffee-table-scandi) (1)
+- [coffee_table_scandi](#coffee-table-scandi) (3)
 - [coffee_table_vintage](#coffee-table-vintage) (1)
 - [console_table](#console-table) (4)
 - [desk](#desk) (4)
@@ -76,53 +76,53 @@ Contents:
 - [desk_chair_classic](#desk-chair-classic) (1)
 - [desk_chair_industrial](#desk-chair-industrial) (1)
 - [desk_chair_luxury](#desk-chair-luxury) (1)
-- [desk_chair_midcentury](#desk-chair-midcentury) (1)
-- [desk_chair_minimal](#desk-chair-minimal) (1)
+- [desk_chair_midcentury](#desk-chair-midcentury) (3)
+- [desk_chair_minimal](#desk-chair-minimal) (3)
 - [desk_chair_retro](#desk-chair-retro) (1)
 - [desk_chair_rustic](#desk-chair-rustic) (1)
-- [desk_chair_scandi](#desk-chair-scandi) (1)
+- [desk_chair_scandi](#desk-chair-scandi) (3)
 - [desk_chair_vintage](#desk-chair-vintage) (1)
 - [desk_classic](#desk-classic) (1)
 - [desk_industrial](#desk-industrial) (1)
 - [desk_luxury](#desk-luxury) (1)
-- [desk_midcentury](#desk-midcentury) (1)
-- [desk_minimal](#desk-minimal) (1)
+- [desk_midcentury](#desk-midcentury) (3)
+- [desk_minimal](#desk-minimal) (3)
 - [desk_retro](#desk-retro) (1)
 - [desk_rustic](#desk-rustic) (1)
-- [desk_scandi](#desk-scandi) (1)
+- [desk_scandi](#desk-scandi) (3)
 - [desk_vintage](#desk-vintage) (1)
 - [dining_chair](#dining-chair) (6)
 - [dining_chair_boho](#dining-chair-boho) (1)
 - [dining_chair_classic](#dining-chair-classic) (1)
 - [dining_chair_industrial](#dining-chair-industrial) (1)
 - [dining_chair_luxury](#dining-chair-luxury) (1)
-- [dining_chair_midcentury](#dining-chair-midcentury) (1)
-- [dining_chair_minimal](#dining-chair-minimal) (1)
+- [dining_chair_midcentury](#dining-chair-midcentury) (3)
+- [dining_chair_minimal](#dining-chair-minimal) (3)
 - [dining_chair_retro](#dining-chair-retro) (1)
 - [dining_chair_rustic](#dining-chair-rustic) (1)
-- [dining_chair_scandi](#dining-chair-scandi) (1)
+- [dining_chair_scandi](#dining-chair-scandi) (3)
 - [dining_chair_vintage](#dining-chair-vintage) (1)
 - [dining_table](#dining-table) (5)
 - [dining_table_boho](#dining-table-boho) (1)
 - [dining_table_classic](#dining-table-classic) (1)
 - [dining_table_industrial](#dining-table-industrial) (1)
 - [dining_table_luxury](#dining-table-luxury) (1)
-- [dining_table_midcentury](#dining-table-midcentury) (1)
-- [dining_table_minimal](#dining-table-minimal) (1)
+- [dining_table_midcentury](#dining-table-midcentury) (3)
+- [dining_table_minimal](#dining-table-minimal) (3)
 - [dining_table_retro](#dining-table-retro) (1)
 - [dining_table_rustic](#dining-table-rustic) (1)
-- [dining_table_scandi](#dining-table-scandi) (1)
+- [dining_table_scandi](#dining-table-scandi) (3)
 - [dining_table_vintage](#dining-table-vintage) (1)
 - [dresser](#dresser) (4)
 - [dresser_boho](#dresser-boho) (1)
 - [dresser_classic](#dresser-classic) (1)
 - [dresser_industrial](#dresser-industrial) (1)
 - [dresser_luxury](#dresser-luxury) (1)
-- [dresser_midcentury](#dresser-midcentury) (1)
-- [dresser_minimal](#dresser-minimal) (1)
+- [dresser_midcentury](#dresser-midcentury) (3)
+- [dresser_minimal](#dresser-minimal) (3)
 - [dresser_retro](#dresser-retro) (1)
 - [dresser_rustic](#dresser-rustic) (1)
-- [dresser_scandi](#dresser-scandi) (1)
+- [dresser_scandi](#dresser-scandi) (3)
 - [dresser_vintage](#dresser-vintage) (1)
 - [dressing_table](#dressing-table) (2)
 - [kids_table](#kids-table) (1)
@@ -131,11 +131,11 @@ Contents:
 - [nightstand_classic](#nightstand-classic) (1)
 - [nightstand_industrial](#nightstand-industrial) (1)
 - [nightstand_luxury](#nightstand-luxury) (1)
-- [nightstand_midcentury](#nightstand-midcentury) (1)
-- [nightstand_minimal](#nightstand-minimal) (1)
+- [nightstand_midcentury](#nightstand-midcentury) (3)
+- [nightstand_minimal](#nightstand-minimal) (3)
 - [nightstand_retro](#nightstand-retro) (1)
 - [nightstand_rustic](#nightstand-rustic) (1)
-- [nightstand_scandi](#nightstand-scandi) (1)
+- [nightstand_scandi](#nightstand-scandi) (3)
 - [nightstand_vintage](#nightstand-vintage) (1)
 - [piano](#piano) (2)
 - [pouf](#pouf) (3)
@@ -146,33 +146,33 @@ Contents:
 - [side_table_classic](#side-table-classic) (1)
 - [side_table_industrial](#side-table-industrial) (1)
 - [side_table_luxury](#side-table-luxury) (1)
-- [side_table_midcentury](#side-table-midcentury) (1)
-- [side_table_minimal](#side-table-minimal) (1)
+- [side_table_midcentury](#side-table-midcentury) (3)
+- [side_table_minimal](#side-table-minimal) (3)
 - [side_table_retro](#side-table-retro) (1)
 - [side_table_rustic](#side-table-rustic) (1)
-- [side_table_scandi](#side-table-scandi) (1)
+- [side_table_scandi](#side-table-scandi) (3)
 - [side_table_vintage](#side-table-vintage) (1)
 - [sideboard](#sideboard) (3)
 - [sideboard_boho](#sideboard-boho) (1)
 - [sideboard_classic](#sideboard-classic) (1)
 - [sideboard_industrial](#sideboard-industrial) (1)
 - [sideboard_luxury](#sideboard-luxury) (1)
-- [sideboard_midcentury](#sideboard-midcentury) (1)
-- [sideboard_minimal](#sideboard-minimal) (1)
+- [sideboard_midcentury](#sideboard-midcentury) (3)
+- [sideboard_minimal](#sideboard-minimal) (3)
 - [sideboard_retro](#sideboard-retro) (1)
 - [sideboard_rustic](#sideboard-rustic) (1)
-- [sideboard_scandi](#sideboard-scandi) (1)
+- [sideboard_scandi](#sideboard-scandi) (3)
 - [sideboard_vintage](#sideboard-vintage) (1)
 - [sofa](#sofa) (6)
 - [sofa_boho](#sofa-boho) (1)
 - [sofa_classic](#sofa-classic) (1)
 - [sofa_industrial](#sofa-industrial) (1)
 - [sofa_luxury](#sofa-luxury) (1)
-- [sofa_midcentury](#sofa-midcentury) (1)
-- [sofa_minimal](#sofa-minimal) (1)
+- [sofa_midcentury](#sofa-midcentury) (3)
+- [sofa_minimal](#sofa-minimal) (3)
 - [sofa_retro](#sofa-retro) (1)
 - [sofa_rustic](#sofa-rustic) (1)
-- [sofa_scandi](#sofa-scandi) (1)
+- [sofa_scandi](#sofa-scandi) (3)
 - [sofa_vintage](#sofa-vintage) (1)
 - [toilet](#toilet) (2)
 - [toy_chest](#toy-chest) (1)
@@ -181,11 +181,11 @@ Contents:
 - [tv_unit_classic](#tv-unit-classic) (1)
 - [tv_unit_industrial](#tv-unit-industrial) (1)
 - [tv_unit_luxury](#tv-unit-luxury) (1)
-- [tv_unit_midcentury](#tv-unit-midcentury) (1)
-- [tv_unit_minimal](#tv-unit-minimal) (1)
+- [tv_unit_midcentury](#tv-unit-midcentury) (3)
+- [tv_unit_minimal](#tv-unit-minimal) (3)
 - [tv_unit_retro](#tv-unit-retro) (1)
 - [tv_unit_rustic](#tv-unit-rustic) (1)
-- [tv_unit_scandi](#tv-unit-scandi) (1)
+- [tv_unit_scandi](#tv-unit-scandi) (3)
 - [tv_unit_vintage](#tv-unit-vintage) (1)
 - [vanity](#vanity) (4)
 - [wardrobe](#wardrobe) (4)
@@ -193,11 +193,11 @@ Contents:
 - [wardrobe_classic](#wardrobe-classic) (1)
 - [wardrobe_industrial](#wardrobe-industrial) (1)
 - [wardrobe_luxury](#wardrobe-luxury) (1)
-- [wardrobe_midcentury](#wardrobe-midcentury) (1)
-- [wardrobe_minimal](#wardrobe-minimal) (1)
+- [wardrobe_midcentury](#wardrobe-midcentury) (3)
+- [wardrobe_minimal](#wardrobe-minimal) (3)
 - [wardrobe_retro](#wardrobe-retro) (1)
 - [wardrobe_rustic](#wardrobe-rustic) (1)
-- [wardrobe_scandi](#wardrobe-scandi) (1)
+- [wardrobe_scandi](#wardrobe-scandi) (3)
 - [wardrobe_vintage](#wardrobe-vintage) (1)
 - [coffee_machine](#coffee-machine) (2)
 - [kettle](#kettle) (1)
@@ -215,11 +215,11 @@ Contents:
 - [floor_lamp_classic](#floor-lamp-classic) (1)
 - [floor_lamp_industrial](#floor-lamp-industrial) (1)
 - [floor_lamp_luxury](#floor-lamp-luxury) (1)
-- [floor_lamp_midcentury](#floor-lamp-midcentury) (1)
-- [floor_lamp_minimal](#floor-lamp-minimal) (1)
+- [floor_lamp_midcentury](#floor-lamp-midcentury) (3)
+- [floor_lamp_minimal](#floor-lamp-minimal) (3)
 - [floor_lamp_retro](#floor-lamp-retro) (1)
 - [floor_lamp_rustic](#floor-lamp-rustic) (1)
-- [floor_lamp_scandi](#floor-lamp-scandi) (1)
+- [floor_lamp_scandi](#floor-lamp-scandi) (3)
 - [floor_lamp_vintage](#floor-lamp-vintage) (1)
 - [floor_mirror](#floor-mirror) (2)
 - [fruit_bowl](#fruit-bowl) (1)
@@ -231,11 +231,11 @@ Contents:
 - [pendant_lamp_classic](#pendant-lamp-classic) (1)
 - [pendant_lamp_industrial](#pendant-lamp-industrial) (1)
 - [pendant_lamp_luxury](#pendant-lamp-luxury) (1)
-- [pendant_lamp_midcentury](#pendant-lamp-midcentury) (1)
-- [pendant_lamp_minimal](#pendant-lamp-minimal) (1)
+- [pendant_lamp_midcentury](#pendant-lamp-midcentury) (3)
+- [pendant_lamp_minimal](#pendant-lamp-minimal) (3)
 - [pendant_lamp_retro](#pendant-lamp-retro) (1)
 - [pendant_lamp_rustic](#pendant-lamp-rustic) (1)
-- [pendant_lamp_scandi](#pendant-lamp-scandi) (1)
+- [pendant_lamp_scandi](#pendant-lamp-scandi) (3)
 - [pendant_lamp_vintage](#pendant-lamp-vintage) (1)
 - [pet_bed](#pet-bed) (2)
 - [photo_frame](#photo-frame) (4)
@@ -245,22 +245,22 @@ Contents:
 - [rug_classic](#rug-classic) (1)
 - [rug_industrial](#rug-industrial) (1)
 - [rug_luxury](#rug-luxury) (1)
-- [rug_midcentury](#rug-midcentury) (1)
-- [rug_minimal](#rug-minimal) (1)
+- [rug_midcentury](#rug-midcentury) (3)
+- [rug_minimal](#rug-minimal) (3)
 - [rug_retro](#rug-retro) (1)
 - [rug_rustic](#rug-rustic) (1)
-- [rug_scandi](#rug-scandi) (1)
+- [rug_scandi](#rug-scandi) (3)
 - [rug_vintage](#rug-vintage) (1)
 - [table_lamp](#table-lamp) (6)
 - [table_lamp_boho](#table-lamp-boho) (1)
 - [table_lamp_classic](#table-lamp-classic) (1)
 - [table_lamp_industrial](#table-lamp-industrial) (1)
 - [table_lamp_luxury](#table-lamp-luxury) (1)
-- [table_lamp_midcentury](#table-lamp-midcentury) (1)
-- [table_lamp_minimal](#table-lamp-minimal) (1)
+- [table_lamp_midcentury](#table-lamp-midcentury) (3)
+- [table_lamp_minimal](#table-lamp-minimal) (3)
 - [table_lamp_retro](#table-lamp-retro) (1)
 - [table_lamp_rustic](#table-lamp-rustic) (1)
-- [table_lamp_scandi](#table-lamp-scandi) (1)
+- [table_lamp_scandi](#table-lamp-scandi) (3)
 - [table_lamp_vintage](#table-lamp-vintage) (1)
 - [teepee](#teepee) (1)
 - [towel_stand](#towel-stand) (2)
@@ -270,11 +270,11 @@ Contents:
 - [wall_art_classic](#wall-art-classic) (1)
 - [wall_art_industrial](#wall-art-industrial) (1)
 - [wall_art_luxury](#wall-art-luxury) (1)
-- [wall_art_midcentury](#wall-art-midcentury) (1)
-- [wall_art_minimal](#wall-art-minimal) (1)
+- [wall_art_midcentury](#wall-art-midcentury) (3)
+- [wall_art_minimal](#wall-art-minimal) (3)
 - [wall_art_retro](#wall-art-retro) (1)
 - [wall_art_rustic](#wall-art-rustic) (1)
-- [wall_art_scandi](#wall-art-scandi) (1)
+- [wall_art_scandi](#wall-art-scandi) (3)
 - [wall_art_vintage](#wall-art-vintage) (1)
 - [wall_clock](#wall-clock) (3)
 - [wall_mirror](#wall-mirror) (4)
@@ -286,11 +286,11 @@ Contents:
 - [plant_classic](#plant-classic) (1)
 - [plant_industrial](#plant-industrial) (1)
 - [plant_luxury](#plant-luxury) (1)
-- [plant_midcentury](#plant-midcentury) (1)
-- [plant_minimal](#plant-minimal) (1)
+- [plant_midcentury](#plant-midcentury) (3)
+- [plant_minimal](#plant-minimal) (3)
 - [plant_retro](#plant-retro) (1)
 - [plant_rustic](#plant-rustic) (1)
-- [plant_scandi](#plant-scandi) (1)
+- [plant_scandi](#plant-scandi) (3)
 - [plant_vintage](#plant-vintage) (1)
 - [planter](#planter) (4)
 - [bbq](#bbq) (4)
@@ -423,8 +423,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `armchair_midcentury_01` | Lounge chair and ottoman | 0.86 × 1.45 × 1.10 | 2024 | box | generated | ok | ok |
+| `armchair_midcentury_02` | Walnut easy chair | 0.76 × 0.79 × 0.82 | 1276 | box | generated | ok | ok |
+| `armchair_midcentury_03` | Lounge chair, tan leather | 0.86 × 1.45 × 1.10 | 2024 | box | generated | ok | ok |
 
 - `armchair_midcentury_01` (`assets/models/furniture/armchair_midcentury_01.glb`): Walnut-shell lounge chair with dark leather cushions and its ottoman on swivel bases.
+- `armchair_midcentury_02` (`assets/models/furniture/armchair_midcentury_02.glb`): Walnut easy chair with wooden arms and a mustard seat.
+- `armchair_midcentury_03` (`assets/models/furniture/armchair_midcentury_03.glb`): The lounge chair in tan leather.
 
 ## armchair_minimal
 
@@ -436,8 +440,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `armchair_minimal_01` | Minimal cube armchair | 0.82 × 0.85 × 0.69 | 872 | box | generated | ok | ok |
+| `armchair_minimal_02` | Sled lounge chair | 0.74 × 0.78 × 0.83 | 652 | box | generated | ok | ok |
+| `armchair_minimal_03` | Minimal cube armchair, boucle | 0.82 × 0.85 × 0.69 | 872 | box | generated | ok | ok |
 
 - `armchair_minimal_01` (`assets/models/furniture/armchair_minimal_01.glb`): Square grey cube armchair on a black recess.
+- `armchair_minimal_02` (`assets/models/furniture/armchair_minimal_02.glb`): Linen lounge block on a black steel sled.
+- `armchair_minimal_03` (`assets/models/furniture/armchair_minimal_03.glb`): The cube armchair in ivory boucle.
 
 ## armchair_retro
 
@@ -475,8 +483,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `armchair_scandi_01` | Scandi birch lounge chair | 0.73 × 0.82 × 0.95 | 1328 | box | generated | ok | ok |
+| `armchair_scandi_02` | Oak lounge chair | 0.66 × 0.74 × 0.86 | 1168 | box | generated | ok | ok |
+| `armchair_scandi_03` | Scandi armchair, sage | 0.73 × 0.82 × 0.95 | 1328 | box | generated | ok | ok |
 
 - `armchair_scandi_01` (`assets/models/furniture/armchair_scandi_01.glb`): Open birch frame lounge chair with dusty blue cushions and a sheepskin.
+- `armchair_scandi_02` (`assets/models/furniture/armchair_scandi_02.glb`): Low oak lounge chair with sage cushions.
+- `armchair_scandi_03` (`assets/models/furniture/armchair_scandi_03.glb`): The armchair in sage.
 
 ## armchair_vintage
 
@@ -646,8 +658,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bed_double_midcentury_01` | Walnut platform bed | 2.70 × 2.10 × 0.90 | 2184 | box | generated | ok | ok |
+| `bed_double_midcentury_02` | Teak panel bed | 2.50 × 2.11 × 0.90 | 1760 | box | generated | ok | ok |
+| `bed_double_midcentury_03` | Mid-century bed, recoloured | 2.70 × 2.10 × 0.90 | 2184 | box | generated | ok | ok |
 
 - `bed_double_midcentury_01` (`assets/models/furniture/bed_double_midcentury_01.glb`): Low walnut bed with a wide headboard and built-in side shelves, teal duvet.
+- `bed_double_midcentury_02` (`assets/models/furniture/bed_double_midcentury_02.glb`): Teak bed with a wide panel headboard and side tables.
+- `bed_double_midcentury_03` (`assets/models/furniture/bed_double_midcentury_03.glb`): The bed with other bedding.
 
 ## bed_double_minimal
 
@@ -659,8 +675,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bed_double_minimal_01` | Minimal platform bed | 1.90 × 2.21 × 0.97 | 1088 | box | generated | ok | ok |
+| `bed_double_minimal_02` | Floating box bed | 1.75 × 2.21 × 0.90 | 1412 | box | generated | ok | ok |
+| `bed_double_minimal_03` | Minimal platform bed, dark oak | 1.90 × 2.21 × 0.97 | 1088 | box | generated | ok | ok |
 
 - `bed_double_minimal_01` (`assets/models/furniture/bed_double_minimal_01.glb`): Low ash platform bed with a grey padded headboard and white linen.
+- `bed_double_minimal_02` (`assets/models/furniture/bed_double_minimal_02.glb`): White box bed with warm grey linen.
+- `bed_double_minimal_03` (`assets/models/furniture/bed_double_minimal_03.glb`): The platform bed in dark oak.
 
 ## bed_double_retro
 
@@ -698,8 +718,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bed_double_scandi_01` | Scandi slatted bed | 1.67 × 2.10 × 1.00 | 3352 | box | generated | ok | ok |
+| `bed_double_scandi_02` | Spindle bed | 1.68 × 2.08 × 1.05 | 1876 | box | generated | ok | ok |
+| `bed_double_scandi_03` | Spindle bed, sage | 1.68 × 2.08 × 1.05 | 1876 | box | generated | ok | ok |
 
 - `bed_double_scandi_01` (`assets/models/furniture/bed_double_scandi_01.glb`): Birch bed with a slatted headboard, sage and white linen and a sheepskin pillow.
+- `bed_double_scandi_02` (`assets/models/furniture/bed_double_scandi_02.glb`): Oak bed with a spindle headboard and blue bedding.
+- `bed_double_scandi_03` (`assets/models/furniture/bed_double_scandi_03.glb`): The spindle bed with sage bedding.
 
 ## bed_double_vintage
 
@@ -817,8 +841,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bookshelf_midcentury_01` | Walnut wall unit | 1.00 × 0.34 × 1.90 | 1336 | box | generated | ok | ok |
+| `bookshelf_midcentury_02` | Wall system shelving | 1.20 × 0.36 × 1.95 | 664 | box | generated | ok | ok |
+| `bookshelf_midcentury_03` | Wall system, orange | 1.20 × 0.36 × 1.95 | 664 | box | generated | ok | ok |
 
 - `bookshelf_midcentury_01` (`assets/models/furniture/bookshelf_midcentury_01.glb`): Ladder-frame walnut unit with a mustard drop-front, books and ceramics.
+- `bookshelf_midcentury_02` (`assets/models/furniture/bookshelf_midcentury_02.glb`): Walnut wall system with a cabinet, shelves and books.
+- `bookshelf_midcentury_03` (`assets/models/furniture/bookshelf_midcentury_03.glb`): The wall system with an orange door.
 
 ## bookshelf_minimal
 
@@ -830,8 +858,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bookshelf_minimal_01` | Minimal steel bookshelf | 0.90 × 0.35 × 1.90 | 472 | box | generated | ok | ok |
+| `bookshelf_minimal_02` | White grid shelf | 1.02 × 0.33 × 1.80 | 536 | box | generated | ok | ok |
+| `bookshelf_minimal_03` | Minimal steel bookshelf, dark oak | 0.90 × 0.35 × 1.90 | 472 | box | generated | ok | ok |
 
 - `bookshelf_minimal_01` (`assets/models/furniture/bookshelf_minimal_01.glb`): Thin black frame with ash shelves, a few books and a vase.
+- `bookshelf_minimal_02` (`assets/models/furniture/bookshelf_minimal_02.glb`): White box grid with books, a vase and a sphere.
+- `bookshelf_minimal_03` (`assets/models/furniture/bookshelf_minimal_03.glb`): Black frame with dark oak shelves.
 
 ## bookshelf_retro
 
@@ -869,8 +901,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bookshelf_scandi_01` | Scandi ladder shelf | 0.84 × 0.55 × 1.81 | 1180 | box | generated | ok | ok |
+| `bookshelf_scandi_02` | Birch ladder shelf | 0.74 × 0.50 × 1.81 | 376 | box | generated | ok | ok |
+| `bookshelf_scandi_03` | Scandi bookshelf, oak | 0.84 × 0.55 × 1.81 | 1180 | box | generated | ok | ok |
 
 - `bookshelf_scandi_01` (`assets/models/furniture/bookshelf_scandi_01.glb`): Leaning birch ladder shelf with books, a basket and plants.
+- `bookshelf_scandi_02` (`assets/models/furniture/bookshelf_scandi_02.glb`): Leaning birch ladder shelf with books and a plant.
+- `bookshelf_scandi_03` (`assets/models/furniture/bookshelf_scandi_03.glb`): The bookshelf in oak.
 
 ## bookshelf_vintage
 
@@ -998,8 +1034,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `coffee_table_midcentury_01` | Surfboard coffee table | 1.40 × 0.61 × 0.59 | 592 | box | generated | ok | ok |
+| `coffee_table_midcentury_02` | Surfboard table | 1.40 × 0.50 × 0.45 | 404 | box | generated | ok | ok |
+| `coffee_table_midcentury_03` | Surfboard table, teak | 1.40 × 0.50 × 0.45 | 404 | box | generated | ok | ok |
 
 - `coffee_table_midcentury_01` (`assets/models/furniture/coffee_table_midcentury_01.glb`): Walnut surfboard table on splayed legs with a vase, a book and a record.
+- `coffee_table_midcentury_02` (`assets/models/furniture/coffee_table_midcentury_02.glb`): Long racetrack walnut table on splayed legs.
+- `coffee_table_midcentury_03` (`assets/models/furniture/coffee_table_midcentury_03.glb`): The surfboard table in teak.
 
 ## coffee_table_minimal
 
@@ -1011,8 +1051,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `coffee_table_minimal_01` | Minimal slab coffee table | 1.20 × 0.60 × 0.41 | 426 | box | generated | ok | ok |
+| `coffee_table_minimal_02` | Travertine drum table | 0.84 × 0.84 × 0.38 | 552 | box | generated | ok | ok |
+| `coffee_table_minimal_03` | Concrete drum table | 0.84 × 0.84 × 0.38 | 552 | box | generated | ok | ok |
 
 - `coffee_table_minimal_01` (`assets/models/furniture/coffee_table_minimal_01.glb`): Low white slab table on a recessed black base, one book and a bowl.
+- `coffee_table_minimal_02` (`assets/models/furniture/coffee_table_minimal_02.glb`): Round travertine drum coffee table.
+- `coffee_table_minimal_03` (`assets/models/furniture/coffee_table_minimal_03.glb`): Round concrete drum coffee table.
 
 ## coffee_table_retro
 
@@ -1050,8 +1094,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `coffee_table_scandi_01` | Scandi round tray table | 0.90 × 0.90 × 0.55 | 1412 | box | generated | ok | ok |
+| `coffee_table_scandi_02` | Oval oak table | 1.15 × 0.62 × 0.66 | 1024 | box | generated | ok | ok |
+| `coffee_table_scandi_03` | Scandi coffee table, oak | 0.90 × 0.90 × 0.55 | 1412 | box | generated | ok | ok |
 
 - `coffee_table_scandi_01` (`assets/models/furniture/coffee_table_scandi_01.glb`): Round birch tray-top coffee table with a white lower shelf, vase, book and candle.
+- `coffee_table_scandi_02` (`assets/models/furniture/coffee_table_scandi_02.glb`): Oval oak table with a white shelf.
+- `coffee_table_scandi_03` (`assets/models/furniture/coffee_table_scandi_03.glb`): The coffee table in oak and sage.
 
 ## coffee_table_vintage
 
@@ -1200,8 +1248,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_chair_midcentury_01` | Shell swivel chair | 0.61 × 0.58 × 0.82 | 1156 | box | generated | ok | ok |
+| `desk_chair_midcentury_02` | Ply shell swivel chair | 0.52 × 0.50 × 0.80 | 984 | box | generated | ok | ok |
+| `desk_chair_midcentury_03` | Mid-century task chair, mustard | 0.61 × 0.58 × 0.82 | 1156 | box | generated | ok | ok |
 
 - `desk_chair_midcentury_01` (`assets/models/furniture/desk_chair_midcentury_01.glb`): Teal moulded shell on a five-star swivel base.
+- `desk_chair_midcentury_02` (`assets/models/furniture/desk_chair_midcentury_02.glb`): Walnut shell on a four-star base with a tan pad.
+- `desk_chair_midcentury_03` (`assets/models/furniture/desk_chair_midcentury_03.glb`): The task chair in mustard.
 
 ## desk_chair_minimal
 
@@ -1213,8 +1265,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_chair_minimal_01` | Minimal felt task chair | 0.48 × 0.47 × 0.72 | 588 | box | generated | ok | ok |
+| `desk_chair_minimal_02` | Cantilever chair | 0.47 × 0.52 × 0.87 | 348 | box | generated | ok | ok |
+| `desk_chair_minimal_03` | Minimal task chair, linen | 0.48 × 0.47 × 0.72 | 588 | box | generated | ok | ok |
 
 - `desk_chair_minimal_01` (`assets/models/furniture/desk_chair_minimal_01.glb`): Grey felt shell on a black four-star base.
+- `desk_chair_minimal_02` (`assets/models/furniture/desk_chair_minimal_02.glb`): Black steel cantilever chair with felt pads.
+- `desk_chair_minimal_03` (`assets/models/furniture/desk_chair_minimal_03.glb`): The task chair in linen felt.
 
 ## desk_chair_retro
 
@@ -1252,8 +1308,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_chair_scandi_01` | Scandi shell chair | 0.50 × 0.50 × 0.75 | 512 | box | generated | ok | ok |
+| `desk_chair_scandi_02` | Shell chair on dowels | 0.50 × 0.48 × 0.79 | 632 | box | generated | ok | ok |
+| `desk_chair_scandi_03` | Shell chair, blue | 0.50 × 0.48 × 0.79 | 632 | box | generated | ok | ok |
 
 - `desk_chair_scandi_01` (`assets/models/furniture/desk_chair_scandi_01.glb`): White shell chair on birch legs with a sage seat pad.
+- `desk_chair_scandi_02` (`assets/models/furniture/desk_chair_scandi_02.glb`): White moulded shell on oak dowel legs.
+- `desk_chair_scandi_03` (`assets/models/furniture/desk_chair_scandi_03.glb`): Dusty blue shell on oak legs.
 
 ## desk_chair_vintage
 
@@ -1317,8 +1377,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_midcentury_01` | Walnut desk | 1.34 × 0.66 × 1.09 | 600 | box | generated | ok | ok |
+| `desk_midcentury_02` | Hairpin desk | 1.25 × 0.60 × 1.09 | 426 | box | generated | ok | ok |
+| `desk_midcentury_03` | Mid-century desk, recoloured | 1.34 × 0.66 × 1.09 | 600 | box | generated | ok | ok |
 
 - `desk_midcentury_01` (`assets/models/furniture/desk_midcentury_01.glb`): Walnut desk with a floating mustard drawer pod and a brass lamp.
+- `desk_midcentury_02` (`assets/models/furniture/desk_midcentury_02.glb`): Walnut desk on hairpin legs with a drawer box and lamp.
+- `desk_midcentury_03` (`assets/models/furniture/desk_midcentury_03.glb`): The desk with swapped accents.
 
 ## desk_minimal
 
@@ -1330,8 +1394,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_minimal_01` | Minimal desk | 1.40 × 0.65 × 0.78 | 300 | box | generated | ok | ok |
+| `desk_minimal_02` | Trestle desk | 1.40 × 0.65 × 0.77 | 288 | box | generated | ok | ok |
+| `desk_minimal_03` | Minimal desk, ash | 1.40 × 0.65 × 0.78 | 300 | box | generated | ok | ok |
 
 - `desk_minimal_01` (`assets/models/furniture/desk_minimal_01.glb`): White desk on black sled frames with a slim drawer and a closed laptop.
+- `desk_minimal_02` (`assets/models/furniture/desk_minimal_02.glb`): Ash top on black A-frame trestles.
+- `desk_minimal_03` (`assets/models/furniture/desk_minimal_03.glb`): The sled desk with an ash top.
 
 ## desk_retro
 
@@ -1369,8 +1437,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_scandi_01` | Scandi writing desk | 1.20 × 0.60 × 1.14 | 436 | box | generated | ok | ok |
+| `desk_scandi_02` | Hutch desk | 1.15 × 0.58 × 1.26 | 316 | box | generated | ok | ok |
+| `desk_scandi_03` | Scandi desk, sage | 1.20 × 0.60 × 1.14 | 436 | box | generated | ok | ok |
 
 - `desk_scandi_01` (`assets/models/furniture/desk_scandi_01.glb`): Birch desk with a drawer, a shelf upstand, books and a mug.
+- `desk_scandi_02` (`assets/models/furniture/desk_scandi_02.glb`): White desk with an oak top and a shelf hutch.
+- `desk_scandi_03` (`assets/models/furniture/desk_scandi_03.glb`): The desk with sage details.
 
 ## desk_vintage
 
@@ -1471,8 +1543,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_chair_midcentury_01` | Shell dining chair | 0.52 × 0.55 × 0.82 | 848 | box | generated | ok | ok |
+| `dining_chair_midcentury_02` | Wire chair | 0.50 × 0.48 × 0.79 | 540 | box | generated | ok | ok |
+| `dining_chair_midcentury_03` | Mid-century chair, teal | 0.52 × 0.55 × 0.82 | 848 | box | generated | ok | ok |
 
 - `dining_chair_midcentury_01` (`assets/models/furniture/dining_chair_midcentury_01.glb`): Mustard moulded shell chair on walnut dowel legs with wire braces.
+- `dining_chair_midcentury_02` (`assets/models/furniture/dining_chair_midcentury_02.glb`): Black wire shell chair with a teal pad.
+- `dining_chair_midcentury_03` (`assets/models/furniture/dining_chair_midcentury_03.glb`): The dining chair with a teal seat.
 
 ## dining_chair_minimal
 
@@ -1484,8 +1560,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_chair_minimal_01` | Minimal dining chair | 0.44 × 0.44 × 0.82 | 288 | box | generated | ok | ok |
+| `dining_chair_minimal_02` | Steel and felt chair | 0.44 × 0.45 × 0.85 | 288 | box | generated | ok | ok |
+| `dining_chair_minimal_03` | Minimal dining chair, dark oak | 0.44 × 0.44 × 0.82 | 288 | box | generated | ok | ok |
 
 - `dining_chair_minimal_01` (`assets/models/furniture/dining_chair_minimal_01.glb`): Black steel frame chair with an ash seat and back panel.
+- `dining_chair_minimal_02` (`assets/models/furniture/dining_chair_minimal_02.glb`): Black steel frame with felt seat and back.
+- `dining_chair_minimal_03` (`assets/models/furniture/dining_chair_minimal_03.glb`): The ash chair in dark oak.
 
 ## dining_chair_retro
 
@@ -1523,8 +1603,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_chair_scandi_01` | Scandi spindle chair | 0.45 × 0.48 × 0.80 | 536 | box | generated | ok | ok |
+| `dining_chair_scandi_02` | Paper cord chair | 0.46 × 0.46 × 0.84 | 332 | box | generated | ok | ok |
+| `dining_chair_scandi_03` | Scandi chair, white | 0.45 × 0.48 × 0.80 | 536 | box | generated | ok | ok |
 
 - `dining_chair_scandi_01` (`assets/models/furniture/dining_chair_scandi_01.glb`): Birch spindle-back chair with a woven cord seat.
+- `dining_chair_scandi_02` (`assets/models/furniture/dining_chair_scandi_02.glb`): Oak chair with a woven seat and a back rail.
+- `dining_chair_scandi_03` (`assets/models/furniture/dining_chair_scandi_03.glb`): The spindle chair painted white.
 
 ## dining_chair_vintage
 
@@ -1623,8 +1707,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_table_midcentury_01` | Walnut racetrack table | 1.90 × 0.95 × 0.81 | 490 | box | generated | ok | ok |
+| `dining_table_midcentury_02` | Round star-base table | 1.15 × 1.15 × 0.76 | 704 | box | generated | ok | ok |
+| `dining_table_midcentury_03` | Mid-century dining table, teak | 1.90 × 0.95 × 0.81 | 490 | box | generated | ok | ok |
 
 - `dining_table_midcentury_01` (`assets/models/furniture/dining_table_midcentury_01.glb`): Racetrack walnut dining table on splayed legs with a teal bowl.
+- `dining_table_midcentury_02` (`assets/models/furniture/dining_table_midcentury_02.glb`): Round walnut table on a four-star pedestal.
+- `dining_table_midcentury_03` (`assets/models/furniture/dining_table_midcentury_03.glb`): The dining table in teak.
 
 ## dining_table_minimal
 
@@ -1636,8 +1724,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_table_minimal_01` | Minimal dining table | 1.80 × 0.90 × 0.75 | 180 | box | generated | ok | ok |
+| `dining_table_minimal_02` | Round pedestal table | 1.10 × 1.10 × 0.75 | 644 | box | generated | ok | ok |
+| `dining_table_minimal_03` | Minimal dining table, white | 1.80 × 0.90 × 0.75 | 180 | box | generated | ok | ok |
 
 - `dining_table_minimal_01` (`assets/models/furniture/dining_table_minimal_01.glb`): Ash slab top on two thin black rectangle frames.
+- `dining_table_minimal_02` (`assets/models/furniture/dining_table_minimal_02.glb`): Round white top on a black column.
+- `dining_table_minimal_03` (`assets/models/furniture/dining_table_minimal_03.glb`): The slab table with a white top.
 
 ## dining_table_retro
 
@@ -1675,8 +1767,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_table_scandi_01` | Scandi oval table | 1.80 × 0.90 × 0.82 | 928 | box | generated | ok | ok |
+| `dining_table_scandi_02` | Round birch table | 1.20 × 1.20 × 0.97 | 840 | box | generated | ok | ok |
+| `dining_table_scandi_03` | Scandi dining table, oak | 1.80 × 0.90 × 0.82 | 928 | box | generated | ok | ok |
 
 - `dining_table_scandi_01` (`assets/models/furniture/dining_table_scandi_01.glb`): Oval birch dining table on splayed legs with a fruit bowl.
+- `dining_table_scandi_02` (`assets/models/furniture/dining_table_scandi_02.glb`): Round birch table on splayed legs.
+- `dining_table_scandi_03` (`assets/models/furniture/dining_table_scandi_03.glb`): The dining table in oak.
 
 ## dining_table_vintage
 
@@ -1772,8 +1868,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dresser_midcentury_01` | Walnut lowboy | 1.52 × 0.49 × 1.07 | 1216 | box | generated | ok | ok |
+| `dresser_midcentury_02` | Nine-drawer dresser | 1.62 × 0.52 × 1.02 | 1836 | box | generated | ok | ok |
+| `dresser_midcentury_03` | Mid-century dresser, orange | 1.52 × 0.49 × 1.07 | 1216 | box | generated | ok | ok |
 
 - `dresser_midcentury_01` (`assets/models/furniture/dresser_midcentury_01.glb`): Six-drawer walnut lowboy with a teal vase and a record.
+- `dresser_midcentury_02` (`assets/models/furniture/dresser_midcentury_02.glb`): Long low teak dresser with brass pulls.
+- `dresser_midcentury_03` (`assets/models/furniture/dresser_midcentury_03.glb`): The dresser with orange accents.
 
 ## dresser_minimal
 
@@ -1785,8 +1885,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dresser_minimal_01` | Minimal ash dresser | 1.20 × 0.47 × 0.80 | 300 | box | generated | ok | ok |
+| `dresser_minimal_02` | Low white chest | 1.42 × 0.48 × 0.62 | 972 | box | generated | ok | ok |
+| `dresser_minimal_03` | Minimal dresser, white | 1.20 × 0.47 × 0.80 | 300 | box | generated | ok | ok |
 
 - `dresser_minimal_01` (`assets/models/furniture/dresser_minimal_01.glb`): Six flush ash drawers with cut pulls on thin black legs.
+- `dresser_minimal_02` (`assets/models/furniture/dresser_minimal_02.glb`): Low white six-drawer chest with an ash top.
+- `dresser_minimal_03` (`assets/models/furniture/dresser_minimal_03.glb`): The ash dresser in white.
 
 ## dresser_retro
 
@@ -1824,8 +1928,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dresser_scandi_01` | Scandi chest of drawers | 0.92 × 0.48 × 1.30 | 960 | box | generated | ok | ok |
+| `dresser_scandi_02` | Sage chest | 0.92 × 0.51 × 1.08 | 1384 | box | generated | ok | ok |
+| `dresser_scandi_03` | Painted chest, blue | 0.92 × 0.51 × 1.08 | 1384 | box | generated | ok | ok |
 
 - `dresser_scandi_01` (`assets/models/furniture/dresser_scandi_01.glb`): White four-drawer chest with a birch top and a framed print.
+- `dresser_scandi_02` (`assets/models/furniture/dresser_scandi_02.glb`): Sage painted chest with an oak top.
+- `dresser_scandi_03` (`assets/models/furniture/dresser_scandi_03.glb`): Dusty blue chest with an oak top.
 
 ## dresser_vintage
 
@@ -1950,8 +2058,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `nightstand_midcentury_01` | Mid-century nightstand | 0.50 × 0.42 × 0.72 | 750 | box | generated | ok | ok |
+| `nightstand_midcentury_02` | Walnut niche bedside | 0.52 × 0.45 × 0.55 | 536 | box | generated | ok | ok |
+| `nightstand_midcentury_03` | Niche bedside, teak | 0.52 × 0.45 × 0.55 | 536 | box | generated | ok | ok |
 
 - `nightstand_midcentury_01` (`assets/models/furniture/nightstand_midcentury_01.glb`): Walnut nightstand with an orange drawer, cubby and mushroom lamp.
+- `nightstand_midcentury_02` (`assets/models/furniture/nightstand_midcentury_02.glb`): Walnut bedside with a drawer and an open niche.
+- `nightstand_midcentury_03` (`assets/models/furniture/nightstand_midcentury_03.glb`): The niche bedside in teak.
 
 ## nightstand_minimal
 
@@ -1963,8 +2075,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `nightstand_minimal_01` | Minimal nightstand | 0.45 × 0.40 × 0.56 | 448 | box | generated | ok | ok |
+| `nightstand_minimal_02` | Cube bedside | 0.42 × 0.39 × 0.64 | 156 | box | generated | ok | ok |
+| `nightstand_minimal_03` | Minimal bedside, ash | 0.45 × 0.40 × 0.56 | 448 | box | generated | ok | ok |
 
 - `nightstand_minimal_01` (`assets/models/furniture/nightstand_minimal_01.glb`): White handleless box with one drawer and a globe light.
+- `nightstand_minimal_02` (`assets/models/furniture/nightstand_minimal_02.glb`): Small white cube with one drawer.
+- `nightstand_minimal_03` (`assets/models/furniture/nightstand_minimal_03.glb`): The bedside in ash.
 
 ## nightstand_retro
 
@@ -2002,8 +2118,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `nightstand_scandi_01` | Scandi nightstand | 0.47 × 0.43 × 0.82 | 1712 | box | generated | ok | ok |
+| `nightstand_scandi_02` | Round bedside | 0.46 × 0.47 × 0.56 | 760 | box | generated | ok | ok |
+| `nightstand_scandi_03` | Scandi bedside, blue | 0.47 × 0.43 × 0.82 | 1712 | box | generated | ok | ok |
 
 - `nightstand_scandi_01` (`assets/models/furniture/nightstand_scandi_01.glb`): Birch nightstand with a drawer, an open shelf and a little paper lamp.
+- `nightstand_scandi_02` (`assets/models/furniture/nightstand_scandi_02.glb`): Round white bedside on three birch legs.
+- `nightstand_scandi_03` (`assets/models/furniture/nightstand_scandi_03.glb`): The bedside in dusty blue.
 
 ## nightstand_vintage
 
@@ -2159,8 +2279,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `side_table_midcentury_01` | Hairpin side table | 0.48 × 0.48 × 0.67 | 664 | box | generated | ok | ok |
+| `side_table_midcentury_02` | Two-tier tripod table | 0.48 × 0.48 × 0.57 | 796 | box | generated | ok | ok |
+| `side_table_midcentury_03` | Mid-century side table, orange | 0.48 × 0.48 × 0.67 | 664 | box | generated | ok | ok |
 
 - `side_table_midcentury_01` (`assets/models/furniture/side_table_midcentury_01.glb`): Round walnut side table on brass hairpin legs.
+- `side_table_midcentury_02` (`assets/models/furniture/side_table_midcentury_02.glb`): Two walnut tiers on a tripod with a brass ring.
+- `side_table_midcentury_03` (`assets/models/furniture/side_table_midcentury_03.glb`): The side table with an orange top.
 
 ## side_table_minimal
 
@@ -2172,8 +2296,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `side_table_minimal_01` | Minimal pedestal side table | 0.44 × 0.44 × 0.54 | 532 | box | generated | ok | ok |
+| `side_table_minimal_02` | Concrete cube table | 0.40 × 0.40 × 0.48 | 120 | box | generated | ok | ok |
+| `side_table_minimal_03` | Minimal pedestal table, white | 0.44 × 0.44 × 0.54 | 532 | box | generated | ok | ok |
 
 - `side_table_minimal_01` (`assets/models/furniture/side_table_minimal_01.glb`): Round ash top on a single black steel stem.
+- `side_table_minimal_02` (`assets/models/furniture/side_table_minimal_02.glb`): Concrete cube side table.
+- `side_table_minimal_03` (`assets/models/furniture/side_table_minimal_03.glb`): Round white top on a black stem.
 
 ## side_table_retro
 
@@ -2211,8 +2339,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `side_table_scandi_01` | Scandi stool table | 0.40 × 0.40 × 0.60 | 732 | box | generated | ok | ok |
+| `side_table_scandi_02` | Tray stool table | 0.44 × 0.44 × 0.54 | 340 | box | generated | ok | ok |
+| `side_table_scandi_03` | Tray stool table, sage | 0.44 × 0.44 × 0.54 | 340 | box | generated | ok | ok |
 
 - `side_table_scandi_01` (`assets/models/furniture/side_table_scandi_01.glb`): Birch three-legged stool table with a paper candle.
+- `side_table_scandi_02` (`assets/models/furniture/side_table_scandi_02.glb`): White tray top on three birch legs.
+- `side_table_scandi_03` (`assets/models/furniture/side_table_scandi_03.glb`): Sage tray top on three birch legs.
 
 ## side_table_vintage
 
@@ -2306,8 +2438,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sideboard_midcentury_01` | Walnut sideboard | 1.62 × 0.51 × 0.99 | 1488 | box | generated | ok | ok |
+| `sideboard_midcentury_02` | Teak credenza | 1.82 × 0.50 × 0.72 | 804 | box | generated | ok | ok |
+| `sideboard_midcentury_03` | Teak credenza, teal | 1.82 × 0.50 × 0.72 | 804 | box | generated | ok | ok |
 
 - `sideboard_midcentury_01` (`assets/models/furniture/sideboard_midcentury_01.glb`): Walnut sideboard with orange drawer fronts and brass pulls.
+- `sideboard_midcentury_02` (`assets/models/furniture/sideboard_midcentury_02.glb`): Teak credenza with mustard doors and brass pulls.
+- `sideboard_midcentury_03` (`assets/models/furniture/sideboard_midcentury_03.glb`): Teak credenza with teal doors.
 
 ## sideboard_minimal
 
@@ -2319,8 +2455,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sideboard_minimal_01` | Minimal sideboard | 1.80 × 0.47 × 1.10 | 500 | box | generated | ok | ok |
+| `sideboard_minimal_02` | Low ash sideboard | 1.92 × 0.48 × 0.62 | 804 | box | generated | ok | ok |
+| `sideboard_minimal_03` | Minimal sideboard, charcoal | 1.80 × 0.47 × 1.10 | 500 | box | generated | ok | ok |
 
 - `sideboard_minimal_01` (`assets/models/furniture/sideboard_minimal_01.glb`): White handleless four-door sideboard with a vase and a tray.
+- `sideboard_minimal_02` (`assets/models/furniture/sideboard_minimal_02.glb`): Long low ash sideboard with cut-out pulls.
+- `sideboard_minimal_03` (`assets/models/furniture/sideboard_minimal_03.glb`): The sideboard in charcoal.
 
 ## sideboard_retro
 
@@ -2358,8 +2498,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sideboard_scandi_01` | Scandi sideboard | 1.62 × 0.50 × 1.10 | 2704 | box | generated | ok | ok |
+| `sideboard_scandi_02` | Oak top sideboard | 1.52 × 0.50 × 0.80 | 1540 | box | generated | ok | ok |
+| `sideboard_scandi_03` | Oak top sideboard, sage | 1.52 × 0.50 × 0.80 | 1540 | box | generated | ok | ok |
 
 - `sideboard_scandi_01` (`assets/models/furniture/sideboard_scandi_01.glb`): White sideboard with a birch top, round knobs, a blue vase and a paper lamp.
+- `sideboard_scandi_02` (`assets/models/furniture/sideboard_scandi_02.glb`): White sideboard with drawers and oak knobs.
+- `sideboard_scandi_03` (`assets/models/furniture/sideboard_scandi_03.glb`): Sage sideboard with oak top and knobs.
 
 ## sideboard_vintage
 
@@ -2460,8 +2604,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sofa_midcentury_01` | Mid-century sofa | 2.12 × 0.88 × 0.90 | 2044 | box | generated | ok | ok |
+| `sofa_midcentury_02` | Channel back sofa | 2.30 × 0.86 × 0.85 | 3720 | box | generated | ok | ok |
+| `sofa_midcentury_03` | Mid-century sofa, teal | 2.12 × 0.88 × 0.90 | 2044 | box | generated | ok | ok |
 
 - `sofa_midcentury_01` (`assets/models/furniture/sofa_midcentury_01.glb`): Mustard sofa on a walnut frame with tapered legs, bolster arms and buttoned back.
+- `sofa_midcentury_02` (`assets/models/furniture/sofa_midcentury_02.glb`): Long teal sofa with a channel back on splayed walnut legs.
+- `sofa_midcentury_03` (`assets/models/furniture/sofa_midcentury_03.glb`): The sofa with teal and mustard swapped.
 
 ## sofa_minimal
 
@@ -2473,8 +2621,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sofa_minimal_01` | Minimal low sofa | 2.20 × 0.95 × 0.82 | 1248 | box | generated | ok | ok |
+| `sofa_minimal_02` | Boucle track sofa | 2.00 × 0.96 × 0.70 | 1156 | box | generated | ok | ok |
+| `sofa_minimal_03` | Minimal low sofa, charcoal | 2.20 × 0.95 × 0.82 | 1248 | box | generated | ok | ok |
 
 - `sofa_minimal_01` (`assets/models/furniture/sofa_minimal_01.glb`): Low deep grey three-seater on a recessed black plinth, two plain cushions.
+- `sofa_minimal_02` (`assets/models/furniture/sofa_minimal_02.glb`): Low boucle two-seater with track arms on a black plinth.
+- `sofa_minimal_03` (`assets/models/furniture/sofa_minimal_03.glb`): The low sofa in charcoal felt.
 
 ## sofa_retro
 
@@ -2512,8 +2664,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sofa_scandi_01` | Scandi linen sofa | 2.10 × 0.96 × 0.88 | 2428 | box | generated | ok | ok |
+| `sofa_scandi_02` | Oak frame sofa | 2.00 × 0.86 × 0.80 | 1948 | box | generated | ok | ok |
+| `sofa_scandi_03` | Scandi sofa, blue grey | 2.10 × 0.96 × 0.88 | 2428 | box | generated | ok | ok |
 
 - `sofa_scandi_01` (`assets/models/furniture/sofa_scandi_01.glb`): Light linen three-seater on birch legs with sage and blue pillows and a sheepskin.
+- `sofa_scandi_02` (`assets/models/furniture/sofa_scandi_02.glb`): Dusty blue two-seater in an oak frame with a sheepskin.
+- `sofa_scandi_03` (`assets/models/furniture/sofa_scandi_03.glb`): The Scandinavian sofa in blue and grey.
 
 ## sofa_vintage
 
@@ -2638,8 +2794,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `tv_unit_midcentury_01` | Walnut credenza | 1.90 × 0.47 × 0.92 | 992 | box | generated | ok | ok |
+| `tv_unit_midcentury_02` | Ribbed media unit | 1.82 × 0.48 × 0.55 | 4248 | box | generated | ok | ok |
+| `tv_unit_midcentury_03` | Mid-century TV unit, mustard | 1.90 × 0.47 × 0.92 | 992 | box | generated | ok | ok |
 
 - `tv_unit_midcentury_01` (`assets/models/furniture/tv_unit_midcentury_01.glb`): Long walnut credenza with teal sliding doors, a slatted centre and a record player.
+- `tv_unit_midcentury_02` (`assets/models/furniture/tv_unit_midcentury_02.glb`): Low walnut unit with ribbed doors.
+- `tv_unit_midcentury_03` (`assets/models/furniture/tv_unit_midcentury_03.glb`): The TV unit with mustard doors.
 
 ## tv_unit_minimal
 
@@ -2651,8 +2811,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `tv_unit_minimal_01` | Minimal low TV board | 1.80 × 0.42 × 0.42 | 336 | box | generated | ok | ok |
+| `tv_unit_minimal_02` | White open-bay TV board | 2.02 × 0.43 × 0.40 | 564 | box | generated | ok | ok |
+| `tv_unit_minimal_03` | Ash open-bay TV board | 2.02 × 0.43 × 0.40 | 564 | box | generated | ok | ok |
 
 - `tv_unit_minimal_01` (`assets/models/furniture/tv_unit_minimal_01.glb`): Long white low board with handleless drawers and an open grey centre.
+- `tv_unit_minimal_02` (`assets/models/furniture/tv_unit_minimal_02.glb`): Long white board with an open centre bay.
+- `tv_unit_minimal_03` (`assets/models/furniture/tv_unit_minimal_03.glb`): Long ash board with an open centre bay.
 
 ## tv_unit_retro
 
@@ -2690,8 +2854,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `tv_unit_scandi_01` | Scandi slatted TV unit | 1.62 × 0.45 × 0.79 | 3808 | box | generated | ok | ok |
+| `tv_unit_scandi_02` | Slatted TV unit | 1.62 × 0.43 × 0.55 | 3624 | box | generated | ok | ok |
+| `tv_unit_scandi_03` | Slatted TV unit, blue | 1.62 × 0.43 × 0.55 | 3624 | box | generated | ok | ok |
 
 - `tv_unit_scandi_01` (`assets/models/furniture/tv_unit_scandi_01.glb`): Birch TV unit with slatted doors and an open middle shelf.
+- `tv_unit_scandi_02` (`assets/models/furniture/tv_unit_scandi_02.glb`): White unit on oak legs with slatted oak doors.
+- `tv_unit_scandi_03` (`assets/models/furniture/tv_unit_scandi_03.glb`): Dusty blue unit with slatted oak doors.
 
 ## tv_unit_vintage
 
@@ -2807,8 +2975,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wardrobe_midcentury_01` | Walnut wardrobe | 1.22 × 0.63 × 1.95 | 668 | box | generated | ok | ok |
+| `wardrobe_midcentury_02` | Teal door wardrobe | 1.22 × 0.65 × 1.96 | 960 | box | generated | ok | ok |
+| `wardrobe_midcentury_03` | Wardrobe, mustard doors | 1.22 × 0.65 × 1.96 | 960 | box | generated | ok | ok |
 
 - `wardrobe_midcentury_01` (`assets/models/furniture/wardrobe_midcentury_01.glb`): Walnut two-door wardrobe with brass bar pulls on tapered legs.
+- `wardrobe_midcentury_02` (`assets/models/furniture/wardrobe_midcentury_02.glb`): Walnut wardrobe with teal doors.
+- `wardrobe_midcentury_03` (`assets/models/furniture/wardrobe_midcentury_03.glb`): Walnut wardrobe with mustard doors.
 
 ## wardrobe_minimal
 
@@ -2820,8 +2992,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wardrobe_minimal_01` | Minimal wardrobe | 1.50 × 0.62 × 2.20 | 192 | box | generated | ok | ok |
+| `wardrobe_minimal_02` | Ash sliding wardrobe | 1.60 × 0.67 × 2.20 | 156 | box | generated | ok | ok |
+| `wardrobe_minimal_03` | Minimal wardrobe, grey | 1.50 × 0.62 × 2.20 | 192 | box | generated | ok | ok |
 
 - `wardrobe_minimal_01` (`assets/models/furniture/wardrobe_minimal_01.glb`): Tall white three-door handleless wardrobe.
+- `wardrobe_minimal_02` (`assets/models/furniture/wardrobe_minimal_02.glb`): Two ash sliding doors in a white carcass.
+- `wardrobe_minimal_03` (`assets/models/furniture/wardrobe_minimal_03.glb`): The handleless wardrobe in warm grey.
 
 ## wardrobe_retro
 
@@ -2859,8 +3035,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wardrobe_scandi_01` | Scandi wardrobe | 1.22 × 0.63 × 2.00 | 832 | box | generated | ok | ok |
+| `wardrobe_scandi_02` | Birch knob wardrobe | 1.22 × 0.65 × 2.00 | 1304 | box | generated | ok | ok |
+| `wardrobe_scandi_03` | Scandi wardrobe, sage | 1.22 × 0.63 × 2.00 | 832 | box | generated | ok | ok |
 
 - `wardrobe_scandi_01` (`assets/models/furniture/wardrobe_scandi_01.glb`): White two-door wardrobe on birch legs with birch knobs.
+- `wardrobe_scandi_02` (`assets/models/furniture/wardrobe_scandi_02.glb`): Birch wardrobe with round pulls and base drawers.
+- `wardrobe_scandi_03` (`assets/models/furniture/wardrobe_scandi_03.glb`): The wardrobe with sage fronts.
 
 ## wardrobe_vintage
 
@@ -3125,8 +3305,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `floor_lamp_midcentury_01` | Three-cone floor lamp | 0.73 × 0.71 × 1.70 | 568 | cylinder | generated | ok | ok |
+| `floor_lamp_midcentury_02` | Three cone floor lamp | 0.69 × 0.62 × 1.51 | 556 | cylinder | generated | ok | ok |
+| `floor_lamp_midcentury_03` | Mid-century lamp, recoloured | 0.73 × 0.71 × 1.70 | 568 | cylinder | generated | ok | ok |
 
 - `floor_lamp_midcentury_01` (`assets/models/decor/floor_lamp_midcentury_01.glb`): Brass floor lamp with teal, mustard and orange cone shades on a walnut tripod.
+- `floor_lamp_midcentury_02` (`assets/models/decor/floor_lamp_midcentury_02.glb`): Brass floor lamp with three coloured cones.
+- `floor_lamp_midcentury_03` (`assets/models/decor/floor_lamp_midcentury_03.glb`): The floor lamp in other colours.
 
 ## floor_lamp_minimal
 
@@ -3138,8 +3322,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `floor_lamp_minimal_01` | Minimal arc floor lamp | 0.58 × 0.30 × 1.76 | 502 | cylinder | generated | ok | ok |
+| `floor_lamp_minimal_02` | Light bar floor lamp | 0.30 × 0.30 × 1.72 | 132 | cylinder | generated | ok | ok |
+| `floor_lamp_minimal_03` | Minimal arc lamp, white | 0.58 × 0.30 × 1.76 | 502 | cylinder | generated | ok | ok |
 
 - `floor_lamp_minimal_01` (`assets/models/decor/floor_lamp_minimal_01.glb`): Black tube lamp arcing to a small white dome.
+- `floor_lamp_minimal_02` (`assets/models/decor/floor_lamp_minimal_02.glb`): Slim black light bar on a round base.
+- `floor_lamp_minimal_03` (`assets/models/decor/floor_lamp_minimal_03.glb`): White tube arc lamp.
 
 ## floor_lamp_retro
 
@@ -3177,8 +3365,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `floor_lamp_scandi_01` | Scandi tripod lamp | 0.55 × 0.54 × 1.64 | 568 | cylinder | generated | ok | ok |
+| `floor_lamp_scandi_02` | Tripod drum lamp | 0.56 × 0.55 × 1.51 | 560 | cylinder | generated | ok | ok |
+| `floor_lamp_scandi_03` | Scandi floor lamp, white | 0.55 × 0.54 × 1.64 | 568 | cylinder | generated | ok | ok |
 
 - `floor_lamp_scandi_01` (`assets/models/decor/floor_lamp_scandi_01.glb`): Birch tripod floor lamp with a white linen drum shade.
+- `floor_lamp_scandi_02` (`assets/models/decor/floor_lamp_scandi_02.glb`): Birch tripod lamp with a linen drum shade.
+- `floor_lamp_scandi_03` (`assets/models/decor/floor_lamp_scandi_03.glb`): The floor lamp in white.
 
 ## floor_lamp_vintage
 
@@ -3350,8 +3542,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `pendant_lamp_midcentury_01` | Sputnik chandelier | 0.83 × 0.82 × 0.93 | 1700 | none | generated | ok | ok |
+| `pendant_lamp_midcentury_02` | Brass saucer pendant | 0.60 × 0.60 × 0.83 | 558 | none | generated | ok | ok |
+| `pendant_lamp_midcentury_03` | Sputnik pendant, black | 0.83 × 0.82 × 0.93 | 1700 | none | generated | ok | ok |
 
 - `pendant_lamp_midcentury_01` (`assets/models/decor/pendant_lamp_midcentury_01.glb`): Brass sputnik chandelier with glowing bulb tips.
+- `pendant_lamp_midcentury_02` (`assets/models/decor/pendant_lamp_midcentury_02.glb`): Brass saucer pendant with a white diffuser.
+- `pendant_lamp_midcentury_03` (`assets/models/decor/pendant_lamp_midcentury_03.glb`): The sputnik pendant in black.
 
 ## pendant_lamp_minimal
 
@@ -3363,8 +3559,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `pendant_lamp_minimal_01` | Minimal cone pendant | 0.40 × 0.40 × 0.86 | 392 | none | generated | ok | ok |
+| `pendant_lamp_minimal_02` | Black disc pendant | 0.50 × 0.50 × 0.93 | 712 | none | generated | ok | ok |
+| `pendant_lamp_minimal_03` | Minimal pendant, black | 0.40 × 0.40 × 0.86 | 392 | none | generated | ok | ok |
 
 - `pendant_lamp_minimal_01` (`assets/models/decor/pendant_lamp_minimal_01.glb`): Matte white cone pendant on a thin cord. Ceiling lamp: the top of the model touches the ceiling.
+- `pendant_lamp_minimal_02` (`assets/models/decor/pendant_lamp_minimal_02.glb`): Flat black disc pendant.
+- `pendant_lamp_minimal_03` (`assets/models/decor/pendant_lamp_minimal_03.glb`): The cylinder pendant in black.
 
 ## pendant_lamp_retro
 
@@ -3405,8 +3605,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `pendant_lamp_scandi_01` | Paper lantern pendant | 0.51 × 0.51 × 0.98 | 1120 | none | generated | ok | ok |
+| `pendant_lamp_scandi_02` | Wicker dome pendant | 0.53 × 0.53 × 0.82 | 1046 | none | generated | ok | ok |
+| `pendant_lamp_scandi_03` | Scandi pendant, sage | 0.51 × 0.51 × 0.98 | 1120 | none | generated | ok | ok |
 
 - `pendant_lamp_scandi_01` (`assets/models/decor/pendant_lamp_scandi_01.glb`): Round ribbed paper lantern on a white cord.
+- `pendant_lamp_scandi_02` (`assets/models/decor/pendant_lamp_scandi_02.glb`): Woven wicker dome pendant.
+- `pendant_lamp_scandi_03` (`assets/models/decor/pendant_lamp_scandi_03.glb`): The paper pendant with a sage cap.
 
 ## pendant_lamp_vintage
 
@@ -3561,8 +3765,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `rug_midcentury_01` | Circles rug | 2.40 × 1.70 × 0.03 | 1352 | none | generated | ok | ok |
+| `rug_midcentury_02` | Abstract blob rug | 2.40 × 1.70 × 0.01 | 364 | none | generated | ok | ok |
+| `rug_midcentury_03` | Mid-century rug, teal | 2.40 × 1.70 × 0.03 | 1352 | none | generated | ok | ok |
 
 - `rug_midcentury_01` (`assets/models/decor/rug_midcentury_01.glb`): Cream rug with circles in mustard, teal and orange.
+- `rug_midcentury_02` (`assets/models/decor/rug_midcentury_02.glb`): Cream rug with mustard, teal and orange shapes.
+- `rug_midcentury_03` (`assets/models/decor/rug_midcentury_03.glb`): The geometric rug on teal.
 
 ## rug_minimal
 
@@ -3574,8 +3782,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `rug_minimal_01` | Minimal grey rug | 2.40 × 1.70 × 0.01 | 120 | none | generated | ok | ok |
+| `rug_minimal_02` | Ivory line rug | 2.40 × 1.60 × 0.01 | 56 | none | generated | ok | ok |
+| `rug_minimal_03` | Minimal rug, sand | 2.40 × 1.70 × 0.01 | 120 | none | generated | ok | ok |
 
 - `rug_minimal_01` (`assets/models/decor/rug_minimal_01.glb`): Plain warm-grey wool rug with a bound edge.
+- `rug_minimal_02` (`assets/models/decor/rug_minimal_02.glb`): Ivory rug with one charcoal line.
+- `rug_minimal_03` (`assets/models/decor/rug_minimal_03.glb`): The plain rug in sand tones.
 
 ## rug_retro
 
@@ -3613,8 +3825,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `rug_scandi_01` | Scandi wool rug | 2.50 × 1.70 × 0.01 | 1220 | none | generated | ok | ok |
+| `rug_scandi_02` | Striped wool rug | 2.50 × 1.70 × 0.01 | 1076 | none | generated | ok | ok |
+| `rug_scandi_03` | Scandi rug, sage | 2.50 × 1.70 × 0.01 | 1220 | none | generated | ok | ok |
 
 - `rug_scandi_01` (`assets/models/decor/rug_scandi_01.glb`): Cream wool rug with grey diamonds, a blue stripe and fringes.
+- `rug_scandi_02` (`assets/models/decor/rug_scandi_02.glb`): Wool rug with sage and blue stripes and fringes.
+- `rug_scandi_03` (`assets/models/decor/rug_scandi_03.glb`): The rug in sage and wool.
 
 ## rug_vintage
 
@@ -3714,8 +3930,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `table_lamp_midcentury_01` | Mushroom lamp | 0.36 × 0.36 × 0.38 | 490 | cylinder | generated | ok | ok |
+| `table_lamp_midcentury_02` | Teak gourd lamp | 0.33 × 0.33 × 0.50 | 714 | cylinder | generated | ok | ok |
+| `table_lamp_midcentury_03` | Mid-century table lamp, teal | 0.36 × 0.36 × 0.38 | 490 | cylinder | generated | ok | ok |
 
 - `table_lamp_midcentury_01` (`assets/models/decor/table_lamp_midcentury_01.glb`): Orange dome mushroom lamp on a white ceramic stem.
+- `table_lamp_midcentury_02` (`assets/models/decor/table_lamp_midcentury_02.glb`): Teak gourd lamp with a cream shade.
+- `table_lamp_midcentury_03` (`assets/models/decor/table_lamp_midcentury_03.glb`): The ceramic lamp in teal.
 
 ## table_lamp_minimal
 
@@ -3727,8 +3947,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `table_lamp_minimal_01` | Minimal globe lamp | 0.24 × 0.24 × 0.35 | 596 | cylinder | generated | ok | ok |
+| `table_lamp_minimal_02` | Concrete drum lamp | 0.30 × 0.30 × 0.42 | 568 | cylinder | generated | ok | ok |
+| `table_lamp_minimal_03` | Minimal globe lamp, ash | 0.24 × 0.24 × 0.35 | 596 | cylinder | generated | ok | ok |
 
 - `table_lamp_minimal_01` (`assets/models/decor/table_lamp_minimal_01.glb`): White glass globe on a short black base.
+- `table_lamp_minimal_02` (`assets/models/decor/table_lamp_minimal_02.glb`): Concrete base with a white drum shade.
+- `table_lamp_minimal_03` (`assets/models/decor/table_lamp_minimal_03.glb`): White globe on an ash base.
 
 ## table_lamp_retro
 
@@ -3766,8 +3990,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `table_lamp_scandi_01` | Scandi ceramic lamp | 0.33 × 0.33 × 0.48 | 728 | cylinder | generated | ok | ok |
+| `table_lamp_scandi_02` | Ceramic mushroom lamp | 0.34 × 0.34 × 0.38 | 450 | cylinder | generated | ok | ok |
+| `table_lamp_scandi_03` | Mushroom lamp, sage | 0.34 × 0.34 × 0.38 | 450 | cylinder | generated | ok | ok |
 
 - `table_lamp_scandi_01` (`assets/models/decor/table_lamp_scandi_01.glb`): Sage ceramic lamp with a pleated shade.
+- `table_lamp_scandi_02` (`assets/models/decor/table_lamp_scandi_02.glb`): White ceramic mushroom lamp.
+- `table_lamp_scandi_03` (`assets/models/decor/table_lamp_scandi_03.glb`): Sage ceramic mushroom lamp.
 
 ## table_lamp_vintage
 
@@ -3921,8 +4149,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wall_art_midcentury_01` | Abstract circles print | 0.70 × 0.03 × 0.90 | 344 | none | generated | ok | ok |
+| `wall_art_midcentury_02` | Starburst clock | 0.80 × 0.05 × 0.70 | 1144 | none | generated | ok | ok |
+| `wall_art_midcentury_03` | Mid-century print, recoloured | 0.70 × 0.03 × 0.90 | 344 | none | generated | ok | ok |
 
 - `wall_art_midcentury_01` (`assets/models/decor/wall_art_midcentury_01.glb`): Circles and half-moons print in a walnut frame.
+- `wall_art_midcentury_02` (`assets/models/decor/wall_art_midcentury_02.glb`): Walnut and brass starburst wall clock.
+- `wall_art_midcentury_03` (`assets/models/decor/wall_art_midcentury_03.glb`): The abstract print in other colours.
 
 ## wall_art_minimal
 
@@ -3934,8 +4166,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wall_art_minimal_01` | Minimal ink arc print | 0.80 × 0.04 × 1.00 | 172 | none | generated | ok | ok |
+| `wall_art_minimal_02` | Line drawing | 0.60 × 0.03 × 0.80 | 240 | none | generated | ok | ok |
+| `wall_art_minimal_03` | Minimal print, ash frame | 0.80 × 0.04 × 1.00 | 172 | none | generated | ok | ok |
 
 - `wall_art_minimal_01` (`assets/models/decor/wall_art_minimal_01.glb`): Large thin black frame with one ink arc on white. Hangs on a wall; origin at the bottom.
+- `wall_art_minimal_02` (`assets/models/decor/wall_art_minimal_02.glb`): A single continuous-line drawing.
+- `wall_art_minimal_03` (`assets/models/decor/wall_art_minimal_03.glb`): The block print in an ash frame.
 
 ## wall_art_retro
 
@@ -3976,8 +4212,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wall_art_scandi_01` | Scandi botanical print | 0.50 × 0.03 × 0.70 | 300 | none | generated | ok | ok |
+| `wall_art_scandi_02` | Botanical trio | 0.84 × 0.03 × 0.32 | 936 | none | generated | ok | ok |
+| `wall_art_scandi_03` | Scandi print, blue | 0.50 × 0.03 × 0.70 | 300 | none | generated | ok | ok |
 
 - `wall_art_scandi_01` (`assets/models/decor/wall_art_scandi_01.glb`): Botanical leaf print in a slim birch frame.
+- `wall_art_scandi_02` (`assets/models/decor/wall_art_scandi_02.glb`): Three small birch-framed botanical prints.
+- `wall_art_scandi_03` (`assets/models/decor/wall_art_scandi_03.glb`): The print in dusty blue.
 
 ## wall_art_vintage
 
@@ -4174,8 +4414,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `plant_midcentury_01` | Monstera on a stand | 1.07 × 1.05 × 1.49 | 1044 | cylinder | generated | ok | ok |
+| `plant_midcentury_02` | Fiddle fig on legs | 0.45 × 0.39 × 1.70 | 944 | cylinder | generated | ok | ok |
+| `plant_midcentury_03` | Fiddle fig, mustard pot | 0.45 × 0.39 × 1.70 | 944 | cylinder | generated | ok | ok |
 
 - `plant_midcentury_01` (`assets/models/plants/plant_midcentury_01.glb`): Monstera in a white pot on a walnut tripod plant stand.
+- `plant_midcentury_02` (`assets/models/plants/plant_midcentury_02.glb`): Fiddle leaf fig in a planter on walnut legs.
+- `plant_midcentury_03` (`assets/models/plants/plant_midcentury_03.glb`): Fiddle leaf fig in a mustard planter.
 
 ## plant_minimal
 
@@ -4187,8 +4431,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `plant_minimal_01` | Snake plant | 0.32 × 0.32 × 1.08 | 284 | cylinder | generated | ok | ok |
+| `plant_minimal_02` | Snake plant, concrete | 0.35 × 0.38 × 1.43 | 1104 | cylinder | generated | ok | ok |
+| `plant_minimal_03` | Snake plant, black | 0.35 × 0.38 × 1.43 | 1104 | cylinder | generated | ok | ok |
 
 - `plant_minimal_01` (`assets/models/plants/plant_minimal_01.glb`): Tall snake plant in a white cylinder pot.
+- `plant_minimal_02` (`assets/models/plants/plant_minimal_02.glb`): Snake plant in a tall concrete cylinder.
+- `plant_minimal_03` (`assets/models/plants/plant_minimal_03.glb`): Snake plant in a black cylinder.
 
 ## plant_retro
 
@@ -4226,8 +4474,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `plant_scandi_01` | Fiddle leaf fig | 0.47 × 0.47 × 1.62 | 1120 | cylinder | generated | ok | ok |
+| `plant_scandi_02` | Olive in white pot | 0.62 × 0.73 × 1.65 | 1704 | cylinder | generated | ok | ok |
+| `plant_scandi_03` | Scandi plant, white pot | 0.47 × 0.47 × 1.62 | 1120 | cylinder | generated | ok | ok |
 
 - `plant_scandi_01` (`assets/models/plants/plant_scandi_01.glb`): Fiddle leaf fig in a seagrass basket.
+- `plant_scandi_02` (`assets/models/plants/plant_scandi_02.glb`): Olive tree in a white ceramic pot.
+- `plant_scandi_03` (`assets/models/plants/plant_scandi_03.glb`): The tall plant in a white pot.
 
 ## plant_vintage
 

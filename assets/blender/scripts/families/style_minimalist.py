@@ -281,3 +281,8 @@ FAMILIES = [
     _fam("desk", "study", "furniture", "study", (1.4, 0.65, 0.76), 600, desk_minimal_01, "Minimal desk", "White desk on black sled frames with a slim drawer and a closed laptop."),
     _fam("desk_chair", "study", "furniture", "study", (None, None, None), 1500, desk_chair_minimal_01, "Minimal felt task chair", "Grey felt shell on a black four-star base."),
 ]
+
+from families.style_common import attach  # noqa: E402
+from families.style_minimalist_more import MORE  # noqa: E402
+
+attach(FAMILIES, "minimal", MORE)

@@ -166,3 +166,37 @@ def books(a, x0, y, z, n, mats, h=0.22, t=0.03, lean=0.0):
     for k in range(n):
         hh = h - 0.02 * (k % 3)
         a.box(mats[k % len(mats)], (t, 0.18, hh), (x0 + k * (t + 0.002), y, z + hh / 2), rot=(0, lean if k == n - 1 else 0.0, 0))
+
+
+# --- Extra variants (_02, _03 ...) --------------------------------------------------
+
+
+def recolor(build, mapping, tweak=None):
+    """A builder that runs `build` and swaps materials by `mapping`; `tweak(a)` may add parts."""
+    def run(a):
+        start = len(a.parts)
+        build(a)
+        a.parts[start:] = [(bm, mapping.get(mat, mat)) for bm, mat in a.parts[start:]]
+        if tweak:
+            tweak(a)
+    return run
+
+
+def attach(families, suffix, more, budget_scale=1.6):
+    """Append variants to the style families. `more` maps type -> list of
+    (build | ("v1"|"v2", mapping), name, desc). Ids continue as _02, _03 ...
+    The size target is relaxed because variants differ in shape."""
+    by_name = {f["family"]: f for f in families}
+    for type_, entries in more.items():
+        fam = by_name["%s_%s" % (type_, suffix)]
+        fam["target"] = (None, None, None)
+        fam["tri_budget"] = max(int(fam["tri_budget"] * budget_scale), TYPES[type_][4])
+        for build, name, desc in entries:
+            if isinstance(build, tuple):
+                src, mapping = build[0], build[1]
+                tweak = build[2] if len(build) > 2 else None
+                base = fam["variants"][{"v1": 0, "v2": 1}[src]]["build"]
+                build = recolor(base, mapping, tweak)
+            n = len(fam["variants"]) + 1
+            fam["variants"].append({"id": "%s_%s_%02d" % (type_, suffix, n), "name": name, "build": build, "desc": desc})
+    return families
