@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **730** in **299** families (manifest written 2026-12-05 11:38).
+- Assets: **814** in **299** families (manifest written 2026-12-05 11:46).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -19,9 +19,9 @@ Contents:
 - [camera](#camera) (5)
 - [armchair](#armchair) (6)
 - [armchair_boho](#armchair-boho) (3)
-- [armchair_classic](#armchair-classic) (1)
+- [armchair_classic](#armchair-classic) (3)
 - [armchair_industrial](#armchair-industrial) (3)
-- [armchair_luxury](#armchair-luxury) (1)
+- [armchair_luxury](#armchair-luxury) (3)
 - [armchair_midcentury](#armchair-midcentury) (3)
 - [armchair_minimal](#armchair-minimal) (3)
 - [armchair_retro](#armchair-retro) (1)
@@ -34,9 +34,9 @@ Contents:
 - [bed_bench](#bed-bench) (3)
 - [bed_double](#bed-double) (6)
 - [bed_double_boho](#bed-double-boho) (3)
-- [bed_double_classic](#bed-double-classic) (1)
+- [bed_double_classic](#bed-double-classic) (3)
 - [bed_double_industrial](#bed-double-industrial) (3)
-- [bed_double_luxury](#bed-double-luxury) (1)
+- [bed_double_luxury](#bed-double-luxury) (3)
 - [bed_double_midcentury](#bed-double-midcentury) (3)
 - [bed_double_minimal](#bed-double-minimal) (3)
 - [bed_double_retro](#bed-double-retro) (1)
@@ -46,9 +46,9 @@ Contents:
 - [bed_single](#bed-single) (5)
 - [bookshelf](#bookshelf) (4)
 - [bookshelf_boho](#bookshelf-boho) (3)
-- [bookshelf_classic](#bookshelf-classic) (1)
+- [bookshelf_classic](#bookshelf-classic) (3)
 - [bookshelf_industrial](#bookshelf-industrial) (3)
-- [bookshelf_luxury](#bookshelf-luxury) (1)
+- [bookshelf_luxury](#bookshelf-luxury) (3)
 - [bookshelf_midcentury](#bookshelf-midcentury) (3)
 - [bookshelf_minimal](#bookshelf-minimal) (3)
 - [bookshelf_retro](#bookshelf-retro) (1)
@@ -59,9 +59,9 @@ Contents:
 - [coat_stand](#coat-stand) (3)
 - [coffee_table](#coffee-table) (5)
 - [coffee_table_boho](#coffee-table-boho) (3)
-- [coffee_table_classic](#coffee-table-classic) (1)
+- [coffee_table_classic](#coffee-table-classic) (3)
 - [coffee_table_industrial](#coffee-table-industrial) (3)
-- [coffee_table_luxury](#coffee-table-luxury) (1)
+- [coffee_table_luxury](#coffee-table-luxury) (3)
 - [coffee_table_midcentury](#coffee-table-midcentury) (3)
 - [coffee_table_minimal](#coffee-table-minimal) (3)
 - [coffee_table_retro](#coffee-table-retro) (1)
@@ -73,18 +73,18 @@ Contents:
 - [desk_boho](#desk-boho) (3)
 - [desk_chair](#desk-chair) (4)
 - [desk_chair_boho](#desk-chair-boho) (3)
-- [desk_chair_classic](#desk-chair-classic) (1)
+- [desk_chair_classic](#desk-chair-classic) (3)
 - [desk_chair_industrial](#desk-chair-industrial) (3)
-- [desk_chair_luxury](#desk-chair-luxury) (1)
+- [desk_chair_luxury](#desk-chair-luxury) (3)
 - [desk_chair_midcentury](#desk-chair-midcentury) (3)
 - [desk_chair_minimal](#desk-chair-minimal) (3)
 - [desk_chair_retro](#desk-chair-retro) (1)
 - [desk_chair_rustic](#desk-chair-rustic) (3)
 - [desk_chair_scandi](#desk-chair-scandi) (3)
 - [desk_chair_vintage](#desk-chair-vintage) (1)
-- [desk_classic](#desk-classic) (1)
+- [desk_classic](#desk-classic) (3)
 - [desk_industrial](#desk-industrial) (3)
-- [desk_luxury](#desk-luxury) (1)
+- [desk_luxury](#desk-luxury) (3)
 - [desk_midcentury](#desk-midcentury) (3)
 - [desk_minimal](#desk-minimal) (3)
 - [desk_retro](#desk-retro) (1)
@@ -93,9 +93,9 @@ Contents:
 - [desk_vintage](#desk-vintage) (1)
 - [dining_chair](#dining-chair) (6)
 - [dining_chair_boho](#dining-chair-boho) (3)
-- [dining_chair_classic](#dining-chair-classic) (1)
+- [dining_chair_classic](#dining-chair-classic) (3)
 - [dining_chair_industrial](#dining-chair-industrial) (3)
-- [dining_chair_luxury](#dining-chair-luxury) (1)
+- [dining_chair_luxury](#dining-chair-luxury) (3)
 - [dining_chair_midcentury](#dining-chair-midcentury) (3)
 - [dining_chair_minimal](#dining-chair-minimal) (3)
 - [dining_chair_retro](#dining-chair-retro) (1)
@@ -104,9 +104,9 @@ Contents:
 - [dining_chair_vintage](#dining-chair-vintage) (1)
 - [dining_table](#dining-table) (5)
 - [dining_table_boho](#dining-table-boho) (3)
-- [dining_table_classic](#dining-table-classic) (1)
+- [dining_table_classic](#dining-table-classic) (3)
 - [dining_table_industrial](#dining-table-industrial) (3)
-- [dining_table_luxury](#dining-table-luxury) (1)
+- [dining_table_luxury](#dining-table-luxury) (3)
 - [dining_table_midcentury](#dining-table-midcentury) (3)
 - [dining_table_minimal](#dining-table-minimal) (3)
 - [dining_table_retro](#dining-table-retro) (1)
@@ -115,9 +115,9 @@ Contents:
 - [dining_table_vintage](#dining-table-vintage) (1)
 - [dresser](#dresser) (4)
 - [dresser_boho](#dresser-boho) (3)
-- [dresser_classic](#dresser-classic) (1)
+- [dresser_classic](#dresser-classic) (3)
 - [dresser_industrial](#dresser-industrial) (3)
-- [dresser_luxury](#dresser-luxury) (1)
+- [dresser_luxury](#dresser-luxury) (3)
 - [dresser_midcentury](#dresser-midcentury) (3)
 - [dresser_minimal](#dresser-minimal) (3)
 - [dresser_retro](#dresser-retro) (1)
@@ -128,9 +128,9 @@ Contents:
 - [kids_table](#kids-table) (1)
 - [nightstand](#nightstand) (4)
 - [nightstand_boho](#nightstand-boho) (3)
-- [nightstand_classic](#nightstand-classic) (1)
+- [nightstand_classic](#nightstand-classic) (3)
 - [nightstand_industrial](#nightstand-industrial) (3)
-- [nightstand_luxury](#nightstand-luxury) (1)
+- [nightstand_luxury](#nightstand-luxury) (3)
 - [nightstand_midcentury](#nightstand-midcentury) (3)
 - [nightstand_minimal](#nightstand-minimal) (3)
 - [nightstand_retro](#nightstand-retro) (1)
@@ -143,9 +143,9 @@ Contents:
 - [shoe_bench](#shoe-bench) (2)
 - [side_table](#side-table) (3)
 - [side_table_boho](#side-table-boho) (3)
-- [side_table_classic](#side-table-classic) (1)
+- [side_table_classic](#side-table-classic) (3)
 - [side_table_industrial](#side-table-industrial) (3)
-- [side_table_luxury](#side-table-luxury) (1)
+- [side_table_luxury](#side-table-luxury) (3)
 - [side_table_midcentury](#side-table-midcentury) (3)
 - [side_table_minimal](#side-table-minimal) (3)
 - [side_table_retro](#side-table-retro) (1)
@@ -154,9 +154,9 @@ Contents:
 - [side_table_vintage](#side-table-vintage) (1)
 - [sideboard](#sideboard) (3)
 - [sideboard_boho](#sideboard-boho) (3)
-- [sideboard_classic](#sideboard-classic) (1)
+- [sideboard_classic](#sideboard-classic) (3)
 - [sideboard_industrial](#sideboard-industrial) (3)
-- [sideboard_luxury](#sideboard-luxury) (1)
+- [sideboard_luxury](#sideboard-luxury) (3)
 - [sideboard_midcentury](#sideboard-midcentury) (3)
 - [sideboard_minimal](#sideboard-minimal) (3)
 - [sideboard_retro](#sideboard-retro) (1)
@@ -165,9 +165,9 @@ Contents:
 - [sideboard_vintage](#sideboard-vintage) (1)
 - [sofa](#sofa) (6)
 - [sofa_boho](#sofa-boho) (3)
-- [sofa_classic](#sofa-classic) (1)
+- [sofa_classic](#sofa-classic) (3)
 - [sofa_industrial](#sofa-industrial) (3)
-- [sofa_luxury](#sofa-luxury) (1)
+- [sofa_luxury](#sofa-luxury) (3)
 - [sofa_midcentury](#sofa-midcentury) (3)
 - [sofa_minimal](#sofa-minimal) (3)
 - [sofa_retro](#sofa-retro) (1)
@@ -178,9 +178,9 @@ Contents:
 - [toy_chest](#toy-chest) (1)
 - [tv_unit](#tv-unit) (4)
 - [tv_unit_boho](#tv-unit-boho) (3)
-- [tv_unit_classic](#tv-unit-classic) (1)
+- [tv_unit_classic](#tv-unit-classic) (3)
 - [tv_unit_industrial](#tv-unit-industrial) (3)
-- [tv_unit_luxury](#tv-unit-luxury) (1)
+- [tv_unit_luxury](#tv-unit-luxury) (3)
 - [tv_unit_midcentury](#tv-unit-midcentury) (3)
 - [tv_unit_minimal](#tv-unit-minimal) (3)
 - [tv_unit_retro](#tv-unit-retro) (1)
@@ -190,9 +190,9 @@ Contents:
 - [vanity](#vanity) (4)
 - [wardrobe](#wardrobe) (4)
 - [wardrobe_boho](#wardrobe-boho) (3)
-- [wardrobe_classic](#wardrobe-classic) (1)
+- [wardrobe_classic](#wardrobe-classic) (3)
 - [wardrobe_industrial](#wardrobe-industrial) (3)
-- [wardrobe_luxury](#wardrobe-luxury) (1)
+- [wardrobe_luxury](#wardrobe-luxury) (3)
 - [wardrobe_midcentury](#wardrobe-midcentury) (3)
 - [wardrobe_minimal](#wardrobe-minimal) (3)
 - [wardrobe_retro](#wardrobe-retro) (1)
@@ -212,9 +212,9 @@ Contents:
 - [easel](#easel) (1)
 - [floor_lamp](#floor-lamp) (6)
 - [floor_lamp_boho](#floor-lamp-boho) (3)
-- [floor_lamp_classic](#floor-lamp-classic) (1)
+- [floor_lamp_classic](#floor-lamp-classic) (3)
 - [floor_lamp_industrial](#floor-lamp-industrial) (3)
-- [floor_lamp_luxury](#floor-lamp-luxury) (1)
+- [floor_lamp_luxury](#floor-lamp-luxury) (3)
 - [floor_lamp_midcentury](#floor-lamp-midcentury) (3)
 - [floor_lamp_minimal](#floor-lamp-minimal) (3)
 - [floor_lamp_retro](#floor-lamp-retro) (1)
@@ -228,9 +228,9 @@ Contents:
 - [magazine_rack](#magazine-rack) (2)
 - [party_decor](#party-decor) (2)
 - [pendant_lamp_boho](#pendant-lamp-boho) (3)
-- [pendant_lamp_classic](#pendant-lamp-classic) (1)
+- [pendant_lamp_classic](#pendant-lamp-classic) (3)
 - [pendant_lamp_industrial](#pendant-lamp-industrial) (3)
-- [pendant_lamp_luxury](#pendant-lamp-luxury) (1)
+- [pendant_lamp_luxury](#pendant-lamp-luxury) (3)
 - [pendant_lamp_midcentury](#pendant-lamp-midcentury) (3)
 - [pendant_lamp_minimal](#pendant-lamp-minimal) (3)
 - [pendant_lamp_retro](#pendant-lamp-retro) (1)
@@ -242,9 +242,9 @@ Contents:
 - [record_player](#record-player) (3)
 - [rug](#rug) (6)
 - [rug_boho](#rug-boho) (3)
-- [rug_classic](#rug-classic) (1)
+- [rug_classic](#rug-classic) (3)
 - [rug_industrial](#rug-industrial) (3)
-- [rug_luxury](#rug-luxury) (1)
+- [rug_luxury](#rug-luxury) (3)
 - [rug_midcentury](#rug-midcentury) (3)
 - [rug_minimal](#rug-minimal) (3)
 - [rug_retro](#rug-retro) (1)
@@ -253,9 +253,9 @@ Contents:
 - [rug_vintage](#rug-vintage) (1)
 - [table_lamp](#table-lamp) (6)
 - [table_lamp_boho](#table-lamp-boho) (3)
-- [table_lamp_classic](#table-lamp-classic) (1)
+- [table_lamp_classic](#table-lamp-classic) (3)
 - [table_lamp_industrial](#table-lamp-industrial) (3)
-- [table_lamp_luxury](#table-lamp-luxury) (1)
+- [table_lamp_luxury](#table-lamp-luxury) (3)
 - [table_lamp_midcentury](#table-lamp-midcentury) (3)
 - [table_lamp_minimal](#table-lamp-minimal) (3)
 - [table_lamp_retro](#table-lamp-retro) (1)
@@ -267,9 +267,9 @@ Contents:
 - [toy](#toy) (6)
 - [vase](#vase) (5)
 - [wall_art_boho](#wall-art-boho) (3)
-- [wall_art_classic](#wall-art-classic) (1)
+- [wall_art_classic](#wall-art-classic) (3)
 - [wall_art_industrial](#wall-art-industrial) (3)
-- [wall_art_luxury](#wall-art-luxury) (1)
+- [wall_art_luxury](#wall-art-luxury) (3)
 - [wall_art_midcentury](#wall-art-midcentury) (3)
 - [wall_art_minimal](#wall-art-minimal) (3)
 - [wall_art_retro](#wall-art-retro) (1)
@@ -283,9 +283,9 @@ Contents:
 - [flower_vase](#flower-vase) (5)
 - [plant](#plant) (8)
 - [plant_boho](#plant-boho) (3)
-- [plant_classic](#plant-classic) (1)
+- [plant_classic](#plant-classic) (3)
 - [plant_industrial](#plant-industrial) (3)
-- [plant_luxury](#plant-luxury) (1)
+- [plant_luxury](#plant-luxury) (3)
 - [plant_midcentury](#plant-midcentury) (3)
 - [plant_minimal](#plant-minimal) (3)
 - [plant_retro](#plant-retro) (1)
@@ -388,8 +388,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `armchair_classic_01` | Damask wingback | 0.89 × 0.91 × 1.15 | 2440 | box | generated | ok | ok |
+| `armchair_classic_02` | Buttoned club chair | 0.94 × 0.91 × 0.80 | 2000 | box | generated | ok | ok |
+| `armchair_classic_03` | Wingback, burgundy | 0.89 × 0.91 × 1.15 | 2440 | box | generated | ok | ok |
 
 - `armchair_classic_01` (`assets/models/furniture/armchair_classic_01.glb`): Damask wingback chair with rolled arms on turned mahogany legs.
+- `armchair_classic_02` (`assets/models/furniture/armchair_classic_02.glb`): Buttoned dark leather club chair on bun feet.
+- `armchair_classic_03` (`assets/models/furniture/armchair_classic_03.glb`): The wingback in burgundy.
 
 ## armchair_industrial
 
@@ -418,8 +422,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `armchair_luxury_01` | Velvet shell chair | 0.80 × 0.76 × 0.86 | 1868 | box | generated | ok | ok |
+| `armchair_luxury_02` | Velvet club chair | 0.90 × 0.86 × 0.76 | 924 | box | generated | ok | ok |
+| `armchair_luxury_03` | Shell chair, emerald | 0.80 × 0.76 × 0.86 | 1868 | box | generated | ok | ok |
 
 - `armchair_luxury_01` (`assets/models/furniture/armchair_luxury_01.glb`): Blush velvet channel-back shell chair on a gold swivel disc.
+- `armchair_luxury_02` (`assets/models/furniture/armchair_luxury_02.glb`): Navy velvet club chair on a gold sled base.
+- `armchair_luxury_03` (`assets/models/furniture/armchair_luxury_03.glb`): The shell chair in emerald velvet.
 
 ## armchair_midcentury
 
@@ -635,8 +643,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bed_double_classic_01` | Four-poster bed | 1.84 × 2.29 × 2.18 | 5360 | box | generated | ok | ok |
+| `bed_double_classic_02` | Sleigh bed | 1.67 × 2.39 × 1.19 | 1708 | box | generated | ok | ok |
+| `bed_double_classic_03` | Four-poster, green | 1.84 × 2.29 × 2.18 | 5360 | box | generated | ok | ok |
 
 - `bed_double_classic_01` (`assets/models/furniture/bed_double_classic_01.glb`): Mahogany four-poster with a panelled headboard and damask bedding.
+- `bed_double_classic_02` (`assets/models/furniture/bed_double_classic_02.glb`): Mahogany sleigh bed with burgundy bedding.
+- `bed_double_classic_03` (`assets/models/furniture/bed_double_classic_03.glb`): The four-poster with green bedding.
 
 ## bed_double_industrial
 
@@ -665,8 +677,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bed_double_luxury_01` | Blush channel bed | 2.02 × 2.23 × 1.22 | 3384 | box | generated | ok | ok |
+| `bed_double_luxury_02` | Wingback velvet bed | 1.75 × 2.35 × 1.32 | 1636 | box | generated | ok | ok |
+| `bed_double_luxury_03` | Channel bed, emerald | 2.02 × 2.23 × 1.22 | 3384 | box | generated | ok | ok |
 
 - `bed_double_luxury_01` (`assets/models/furniture/bed_double_luxury_01.glb`): Blush velvet bed with a tall channel-tufted headboard.
+- `bed_double_luxury_02` (`assets/models/furniture/bed_double_luxury_02.glb`): Navy velvet bed with a curved wingback headboard.
+- `bed_double_luxury_03` (`assets/models/furniture/bed_double_luxury_03.glb`): The channel bed in emerald velvet.
 
 ## bed_double_midcentury
 
@@ -830,8 +846,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bookshelf_classic_01` | Library bookcase | 1.19 × 0.45 × 2.00 | 3072 | box | generated | ok | ok |
+| `bookshelf_classic_02` | Glazed bookcase | 1.19 × 0.47 × 2.03 | 2852 | box | generated | ok | ok |
+| `bookshelf_classic_03` | Library bookcase, walnut | 1.19 × 0.45 × 2.00 | 3072 | box | generated | ok | ok |
 
 - `bookshelf_classic_01` (`assets/models/furniture/bookshelf_classic_01.glb`): Tall mahogany bookcase with a cornice, books and a panelled cupboard.
+- `bookshelf_classic_02` (`assets/models/furniture/bookshelf_classic_02.glb`): Mahogany bookcase with astragal glass doors.
+- `bookshelf_classic_03` (`assets/models/furniture/bookshelf_classic_03.glb`): The library bookcase in walnut.
 
 ## bookshelf_industrial
 
@@ -860,8 +880,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bookshelf_luxury_01` | Gold glass étagère | 1.00 × 0.38 × 1.90 | 1568 | box | generated | ok | ok |
+| `bookshelf_luxury_02` | Lit niche wall unit | 1.20 × 0.40 × 1.95 | 1868 | box | generated | ok | ok |
+| `bookshelf_luxury_03` | Gold etagere, clear glass | 1.00 × 0.38 × 1.90 | 1568 | box | generated | ok | ok |
 
 - `bookshelf_luxury_01` (`assets/models/furniture/bookshelf_luxury_01.glb`): Gold frame shelves with smoked glass, books, vases and a ring sculpture.
+- `bookshelf_luxury_02` (`assets/models/furniture/bookshelf_luxury_02.glb`): Walnut wall unit with lit niches and gold rims.
+- `bookshelf_luxury_03` (`assets/models/furniture/bookshelf_luxury_03.glb`): The étagère with clear glass shelves.
 
 ## bookshelf_midcentury
 
@@ -1035,8 +1059,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `coffee_table_classic_01` | Mahogany coffee table | 1.20 × 0.65 × 0.70 | 1508 | box | generated | ok | ok |
+| `coffee_table_classic_02` | Tufted ottoman table | 1.00 × 0.65 × 0.42 | 1768 | box | generated | ok | ok |
+| `coffee_table_classic_03` | Tufted ottoman, leather | 1.00 × 0.65 × 0.42 | 1768 | box | generated | ok | ok |
 
 - `coffee_table_classic_01` (`assets/models/furniture/coffee_table_classic_01.glb`): Mahogany table with turned legs, a shelf and a silver tea tray.
+- `coffee_table_classic_02` (`assets/models/furniture/coffee_table_classic_02.glb`): Burgundy tufted ottoman with a silver tray.
+- `coffee_table_classic_03` (`assets/models/furniture/coffee_table_classic_03.glb`): Dark leather tufted ottoman.
 
 ## coffee_table_industrial
 
@@ -1065,8 +1093,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `coffee_table_luxury_01` | Marble nesting tables | 1.37 × 1.10 × 0.60 | 1892 | box | generated | ok | ok |
+| `coffee_table_luxury_02` | Travertine and glass table | 1.30 × 0.70 × 0.60 | 472 | box | generated | ok | ok |
+| `coffee_table_luxury_03` | Nesting tables, travertine | 1.37 × 1.10 × 0.60 | 1892 | box | generated | ok | ok |
 
 - `coffee_table_luxury_01` (`assets/models/furniture/coffee_table_luxury_01.glb`): Pair of round marble tables on gold drums with books and a bowl.
+- `coffee_table_luxury_02` (`assets/models/furniture/coffee_table_luxury_02.glb`): Smoked glass top on a travertine block.
+- `coffee_table_luxury_03` (`assets/models/furniture/coffee_table_luxury_03.glb`): The nesting tables in travertine and brass.
 
 ## coffee_table_midcentury
 
@@ -1265,8 +1297,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_chair_classic_01` | Captain's chair | 0.60 × 0.57 × 0.86 | 1692 | box | generated | ok | ok |
+| `desk_chair_classic_02` | Desk armchair | 0.53 × 0.50 × 1.04 | 1148 | box | generated | ok | ok |
+| `desk_chair_classic_03` | Captain's chair, burgundy | 0.60 × 0.57 × 0.86 | 1692 | box | generated | ok | ok |
 
 - `desk_chair_classic_01` (`assets/models/furniture/desk_chair_classic_01.glb`): Buttoned leather swivel chair on a brass-capped base.
+- `desk_chair_classic_02` (`assets/models/furniture/desk_chair_classic_02.glb`): Mahogany armchair with a green leather seat.
+- `desk_chair_classic_03` (`assets/models/furniture/desk_chair_classic_03.glb`): The captain's chair in burgundy leather.
 
 ## desk_chair_industrial
 
@@ -1295,8 +1331,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_chair_luxury_01` | Velvet swivel chair | 0.60 × 0.57 × 0.83 | 1372 | box | generated | ok | ok |
+| `desk_chair_luxury_02` | Tufted velvet desk chair | 0.56 × 0.53 × 0.89 | 864 | box | generated | ok | ok |
+| `desk_chair_luxury_03` | Swivel chair, navy | 0.60 × 0.57 × 0.83 | 1372 | box | generated | ok | ok |
 
 - `desk_chair_luxury_01` (`assets/models/furniture/desk_chair_luxury_01.glb`): Emerald velvet tub chair on a gold pedestal.
+- `desk_chair_luxury_02` (`assets/models/furniture/desk_chair_luxury_02.glb`): Blush channel-tufted chair on gold legs.
+- `desk_chair_luxury_03` (`assets/models/furniture/desk_chair_luxury_03.glb`): The swivel tub chair in navy.
 
 ## desk_chair_midcentury
 
@@ -1402,8 +1442,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_classic_01` | Partners' desk | 1.52 × 0.78 × 1.12 | 1864 | box | generated | ok | ok |
+| `desk_classic_02` | Slant-front bureau | 1.04 × 0.89 × 1.05 | 1660 | box | generated | ok | ok |
+| `desk_classic_03` | Partners' desk, burgundy | 1.52 × 0.78 × 1.12 | 1864 | box | generated | ok | ok |
 
 - `desk_classic_01` (`assets/models/furniture/desk_classic_01.glb`): Pedestal desk with a green leather top and a banker's lamp.
+- `desk_classic_02` (`assets/models/furniture/desk_classic_02.glb`): Mahogany bureau with an open lid and pigeonholes.
+- `desk_classic_03` (`assets/models/furniture/desk_classic_03.glb`): The partners' desk with a burgundy top.
 
 ## desk_industrial
 
@@ -1432,8 +1476,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_luxury_01` | Marble writing desk | 1.40 × 0.65 × 1.20 | 668 | box | generated | ok | ok |
+| `desk_luxury_02` | Leather inset desk | 1.40 × 0.66 × 1.15 | 596 | box | generated | ok | ok |
+| `desk_luxury_03` | Marble desk, travertine | 1.40 × 0.65 × 1.20 | 668 | box | generated | ok | ok |
 
 - `desk_luxury_01` (`assets/models/furniture/desk_luxury_01.glb`): Marble desk on gold sled legs with a walnut drawer and a lamp.
+- `desk_luxury_02` (`assets/models/furniture/desk_luxury_02.glb`): Walnut desk with a leather inset and gold edges.
+- `desk_luxury_03` (`assets/models/furniture/desk_luxury_03.glb`): The writing desk with a travertine top.
 
 ## desk_midcentury
 
@@ -1580,8 +1628,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_chair_classic_01` | Queen Anne chair | 0.48 × 0.52 × 1.02 | 1160 | box | generated | ok | ok |
+| `dining_chair_classic_02` | Parsons chair | 0.48 × 0.54 × 1.07 | 1352 | box | generated | ok | ok |
+| `dining_chair_classic_03` | Queen Anne chair, burgundy | 0.48 × 0.52 × 1.02 | 1160 | box | generated | ok | ok |
 
 - `dining_chair_classic_01` (`assets/models/furniture/dining_chair_classic_01.glb`): Mahogany chair with a vase splat back and a damask seat.
+- `dining_chair_classic_02` (`assets/models/furniture/dining_chair_classic_02.glb`): Burgundy upholstered chair with nailheads.
+- `dining_chair_classic_03` (`assets/models/furniture/dining_chair_classic_03.glb`): The Queen Anne chair with a burgundy seat.
 
 ## dining_chair_industrial
 
@@ -1610,8 +1662,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_chair_luxury_01` | Navy channel chair | 0.51 × 0.51 × 0.93 | 788 | box | generated | ok | ok |
+| `dining_chair_luxury_02` | Boucle barrel chair | 0.58 × 0.56 × 0.84 | 728 | box | generated | ok | ok |
+| `dining_chair_luxury_03` | Channel chair, blush | 0.51 × 0.51 × 0.93 | 788 | box | generated | ok | ok |
 
 - `dining_chair_luxury_01` (`assets/models/furniture/dining_chair_luxury_01.glb`): Navy velvet channel-back dining chair on gold legs.
+- `dining_chair_luxury_02` (`assets/models/furniture/dining_chair_luxury_02.glb`): Boucle barrel chair on gold legs.
+- `dining_chair_luxury_03` (`assets/models/furniture/dining_chair_luxury_03.glb`): The channel chair in blush.
 
 ## dining_chair_midcentury
 
@@ -1756,8 +1812,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_table_classic_01` | Mahogany dining table | 2.00 × 1.00 × 1.17 | 1762 | box | generated | ok | ok |
+| `dining_table_classic_02` | Tripod pedestal table | 1.30 × 1.30 × 0.76 | 1080 | box | generated | ok | ok |
+| `dining_table_classic_03` | Dining table, walnut | 2.00 × 1.00 × 1.17 | 1762 | box | generated | ok | ok |
 
 - `dining_table_classic_01` (`assets/models/furniture/dining_table_classic_01.glb`): Turned-leg mahogany table with a brass candelabra.
+- `dining_table_classic_02` (`assets/models/furniture/dining_table_classic_02.glb`): Round mahogany table on a tripod with brass paws.
+- `dining_table_classic_03` (`assets/models/furniture/dining_table_classic_03.glb`): The turned-leg table in walnut.
 
 ## dining_table_industrial
 
@@ -1786,8 +1846,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_table_luxury_01` | Oval marble table | 2.10 × 1.05 × 0.98 | 1840 | box | generated | ok | ok |
+| `dining_table_luxury_02` | Fluted travertine table | 1.30 × 1.30 × 0.76 | 1096 | box | generated | ok | ok |
+| `dining_table_luxury_03` | Oval table, travertine | 2.10 × 1.05 × 0.98 | 1840 | box | generated | ok | ok |
 
 - `dining_table_luxury_01` (`assets/models/furniture/dining_table_luxury_01.glb`): Oval marble table on twin walnut pedestals with gold collars.
+- `dining_table_luxury_02` (`assets/models/furniture/dining_table_luxury_02.glb`): Round travertine table on a fluted drum.
+- `dining_table_luxury_03` (`assets/models/furniture/dining_table_luxury_03.glb`): The oval table in travertine.
 
 ## dining_table_midcentury
 
@@ -1929,8 +1993,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dresser_classic_01` | Chest with swing mirror | 1.09 × 0.55 × 1.47 | 2860 | box | generated | ok | ok |
+| `dresser_classic_02` | Three-drawer chest | 1.04 × 0.55 × 1.02 | 1620 | box | generated | ok | ok |
+| `dresser_classic_03` | Chest with mirror, cream | 1.09 × 0.55 × 1.47 | 2860 | box | generated | ok | ok |
 
 - `dresser_classic_01` (`assets/models/furniture/dresser_classic_01.glb`): Graduated mahogany drawers with bail pulls and an oval mirror.
+- `dresser_classic_02` (`assets/models/furniture/dresser_classic_02.glb`): Mahogany chest with brass bail pulls.
+- `dresser_classic_03` (`assets/models/furniture/dresser_classic_03.glb`): The chest with a swing mirror, painted cream.
 
 ## dresser_industrial
 
@@ -1959,8 +2027,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dresser_luxury_01` | Navy lacquer dresser | 1.32 × 0.53 × 1.62 | 2152 | box | generated | ok | ok |
+| `dresser_luxury_02` | Curved walnut dresser | 1.32 × 0.52 × 0.80 | 996 | box | generated | ok | ok |
+| `dresser_luxury_03` | Lacquer dresser, emerald | 1.32 × 0.53 × 1.62 | 2152 | box | generated | ok | ok |
 
 - `dresser_luxury_01` (`assets/models/furniture/dresser_luxury_01.glb`): Navy six-drawer dresser with gold bars and a round gold mirror.
+- `dresser_luxury_02` (`assets/models/furniture/dresser_luxury_02.glb`): Curved front dresser with gold knobs and marble top.
+- `dresser_luxury_03` (`assets/models/furniture/dresser_luxury_03.glb`): The lacquer dresser in emerald.
 
 ## dresser_midcentury
 
@@ -2131,8 +2203,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `nightstand_classic_01` | Mahogany bedside | 0.53 × 0.47 × 1.00 | 2260 | box | generated | ok | ok |
+| `nightstand_classic_02` | Gallery drum table | 0.50 × 0.52 × 0.66 | 1072 | box | generated | ok | ok |
+| `nightstand_classic_03` | Bedside, painted cream | 0.53 × 0.47 × 1.00 | 2260 | box | generated | ok | ok |
 
 - `nightstand_classic_01` (`assets/models/furniture/nightstand_classic_01.glb`): Drawer over a panelled door with a ginger-jar lamp.
+- `nightstand_classic_02` (`assets/models/furniture/nightstand_classic_02.glb`): Round mahogany drum with a brass gallery.
+- `nightstand_classic_03` (`assets/models/furniture/nightstand_classic_03.glb`): The bedside painted cream.
 
 ## nightstand_industrial
 
@@ -2161,8 +2237,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `nightstand_luxury_01` | Marble-top bedside | 0.57 × 0.47 × 0.84 | 1032 | box | generated | ok | ok |
+| `nightstand_luxury_02` | Marble drum bedside | 0.50 × 0.50 × 0.70 | 596 | box | generated | ok | ok |
+| `nightstand_luxury_03` | Travertine drum bedside | 0.50 × 0.50 × 0.70 | 596 | box | generated | ok | ok |
 
 - `nightstand_luxury_01` (`assets/models/furniture/nightstand_luxury_01.glb`): Walnut bedside with a marble top, gold legs and a globe lamp.
+- `nightstand_luxury_02` (`assets/models/furniture/nightstand_luxury_02.glb`): Round marble drum with a gold base.
+- `nightstand_luxury_03` (`assets/models/furniture/nightstand_luxury_03.glb`): Round travertine drum with a gold base.
 
 ## nightstand_midcentury
 
@@ -2364,8 +2444,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `side_table_classic_01` | Tripod wine table | 0.56 × 0.56 × 0.84 | 1096 | box | generated | ok | ok |
+| `side_table_classic_02` | Leather drum table | 0.50 × 0.54 × 0.54 | 348 | box | generated | ok | ok |
+| `side_table_classic_03` | Wine table, walnut | 0.56 × 0.56 × 0.84 | 1096 | box | generated | ok | ok |
 
 - `side_table_classic_01` (`assets/models/furniture/side_table_classic_01.glb`): Round tilt-top table on a turned column with three curved feet.
+- `side_table_classic_02` (`assets/models/furniture/side_table_classic_02.glb`): Mahogany table with a green leather top.
+- `side_table_classic_03` (`assets/models/furniture/side_table_classic_03.glb`): The wine table in walnut.
 
 ## side_table_industrial
 
@@ -2394,8 +2478,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `side_table_luxury_01` | Gold cube side table | 0.45 × 0.45 × 0.72 | 456 | box | generated | ok | ok |
+| `side_table_luxury_02` | Fluted marble table | 0.50 × 0.50 × 0.53 | 808 | box | generated | ok | ok |
+| `side_table_luxury_03` | Fluted travertine table | 0.50 × 0.50 × 0.53 | 808 | box | generated | ok | ok |
 
 - `side_table_luxury_01` (`assets/models/furniture/side_table_luxury_01.glb`): Gold frame cube with a smoked glass top and a marble shelf.
+- `side_table_luxury_02` (`assets/models/furniture/side_table_luxury_02.glb`): Fluted marble pedestal side table.
+- `side_table_luxury_03` (`assets/models/furniture/side_table_luxury_03.glb`): Fluted travertine pedestal side table.
 
 ## side_table_midcentury
 
@@ -2535,8 +2623,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sideboard_classic_01` | Mahogany sideboard | 1.74 × 0.55 × 1.37 | 4220 | box | generated | ok | ok |
+| `sideboard_classic_02` | Bow-front sideboard | 1.63 × 0.57 × 1.25 | 836 | box | generated | ok | ok |
+| `sideboard_classic_03` | Sideboard, walnut | 1.74 × 0.55 × 1.37 | 4220 | box | generated | ok | ok |
 
 - `sideboard_classic_01` (`assets/models/furniture/sideboard_classic_01.glb`): Drawers over panelled doors, a fruit bowl and a candelabra.
+- `sideboard_classic_02` (`assets/models/furniture/sideboard_classic_02.glb`): Bow-front mahogany sideboard with an urn.
+- `sideboard_classic_03` (`assets/models/furniture/sideboard_classic_03.glb`): The mahogany sideboard in walnut.
 
 ## sideboard_industrial
 
@@ -2565,8 +2657,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sideboard_luxury_01` | Fluted marble sideboard | 1.72 × 0.52 × 1.25 | 2080 | box | generated | ok | ok |
+| `sideboard_luxury_02` | Blush lacquer sideboard | 1.71 × 0.49 × 1.16 | 832 | box | generated | ok | ok |
+| `sideboard_luxury_03` | Lacquer sideboard, emerald | 1.71 × 0.49 × 1.16 | 832 | box | generated | ok | ok |
 
 - `sideboard_luxury_01` (`assets/models/furniture/sideboard_luxury_01.glb`): Fluted walnut sideboard with a marble top and gold legs.
+- `sideboard_luxury_02` (`assets/models/furniture/sideboard_luxury_02.glb`): Blush sideboard with gold ring handles.
+- `sideboard_luxury_03` (`assets/models/furniture/sideboard_luxury_03.glb`): Emerald sideboard with gold rings.
 
 ## sideboard_midcentury
 
@@ -2713,8 +2809,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sofa_classic_01` | Chesterfield sofa | 2.24 × 0.96 × 0.92 | 3728 | box | generated | ok | ok |
+| `sofa_classic_02` | Camelback settee | 1.93 × 0.86 × 0.96 | 2524 | box | generated | ok | ok |
+| `sofa_classic_03` | Chesterfield, green | 2.24 × 0.96 × 0.92 | 3728 | box | generated | ok | ok |
 
 - `sofa_classic_01` (`assets/models/furniture/sofa_classic_01.glb`): Burgundy Chesterfield with rolled arms, a buttoned back and damask pillows.
+- `sofa_classic_02` (`assets/models/furniture/sofa_classic_02.glb`): Deco green camelback settee on turned legs.
+- `sofa_classic_03` (`assets/models/furniture/sofa_classic_03.glb`): The Chesterfield in deep green.
 
 ## sofa_industrial
 
@@ -2743,8 +2843,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sofa_luxury_01` | Curved velvet sofa | 2.26 × 1.04 × 0.91 | 2264 | box | generated | ok | ok |
+| `sofa_luxury_02` | Boucle cloud sofa | 2.70 × 1.05 × 0.96 | 1892 | box | generated | ok | ok |
+| `sofa_luxury_03` | Curved sofa, navy | 2.26 × 1.04 × 0.91 | 2264 | box | generated | ok | ok |
 
 - `sofa_luxury_01` (`assets/models/furniture/sofa_luxury_01.glb`): Curved emerald velvet sofa with a channel-tufted back on a gold plinth.
+- `sofa_luxury_02` (`assets/models/furniture/sofa_luxury_02.glb`): Deep boucle cloud sofa with an emerald pillow.
+- `sofa_luxury_03` (`assets/models/furniture/sofa_luxury_03.glb`): The curved channel sofa in navy velvet.
 
 ## sofa_midcentury
 
@@ -2915,8 +3019,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `tv_unit_classic_01` | Panelled low cabinet | 1.64 × 0.53 × 1.06 | 4268 | box | generated | ok | ok |
+| `tv_unit_classic_02` | Painted gilt cabinet | 1.54 × 0.53 × 0.77 | 2608 | box | generated | ok | ok |
+| `tv_unit_classic_03` | Panelled cabinet, walnut | 1.64 × 0.53 × 1.06 | 4268 | box | generated | ok | ok |
 
 - `tv_unit_classic_01` (`assets/models/furniture/tv_unit_classic_01.glb`): Mahogany cabinet with raised-panel doors, drawers and candlesticks.
+- `tv_unit_classic_02` (`assets/models/furniture/tv_unit_classic_02.glb`): Cream cabinet with gilt lines.
+- `tv_unit_classic_03` (`assets/models/furniture/tv_unit_classic_03.glb`): The panelled cabinet in walnut.
 
 ## tv_unit_industrial
 
@@ -2945,8 +3053,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `tv_unit_luxury_01` | Fluted media console | 1.92 × 0.51 × 0.90 | 2260 | box | generated | ok | ok |
+| `tv_unit_luxury_02` | Glass front console | 1.82 × 0.50 × 0.50 | 816 | box | generated | ok | ok |
+| `tv_unit_luxury_03` | Fluted console, navy | 1.92 × 0.51 × 0.90 | 2260 | box | generated | ok | ok |
 
 - `tv_unit_luxury_01` (`assets/models/furniture/tv_unit_luxury_01.glb`): Fluted walnut console with a marble top on a gold plinth.
+- `tv_unit_luxury_02` (`assets/models/furniture/tv_unit_luxury_02.glb`): Navy console with smoked glass doors and a marble top.
+- `tv_unit_luxury_03` (`assets/models/furniture/tv_unit_luxury_03.glb`): The fluted console lacquered navy.
 
 ## tv_unit_midcentury
 
@@ -3108,8 +3220,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wardrobe_classic_01` | Mahogany armoire | 1.34 × 0.65 × 2.03 | 3796 | box | generated | ok | ok |
+| `wardrobe_classic_02` | Painted arched armoire | 1.31 × 0.65 × 2.04 | 1900 | box | generated | ok | ok |
+| `wardrobe_classic_03` | Armoire, walnut | 1.34 × 0.65 × 2.03 | 3796 | box | generated | ok | ok |
 
 - `wardrobe_classic_01` (`assets/models/furniture/wardrobe_classic_01.glb`): Armoire with a cornice, raised-panel doors and drawers on bun feet.
+- `wardrobe_classic_02` (`assets/models/furniture/wardrobe_classic_02.glb`): Cream armoire with gilt trim and an arched top.
+- `wardrobe_classic_03` (`assets/models/furniture/wardrobe_classic_03.glb`): The armoire in walnut.
 
 ## wardrobe_industrial
 
@@ -3138,8 +3254,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wardrobe_luxury_01` | Smoked glass wardrobe | 1.32 × 0.69 × 2.10 | 892 | box | generated | ok | ok |
+| `wardrobe_luxury_02` | Mirrored wardrobe | 1.40 × 0.66 × 2.15 | 200 | box | generated | ok | ok |
+| `wardrobe_luxury_03` | Glass wardrobe, navy | 1.32 × 0.69 × 2.10 | 892 | box | generated | ok | ok |
 
 - `wardrobe_luxury_01` (`assets/models/furniture/wardrobe_luxury_01.glb`): Walnut wardrobe with gold-framed smoked glass doors.
+- `wardrobe_luxury_02` (`assets/models/furniture/wardrobe_luxury_02.glb`): Walnut wardrobe with two mirror doors.
+- `wardrobe_luxury_03` (`assets/models/furniture/wardrobe_luxury_03.glb`): The glass door wardrobe in navy.
 
 ## wardrobe_midcentury
 
@@ -3450,8 +3570,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `floor_lamp_classic_01` | Candlestick floor lamp | 0.48 × 0.48 × 1.56 | 906 | cylinder | generated | ok | ok |
+| `floor_lamp_classic_02` | Swing arm lamp | 0.66 × 0.33 × 1.36 | 758 | cylinder | generated | ok | ok |
+| `floor_lamp_classic_03` | Candlestick lamp, burgundy | 0.48 × 0.48 × 1.56 | 906 | cylinder | generated | ok | ok |
 
 - `floor_lamp_classic_01` (`assets/models/decor/floor_lamp_classic_01.glb`): Brass candlestick floor lamp with a pleated shade.
+- `floor_lamp_classic_02` (`assets/models/decor/floor_lamp_classic_02.glb`): Brass swing-arm reading lamp.
+- `floor_lamp_classic_03` (`assets/models/decor/floor_lamp_classic_03.glb`): The candlestick lamp with a burgundy shade.
 
 ## floor_lamp_industrial
 
@@ -3480,8 +3604,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `floor_lamp_luxury_01` | Marble arc lamp | 0.40 × 1.10 × 1.88 | 604 | cylinder | generated | ok | ok |
+| `floor_lamp_luxury_02` | Stacked globe lamp | 0.28 × 0.28 × 1.65 | 1180 | cylinder | generated | ok | ok |
+| `floor_lamp_luxury_03` | Arc lamp, black base | 0.40 × 1.10 × 1.88 | 604 | cylinder | generated | ok | ok |
 
 - `floor_lamp_luxury_01` (`assets/models/decor/floor_lamp_luxury_01.glb`): Gold arc lamp on a marble block with a dome shade.
+- `floor_lamp_luxury_02` (`assets/models/decor/floor_lamp_luxury_02.glb`): Three opal globes on a gold stem with a marble base.
+- `floor_lamp_luxury_03` (`assets/models/decor/floor_lamp_luxury_03.glb`): The arc lamp with a black base.
 
 ## floor_lamp_midcentury
 
@@ -3696,8 +3824,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `pendant_lamp_classic_01` | Gilt chandelier | 0.77 × 0.77 × 0.80 | 1856 | none | generated | ok | ok |
+| `pendant_lamp_classic_02` | Brass hall lantern | 0.36 × 0.31 × 0.90 | 322 | none | generated | ok | ok |
+| `pendant_lamp_classic_03` | Chandelier, brass | 0.77 × 0.77 × 0.80 | 1856 | none | generated | ok | ok |
 
 - `pendant_lamp_classic_01` (`assets/models/decor/pendant_lamp_classic_01.glb`): Eight-arm gilt candle chandelier with crystal drops.
+- `pendant_lamp_classic_02` (`assets/models/decor/pendant_lamp_classic_02.glb`): Hexagonal brass lantern with glass.
+- `pendant_lamp_classic_03` (`assets/models/decor/pendant_lamp_classic_03.glb`): The chandelier in brass.
 
 ## pendant_lamp_industrial
 
@@ -3728,8 +3860,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `pendant_lamp_luxury_01` | Globe ring chandelier | 0.89 × 0.85 × 0.63 | 3288 | none | generated | ok | ok |
+| `pendant_lamp_luxury_02` | Linear globe chandelier | 1.22 × 0.14 × 0.72 | 1196 | none | generated | ok | ok |
+| `pendant_lamp_luxury_03` | Ring chandelier, brass | 0.89 × 0.85 × 0.63 | 3288 | none | generated | ok | ok |
 
 - `pendant_lamp_luxury_01` (`assets/models/decor/pendant_lamp_luxury_01.glb`): Two-tier gold ring chandelier with opal globes.
+- `pendant_lamp_luxury_02` (`assets/models/decor/pendant_lamp_luxury_02.glb`): Gold bar chandelier with seven opal globes.
+- `pendant_lamp_luxury_03` (`assets/models/decor/pendant_lamp_luxury_03.glb`): The ring chandelier in brass.
 
 ## pendant_lamp_midcentury
 
@@ -3934,8 +4070,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `rug_classic_01` | Persian rug | 2.80 × 2.00 × 0.02 | 956 | none | generated | ok | ok |
+| `rug_classic_02` | Aubusson rug | 2.80 × 2.00 × 0.02 | 764 | none | generated | ok | ok |
+| `rug_classic_03` | Persian rug, navy | 2.80 × 2.00 × 0.02 | 956 | none | generated | ok | ok |
 
 - `rug_classic_01` (`assets/models/decor/rug_classic_01.glb`): Burgundy Persian rug with a navy border and a medallion.
+- `rug_classic_02` (`assets/models/decor/rug_classic_02.glb`): Cream rug with a rose medallion and green border.
+- `rug_classic_03` (`assets/models/decor/rug_classic_03.glb`): The Persian rug on navy.
 
 ## rug_industrial
 
@@ -3964,8 +4104,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `rug_luxury_01` | Deco navy rug | 2.60 × 1.80 × 0.02 | 688 | none | generated | ok | ok |
+| `rug_luxury_02` | Blush marbled rug | 2.60 × 1.80 × 0.05 | 524 | none | generated | ok | ok |
+| `rug_luxury_03` | Deco rug, emerald | 2.60 × 1.80 × 0.02 | 688 | none | generated | ok | ok |
 
 - `rug_luxury_01` (`assets/models/decor/rug_luxury_01.glb`): Navy rug with a fine double border and an art deco fan.
+- `rug_luxury_02` (`assets/models/decor/rug_luxury_02.glb`): Blush rug with cream swirls.
+- `rug_luxury_03` (`assets/models/decor/rug_luxury_03.glb`): The deco rug in emerald.
 
 ## rug_midcentury
 
@@ -4111,8 +4255,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `table_lamp_classic_01` | Ginger jar lamp | 0.34 × 0.34 × 0.62 | 1396 | cylinder | generated | ok | ok |
+| `table_lamp_classic_02` | Candlestick table lamp | 0.34 × 0.34 × 0.53 | 822 | cylinder | generated | ok | ok |
+| `table_lamp_classic_03` | Ginger jar lamp, green | 0.34 × 0.34 × 0.62 | 1396 | cylinder | generated | ok | ok |
 
 - `table_lamp_classic_01` (`assets/models/decor/table_lamp_classic_01.glb`): Blue and white ginger-jar lamp with a pleated shade.
+- `table_lamp_classic_02` (`assets/models/decor/table_lamp_classic_02.glb`): Brass candlestick lamp with a burgundy shade.
+- `table_lamp_classic_03` (`assets/models/decor/table_lamp_classic_03.glb`): The ginger jar lamp in green.
 
 ## table_lamp_industrial
 
@@ -4141,8 +4289,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `table_lamp_luxury_01` | Opal globe lamp | 0.24 × 0.24 × 0.53 | 812 | cylinder | generated | ok | ok |
+| `table_lamp_luxury_02` | Gold mushroom lamp | 0.33 × 0.33 × 0.42 | 512 | cylinder | generated | ok | ok |
+| `table_lamp_luxury_03` | Globe lamp, black base | 0.24 × 0.24 × 0.53 | 812 | cylinder | generated | ok | ok |
 
 - `table_lamp_luxury_01` (`assets/models/decor/table_lamp_luxury_01.glb`): Marble base, gold stem and an opal glass globe.
+- `table_lamp_luxury_02` (`assets/models/decor/table_lamp_luxury_02.glb`): Gold mushroom lamp with an opal dome.
+- `table_lamp_luxury_03` (`assets/models/decor/table_lamp_luxury_03.glb`): The globe lamp on a black base.
 
 ## table_lamp_midcentury
 
@@ -4339,8 +4491,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wall_art_classic_01` | Gilt landscape | 1.00 × 0.10 × 0.80 | 512 | none | generated | ok | ok |
+| `wall_art_classic_02` | Oval portrait | 0.50 × 0.07 × 0.64 | 512 | none | generated | ok | ok |
+| `wall_art_classic_03` | Gilt landscape, sunset | 1.00 × 0.10 × 0.80 | 512 | none | generated | ok | ok |
 
 - `wall_art_classic_01` (`assets/models/decor/wall_art_classic_01.glb`): Oil landscape in a deep carved gilt frame.
+- `wall_art_classic_02` (`assets/models/decor/wall_art_classic_02.glb`): Oval portrait in a gilt frame.
+- `wall_art_classic_03` (`assets/models/decor/wall_art_classic_03.glb`): The landscape with a sunset sky.
 
 ## wall_art_industrial
 
@@ -4371,8 +4527,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wall_art_luxury_01` | Gallery canvas | 0.90 × 0.05 × 1.10 | 336 | none | generated | ok | ok |
+| `wall_art_luxury_02` | Arched gold mirror | 0.70 × 0.04 × 1.25 | 144 | none | generated | ok | ok |
+| `wall_art_luxury_03` | Gallery canvas, navy | 0.90 × 0.05 × 1.10 | 336 | none | generated | ok | ok |
 
 - `wall_art_luxury_01` (`assets/models/decor/wall_art_luxury_01.glb`): Large canvas with blush and emerald shapes in a slim gold frame.
+- `wall_art_luxury_02` (`assets/models/decor/wall_art_luxury_02.glb`): Arched wall mirror in a gold frame.
+- `wall_art_luxury_03` (`assets/models/decor/wall_art_luxury_03.glb`): The canvas with navy and blush shapes.
 
 ## wall_art_midcentury
 
@@ -4619,8 +4779,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `plant_classic_01` | Palm on a stand | 0.64 × 0.64 × 1.71 | 4512 | cylinder | generated | ok | ok |
+| `plant_classic_02` | Boxwood topiary | 0.50 × 0.60 × 1.06 | 1232 | cylinder | generated | ok | ok |
+| `plant_classic_03` | Palm on stand, green | 0.64 × 0.64 × 1.71 | 4512 | cylinder | generated | ok | ok |
 
 - `plant_classic_01` (`assets/models/plants/plant_classic_01.glb`): Kentia palm in a blue and white jardinière on a turned stand.
+- `plant_classic_02` (`assets/models/plants/plant_classic_02.glb`): Boxwood ball topiary in a stone urn.
+- `plant_classic_03` (`assets/models/plants/plant_classic_03.glb`): The palm in a green jardinière.
 
 ## plant_industrial
 
@@ -4649,8 +4813,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `plant_luxury_01` | Olive in white planter | 0.76 × 0.78 × 2.07 | 1740 | cylinder | generated | ok | ok |
+| `plant_luxury_02` | Bird of paradise, black | 0.80 × 0.81 × 1.60 | 3316 | cylinder | generated | ok | ok |
+| `plant_luxury_03` | Olive, black planter | 0.76 × 0.78 × 2.07 | 1740 | cylinder | generated | ok | ok |
 
 - `plant_luxury_01` (`assets/models/plants/plant_luxury_01.glb`): Olive tree in a tall white planter on a gold ring.
+- `plant_luxury_02` (`assets/models/plants/plant_luxury_02.glb`): Bird of paradise in a black planter with a gold rim.
+- `plant_luxury_03` (`assets/models/plants/plant_luxury_03.glb`): The olive tree in a black planter.
 
 ## plant_midcentury
 
