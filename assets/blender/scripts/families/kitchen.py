@@ -99,6 +99,34 @@ def dining_table_03(a):
         a.add(lathe([(0.3, 0.0), (0.3, 0.03), (0.12, 0.08), (0.1, 0.4), (0.13, h - 0.06), (0.15, h - 0.05)], at=(x, 0, 0), segments=24), "oak")
 
 
+def dining_table_04(a):
+    # Ash sawhorse table: two X-crossed leg frames under a pale plank top.
+    w, d, h = 2.4, 1.0, 0.75
+    for k in range(4):
+        a.box("wood_light", (w, d / 4 - 0.006, 0.045), (0, -d / 2 + d / 8 + k * d / 4, h - 0.0225), bevel=0.006)
+    for sx in (-1, 1):
+        x = sx * (w / 2 - 0.3)
+        for sy in (-1, 1):
+            a.add(tube([(x - 0.18, sy * (d / 2 - 0.12), 0.0), (x + 0.18, sy * (d / 2 - 0.12), h - 0.05)], 0.028, 4), "wood_light")
+            a.add(tube([(x + 0.18, sy * (d / 2 - 0.12), 0.0), (x - 0.18, sy * (d / 2 - 0.12), h - 0.05)], 0.028, 4), "wood_light")
+        a.box("wood_light", (0.06, d - 0.16, 0.06), (x, 0, h - 0.075), bevel=0.008)
+        a.box("wood_light", (0.05, d - 0.2, 0.05), (x, 0, (h - 0.05) / 2), bevel=0.008)
+
+
+def dining_table_05(a):
+    # Industrial: black steel frame legs and a chunky oak top with a breadboard end.
+    w, d, h = 2.4, 1.0, 0.75
+    a.box("oak", (w - 0.1, d, 0.06), (0, 0, h - 0.03), bevel=0.01)
+    for sx in (-1, 1):
+        a.box("wood_mid", (0.05, d, 0.06), (sx * (w / 2 - 0.025), 0, h - 0.03), bevel=0.01)
+        x = sx * (w / 2 - 0.25)
+        for sy in (-1, 1):
+            a.box("metal_black", (0.06, 0.06, h - 0.06), (x, sy * (d / 2 - 0.08), (h - 0.06) / 2), bevel=0.004)
+        a.box("metal_black", (0.06, d - 0.1, 0.06), (x, 0, h - 0.09), bevel=0.004)
+        a.box("metal_black", (0.06, d - 0.1, 0.04), (x, 0, 0.02), bevel=0.004)
+    a.box("metal_black", (w - 0.5, 0.04, 0.04), (0, 0, 0.18), bevel=0.003)
+
+
 # --- Dining chairs (seat 0.45, back about 0.88) ---------------------------------------------
 
 
@@ -161,6 +189,35 @@ def dining_chair_04(a):
         a.add(tube([(x, 0.17, sh - 0.04), (x, 0.2, sh + 0.25)], 0.014, 8), "wood_walnut")
 
 
+def dining_chair_05(a):
+    # Painted sage ladder-back chair with a woven rush seat.
+    s, sh = 0.44, 0.45
+    for sx in (-1, 1):
+        a.add(cylinder(0.017, sh, (sx * (s / 2 - 0.03), -(s / 2 - 0.03), sh / 2), segments=10), "sage")
+        a.add(tube([(sx * (s / 2 - 0.03), s / 2 - 0.03, 0.0), (sx * (s / 2 - 0.03), s / 2 - 0.02, sh), (sx * (s / 2 - 0.035), s / 2 + 0.01, 0.9)], 0.018, 10), "sage")
+        a.add(sphere(0.022, (sx * (s / 2 - 0.035), s / 2 + 0.012, 0.905), segments=10, rings=6), "sage")
+    for z in (0.62, 0.72, 0.82):
+        a.add(prism([(-0.03, 0.0), (0.03, 0.0), (0.03, 0.06), (-0.03, 0.06)], s - 0.07, at=(0, s / 2 - 0.0 + 0.004 * (z - 0.6) * 20, z), axis="X"), "sage")
+    a.box("sage", (s - 0.04, s - 0.04, 0.03), (0, 0, sh - 0.015), bevel=0.006)
+    for k in range(9):
+        y = -s / 2 + 0.04 + k * (s - 0.08) / 8
+        a.box("wicker", (s - 0.06, 0.04, 0.02), (0, y, sh + 0.006), bevel=0.008)
+    for z in (0.15,):
+        for sy in (-1, 1):
+            a.add(tube([(-(s / 2 - 0.03), sy * (s / 2 - 0.03), z), (s / 2 - 0.03, sy * (s / 2 - 0.03), z)], 0.009, 6), "sage")
+
+
+def dining_chair_06(a):
+    # Upholstered velvet chair with a curved, wrap-around back on walnut legs.
+    from parts import arc_wall
+    sh = 0.47
+    leg_set(a, "wood_walnut", 0.44, 0.44, sh - 0.1, style="tapered", inset=0.05, thick=0.042)
+    a.add(cushion((0.48, 0.47, 0.12), at=(0, -0.01, sh - 0.05), round_=0.05, crown=0.12), "rose")
+    back = arc_wall(0.25, 0.19, sh - 0.08, 0.84, math.radians(10), math.radians(170), segments=18)
+    bmesh.ops.translate(back, vec=Vector((0, -0.04, 0)), verts=back.verts)
+    a.add(back, "rose")
+
+
 # --- Bar stools (seat 0.65) -------------------------------------------------------------------
 
 
@@ -193,6 +250,20 @@ def bar_stool_03(a):
     a.add(cushion((0.38, 0.38, 0.07), at=(0, 0, sh - 0.01), round_=0.04, crown=0.2), "sage")
 
 
+def bar_stool_04(a):
+    # Oak counter stool with a cane back panel and a brass footrest ring.
+    sh, s = 0.65, 0.4
+    leg_set(a, "oak", s - 0.02, s - 0.02, sh - 0.04, style="splayed", inset=0.03, thick=0.04, splay=0.03)
+    a.add(prism(rounded_rect(s, s - 0.02, 0.06, 4), 0.035, at=(0, 0, sh - 0.0175), axis="Z"), "oak")
+    a.add(cushion((s - 0.04, s - 0.05, 0.05), at=(0, -0.01, sh + 0.015), round_=0.02, crown=0.2), "linen")
+    for sx in (-1, 1):
+        a.add(tube([(sx * (s / 2 - 0.04), s / 2 - 0.04, sh - 0.02), (sx * (s / 2 - 0.035), s / 2 - 0.0, 0.94)], 0.016, 8), "oak")
+    a.box("oak", (s - 0.04, 0.03, 0.05), (0, s / 2 + 0.002, 0.925), bevel=0.008)
+    a.box("oak", (s - 0.04, 0.03, 0.03), (0, s / 2 - 0.022, 0.73), bevel=0.006)
+    a.box("rattan", (s - 0.1, 0.008, 0.2), (0, s / 2 - 0.01, 0.82), rot=(-0.1, 0, 0))
+    a.add(torus(0.17, 0.01, at=(0, 0, 0.24), segments=20, minor_segments=6), "brass")
+
+
 FAMILIES = [
     {"family": "refrigerator", "group": "kitchen", "category": "appliances", "room": "kitchen", "replaces": "fridge",
      "priority": 1, "target": (1.26, 0.65, 2.05), "tolerance": 0.12, "tri_budget": 4000, "collision": "box",
@@ -215,6 +286,10 @@ FAMILIES = [
           "desc": "Soft-cornered walnut top on two tapered trestles joined by a stretcher."},
          {"id": "dining_table_03", "name": "Cream racetrack table", "build": dining_table_03,
           "desc": "Rounded racetrack top with an oak edge on two turned pedestal columns."},
+         {"id": "dining_table_04", "name": "Ash sawhorse table", "build": dining_table_04,
+          "desc": "Pale plank top on two X-crossed sawhorse frames with stretchers."},
+         {"id": "dining_table_05", "name": "Steel and oak table", "build": dining_table_05,
+          "desc": "Chunky oak top with breadboard ends on black steel frame legs."},
      ]},
     {"family": "dining_chair", "group": "kitchen", "category": "furniture", "room": "kitchen, balcony, kids' rooms",
      "replaces": "chair_d1-4, balcony_chair1-2, chair_girl, chair_boy", "priority": 1,
@@ -229,6 +304,10 @@ FAMILIES = [
           "desc": "Round cane-topped seat, looped bentwood back and a leg ring."},
          {"id": "dining_chair_04", "name": "Walnut shell-back chair", "build": dining_chair_04,
           "desc": "Curved walnut backrest on two posts, rose seat pad, splayed legs."},
+         {"id": "dining_chair_05", "name": "Sage ladder-back chair", "build": dining_chair_05,
+          "desc": "Painted sage frame with three curved back slats, ball finials and a woven rush seat."},
+         {"id": "dining_chair_06", "name": "Rose wrap-back chair", "build": dining_chair_06,
+          "desc": "Upholstered rose seat and curved wrap-around back on walnut legs."},
      ]},
     {"family": "bar_stool", "group": "kitchen", "category": "furniture", "room": "kitchen island", "replaces": "stool1-3",
      "priority": 2, "target": (0.4, 0.4, 0.75), "tolerance": 0.3, "tri_budget": 3000, "collision": "box",
@@ -240,5 +319,7 @@ FAMILIES = [
           "desc": "Black metal frame, tan leather seat and a low back pad."},
          {"id": "bar_stool_03", "name": "Rattan drum stool", "build": bar_stool_03,
           "desc": "Woven rattan drum body with a sage seat cushion."},
+         {"id": "bar_stool_04", "name": "Cane-back counter stool", "build": bar_stool_04,
+          "desc": "Oak stool with a cane back panel, linen seat pad and a brass foot ring."},
      ]},
 ]

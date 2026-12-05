@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **140** in **44** families (manifest written 2026-12-05 01:42).
+- Assets: **156** in **44** families (manifest written 2026-12-05 01:46).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -17,25 +17,25 @@ Generated from `assets/models/asset_library.json` by
 Contents:
 
 - [camera](#camera) (5)
-- [armchair](#armchair) (4)
-- [bar_stool](#bar-stool) (3)
+- [armchair](#armchair) (6)
+- [bar_stool](#bar-stool) (4)
 - [bed_bench](#bed-bench) (3)
-- [bed_double](#bed-double) (4)
-- [bed_single](#bed-single) (3)
+- [bed_double](#bed-double) (6)
+- [bed_single](#bed-single) (5)
 - [bookshelf](#bookshelf) (3)
 - [coat_stand](#coat-stand) (2)
-- [coffee_table](#coffee-table) (3)
+- [coffee_table](#coffee-table) (5)
 - [console_table](#console-table) (3)
 - [desk](#desk) (3)
 - [desk_chair](#desk-chair) (3)
-- [dining_chair](#dining-chair) (4)
-- [dining_table](#dining-table) (3)
+- [dining_chair](#dining-chair) (6)
+- [dining_table](#dining-table) (5)
 - [dresser](#dresser) (3)
-- [nightstand](#nightstand) (3)
+- [nightstand](#nightstand) (4)
 - [shoe_bench](#shoe-bench) (2)
 - [side_table](#side-table) (3)
 - [sideboard](#sideboard) (3)
-- [sofa](#sofa) (4)
+- [sofa](#sofa) (6)
 - [tv_unit](#tv-unit) (3)
 - [vanity](#vanity) (3)
 - [wardrobe](#wardrobe) (3)
@@ -96,11 +96,15 @@ Contents:
 | `armchair_02` | Velvet tub chair | 0.90 × 0.87 × 0.80 | 1248 | box | generated | ok | ok |
 | `armchair_03` | Walnut lounge chair | 0.83 × 0.84 × 0.91 | 1012 | box | generated | ok | ok |
 | `armchair_04` | Oak cane armchair | 0.82 × 0.84 × 0.88 | 1816 | box | generated | ok | ok |
+| `armchair_05` | Boucle swivel shell chair | 0.86 × 0.83 × 0.82 | 1276 | box | generated | ok | ok |
+| `armchair_06` | Leather sling chair | 0.77 × 0.81 × 0.86 | 1404 | box | generated | ok | ok |
 
 - `armchair_01` (`assets/models/furniture/armchair_01.glb`): Tall back with wings, rolled arms and turned dark legs: the reading chair.
 - `armchair_02` (`assets/models/furniture/armchair_02.glb`): Round curved shell, round seat cushion and a cream lumbar pillow on short tapered legs.
 - `armchair_03` (`assets/models/furniture/armchair_03.glb`): Open bent walnut frame with ochre loose cushions, reclined back.
 - `armchair_04` (`assets/models/furniture/armchair_04.glb`): Straight oak frame with woven cane panels and linen cushions.
+- `armchair_05` (`assets/models/furniture/armchair_05.glb`): Soft pink boucle shell and seat on a round brass swivel base.
+- `armchair_06` (`assets/models/furniture/armchair_06.glb`): Open oak frame with a tan leather sling seat and a cream lumbar pillow.
 
 ## bar_stool
 
@@ -115,10 +119,12 @@ Contents:
 | `bar_stool_01` | Oak stool with brass ring | 0.38 × 0.38 × 0.65 | 636 | box | generated | ok | ok |
 | `bar_stool_02` | Leather counter stool | 0.40 × 0.40 × 0.88 | 520 | box | generated | ok | ok |
 | `bar_stool_03` | Rattan drum stool | 0.38 × 0.38 × 0.68 | 1224 | box | generated | ok | ok |
+| `bar_stool_04` | Cane-back counter stool | 0.41 × 0.42 × 0.95 | 932 | box | generated | ok | ok |
 
 - `bar_stool_01` (`assets/models/furniture/bar_stool_01.glb`): Round oak seat on four splayed legs with a brass foot ring.
 - `bar_stool_02` (`assets/models/furniture/bar_stool_02.glb`): Black metal frame, tan leather seat and a low back pad.
 - `bar_stool_03` (`assets/models/furniture/bar_stool_03.glb`): Woven rattan drum body with a sage seat cushion.
+- `bar_stool_04` (`assets/models/furniture/bar_stool_04.glb`): Oak stool with a cane back panel, linen seat pad and a brass foot ring.
 
 ## bed_bench
 
@@ -153,11 +159,15 @@ Contents:
 | `bed_double_02` | Oak slatted bed | 2.03 × 2.29 × 1.05 | 3100 | box | generated | ok | ok |
 | `bed_double_03` | Arched cane bed | 1.97 × 2.23 × 1.07 | 2244 | box | generated | ok | ok |
 | `bed_double_04` | Cream iron bed | 2.03 × 2.28 × 1.21 | 3296 | box | generated | ok | ok |
+| `bed_double_05` | Navy wingback bed | 2.02 × 2.27 × 1.20 | 3640 | box | generated | ok | ok |
+| `bed_double_06` | Oak four-poster bed | 2.06 × 2.31 × 2.05 | 3712 | box | generated | ok | ok |
 
 - `bed_double_01` (`assets/models/furniture/bed_double_01.glb`): Upholstered frame with a tall channel-tufted linen headboard, cream duvet, sage and pink cushions.
 - `bed_double_02` (`assets/models/furniture/bed_double_02.glb`): Solid oak posts, slatted headboard and a low footboard; sage duvet.
 - `bed_double_03` (`assets/models/furniture/bed_double_03.glb`): Rattan frame with an arched woven cane headboard; linen bedding with terracotta accents.
 - `bed_double_04` (`assets/models/furniture/bed_double_04.glb`): Painted tube head and foot rails with spindles and brass finials; blush duvet.
+- `bed_double_05` (`assets/models/furniture/bed_double_05.glb`): Tall rounded navy velvet headboard with side wings and brass studs, on bun feet.
+- `bed_double_06` (`assets/models/furniture/bed_double_06.glb`): Turned oak posts and canopy frame with cream drapes tied at each post; blush bedding.
 
 ## bed_single
 
@@ -172,10 +182,14 @@ Contents:
 | `bed_single_01` | Little house bed | 1.13 × 2.04 × 1.38 | 1780 | box | generated | ok | ok |
 | `bed_single_02` | Scalloped sage bed | 1.26 × 2.10 × 0.94 | 2376 | box | generated | ok | ok |
 | `bed_single_03` | Captain's bed | 1.21 × 2.11 × 0.95 | 2032 | box | generated | ok | ok |
+| `bed_single_04` | Montessori floor bed | 1.15 × 2.15 × 0.65 | 3408 | box | generated | ok | ok |
+| `bed_single_05` | Spindle daybed | 1.08 × 2.11 × 0.92 | 3200 | box | generated | ok | ok |
 
 - `bed_single_01` (`assets/models/furniture/bed_single_01.glb`): Low oak bed inside a house-shaped frame with pennants and a plush toy.
 - `bed_single_02` (`assets/models/furniture/bed_single_02.glb`): Upholstered sage frame with a scalloped headboard on oak legs. Anchors: {'mattress_top': 0.5}.
 - `bed_single_03` (`assets/models/furniture/bed_single_03.glb`): Painted base with two denim drawers, panel headboard and navy bedding. Anchors: {'mattress_top': 0.58}.
+- `bed_single_04` (`assets/models/furniture/bed_single_04.glb`): Low oak platform with short guard rails, ball-topped posts and a plush bear. Anchors: {'mattress_top': 0.28}.
+- `bed_single_05` (`assets/models/furniture/bed_single_05.glb`): White spindle daybed with ochre bolsters and cushions along the wall side. Anchors: {'mattress_top': 0.47}.
 
 ## bookshelf
 
@@ -221,10 +235,14 @@ Contents:
 | `coffee_table_01` | Oak shelf coffee table | 1.20 × 0.70 × 0.40 | 832 | box | generated | ok | ok |
 | `coffee_table_02` | Oval walnut coffee table | 1.20 × 0.70 × 0.40 | 620 | box | generated | ok | ok |
 | `coffee_table_03` | Basket trunk table | 1.22 × 0.77 × 0.40 | 688 | box | generated | ok | ok |
+| `coffee_table_04` | Travertine pedestal table | 1.20 × 0.70 × 0.40 | 688 | box | generated | ok | ok |
+| `coffee_table_05` | Nesting table pair | 1.13 × 0.70 × 0.40 | 1000 | box | generated | ok | ok |
 
 - `coffee_table_01` (`assets/models/furniture/coffee_table_01.glb`): Soft-cornered oak top, square legs, lower shelf with books and a no props on top (room decor adds those).
 - `coffee_table_02` (`assets/models/furniture/coffee_table_02.glb`): Oval walnut top on four splayed round legs.
 - `coffee_table_03` (`assets/models/furniture/coffee_table_03.glb`): Chunky light-wood trunk with two woven basket drawers.
+- `coffee_table_04` (`assets/models/furniture/coffee_table_04.glb`): Rounded travertine top on a solid racetrack pedestal with two fine grooves.
+- `coffee_table_05` (`assets/models/furniture/coffee_table_05.glb`): Round oak tripod table with a lower black table tucked under one side.
 
 ## console_table
 
@@ -293,11 +311,15 @@ Contents:
 | `dining_chair_02` | Linen parsons chair | 0.46 × 0.48 × 0.94 | 576 | box | generated | ok | ok |
 | `dining_chair_03` | Bentwood cafe chair | 0.43 × 0.43 × 0.89 | 1200 | box | generated | ok | ok |
 | `dining_chair_04` | Walnut shell-back chair | 0.45 × 0.45 × 0.87 | 580 | box | generated | ok | ok |
+| `dining_chair_05` | Sage ladder-back chair | 0.41 × 0.47 × 0.93 | 1540 | box | generated | ok | ok |
+| `dining_chair_06` | Rose wrap-back chair | 0.49 × 0.47 × 0.87 | 632 | box | generated | ok | ok |
 
 - `dining_chair_01` (`assets/models/furniture/dining_chair_01.glb`): Soft-square seat, splayed legs, curved top rail over five spindles.
 - `dining_chair_02` (`assets/models/furniture/dining_chair_02.glb`): Fully upholstered linen seat and back on dark tapered legs.
 - `dining_chair_03` (`assets/models/furniture/dining_chair_03.glb`): Round cane-topped seat, looped bentwood back and a leg ring.
 - `dining_chair_04` (`assets/models/furniture/dining_chair_04.glb`): Curved walnut backrest on two posts, rose seat pad, splayed legs.
+- `dining_chair_05` (`assets/models/furniture/dining_chair_05.glb`): Painted sage frame with three curved back slats, ball finials and a woven rush seat.
+- `dining_chair_06` (`assets/models/furniture/dining_chair_06.glb`): Upholstered rose seat and curved wrap-around back on walnut legs.
 
 ## dining_table
 
@@ -312,10 +334,14 @@ Contents:
 | `dining_table_01` | Farmhouse oak table | 2.40 × 1.00 × 0.75 | 1244 | box | generated | ok | ok |
 | `dining_table_02` | Walnut trestle table | 2.40 × 0.98 × 0.75 | 640 | box | generated | ok | ok |
 | `dining_table_03` | Cream racetrack table | 2.40 × 1.00 × 0.75 | 848 | box | generated | ok | ok |
+| `dining_table_04` | Ash sawhorse table | 2.40 × 0.99 × 0.76 | 960 | box | generated | ok | ok |
+| `dining_table_05` | Steel and oak table | 2.40 × 1.00 × 0.75 | 1296 | box | generated | ok | ok |
 
 - `dining_table_01` (`assets/models/furniture/dining_table_01.glb`): Thick oak top, apron and four turned legs.
 - `dining_table_02` (`assets/models/furniture/dining_table_02.glb`): Soft-cornered walnut top on two tapered trestles joined by a stretcher.
 - `dining_table_03` (`assets/models/furniture/dining_table_03.glb`): Rounded racetrack top with an oak edge on two turned pedestal columns.
+- `dining_table_04` (`assets/models/furniture/dining_table_04.glb`): Pale plank top on two X-crossed sawhorse frames with stretchers.
+- `dining_table_05` (`assets/models/furniture/dining_table_05.glb`): Chunky oak top with breadboard ends on black steel frame legs.
 
 ## dresser
 
@@ -346,10 +372,12 @@ Contents:
 | `nightstand_01` | Oak drawer nightstand | 0.52 × 0.45 × 0.52 | 504 | box | generated | ok | ok |
 | `nightstand_02` | Painted three-drawer stand | 0.50 × 0.47 × 0.55 | 1596 | box | generated | ok | ok |
 | `nightstand_03` | Round walnut side table | 0.48 × 0.48 × 0.55 | 748 | box | generated | ok | ok |
+| `nightstand_04` | Rounded cream nightstand | 0.51 × 0.46 × 0.55 | 444 | box | generated | ok | ok |
 
 - `nightstand_01` (`assets/models/furniture/nightstand_01.glb`): Drawer with a cut-out pull over an open shelf on tapered legs.
 - `nightstand_02` (`assets/models/furniture/nightstand_02.glb`): Cream chest with ceramic knobs on bun feet.
 - `nightstand_03` (`assets/models/furniture/nightstand_03.glb`): Round top and lower shelf on three splayed legs.
+- `nightstand_04` (`assets/models/furniture/nightstand_04.glb`): Soft-cornered cream box with one drawer and an open niche on slim brass legs, oak top.
 
 ## shoe_bench
 
@@ -415,11 +443,15 @@ Contents:
 | `sofa_02` | Sage rolled-arm sofa | 2.44 × 0.96 × 0.88 | 2312 | box | generated | ok | ok |
 | `sofa_03` | Rose mid-century sofa | 2.40 × 0.93 × 0.88 | 2028 | box | generated | ok | ok |
 | `sofa_04` | Cream cloud sofa | 2.40 × 0.97 × 0.88 | 3684 | box | generated | ok | ok |
+| `sofa_05` | Terracotta corduroy sofa | 2.40 × 0.99 × 0.88 | 5272 | box | generated | ok | ok |
+| `sofa_06` | Tan chesterfield sofa | 2.44 × 0.96 × 0.78 | 4172 | box | generated | ok | ok |
 
 - `sofa_01` (`assets/models/furniture/sofa_01.glb`): Three seat and three back cushions, square track arms, tapered wooden legs, pink and ochre pillows.
 - `sofa_02` (`assets/models/furniture/sofa_02.glb`): Tight rounded back, rolled arms, two long seat cushions on dark bun feet; cream and rose pillows.
 - `sofa_03` (`assets/models/furniture/sofa_03.glb`): Open walnut armrests on posts, slim cushions, splayed legs; a lighter, airier silhouette.
 - `sofa_04` (`assets/models/furniture/sofa_04.glb`): Low plinth base, deep sloped arms, channel-tufted back and one long bench cushion; three accent pillows.
+- `sofa_05` (`assets/models/furniture/sofa_05.glb`): Low track arms with corduroy wales, channel back, three seat cushions on a walnut plinth.
+- `sofa_06` (`assets/models/furniture/sofa_06.glb`): Rolled arms level with the back, button-tufted tan leather, turned dark feet.
 
 ## tv_unit
 

@@ -1470,6 +1470,83 @@
    }
   },
   {
+   "id": "armchair_05",
+   "name": "Boucle swivel shell chair",
+   "family": "armchair",
+   "category": "furniture",
+   "room": "living, study, master, girl, upper hall",
+   "replaces": "armchair_w, armchair_e, reading_armchair, armchair_master, armchair_girl, armchair_uphall",
+   "priority": 1,
+   "description": "Soft pink boucle shell and seat on a round brass swivel base.",
+   "blend": "assets/blender/furniture/armchair.blend",
+   "glb": "assets/models/furniture/armchair_05.glb",
+   "res_path": "res://assets/models/furniture/armchair_05.glb",
+   "size_m": [
+    0.86,
+    0.83,
+    0.822
+   ],
+   "target_m": [
+    0.9,
+    0.9,
+    0.85
+   ],
+   "triangles": 1276,
+   "materials": [
+    "brass",
+    "boucle"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_06",
+   "name": "Leather sling chair",
+   "family": "armchair",
+   "category": "furniture",
+   "room": "living, study, master, girl, upper hall",
+   "replaces": "armchair_w, armchair_e, reading_armchair, armchair_master, armchair_girl, armchair_uphall",
+   "priority": 1,
+   "description": "Open oak frame with a tan leather sling seat and a cream lumbar pillow.",
+   "blend": "assets/blender/furniture/armchair.blend",
+   "glb": "assets/models/furniture/armchair_06.glb",
+   "res_path": "res://assets/models/furniture/armchair_06.glb",
+   "size_m": [
+    0.77,
+    0.81,
+    0.86
+   ],
+   "target_m": [
+    0.9,
+    0.9,
+    0.85
+   ],
+   "triangles": 1404,
+   "materials": [
+    "oak",
+    "leather_tan",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bar_stool_01",
    "name": "Oak stool with brass ring",
    "family": "bar_stool",
@@ -1576,6 +1653,48 @@
     "rattan",
     "wicker",
     "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.65
+   },
+   "preview": "docs/asset_previews/bar_stool.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bar_stool_04",
+   "name": "Cane-back counter stool",
+   "family": "bar_stool",
+   "category": "furniture",
+   "room": "kitchen island",
+   "replaces": "stool1-3",
+   "priority": 2,
+   "description": "Oak stool with a cane back panel, linen seat pad and a brass foot ring.",
+   "blend": "assets/blender/furniture/bar_stool.blend",
+   "glb": "assets/models/furniture/bar_stool_04.glb",
+   "res_path": "res://assets/models/furniture/bar_stool_04.glb",
+   "size_m": [
+    0.412,
+    0.424,
+    0.951
+   ],
+   "target_m": [
+    0.4,
+    0.4,
+    0.75
+   ],
+   "triangles": 932,
+   "materials": [
+    "oak",
+    "linen",
+    "rattan",
+    "brass"
    ],
    "collision": "box",
    "issues": [],
@@ -1894,6 +2013,97 @@
    }
   },
   {
+   "id": "bed_double_05",
+   "name": "Navy wingback bed",
+   "family": "bed_double",
+   "category": "furniture",
+   "room": "master bedroom",
+   "replaces": "bed_master",
+   "priority": 1,
+   "description": "Tall rounded navy velvet headboard with side wings and brass studs, on bun feet.",
+   "blend": "assets/blender/furniture/bed_double.blend",
+   "glb": "assets/models/furniture/bed_double_05.glb",
+   "res_path": "res://assets/models/furniture/bed_double_05.glb",
+   "size_m": [
+    2.02,
+    2.27,
+    1.2
+   ],
+   "target_m": [
+    2.0,
+    2.25,
+    null
+   ],
+   "triangles": 3640,
+   "materials": [
+    "wood_dark",
+    "navy",
+    "brass",
+    "white_paint",
+    "cream",
+    "ochre",
+    "rose",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Layout height of bed_master (0.5) is a fitted height; keep these at their own height (uniform scale) when swapping.",
+   "anchors": {
+    "mattress_top": 0.55
+   },
+   "preview": "docs/asset_previews/bed_double.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_06",
+   "name": "Oak four-poster bed",
+   "family": "bed_double",
+   "category": "furniture",
+   "room": "master bedroom",
+   "replaces": "bed_master",
+   "priority": 1,
+   "description": "Turned oak posts and canopy frame with cream drapes tied at each post; blush bedding.",
+   "blend": "assets/blender/furniture/bed_double.blend",
+   "glb": "assets/models/furniture/bed_double_06.glb",
+   "res_path": "res://assets/models/furniture/bed_double_06.glb",
+   "size_m": [
+    2.06,
+    2.306,
+    2.05
+   ],
+   "target_m": [
+    2.0,
+    2.25,
+    null
+   ],
+   "triangles": 3712,
+   "materials": [
+    "oak",
+    "cream",
+    "pink_fabric",
+    "white_paint",
+    "pink_light",
+    "sage",
+    "linen"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Canopy reaches 2.05 m; check the master bedroom ceiling clearance before using it.",
+   "anchors": {
+    "mattress_top": 0.55
+   },
+   "preview": "docs/asset_previews/bed_double.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bed_single_01",
    "name": "Little house bed",
    "family": "bed_single",
@@ -2021,6 +2231,94 @@
    "notes": "",
    "anchors": {
     "mattress_top": 0.58
+   },
+   "preview": "docs/asset_previews/bed_single.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_single_04",
+   "name": "Montessori floor bed",
+   "family": "bed_single",
+   "category": "furniture",
+   "room": "girl's and boy's rooms",
+   "replaces": "bed_girl, bed_boy",
+   "priority": 1,
+   "description": "Low oak platform with short guard rails, ball-topped posts and a plush bear.",
+   "blend": "assets/blender/furniture/bed_single.blend",
+   "glb": "assets/models/furniture/bed_single_04.glb",
+   "res_path": "res://assets/models/furniture/bed_single_04.glb",
+   "size_m": [
+    1.15,
+    2.15,
+    0.654
+   ],
+   "target_m": [
+    null,
+    2.05,
+    null
+   ],
+   "triangles": 3408,
+   "materials": [
+    "oak",
+    "white_paint",
+    "sage",
+    "flower_yellow",
+    "pink_light",
+    "plush"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "mattress_top": 0.28
+   },
+   "preview": "docs/asset_previews/bed_single.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_single_05",
+   "name": "Spindle daybed",
+   "family": "bed_single",
+   "category": "furniture",
+   "room": "girl's and boy's rooms",
+   "replaces": "bed_girl, bed_boy",
+   "priority": 1,
+   "description": "White spindle daybed with ochre bolsters and cushions along the wall side.",
+   "blend": "assets/blender/furniture/bed_single.blend",
+   "glb": "assets/models/furniture/bed_single_05.glb",
+   "res_path": "res://assets/models/furniture/bed_single_05.glb",
+   "size_m": [
+    1.085,
+    2.11,
+    0.92
+   ],
+   "target_m": [
+    null,
+    2.05,
+    null
+   ],
+   "triangles": 3200,
+   "materials": [
+    "white_paint",
+    "denim",
+    "cream",
+    "ochre",
+    "pink_fabric",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Long side faces the room: the back rail is along +X in Blender.",
+   "anchors": {
+    "mattress_top": 0.47
    },
    "preview": "docs/asset_previews/bed_single.jpg",
    "validation": {
@@ -2342,6 +2640,82 @@
     "wood_dark",
     "wicker",
     "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_04",
+   "name": "Travertine pedestal table",
+   "family": "coffee_table",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "coffee_table",
+   "priority": 1,
+   "description": "Rounded travertine top on a solid racetrack pedestal with two fine grooves.",
+   "blend": "assets/blender/furniture/coffee_table.blend",
+   "glb": "assets/models/furniture/coffee_table_04.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_04.glb",
+   "size_m": [
+    1.2,
+    0.7,
+    0.4
+   ],
+   "target_m": [
+    1.2,
+    0.7,
+    0.4
+   ],
+   "triangles": 688,
+   "materials": [
+    "travertine",
+    "stone"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_05",
+   "name": "Nesting table pair",
+   "family": "coffee_table",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "coffee_table",
+   "priority": 1,
+   "description": "Round oak tripod table with a lower black table tucked under one side.",
+   "blend": "assets/blender/furniture/coffee_table.blend",
+   "glb": "assets/models/furniture/coffee_table_05.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_05.glb",
+   "size_m": [
+    1.13,
+    0.7,
+    0.401
+   ],
+   "target_m": [
+    1.2,
+    0.7,
+    0.4
+   ],
+   "triangles": 1000,
+   "materials": [
+    "oak",
+    "metal_black"
    ],
    "collision": "box",
    "issues": [],
@@ -2874,6 +3248,86 @@
    }
   },
   {
+   "id": "dining_chair_05",
+   "name": "Sage ladder-back chair",
+   "family": "dining_chair",
+   "category": "furniture",
+   "room": "kitchen, balcony, kids' rooms",
+   "replaces": "chair_d1-4, balcony_chair1-2, chair_girl, chair_boy",
+   "priority": 1,
+   "description": "Painted sage frame with three curved back slats, ball finials and a woven rush seat.",
+   "blend": "assets/blender/furniture/dining_chair.blend",
+   "glb": "assets/models/furniture/dining_chair_05.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_05.glb",
+   "size_m": [
+    0.414,
+    0.475,
+    0.927
+   ],
+   "target_m": [
+    0.46,
+    0.46,
+    0.88
+   ],
+   "triangles": 1540,
+   "materials": [
+    "sage",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.46
+   },
+   "preview": "docs/asset_previews/dining_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_06",
+   "name": "Rose wrap-back chair",
+   "family": "dining_chair",
+   "category": "furniture",
+   "room": "kitchen, balcony, kids' rooms",
+   "replaces": "chair_d1-4, balcony_chair1-2, chair_girl, chair_boy",
+   "priority": 1,
+   "description": "Upholstered rose seat and curved wrap-around back on walnut legs.",
+   "blend": "assets/blender/furniture/dining_chair.blend",
+   "glb": "assets/models/furniture/dining_chair_06.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_06.glb",
+   "size_m": [
+    0.492,
+    0.47,
+    0.869
+   ],
+   "target_m": [
+    0.46,
+    0.46,
+    0.88
+   ],
+   "triangles": 632,
+   "materials": [
+    "wood_walnut",
+    "rose"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.46
+   },
+   "preview": "docs/asset_previews/dining_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_table_01",
    "name": "Farmhouse oak table",
    "family": "dining_table",
@@ -2978,6 +3432,86 @@
    "materials": [
     "white_paint",
     "oak"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.75
+   },
+   "preview": "docs/asset_previews/dining_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_04",
+   "name": "Ash sawhorse table",
+   "family": "dining_table",
+   "category": "furniture",
+   "room": "kitchen / dining",
+   "replaces": "dining_table",
+   "priority": 1,
+   "description": "Pale plank top on two X-crossed sawhorse frames with stretchers.",
+   "blend": "assets/blender/furniture/dining_table.blend",
+   "glb": "assets/models/furniture/dining_table_04.glb",
+   "res_path": "res://assets/models/furniture/dining_table_04.glb",
+   "size_m": [
+    2.4,
+    0.994,
+    0.763
+   ],
+   "target_m": [
+    2.4,
+    1.0,
+    0.75
+   ],
+   "triangles": 960,
+   "materials": [
+    "wood_light"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.75
+   },
+   "preview": "docs/asset_previews/dining_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_05",
+   "name": "Steel and oak table",
+   "family": "dining_table",
+   "category": "furniture",
+   "room": "kitchen / dining",
+   "replaces": "dining_table",
+   "priority": 1,
+   "description": "Chunky oak top with breadboard ends on black steel frame legs.",
+   "blend": "assets/blender/furniture/dining_table.blend",
+   "glb": "assets/models/furniture/dining_table_05.glb",
+   "res_path": "res://assets/models/furniture/dining_table_05.glb",
+   "size_m": [
+    2.4,
+    1.0,
+    0.75
+   ],
+   "target_m": [
+    2.4,
+    1.0,
+    0.75
+   ],
+   "triangles": 1296,
+   "materials": [
+    "oak",
+    "wood_mid",
+    "metal_black"
    ],
    "collision": "box",
    "issues": [],
@@ -3213,6 +3747,46 @@
    "triangles": 748,
    "materials": [
     "wood_walnut"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_04",
+   "name": "Rounded cream nightstand",
+   "family": "nightstand",
+   "category": "furniture",
+   "room": "bedrooms, study, upper hall",
+   "replaces": "nightstand_l/r, nightstand_girl, nightstand_boy_a/b, side_table_study, side_table_uphall",
+   "priority": 2,
+   "description": "Soft-cornered cream box with one drawer and an open niche on slim brass legs, oak top.",
+   "blend": "assets/blender/furniture/nightstand.blend",
+   "glb": "assets/models/furniture/nightstand_04.glb",
+   "res_path": "res://assets/models/furniture/nightstand_04.glb",
+   "size_m": [
+    0.51,
+    0.456,
+    0.545
+   ],
+   "target_m": [
+    0.5,
+    0.45,
+    0.53
+   ],
+   "triangles": 444,
+   "materials": [
+    "brass",
+    "appliance_cream",
+    "wood_dark",
+    "oak"
    ],
    "collision": "box",
    "issues": [],
@@ -3701,6 +4275,89 @@
     "terracotta",
     "sage",
     "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.44
+   },
+   "preview": "docs/asset_previews/sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_05",
+   "name": "Terracotta corduroy sofa",
+   "family": "sofa",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "sofa",
+   "priority": 1,
+   "description": "Low track arms with corduroy wales, channel back, three seat cushions on a walnut plinth.",
+   "blend": "assets/blender/furniture/sofa.blend",
+   "glb": "assets/models/furniture/sofa_05.glb",
+   "res_path": "res://assets/models/furniture/sofa_05.glb",
+   "size_m": [
+    2.4,
+    0.99,
+    0.876
+   ],
+   "target_m": [
+    2.4,
+    0.95,
+    0.85
+   ],
+   "triangles": 5272,
+   "materials": [
+    "wood_walnut",
+    "terracotta",
+    "cream",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.44
+   },
+   "preview": "docs/asset_previews/sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_06",
+   "name": "Tan chesterfield sofa",
+   "family": "sofa",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "sofa",
+   "priority": 1,
+   "description": "Rolled arms level with the back, button-tufted tan leather, turned dark feet.",
+   "blend": "assets/blender/furniture/sofa.blend",
+   "glb": "assets/models/furniture/sofa_06.glb",
+   "res_path": "res://assets/models/furniture/sofa_06.glb",
+   "size_m": [
+    2.444,
+    0.96,
+    0.782
+   ],
+   "target_m": [
+    2.4,
+    0.95,
+    0.85
+   ],
+   "triangles": 4172,
+   "materials": [
+    "wood_dark",
+    "leather_tan",
+    "leather_dark"
    ],
    "collision": "box",
    "issues": [],
@@ -5691,7 +6348,7 @@
    }
   }
  ],
- "generated": "2026-12-05 01:42",
+ "generated": "2026-12-05 01:46",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

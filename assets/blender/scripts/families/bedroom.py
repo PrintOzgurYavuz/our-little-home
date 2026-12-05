@@ -82,6 +82,46 @@ def bed_double_04(a):
               throw="sage")
 
 
+def bed_double_05(a):
+    # Navy velvet wingback bed: tall rounded headboard with side wings, brass studs.
+    w, l = 1.9, 2.15
+    bed_frame(a, w, l, MT, frame_mat="navy", rail_h=0.26, leg_h=0.08, legs="bun", leg_mat="wood_dark")
+    a.add(prism(rounded_rect(w + 0.1, 1.2, 0.22, 6), 0.12, at=(0, l / 2 + 0.06, 0.6), axis="Y"), "navy")
+    for sx in (-1, 1):
+        a.box("navy", (0.12, 0.3, 0.9), (sx * (w / 2 + 0.0), l / 2 - 0.1, 0.45), bevel=0.05, segments=3)
+    for j in range(3):
+        for k in range(6):
+            x = -0.8 + k * 0.32 + (0.16 if j % 2 else 0.0)
+            if abs(x) > 0.82:
+                continue
+            a.add(sphere(0.014, (x, l / 2 - 0.002, 0.78 + j * 0.15), scale=(1, 0.6, 1), segments=8, rings=4), "brass")
+    bed_linen(a, w, l, MT, duvet="cream", pillows=("white_paint", "white_paint"), extra_pillows=("ochre", "rose"),
+              throw="sage")
+
+
+def bed_double_06(a):
+    # Four-poster: turned oak posts joined by a canopy frame, sheer drapes tied at the posts.
+    w, l = 1.9, 2.15
+    bed_frame(a, w, l, MT, frame_mat="oak", rail_h=0.22, leg_h=0.0, legs="none")
+    top = 2.05
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            a.add(turned_leg(top, 0.04, (sx * (w / 2 + 0.04), sy * (l / 2 + 0.04), 0.0)), "oak")
+    for sx in (-1, 1):
+        a.box("oak", (0.05, l + 0.14, 0.06), (sx * (w / 2 + 0.04), 0, top - 0.03), bevel=0.01)
+    for sy in (-1, 1):
+        a.box("oak", (w + 0.14, 0.05, 0.06), (0, sy * (l / 2 + 0.04), top - 0.03), bevel=0.01)
+    a.box("oak", (w + 0.04, 0.04, 0.6), (0, l / 2 + 0.04, 0.75), bevel=0.012)
+    a.box("oak", (w + 0.04, 0.04, 0.22), (0, -l / 2 - 0.04, 0.45), bevel=0.01)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x, y = sx * (w / 2 + 0.04) - sx * 0.05, sy * (l / 2 + 0.04) - sy * 0.05
+            a.add(lathe([(0.08, 0.0), (0.05, 0.55), (0.03, 0.85), (0.06, 1.2), (0.07, 1.5), (0.03, 1.52)], at=(x, y, top - 1.56),
+                        segments=12), "cream")
+            a.add(torus(0.035, 0.008, at=(x, y, top - 0.72), segments=10, minor_segments=4), "pink_fabric")
+    bed_linen(a, w, l, MT, duvet="pink_light", pillows=("white_paint", "white_paint"), extra_pillows=("sage",), throw="linen")
+
+
 # --- Single / kids' beds (1.40 x 2.00) ------------------------------------------------------
 
 
@@ -131,6 +171,46 @@ def bed_single_03(a):
     bed_linen(a, w, l, 0.58, duvet="navy", pillows=("white_paint",), extra_pillows=("ochre",), throw="outdoor_stripe", head_clear=0.05)
 
 
+def bed_single_04(a):
+    # Montessori floor bed: low oak platform with short rails and round posts.
+    w, l = 1.0, 2.0
+    a.box("oak", (w + 0.08, l + 0.08, 0.1), (0, 0, 0.05), bevel=0.012)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            a.add(cylinder(0.035, 0.42, (sx * (w / 2 + 0.035), sy * (l / 2 + 0.035), 0.21), segments=14, bevel=0.01), "oak")
+            a.add(sphere(0.04, (sx * (w / 2 + 0.035), sy * (l / 2 + 0.035), 0.44), segments=12, rings=8), "oak")
+    a.box("oak", (w + 0.04, 0.03, 0.12), (0, l / 2 + 0.035, 0.34), bevel=0.01)
+    a.box("oak", (0.03, l * 0.55, 0.1), (w / 2 + 0.035, l * 0.2, 0.33), bevel=0.01)
+    a.box("oak", (0.03, l * 0.55, 0.1), (-(w / 2 + 0.035), -l * 0.2, 0.33), bevel=0.01)
+    bed_linen(a, w, l, 0.28, duvet="sage", pillows=("white_paint",), extra_pillows=("flower_yellow",), throw="pink_light", head_clear=0.05)
+    a.add(sphere(0.09, (-0.2, l / 2 - 0.35, 0.36), scale=(1, 0.8, 1), segments=12, rings=8), "plush")
+    a.add(sphere(0.06, (-0.2, l / 2 - 0.35, 0.48), segments=12, rings=8), "plush")
+    for sx in (-1, 1):
+        a.add(sphere(0.025, (-0.2 + sx * 0.04, l / 2 - 0.35, 0.535), segments=8, rings=5), "plush")
+
+
+def bed_single_05(a):
+    # Daybed: long side against the wall, back and arm rails, bolsters at both ends.
+    w, l = 1.0, 2.0
+    bed_frame(a, w, l, 0.46, frame_mat="white_paint", rail_h=0.2, leg_h=0.12, legs="turned", leg_mat="white_paint")
+    for sy in (-1, 1):
+        a.box("white_paint", (w + 0.06, 0.05, 0.4), (0, sy * (l / 2 + 0.03), 0.62), bevel=0.012)
+        for k in range(6):
+            x = -w / 2 + 0.1 + k * (w - 0.2) / 5
+            a.add(cylinder(0.012, 0.3, (x, sy * (l / 2 + 0.03), 0.62), segments=8), "white_paint")
+    a.box("white_paint", (0.05, l + 0.06, 0.08), (w / 2 + 0.03, 0, 0.88), bevel=0.012)
+    for k in range(13):
+        y = -l / 2 + 0.1 + k * (l - 0.2) / 12
+        a.add(cylinder(0.012, 0.4, (w / 2 + 0.03, y, 0.64), segments=8), "white_paint")
+    a.add(cushion((w - 0.04, l - 0.04, 0.16), at=(0, 0, 0.38), round_=0.05, crown=0.05), "denim")
+    a.add(cushion((w - 0.08, l - 0.12, 0.05), at=(0, 0, 0.47), round_=0.03, crown=0.3), "cream")
+    for sy in (-1, 1):
+        a.add(cylinder(0.1, w - 0.15, (0, sy * (l / 2 - 0.14), 0.58), segments=18, axis="X", bevel=0.03), "ochre")
+    for y in (-0.45, 0.0, 0.45):
+        a.add(cushion((0.12, 0.42, 0.38), at=(w / 2 - 0.12, y, 0.66), round_=0.05, crown=0.35, rot=(0, 0.3, 0)),
+              ("pink_fabric", "sage", "white_paint")[int((y + 0.45) / 0.45)])
+
+
 # --- Nightstands (0.50 x 0.45 x 0.52) -----------------------------------------------------
 
 
@@ -153,6 +233,19 @@ def nightstand_03(a):
         ang = math.radians(90 + 120 * k)
         x, y = math.cos(ang) * 0.17, math.sin(ang) * 0.17
         a.add(tube([(x * 1.15, y * 1.15, 0.0), (x, y, 0.52)], 0.016, 8), "wood_walnut")
+
+
+def nightstand_04(a):
+    # Rounded one-drawer nightstand on slim brass legs, open niche below.
+    w, d = 0.5, 0.42
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            a.add(cylinder(0.011, 0.26, (sx * (w / 2 - 0.05), sy * (d / 2 - 0.05), 0.13), segments=10), "brass")
+    a.add(prism(rounded_rect(w, d, 0.08, 6), 0.27, at=(0, 0, 0.255 + 0.135), axis="Z"), "appliance_cream")
+    a.add(prism(rounded_rect(w - 0.04, 0.02, 0.009, 2), 0.1, at=(0, -d / 2 - 0.005, 0.46), axis="Z"), "appliance_cream")
+    a.box("wood_dark", (w - 0.06, 0.02, 0.1), (0, -d / 2 + 0.006, 0.33))
+    a.add(cylinder(0.009, 0.1, (0, -d / 2 - 0.022, 0.51), segments=8, axis="X"), "brass")
+    a.add(prism(rounded_rect(w + 0.01, d + 0.01, 0.085, 6), 0.02, at=(0, 0, 0.535), axis="Z"), "oak")
 
 
 # --- Wardrobes (1.00 x 0.60 x 2.10) ---------------------------------------------------------
@@ -386,6 +479,11 @@ FAMILIES = [
           "desc": "Rattan frame with an arched woven cane headboard; linen bedding with terracotta accents."},
          {"id": "bed_double_04", "name": "Cream iron bed", "build": bed_double_04,
           "desc": "Painted tube head and foot rails with spindles and brass finials; blush duvet."},
+         {"id": "bed_double_05", "name": "Navy wingback bed", "build": bed_double_05,
+          "desc": "Tall rounded navy velvet headboard with side wings and brass studs, on bun feet."},
+         {"id": "bed_double_06", "name": "Oak four-poster bed", "build": bed_double_06,
+          "desc": "Turned oak posts and canopy frame with cream drapes tied at each post; blush bedding.",
+          "notes": "Canopy reaches 2.05 m; check the master bedroom ceiling clearance before using it."},
      ]},
     {"family": "bed_single", "group": "bedroom", "category": "furniture", "room": "girl's and boy's rooms",
      "replaces": "bed_girl, bed_boy", "priority": 1, "target": (None, 2.05, None), "tolerance": 0.08, "tri_budget": 9000,
@@ -397,6 +495,11 @@ FAMILIES = [
           "desc": "Upholstered sage frame with a scalloped headboard on oak legs.", "anchors": {"mattress_top": 0.5}},
          {"id": "bed_single_03", "name": "Captain's bed", "build": bed_single_03,
           "desc": "Painted base with two denim drawers, panel headboard and navy bedding.", "anchors": {"mattress_top": 0.58}},
+         {"id": "bed_single_04", "name": "Montessori floor bed", "build": bed_single_04,
+          "desc": "Low oak platform with short guard rails, ball-topped posts and a plush bear.", "anchors": {"mattress_top": 0.28}},
+         {"id": "bed_single_05", "name": "Spindle daybed", "build": bed_single_05,
+          "desc": "White spindle daybed with ochre bolsters and cushions along the wall side.", "anchors": {"mattress_top": 0.47},
+          "notes": "Long side faces the room: the back rail is along +X in Blender."},
      ]},
     {"family": "nightstand", "group": "bedroom", "category": "furniture", "room": "bedrooms, study, upper hall",
      "replaces": "nightstand_l/r, nightstand_girl, nightstand_boy_a/b, side_table_study, side_table_uphall", "priority": 2,
@@ -408,6 +511,8 @@ FAMILIES = [
           "desc": "Cream chest with ceramic knobs on bun feet."},
          {"id": "nightstand_03", "name": "Round walnut side table", "build": nightstand_03,
           "desc": "Round top and lower shelf on three splayed legs."},
+         {"id": "nightstand_04", "name": "Rounded cream nightstand", "build": nightstand_04,
+          "desc": "Soft-cornered cream box with one drawer and an open niche on slim brass legs, oak top."},
      ]},
     {"family": "wardrobe", "group": "bedroom", "category": "furniture", "room": "bedrooms",
      "replaces": "wardrobe_master (as two units), wardrobe_girl, wardrobe_boy", "priority": 2,

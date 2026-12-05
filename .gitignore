@@ -39,3 +39,5 @@ build/
 
 # Blender backlog worker lock (local only)
 assets/blender/.backlog_lock
+__pycache__/
+*.pyc

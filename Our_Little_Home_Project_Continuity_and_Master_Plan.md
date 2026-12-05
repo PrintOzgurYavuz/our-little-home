@@ -2087,3 +2087,10 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 - New `docs/BLENDER_BACKLOG.md`: a prioritised queue of every model still worth making, worked top to bottom.
 - New families in `families/home_extras.py`: sideboard ×3, side_table ×3, bed_bench ×3, shoe_bench ×2, wall_shelf ×3, wall_clock ×3.
 - Library now 140 models; verify_exports, Godot import and `asset_library_test` pass. Nothing is placed in the villa.
+
+### 5 December 2026 --- Blender backlog batches 9-11 (16 models, not placed)
+
+- Living: sofa_05-06, armchair_05-06, coffee_table_04-05. Bedrooms: bed_double_05-06, bed_single_04-05, nightstand_04. Dining: dining_table_04-05, dining_chair_05-06, bar_stool_04.
+- Ideas that would have repeated an existing design were swapped for new ones; `docs/BLENDER_BACKLOG.md` notes each change.
+- Python `__pycache__` folders were committed by mistake earlier; they are now untracked and ignored.
+- Library now 156 models; verify, Godot import and `asset_library_test` pass.

@@ -72,28 +72,28 @@ Priority, from the top:
 
 ## Batch 9 — living room P1 variants
 
-- [ ] `sofa_05` Terracotta corduroy sofa: three channel cushions, low arms, wooden plinth.
-- [ ] `sofa_06` Leather chesterfield-style sofa: tufted rolled arms and back, turned feet.
-- [ ] `armchair_05` Pink bouclé shell chair on a swivel disc base.
-- [ ] `armchair_06` Leather sling chair: wooden frame and leather seat.
-- [ ] `coffee_table_04` Round travertine (stone) table: a drum pedestal.
-- [ ] `coffee_table_05` Nesting pair: an oak round table and a smaller black one.
+- [x] `sofa_05` Terracotta corduroy sofa: three channel cushions, low arms, wooden plinth.
+- [x] `sofa_06` Leather chesterfield-style sofa: tufted rolled arms and back, turned feet.
+- [x] `armchair_05` Pink bouclé shell chair on a swivel disc base.
+- [x] `armchair_06` Leather sling chair: wooden frame and leather seat.
+- [x] `coffee_table_04` Round travertine (stone) table: a drum pedestal.
+- [x] `coffee_table_05` Nesting pair: an oak round table and a smaller black one.
 
 ## Batch 10 — bedroom P1 variants
 
-- [ ] `bed_double_05` Rattan cane headboard bed with an oak frame.
-- [ ] `bed_double_06` Four-poster bed with a light wood canopy frame.
-- [ ] `bed_single_04` House-frame children's bed: wooden roof outline.
-- [ ] `bed_single_05` Daybed with a back and side rails, bolster pillows.
-- [ ] `nightstand_04` Floating-look nightstand: one drawer, rounded corners, brass legs.
+- [x] `bed_double_05` Navy velvet wingback bed with brass studs (changed: a cane headboard already exists as `bed_double_03`).
+- [x] `bed_double_06` Four-poster bed with a light wood canopy frame.
+- [x] `bed_single_04` Montessori floor bed with low rails (changed: the house-frame bed already exists as `bed_single_01`).
+- [x] `bed_single_05` Spindle daybed with a back and side rails, bolster pillows.
+- [x] `nightstand_04` Floating-look nightstand: one drawer, rounded corners, brass legs.
 
 ## Batch 11 — kitchen and dining P1 variants
 
-- [ ] `dining_table_04` Round pedestal table: a tulip-style base.
-- [ ] `dining_table_05` Farmhouse trestle table: thick top, cross braces.
-- [ ] `dining_chair_05` Windsor spindle chair.
-- [ ] `dining_chair_06` Upholstered dining chair with a curved velvet back.
-- [ ] `bar_stool_04` Backed rattan counter stool with a footrest ring.
+- [x] `dining_table_04` Ash sawhorse table with X-crossed frames (changed: a 2.4 m table cannot stand on one tulip base, and two pedestals already exist as `dining_table_03`).
+- [x] `dining_table_05` Steel-frame table with a chunky oak top (changed: a trestle table already exists as `dining_table_02`).
+- [x] `dining_chair_05` Sage ladder-back chair with a rush seat (changed: a spindle chair already exists as `dining_chair_01`).
+- [x] `dining_chair_06` Upholstered dining chair with a curved wrap-around back.
+- [x] `bar_stool_04` Oak counter stool with a cane back and a brass footrest ring.
 
 ## Batch 12 — bathrooms
 
@@ -222,3 +222,6 @@ Priority, from the top:
 |---|---|---|
 | 2026-12-05 02:05 | sideboard ×3, side_table ×3, bed_bench ×3 | Batch 7. Drum bands refitted to the profile; C-table base rounded. |
 | 2026-12-05 02:30 | shoe_bench ×2, wall_shelf ×3, wall_clock ×3 | Batch 8. Shoes rebuilt with soles and heel collars; mugs hang from the shelf rail. |
+| 2026-12-05 03:00 | sofa_05–06, armchair_05–06, coffee_table_04–05 | Batch 9. New palette colours `travertine` and `boucle`. |
+| 2026-12-05 03:20 | bed_double_05–06, bed_single_04–05, nightstand_04 | Batch 10. Two ideas changed to avoid repeating existing beds. Four-poster is 2.05 m tall. |
+| 2026-12-05 03:40 | dining_table_04–05, dining_chair_05–06, bar_stool_04 | Batch 11. Three ideas changed so they don't repeat existing designs. |

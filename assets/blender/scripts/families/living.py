@@ -37,6 +37,36 @@ def sofa_04(a):
                      pillows=[("terracotta", -0.62, 0.1), ("sage", 0.6, -0.1), ("ochre", 0.15, 0.05)])
 
 
+def sofa_05(a):
+    # Terracotta corduroy sofa: low track arms, channel back, walnut plinth.
+    upholstered_seat(a, 2.4, 0.98, 0.78, arm="track", arm_w=0.2, arm_h=0.56, back="channel", seats=3,
+                     fabric="terracotta", legs="plinth", leg_mat="wood_walnut", leg_h=0.07, back_round=0.07,
+                     pillows=[("cream", -0.78, 0.12), ("ochre", 0.8, -0.1)])
+    # Corduroy wales on the arm fronts.
+    for side in (-1, 1):
+        x = side * (1.2 - 0.1)
+        for k in range(6):
+            a.box("terracotta", (0.012, 0.01, 0.42), (x - 0.075 + k * 0.03, -0.495, 0.33), bevel=0.004)
+
+
+def sofa_06(a):
+    # Leather chesterfield-style sofa: arms as high as the back, deep button tufting.
+    w, d, h = 2.4, 0.95, 0.78
+    upholstered_seat(a, w, d, h, arm="roll", arm_w=0.22, arm_h=0.76, back="tight", seats=3,
+                     fabric="leather_tan", legs="turned", leg_mat="wood_dark", leg_h=0.1, back_round=0.06)
+    inner = w - 2 * 0.22
+    yb = d / 2 - 0.2 - 0.004
+    for row, z in enumerate((0.56, 0.64, 0.72)):
+        n = 9 if row % 2 == 0 else 8
+        for k in range(n):
+            x = -inner / 2 + 0.08 + (inner - 0.16) * (k + (0.0 if row % 2 == 0 else 0.5)) / (8)
+            a.add(sphere(0.011, (x, yb, z), scale=(1, 0.6, 1), segments=8, rings=4), "leather_dark")
+    for side in (-1, 1):
+        for z in (0.3, 0.45):
+            for y in (-0.3, -0.1, 0.1, 0.3):
+                a.add(sphere(0.01, (side * (w / 2 + 0.002), y, z), scale=(0.6, 1, 1), segments=8, rings=4), "leather_dark")
+
+
 # --- Armchairs (0.90 x 0.90 x 0.80) ---------------------------------------------------
 
 
@@ -91,6 +121,38 @@ def armchair_04(a):
     a.add(cushion((w - 0.14, 0.12, 0.36), at=(0, d / 2 - 0.12, 0.66), round_=0.05, crown=0.25, rot=(-0.15, 0, 0)), "linen")
 
 
+def armchair_05(a):
+    # Pink boucle shell chair on a swivel disc base.
+    a.add(cylinder(0.26, 0.02, (0, 0, 0.01), segments=32, bevel=0.006), "brass")
+    a.add(cylinder(0.05, 0.12, (0, 0, 0.08), segments=16), "brass")
+    a.add(cushion((0.78, 0.76, 0.22), at=(0, -0.02, 0.25), round_=0.11, crown=0.1), "boucle")
+    shell = arc_wall(0.43, 0.3, 0.22, 0.76, math.radians(-15), math.radians(195), segments=28)
+    a.add(shell, "boucle")
+    a.add(cushion((0.6, 0.62, 0.1), at=(0, -0.05, 0.4), round_=0.05, crown=0.25), "boucle")
+
+
+def armchair_06(a):
+    # Leather sling chair: oak side frames, leather seat slung between rails.
+    w, d = 0.76, 0.86
+    for side in (-1, 1):
+        x = side * (w / 2 - 0.03)
+        a.add(tube([(x, -d / 2 + 0.05, 0.0), (x, -d / 2 + 0.05, 0.58), (x, d / 2 - 0.2, 0.58)], 0.025, 10), "oak")
+        a.add(tube([(x, d / 2 - 0.05, 0.0), (x, d / 2 - 0.05, 0.86)], 0.025, 10), "oak")
+        a.add(tube([(x, -d / 2 + 0.05, 0.12), (x, d / 2 - 0.05, 0.12)], 0.018, 8), "oak")
+        a.box("leather_tan", (0.07, d * 0.6, 0.03), (x, -0.08, 0.6), bevel=0.012)
+    for y in (-d / 2 + 0.05, d / 2 - 0.05):
+        a.add(tube([(-w / 2 + 0.03, y, 0.12), (w / 2 - 0.03, y, 0.12)], 0.018, 8), "oak")
+    # Sling: a chain of slightly tilted leather strips from the front rail to the back top.
+    pts = [(-d / 2 + 0.07, 0.44), (-0.2, 0.36), (0.0, 0.34), (0.16, 0.38), (0.26, 0.5), (0.32, 0.66), (0.36, 0.84)]
+    for (y0, z0), (y1, z1) in zip(pts, pts[1:]):
+        ln = math.hypot(y1 - y0, z1 - z0)
+        ang = math.atan2(z1 - z0, y1 - y0)
+        a.box("leather_tan", (w - 0.1, ln + 0.02, 0.012), (0, (y0 + y1) / 2, (z0 + z1) / 2), rot=(ang, 0, 0), bevel=0.004)
+    a.add(tube([(-w / 2 + 0.03, -d / 2 + 0.07, 0.44), (w / 2 - 0.03, -d / 2 + 0.07, 0.44)], 0.02, 8), "oak")
+    a.add(tube([(-w / 2 + 0.03, 0.36, 0.84), (w / 2 - 0.03, 0.36, 0.84)], 0.02, 8), "oak")
+    a.add(cushion((0.4, 0.1, 0.3), at=(0, 0.26, 0.6), round_=0.045, crown=0.3, rot=(-0.5, 0, 0)), "cream")
+
+
 # --- Coffee tables (1.20 x 0.70 x 0.40) ----------------------------------------------
 
 
@@ -122,6 +184,26 @@ def coffee_table_03(a):
         a.box("wood_dark", (0.5, 0.01, 0.25), (x, -d / 2 + 0.004, 0.2))
         a.box("wicker", (0.46, 0.04, 0.22), (x, -d / 2 - 0.01, 0.2), bevel=0.02)
         a.add(tube([(x - 0.06, -d / 2 - 0.03, 0.28), (x - 0.04, -d / 2 - 0.055, 0.29), (x + 0.04, -d / 2 - 0.055, 0.29), (x + 0.06, -d / 2 - 0.03, 0.28)], 0.006, 6), "leather_tan")
+
+
+def coffee_table_04(a):
+    # Travertine racetrack top on a solid racetrack pedestal.
+    a.add(prism(rounded_rect(1.2, 0.7, 0.349, 10), 0.05, at=(0, 0, 0.375), axis="Z"), "travertine")
+    a.add(prism(rounded_rect(0.8, 0.36, 0.179, 10), 0.35, at=(0, 0, 0.175), axis="Z"), "travertine")
+    for z in (0.12, 0.24):
+        a.add(prism(rounded_rect(0.805, 0.365, 0.18, 10), 0.006, at=(0, 0, z), axis="Z"), "stone")
+
+
+def coffee_table_05(a):
+    # Nesting pair: a round oak table and a lower black one tucked under it.
+    a.add(cylinder(0.35, 0.03, (-0.2, 0.0, 0.385), segments=36, bevel=0.008), "oak")
+    for k in range(3):
+        ang = math.radians(90 + 120 * k)
+        a.add(tube([(-0.2 + math.cos(ang) * 0.3, math.sin(ang) * 0.3, 0.0), (-0.2 + math.cos(ang) * 0.27, math.sin(ang) * 0.27, 0.37)], 0.018, 10), "oak")
+    a.add(cylinder(0.25, 0.025, (0.33, -0.08, 0.3125), segments=32, bevel=0.006), "metal_black")
+    for k in range(3):
+        ang = math.radians(30 + 120 * k)
+        a.add(tube([(0.33 + math.cos(ang) * 0.22, -0.08 + math.sin(ang) * 0.22, 0.0), (0.33 + math.cos(ang) * 0.2, -0.08 + math.sin(ang) * 0.2, 0.3)], 0.012, 8), "metal_black")
 
 
 # --- TV units (1.80 x 0.45 x 0.50) ----------------------------------------------------
@@ -190,6 +272,10 @@ FAMILIES = [
           "desc": "Open walnut armrests on posts, slim cushions, splayed legs; a lighter, airier silhouette."},
          {"id": "sofa_04", "name": "Cream cloud sofa", "build": sofa_04,
           "desc": "Low plinth base, deep sloped arms, channel-tufted back and one long bench cushion; three accent pillows."},
+         {"id": "sofa_05", "name": "Terracotta corduroy sofa", "build": sofa_05,
+          "desc": "Low track arms with corduroy wales, channel back, three seat cushions on a walnut plinth."},
+         {"id": "sofa_06", "name": "Tan chesterfield sofa", "build": sofa_06,
+          "desc": "Rolled arms level with the back, button-tufted tan leather, turned dark feet."},
      ]},
     {"family": "armchair", "group": "living", "category": "furniture", "room": "living, study, master, girl, upper hall",
      "replaces": "armchair_w, armchair_e, reading_armchair, armchair_master, armchair_girl, armchair_uphall", "priority": 1,
@@ -203,6 +289,10 @@ FAMILIES = [
           "desc": "Open bent walnut frame with ochre loose cushions, reclined back."},
          {"id": "armchair_04", "name": "Oak cane armchair", "build": armchair_04,
           "desc": "Straight oak frame with woven cane panels and linen cushions."},
+         {"id": "armchair_05", "name": "Boucle swivel shell chair", "build": armchair_05,
+          "desc": "Soft pink boucle shell and seat on a round brass swivel base."},
+         {"id": "armchair_06", "name": "Leather sling chair", "build": armchair_06,
+          "desc": "Open oak frame with a tan leather sling seat and a cream lumbar pillow."},
      ]},
     {"family": "coffee_table", "group": "living", "category": "furniture", "room": "living", "replaces": "coffee_table",
      "priority": 1, "target": (1.2, 0.7, 0.4), "tolerance": 0.15, "tri_budget": 4000, "collision": "box",
@@ -213,6 +303,10 @@ FAMILIES = [
           "desc": "Oval walnut top on four splayed round legs."},
          {"id": "coffee_table_03", "name": "Basket trunk table", "build": coffee_table_03,
           "desc": "Chunky light-wood trunk with two woven basket drawers."},
+         {"id": "coffee_table_04", "name": "Travertine pedestal table", "build": coffee_table_04,
+          "desc": "Rounded travertine top on a solid racetrack pedestal with two fine grooves."},
+         {"id": "coffee_table_05", "name": "Nesting table pair", "build": coffee_table_05,
+          "desc": "Round oak tripod table with a lower black table tucked under one side."},
      ]},
     {"family": "tv_unit", "group": "living", "category": "furniture", "room": "living", "replaces": "tv_unit", "priority": 1,
      "target": (1.8, 0.45, 0.5), "tolerance": 0.15, "tri_budget": 6000, "collision": "box",
