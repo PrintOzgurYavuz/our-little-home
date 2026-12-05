@@ -1109,6 +1109,47 @@
    }
   },
   {
+   "id": "floor_lamp_boho_01",
+   "name": "Rattan ball lamp",
+   "family": "floor_lamp_boho",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rattan floor lamp with a woven ball shade.",
+   "blend": "assets/blender/decor/floor_lamp_boho.blend",
+   "glb": "assets/models/decor/floor_lamp_boho_01.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_boho_01.glb",
+   "size_m": [
+    0.526,
+    0.526,
+    1.613
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2720,
+   "materials": [
+    "rattan",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_lamp_industrial_01",
    "name": "Studio tripod lamp",
    "family": "floor_lamp_industrial",
@@ -1811,6 +1852,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/party_decor.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_boho_01",
+   "name": "Woven bell pendant",
+   "family": "pendant_lamp_boho",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Large woven rattan bell pendant.",
+   "blend": "assets/blender/decor/pendant_lamp_boho.blend",
+   "glb": "assets/models/decor/pendant_lamp_boho_01.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_boho_01.glb",
+   "size_m": [
+    0.661,
+    0.661,
+    0.81
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2266,
+   "materials": [
+    "rattan",
+    "macrame",
+    "wood_mid",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -2638,6 +2722,51 @@
    }
   },
   {
+   "id": "rug_boho_01",
+   "name": "Kilim rug",
+   "family": "rug_boho",
+   "group": "living",
+   "type": "rug",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rust kilim with stepped diamonds and tasselled ends.",
+   "blend": "assets/blender/decor/rug_boho.blend",
+   "glb": "assets/models/decor/rug_boho_01.glb",
+   "res_path": "res://assets/models/decor/rug_boho_01.glb",
+   "size_m": [
+    2.5,
+    1.6,
+    0.016
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1564,
+   "materials": [
+    "rust",
+    "plum",
+    "macrame",
+    "mustard",
+    "cream",
+    "emerald"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "rug_industrial_01",
    "name": "Faded vintage rug",
    "family": "rug_industrial",
@@ -3082,6 +3211,47 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/table_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_boho_01",
+   "name": "Moroccan lantern lamp",
+   "family": "table_lamp_boho",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Faceted brass lantern lamp with pierced panels.",
+   "blend": "assets/blender/decor/table_lamp_boho.blend",
+   "glb": "assets/models/decor/table_lamp_boho_01.glb",
+   "res_path": "res://assets/models/decor/table_lamp_boho_01.glb",
+   "size_m": [
+    0.206,
+    0.208,
+    0.423
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1266,
+   "materials": [
+    "brass",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -3865,6 +4035,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_boho_01",
+   "name": "Macram\u00e9 hanging",
+   "family": "wall_art_boho",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "bohemian",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Macram\u00e9 wall hanging on a driftwood dowel with beads.",
+   "blend": "assets/blender/decor/wall_art_boho.blend",
+   "glb": "assets/models/decor/wall_art_boho_01.glb",
+   "res_path": "res://assets/models/decor/wall_art_boho_01.glb",
+   "size_m": [
+    0.8,
+    0.047,
+    0.953
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1584,
+   "materials": [
+    "wood_mid",
+    "macrame",
+    "terracotta",
+    "mustard"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -4716,6 +4929,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/armchair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_boho_01",
+   "name": "Peacock chair",
+   "family": "armchair_boho",
+   "group": "living",
+   "type": "armchair",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rattan peacock chair with a fan back and mustard and emerald cushions.",
+   "blend": "assets/blender/furniture/armchair_boho.blend",
+   "glb": "assets/models/furniture/armchair_boho_01.glb",
+   "res_path": "res://assets/models/furniture/armchair_boho_01.glb",
+   "size_m": [
+    1.388,
+    0.787,
+    1.392
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1910,
+   "materials": [
+    "rattan",
+    "wicker",
+    "mustard",
+    "emerald"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -5659,6 +5915,54 @@
    }
   },
   {
+   "id": "bed_double_boho_01",
+   "name": "Rattan arch bed",
+   "family": "bed_double_boho",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Low teak bed with an arched rattan headboard, layered mustard and plum.",
+   "blend": "assets/blender/furniture/bed_double_boho.blend",
+   "glb": "assets/models/furniture/bed_double_boho_01.glb",
+   "res_path": "res://assets/models/furniture/bed_double_boho_01.glb",
+   "size_m": [
+    1.8,
+    2.13,
+    1.2
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2628,
+   "materials": [
+    "teak",
+    "macrame",
+    "mustard",
+    "terracotta",
+    "plum",
+    "rattan",
+    "wicker",
+    "teal",
+    "rust"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bed_double_industrial_01",
    "name": "Pipe bed",
    "family": "bed_double_industrial",
@@ -6282,6 +6586,57 @@
    }
   },
   {
+   "id": "bookshelf_boho_01",
+   "name": "Bamboo \u00e9tag\u00e8re",
+   "family": "bookshelf_boho",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Bamboo shelves with baskets, trailing plants, books and pottery.",
+   "blend": "assets/blender/furniture/bookshelf_boho.blend",
+   "glb": "assets/models/furniture/bookshelf_boho_01.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_boho_01.glb",
+   "size_m": [
+    0.908,
+    0.451,
+    1.871
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 6968,
+   "materials": [
+    "rattan",
+    "wicker",
+    "plum",
+    "mustard",
+    "emerald",
+    "terracotta",
+    "soil",
+    "stem",
+    "leaf_light",
+    "leaf",
+    "teal",
+    "macrame"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bookshelf_industrial_01",
    "name": "Pipe shelving",
    "family": "bookshelf_industrial",
@@ -6875,6 +7230,50 @@
    }
   },
   {
+   "id": "coffee_table_boho_01",
+   "name": "Moroccan tray table",
+   "family": "coffee_table_boho",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Engraved brass tray on a folding wood stand with tea glasses and a vase.",
+   "blend": "assets/blender/furniture/coffee_table_boho.blend",
+   "glb": "assets/models/furniture/coffee_table_boho_01.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_boho_01.glb",
+   "size_m": [
+    0.928,
+    0.928,
+    0.626
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1596,
+   "materials": [
+    "teak",
+    "brass",
+    "gold",
+    "teal",
+    "glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "coffee_table_industrial_01",
    "name": "Factory cart table",
    "family": "coffee_table_industrial",
@@ -7413,6 +7812,56 @@
    }
   },
   {
+   "id": "desk_boho_01",
+   "name": "Boho writing desk",
+   "family": "desk_boho",
+   "group": "study",
+   "type": "desk",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teak desk on wrapped rattan legs with a cane drawer and a pothos.",
+   "blend": "assets/blender/furniture/desk_boho.blend",
+   "glb": "assets/models/furniture/desk_boho_01.glb",
+   "res_path": "res://assets/models/furniture/desk_boho_01.glb",
+   "size_m": [
+    1.267,
+    0.679,
+    0.959
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3608,
+   "materials": [
+    "teak",
+    "rattan",
+    "wicker",
+    "terracotta",
+    "soil",
+    "stem",
+    "leaf_light",
+    "leaf",
+    "plum",
+    "mustard",
+    "emerald"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_chair_01",
    "name": "Ochre task chair",
    "family": "desk_chair",
@@ -7573,6 +8022,49 @@
     "seat_height": 0.47
    },
    "preview": "docs/asset_previews/desk_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_boho_01",
+   "name": "Cane-back chair",
+   "family": "desk_chair_boho",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teak chair with a cane back and an emerald seat pad.",
+   "blend": "assets/blender/furniture/desk_chair_boho.blend",
+   "glb": "assets/models/furniture/desk_chair_boho_01.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_boho_01.glb",
+   "size_m": [
+    0.44,
+    0.478,
+    0.882
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 704,
+   "materials": [
+    "teak",
+    "emerald",
+    "rattan",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -8247,6 +8739,48 @@
    }
   },
   {
+   "id": "dining_chair_boho_01",
+   "name": "Rattan loop chair",
+   "family": "dining_chair_boho",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rattan loop-back chair with an emerald seat cushion.",
+   "blend": "assets/blender/furniture/dining_chair_boho.blend",
+   "glb": "assets/models/furniture/dining_chair_boho_01.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_boho_01.glb",
+   "size_m": [
+    0.512,
+    0.472,
+    0.837
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 808,
+   "materials": [
+    "rattan",
+    "wicker",
+    "emerald"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_chair_industrial_01",
    "name": "Metal caf\u00e9 chair",
    "family": "dining_chair_industrial",
@@ -8652,6 +9186,51 @@
    }
   },
   {
+   "id": "dining_table_boho_01",
+   "name": "Mango pedestal table",
+   "family": "dining_table_boho",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round mango wood table on a carved hourglass pedestal with candles.",
+   "blend": "assets/blender/furniture/dining_table_boho.blend",
+   "glb": "assets/models/furniture/dining_table_boho_01.glb",
+   "res_path": "res://assets/models/furniture/dining_table_boho_01.glb",
+   "size_m": [
+    1.2,
+    1.2,
+    0.97
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1368,
+   "materials": [
+    "teak",
+    "wood_dark",
+    "macrame",
+    "terracotta",
+    "mustard",
+    "plum"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_table_industrial_01",
    "name": "Plank trestle table",
    "family": "dining_table_industrial",
@@ -9017,6 +9596,51 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/dresser.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_boho_01",
+   "name": "Painted teal dresser",
+   "family": "dresser_boho",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teal chest with brass knobs, stencilled flowers and a plant.",
+   "blend": "assets/blender/furniture/dresser_boho.blend",
+   "glb": "assets/models/furniture/dresser_boho_01.glb",
+   "res_path": "res://assets/models/furniture/dresser_boho_01.glb",
+   "size_m": [
+    1.02,
+    0.513,
+    1.32
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3504,
+   "materials": [
+    "teak",
+    "teal",
+    "brass",
+    "mustard",
+    "terracotta",
+    "leaf"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -9515,6 +10139,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/nightstand.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_boho_01",
+   "name": "Rattan drum bedside",
+   "family": "nightstand_boho",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round woven rattan bedside with a brass lantern.",
+   "blend": "assets/blender/furniture/nightstand_boho.blend",
+   "glb": "assets/models/furniture/nightstand_boho_01.glb",
+   "res_path": "res://assets/models/furniture/nightstand_boho_01.glb",
+   "size_m": [
+    0.5,
+    0.5,
+    0.75
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2000,
+   "materials": [
+    "rattan",
+    "wicker",
+    "lamp_glow",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -10187,6 +10854,48 @@
    }
   },
   {
+   "id": "side_table_boho_01",
+   "name": "Ceramic garden stool",
+   "family": "side_table_boho",
+   "group": "living",
+   "type": "side_table",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Emerald glazed garden stool with gold studs.",
+   "blend": "assets/blender/furniture/side_table_boho.blend",
+   "glb": "assets/models/furniture/side_table_boho_01.glb",
+   "res_path": "res://assets/models/furniture/side_table_boho_01.glb",
+   "size_m": [
+    0.39,
+    0.39,
+    0.55
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1066,
+   "materials": [
+    "emerald",
+    "gold",
+    "terracotta"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "side_table_industrial_01",
    "name": "Oil drum side table",
    "family": "side_table_industrial",
@@ -10512,6 +11221,55 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sideboard.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_boho_01",
+   "name": "Mosaic sideboard",
+   "family": "sideboard_boho",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Sideboard with jewel mosaic doors, a terracotta vase and pampas.",
+   "blend": "assets/blender/furniture/sideboard_boho.blend",
+   "glb": "assets/models/furniture/sideboard_boho_01.glb",
+   "res_path": "res://assets/models/furniture/sideboard_boho_01.glb",
+   "size_m": [
+    1.5,
+    0.5,
+    1.472
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2544,
+   "materials": [
+    "teak",
+    "teal",
+    "mustard",
+    "terracotta",
+    "cream",
+    "emerald",
+    "plum",
+    "brass",
+    "stem",
+    "macrame"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -10982,6 +11740,53 @@
     "seat_height": 0.44
    },
    "preview": "docs/asset_previews/sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_boho_01",
+   "name": "Boho velvet sofa",
+   "family": "sofa_boho",
+   "group": "living",
+   "type": "sofa",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Low terracotta velvet sofa piled with jewel pillows and a tasselled kilim throw.",
+   "blend": "assets/blender/furniture/sofa_boho.blend",
+   "glb": "assets/models/furniture/sofa_boho_01.glb",
+   "res_path": "res://assets/models/furniture/sofa_boho_01.glb",
+   "size_m": [
+    2.2,
+    0.95,
+    0.826
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2852,
+   "materials": [
+    "teak",
+    "terracotta",
+    "plum",
+    "macrame",
+    "teal",
+    "rust",
+    "emerald",
+    "mustard"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -11493,6 +12298,54 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/tv_unit.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_boho_01",
+   "name": "Cane TV cabinet",
+   "family": "tv_unit_boho",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teak cabinet with cane-webbed doors, a trailing pothos and candles.",
+   "blend": "assets/blender/furniture/tv_unit_boho.blend",
+   "glb": "assets/models/furniture/tv_unit_boho_01.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_boho_01.glb",
+   "size_m": [
+    1.641,
+    0.474,
+    0.783
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3916,
+   "materials": [
+    "teak",
+    "rattan",
+    "wicker",
+    "terracotta",
+    "soil",
+    "stem",
+    "leaf_light",
+    "leaf",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -12060,6 +12913,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/wardrobe.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_boho_01",
+   "name": "Cane wardrobe",
+   "family": "wardrobe_boho",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "bohemian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Teak wardrobe with cane-webbed doors on turned legs.",
+   "blend": "assets/blender/furniture/wardrobe_boho.blend",
+   "glb": "assets/models/furniture/wardrobe_boho_01.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_boho_01.glb",
+   "size_m": [
+    1.15,
+    0.637,
+    1.95
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2992,
+   "materials": [
+    "teak",
+    "rattan",
+    "wicker",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -14954,6 +15850,51 @@
    }
   },
   {
+   "id": "plant_boho_01",
+   "name": "Bird of paradise",
+   "family": "plant_boho",
+   "group": "plants",
+   "type": "plant",
+   "style": "bohemian",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Tall palm in a terracotta pot wrapped in macram\u00e9.",
+   "blend": "assets/blender/plants/plant_boho.blend",
+   "glb": "assets/models/plants/plant_boho_01.glb",
+   "res_path": "res://assets/models/plants/plant_boho_01.glb",
+   "size_m": [
+    0.836,
+    0.848,
+    1.643
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3988,
+   "materials": [
+    "terracotta",
+    "soil",
+    "stem",
+    "leaf",
+    "leaf_dark",
+    "macrame"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_boho.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "plant_industrial_01",
    "name": "Fig in concrete",
    "family": "plant_industrial",
@@ -15554,7 +16495,7 @@
    }
   }
  ],
- "generated": "2026-12-05 09:34",
+ "generated": "2026-12-05 09:41",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",
