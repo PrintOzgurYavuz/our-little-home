@@ -41,3 +41,4 @@ build/
 assets/blender/.backlog_lock
 __pycache__/
 *.pyc
+docs/showroom/

@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **268** in **89** families (manifest written 2026-12-05 02:19).
+- Assets: **289** in **110** families (manifest written 2026-12-05 08:44).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -18,37 +18,52 @@ Contents:
 
 - [camera](#camera) (5)
 - [armchair](#armchair) (6)
+- [armchair_minimal](#armchair-minimal) (1)
 - [bar_cart](#bar-cart) (2)
 - [bar_stool](#bar-stool) (4)
 - [bathtub](#bathtub) (2)
 - [bed_bench](#bed-bench) (3)
 - [bed_double](#bed-double) (6)
+- [bed_double_minimal](#bed-double-minimal) (1)
 - [bed_single](#bed-single) (5)
 - [bookshelf](#bookshelf) (4)
+- [bookshelf_minimal](#bookshelf-minimal) (1)
 - [clothes_rail](#clothes-rail) (1)
 - [coat_stand](#coat-stand) (3)
 - [coffee_table](#coffee-table) (5)
+- [coffee_table_minimal](#coffee-table-minimal) (1)
 - [console_table](#console-table) (4)
 - [desk](#desk) (4)
 - [desk_chair](#desk-chair) (4)
+- [desk_chair_minimal](#desk-chair-minimal) (1)
+- [desk_minimal](#desk-minimal) (1)
 - [dining_chair](#dining-chair) (6)
+- [dining_chair_minimal](#dining-chair-minimal) (1)
 - [dining_table](#dining-table) (5)
+- [dining_table_minimal](#dining-table-minimal) (1)
 - [dresser](#dresser) (4)
+- [dresser_minimal](#dresser-minimal) (1)
 - [dressing_table](#dressing-table) (2)
 - [kids_table](#kids-table) (1)
 - [nightstand](#nightstand) (4)
+- [nightstand_minimal](#nightstand-minimal) (1)
 - [piano](#piano) (2)
 - [pouf](#pouf) (3)
 - [rocking_chair](#rocking-chair) (1)
 - [shoe_bench](#shoe-bench) (2)
 - [side_table](#side-table) (3)
+- [side_table_minimal](#side-table-minimal) (1)
 - [sideboard](#sideboard) (3)
+- [sideboard_minimal](#sideboard-minimal) (1)
 - [sofa](#sofa) (6)
+- [sofa_minimal](#sofa-minimal) (1)
 - [toilet](#toilet) (2)
 - [toy_chest](#toy-chest) (1)
 - [tv_unit](#tv-unit) (4)
+- [tv_unit_minimal](#tv-unit-minimal) (1)
 - [vanity](#vanity) (4)
 - [wardrobe](#wardrobe) (4)
+- [wardrobe_minimal](#wardrobe-minimal) (1)
 - [coffee_machine](#coffee-machine) (2)
 - [kettle](#kettle) (1)
 - [refrigerator](#refrigerator) (4)
@@ -61,27 +76,33 @@ Contents:
 - [candles](#candles) (2)
 - [easel](#easel) (1)
 - [floor_lamp](#floor-lamp) (6)
+- [floor_lamp_minimal](#floor-lamp-minimal) (1)
 - [floor_mirror](#floor-mirror) (2)
 - [fruit_bowl](#fruit-bowl) (1)
 - [gift_box](#gift-box) (2)
 - [laundry_basket](#laundry-basket) (3)
 - [magazine_rack](#magazine-rack) (2)
 - [party_decor](#party-decor) (2)
+- [pendant_lamp_minimal](#pendant-lamp-minimal) (1)
 - [pet_bed](#pet-bed) (2)
 - [photo_frame](#photo-frame) (4)
 - [record_player](#record-player) (3)
 - [rug](#rug) (6)
+- [rug_minimal](#rug-minimal) (1)
 - [table_lamp](#table-lamp) (6)
+- [table_lamp_minimal](#table-lamp-minimal) (1)
 - [teepee](#teepee) (1)
 - [towel_stand](#towel-stand) (2)
 - [toy](#toy) (6)
 - [vase](#vase) (5)
+- [wall_art_minimal](#wall-art-minimal) (1)
 - [wall_clock](#wall-clock) (3)
 - [wall_mirror](#wall-mirror) (4)
 - [wall_shelf](#wall-shelf) (3)
 - [christmas_tree](#christmas-tree) (2)
 - [flower_vase](#flower-vase) (5)
 - [plant](#plant) (8)
+- [plant_minimal](#plant-minimal) (1)
 - [planter](#planter) (4)
 - [bbq](#bbq) (4)
 - [bird_bath](#bird-bath) (2)
@@ -150,6 +171,19 @@ Contents:
 - `armchair_04` (`assets/models/furniture/armchair_04.glb`): Straight oak frame with woven cane panels and linen cushions.
 - `armchair_05` (`assets/models/furniture/armchair_05.glb`): Soft pink boucle shell and seat on a round brass swivel base.
 - `armchair_06` (`assets/models/furniture/armchair_06.glb`): Open oak frame with a tan leather sling seat and a cream lumbar pillow.
+
+## armchair_minimal
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/armchair_minimal.blend`.
+- Contact sheet: [armchair_minimal.jpg](asset_previews/armchair_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `armchair_minimal_01` | Minimal cube armchair | 0.82 × 0.85 × 0.69 | 872 | box | generated | ok | ok |
+
+- `armchair_minimal_01` (`assets/models/furniture/armchair_minimal_01.glb`): Square grey cube armchair on a black recess.
 
 ## bar_cart
 
@@ -244,6 +278,19 @@ Contents:
 - `bed_double_05` (`assets/models/furniture/bed_double_05.glb`): Tall rounded navy velvet headboard with side wings and brass studs, on bun feet.
 - `bed_double_06` (`assets/models/furniture/bed_double_06.glb`): Turned oak posts and canopy frame with cream drapes tied at each post; blush bedding.
 
+## bed_double_minimal
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bed_double_minimal.blend`.
+- Contact sheet: [bed_double_minimal.jpg](asset_previews/bed_double_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bed_double_minimal_01` | Minimal platform bed | 1.90 × 2.21 × 0.97 | 1088 | box | generated | ok | ok |
+
+- `bed_double_minimal_01` (`assets/models/furniture/bed_double_minimal_01.glb`): Low ash platform bed with a grey padded headboard and white linen.
+
 ## bed_single
 
 - Category `furniture`, priority P1, room: girl's and boy's rooms.
@@ -284,6 +331,19 @@ Contents:
 - `bookshelf_02` (`assets/models/furniture/bookshelf_02.glb`): Leaning ladder rails with shelves narrowing upward, books on each.
 - `bookshelf_03` (`assets/models/furniture/bookshelf_03.glb`): Cream 3x4 cube unit with fabric bins and books, 1.4 m tall (kids' rooms).
 - `bookshelf_04` (`assets/models/furniture/bookshelf_04.glb`): Oak bookcase with an arched crown, open glazing-bar doors over full shelves and two drawers below.
+
+## bookshelf_minimal
+
+- Category `furniture`, priority P3, room: living, study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bookshelf_minimal.blend`.
+- Contact sheet: [bookshelf_minimal.jpg](asset_previews/bookshelf_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bookshelf_minimal_01` | Minimal steel bookshelf | 0.90 × 0.35 × 1.90 | 472 | box | generated | ok | ok |
+
+- `bookshelf_minimal_01` (`assets/models/furniture/bookshelf_minimal_01.glb`): Thin black frame with ash shelves, a few books and a vase.
 
 ## clothes_rail
 
@@ -335,6 +395,19 @@ Contents:
 - `coffee_table_03` (`assets/models/furniture/coffee_table_03.glb`): Chunky light-wood trunk with two woven basket drawers.
 - `coffee_table_04` (`assets/models/furniture/coffee_table_04.glb`): Rounded travertine top on a solid racetrack pedestal with two fine grooves.
 - `coffee_table_05` (`assets/models/furniture/coffee_table_05.glb`): Round oak tripod table with a lower black table tucked under one side.
+
+## coffee_table_minimal
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/coffee_table_minimal.blend`.
+- Contact sheet: [coffee_table_minimal.jpg](asset_previews/coffee_table_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `coffee_table_minimal_01` | Minimal slab coffee table | 1.20 × 0.60 × 0.41 | 426 | box | generated | ok | ok |
+
+- `coffee_table_minimal_01` (`assets/models/furniture/coffee_table_minimal_01.glb`): Low white slab table on a recessed black base, one book and a bowl.
 
 ## console_table
 
@@ -395,6 +468,32 @@ Contents:
 - `desk_chair_03` (`assets/models/furniture/desk_chair_03.glb`): Rounded sage seat and curved back on oak legs with a pink pad.
 - `desk_chair_04` (`assets/models/furniture/desk_chair_04.glb`): Oak swivel chair on brass castors with a curved cane back and a linen seat.
 
+## desk_chair_minimal
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_chair_minimal.blend`.
+- Contact sheet: [desk_chair_minimal.jpg](asset_previews/desk_chair_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_chair_minimal_01` | Minimal felt task chair | 0.48 × 0.47 × 0.72 | 588 | box | generated | ok | ok |
+
+- `desk_chair_minimal_01` (`assets/models/furniture/desk_chair_minimal_01.glb`): Grey felt shell on a black four-star base.
+
+## desk_minimal
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_minimal.blend`.
+- Contact sheet: [desk_minimal.jpg](asset_previews/desk_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_minimal_01` | Minimal desk | 1.40 × 0.65 × 0.78 | 300 | box | generated | ok | ok |
+
+- `desk_minimal_01` (`assets/models/furniture/desk_minimal_01.glb`): White desk on black sled frames with a slim drawer and a closed laptop.
+
 ## dining_chair
 
 - Category `furniture`, priority P1, room: kitchen, balcony, kids' rooms.
@@ -419,6 +518,19 @@ Contents:
 - `dining_chair_05` (`assets/models/furniture/dining_chair_05.glb`): Painted sage frame with three curved back slats, ball finials and a woven rush seat.
 - `dining_chair_06` (`assets/models/furniture/dining_chair_06.glb`): Upholstered rose seat and curved wrap-around back on walnut legs.
 
+## dining_chair_minimal
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_chair_minimal.blend`.
+- Contact sheet: [dining_chair_minimal.jpg](asset_previews/dining_chair_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_chair_minimal_01` | Minimal dining chair | 0.44 × 0.44 × 0.82 | 288 | box | generated | ok | ok |
+
+- `dining_chair_minimal_01` (`assets/models/furniture/dining_chair_minimal_01.glb`): Black steel frame chair with an ash seat and back panel.
+
 ## dining_table
 
 - Category `furniture`, priority P1, room: kitchen / dining.
@@ -441,6 +553,19 @@ Contents:
 - `dining_table_04` (`assets/models/furniture/dining_table_04.glb`): Pale plank top on two X-crossed sawhorse frames with stretchers.
 - `dining_table_05` (`assets/models/furniture/dining_table_05.glb`): Chunky oak top with breadboard ends on black steel frame legs.
 
+## dining_table_minimal
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_table_minimal.blend`.
+- Contact sheet: [dining_table_minimal.jpg](asset_previews/dining_table_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_table_minimal_01` | Minimal dining table | 1.80 × 0.90 × 0.75 | 180 | box | generated | ok | ok |
+
+- `dining_table_minimal_01` (`assets/models/furniture/dining_table_minimal_01.glb`): Ash slab top on two thin black rectangle frames.
+
 ## dresser
 
 - Category `furniture`, priority P2, room: master, study, living.
@@ -459,6 +584,19 @@ Contents:
 - `dresser_02` (`assets/models/furniture/dresser_02.glb`): Cream carcass with sage doors and drawers, oak top and plinth, brass bars.
 - `dresser_03` (`assets/models/furniture/dresser_03.glb`): Walnut body, rattan fronts with glass doors, leather pulls, hairpin legs.
 - `dresser_04` (`assets/models/furniture/dresser_04.glb`): Blush three-drawer chest with a scalloped apron, brass shell pulls and an oak top.
+
+## dresser_minimal
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dresser_minimal.blend`.
+- Contact sheet: [dresser_minimal.jpg](asset_previews/dresser_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dresser_minimal_01` | Minimal ash dresser | 1.20 × 0.47 × 0.80 | 300 | box | generated | ok | ok |
+
+- `dresser_minimal_01` (`assets/models/furniture/dresser_minimal_01.glb`): Six flush ash drawers with cut pulls on thin black legs.
 
 ## dressing_table
 
@@ -507,6 +645,19 @@ Contents:
 - `nightstand_02` (`assets/models/furniture/nightstand_02.glb`): Cream chest with ceramic knobs on bun feet.
 - `nightstand_03` (`assets/models/furniture/nightstand_03.glb`): Round top and lower shelf on three splayed legs.
 - `nightstand_04` (`assets/models/furniture/nightstand_04.glb`): Soft-cornered cream box with one drawer and an open niche on slim brass legs, oak top.
+
+## nightstand_minimal
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/nightstand_minimal.blend`.
+- Contact sheet: [nightstand_minimal.jpg](asset_previews/nightstand_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `nightstand_minimal_01` | Minimal nightstand | 0.45 × 0.40 × 0.56 | 448 | box | generated | ok | ok |
+
+- `nightstand_minimal_01` (`assets/models/furniture/nightstand_minimal_01.glb`): White handleless box with one drawer and a globe light.
 
 ## piano
 
@@ -587,6 +738,19 @@ Contents:
 - `side_table_02` (`assets/models/furniture/side_table_02.glb`): Woven rattan barrel with banding and a wooden lid.
 - `side_table_03` (`assets/models/furniture/side_table_03.glb`): Black metal C frame with a rounded walnut top that can slide over an arm.
 
+## side_table_minimal
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/side_table_minimal.blend`.
+- Contact sheet: [side_table_minimal.jpg](asset_previews/side_table_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `side_table_minimal_01` | Minimal pedestal side table | 0.44 × 0.44 × 0.54 | 532 | box | generated | ok | ok |
+
+- `side_table_minimal_01` (`assets/models/furniture/side_table_minimal_01.glb`): Round ash top on a single black steel stem.
+
 ## sideboard
 
 - Category `furniture`, priority P1, room: living.
@@ -603,6 +767,19 @@ Contents:
 - `sideboard_01` (`assets/models/furniture/sideboard_01.glb`): Four fluted slat doors on tapered oak legs with slim brass pulls.
 - `sideboard_02` (`assets/models/furniture/sideboard_02.glb`): Two doors either side of three drawers with cut-out pulls, on black hairpin legs.
 - `sideboard_03` (`assets/models/furniture/sideboard_03.glb`): Painted cream buffet with glass doors over drawers, oak top, turned feet and plates inside.
+
+## sideboard_minimal
+
+- Category `furniture`, priority P3, room: dining, living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sideboard_minimal.blend`.
+- Contact sheet: [sideboard_minimal.jpg](asset_previews/sideboard_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sideboard_minimal_01` | Minimal sideboard | 1.80 × 0.47 × 1.10 | 500 | box | generated | ok | ok |
+
+- `sideboard_minimal_01` (`assets/models/furniture/sideboard_minimal_01.glb`): White handleless four-door sideboard with a vase and a tray.
 
 ## sofa
 
@@ -627,6 +804,19 @@ Contents:
 - `sofa_04` (`assets/models/furniture/sofa_04.glb`): Low plinth base, deep sloped arms, channel-tufted back and one long bench cushion; three accent pillows.
 - `sofa_05` (`assets/models/furniture/sofa_05.glb`): Low track arms with corduroy wales, channel back, three seat cushions on a walnut plinth.
 - `sofa_06` (`assets/models/furniture/sofa_06.glb`): Rolled arms level with the back, button-tufted tan leather, turned dark feet.
+
+## sofa_minimal
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sofa_minimal.blend`.
+- Contact sheet: [sofa_minimal.jpg](asset_previews/sofa_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sofa_minimal_01` | Minimal low sofa | 2.20 × 0.95 × 0.82 | 1248 | box | generated | ok | ok |
+
+- `sofa_minimal_01` (`assets/models/furniture/sofa_minimal_01.glb`): Low deep grey three-seater on a recessed black plinth, two plain cushions.
 
 ## toilet
 
@@ -676,6 +866,19 @@ Contents:
 - `tv_unit_03` (`assets/models/furniture/tv_unit_03.glb`): Low walnut bench on black hairpin legs with cut-out drawers and a record rack.
 - `tv_unit_04` (`assets/models/furniture/tv_unit_04.glb`): White lacquer unit on a recessed plinth with two fluted drawers and an open oak cubby with books and a vase.
 
+## tv_unit_minimal
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/tv_unit_minimal.blend`.
+- Contact sheet: [tv_unit_minimal.jpg](asset_previews/tv_unit_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `tv_unit_minimal_01` | Minimal low TV board | 1.80 × 0.42 × 0.42 | 336 | box | generated | ok | ok |
+
+- `tv_unit_minimal_01` (`assets/models/furniture/tv_unit_minimal_01.glb`): Long white low board with handleless drawers and an open grey centre.
+
 ## vanity
 
 - Category `furniture`, priority P2, room: ensuite, WC.
@@ -714,6 +917,19 @@ Contents:
 - `wardrobe_02` (`assets/models/furniture/wardrobe_02.glb`): Cream doors with blush panels, brass knobs, arched cornice and bun feet.
 - `wardrobe_03` (`assets/models/furniture/wardrobe_03.glb`): Open front with a brass rail of hanging clothes, top shelf boxes and a drawer base.
 - `wardrobe_04` (`assets/models/furniture/wardrobe_04.glb`): Oak wardrobe with woven rattan door panels, a cornice, tapered legs and brass bar pulls.
+
+## wardrobe_minimal
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/wardrobe_minimal.blend`.
+- Contact sheet: [wardrobe_minimal.jpg](asset_previews/wardrobe_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wardrobe_minimal_01` | Minimal wardrobe | 1.50 × 0.62 × 2.20 | 192 | box | generated | ok | ok |
+
+- `wardrobe_minimal_01` (`assets/models/furniture/wardrobe_minimal_01.glb`): Tall white three-door handleless wardrobe.
 
 ## coffee_machine
 
@@ -903,6 +1119,19 @@ Contents:
 - `floor_lamp_05` (`assets/models/decor/floor_lamp_05.glb`): Glowing opal globe on a slim brass stem with a travertine base.
 - `floor_lamp_06` (`assets/models/decor/floor_lamp_06.glb`): Flared blush column under a big pink dome that glows from below.
 
+## floor_lamp_minimal
+
+- Category `decor`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/floor_lamp_minimal.blend`.
+- Contact sheet: [floor_lamp_minimal.jpg](asset_previews/floor_lamp_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `floor_lamp_minimal_01` | Minimal arc floor lamp | 0.58 × 0.30 × 1.76 | 502 | cylinder | generated | ok | ok |
+
+- `floor_lamp_minimal_01` (`assets/models/decor/floor_lamp_minimal_01.glb`): Black tube lamp arcing to a small white dome.
+
 ## floor_mirror
 
 - Category `decor`, priority P3, room: bedroom, hall.
@@ -993,6 +1222,19 @@ Contents:
 - `party_decor_01` (`assets/models/decor/party_decor_01.glb`): Colourful pennant garland strung between two white posts on stone feet.
 - `party_decor_02` (`assets/models/decor/party_decor_02.glb`): Brass ice bucket with a bottle on a tray beside two filled coupe glasses.
 
+## pendant_lamp_minimal
+
+- Category `decor`, priority P3, room: ceiling.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/pendant_lamp_minimal.blend`.
+- Contact sheet: [pendant_lamp_minimal.jpg](asset_previews/pendant_lamp_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `pendant_lamp_minimal_01` | Minimal cone pendant | 0.40 × 0.40 × 0.86 | 392 | none | generated | ok | ok |
+
+- `pendant_lamp_minimal_01` (`assets/models/decor/pendant_lamp_minimal_01.glb`): Matte white cone pendant on a thin cord. Ceiling lamp: the top of the model touches the ceiling.
+
 ## pet_bed
 
 - Category `decor`, priority P3, room: living, bedrooms.
@@ -1070,6 +1312,19 @@ Contents:
 - `rug_05` (`assets/models/decor/rug_05.glb`): Cream oval with a rose scalloped edge and a sage medallion.
 - `rug_06` (`assets/models/decor/rug_06.glb`): Sage and cream checks with a narrow cream border.
 
+## rug_minimal
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/rug_minimal.blend`.
+- Contact sheet: [rug_minimal.jpg](asset_previews/rug_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `rug_minimal_01` | Minimal grey rug | 2.40 × 1.70 × 0.01 | 120 | none | generated | ok | ok |
+
+- `rug_minimal_01` (`assets/models/decor/rug_minimal_01.glb`): Plain warm-grey wool rug with a bound edge.
+
 ## table_lamp
 
 - Category `decor`, priority P3, room: nightstands, desks.
@@ -1092,6 +1347,19 @@ Contents:
 - `table_lamp_04` (`assets/models/decor/table_lamp_04.glb`): Cream house with a pink roof and glowing windows.
 - `table_lamp_05` (`assets/models/decor/table_lamp_05.glb`): Turned brass candlestick base with a pleated cream shade.
 - `table_lamp_06` (`assets/models/decor/table_lamp_06.glb`): Glowing cratered moon on a little walnut stand: a night light for the children's rooms.
+
+## table_lamp_minimal
+
+- Category `decor`, priority P3, room: bedroom, living.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/table_lamp_minimal.blend`.
+- Contact sheet: [table_lamp_minimal.jpg](asset_previews/table_lamp_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `table_lamp_minimal_01` | Minimal globe lamp | 0.24 × 0.24 × 0.35 | 596 | cylinder | generated | ok | ok |
+
+- `table_lamp_minimal_01` (`assets/models/decor/table_lamp_minimal_01.glb`): White glass globe on a short black base.
 
 ## teepee
 
@@ -1164,6 +1432,19 @@ Contents:
 - `vase_03` (`assets/models/decor/vase_03.glb`): Round ribbed vase in warm ochre.
 - `vase_04` (`assets/models/decor/vase_04.glb`): Terracotta amphora with ribbing and two loop handles.
 - `vase_05` (`assets/models/decor/vase_05.glb`): Footed fluted teal bowl piled with lemons and one leaf.
+
+## wall_art_minimal
+
+- Category `decor`, priority P3, room: any wall.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/wall_art_minimal.blend`.
+- Contact sheet: [wall_art_minimal.jpg](asset_previews/wall_art_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wall_art_minimal_01` | Minimal ink arc print | 0.80 × 0.04 × 1.00 | 172 | none | generated | ok | ok |
+
+- `wall_art_minimal_01` (`assets/models/decor/wall_art_minimal_01.glb`): Large thin black frame with one ink arc on white. Hangs on a wall; origin at the bottom.
 
 ## wall_clock
 
@@ -1283,6 +1564,19 @@ Contents:
 - `plant_06` (`assets/models/plants/plant_06.glb`): Tall stems of big paddle leaves and one orange flower in a terracotta pot.
 - `plant_07` (`assets/models/plants/plant_07.glb`): Single trunk with broad dark leaves in a white belly pot.
 - `plant_08` (`assets/models/plants/plant_08.glb`): Branched column cactus, a barrel cactus and a small one in a concrete trough, two with flowers.
+
+## plant_minimal
+
+- Category `plants`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/plants/plant_minimal.blend`.
+- Contact sheet: [plant_minimal.jpg](asset_previews/plant_minimal.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `plant_minimal_01` | Snake plant | 0.32 × 0.32 × 1.08 | 284 | cylinder | generated | ok | ok |
+
+- `plant_minimal_01` (`assets/models/plants/plant_minimal_01.glb`): Tall snake plant in a white cylinder pot.
 
 ## planter
 

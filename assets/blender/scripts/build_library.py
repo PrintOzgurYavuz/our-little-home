@@ -25,7 +25,7 @@ PREVIEW_DIR = os.path.join(PROJECT, "docs", "asset_previews")
 
 import olh_kit  # noqa: E402
 
-FAMILY_MODULES = ["cameras", "living", "kitchen", "bedroom", "decor", "outdoor", "home_extras", "bath_garden", "props", "party_home"]
+FAMILY_MODULES = ["cameras", "living", "kitchen", "bedroom", "decor", "outdoor", "home_extras", "bath_garden", "props", "party_home", "style_minimalist"]
 
 
 def all_families():
@@ -193,6 +193,9 @@ def build_family(family, render=True):
             "id": variant["id"],
             "name": variant["name"],
             "family": family["family"],
+            "group": family["group"],
+            "type": family.get("type", family["family"]),
+            "style": variant.get("style", family.get("style", "core")),
             "category": family["category"],
             "room": family["room"],
             "replaces": family["replaces"],

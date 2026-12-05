@@ -2125,3 +2125,14 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 - Every item in `docs/BLENDER_BACKLOG.md` is now ticked.
 - Library now 268 models; verify, Godot import and `asset_library_test` pass.
 - Visual checks come only from Blender Workbench contact sheets. Nothing is placed in the villa, and no game logic changed.
+
+### 5 December 2026 --- Backup, showroom, style libraries begin
+
+- The user changed the rule: models may now be tried in the game, as long as a clear backup is made first.
+  - Backup: tag `backup-2026-12-05-pre-showroom` (pushed), plus `C:\Users\yavuz\OurLittleHome_Backups\2026-12-05_pre-showroom\`, which holds a git bundle, a project zip and a save-data zip.
+- New `tools/showroom.tscn`: lays out library models on a floor with the game's environment and lighting, and saves screenshots. Pages are kept in `docs/showroom/`, which git ignores.
+  - All 268 models load and render in Godot.
+  - The warm villa light makes whites and greys read cream, and woods read lighter than in Blender.
+- The library now records `type` and `style` for each asset.
+- New `docs/STYLE_LIBRARIES_PLAN.md`: 10 styles × 21 types, about 40 wall finishes and 25 floors, and how a Decorate mode would save choices per room. Purchases are an idea only; no payment code exists.
+- Style 1, minimalist: 21 models (`families/style_minimalist.py`). Library now 289; verify, Godot import and `asset_library_test` pass. Nothing is placed in the villa yet.

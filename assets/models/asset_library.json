@@ -1109,6 +1109,48 @@
    }
   },
   {
+   "id": "floor_lamp_minimal_01",
+   "name": "Minimal arc floor lamp",
+   "family": "floor_lamp_minimal",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black tube lamp arcing to a small white dome.",
+   "blend": "assets/blender/decor/floor_lamp_minimal.blend",
+   "glb": "assets/models/decor/floor_lamp_minimal_01.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_minimal_01.glb",
+   "size_m": [
+    0.576,
+    0.3,
+    1.762
+   ],
+   "target_m": [
+    null,
+    null,
+    1.8
+   ],
+   "triangles": 502,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_mirror_01",
    "name": "Arched leaning mirror",
    "family": "floor_mirror",
@@ -1598,6 +1640,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/party_decor.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_minimal_01",
+   "name": "Minimal cone pendant",
+   "family": "pendant_lamp_minimal",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Matte white cone pendant on a thin cord. Ceiling lamp: the top of the model touches the ceiling.",
+   "blend": "assets/blender/decor/pendant_lamp_minimal.blend",
+   "glb": "assets/models/decor/pendant_lamp_minimal_01.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_minimal_01.glb",
+   "size_m": [
+    0.4,
+    0.4,
+    0.865
+   ],
+   "target_m": [
+    null,
+    null,
+    1.0
+   ],
+   "triangles": 392,
+   "materials": [
+    "matte_white",
+    "charcoal",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -2214,6 +2298,47 @@
    }
   },
   {
+   "id": "rug_minimal_01",
+   "name": "Minimal grey rug",
+   "family": "rug_minimal",
+   "group": "living",
+   "type": "rug",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Plain warm-grey wool rug with a bound edge.",
+   "blend": "assets/blender/decor/rug_minimal.blend",
+   "glb": "assets/models/decor/rug_minimal_01.glb",
+   "res_path": "res://assets/models/decor/rug_minimal_01.glb",
+   "size_m": [
+    2.4,
+    1.7,
+    0.014
+   ],
+   "target_m": [
+    2.4,
+    1.7,
+    null
+   ],
+   "triangles": 120,
+   "materials": [
+    "felt_grey",
+    "warm_grey"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "table_lamp_01",
    "name": "Glazed gourd lamp",
    "family": "table_lamp",
@@ -2444,6 +2569,47 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/table_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_minimal_01",
+   "name": "Minimal globe lamp",
+   "family": "table_lamp_minimal",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "bedroom, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White glass globe on a short black base.",
+   "blend": "assets/blender/decor/table_lamp_minimal.blend",
+   "glb": "assets/models/decor/table_lamp_minimal_01.glb",
+   "res_path": "res://assets/models/decor/table_lamp_minimal_01.glb",
+   "size_m": [
+    0.24,
+    0.24,
+    0.35
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 596,
+   "materials": [
+    "metal_black",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -3014,6 +3180,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_minimal_01",
+   "name": "Minimal ink arc print",
+   "family": "wall_art_minimal",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "minimalist",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Large thin black frame with one ink arc on white. Hangs on a wall; origin at the bottom.",
+   "blend": "assets/blender/decor/wall_art_minimal.blend",
+   "glb": "assets/models/decor/wall_art_minimal_01.glb",
+   "res_path": "res://assets/models/decor/wall_art_minimal_01.glb",
+   "size_m": [
+    0.8,
+    0.036,
+    1.0
+   ],
+   "target_m": [
+    0.8,
+    null,
+    1.0
+   ],
+   "triangles": 172,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -3648,6 +3856,47 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/armchair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_minimal_01",
+   "name": "Minimal cube armchair",
+   "family": "armchair_minimal",
+   "group": "living",
+   "type": "armchair",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Square grey cube armchair on a black recess.",
+   "blend": "assets/blender/furniture/armchair_minimal.blend",
+   "glb": "assets/models/furniture/armchair_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/armchair_minimal_01.glb",
+   "size_m": [
+    0.82,
+    0.85,
+    0.691
+   ],
+   "target_m": [
+    0.82,
+    0.85,
+    null
+   ],
+   "triangles": 872,
+   "materials": [
+    "metal_black",
+    "warm_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -4381,6 +4630,50 @@
    }
   },
   {
+   "id": "bed_double_minimal_01",
+   "name": "Minimal platform bed",
+   "family": "bed_double_minimal",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Low ash platform bed with a grey padded headboard and white linen.",
+   "blend": "assets/blender/furniture/bed_double_minimal.blend",
+   "glb": "assets/models/furniture/bed_double_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/bed_double_minimal_01.glb",
+   "size_m": [
+    1.9,
+    2.205,
+    0.975
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1088,
+   "materials": [
+    "metal_black",
+    "ash",
+    "matte_white",
+    "linen",
+    "warm_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bed_single_01",
    "name": "Little house bed",
    "family": "bed_single",
@@ -4780,6 +5073,51 @@
    }
   },
   {
+   "id": "bookshelf_minimal_01",
+   "name": "Minimal steel bookshelf",
+   "family": "bookshelf_minimal",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Thin black frame with ash shelves, a few books and a vase.",
+   "blend": "assets/blender/furniture/bookshelf_minimal.blend",
+   "glb": "assets/models/furniture/bookshelf_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_minimal_01.glb",
+   "size_m": [
+    0.9,
+    0.35,
+    1.9
+   ],
+   "target_m": [
+    0.9,
+    0.35,
+    1.9
+   ],
+   "triangles": 472,
+   "materials": [
+    "metal_black",
+    "ash",
+    "matte_white",
+    "warm_grey",
+    "linen",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "clothes_rail_01",
    "name": "Brass clothes rail",
    "family": "clothes_rail",
@@ -5131,6 +5469,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/coffee_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_minimal_01",
+   "name": "Minimal slab coffee table",
+   "family": "coffee_table_minimal",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Low white slab table on a recessed black base, one book and a bowl.",
+   "blend": "assets/blender/furniture/coffee_table_minimal.blend",
+   "glb": "assets/models/furniture/coffee_table_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_minimal_01.glb",
+   "size_m": [
+    1.2,
+    0.6,
+    0.41
+   ],
+   "target_m": [
+    1.2,
+    0.6,
+    null
+   ],
+   "triangles": 426,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "warm_grey",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -5620,6 +6001,90 @@
    }
   },
   {
+   "id": "desk_chair_minimal_01",
+   "name": "Minimal felt task chair",
+   "family": "desk_chair_minimal",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Grey felt shell on a black four-star base.",
+   "blend": "assets/blender/furniture/desk_chair_minimal.blend",
+   "glb": "assets/models/furniture/desk_chair_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_minimal_01.glb",
+   "size_m": [
+    0.48,
+    0.467,
+    0.717
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 588,
+   "materials": [
+    "metal_black",
+    "rubber",
+    "felt_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_minimal_01",
+   "name": "Minimal desk",
+   "family": "desk_minimal",
+   "group": "study",
+   "type": "desk",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White desk on black sled frames with a slim drawer and a closed laptop.",
+   "blend": "assets/blender/furniture/desk_minimal.blend",
+   "glb": "assets/models/furniture/desk_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/desk_minimal_01.glb",
+   "size_m": [
+    1.4,
+    0.65,
+    0.776
+   ],
+   "target_m": [
+    1.4,
+    0.65,
+    0.76
+   ],
+   "triangles": 300,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "warm_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_chair_01",
    "name": "Oak spindle chair",
    "family": "dining_chair",
@@ -5859,6 +6324,47 @@
    }
   },
   {
+   "id": "dining_chair_minimal_01",
+   "name": "Minimal dining chair",
+   "family": "dining_chair_minimal",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black steel frame chair with an ash seat and back panel.",
+   "blend": "assets/blender/furniture/dining_chair_minimal.blend",
+   "glb": "assets/models/furniture/dining_chair_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_minimal_01.glb",
+   "size_m": [
+    0.44,
+    0.44,
+    0.82
+   ],
+   "target_m": [
+    0.44,
+    0.44,
+    0.82
+   ],
+   "triangles": 288,
+   "materials": [
+    "metal_black",
+    "ash"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_table_01",
    "name": "Farmhouse oak table",
    "family": "dining_table",
@@ -6058,6 +6564,47 @@
    }
   },
   {
+   "id": "dining_table_minimal_01",
+   "name": "Minimal dining table",
+   "family": "dining_table_minimal",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Ash slab top on two thin black rectangle frames.",
+   "blend": "assets/blender/furniture/dining_table_minimal.blend",
+   "glb": "assets/models/furniture/dining_table_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/dining_table_minimal_01.glb",
+   "size_m": [
+    1.8,
+    0.9,
+    0.75
+   ],
+   "target_m": [
+    1.8,
+    0.9,
+    0.75
+   ],
+   "triangles": 180,
+   "materials": [
+    "metal_black",
+    "ash"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dresser_01",
    "name": "Six-drawer chest",
    "family": "dresser",
@@ -6213,6 +6760,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/dresser.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_minimal_01",
+   "name": "Minimal ash dresser",
+   "family": "dresser_minimal",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Six flush ash drawers with cut pulls on thin black legs.",
+   "blend": "assets/blender/furniture/dresser_minimal.blend",
+   "glb": "assets/models/furniture/dresser_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/dresser_minimal_01.glb",
+   "size_m": [
+    1.2,
+    0.472,
+    0.8
+   ],
+   "target_m": [
+    1.2,
+    0.45,
+    0.8
+   ],
+   "triangles": 300,
+   "materials": [
+    "metal_black",
+    "ash",
+    "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -6499,6 +7088,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/nightstand.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_minimal_01",
+   "name": "Minimal nightstand",
+   "family": "nightstand_minimal",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White handleless box with one drawer and a globe light.",
+   "blend": "assets/blender/furniture/nightstand_minimal.blend",
+   "glb": "assets/models/furniture/nightstand_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/nightstand_minimal_01.glb",
+   "size_m": [
+    0.45,
+    0.401,
+    0.56
+   ],
+   "target_m": [
+    0.45,
+    0.38,
+    null
+   ],
+   "triangles": 448,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "warm_grey",
+    "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -6947,6 +7579,47 @@
    }
   },
   {
+   "id": "side_table_minimal_01",
+   "name": "Minimal pedestal side table",
+   "family": "side_table_minimal",
+   "group": "living",
+   "type": "side_table",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round ash top on a single black steel stem.",
+   "blend": "assets/blender/furniture/side_table_minimal.blend",
+   "glb": "assets/models/furniture/side_table_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/side_table_minimal_01.glb",
+   "size_m": [
+    0.44,
+    0.44,
+    0.535
+   ],
+   "target_m": [
+    0.44,
+    0.44,
+    0.535
+   ],
+   "triangles": 532,
+   "materials": [
+    "metal_black",
+    "ash"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "sideboard_01",
    "name": "Oak slatted sideboard",
    "family": "sideboard",
@@ -7061,6 +7734,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sideboard.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_minimal_01",
+   "name": "Minimal sideboard",
+   "family": "sideboard_minimal",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White handleless four-door sideboard with a vase and a tray.",
+   "blend": "assets/blender/furniture/sideboard_minimal.blend",
+   "glb": "assets/models/furniture/sideboard_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/sideboard_minimal_01.glb",
+   "size_m": [
+    1.8,
+    0.471,
+    1.1
+   ],
+   "target_m": [
+    1.8,
+    0.45,
+    null
+   ],
+   "triangles": 500,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "warm_grey",
+    "ash"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -7312,6 +8028,49 @@
     "seat_height": 0.44
    },
    "preview": "docs/asset_previews/sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_minimal_01",
+   "name": "Minimal low sofa",
+   "family": "sofa_minimal",
+   "group": "living",
+   "type": "sofa",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Low deep grey three-seater on a recessed black plinth, two plain cushions.",
+   "blend": "assets/blender/furniture/sofa_minimal.blend",
+   "glb": "assets/models/furniture/sofa_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/sofa_minimal_01.glb",
+   "size_m": [
+    2.2,
+    0.95,
+    0.817
+   ],
+   "target_m": [
+    2.2,
+    0.95,
+    null
+   ],
+   "triangles": 1248,
+   "materials": [
+    "metal_black",
+    "warm_grey",
+    "linen",
+    "matte_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -7606,6 +8365,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/tv_unit.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_minimal_01",
+   "name": "Minimal low TV board",
+   "family": "tv_unit_minimal",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Long white low board with handleless drawers and an open grey centre.",
+   "blend": "assets/blender/furniture/tv_unit_minimal.blend",
+   "glb": "assets/models/furniture/tv_unit_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_minimal_01.glb",
+   "size_m": [
+    1.8,
+    0.421,
+    0.42
+   ],
+   "target_m": [
+    1.8,
+    0.4,
+    0.42
+   ],
+   "triangles": 336,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "warm_grey",
+    "ash"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -7951,6 +8753,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/wardrobe.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_minimal_01",
+   "name": "Minimal wardrobe",
+   "family": "wardrobe_minimal",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "minimalist",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Tall white three-door handleless wardrobe.",
+   "blend": "assets/blender/furniture/wardrobe_minimal.blend",
+   "glb": "assets/models/furniture/wardrobe_minimal_01.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_minimal_01.glb",
+   "size_m": [
+    1.5,
+    0.623,
+    2.2
+   ],
+   "target_m": [
+    1.5,
+    0.6,
+    2.2
+   ],
+   "triangles": 192,
+   "materials": [
+    "metal_black",
+    "matte_white",
+    "warm_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -10637,6 +11481,49 @@
    }
   },
   {
+   "id": "plant_minimal_01",
+   "name": "Snake plant",
+   "family": "plant_minimal",
+   "group": "plants",
+   "type": "plant",
+   "style": "minimalist",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Tall snake plant in a white cylinder pot.",
+   "blend": "assets/blender/plants/plant_minimal.blend",
+   "glb": "assets/models/plants/plant_minimal_01.glb",
+   "res_path": "res://assets/models/plants/plant_minimal_01.glb",
+   "size_m": [
+    0.32,
+    0.32,
+    1.08
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 284,
+   "materials": [
+    "matte_white",
+    "soil",
+    "leaf_dark",
+    "leaf"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "planter_01",
    "name": "Urn with ball shrub",
    "family": "planter",
@@ -11017,7 +11904,7 @@
    }
   }
  ],
- "generated": "2026-12-05 02:19",
+ "generated": "2026-12-05 08:44",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",
