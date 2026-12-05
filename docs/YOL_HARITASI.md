@@ -1,0 +1,78 @@
+# Yol haritası: Eşya seçme sistemi
+
+5 Aralık 2026'da senin isteğinle başladı: "Evdeki eşyaları kütüphanedeki modellerden seçebilelim."
+
+Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştiririz. Çalışırken bu dosyayı okuyarak ilerliyorum ve biten maddeleri işaretliyorum.
+
+## Verdiğim kararlar
+
+- **Adı:** Oyunda **Furnish** (Döşe). Decorate'in yanında, duraklatma menüsünden açılır.
+- **"Yer" mantığı:** Villadaki her eşya yeri (salondaki kanepe, sol koltuk, sehpa, yatak, havuz başındaki şezlonglar…) bir **yer**dir.
+  - Her yerin bir türü vardır: kanepe, koltuk, sehpa, yemek sandalyesi, yatak vb.
+  - Bir yere sadece kendi türündeki modeller seçilebilir. Kanepe yerine yatak konamaz.
+- **Varsayılan değişmez:** Bir şey seçilmedikçe ev bugünkü gibi görünür ("Original"). Kimsenin kaydı ve evi kendiliğinden değişmez.
+- **Yerleştirme:**
+  - Seçilen model yerin alanına ortalanır ve sırtı duvara döner.
+  - Gerçek ölçüsüyle durur; alana sığmıyorsa orantılı küçülür, büzülmez. Halılar alana yayılır.
+  - Eşyanın üstündeki süsler (lamba, kitap, laptop) yeni yüksekliğe taşınır.
+  - Çarpışma kutusu aynı kalır, oyuncu eşyanın içinden geçmez.
+- **Malzeme bağlantısı:**
+  - Seçilen her model, dünkü malzeme sistemiyle uyumludur. Panelde "Change materials" düğmesi olur.
+  - Malzeme seçimi yer + model çifti için ayrı tutulur. Kanepeyi değiştirip geri dönünce eski renkler geri gelir.
+- **Kayıt:** Her ev için yeni bir dosya, `furniture_choices.json`. Dekorasyon kaydıyla aynı güvenlik kuralları geçerli:
+  - atomik yazma;
+  - `.bak` yedek;
+  - bozuk dosyanın üzerine yazılmaz.
+- **Dokunulmayacaklar:** buzdolabı (fotoğraflı kapılar), mutfak tezgâhı, anılar, mektuplar, fotoğraflar ve kameralar.
+- **Banyo eşyaları** (küvet, klozet, lavabo) türü olan yerler olarak eklenir. Duş tabanı kalır.
+- **Önce yedek:** Villa ve SaveManager değişeceği için yeni tarihli yedek alınır.
+
+## Adımlar
+
+### Faz 1: Eşya seçme sistemi (asıl istek)
+
+- [ ] 1. Tarihli yedek: git etiketi, repo bundle ve kayıt verisi zip'i.
+- [ ] 2. Yer kuralları dosyası `content/furniture_places.json`:
+  - türler ve kabul ettikleri model aileleri;
+  - villadaki her eşya yerinin türü.
+- [ ] 3. SaveManager'a `furniture_choices.json` deposu: ev başına, doğrulamalı, `.bak` ve salt-okunur korumalı.
+- [ ] 4. Villada uygulama:
+  - eski parçayı gizle, seçilen modeli yerleştir;
+  - süsleri taşı;
+  - malzeme seçimlerini uygula.
+- [ ] 5. Furnish paneli:
+  - oda, yer listesi, stil filtresi, model ızgarası;
+  - canlı ön izleme;
+  - Keep, Undo, Close;
+  - "Change materials" düğmesi.
+- [ ] 6. Model küçük resimleri: her aday model için önceden render edilmiş küçük resim.
+- [ ] 7. Bahçe ve havuz yerleri: şezlonglar, oturma köşesi kanepesi ve koltukları, ateş masası, balkon.
+- [ ] 8. Tek tıkla oda stili: "Bu odayı İskandinav yap" gibi; odadaki her yere o stilin parçası önizlenir.
+- [ ] 9. Testler, oyunda ekran görüntüleri, belgeler (`docs/FURNITURE_SYSTEM.md`), değişiklik günlüğü, commit.
+
+### Faz 2: İzin gerektirmeyen ekstralar (Faz 1 bitip zaman kalırsa)
+
+- [ ] Görsel olarak hiç bakılmamış 4 dekor ailesi (saat, masa objesi, kavanoz, kitap desteği) için showroom kontrolü.
+- [ ] Bekleyen commitleri GitHub'a gönderme (itch.io yok).
+- [ ] Furnish açıkken eşyaya bakıp E'ye basınca o yerin seçilmesi.
+- [ ] Işığı koruyan abajur malzemesi, böylece lamba abajurları da değişebilir.
+
+## Sonraki fikirler (şimdi yapılmayacak)
+
+- **Dükkan binaları (senin fikrin):** Mahalledeki bazı binalar dükkan olur; içine girip eşyayı orada görür ve seçersin.
+  - **Değerlendirmem:** Satış sürümü için mantıklı ve oyuna "gezme" hissi katar. Duoloft gibi rakiplerde bu yok.
+  - **Temeli hazır:** Furnish sisteminin "yer + aday modeller + kayıt" yapısı aynen kullanılır. Dükkan sadece başka bir arayüz olur: rafta duran gerçek modeller ve "Bunu salona koy" düğmesi.
+  - **Gerekenler:**
+    - binaların içi;
+    - her stile bir dükkan, örneğin İskandinav dükkanı;
+    - satın alma ya da kilit açma kuralı, örneğin oyun içi para.
+  - **Dikkat:** Naz'ın doğum günü sürümünde gerekmez. Doğum gününden sonra satış planıyla birlikte ele alınmalı.
+- Furnish ve Decorate seçimlerini Supabase ile partnerin cihazına eşitleme.
+- Serbest yerleştirme: yeni bir yere eşya ekleme, taşıma, döndürme. Bu çok daha büyük bir iş.
+- Ses üretimi (ACE-Step ve Stable Audio Open Small); senin kararını bekliyor.
+- Telefondan iş bırakma (`docs/INBOX.md`); senin kararını bekliyor.
+- Mobil sürüm için performans hafifletme.
+
+## İlerleme notları
+
+(Her adım bitince buraya kısa not düşeceğim.)
