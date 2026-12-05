@@ -1237,6 +1237,48 @@
    }
   },
   {
+   "id": "floor_lamp_rustic_01",
+   "name": "Wrought iron lamp",
+   "family": "floor_lamp_rustic",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "rustic",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Twisted wrought iron floor lamp with a burlap drum shade.",
+   "blend": "assets/blender/decor/floor_lamp_rustic.blend",
+   "glb": "assets/models/decor/floor_lamp_rustic_01.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_rustic_01.glb",
+   "size_m": [
+    0.5,
+    0.488,
+    1.614
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 984,
+   "materials": [
+    "metal_black",
+    "wicker",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_lamp_scandi_01",
    "name": "Scandi tripod lamp",
    "family": "floor_lamp_scandi",
@@ -1895,6 +1937,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/pendant_lamp_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_rustic_01",
+   "name": "Wagon wheel chandelier",
+   "family": "pendant_lamp_rustic",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "rustic",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Wagon-wheel chandelier with six candle bulbs on iron chains.",
+   "blend": "assets/blender/decor/pendant_lamp_rustic.blend",
+   "glb": "assets/models/decor/pendant_lamp_rustic_01.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_rustic_01.glb",
+   "size_m": [
+    0.85,
+    0.85,
+    0.78
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1548,
+   "materials": [
+    "metal_black",
+    "wood_dark",
+    "cream",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -2681,6 +2766,50 @@
    }
   },
   {
+   "id": "rug_rustic_01",
+   "name": "Braided rug",
+   "family": "rug_rustic",
+   "group": "living",
+   "type": "rug",
+   "style": "rustic",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Oval braided rug in rust, cream, sage and navy.",
+   "blend": "assets/blender/decor/rug_rustic.blend",
+   "glb": "assets/models/decor/rug_rustic_01.glb",
+   "res_path": "res://assets/models/decor/rug_rustic_01.glb",
+   "size_m": [
+    2.0,
+    1.44,
+    0.048
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2316,
+   "materials": [
+    "rust",
+    "cream",
+    "sage",
+    "navy",
+    "wood_mid"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "rug_scandi_01",
    "name": "Scandi wool rug",
    "family": "rug_scandi",
@@ -3079,6 +3208,50 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/table_lamp_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_rustic_01",
+   "name": "Crock lamp",
+   "family": "table_lamp_rustic",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "rustic",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Stoneware crock lamp with a blue band and a linen shade.",
+   "blend": "assets/blender/decor/table_lamp_rustic.blend",
+   "glb": "assets/models/decor/table_lamp_rustic_01.glb",
+   "res_path": "res://assets/models/decor/table_lamp_rustic_01.glb",
+   "size_m": [
+    0.345,
+    0.345,
+    0.504
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 800,
+   "materials": [
+    "chalk_white",
+    "navy",
+    "metal_black",
+    "linen",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -3821,6 +3994,51 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/wall_art_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_rustic_01",
+   "name": "Eucalyptus wreath",
+   "family": "wall_art_rustic",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "rustic",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Eucalyptus wreath hanging from a pine plank on a linen ribbon.",
+   "blend": "assets/blender/decor/wall_art_rustic.blend",
+   "glb": "assets/models/decor/wall_art_rustic_01.glb",
+   "res_path": "res://assets/models/decor/wall_art_rustic_01.glb",
+   "size_m": [
+    0.7,
+    0.072,
+    0.82
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1120,
+   "materials": [
+    "knotty_pine",
+    "linen",
+    "sage",
+    "leaf_light",
+    "leaf",
+    "wood_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -4624,6 +4842,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/armchair_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_rustic_01",
+   "name": "Farmhouse wingback",
+   "family": "armchair_rustic",
+   "group": "living",
+   "type": "armchair",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rust wingback with roll arms on bun feet and a plaid pillow.",
+   "blend": "assets/blender/furniture/armchair_rustic.blend",
+   "glb": "assets/models/furniture/armchair_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/armchair_rustic_01.glb",
+   "size_m": [
+    0.88,
+    0.91,
+    1.1
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2456,
+   "materials": [
+    "knotty_pine",
+    "rust",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -5532,6 +5792,53 @@
    }
   },
   {
+   "id": "bed_double_rustic_01",
+   "name": "Iron farmhouse bed",
+   "family": "bed_double_rustic",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Wrought iron bed with brass finials and a patchwork quilt.",
+   "blend": "assets/blender/furniture/bed_double_rustic.blend",
+   "glb": "assets/models/furniture/bed_double_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/bed_double_rustic_01.glb",
+   "size_m": [
+    1.727,
+    2.16,
+    1.305
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2720,
+   "materials": [
+    "metal_black",
+    "brass",
+    "chalk_white",
+    "cream",
+    "rust",
+    "navy",
+    "damask",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bed_double_scandi_01",
    "name": "Scandi slatted bed",
    "family": "bed_double_scandi",
@@ -6117,6 +6424,55 @@
    }
   },
   {
+   "id": "bookshelf_rustic_01",
+   "name": "Pine bookcase",
+   "family": "bookshelf_rustic",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Knotty pine bookcase with a crown, baskets, jars and books.",
+   "blend": "assets/blender/furniture/bookshelf_rustic.blend",
+   "glb": "assets/models/furniture/bookshelf_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_rustic_01.glb",
+   "size_m": [
+    1.08,
+    0.404,
+    1.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1156,
+   "materials": [
+    "knotty_pine",
+    "wood_mid",
+    "wicker",
+    "rust",
+    "cream",
+    "sage",
+    "navy",
+    "glass",
+    "metal_black",
+    "chalk_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bookshelf_scandi_01",
    "name": "Scandi ladder shelf",
    "family": "bookshelf_scandi",
@@ -6646,6 +7002,50 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/coffee_table_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_rustic_01",
+   "name": "Pine X coffee table",
+   "family": "coffee_table_rustic",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chunky knotty pine table with an X front, a basket and an iron lantern.",
+   "blend": "assets/blender/furniture/coffee_table_rustic.blend",
+   "glb": "assets/models/furniture/coffee_table_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_rustic_01.glb",
+   "size_m": [
+    1.3,
+    0.7,
+    0.71
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 920,
+   "materials": [
+    "knotty_pine",
+    "wicker",
+    "metal_black",
+    "cream",
+    "fire_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -7304,6 +7704,47 @@
    }
   },
   {
+   "id": "desk_chair_rustic_01",
+   "name": "Windsor chair",
+   "family": "desk_chair_rustic",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pine Windsor chair with a bow back and a rust seat pad.",
+   "blend": "assets/blender/furniture/desk_chair_rustic.blend",
+   "glb": "assets/models/furniture/desk_chair_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_rustic_01.glb",
+   "size_m": [
+    0.512,
+    0.511,
+    0.976
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 736,
+   "materials": [
+    "knotty_pine",
+    "rust"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_chair_scandi_01",
    "name": "Scandi shell chair",
    "family": "desk_chair_scandi",
@@ -7473,6 +7914,51 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/desk_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_rustic_01",
+   "name": "Farmhouse writing desk",
+   "family": "desk_rustic",
+   "group": "study",
+   "type": "desk",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pine writing desk on turned legs with books and a lantern.",
+   "blend": "assets/blender/furniture/desk_rustic.blend",
+   "glb": "assets/models/furniture/desk_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/desk_rustic_01.glb",
+   "size_m": [
+    1.379,
+    0.65,
+    0.944
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1094,
+   "materials": [
+    "knotty_pine",
+    "metal_black",
+    "rust",
+    "cream",
+    "navy",
+    "glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -7885,6 +8371,47 @@
    }
   },
   {
+   "id": "dining_chair_rustic_01",
+   "name": "Ladder-back chair",
+   "family": "dining_chair_rustic",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk white ladder-back chair with a rush seat.",
+   "blend": "assets/blender/furniture/dining_chair_rustic.blend",
+   "glb": "assets/models/furniture/dining_chair_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_rustic_01.glb",
+   "size_m": [
+    0.448,
+    0.424,
+    1.014
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 476,
+   "materials": [
+    "chalk_white",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_chair_scandi_01",
    "name": "Scandi spindle chair",
    "family": "dining_chair_scandi",
@@ -8248,6 +8775,49 @@
    }
   },
   {
+   "id": "dining_table_rustic_01",
+   "name": "Farmhouse trestle table",
+   "family": "dining_table_rustic",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Thick pine trestle table with a linen runner and a basket.",
+   "blend": "assets/blender/furniture/dining_table_rustic.blend",
+   "glb": "assets/models/furniture/dining_table_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/dining_table_rustic_01.glb",
+   "size_m": [
+    2.0,
+    0.946,
+    0.844
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1344,
+   "materials": [
+    "knotty_pine",
+    "wood_dark",
+    "linen",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_table_scandi_01",
    "name": "Scandi oval table",
    "family": "dining_table_scandi",
@@ -8575,6 +9145,47 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/dresser_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_rustic_01",
+   "name": "Pine chest",
+   "family": "dresser_rustic",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Knotty pine five-drawer chest with iron cup pulls.",
+   "blend": "assets/blender/furniture/dresser_rustic.blend",
+   "glb": "assets/models/furniture/dresser_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/dresser_rustic_01.glb",
+   "size_m": [
+    1.04,
+    0.52,
+    1.05
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1808,
+   "materials": [
+    "knotty_pine",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -9039,6 +9650,50 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/nightstand_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_rustic_01",
+   "name": "Pine nightstand",
+   "family": "nightstand_rustic",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Pine nightstand on turned legs with a drawer, a basket and a candle jar.",
+   "blend": "assets/blender/furniture/nightstand_rustic.blend",
+   "glb": "assets/models/furniture/nightstand_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/nightstand_rustic_01.glb",
+   "size_m": [
+    0.54,
+    0.44,
+    0.775
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1040,
+   "materials": [
+    "knotty_pine",
+    "metal_black",
+    "wicker",
+    "glass",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -9658,6 +10313,50 @@
    }
   },
   {
+   "id": "side_table_rustic_01",
+   "name": "Tree stump table",
+   "family": "side_table_rustic",
+   "group": "living",
+   "type": "side_table",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Bark-sided stump side table with growth rings and lavender.",
+   "blend": "assets/blender/furniture/side_table_rustic.blend",
+   "glb": "assets/models/furniture/side_table_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/side_table_rustic_01.glb",
+   "size_m": [
+    0.4,
+    0.39,
+    0.68
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1088,
+   "materials": [
+    "wood_dark",
+    "knotty_pine",
+    "wood_mid",
+    "cream",
+    "flower_lilac"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "side_table_scandi_01",
    "name": "Scandi stool table",
    "family": "side_table_scandi",
@@ -9941,6 +10640,53 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sideboard_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_rustic_01",
+   "name": "Farmhouse buffet",
+   "family": "sideboard_rustic",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk white buffet with a pine top, plates and a jug of greenery.",
+   "blend": "assets/blender/furniture/sideboard_rustic.blend",
+   "glb": "assets/models/furniture/sideboard_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/sideboard_rustic_01.glb",
+   "size_m": [
+    1.65,
+    0.528,
+    1.15
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3100,
+   "materials": [
+    "chalk_white",
+    "knotty_pine",
+    "metal_black",
+    "ceramic_white",
+    "cream",
+    "sage",
+    "leaf_light",
+    "flower_cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -10365,6 +11111,50 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sofa_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_rustic_01",
+   "name": "Farmhouse roll-arm sofa",
+   "family": "sofa_rustic",
+   "group": "living",
+   "type": "sofa",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Slipcovered linen roll-arm sofa on pine bun feet with plaid pillows and a throw.",
+   "blend": "assets/blender/furniture/sofa_rustic.blend",
+   "glb": "assets/models/furniture/sofa_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/sofa_rustic_01.glb",
+   "size_m": [
+    2.186,
+    0.96,
+    0.916
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3268,
+   "materials": [
+    "knotty_pine",
+    "chalk_white",
+    "rust",
+    "cream",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -10836,6 +11626,50 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/tv_unit_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_rustic_01",
+   "name": "Farmhouse console",
+   "family": "tv_unit_rustic",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk white console with X barn doors, baskets and a pine top.",
+   "blend": "assets/blender/furniture/tv_unit_rustic.blend",
+   "glb": "assets/models/furniture/tv_unit_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_rustic_01.glb",
+   "size_m": [
+    1.74,
+    0.535,
+    0.94
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 724,
+   "materials": [
+    "chalk_white",
+    "knotty_pine",
+    "metal_black",
+    "wood_dark",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -11352,6 +12186,47 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/wardrobe_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_rustic_01",
+   "name": "Farmhouse armoire",
+   "family": "wardrobe_rustic",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "rustic",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk white armoire with a crown and raised panel doors.",
+   "blend": "assets/blender/furniture/wardrobe_rustic.blend",
+   "glb": "assets/models/furniture/wardrobe_rustic_01.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_rustic_01.glb",
+   "size_m": [
+    1.3,
+    0.667,
+    2.05
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1016,
+   "materials": [
+    "chalk_white",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -14211,6 +15086,50 @@
    }
   },
   {
+   "id": "plant_rustic_01",
+   "name": "Olive in a bucket",
+   "family": "plant_rustic",
+   "group": "plants",
+   "type": "plant",
+   "style": "rustic",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Little olive tree in a galvanised bucket.",
+   "blend": "assets/blender/plants/plant_rustic.blend",
+   "glb": "assets/models/plants/plant_rustic_01.glb",
+   "res_path": "res://assets/models/plants/plant_rustic_01.glb",
+   "size_m": [
+    0.553,
+    0.567,
+    1.526
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1652,
+   "materials": [
+    "steel_raw",
+    "soil",
+    "wood_dark",
+    "leaf_light",
+    "sage"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_rustic.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "plant_scandi_01",
    "name": "Fiddle leaf fig",
    "family": "plant_scandi",
@@ -14635,7 +15554,7 @@
    }
   }
  ],
- "generated": "2026-12-05 09:30",
+ "generated": "2026-12-05 09:34",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

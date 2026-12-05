@@ -82,3 +82,4 @@ These are **materials**, not models. Each finish gets an id, a name, a style tag
 | 2026-12-05 | Style 2, Scandinavian: 21 types (`families/style_scandinavian.py`, shared helpers in `families/style_common.py`). Library 310. |
 | 2026-12-05 | Style 3, mid-century modern: 21 types (`families/style_midcentury.py`). Library 331. |
 | 2026-12-05 | Style 4, industrial: 21 types (`families/style_industrial.py`); cognac and reclaimed darkened after the in-game check. Library 352. |
+| 2026-12-05 | Style 5, rustic: 21 types (`families/style_rustic.py`); knotty pine darkened after the in-game check. Library 373. |
