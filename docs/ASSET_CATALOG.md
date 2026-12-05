@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **202** in **57** families (manifest written 2026-12-05 01:59).
+- Assets: **222** in **57** families (manifest written 2026-12-05 02:03).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -24,7 +24,7 @@ Contents:
 - [bed_double](#bed-double) (6)
 - [bed_single](#bed-single) (5)
 - [bookshelf](#bookshelf) (4)
-- [coat_stand](#coat-stand) (2)
+- [coat_stand](#coat-stand) (3)
 - [coffee_table](#coffee-table) (5)
 - [console_table](#console-table) (4)
 - [desk](#desk) (4)
@@ -43,35 +43,35 @@ Contents:
 - [wardrobe](#wardrobe) (4)
 - [refrigerator](#refrigerator) (4)
 - [television](#television) (4)
-- [floor_lamp](#floor-lamp) (4)
+- [floor_lamp](#floor-lamp) (6)
 - [laundry_basket](#laundry-basket) (3)
 - [pet_bed](#pet-bed) (2)
 - [photo_frame](#photo-frame) (4)
 - [record_player](#record-player) (3)
-- [rug](#rug) (4)
-- [table_lamp](#table-lamp) (4)
+- [rug](#rug) (6)
+- [table_lamp](#table-lamp) (6)
 - [towel_stand](#towel-stand) (2)
-- [toy](#toy) (3)
-- [vase](#vase) (3)
+- [toy](#toy) (6)
+- [vase](#vase) (5)
 - [wall_clock](#wall-clock) (3)
-- [wall_mirror](#wall-mirror) (3)
+- [wall_mirror](#wall-mirror) (4)
 - [wall_shelf](#wall-shelf) (3)
-- [flower_vase](#flower-vase) (4)
-- [plant](#plant) (5)
-- [planter](#planter) (3)
+- [flower_vase](#flower-vase) (5)
+- [plant](#plant) (8)
+- [planter](#planter) (4)
 - [bbq](#bbq) (4)
 - [bird_bath](#bird-bath) (2)
 - [dog_house](#dog-house) (2)
 - [fire_table](#fire-table) (2)
 - [garden_armchair](#garden-armchair) (2)
 - [garden_chair](#garden-chair) (3)
-- [garden_lantern](#garden-lantern) (3)
+- [garden_lantern](#garden-lantern) (4)
 - [garden_lounger](#garden-lounger) (4)
 - [garden_sofa](#garden-sofa) (4)
 - [garden_swing](#garden-swing) (2)
 - [garden_table](#garden-table) (4)
 - [outdoor_rug](#outdoor-rug) (3)
-- [parasol](#parasol) (2)
+- [parasol](#parasol) (3)
 - [park_bench](#park-bench) (3)
 
 ## camera
@@ -249,9 +249,11 @@ Contents:
 |---|---|---|---|---|---|---|---|
 | `coat_stand_01` | Turned coat stand | 0.40 × 0.40 × 1.80 | 810 | cylinder r 0.2 | generated | ok | ok |
 | `coat_stand_02` | A-frame coat rack | 0.44 × 0.40 × 1.80 | 532 | cylinder r 0.2 | generated | ok | ok |
+| `coat_stand_03` | Bentwood coat tree | 0.38 × 0.38 × 1.80 | 1102 | cylinder r 0.2 | generated | ok | ok |
 
 - `coat_stand_01` (`assets/models/furniture/coat_stand_01.glb`): Turned wooden pole with six brass-tipped hooks and an ochre coat.
 - `coat_stand_02` (`assets/models/furniture/coat_stand_02.glb`): Oak A-frame with a hook rail, shoe shelf and a basket.
+- `coat_stand_03` (`assets/models/furniture/coat_stand_03.glb`): Dark bentwood tree with curled feet, S-hooks, an umbrella ring and a navy umbrella.
 
 ## coffee_table
 
@@ -618,11 +620,15 @@ Contents:
 | `floor_lamp_02` | Brass arc lamp | 0.34 × 0.83 × 1.46 | 866 | cylinder r 0.15 | generated | ok | ok |
 | `floor_lamp_03` | Paper lantern lamp | 0.43 × 0.43 × 1.54 | 1380 | cylinder r 0.15 | generated | ok | ok |
 | `floor_lamp_04` | Pleated column lamp | 0.48 × 0.48 × 1.54 | 928 | cylinder r 0.15 | generated | ok | ok |
+| `floor_lamp_05` | Opal globe lamp | 0.32 × 0.32 × 1.60 | 860 | cylinder r 0.15 | generated | ok | ok |
+| `floor_lamp_06` | Mushroom floor lamp | 0.60 × 0.60 × 1.60 | 618 | cylinder r 0.15 | generated | ok | ok |
 
 - `floor_lamp_01` (`assets/models/decor/floor_lamp_01.glb`): Three oak legs and a linen drum shade.
 - `floor_lamp_02` (`assets/models/decor/floor_lamp_02.glb`): Stone base, brass arc and a brass dome over a reading spot.
 - `floor_lamp_03` (`assets/models/decor/floor_lamp_03.glb`): Round ribbed paper lantern on a slim black stand.
 - `floor_lamp_04` (`assets/models/decor/floor_lamp_04.glb`): Turned wooden column and a blush pleated shade.
+- `floor_lamp_05` (`assets/models/decor/floor_lamp_05.glb`): Glowing opal globe on a slim brass stem with a travertine base.
+- `floor_lamp_06` (`assets/models/decor/floor_lamp_06.glb`): Flared blush column under a big pink dome that glows from below.
 
 ## laundry_basket
 
@@ -708,11 +714,15 @@ Contents:
 | `rug_02` | Braided oval | 2.00 × 3.00 × 0.02 | 3432 | none | generated | ok | ok |
 | `rug_03` | Diamond border rug | 2.00 × 3.00 × 0.02 | 384 | none | generated | ok | ok |
 | `rug_04` | Shaggy wool rug | 2.00 × 3.00 × 0.04 | 4332 | none | generated | ok | ok |
+| `rug_05` | Scalloped oval rug | 2.02 × 3.00 × 0.02 | 6336 | none | generated | ok | ok |
+| `rug_06` | Checkerboard rug | 2.00 × 3.00 × 0.02 | 432 | none | generated | ok | ok |
 
 - `rug_01` (`assets/models/decor/rug_01.glb`): Wool base with terracotta, ochre and sage stripes and fringed ends.
 - `rug_02` (`assets/models/decor/rug_02.glb`): Concentric rose, cream, sage and terracotta rings.
 - `rug_03` (`assets/models/decor/rug_03.glb`): Rounded cream rug with a denim border and ochre diamonds.
 - `rug_04` (`assets/models/decor/rug_04.glb`): Soft tufts over a rounded cream base.
+- `rug_05` (`assets/models/decor/rug_05.glb`): Cream oval with a rose scalloped edge and a sage medallion.
+- `rug_06` (`assets/models/decor/rug_06.glb`): Sage and cream checks with a narrow cream border.
 
 ## table_lamp
 
@@ -727,11 +737,15 @@ Contents:
 | `table_lamp_02` | Terracotta mushroom lamp | 0.30 × 0.30 × 0.40 | 664 | none | generated | ok | ok |
 | `table_lamp_03` | Brass task lamp | 0.20 × 0.21 × 0.42 | 762 | none | generated | ok | ok |
 | `table_lamp_04` | Little house night light | 0.24 × 0.19 × 0.30 | 260 | none | generated | ok | ok |
+| `table_lamp_05` | Brass candlestick lamp | 0.27 × 0.27 × 0.46 | 648 | none | generated | ok | ok |
+| `table_lamp_06` | Moon lamp | 0.26 × 0.26 × 0.32 | 1312 | none | generated | ok | ok |
 
 - `table_lamp_01` (`assets/models/decor/table_lamp_01.glb`): Sage glazed ceramic gourd with a drum shade.
 - `table_lamp_02` (`assets/models/decor/table_lamp_02.glb`): Rounded mushroom cap on a slim stem.
 - `table_lamp_03` (`assets/models/decor/table_lamp_03.glb`): Bent brass arm and a small sage dome.
 - `table_lamp_04` (`assets/models/decor/table_lamp_04.glb`): Cream house with a pink roof and glowing windows.
+- `table_lamp_05` (`assets/models/decor/table_lamp_05.glb`): Turned brass candlestick base with a pleated cream shade.
+- `table_lamp_06` (`assets/models/decor/table_lamp_06.glb`): Glowing cratered moon on a little walnut stand: a night light for the children's rooms.
 
 ## towel_stand
 
@@ -760,10 +774,16 @@ Contents:
 | `toy_01` | Teddy bear | 0.31 × 0.30 × 0.42 | 1804 | none | generated | ok | ok |
 | `toy_02` | Rocking horse | 0.25 × 0.82 × 0.74 | 1640 | none | generated | ok | ok |
 | `toy_03` | Toy blocks | 0.39 × 0.16 × 0.24 | 1028 | none | generated | ok | ok |
+| `toy_04` | Wooden toy train | 0.49 × 0.12 × 0.18 | 1820 | none | generated | ok | ok |
+| `toy_05` | Dollhouse | 0.56 × 0.32 × 0.60 | 1040 | none | generated | ok | ok |
+| `toy_06` | Plush bunny | 0.21 × 0.31 × 0.48 | 1724 | none | generated | ok | ok |
 
 - `toy_01` (`assets/models/decor/toy_01.glb`): Sitting plush bear with a pink ribbon.
 - `toy_02` (`assets/models/decor/toy_02.glb`): Small cream rocking horse on curved runners.
 - `toy_03` (`assets/models/decor/toy_03.glb`): Pyramid of wooden blocks and a striped ball.
+- `toy_04` (`assets/models/decor/toy_04.glb`): Rose engine with a chimney pulling two wagons of coloured blocks.
+- `toy_05` (`assets/models/decor/toy_05.glb`): Open-front white dollhouse with two floors, a pink roof and tiny furniture.
+- `toy_06` (`assets/models/decor/toy_06.glb`): Sitting pink bunny with long ears, a cotton tail and a sage bow.
 
 ## vase
 
@@ -777,10 +797,14 @@ Contents:
 | `vase_01` | Blue amphora vase | 0.22 × 0.22 × 0.30 | 238 | none | generated | ok | ok |
 | `vase_02` | Bud vase trio | 0.30 × 0.12 × 0.26 | 486 | none | generated | ok | ok |
 | `vase_03` | Ribbed ochre vase | 0.25 × 0.25 × 0.25 | 830 | none | generated | ok | ok |
+| `vase_04` | Ribbed amphora | 0.24 × 0.24 × 0.33 | 1206 | none | generated | ok | ok |
+| `vase_05` | Lemon bowl | 0.30 × 0.30 × 0.26 | 1482 | none | generated | ok | ok |
 
 - `vase_01` (`assets/models/decor/vase_01.glb`): Glazed blue belly vase.
 - `vase_02` (`assets/models/decor/vase_02.glb`): Three small bottles on an oak tray.
 - `vase_03` (`assets/models/decor/vase_03.glb`): Round ribbed vase in warm ochre.
+- `vase_04` (`assets/models/decor/vase_04.glb`): Terracotta amphora with ribbing and two loop handles.
+- `vase_05` (`assets/models/decor/vase_05.glb`): Footed fluted teal bowl piled with lemons and one leaf.
 
 ## wall_clock
 
@@ -813,10 +837,12 @@ Contents:
 | `wall_mirror_01` | Arched oak mirror | 0.60 × 0.04 × 0.90 | 144 | none | generated | ok | ok |
 | `wall_mirror_02` | Round brass mirror | 0.64 × 0.04 × 0.86 | 924 | none | generated | ok | ok |
 | `wall_mirror_03` | Rattan sunburst | 0.84 × 0.03 × 0.84 | 892 | none | generated | ok | ok |
+| `wall_mirror_04` | Scalloped blush mirror | 0.62 × 0.03 × 0.91 | 1248 | none | generated | ok | ok |
 
 - `wall_mirror_01` (`assets/models/decor/wall_mirror_01.glb`): Tall arched mirror in an oak frame.
 - `wall_mirror_02` (`assets/models/decor/wall_mirror_02.glb`): Round brass ring mirror on a leather strap.
 - `wall_mirror_03` (`assets/models/decor/wall_mirror_03.glb`): Small round mirror inside long and short rattan rays.
+- `wall_mirror_04` (`assets/models/decor/wall_mirror_04.glb`): Oval mirror inside a soft blush scalloped frame.
 
 ## wall_shelf
 
@@ -849,11 +875,13 @@ Contents:
 | `flower_vase_02` | Tulips in a jar | 0.17 × 0.19 × 0.45 | 670 | none | generated | ok | ok |
 | `flower_vase_03` | Meadow jug | 0.25 × 0.24 × 0.40 | 3218 | none | generated | ok | ok |
 | `flower_vase_04` | Dried grasses bottle | 0.22 × 0.22 × 0.69 | 698 | none | generated | ok | ok |
+| `flower_vase_05` | Sunflower pitcher | 0.28 × 0.22 × 0.52 | 2098 | none | generated | ok | ok |
 
 - `flower_vase_01` (`assets/models/plants/flower_vase_01.glb`): Round white vase with pink and cream flowers.
 - `flower_vase_02` (`assets/models/plants/flower_vase_02.glb`): Orange and pink tulips with long leaves.
 - `flower_vase_03` (`assets/models/plants/flower_vase_03.glb`): Terracotta jug of small yellow, lilac and cream flowers.
 - `flower_vase_04` (`assets/models/plants/flower_vase_04.glb`): Tall cream bottle with soft dried plumes.
+- `flower_vase_05` (`assets/models/plants/flower_vase_05.glb`): Three sunflowers in a tin pitcher with a handle and spout.
 
 ## plant
 
@@ -869,12 +897,18 @@ Contents:
 | `plant_03` | Leafy basket plant | 0.54 × 0.69 × 0.89 | 964 | cylinder r 0.18 | generated | ok | ok |
 | `plant_04` | Little olive tree | 0.54 × 0.51 × 0.91 | 2444 | cylinder r 0.18 | generated | ok | ok |
 | `plant_05` | Pothos on a stand | 0.55 × 0.54 × 0.78 | 1356 | cylinder r 0.18 | generated | ok | ok |
+| `plant_06` | Bird of paradise | 0.65 × 0.59 × 1.08 | 840 | cylinder r 0.18 | generated | ok | ok |
+| `plant_07` | Fiddle-leaf fig | 0.35 × 0.36 × 0.94 | 980 | cylinder r 0.18 | generated | ok | ok |
+| `plant_08` | Cactus trio | 0.53 × 0.20 × 0.84 | 1232 | cylinder r 0.18 | generated | ok | ok |
 
 - `plant_01` (`assets/models/plants/plant_01.glb`): Broad leaves up a single stem in a terracotta pot.
 - `plant_02` (`assets/models/plants/plant_02.glb`): Tall upright two-tone blades in a white cylinder pot.
 - `plant_03` (`assets/models/plants/plant_03.glb`): Wide arching leaves in a woven belly basket.
 - `plant_04` (`assets/models/plants/plant_04.glb`): Thin trunk and a round crown of small silvery leaves in a stone pot.
 - `plant_05` (`assets/models/plants/plant_05.glb`): Trailing vines from a glazed pot on a splayed wooden stand.
+- `plant_06` (`assets/models/plants/plant_06.glb`): Tall stems of big paddle leaves and one orange flower in a terracotta pot.
+- `plant_07` (`assets/models/plants/plant_07.glb`): Single trunk with broad dark leaves in a white belly pot.
+- `plant_08` (`assets/models/plants/plant_08.glb`): Branched column cactus, a barrel cactus and a small one in a concrete trough, two with flowers.
 
 ## planter
 
@@ -888,10 +922,12 @@ Contents:
 | `planter_01` | Urn with ball shrub | 0.59 × 0.60 × 0.99 | 1640 | cylinder r 0.25 | generated | ok | ok |
 | `planter_02` | Lavender trough | 0.91 × 0.37 × 0.83 | 2852 | cylinder r 0.25 | generated | ok | ok |
 | `planter_03` | Concrete palm pot | 1.14 × 0.93 × 1.00 | 436 | cylinder r 0.25 | generated | ok | ok |
+| `planter_04` | Raised herb bed | 1.00 × 0.51 × 0.95 | 4152 | cylinder r 0.25 | generated | ok | ok |
 
 - `planter_01` (`assets/models/plants/planter_01.glb`): Tall terracotta urn with a clipped round shrub.
 - `planter_02` (`assets/models/plants/planter_02.glb`): Teak trough planter full of lavender spikes.
 - `planter_03` (`assets/models/plants/planter_03.glb`): Plain concrete cylinder with a small palm.
+- `planter_04` (`assets/models/plants/planter_04.glb`): Cedar raised bed on legs with rosemary, basil and flowering chives and a little plant label.
 
 ## bbq
 
@@ -1002,10 +1038,12 @@ Contents:
 | `garden_lantern_01` | Box candle lantern | 0.24 × 0.24 × 0.55 | 508 | none | generated | ok | ok |
 | `garden_lantern_02` | Woven rattan lantern | 0.30 × 0.28 × 0.49 | 1240 | none | generated | ok | ok |
 | `garden_lantern_03` | Stone path light | 0.32 × 0.30 × 0.55 | 276 | none | generated | ok | ok |
+| `garden_lantern_04` | Paper lantern post | 0.73 × 0.24 × 1.52 | 1844 | none | generated | ok | ok |
 
 - `garden_lantern_01` (`assets/models/outdoor/garden_lantern_01.glb`): Black metal frame, glass sides and a lit candle.
 - `garden_lantern_02` (`assets/models/outdoor/garden_lantern_02.glb`): Glowing rounded core inside rattan ribs with a leather loop.
 - `garden_lantern_03` (`assets/models/outdoor/garden_lantern_03.glb`): Small stone pagoda light with glowing windows.
+- `garden_lantern_04` (`assets/models/outdoor/garden_lantern_04.glb`): Teak post with a curved arm holding three glowing paper lanterns.
 
 ## garden_lounger
 
@@ -1110,9 +1148,11 @@ Contents:
 |---|---|---|---|---|---|---|---|
 | `parasol_01` | Market parasol | 2.00 × 2.00 × 2.29 | 756 | cylinder r 0.25 (base only) | generated | ok | ok |
 | `parasol_02` | Cantilever parasol | 1.80 × 2.25 × 2.32 | 368 | cylinder r 0.25 (base only) | generated | ok | ok |
+| `parasol_03` | Straw parasol | 2.22 × 1.92 × 2.30 | 516 | cylinder r 0.25 (base only) | generated | ok | ok |
 
 - `parasol_01` (`assets/models/outdoor/parasol_01.glb`): Round cream canopy with a striped fringe on a teak pole.
 - `parasol_02` (`assets/models/outdoor/parasol_02.glb`): Square striped canopy offset from a charcoal post on a cross base.
+- `parasol_03` (`assets/models/outdoor/parasol_03.glb`): Three tiers of hexagonal thatched straw on a teak pole with a concrete base.
 
 ## park_bench
 

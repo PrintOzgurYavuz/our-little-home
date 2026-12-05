@@ -532,6 +532,243 @@ def vanity_04(a):
     a.add(sphere(0.04, (0.45, 0.12, h + 0.03), scale=(1.4, 1, 0.6), segments=10, rings=6), "cream")
 
 
+def floor_lamp_05(a):
+    # Globe lamp: travertine base, slim brass stem and an opal glass ball.
+    a.add(cylinder(0.16, 0.035, (0, 0, 0.0175), segments=28, bevel=0.008), "travertine")
+    a.add(cylinder(0.011, 1.36, (0, 0, 0.035 + 0.68), segments=10), "brass")
+    a.add(cylinder(0.035, 0.04, (0, 0, 1.4), segments=14), "brass")
+    a.add(sphere(0.16, (0, 0, 1.44 + 0.0), segments=20, rings=12, scale=(1, 1, 0.98)), "lampshade")
+
+
+def floor_lamp_06(a):
+    # Mushroom floor lamp: a flared column and a big blush dome.
+    a.add(lathe([(0.17, 0.0), (0.17, 0.02), (0.08, 0.06), (0.045, 0.14), (0.04, 1.3), (0.05, 1.42)], segments=24), "pink_light")
+    shade(a, "pink_fabric", 0.3, 0.0, 0.19, 1.41, style="dome")
+
+
+def table_lamp_05(a):
+    # Brass candlestick lamp with a pleated cream shade.
+    a.add(lathe([(0.075, 0.0), (0.075, 0.012), (0.03, 0.03), (0.02, 0.06), (0.03, 0.08), (0.016, 0.1), (0.014, 0.26), (0.03, 0.27), (0.012, 0.29)], segments=16), "brass")
+    a.add(cylinder(0.008, 0.08, (0, 0, 0.32), segments=8), "brass")
+    shade(a, "lampshade", 0.13, 0.08, 0.17, 0.29, style="pleated", segments=16)
+
+
+def table_lamp_06(a):
+    # Moon lamp: glowing cratered sphere on a little walnut stand.
+    a.add(cylinder(0.08, 0.035, (0, 0, 0.0175), segments=20, bevel=0.008), "wood_walnut")
+    a.add(cylinder(0.03, 0.03, (0, 0, 0.05), r2=0.04, segments=16), "wood_walnut")
+    a.add(sphere(0.13, (0, 0, 0.19), segments=20, rings=12), "lampshade")
+    r = rng(14)
+    for k in range(9):
+        th = r.uniform(0, 2 * math.pi)
+        ph = r.uniform(-0.3, 1.2)
+        cx, cy, cz = math.cos(th) * math.cos(ph), math.sin(th) * math.cos(ph), math.sin(ph)
+        rad = r.uniform(0.016, 0.03)
+        d = 0.13 - rad * 0.8
+        a.add(sphere(rad, (cx * d, cy * d, 0.19 + cz * d), segments=8, rings=5), "linen")
+
+
+def rug_05(a):
+    # Oval rug with a scalloped edge: cream body, rose scallops, sage centre medallion.
+    w, l = 2.0, 3.0
+    _rug_base(a, "cream", w - 0.2, l - 0.2, shape="oval")
+    n = 30
+    for k in range(n):
+        t = 2 * math.pi * k / n
+        x, y = (w / 2 - 0.12) * math.cos(t), (l / 2 - 0.12) * math.sin(t)
+        a.add(cylinder(0.13, 0.011, (x, y, 0.0055), segments=16, bevel=0.003), "rose")
+    medal = cylinder(0.5, 0.004, segments=32)
+    bmesh.ops.scale(medal, vec=Vector((1.0, 1.4, 1.0)), verts=medal.verts)
+    bmesh.ops.translate(medal, vec=Vector((0, 0, 0.0145)), verts=medal.verts)
+    a.add(medal, "sage")
+
+
+def rug_06(a):
+    # Checkerboard rug in sage and cream with a narrow cream border.
+    w, l = 2.0, 3.0
+    _rug_base(a, "cream", w, l)
+    nx, ny = 6, 9
+    cw, cl = (w - 0.16) / nx, (l - 0.16) / ny
+    for i in range(nx):
+        for j in range(ny):
+            if (i + j) % 2 == 0:
+                a.box("sage", (cw, cl, 0.004), (-w / 2 + 0.08 + cw * (i + 0.5), -l / 2 + 0.08 + cl * (j + 0.5), 0.0135))
+
+
+def plant_06(a):
+    # Bird of paradise: tall stems with big paddle leaves in a terracotta pot.
+    top = pot(a, "terracotta", 0.17, 0.3, shape="taper")
+    r = rng(6)
+    for k in range(9):
+        ang = k * 2.4 + r.uniform(-0.2, 0.2)
+        lean = r.uniform(0.1, 0.3)
+        hgt = r.uniform(0.3, 0.48)
+        bx, by = math.cos(ang) * 0.03, math.sin(ang) * 0.03
+        tx, ty = bx + math.cos(ang) * lean * hgt, by + math.sin(ang) * lean * hgt
+        stem(a, [(bx, by, top - 0.02), (tx, ty, top + hgt)], r=0.008)
+        a.add(leaf(r.uniform(0.3, 0.38), 0.13, at=(tx, ty, top + hgt - 0.02), yaw=ang, pitch=r.uniform(1.05, 1.3), bend=0.12, thickness=0.006),
+              ("leaf", "leaf_dark")[k % 2])
+    a.add(prism([(0.0, 0.0), (0.09, 0.02), (0.0, 0.035)], 0.012, at=(0.06, 0.02, top + 0.4), axis="Y"), "flower_orange")
+    a.add(prism([(0.0, 0.0), (0.05, -0.025), (0.06, 0.04)], 0.01, at=(0.1, 0.02, top + 0.42), axis="Y"), "navy")
+
+
+def plant_07(a):
+    # Fiddle-leaf fig: one trunk with broad rounded leaves, white belly pot.
+    top = pot(a, "ceramic_white", 0.16, 0.28, shape="belly")
+    trunk = [(0.0, 0.0, top - 0.02), (0.02, 0.0, top + 0.25), (0.0, 0.02, top + 0.5), (0.01, 0.0, top + 0.62)]
+    a.add(tube(trunk, 0.014, 8), "wood_mid")
+    r = rng(7)
+    for k in range(16):
+        z = top + 0.22 + k * 0.026
+        ang = k * 2.4
+        a.add(leaf(r.uniform(0.15, 0.2), 0.12, at=(0.01, 0.005, z), yaw=ang, pitch=r.uniform(0.25, 0.7), bend=0.15, thickness=0.006),
+              ("leaf_dark", "leaf")[k % 2])
+
+
+def plant_08(a):
+    # Cactus trio in a long concrete trough: a tall branched one, a barrel and a small one.
+    a.box("concrete", (0.5, 0.2, 0.16), (0, 0, 0.08), bevel=0.012)
+    a.box("soil", (0.47, 0.17, 0.01), (0, 0, 0.155))
+    a.add(cylinder(0.045, 0.62, (-0.14, 0, 0.16 + 0.31), segments=12, bevel=0.03), "leaf")
+    for sx, z0, z1 in ((-1, 0.36, 0.58), (1, 0.46, 0.66)):
+        x0 = -0.14 + sx * 0.04
+        a.add(tube([(x0, 0, z0), (x0 + sx * 0.06, 0, z0 + 0.02), (x0 + sx * 0.07, 0, z1)], 0.026, 10), "leaf")
+        a.add(sphere(0.026, (x0 + sx * 0.07, 0, z1), segments=10, rings=6), "leaf")
+    a.add(sphere(0.045, (-0.14, 0, 0.78), segments=12, rings=8), "leaf")
+    a.add(sphere(0.012, (-0.14, 0, 0.83), segments=8, rings=5), "flower_pink")
+    a.add(sphere(0.08, (0.04, 0, 0.23), scale=(1, 1, 0.9), segments=14, rings=10), "leaf_dark")
+    a.add(sphere(0.014, (0.04, 0, 0.305), segments=8, rings=5), "flower_yellow")
+    a.add(cylinder(0.035, 0.12, (0.17, 0.02, 0.22), segments=10, bevel=0.02), "leaf_light")
+
+
+def flower_vase_05(a):
+    # Sunflowers in a tin pitcher.
+    a.add(lathe([(0.07, 0.0), (0.09, 0.06), (0.085, 0.18), (0.07, 0.22), (0.08, 0.24)], segments=20, cap_top=False), "stainless")
+    a.add(prism([(0.07, 0.235), (0.11, 0.25), (0.07, 0.215)], 0.04, at=(0, -0.0, 0), axis="Y", rot=(0, 0, 0)), "stainless")
+    a.add(tube([(-0.075, 0.0, 0.2), (-0.13, 0.0, 0.19), (-0.13, 0.0, 0.08), (-0.085, 0.0, 0.06)], 0.008, 6), "stainless")
+    r = rng(15)
+    for k, (dx, dy, hgt) in enumerate(((0.0, 0.0, 0.5), (0.07, 0.03, 0.42), (-0.06, -0.04, 0.44))):
+        stem(a, [(0, 0, 0.2), (dx, dy, hgt)], r=0.006)
+        a.add(leaf(0.09, 0.05, at=(dx * 0.6, dy * 0.6, 0.3 + k * 0.03), yaw=k * 2.1, pitch=0.5, bend=0.2), "leaf")
+        flower(a, (dx, dy, hgt), 0.065, "flower_yellow", centre="wood_dark", petals=11)
+
+
+def vase_04(a):
+    # Ribbed terracotta amphora with two loop handles.
+    prof = [(0.05, 0.0), (0.06, 0.02), (0.11, 0.1), (0.12, 0.16), (0.09, 0.24), (0.045, 0.28), (0.04, 0.31), (0.055, 0.33)]
+    a.add(lathe(prof, segments=24, cap_top=False), "terracotta")
+    for z in (0.08, 0.12, 0.16, 0.2):
+        rr = 0.11 if z < 0.2 else 0.105
+        a.add(torus(rr + 0.004, 0.004, at=(0, 0, z), segments=24, minor_segments=4), "rust")
+    for sx in (-1, 1):
+        a.add(tube([(sx * 0.045, 0, 0.3), (sx * 0.1, 0, 0.3), (sx * 0.1, 0, 0.24), (sx * 0.085, 0, 0.21)], 0.008, 6), "terracotta")
+
+
+def vase_05(a):
+    # Footed fluted glaze bowl piled with lemons.
+    a.add(lathe([(0.07, 0.0), (0.07, 0.015), (0.03, 0.03), (0.025, 0.08), (0.06, 0.1), (0.14, 0.15), (0.15, 0.17), (0.13, 0.17), (0.0, 0.12)], segments=28), "ceramic_glaze")
+    for k in range(14):
+        ang = 2 * math.pi * k / 14
+        a.box("ceramic_glaze", (0.012, 0.03, 0.06), (math.cos(ang) * 0.115, math.sin(ang) * 0.115, 0.135), rot=(0, 0.6, ang))
+    lemons = [(0.05, 0.0, 0.16), (-0.05, 0.03, 0.16), (0.0, -0.06, 0.16), (-0.02, 0.06, 0.17), (0.01, 0.0, 0.215)]
+    for k, (x, y, z) in enumerate(lemons):
+        a.add(sphere(0.045, (x, y, z), scale=(1.25, 0.95, 0.95), segments=12, rings=8, rot=(0, 0, k)), "flower_yellow")
+    a.add(leaf(0.07, 0.03, at=(0.01, 0.0, 0.25), yaw=0.5, pitch=0.2, bend=0.2), "leaf")
+
+
+def wall_mirror_04(a):
+    # Scalloped blush mirror: oval glass ringed by soft scallops.
+    w, h = 0.6, 0.9
+    n = 22
+    for k in range(n):
+        t = 2 * math.pi * k / n
+        x, z = (w / 2 - 0.05) * math.cos(t), h / 2 + (h / 2 - 0.05) * math.sin(t)
+        a.add(cylinder(0.06, 0.03, (x, 0.0, z), segments=12, axis="Y"), "pink_light")
+    back = cylinder(0.5, 0.03, segments=36, axis="Y")
+    bmesh.ops.scale(back, vec=Vector((w - 0.1, 1.0, h - 0.1)), verts=back.verts)
+    bmesh.ops.translate(back, vec=Vector((0, 0.0, h / 2)), verts=back.verts)
+    a.add(back, "pink_light")
+    glass = cylinder(0.5, 0.004, segments=36, axis="Y")
+    bmesh.ops.scale(glass, vec=Vector((w - 0.16, 1.0, h - 0.16)), verts=glass.verts)
+    bmesh.ops.translate(glass, vec=Vector((0, -0.017, h / 2)), verts=glass.verts)
+    a.add(glass, "mirror")
+
+
+def toy_04(a):
+    # Wooden toy train: engine with a chimney and two wagons with blocks.
+    def wheels(x0):
+        for dx in (-0.04, 0.04):
+            for sy in (-1, 1):
+                a.add(cylinder(0.025, 0.015, (x0 + dx, sy * 0.05, 0.025), segments=12, axis="Y"), "charcoal")
+    a.box("rose", (0.16, 0.09, 0.06), (0.17, 0, 0.065), bevel=0.01)
+    a.box("rose", (0.07, 0.09, 0.07), (0.12, 0, 0.13), bevel=0.01)
+    a.box("wood_mid", (0.08, 0.1, 0.012), (0.12, 0, 0.17), bevel=0.003)
+    a.add(cylinder(0.035, 0.09, (0.21, 0, 0.1), segments=12, axis="X"), "rose")
+    a.add(cylinder(0.014, 0.05, (0.23, 0, 0.15), r2=0.02, segments=10), "charcoal")
+    wheels(0.17)
+    for k, (x, mat) in enumerate(((0.0, "denim"), (-0.17, "sage"))):
+        a.box(mat, (0.14, 0.09, 0.05), (x, 0, 0.06), bevel=0.008)
+        wheels(x)
+        for j, bm in enumerate(("ochre", "pink_fabric", "flower_yellow")):
+            a.box(bm, (0.035, 0.035, 0.035), (x - 0.04 + j * 0.04, 0, 0.1 + 0.0175), bevel=0.004)
+        a.box("wood_dark", (0.03, 0.01, 0.01), (x + 0.085, 0, 0.05))
+
+
+def toy_05(a):
+    # Dollhouse: open front, two floors, pink roof and a little door.
+    w, d, h = 0.5, 0.28, 0.4
+    a.box("white_paint", (w, d, 0.02), (0, 0, 0.01), bevel=0.003)
+    a.box("white_paint", (w, 0.02, h), (0, d / 2 - 0.01, h / 2), bevel=0.003)
+    for sx in (-1, 1):
+        a.box("white_paint", (0.02, d, h), (sx * (w / 2 - 0.01), 0, h / 2), bevel=0.003)
+    a.box("white_paint", (w, d, 0.02), (0, 0, h / 2), bevel=0.003)
+    a.box("white_paint", (0.02, d, h / 2 - 0.02), (0.05, 0, h * 0.25), bevel=0.003)
+    for k, mat in enumerate(("pink_light", "sage")):
+        a.box(mat, (w - 0.04, 0.004, h / 2 - 0.03), (0, d / 2 - 0.022, h * 0.25 + k * h / 2))
+    roof = [(-w / 2 - 0.03, 0.0), (w / 2 + 0.03, 0.0), (0.0, 0.2)]
+    a.add(prism(roof, d + 0.04, at=(0, 0, h), axis="Y"), "pink_fabric")
+    a.box("ochre", (0.04, 0.03, 0.08), (-0.15, -0.01, 0.06), bevel=0.004)
+    a.box("rose", (0.12, 0.08, 0.04), (0.14, 0.02, 0.04), bevel=0.01)
+    a.box("leaf_light", (0.1, 0.06, 0.06), (-0.12, 0.04, 0.25), bevel=0.01)
+    a.add(cylinder(0.03, 0.06, (0.15, 0.02, 0.24), segments=10), "ochre")
+
+
+def toy_06(a):
+    # Plush bunny: sitting body, round head, long ears, cotton tail and a bow.
+    a.add(sphere(0.11, (0, 0.02, 0.11), scale=(1, 0.95, 1.05), segments=14, rings=10), "pink_light")
+    a.add(sphere(0.085, (0, -0.01, 0.27), segments=14, rings=10), "pink_light")
+    for sx in (-1, 1):
+        a.add(sphere(0.03, (sx * 0.035, 0.0, 0.4), scale=(0.9, 0.5, 2.6), segments=10, rings=8, rot=(0, sx * 0.25, 0)), "pink_light")
+        a.add(sphere(0.02, (sx * 0.037, -0.012, 0.4), scale=(0.8, 0.3, 2.2), segments=8, rings=6, rot=(0, sx * 0.25, 0)), "rose")
+        a.add(sphere(0.04, (sx * 0.06, -0.09, 0.04), scale=(0.9, 1.4, 0.7), segments=10, rings=6), "pink_light")
+        a.add(sphere(0.01, (sx * 0.03, -0.08, 0.29), segments=8, rings=5), "charcoal")
+        a.add(sphere(0.03, (sx * 0.04, -0.11, 0.21), scale=(0.7, 0.7, 1.0), segments=8, rings=6), "pink_light")
+    a.add(sphere(0.012, (0, -0.09, 0.26), segments=8, rings=5), "rose")
+    a.add(sphere(0.035, (0, 0.13, 0.08), segments=10, rings=6), "white_paint")
+    for sx in (-1, 1):
+        a.add(sphere(0.02, (sx * 0.025, -0.06, 0.2), scale=(1.2, 0.6, 0.8), segments=8, rings=5), "sage")
+
+
+def coat_stand_03(a):
+    # Bentwood coat tree: curved feet, an umbrella ring and S-hooks at the top.
+    a.add(lathe([(0.03, 0.0), (0.025, 1.7), (0.035, 1.76), (0.0, 1.8)], segments=12), "wood_dark")
+    for k in range(4):
+        ang = math.pi / 2 * k + math.pi / 4
+        c, s = math.cos(ang), math.sin(ang)
+        foot = [(c * 0.02, s * 0.02, 0.3), (c * 0.12, s * 0.12, 0.2), (c * 0.22, s * 0.22, 0.04), (c * 0.25, s * 0.25, 0.01)]
+        a.add(tube(foot, 0.016, 8), "wood_dark")
+        hook = [(c * 0.02, s * 0.02, 1.55), (c * 0.12, s * 0.12, 1.6), (c * 0.17, s * 0.17, 1.68), (c * 0.15, s * 0.15, 1.73), (c * 0.11, s * 0.11, 1.71)]
+        a.add(tube(hook, 0.012, 6), "wood_dark")
+        low = [(c * 0.02, s * 0.02, 1.35), (c * 0.11, s * 0.11, 1.4), (c * 0.14, s * 0.14, 1.46), (c * 0.12, s * 0.12, 1.49)]
+        a.add(tube(low, 0.01, 6), "wood_dark")
+    a.add(torus(0.17, 0.012, at=(0, 0, 0.45), segments=24, minor_segments=5), "wood_dark")
+    for k in range(4):
+        ang = math.pi / 2 * k
+        a.add(tube([(0, 0, 0.45), (math.cos(ang) * 0.17, math.sin(ang) * 0.17, 0.45)], 0.008, 6), "wood_dark")
+    a.add(tube([(0.12, 0.08, 0.02), (0.13, 0.08, 0.6), (0.12, 0.08, 0.72), (0.08, 0.08, 0.75)], 0.012, 6), "navy")
+    a.add(cylinder(0.035, 0.45, (0.125, 0.08, 0.3), r2=0.015, segments=8), "navy")
+
+
 FAMILIES = [
     {"family": "floor_lamp", "group": "decor", "category": "decor", "room": "living, study, master, girl, upper hall",
      "replaces": "floorlamp_living, floorlamp_study, floorlamp_master, floorlamp_girl, floorlamp_uphall", "priority": 2,
@@ -542,6 +779,10 @@ FAMILIES = [
          {"id": "floor_lamp_02", "name": "Brass arc lamp", "build": floor_lamp_02, "desc": "Stone base, brass arc and a brass dome over a reading spot."},
          {"id": "floor_lamp_03", "name": "Paper lantern lamp", "build": floor_lamp_03, "desc": "Round ribbed paper lantern on a slim black stand."},
          {"id": "floor_lamp_04", "name": "Pleated column lamp", "build": floor_lamp_04, "desc": "Turned wooden column and a blush pleated shade."},
+         {"id": "floor_lamp_05", "name": "Opal globe lamp", "build": floor_lamp_05,
+          "desc": "Glowing opal globe on a slim brass stem with a travertine base."},
+         {"id": "floor_lamp_06", "name": "Mushroom floor lamp", "build": floor_lamp_06,
+          "desc": "Flared blush column under a big pink dome that glows from below."},
      ]},
     {"family": "table_lamp", "group": "decor", "category": "decor", "room": "nightstands, desks",
      "replaces": "lamp_girl, lamp_boy, _table_lamp() dressing", "priority": 3, "target": (None, None, None), "tolerance": 0.25,
@@ -551,6 +792,10 @@ FAMILIES = [
          {"id": "table_lamp_02", "name": "Terracotta mushroom lamp", "build": table_lamp_02, "desc": "Rounded mushroom cap on a slim stem."},
          {"id": "table_lamp_03", "name": "Brass task lamp", "build": table_lamp_03, "desc": "Bent brass arm and a small sage dome."},
          {"id": "table_lamp_04", "name": "Little house night light", "build": table_lamp_04, "desc": "Cream house with a pink roof and glowing windows."},
+         {"id": "table_lamp_05", "name": "Brass candlestick lamp", "build": table_lamp_05,
+          "desc": "Turned brass candlestick base with a pleated cream shade."},
+         {"id": "table_lamp_06", "name": "Moon lamp", "build": table_lamp_06,
+          "desc": "Glowing cratered moon on a little walnut stand: a night light for the children's rooms."},
      ]},
     {"family": "rug", "group": "decor", "category": "decor", "room": "all rooms",
      "replaces": "rug_living, rug_study, rug_master, rug_master_corner, rug_girl, rug_boy, rug_hall_*, rug_uphall", "priority": 2,
@@ -561,6 +806,10 @@ FAMILIES = [
          {"id": "rug_02", "name": "Braided oval", "build": rug_02, "desc": "Concentric rose, cream, sage and terracotta rings."},
          {"id": "rug_03", "name": "Diamond border rug", "build": rug_03, "desc": "Rounded cream rug with a denim border and ochre diamonds."},
          {"id": "rug_04", "name": "Shaggy wool rug", "build": rug_04, "desc": "Soft tufts over a rounded cream base."},
+         {"id": "rug_05", "name": "Scalloped oval rug", "build": rug_05,
+          "desc": "Cream oval with a rose scalloped edge and a sage medallion."},
+         {"id": "rug_06", "name": "Checkerboard rug", "build": rug_06,
+          "desc": "Sage and cream checks with a narrow cream border."},
      ]},
     {"family": "plant", "group": "decor", "category": "plants", "room": "all rooms",
      "replaces": "plant_l1, plant_l2, plant_hall, plant_master, plant_uphall, plant_bath, plant_girl, plant_boy (cacti today)",
@@ -571,6 +820,12 @@ FAMILIES = [
          {"id": "plant_03", "name": "Leafy basket plant", "build": plant_03, "desc": "Wide arching leaves in a woven belly basket."},
          {"id": "plant_04", "name": "Little olive tree", "build": plant_04, "desc": "Thin trunk and a round crown of small silvery leaves in a stone pot."},
          {"id": "plant_05", "name": "Pothos on a stand", "build": plant_05, "desc": "Trailing vines from a glazed pot on a splayed wooden stand."},
+         {"id": "plant_06", "name": "Bird of paradise", "build": plant_06,
+          "desc": "Tall stems of big paddle leaves and one orange flower in a terracotta pot."},
+         {"id": "plant_07", "name": "Fiddle-leaf fig", "build": plant_07,
+          "desc": "Single trunk with broad dark leaves in a white belly pot."},
+         {"id": "plant_08", "name": "Cactus trio", "build": plant_08,
+          "desc": "Branched column cactus, a barrel cactus and a small one in a concrete trough, two with flowers."},
      ]},
     {"family": "flower_vase", "group": "decor", "category": "plants", "room": "tables, consoles, nightstands",
      "replaces": "_vase() dressing (villa_furniture)", "priority": 3, "target": (None, None, None), "tolerance": 0.35,
@@ -580,6 +835,8 @@ FAMILIES = [
          {"id": "flower_vase_02", "name": "Tulips in a jar", "build": flower_vase_02, "desc": "Orange and pink tulips with long leaves."},
          {"id": "flower_vase_03", "name": "Meadow jug", "build": flower_vase_03, "desc": "Terracotta jug of small yellow, lilac and cream flowers."},
          {"id": "flower_vase_04", "name": "Dried grasses bottle", "build": flower_vase_04, "desc": "Tall cream bottle with soft dried plumes."},
+         {"id": "flower_vase_05", "name": "Sunflower pitcher", "build": flower_vase_05,
+          "desc": "Three sunflowers in a tin pitcher with a handle and spout."},
      ]},
     {"family": "vase", "group": "decor", "category": "decor", "room": "shelves, consoles", "replaces": "ceramic dressing",
      "priority": 3, "target": (None, None, 0.27), "tolerance": 0.3, "tri_budget": 2500, "collision": "none",
@@ -587,6 +844,10 @@ FAMILIES = [
          {"id": "vase_01", "name": "Blue amphora vase", "build": vase_01, "desc": "Glazed blue belly vase."},
          {"id": "vase_02", "name": "Bud vase trio", "build": vase_02, "desc": "Three small bottles on an oak tray."},
          {"id": "vase_03", "name": "Ribbed ochre vase", "build": vase_03, "desc": "Round ribbed vase in warm ochre."},
+         {"id": "vase_04", "name": "Ribbed amphora", "build": vase_04,
+          "desc": "Terracotta amphora with ribbing and two loop handles."},
+         {"id": "vase_05", "name": "Lemon bowl", "build": vase_05,
+          "desc": "Footed fluted teal bowl piled with lemons and one leaf."},
      ]},
     {"family": "console_table", "group": "decor", "category": "furniture", "room": "halls",
      "replaces": "console_hall0, hall_console, shoe_bench", "priority": 2, "target": (1.2, 0.4, 0.8), "tolerance": 0.12,
@@ -606,12 +867,16 @@ FAMILIES = [
          {"id": "wall_mirror_01", "name": "Arched oak mirror", "build": wall_mirror_01, "desc": "Tall arched mirror in an oak frame."},
          {"id": "wall_mirror_02", "name": "Round brass mirror", "build": wall_mirror_02, "desc": "Round brass ring mirror on a leather strap."},
          {"id": "wall_mirror_03", "name": "Rattan sunburst", "build": wall_mirror_03, "desc": "Small round mirror inside long and short rattan rays."},
+         {"id": "wall_mirror_04", "name": "Scalloped blush mirror", "build": wall_mirror_04,
+          "desc": "Oval mirror inside a soft blush scalloped frame."},
      ]},
     {"family": "coat_stand", "group": "decor", "category": "furniture", "room": "entrance hall", "replaces": "coat_stand",
      "priority": 3, "target": (None, None, 1.8), "tolerance": 0.06, "tri_budget": 3000, "collision": "cylinder r 0.2",
      "variants": [
          {"id": "coat_stand_01", "name": "Turned coat stand", "build": coat_stand_01, "desc": "Turned wooden pole with six brass-tipped hooks and an ochre coat."},
          {"id": "coat_stand_02", "name": "A-frame coat rack", "build": coat_stand_02, "desc": "Oak A-frame with a hook rail, shoe shelf and a basket."},
+         {"id": "coat_stand_03", "name": "Bentwood coat tree", "build": coat_stand_03,
+          "desc": "Dark bentwood tree with curled feet, S-hooks, an umbrella ring and a navy umbrella."},
      ]},
     {"family": "vanity", "group": "decor", "category": "furniture", "room": "ensuite, WC", "replaces": "vanity, sink_wc",
      "priority": 2, "target": (1.2, 0.5, None), "tolerance": 0.15, "tri_budget": 4000, "collision": "box",
@@ -629,5 +894,11 @@ FAMILIES = [
          {"id": "toy_01", "name": "Teddy bear", "build": toy_01, "desc": "Sitting plush bear with a pink ribbon."},
          {"id": "toy_02", "name": "Rocking horse", "build": toy_02, "desc": "Small cream rocking horse on curved runners."},
          {"id": "toy_03", "name": "Toy blocks", "build": toy_03, "desc": "Pyramid of wooden blocks and a striped ball."},
+         {"id": "toy_04", "name": "Wooden toy train", "build": toy_04,
+          "desc": "Rose engine with a chimney pulling two wagons of coloured blocks."},
+         {"id": "toy_05", "name": "Dollhouse", "build": toy_05,
+          "desc": "Open-front white dollhouse with two floors, a pink roof and tiny furniture."},
+         {"id": "toy_06", "name": "Plush bunny", "build": toy_06,
+          "desc": "Sitting pink bunny with long ears, a cotton tail and a sage bow."},
      ]},
 ]

@@ -179,26 +179,26 @@ Priority, from the top:
 
 ## Batch 17 — P3 decor variants
 
-- [ ] `floor_lamp_05` Tripod lamp with a drum shade.
-- [ ] `floor_lamp_06` Paper lantern floor lamp.
-- [ ] `table_lamp_05` Mushroom lamp.
-- [ ] `table_lamp_06` Ceramic gourd lamp with a pleated shade.
-- [ ] `rug_05` Round rug with a scalloped edge.
-- [ ] `rug_06` Runner rug for halls.
-- [ ] `plant_06` Bird of paradise.
-- [ ] `plant_07` Hanging-style pothos on a stand.
-- [ ] `plant_08` Snake plant in a basket.
-- [ ] `flower_vase_05` Wildflower jug.
-- [ ] `vase_04` Ribbed amphora vase.
-- [ ] `vase_05` Bud vase trio.
-- [ ] `wall_mirror_04` Sunburst mirror.
-- [ ] `toy_04` Wooden rocking horse.
-- [ ] `toy_05` Toy block stack.
-- [ ] `toy_06` Plush bunny.
-- [ ] `planter_04` Raised wooden planter box with herbs.
-- [ ] `parasol_03` Square cantilever parasol.
-- [ ] `garden_lantern_04` Paper lantern string post.
-- [ ] `coat_stand_03` Wall coat rack with a shelf.
+- [x] `floor_lamp_05` Opal globe lamp on a brass stem (changed: a tripod drum lamp already exists as `floor_lamp_01`).
+- [x] `floor_lamp_06` Mushroom floor lamp (changed: a paper lantern lamp already exists as `floor_lamp_03`).
+- [x] `table_lamp_05` Brass candlestick lamp with a pleated shade (changed: a mushroom lamp already exists as `table_lamp_02`).
+- [x] `table_lamp_06` Moon night light (changed: a gourd lamp already exists as `table_lamp_01`).
+- [x] `rug_05` Oval rug with a scalloped edge (oval, because the rug family is fitted to 2×3 m).
+- [x] `rug_06` Checkerboard rug (changed: a 0.8 m runner does not fit the 2×3 m rug family).
+- [x] `plant_06` Bird of paradise.
+- [x] `plant_07` Fiddle-leaf fig (changed: trailing vines on a stand already exist as `plant_05`).
+- [x] `plant_08` Cactus trio in a concrete trough (changed: a snake plant already exists as `plant_02`).
+- [x] `flower_vase_05` Sunflowers in a tin pitcher (changed: a jug of small flowers already exists as `flower_vase_03`).
+- [x] `vase_04` Ribbed amphora vase.
+- [x] `vase_05` Footed bowl of lemons (changed: three small bottles already exist as `vase_02`).
+- [x] `wall_mirror_04` Scalloped blush mirror (changed: a rayed mirror already exists as `wall_mirror_03`).
+- [x] `toy_04` Wooden toy train (changed: a rocking horse already exists as `toy_02`).
+- [x] `toy_05` Dollhouse (changed: a block stack already exists as `toy_03`).
+- [x] `toy_06` Plush bunny.
+- [x] `planter_04` Raised wooden herb bed.
+- [x] `parasol_03` Thatched straw parasol (changed: a square offset parasol already exists as `parasol_02`).
+- [x] `garden_lantern_04` Paper lantern post.
+- [x] `coat_stand_03` Bentwood coat tree (changed: the coat-stand family is 1.8 m tall, so a wall rack does not fit).
 
 ## Batch 18 — seasonal (the gift date is 16 December)
 
@@ -230,3 +230,4 @@ Priority, from the top:
 | 2026-12-05 05:00 | bbq_04, garden_sofa_04, garden_table_04, garden_lounger_04 | Batch 14. All four ideas changed: the planned ones already existed. |
 | 2026-12-05 05:30 | record_player ×3, photo_frame ×4, dog_house ×2, pet_bed ×2 | Batch 15, new module `families/props.py`. Dog-house roof slope fixed; donut bed centre rebuilt. |
 | 2026-12-05 06:15 | wardrobe_04, dresser_04, bookshelf_04, desk_04, desk_chair_04, tv_unit_04, refrigerator_04, television_04, console_table_04, vanity_04 | Batch 16. Glass panes render opaque, so the bookcase uses open glazing bars; roll-top hood rebuilt; open cubby cut into the TV unit. |
+| 2026-12-05 07:10 | 20 decor variants (lamps, rugs, plants, vases, mirror, toys, planter, parasol, lantern, coat stand) | Batch 17. Thirteen ideas changed: they already existed or did not fit the family size. |

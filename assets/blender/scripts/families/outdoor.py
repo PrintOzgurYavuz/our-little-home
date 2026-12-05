@@ -531,6 +531,67 @@ def garden_lounger_04(a):
     a.add(cushion((W - 0.2, 0.16, 0.1), at=(0, L / 2 - 0.2, 0.86), round_=0.05, crown=0.3, rot=(0.95, 0, 0)), "outdoor_fabric")
 
 
+def planter_04(a):
+    # Raised cedar herb bed on legs with rosemary, basil and chives.
+    w, d = 1.0, 0.5
+    leg_set(a, "teak", w, d, 0.75, style="square", inset=0.03, thick=0.06)
+    for k in range(3):
+        z = 0.5 + k * 0.09
+        for sy in (-1, 1):
+            a.box("teak", (w, 0.025, 0.085), (0, sy * (d / 2 - 0.0125), z), bevel=0.004)
+        for sx in (-1, 1):
+            a.box("teak", (0.025, d, 0.085), (sx * (w / 2 - 0.0125), 0, z), bevel=0.004)
+    a.box("teak", (w - 0.05, d - 0.05, 0.02), (0, 0, 0.46))
+    a.box("soil", (w - 0.05, d - 0.05, 0.02), (0, 0, 0.68))
+    a.box("teak", (w - 0.08, d - 0.08, 0.02), (0, 0, 0.15), bevel=0.003)
+    r = rng(41)
+    for k in range(7):
+        x, y = -0.38 + k * 0.025, r.uniform(-0.1, 0.1)
+        stem(a, [(x, y, 0.69), (x + r.uniform(-0.03, 0.03), y, 0.69 + r.uniform(0.2, 0.28))], r=0.004)
+        for j in range(5):
+            a.add(leaf(0.05, 0.012, at=(x, y, 0.75 + j * 0.035), yaw=j * 1.7, pitch=0.9, bend=0.1, thickness=0.003), "leaf_dark")
+    leaf_crown(a, 42, (0.0, 0.0, 0.69), 16, 0.11, 0.07, mats=("leaf_light", "leaf"), pitch=(0.2, 0.8))
+    for k in range(18):
+        x, y = 0.25 + r.uniform(-0.12, 0.12), r.uniform(-0.12, 0.12)
+        stem(a, [(x, y, 0.69), (x, y, 0.69 + r.uniform(0.12, 0.2))], r=0.003, mat="leaf")
+    for k in range(4):
+        a.add(sphere(0.012, (0.25 + r.uniform(-0.1, 0.1), r.uniform(-0.1, 0.1), 0.87), segments=8, rings=5), "flower_lilac")
+    a.box("wood_light", (0.12, 0.01, 0.06), (-0.3, -d / 2 - 0.006, 0.6), bevel=0.002)
+
+
+def parasol_03(a):
+    # Thatched straw parasol: teak pole, hexagonal cone of layered straw.
+    a.add(cylinder(0.25, 0.08, (0, 0, 0.04), segments=24, bevel=0.015), "concrete")
+    a.add(cylinder(0.035, 2.2, (0, 0, 1.1), segments=10), "teak")
+    for layer, (r0, z0, r1, z1) in enumerate(((1.1, 1.72, 0.65, 2.0), (0.75, 1.92, 0.3, 2.18), (0.35, 2.12, 0.02, 2.3))):
+        cone = lathe([(r0, 0.0), (r1, z1 - z0)], segments=6, cap_bottom=False, cap_top=(layer == 2))
+        bmesh.ops.translate(cone, vec=Vector((0, 0, z0)), verts=cone.verts)
+        a.add(cone, "wicker" if layer % 2 == 0 else "rattan")
+        fringe = lathe([(r0 + 0.01, 0.0), (r0 - 0.02, 0.06)], segments=6, cap_bottom=False, cap_top=False)
+        bmesh.ops.translate(fringe, vec=Vector((0, 0, z0 - 0.05)), verts=fringe.verts)
+        a.add(fringe, "rattan")
+    for k in range(6):
+        ang = 2 * math.pi * k / 6 + math.pi / 6
+        a.add(tube([(0, 0, 1.6), (math.cos(ang) * 0.95, math.sin(ang) * 0.95, 1.74)], 0.012, 6), "teak")
+
+
+def garden_lantern_04(a):
+    # Paper lantern post: a teak post with a curved arm and three glowing paper lanterns.
+    a.add(cylinder(0.12, 0.05, (0, 0, 0.025), segments=16, bevel=0.01), "stone")
+    a.box("teak", (0.06, 0.06, 1.5), (0, 0, 0.775), bevel=0.008)
+    arm = [(0, 0, 1.45), (0.15, 0, 1.5), (0.35, 0, 1.48), (0.55, 0, 1.4)]
+    a.add(tube(arm, 0.015, 8), "teak")
+    for k, (x, drop, r, mat) in enumerate(((0.2, 0.25, 0.08, "lampshade"), (0.38, 0.35, 0.1, "pink_light"), (0.54, 0.22, 0.07, "lampshade"))):
+        top = 1.49 - 0.0 if k == 0 else (1.48 if k == 1 else 1.41)
+        cz = top - drop
+        a.add(tube([(x, 0, top), (x, 0, cz + r)], 0.002, 4), "charcoal")
+        a.add(sphere(r, (x, 0, cz), scale=(1, 1, 0.9), segments=14, rings=8), mat)
+        for z in (-0.5, 0.0, 0.5):
+            rr = r * math.sqrt(1 - z * z) * 1.01
+            a.add(torus(rr, 0.003, at=(x, 0, cz + z * r * 0.9), segments=14, minor_segments=3), "wicker")
+        a.add(cylinder(r * 0.4, 0.015, (x, 0, cz + r * 0.9), segments=10), "charcoal")
+
+
 FAMILIES = [
     {"family": "bbq", "group": "outdoor", "category": "outdoor", "room": "terrace", "replaces": "_barbecue() in villa_garden_extras.gd",
      "priority": 1, "target": (None, None, None), "tolerance": 0.2, "tri_budget": 8000, "collision": "box",
@@ -589,12 +650,16 @@ FAMILIES = [
          {"id": "planter_01", "name": "Urn with ball shrub", "build": planter_01, "desc": "Tall terracotta urn with a clipped round shrub."},
          {"id": "planter_02", "name": "Lavender trough", "build": planter_02, "desc": "Teak trough planter full of lavender spikes."},
          {"id": "planter_03", "name": "Concrete palm pot", "build": planter_03, "desc": "Plain concrete cylinder with a small palm."},
+         {"id": "planter_04", "name": "Raised herb bed", "build": planter_04,
+          "desc": "Cedar raised bed on legs with rosemary, basil and flowering chives and a little plant label."},
      ]},
     {"family": "parasol", "group": "outdoor", "category": "outdoor", "room": "pool deck, terrace", "replaces": "lounger side table parasol",
      "priority": 3, "target": (None, None, 2.3), "tolerance": 0.1, "tri_budget": 2500, "collision": "cylinder r 0.25 (base only)",
      "variants": [
          {"id": "parasol_01", "name": "Market parasol", "build": parasol_01, "desc": "Round cream canopy with a striped fringe on a teak pole."},
          {"id": "parasol_02", "name": "Cantilever parasol", "build": parasol_02, "desc": "Square striped canopy offset from a charcoal post on a cross base."},
+         {"id": "parasol_03", "name": "Straw parasol", "build": parasol_03,
+          "desc": "Three tiers of hexagonal thatched straw on a teak pole with a concrete base."},
      ]},
     {"family": "garden_lantern", "group": "outdoor", "category": "outdoor", "room": "pergola, paths, terrace",
      "replaces": "Lantern (pergola dressing)", "priority": 3, "target": (None, None, None), "tolerance": 0.2, "tri_budget": 2500,
@@ -603,5 +668,7 @@ FAMILIES = [
          {"id": "garden_lantern_01", "name": "Box candle lantern", "build": garden_lantern_01, "desc": "Black metal frame, glass sides and a lit candle."},
          {"id": "garden_lantern_02", "name": "Woven rattan lantern", "build": garden_lantern_02, "desc": "Glowing rounded core inside rattan ribs with a leather loop."},
          {"id": "garden_lantern_03", "name": "Stone path light", "build": garden_lantern_03, "desc": "Small stone pagoda light with glowing windows."},
+         {"id": "garden_lantern_04", "name": "Paper lantern post", "build": garden_lantern_04,
+          "desc": "Teak post with a curved arm holding three glowing paper lanterns."},
      ]},
 ]

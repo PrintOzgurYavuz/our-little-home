@@ -476,6 +476,84 @@
    }
   },
   {
+   "id": "floor_lamp_05",
+   "name": "Opal globe lamp",
+   "family": "floor_lamp",
+   "category": "decor",
+   "room": "living, study, master, girl, upper hall",
+   "replaces": "floorlamp_living, floorlamp_study, floorlamp_master, floorlamp_girl, floorlamp_uphall",
+   "priority": 2,
+   "description": "Glowing opal globe on a slim brass stem with a travertine base.",
+   "blend": "assets/blender/decor/floor_lamp.blend",
+   "glb": "assets/models/decor/floor_lamp_05.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_05.glb",
+   "size_m": [
+    0.32,
+    0.32,
+    1.597
+   ],
+   "target_m": [
+    null,
+    null,
+    1.6
+   ],
+   "triangles": 860,
+   "materials": [
+    "travertine",
+    "brass",
+    "lampshade"
+   ],
+   "collision": "cylinder r 0.15",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Shade insides use the emissive lamp_glow material; a real light still needs an OmniLight3D.",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_06",
+   "name": "Mushroom floor lamp",
+   "family": "floor_lamp",
+   "category": "decor",
+   "room": "living, study, master, girl, upper hall",
+   "replaces": "floorlamp_living, floorlamp_study, floorlamp_master, floorlamp_girl, floorlamp_uphall",
+   "priority": 2,
+   "description": "Flared blush column under a big pink dome that glows from below.",
+   "blend": "assets/blender/decor/floor_lamp.blend",
+   "glb": "assets/models/decor/floor_lamp_06.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_06.glb",
+   "size_m": [
+    0.6,
+    0.6,
+    1.6
+   ],
+   "target_m": [
+    null,
+    null,
+    1.6
+   ],
+   "triangles": 618,
+   "materials": [
+    "pink_light",
+    "pink_fabric",
+    "lamp_glow"
+   ],
+   "collision": "cylinder r 0.15",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Shade insides use the emissive lamp_glow material; a real light still needs an OmniLight3D.",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "laundry_basket_01",
    "name": "Lidded wicker basket",
    "family": "laundry_basket",
@@ -1129,6 +1207,83 @@
    }
   },
   {
+   "id": "rug_05",
+   "name": "Scalloped oval rug",
+   "family": "rug",
+   "category": "decor",
+   "room": "all rooms",
+   "replaces": "rug_living, rug_study, rug_master, rug_master_corner, rug_girl, rug_boy, rug_hall_*, rug_uphall",
+   "priority": 2,
+   "description": "Cream oval with a rose scalloped edge and a sage medallion.",
+   "blend": "assets/blender/decor/rug.blend",
+   "glb": "assets/models/decor/rug_05.glb",
+   "res_path": "res://assets/models/decor/rug_05.glb",
+   "size_m": [
+    2.02,
+    3.005,
+    0.016
+   ],
+   "target_m": [
+    2.0,
+    3.0,
+    null
+   ],
+   "triangles": 6336,
+   "materials": [
+    "cream",
+    "rose",
+    "sage"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Built at 2 x 3 m; scale in X/Z to the room's rug rectangle (patterns stretch slightly).",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_06",
+   "name": "Checkerboard rug",
+   "family": "rug",
+   "category": "decor",
+   "room": "all rooms",
+   "replaces": "rug_living, rug_study, rug_master, rug_master_corner, rug_girl, rug_boy, rug_hall_*, rug_uphall",
+   "priority": 2,
+   "description": "Sage and cream checks with a narrow cream border.",
+   "blend": "assets/blender/decor/rug.blend",
+   "glb": "assets/models/decor/rug_06.glb",
+   "res_path": "res://assets/models/decor/rug_06.glb",
+   "size_m": [
+    2.0,
+    3.0,
+    0.016
+   ],
+   "target_m": [
+    2.0,
+    3.0,
+    null
+   ],
+   "triangles": 432,
+   "materials": [
+    "cream",
+    "sage"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Built at 2 x 3 m; scale in X/Z to the room's rug rectangle (patterns stretch slightly).",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "table_lamp_01",
    "name": "Glazed gourd lamp",
    "family": "table_lamp",
@@ -1273,6 +1428,84 @@
     "pink_fabric",
     "lamp_glow",
     "wood_mid"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_05",
+   "name": "Brass candlestick lamp",
+   "family": "table_lamp",
+   "category": "decor",
+   "room": "nightstands, desks",
+   "replaces": "lamp_girl, lamp_boy, _table_lamp() dressing",
+   "priority": 3,
+   "description": "Turned brass candlestick base with a pleated cream shade.",
+   "blend": "assets/blender/decor/table_lamp.blend",
+   "glb": "assets/models/decor/table_lamp_05.glb",
+   "res_path": "res://assets/models/decor/table_lamp_05.glb",
+   "size_m": [
+    0.265,
+    0.265,
+    0.464
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 648,
+   "materials": [
+    "brass",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_06",
+   "name": "Moon lamp",
+   "family": "table_lamp",
+   "category": "decor",
+   "room": "nightstands, desks",
+   "replaces": "lamp_girl, lamp_boy, _table_lamp() dressing",
+   "priority": 3,
+   "description": "Glowing cratered moon on a little walnut stand: a night light for the children's rooms.",
+   "blend": "assets/blender/decor/table_lamp.blend",
+   "glb": "assets/models/decor/table_lamp_06.glb",
+   "res_path": "res://assets/models/decor/table_lamp_06.glb",
+   "size_m": [
+    0.26,
+    0.26,
+    0.32
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1312,
+   "materials": [
+    "wood_walnut",
+    "lampshade",
+    "linen"
    ],
    "collision": "none",
    "issues": [],
@@ -1489,6 +1722,135 @@
    }
   },
   {
+   "id": "toy_04",
+   "name": "Wooden toy train",
+   "family": "toy",
+   "category": "decor",
+   "room": "girl's and boy's rooms",
+   "replaces": "_teddy(), ball_boy",
+   "priority": 3,
+   "description": "Rose engine with a chimney pulling two wagons of coloured blocks.",
+   "blend": "assets/blender/decor/toy.blend",
+   "glb": "assets/models/decor/toy_04.glb",
+   "res_path": "res://assets/models/decor/toy_04.glb",
+   "size_m": [
+    0.495,
+    0.115,
+    0.176
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1820,
+   "materials": [
+    "rose",
+    "wood_mid",
+    "charcoal",
+    "denim",
+    "ochre",
+    "pink_fabric",
+    "flower_yellow",
+    "wood_dark",
+    "sage"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/toy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "toy_05",
+   "name": "Dollhouse",
+   "family": "toy",
+   "category": "decor",
+   "room": "girl's and boy's rooms",
+   "replaces": "_teddy(), ball_boy",
+   "priority": 3,
+   "description": "Open-front white dollhouse with two floors, a pink roof and tiny furniture.",
+   "blend": "assets/blender/decor/toy.blend",
+   "glb": "assets/models/decor/toy_05.glb",
+   "res_path": "res://assets/models/decor/toy_05.glb",
+   "size_m": [
+    0.56,
+    0.32,
+    0.6
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1040,
+   "materials": [
+    "white_paint",
+    "pink_light",
+    "sage",
+    "pink_fabric",
+    "ochre",
+    "rose",
+    "leaf_light"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/toy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "toy_06",
+   "name": "Plush bunny",
+   "family": "toy",
+   "category": "decor",
+   "room": "girl's and boy's rooms",
+   "replaces": "_teddy(), ball_boy",
+   "priority": 3,
+   "description": "Sitting pink bunny with long ears, a cotton tail and a sage bow.",
+   "blend": "assets/blender/decor/toy.blend",
+   "glb": "assets/models/decor/toy_06.glb",
+   "res_path": "res://assets/models/decor/toy_06.glb",
+   "size_m": [
+    0.214,
+    0.311,
+    0.481
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1724,
+   "materials": [
+    "pink_light",
+    "rose",
+    "charcoal",
+    "white_paint",
+    "sage"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/toy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "vase_01",
    "name": "Blue amphora vase",
    "family": "vase",
@@ -1590,6 +1952,83 @@
    "triangles": 830,
    "materials": [
     "ochre"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "vase_04",
+   "name": "Ribbed amphora",
+   "family": "vase",
+   "category": "decor",
+   "room": "shelves, consoles",
+   "replaces": "ceramic dressing",
+   "priority": 3,
+   "description": "Terracotta amphora with ribbing and two loop handles.",
+   "blend": "assets/blender/decor/vase.blend",
+   "glb": "assets/models/decor/vase_04.glb",
+   "res_path": "res://assets/models/decor/vase_04.glb",
+   "size_m": [
+    0.24,
+    0.24,
+    0.33
+   ],
+   "target_m": [
+    null,
+    null,
+    0.27
+   ],
+   "triangles": 1206,
+   "materials": [
+    "terracotta",
+    "rust"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "vase_05",
+   "name": "Lemon bowl",
+   "family": "vase",
+   "category": "decor",
+   "room": "shelves, consoles",
+   "replaces": "ceramic dressing",
+   "priority": 3,
+   "description": "Footed fluted teal bowl piled with lemons and one leaf.",
+   "blend": "assets/blender/decor/vase.blend",
+   "glb": "assets/models/decor/vase_05.glb",
+   "res_path": "res://assets/models/decor/vase_05.glb",
+   "size_m": [
+    0.3,
+    0.3,
+    0.259
+   ],
+   "target_m": [
+    null,
+    null,
+    0.27
+   ],
+   "triangles": 1482,
+   "materials": [
+    "ceramic_glaze",
+    "flower_yellow",
+    "leaf"
    ],
    "collision": "none",
    "issues": [],
@@ -1824,6 +2263,44 @@
    "materials": [
     "mirror",
     "rattan"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall: its back faces +Y (Godot -Z) like every other asset; origin at the bottom centre.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_mirror.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_mirror_04",
+   "name": "Scalloped blush mirror",
+   "family": "wall_mirror",
+   "category": "decor",
+   "room": "hall, bathrooms, bedrooms",
+   "replaces": "A09_hall_mirror, vanity mirror",
+   "priority": 2,
+   "description": "Oval mirror inside a soft blush scalloped frame.",
+   "blend": "assets/blender/decor/wall_mirror.blend",
+   "glb": "assets/models/decor/wall_mirror_04.glb",
+   "res_path": "res://assets/models/decor/wall_mirror_04.glb",
+   "size_m": [
+    0.62,
+    0.034,
+    0.912
+   ],
+   "target_m": [
+    null,
+    null,
+    0.9
+   ],
+   "triangles": 1248,
+   "materials": [
+    "pink_light",
+    "mirror"
    ],
    "collision": "none",
    "issues": [],
@@ -3297,6 +3774,44 @@
     "oak",
     "metal_black",
     "wicker"
+   ],
+   "collision": "cylinder r 0.2",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coat_stand.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coat_stand_03",
+   "name": "Bentwood coat tree",
+   "family": "coat_stand",
+   "category": "furniture",
+   "room": "entrance hall",
+   "replaces": "coat_stand",
+   "priority": 3,
+   "description": "Dark bentwood tree with curled feet, S-hooks, an umbrella ring and a navy umbrella.",
+   "blend": "assets/blender/furniture/coat_stand.blend",
+   "glb": "assets/models/furniture/coat_stand_03.glb",
+   "res_path": "res://assets/models/furniture/coat_stand_03.glb",
+   "size_m": [
+    0.381,
+    0.381,
+    1.801
+   ],
+   "target_m": [
+    null,
+    null,
+    1.8
+   ],
+   "triangles": 1102,
+   "materials": [
+    "wood_dark",
+    "navy"
    ],
    "collision": "cylinder r 0.2",
    "issues": [],
@@ -6634,6 +7149,48 @@
    }
   },
   {
+   "id": "garden_lantern_04",
+   "name": "Paper lantern post",
+   "family": "garden_lantern",
+   "category": "outdoor",
+   "room": "pergola, paths, terrace",
+   "replaces": "Lantern (pergola dressing)",
+   "priority": 3,
+   "description": "Teak post with a curved arm holding three glowing paper lanterns.",
+   "blend": "assets/blender/outdoor/garden_lantern.blend",
+   "glb": "assets/models/outdoor/garden_lantern_04.glb",
+   "res_path": "res://assets/models/outdoor/garden_lantern_04.glb",
+   "size_m": [
+    0.734,
+    0.24,
+    1.525
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1844,
+   "materials": [
+    "stone",
+    "teak",
+    "charcoal",
+    "lampshade",
+    "wicker",
+    "pink_light"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_lantern.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "garden_lounger_01",
    "name": "Teak lounger",
    "family": "garden_lounger",
@@ -7406,6 +7963,46 @@
    }
   },
   {
+   "id": "parasol_03",
+   "name": "Straw parasol",
+   "family": "parasol",
+   "category": "outdoor",
+   "room": "pool deck, terrace",
+   "replaces": "lounger side table parasol",
+   "priority": 3,
+   "description": "Three tiers of hexagonal thatched straw on a teak pole with a concrete base.",
+   "blend": "assets/blender/outdoor/parasol.blend",
+   "glb": "assets/models/outdoor/parasol_03.glb",
+   "res_path": "res://assets/models/outdoor/parasol_03.glb",
+   "size_m": [
+    2.22,
+    1.923,
+    2.3
+   ],
+   "target_m": [
+    null,
+    null,
+    2.3
+   ],
+   "triangles": 516,
+   "materials": [
+    "concrete",
+    "teak",
+    "wicker",
+    "rattan"
+   ],
+   "collision": "cylinder r 0.25 (base only)",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/parasol.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "park_bench_01",
    "name": "Cast-iron park bench",
    "family": "park_bench",
@@ -7692,6 +8289,47 @@
    }
   },
   {
+   "id": "flower_vase_05",
+   "name": "Sunflower pitcher",
+   "family": "flower_vase",
+   "category": "plants",
+   "room": "tables, consoles, nightstands",
+   "replaces": "_vase() dressing (villa_furniture)",
+   "priority": 3,
+   "description": "Three sunflowers in a tin pitcher with a handle and spout.",
+   "blend": "assets/blender/plants/flower_vase.blend",
+   "glb": "assets/models/plants/flower_vase_05.glb",
+   "res_path": "res://assets/models/plants/flower_vase_05.glb",
+   "size_m": [
+    0.281,
+    0.219,
+    0.52
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2098,
+   "materials": [
+    "stainless",
+    "stem",
+    "leaf",
+    "flower_yellow",
+    "wood_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/flower_vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "plant_01",
    "name": "Fiddle-leaf tree",
    "family": "plant",
@@ -7898,6 +8536,133 @@
    }
   },
   {
+   "id": "plant_06",
+   "name": "Bird of paradise",
+   "family": "plant",
+   "category": "plants",
+   "room": "all rooms",
+   "replaces": "plant_l1, plant_l2, plant_hall, plant_master, plant_uphall, plant_bath, plant_girl, plant_boy (cacti today)",
+   "priority": 2,
+   "description": "Tall stems of big paddle leaves and one orange flower in a terracotta pot.",
+   "blend": "assets/blender/plants/plant.blend",
+   "glb": "assets/models/plants/plant_06.glb",
+   "res_path": "res://assets/models/plants/plant_06.glb",
+   "size_m": [
+    0.646,
+    0.589,
+    1.078
+   ],
+   "target_m": [
+    null,
+    null,
+    0.9
+   ],
+   "triangles": 840,
+   "materials": [
+    "terracotta",
+    "soil",
+    "stem",
+    "leaf",
+    "leaf_dark",
+    "flower_orange",
+    "navy"
+   ],
+   "collision": "cylinder r 0.18",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_07",
+   "name": "Fiddle-leaf fig",
+   "family": "plant",
+   "category": "plants",
+   "room": "all rooms",
+   "replaces": "plant_l1, plant_l2, plant_hall, plant_master, plant_uphall, plant_bath, plant_girl, plant_boy (cacti today)",
+   "priority": 2,
+   "description": "Single trunk with broad dark leaves in a white belly pot.",
+   "blend": "assets/blender/plants/plant.blend",
+   "glb": "assets/models/plants/plant_07.glb",
+   "res_path": "res://assets/models/plants/plant_07.glb",
+   "size_m": [
+    0.348,
+    0.362,
+    0.944
+   ],
+   "target_m": [
+    null,
+    null,
+    0.9
+   ],
+   "triangles": 980,
+   "materials": [
+    "ceramic_white",
+    "soil",
+    "wood_mid",
+    "leaf_dark",
+    "leaf"
+   ],
+   "collision": "cylinder r 0.18",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_08",
+   "name": "Cactus trio",
+   "family": "plant",
+   "category": "plants",
+   "room": "all rooms",
+   "replaces": "plant_l1, plant_l2, plant_hall, plant_master, plant_uphall, plant_bath, plant_girl, plant_boy (cacti today)",
+   "priority": 2,
+   "description": "Branched column cactus, a barrel cactus and a small one in a concrete trough, two with flowers.",
+   "blend": "assets/blender/plants/plant.blend",
+   "glb": "assets/models/plants/plant_08.glb",
+   "res_path": "res://assets/models/plants/plant_08.glb",
+   "size_m": [
+    0.525,
+    0.2,
+    0.842
+   ],
+   "target_m": [
+    null,
+    null,
+    0.9
+   ],
+   "triangles": 1232,
+   "materials": [
+    "concrete",
+    "soil",
+    "leaf",
+    "flower_pink",
+    "leaf_dark",
+    "flower_yellow",
+    "leaf_light"
+   ],
+   "collision": "cylinder r 0.18",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "planter_01",
    "name": "Urn with ball shrub",
    "family": "planter",
@@ -8008,6 +8773,50 @@
     "wood_dark",
     "leaf",
     "leaf_light"
+   ],
+   "collision": "cylinder r 0.25",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/planter.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "planter_04",
+   "name": "Raised herb bed",
+   "family": "planter",
+   "category": "plants",
+   "room": "terrace, pergola, pool deck",
+   "replaces": "PergolaPot, PotPlant (villa_garden_extras.gd)",
+   "priority": 2,
+   "description": "Cedar raised bed on legs with rosemary, basil and flowering chives and a little plant label.",
+   "blend": "assets/blender/plants/planter.blend",
+   "glb": "assets/models/plants/planter_04.glb",
+   "res_path": "res://assets/models/plants/planter_04.glb",
+   "size_m": [
+    1.0,
+    0.511,
+    0.949
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 4152,
+   "materials": [
+    "teak",
+    "soil",
+    "stem",
+    "leaf_dark",
+    "leaf_light",
+    "leaf",
+    "flower_lilac",
+    "wood_light"
    ],
    "collision": "cylinder r 0.25",
    "issues": [],
@@ -8234,7 +9043,7 @@
    }
   }
  ],
- "generated": "2026-12-05 01:59",
+ "generated": "2026-12-05 02:03",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

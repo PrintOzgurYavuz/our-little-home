@@ -2106,3 +2106,8 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 - Props (new `families/props.py`): record_player ×3, photo_frame ×4, dog_house ×2, pet_bed ×2. Models only; the interactive record player and frames are unchanged.
 - P2 variants: wardrobe_04, dresser_04, bookshelf_04, desk_04, desk_chair_04, tv_unit_04, refrigerator_04 (doors on the same front plane as the live fridge), television_04, console_table_04, vanity_04.
 - Library now 202 models; verify, Godot import and `asset_library_test` pass.
+
+### 5 December 2026 --- Blender backlog batch 17 (20 models, not placed)
+
+- Decor variants: floor_lamp_05-06, table_lamp_05-06, rug_05-06, plant_06-08, flower_vase_05, vase_04-05, wall_mirror_04, toy_04-06, coat_stand_03; outdoor planter_04, parasol_03, garden_lantern_04.
+- Library now 222 models; verify, Godot import and `asset_library_test` pass.
