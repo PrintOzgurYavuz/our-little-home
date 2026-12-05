@@ -1912,6 +1912,93 @@
    }
   },
   {
+   "id": "floor_lamp_retro_02",
+   "name": "70s arc lamp",
+   "family": "floor_lamp_retro",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "retro",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chrome arc lamp on a marble block.",
+   "blend": "assets/blender/decor/floor_lamp_retro.blend",
+   "glb": "assets/models/decor/floor_lamp_retro_02.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_retro_02.glb",
+   "size_m": [
+    0.48,
+    1.05,
+    1.913
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 574,
+   "materials": [
+    "marble",
+    "chrome",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_retro_03",
+   "name": "Atomic tripod lamp, 70s",
+   "family": "floor_lamp_retro",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "retro",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The tripod lamp in orange, yellow and avocado.",
+   "blend": "assets/blender/decor/floor_lamp_retro.blend",
+   "glb": "assets/models/decor/floor_lamp_retro_03.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_retro_03.glb",
+   "size_m": [
+    0.633,
+    0.592,
+    1.694
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 700,
+   "materials": [
+    "charcoal",
+    "brass",
+    "burnt_orange",
+    "lamp_glow",
+    "retro_yellow",
+    "avocado"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_lamp_rustic_01",
    "name": "Wrought iron lamp",
    "family": "floor_lamp_rustic",
@@ -2195,6 +2282,92 @@
    "materials": [
     "metal_black",
     "chrome",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_vintage_02",
+   "name": "Pleated column lamp",
+   "family": "floor_lamp_vintage",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "vintage",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Turned white column with a pleated rose shade.",
+   "blend": "assets/blender/decor/floor_lamp_vintage.blend",
+   "glb": "assets/models/decor/floor_lamp_vintage_02.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_vintage_02.glb",
+   "size_m": [
+    0.551,
+    0.554,
+    1.604
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1522,
+   "materials": [
+    "chalk_white",
+    "faded_rose",
+    "lamp_glow",
+    "cream"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_vintage_03",
+   "name": "Torch\u00e8re, brass",
+   "family": "floor_lamp_vintage",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "vintage",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The torch\u00e8re in brass on walnut.",
+   "blend": "assets/blender/decor/floor_lamp_vintage.blend",
+   "glb": "assets/models/decor/floor_lamp_vintage_03.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_vintage_03.glb",
+   "size_m": [
+    0.462,
+    0.462,
+    1.726
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1030,
+   "materials": [
+    "wood_walnut",
+    "brass",
     "lampshade",
     "lamp_glow"
    ],
@@ -3501,6 +3674,91 @@
    }
   },
   {
+   "id": "pendant_lamp_retro_02",
+   "name": "60s globe pendant",
+   "family": "pendant_lamp_retro",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "retro",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Opal globe with a chrome band.",
+   "blend": "assets/blender/decor/pendant_lamp_retro.blend",
+   "glb": "assets/models/decor/pendant_lamp_retro_02.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_retro_02.glb",
+   "size_m": [
+    0.468,
+    0.468,
+    0.82
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1036,
+   "materials": [
+    "chrome",
+    "charcoal",
+    "lampshade"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_retro_03",
+   "name": "70s dome pendant, avocado",
+   "family": "pendant_lamp_retro",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "retro",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The dome pendant in avocado.",
+   "blend": "assets/blender/decor/pendant_lamp_retro.blend",
+   "glb": "assets/models/decor/pendant_lamp_retro_03.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_retro_03.glb",
+   "size_m": [
+    0.516,
+    0.516,
+    0.768
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 694,
+   "materials": [
+    "avocado",
+    "charcoal",
+    "lamp_glow",
+    "laminate_white"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "pendant_lamp_rustic_01",
    "name": "Wagon wheel chandelier",
    "family": "pendant_lamp_rustic",
@@ -3785,6 +4043,89 @@
    "triangles": 1416,
    "materials": [
     "chrome",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_vintage_02",
+   "name": "Schoolhouse pendant",
+   "family": "pendant_lamp_vintage",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "vintage",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Opal glass globe in a brass fitter.",
+   "blend": "assets/blender/decor/pendant_lamp_vintage.blend",
+   "glb": "assets/models/decor/pendant_lamp_vintage_02.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_vintage_02.glb",
+   "size_m": [
+    0.36,
+    0.36,
+    0.88
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 884,
+   "materials": [
+    "brass",
+    "lampshade"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_vintage_03",
+   "name": "Tiered pendant, brass",
+   "family": "pendant_lamp_vintage",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "vintage",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The tiered glass pendant on brass rods.",
+   "blend": "assets/blender/decor/pendant_lamp_vintage.blend",
+   "glb": "assets/models/decor/pendant_lamp_vintage_03.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_vintage_03.glb",
+   "size_m": [
+    0.612,
+    0.612,
+    0.74
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1416,
+   "materials": [
+    "brass",
     "lampshade",
     "lamp_glow"
    ],
@@ -5221,6 +5562,93 @@
    }
   },
   {
+   "id": "rug_retro_02",
+   "name": "80s memphis rug",
+   "family": "rug_retro",
+   "group": "living",
+   "type": "rug",
+   "style": "retro",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White rug with squiggles, dots and triangles.",
+   "blend": "assets/blender/decor/rug_retro.blend",
+   "glb": "assets/models/decor/rug_retro_02.glb",
+   "res_path": "res://assets/models/decor/rug_retro_02.glb",
+   "size_m": [
+    2.2,
+    1.5,
+    0.04
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1208,
+   "materials": [
+    "laminate_white",
+    "charcoal",
+    "memphis_pink",
+    "memphis_teal",
+    "retro_yellow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_retro_03",
+   "name": "70s ring rug, avocado",
+   "family": "rug_retro",
+   "group": "living",
+   "type": "rug",
+   "style": "retro",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The ring shag rug on avocado.",
+   "blend": "assets/blender/decor/rug_retro.blend",
+   "glb": "assets/models/decor/rug_retro_03.glb",
+   "res_path": "res://assets/models/decor/rug_retro_03.glb",
+   "size_m": [
+    2.2,
+    2.2,
+    0.114
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2556,
+   "materials": [
+    "avocado",
+    "burnt_orange",
+    "mustard",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "rug_rustic_01",
    "name": "Braided rug",
    "family": "rug_rustic",
@@ -5505,6 +5933,92 @@
     "charcoal",
     "mustard",
     "deco_green"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_vintage_02",
+   "name": "Cabbage-rose rug",
+   "family": "rug_vintage",
+   "group": "living",
+   "type": "rug",
+   "style": "vintage",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Cream rug with faded roses and a sage border.",
+   "blend": "assets/blender/decor/rug_vintage.blend",
+   "glb": "assets/models/decor/rug_vintage_02.glb",
+   "res_path": "res://assets/models/decor/rug_vintage_02.glb",
+   "size_m": [
+    2.4,
+    1.6,
+    0.016
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2280,
+   "materials": [
+    "cream",
+    "sage",
+    "faded_rose",
+    "rose"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_vintage_03",
+   "name": "Deco fan rug, green",
+   "family": "rug_vintage",
+   "group": "living",
+   "type": "rug",
+   "style": "vintage",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The deco fan rug on deep green.",
+   "blend": "assets/blender/decor/rug_vintage.blend",
+   "glb": "assets/models/decor/rug_vintage_03.glb",
+   "res_path": "res://assets/models/decor/rug_vintage_03.glb",
+   "size_m": [
+    2.4,
+    1.6,
+    0.016
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 752,
+   "materials": [
+    "deco_green",
+    "charcoal",
+    "mustard",
+    "cream"
    ],
    "collision": "none",
    "issues": [],
@@ -6559,6 +7073,88 @@
    }
   },
   {
+   "id": "table_lamp_retro_02",
+   "name": "60s mushroom lamp",
+   "family": "table_lamp_retro",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "retro",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Glossy orange mushroom lamp.",
+   "blend": "assets/blender/decor/table_lamp_retro.blend",
+   "glb": "assets/models/decor/table_lamp_retro_02.glb",
+   "res_path": "res://assets/models/decor/table_lamp_retro_02.glb",
+   "size_m": [
+    0.36,
+    0.36,
+    0.36
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 452,
+   "materials": [
+    "burnt_orange",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_retro_03",
+   "name": "60s mushroom lamp, yellow",
+   "family": "table_lamp_retro",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "retro",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The mushroom lamp in yellow.",
+   "blend": "assets/blender/decor/table_lamp_retro.blend",
+   "glb": "assets/models/decor/table_lamp_retro_03.glb",
+   "res_path": "res://assets/models/decor/table_lamp_retro_03.glb",
+   "size_m": [
+    0.36,
+    0.36,
+    0.36
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 452,
+   "materials": [
+    "retro_yellow",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "table_lamp_rustic_01",
    "name": "Crock lamp",
    "family": "table_lamp_rustic",
@@ -6845,6 +7441,90 @@
     "wood_dark",
     "deco_green",
     "mustard",
+    "faded_rose",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_vintage_02",
+   "name": "Chrome globe lamp",
+   "family": "table_lamp_vintage",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "vintage",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Frosted globe on a stepped chrome base.",
+   "blend": "assets/blender/decor/table_lamp_vintage.blend",
+   "glb": "assets/models/decor/table_lamp_vintage_02.glb",
+   "res_path": "res://assets/models/decor/table_lamp_vintage_02.glb",
+   "size_m": [
+    0.252,
+    0.252,
+    0.51
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1044,
+   "materials": [
+    "chrome",
+    "lampshade"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_vintage_03",
+   "name": "Leaded lamp, blue",
+   "family": "table_lamp_vintage",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "vintage",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The leaded glass lamp in blue and rose.",
+   "blend": "assets/blender/decor/table_lamp_vintage.blend",
+   "glb": "assets/models/decor/table_lamp_vintage_03.glb",
+   "res_path": "res://assets/models/decor/table_lamp_vintage_03.glb",
+   "size_m": [
+    0.448,
+    0.448,
+    0.54
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 966,
+   "materials": [
+    "wood_dark",
+    "dusty_blue",
     "faded_rose",
     "lamp_glow"
    ],
@@ -8250,6 +8930,93 @@
    }
   },
   {
+   "id": "wall_art_retro_02",
+   "name": "60s starburst clock",
+   "family": "wall_art_retro",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "retro",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Brass starburst wall clock with a walnut face.",
+   "blend": "assets/blender/decor/wall_art_retro.blend",
+   "glb": "assets/models/decor/wall_art_retro_02.glb",
+   "res_path": "res://assets/models/decor/wall_art_retro_02.glb",
+   "size_m": [
+    0.762,
+    0.048,
+    0.764
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1440,
+   "materials": [
+    "wood_walnut",
+    "cream",
+    "brass",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_retro_03",
+   "name": "Memphis print, swapped",
+   "family": "wall_art_retro",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "retro",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The memphis print with colours swapped.",
+   "blend": "assets/blender/decor/wall_art_retro.blend",
+   "glb": "assets/models/decor/wall_art_retro_03.glb",
+   "res_path": "res://assets/models/decor/wall_art_retro_03.glb",
+   "size_m": [
+    0.7,
+    0.038,
+    0.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 572,
+   "materials": [
+    "charcoal",
+    "laminate_white",
+    "memphis_teal",
+    "retro_yellow",
+    "memphis_pink"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "wall_art_rustic_01",
    "name": "Eucalyptus wreath",
    "family": "wall_art_rustic",
@@ -8535,6 +9302,93 @@
    "triangles": 968,
    "materials": [
     "gold",
+    "mirror"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_vintage_02",
+   "name": "Deco sunrise poster",
+   "family": "wall_art_vintage",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "vintage",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Gold-framed poster of a sunrise over stepped hills.",
+   "blend": "assets/blender/decor/wall_art_vintage.blend",
+   "glb": "assets/models/decor/wall_art_vintage_02.glb",
+   "res_path": "res://assets/models/decor/wall_art_vintage_02.glb",
+   "size_m": [
+    0.56,
+    0.036,
+    0.78
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 320,
+   "materials": [
+    "gold",
+    "cream",
+    "mustard",
+    "burnt_orange",
+    "deco_green",
+    "teal",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_vintage_03",
+   "name": "Sunburst mirror, silver",
+   "family": "wall_art_vintage",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "vintage",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The sunburst mirror in silver.",
+   "blend": "assets/blender/decor/wall_art_vintage.blend",
+   "glb": "assets/models/decor/wall_art_vintage_03.glb",
+   "res_path": "res://assets/models/decor/wall_art_vintage_03.glb",
+   "size_m": [
+    0.948,
+    0.037,
+    0.952
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 968,
+   "materials": [
+    "chrome",
     "mirror"
    ],
    "collision": "none",
@@ -9978,6 +10832,88 @@
    }
   },
   {
+   "id": "armchair_retro_02",
+   "name": "70s bean bag",
+   "family": "armchair_retro",
+   "group": "living",
+   "type": "armchair",
+   "style": "retro",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Burnt orange vinyl bean bag.",
+   "blend": "assets/blender/furniture/armchair_retro.blend",
+   "glb": "assets/models/furniture/armchair_retro_02.glb",
+   "res_path": "res://assets/models/furniture/armchair_retro_02.glb",
+   "size_m": [
+    0.9,
+    0.9,
+    0.826
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1064,
+   "materials": [
+    "burnt_orange",
+    "rust"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_retro_03",
+   "name": "60s pod chair, orange",
+   "family": "armchair_retro",
+   "group": "living",
+   "type": "armchair",
+   "style": "retro",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The pod chair with an orange lining.",
+   "blend": "assets/blender/furniture/armchair_retro.blend",
+   "glb": "assets/models/furniture/armchair_retro_03.glb",
+   "res_path": "res://assets/models/furniture/armchair_retro_03.glb",
+   "size_m": [
+    1.1,
+    1.1,
+    1.074
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1820,
+   "materials": [
+    "laminate_white",
+    "burnt_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "armchair_rustic_01",
    "name": "Farmhouse wingback",
    "family": "armchair_rustic",
@@ -10256,6 +11192,90 @@
    "materials": [
     "wood_walnut",
     "leather_tan",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_vintage_02",
+   "name": "Linen wingback",
+   "family": "armchair_vintage",
+   "group": "living",
+   "type": "armchair",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Cream linen wingback with turned legs and a rose cushion.",
+   "blend": "assets/blender/furniture/armchair_vintage.blend",
+   "glb": "assets/models/furniture/armchair_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/armchair_vintage_02.glb",
+   "size_m": [
+    0.87,
+    0.87,
+    1.08
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2440,
+   "materials": [
+    "chalk_white",
+    "cream",
+    "faded_rose"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_vintage_03",
+   "name": "Deco club chair, green",
+   "family": "armchair_vintage",
+   "group": "living",
+   "type": "armchair",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The club chair in green leather.",
+   "blend": "assets/blender/furniture/armchair_vintage.blend",
+   "glb": "assets/models/furniture/armchair_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/armchair_vintage_03.glb",
+   "size_m": [
+    0.864,
+    0.86,
+    0.736
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1700,
+   "materials": [
+    "wood_walnut",
+    "deco_green",
     "brass"
    ],
    "collision": "box",
@@ -11842,6 +12862,94 @@
    }
   },
   {
+   "id": "bed_double_retro_02",
+   "name": "80s memphis bed",
+   "family": "bed_double_retro",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "retro",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black bed with a colour-block headboard.",
+   "blend": "assets/blender/furniture/bed_double_retro.blend",
+   "glb": "assets/models/furniture/bed_double_retro_02.glb",
+   "res_path": "res://assets/models/furniture/bed_double_retro_02.glb",
+   "size_m": [
+    1.64,
+    2.16,
+    1.15
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1688,
+   "materials": [
+    "charcoal",
+    "laminate_white",
+    "memphis_pink",
+    "memphis_teal",
+    "retro_yellow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_retro_03",
+   "name": "70s platform bed, avocado",
+   "family": "bed_double_retro",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "retro",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The platform bed with avocado padding.",
+   "blend": "assets/blender/furniture/bed_double_retro.blend",
+   "glb": "assets/models/furniture/bed_double_retro_03.glb",
+   "res_path": "res://assets/models/furniture/bed_double_retro_03.glb",
+   "size_m": [
+    2.7,
+    2.295,
+    1.056
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3120,
+   "materials": [
+    "wood_walnut",
+    "cream",
+    "avocado",
+    "wood_dark",
+    "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bed_double_rustic_01",
    "name": "Iron farmhouse bed",
    "family": "bed_double_rustic",
@@ -12142,6 +13250,95 @@
     "cream",
     "metal_black",
     "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_vintage_02",
+   "name": "Deco waterfall bed",
+   "family": "bed_double_vintage",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut bed with rounded ends and chrome bands.",
+   "blend": "assets/blender/furniture/bed_double_vintage.blend",
+   "glb": "assets/models/furniture/bed_double_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/bed_double_vintage_02.glb",
+   "size_m": [
+    1.605,
+    2.151,
+    1.2
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1668,
+   "materials": [
+    "wood_walnut",
+    "metal_black",
+    "cream",
+    "deco_green",
+    "faded_rose",
+    "mustard",
+    "chrome"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_vintage_03",
+   "name": "Iron bedstead, white",
+   "family": "bed_double_vintage",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The bedstead painted white with a blue quilt.",
+   "blend": "assets/blender/furniture/bed_double_vintage.blend",
+   "glb": "assets/models/furniture/bed_double_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/bed_double_vintage_03.glb",
+   "size_m": [
+    1.59,
+    2.14,
+    1.446
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3156,
+   "materials": [
+    "chalk_white",
+    "dusty_blue",
+    "cream",
+    "metal_black"
    ],
    "collision": "box",
    "issues": [],
@@ -13452,6 +14649,103 @@
    }
   },
   {
+   "id": "bookshelf_retro_02",
+   "name": "50s ladder shelf",
+   "family": "bookshelf_retro",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "retro",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black wire ladder shelf with walnut shelves and brass balls.",
+   "blend": "assets/blender/furniture/bookshelf_retro.blend",
+   "glb": "assets/models/furniture/bookshelf_retro_02.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_retro_02.glb",
+   "size_m": [
+    1.008,
+    0.308,
+    1.56
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1372,
+   "materials": [
+    "charcoal",
+    "brass",
+    "wood_walnut",
+    "burnt_orange",
+    "retro_yellow",
+    "memphis_teal",
+    "red_vinyl",
+    "cream",
+    "ceramic_glaze"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_retro_03",
+   "name": "Cube shelves, teal",
+   "family": "bookshelf_retro",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "retro",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The cube shelves with teal cubes.",
+   "blend": "assets/blender/furniture/bookshelf_retro.blend",
+   "glb": "assets/models/furniture/bookshelf_retro_03.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_retro_03.glb",
+   "size_m": [
+    1.225,
+    0.38,
+    1.2
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1108,
+   "materials": [
+    "laminate_white",
+    "memphis_teal",
+    "mustard",
+    "charcoal",
+    "red_vinyl",
+    "retro_yellow",
+    "cream",
+    "wood_walnut",
+    "avocado",
+    "chrome"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bookshelf_rustic_01",
    "name": "Pine bookcase",
    "family": "bookshelf_rustic",
@@ -13760,6 +15054,99 @@
    "triangles": 882,
    "materials": [
     "wood_walnut",
+    "deco_green",
+    "faded_rose",
+    "leather_tan",
+    "cream",
+    "charcoal",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_vintage_02",
+   "name": "Barrister bookcase",
+   "family": "bookshelf_vintage",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Stacked glass-front sections in dark oak.",
+   "blend": "assets/blender/furniture/bookshelf_vintage.blend",
+   "glb": "assets/models/furniture/bookshelf_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_vintage_02.glb",
+   "size_m": [
+    0.95,
+    0.385,
+    1.652
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3164,
+   "materials": [
+    "wood_dark",
+    "leather_tan",
+    "deco_green",
+    "faded_rose",
+    "charcoal",
+    "cream",
+    "brass",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_vintage_03",
+   "name": "Waterfall bookcase, white",
+   "family": "bookshelf_vintage",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The waterfall bookcase painted white.",
+   "blend": "assets/blender/furniture/bookshelf_vintage.blend",
+   "glb": "assets/models/furniture/bookshelf_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_vintage_03.glb",
+   "size_m": [
+    1.0,
+    0.32,
+    1.5
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 882,
+   "materials": [
+    "chalk_white",
     "deco_green",
     "faded_rose",
     "leather_tan",
@@ -14957,6 +16344,94 @@
    }
   },
   {
+   "id": "coffee_table_retro_02",
+   "name": "70s smoked glass table",
+   "family": "coffee_table_retro",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "retro",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chrome frame table with smoked glass shelves.",
+   "blend": "assets/blender/furniture/coffee_table_retro.blend",
+   "glb": "assets/models/furniture/coffee_table_retro_02.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_retro_02.glb",
+   "size_m": [
+    1.228,
+    0.678,
+    0.64
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 400,
+   "materials": [
+    "smoked_glass",
+    "chrome",
+    "ceramic_glaze",
+    "retro_yellow",
+    "burnt_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_retro_03",
+   "name": "80s memphis table, swapped",
+   "family": "coffee_table_retro",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "retro",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The memphis table with a teal drum and pink cube.",
+   "blend": "assets/blender/furniture/coffee_table_retro.blend",
+   "glb": "assets/models/furniture/coffee_table_retro_03.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_retro_03.glb",
+   "size_m": [
+    1.1,
+    0.6,
+    0.409
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 780,
+   "materials": [
+    "memphis_teal",
+    "memphis_pink",
+    "retro_yellow",
+    "laminate_white",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "coffee_table_rustic_01",
    "name": "Pine X coffee table",
    "family": "coffee_table_rustic",
@@ -15243,6 +16718,96 @@
    "materials": [
     "metal_black",
     "wood_walnut",
+    "glass",
+    "deco_green",
+    "faded_rose"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_vintage_02",
+   "name": "Steamer trunk table",
+   "family": "coffee_table_vintage",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Tan leather steamer trunk with walnut slats and brass corners.",
+   "blend": "assets/blender/furniture/coffee_table_vintage.blend",
+   "glb": "assets/models/furniture/coffee_table_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_vintage_02.glb",
+   "size_m": [
+    1.016,
+    0.584,
+    0.64
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1376,
+   "materials": [
+    "leather_tan",
+    "wood_walnut",
+    "brass",
+    "leather_dark",
+    "metal_black",
+    "deco_green",
+    "faded_rose"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_vintage_03",
+   "name": "Racetrack table, limed oak",
+   "family": "coffee_table_vintage",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The racetrack table in pale limed oak.",
+   "blend": "assets/blender/furniture/coffee_table_vintage.blend",
+   "glb": "assets/models/furniture/coffee_table_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_vintage_03.glb",
+   "size_m": [
+    1.16,
+    0.61,
+    0.64
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 744,
+   "materials": [
+    "metal_black",
+    "oak",
     "glass",
     "deco_green",
     "faded_rose"
@@ -16687,6 +18252,91 @@
    }
   },
   {
+   "id": "desk_chair_retro_02",
+   "name": "70s swivel chair",
+   "family": "desk_chair_retro",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "retro",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Tan leather swivel chair on a chrome base.",
+   "blend": "assets/blender/furniture/desk_chair_retro.blend",
+   "glb": "assets/models/furniture/desk_chair_retro_02.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_retro_02.glb",
+   "size_m": [
+    0.64,
+    0.542,
+    1.095
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1972,
+   "materials": [
+    "chrome",
+    "rubber",
+    "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_retro_03",
+   "name": "80s office chair, red",
+   "family": "desk_chair_retro",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "retro",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The office chair in red.",
+   "blend": "assets/blender/furniture/desk_chair_retro.blend",
+   "glb": "assets/models/furniture/desk_chair_retro_03.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_retro_03.glb",
+   "size_m": [
+    0.6,
+    0.66,
+    1.002
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 936,
+   "materials": [
+    "charcoal",
+    "rubber",
+    "chrome",
+    "red_vinyl"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_chair_rustic_01",
    "name": "Windsor chair",
    "family": "desk_chair_rustic",
@@ -16960,6 +18610,88 @@
    "materials": [
     "wood_walnut",
     "deco_green"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_vintage_02",
+   "name": "Tubular cantilever chair",
+   "family": "desk_chair_vintage",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chrome cantilever chair with a tan leather seat.",
+   "blend": "assets/blender/furniture/desk_chair_vintage.blend",
+   "glb": "assets/models/furniture/desk_chair_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_vintage_02.glb",
+   "size_m": [
+    0.464,
+    0.532,
+    0.886
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 588,
+   "materials": [
+    "chrome",
+    "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_vintage_03",
+   "name": "Tank chair, burgundy",
+   "family": "desk_chair_vintage",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The tank chair in burgundy.",
+   "blend": "assets/blender/furniture/desk_chair_vintage.blend",
+   "glb": "assets/models/furniture/desk_chair_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_vintage_03.glb",
+   "size_m": [
+    0.62,
+    0.525,
+    0.852
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 524,
+   "materials": [
+    "wood_walnut",
+    "burgundy"
    ],
    "collision": "box",
    "issues": [],
@@ -17682,6 +19414,98 @@
    }
   },
   {
+   "id": "desk_retro_02",
+   "name": "70s typewriter desk",
+   "family": "desk_retro",
+   "group": "study",
+   "type": "desk",
+   "style": "retro",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut desk with a typewriter and a red telephone.",
+   "blend": "assets/blender/furniture/desk_retro.blend",
+   "glb": "assets/models/furniture/desk_retro_02.glb",
+   "res_path": "res://assets/models/furniture/desk_retro_02.glb",
+   "size_m": [
+    1.3,
+    0.62,
+    1.088
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 912,
+   "materials": [
+    "wood_walnut",
+    "mustard",
+    "burnt_orange",
+    "charcoal",
+    "cream",
+    "red_vinyl",
+    "laminate_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_retro_03",
+   "name": "90s computer desk, swapped",
+   "family": "desk_retro",
+   "group": "study",
+   "type": "desk",
+   "style": "retro",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The computer desk with colours swapped.",
+   "blend": "assets/blender/furniture/desk_retro.blend",
+   "glb": "assets/models/furniture/desk_retro_03.glb",
+   "res_path": "res://assets/models/furniture/desk_retro_03.glb",
+   "size_m": [
+    1.2,
+    0.693,
+    1.177
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1408,
+   "materials": [
+    "laminate_white",
+    "memphis_pink",
+    "appliance_cream",
+    "screen_on",
+    "chrome",
+    "appliance",
+    "memphis_teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_rustic_01",
    "name": "Farmhouse writing desk",
    "family": "desk_rustic",
@@ -17975,6 +19799,97 @@
     "metal_black",
     "brass",
     "deco_green",
+    "faded_rose",
+    "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_vintage_02",
+   "name": "Lady's writing desk",
+   "family": "desk_vintage",
+   "group": "study",
+   "type": "desk",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Painted writing desk with a gallery of rose drawers.",
+   "blend": "assets/blender/furniture/desk_vintage.blend",
+   "glb": "assets/models/furniture/desk_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/desk_vintage_02.glb",
+   "size_m": [
+    1.12,
+    0.587,
+    0.98
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1484,
+   "materials": [
+    "chalk_white",
+    "leather_tan",
+    "glass",
+    "faded_rose",
+    "brass",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_vintage_03",
+   "name": "Waterfall desk, oak",
+   "family": "desk_vintage",
+   "group": "study",
+   "type": "desk",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The waterfall desk in oak with a burgundy lamp.",
+   "blend": "assets/blender/furniture/desk_vintage.blend",
+   "glb": "assets/models/furniture/desk_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/desk_vintage_03.glb",
+   "size_m": [
+    1.31,
+    0.62,
+    1.12
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 572,
+   "materials": [
+    "oak",
+    "chrome",
+    "metal_black",
+    "brass",
+    "burgundy",
     "faded_rose",
     "leather_tan"
    ],
@@ -19014,6 +20929,90 @@
    }
   },
   {
+   "id": "dining_chair_retro_02",
+   "name": "60s shell chair",
+   "family": "dining_chair_retro",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "retro",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White moulded shell chair on walnut legs.",
+   "blend": "assets/blender/furniture/dining_chair_retro.blend",
+   "glb": "assets/models/furniture/dining_chair_retro_02.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_retro_02.glb",
+   "size_m": [
+    0.48,
+    0.507,
+    0.886
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 568,
+   "materials": [
+    "wood_walnut",
+    "chrome",
+    "laminate_white",
+    "red_vinyl"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_retro_03",
+   "name": "50s diner chair, turquoise",
+   "family": "dining_chair_retro",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "retro",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The diner chair in turquoise vinyl.",
+   "blend": "assets/blender/furniture/dining_chair_retro.blend",
+   "glb": "assets/models/furniture/dining_chair_retro_03.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_retro_03.glb",
+   "size_m": [
+    0.46,
+    0.502,
+    0.901
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 552,
+   "materials": [
+    "chrome",
+    "memphis_teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_chair_rustic_01",
    "name": "Ladder-back chair",
    "family": "dining_chair_rustic",
@@ -19287,6 +21286,88 @@
    "triangles": 1212,
    "materials": [
     "metal_black",
+    "rattan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_vintage_02",
+   "name": "Medallion chair",
+   "family": "dining_chair_vintage",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk-white medallion chair with a rose seat.",
+   "blend": "assets/blender/furniture/dining_chair_vintage.blend",
+   "glb": "assets/models/furniture/dining_chair_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_vintage_02.glb",
+   "size_m": [
+    0.47,
+    0.48,
+    1.025
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1580,
+   "materials": [
+    "chalk_white",
+    "faded_rose"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_vintage_03",
+   "name": "Bentwood chair, natural",
+   "family": "dining_chair_vintage",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The bentwood chair in natural walnut.",
+   "blend": "assets/blender/furniture/dining_chair_vintage.blend",
+   "glb": "assets/models/furniture/dining_chair_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_vintage_03.glb",
+   "size_m": [
+    0.452,
+    0.48,
+    0.975
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1212,
+   "materials": [
+    "wood_walnut",
     "rattan"
    ],
    "collision": "box",
@@ -20295,6 +22376,92 @@
    }
   },
   {
+   "id": "dining_table_retro_02",
+   "name": "60s pedestal table",
+   "family": "dining_table_retro",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "retro",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round white table on a flared pedestal.",
+   "blend": "assets/blender/furniture/dining_table_retro.blend",
+   "glb": "assets/models/furniture/dining_table_retro_02.glb",
+   "res_path": "res://assets/models/furniture/dining_table_retro_02.glb",
+   "size_m": [
+    1.2,
+    1.2,
+    0.985
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1222,
+   "materials": [
+    "laminate_white",
+    "burnt_orange",
+    "flower_yellow",
+    "flower_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_retro_03",
+   "name": "50s diner table, turquoise",
+   "family": "dining_table_retro",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "retro",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The diner table in turquoise.",
+   "blend": "assets/blender/furniture/dining_table_retro.blend",
+   "glb": "assets/models/furniture/dining_table_retro_03.glb",
+   "res_path": "res://assets/models/furniture/dining_table_retro_03.glb",
+   "size_m": [
+    1.215,
+    0.815,
+    0.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 830,
+   "materials": [
+    "chrome",
+    "memphis_teal",
+    "glass",
+    "retro_yellow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_table_rustic_01",
    "name": "Farmhouse trestle table",
    "family": "dining_table_rustic",
@@ -20577,6 +22744,92 @@
    "triangles": 1876,
    "materials": [
     "chalk_white",
+    "glass",
+    "flower_pink",
+    "flower_cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_vintage_02",
+   "name": "Deco oval table",
+   "family": "dining_table_vintage",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut racetrack table on a stepped pedestal.",
+   "blend": "assets/blender/furniture/dining_table_vintage.blend",
+   "glb": "assets/models/furniture/dining_table_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/dining_table_vintage_02.glb",
+   "size_m": [
+    1.708,
+    0.958,
+    0.83
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1076,
+   "materials": [
+    "wood_walnut",
+    "metal_black",
+    "chrome",
+    "glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_vintage_03",
+   "name": "Pedestal table, walnut",
+   "family": "dining_table_vintage",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The pedestal table in walnut.",
+   "blend": "assets/blender/furniture/dining_table_vintage.blend",
+   "glb": "assets/models/furniture/dining_table_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/dining_table_vintage_03.glb",
+   "size_m": [
+    1.1,
+    1.1,
+    0.99
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1876,
+   "materials": [
+    "wood_walnut",
     "glass",
     "flower_pink",
     "flower_cream"
@@ -21572,6 +23825,94 @@
    }
   },
   {
+   "id": "dresser_retro_02",
+   "name": "80s lacquer chest",
+   "family": "dresser_retro",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "retro",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black lacquer chest with chrome pulls and a round mirror.",
+   "blend": "assets/blender/furniture/dresser_retro.blend",
+   "glb": "assets/models/furniture/dresser_retro_02.glb",
+   "res_path": "res://assets/models/furniture/dresser_retro_02.glb",
+   "size_m": [
+    1.12,
+    0.514,
+    1.48
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1668,
+   "materials": [
+    "chrome",
+    "charcoal",
+    "mirror",
+    "memphis_pink",
+    "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_retro_03",
+   "name": "50s chest, pink",
+   "family": "dresser_retro",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "retro",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The pastel chest with pink drawers.",
+   "blend": "assets/blender/furniture/dresser_retro.blend",
+   "glb": "assets/models/furniture/dresser_retro_03.glb",
+   "res_path": "res://assets/models/furniture/dresser_retro_03.glb",
+   "size_m": [
+    1.1,
+    0.492,
+    1.415
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1580,
+   "materials": [
+    "wood_walnut",
+    "appliance_cream",
+    "memphis_pink",
+    "chrome",
+    "mirror"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dresser_rustic_01",
    "name": "Pine chest",
    "family": "dresser_rustic",
@@ -21854,6 +24195,95 @@
    "materials": [
     "metal_black",
     "wood_walnut",
+    "chrome",
+    "mirror",
+    "glass",
+    "flower_pink",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_vintage_02",
+   "name": "Triple-mirror dressing table",
+   "family": "dresser_vintage",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk-white dressing table with a three-part mirror.",
+   "blend": "assets/blender/furniture/dresser_vintage.blend",
+   "glb": "assets/models/furniture/dresser_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/dresser_vintage_02.glb",
+   "size_m": [
+    1.12,
+    0.535,
+    1.4
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3126,
+   "materials": [
+    "chalk_white",
+    "glass",
+    "mirror",
+    "faded_rose"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_vintage_03",
+   "name": "Waterfall vanity, limed oak",
+   "family": "dresser_vintage",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The waterfall vanity in pale limed oak.",
+   "blend": "assets/blender/furniture/dresser_vintage.blend",
+   "glb": "assets/models/furniture/dresser_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/dresser_vintage_03.glb",
+   "size_m": [
+    1.1,
+    0.472,
+    1.58
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1550,
+   "materials": [
+    "metal_black",
+    "oak",
     "chrome",
     "mirror",
     "glass",
@@ -22980,6 +25410,94 @@
    }
   },
   {
+   "id": "nightstand_retro_02",
+   "name": "70s cube bedside",
+   "family": "nightstand_retro",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "retro",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut cube with an orange drawer and a glass dome lamp.",
+   "blend": "assets/blender/furniture/nightstand_retro.blend",
+   "glb": "assets/models/furniture/nightstand_retro_02.glb",
+   "res_path": "res://assets/models/furniture/nightstand_retro_02.glb",
+   "size_m": [
+    0.46,
+    0.423,
+    0.83
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 600,
+   "materials": [
+    "wood_walnut",
+    "charcoal",
+    "burnt_orange",
+    "chrome",
+    "smoked_glass",
+    "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_retro_03",
+   "name": "60s pop bedside, teal",
+   "family": "nightstand_retro",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "retro",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The pop bedside with teal drawers.",
+   "blend": "assets/blender/furniture/nightstand_retro.blend",
+   "glb": "assets/models/furniture/nightstand_retro_03.glb",
+   "res_path": "res://assets/models/furniture/nightstand_retro_03.glb",
+   "size_m": [
+    0.44,
+    0.436,
+    0.744
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 560,
+   "materials": [
+    "laminate_white",
+    "memphis_teal",
+    "charcoal",
+    "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "nightstand_rustic_01",
    "name": "Pine nightstand",
    "family": "nightstand_rustic",
@@ -23268,6 +25786,92 @@
    "triangles": 1396,
    "materials": [
     "chalk_white",
+    "glass",
+    "faded_rose",
+    "flower_pink"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_vintage_02",
+   "name": "Deco bedside",
+   "family": "nightstand_vintage",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rounded walnut bedside with chrome bands and a globe lamp.",
+   "blend": "assets/blender/furniture/nightstand_vintage.blend",
+   "glb": "assets/models/furniture/nightstand_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/nightstand_vintage_02.glb",
+   "size_m": [
+    0.518,
+    0.41,
+    0.82
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 960,
+   "materials": [
+    "metal_black",
+    "wood_walnut",
+    "chrome",
+    "lampshade"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_vintage_03",
+   "name": "Painted bedside, sage",
+   "family": "nightstand_vintage",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The painted bedside in sage.",
+   "blend": "assets/blender/furniture/nightstand_vintage.blend",
+   "glb": "assets/models/furniture/nightstand_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/nightstand_vintage_03.glb",
+   "size_m": [
+    0.51,
+    0.419,
+    0.88
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1396,
+   "materials": [
+    "sage",
     "glass",
     "faded_rose",
     "flower_pink"
@@ -24516,6 +27120,92 @@
    }
   },
   {
+   "id": "side_table_retro_02",
+   "name": "60s pop drum table",
+   "family": "side_table_retro",
+   "group": "living",
+   "type": "side_table",
+   "style": "retro",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Glossy red plastic drum table with a grip hole.",
+   "blend": "assets/blender/furniture/side_table_retro.blend",
+   "glb": "assets/models/furniture/side_table_retro_02.glb",
+   "res_path": "res://assets/models/furniture/side_table_retro_02.glb",
+   "size_m": [
+    0.44,
+    0.446,
+    0.666
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 602,
+   "materials": [
+    "red_vinyl",
+    "charcoal",
+    "laminate_white",
+    "retro_yellow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "side_table_retro_03",
+   "name": "50s kidney table, pink",
+   "family": "side_table_retro",
+   "group": "living",
+   "type": "side_table",
+   "style": "retro",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The kidney table in pink.",
+   "blend": "assets/blender/furniture/side_table_retro.blend",
+   "glb": "assets/models/furniture/side_table_retro_03.glb",
+   "res_path": "res://assets/models/furniture/side_table_retro_03.glb",
+   "size_m": [
+    0.765,
+    0.307,
+    0.692
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 632,
+   "materials": [
+    "memphis_pink",
+    "charcoal",
+    "brass",
+    "retro_yellow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "side_table_rustic_01",
    "name": "Tree stump table",
    "family": "side_table_rustic",
@@ -24792,6 +27482,92 @@
    "triangles": 2660,
    "materials": [
     "chalk_white",
+    "macrame",
+    "glass",
+    "flower_pink"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "side_table_vintage_02",
+   "name": "Chrome hoop table",
+   "family": "side_table_vintage",
+   "group": "living",
+   "type": "side_table",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Two round glass shelves on chrome hoops.",
+   "blend": "assets/blender/furniture/side_table_vintage.blend",
+   "glb": "assets/models/furniture/side_table_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/side_table_vintage_02.glb",
+   "size_m": [
+    0.536,
+    0.536,
+    0.748
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1168,
+   "materials": [
+    "glass",
+    "chrome",
+    "ceramic_glaze",
+    "mirror"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "side_table_vintage_03",
+   "name": "Lace table, rose",
+   "family": "side_table_vintage",
+   "group": "living",
+   "type": "side_table",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The lace table painted faded rose.",
+   "blend": "assets/blender/furniture/side_table_vintage.blend",
+   "glb": "assets/models/furniture/side_table_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/side_table_vintage_03.glb",
+   "size_m": [
+    0.54,
+    0.54,
+    0.82
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2660,
+   "materials": [
+    "faded_rose",
     "macrame",
     "glass",
     "flower_pink"
@@ -25756,6 +28532,95 @@
    }
   },
   {
+   "id": "sideboard_retro_02",
+   "name": "70s credenza",
+   "family": "sideboard_retro",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "retro",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut credenza with orange doors and a record player.",
+   "blend": "assets/blender/furniture/sideboard_retro.blend",
+   "glb": "assets/models/furniture/sideboard_retro_02.glb",
+   "res_path": "res://assets/models/furniture/sideboard_retro_02.glb",
+   "size_m": [
+    1.72,
+    0.49,
+    0.909
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1564,
+   "materials": [
+    "wood_walnut",
+    "burnt_orange",
+    "wood_dark",
+    "charcoal",
+    "red_vinyl",
+    "chrome",
+    "ceramic_glaze"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_retro_03",
+   "name": "Memphis sideboard, red",
+   "family": "sideboard_retro",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "retro",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The memphis sideboard in red, black and yellow.",
+   "blend": "assets/blender/furniture/sideboard_retro.blend",
+   "glb": "assets/models/furniture/sideboard_retro_03.glb",
+   "res_path": "res://assets/models/furniture/sideboard_retro_03.glb",
+   "size_m": [
+    1.54,
+    0.5,
+    1.045
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1772,
+   "materials": [
+    "charcoal",
+    "laminate_white",
+    "red_vinyl",
+    "retro_yellow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "sideboard_rustic_01",
    "name": "Farmhouse buffet",
    "family": "sideboard_rustic",
@@ -26045,6 +28910,95 @@
    "materials": [
     "metal_black",
     "wood_walnut",
+    "chrome",
+    "ash",
+    "glass",
+    "deco_green"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_vintage_02",
+   "name": "Painted buffet with plates",
+   "family": "sideboard_vintage",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk-white buffet with a plate rack and china.",
+   "blend": "assets/blender/furniture/sideboard_vintage.blend",
+   "glb": "assets/models/furniture/sideboard_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/sideboard_vintage_02.glb",
+   "size_m": [
+    1.56,
+    0.543,
+    1.32
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3412,
+   "materials": [
+    "chalk_white",
+    "glass",
+    "ceramic_white",
+    "faded_rose",
+    "dusty_blue"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_vintage_03",
+   "name": "Deco sideboard, limed oak",
+   "family": "sideboard_vintage",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The deco sideboard in pale limed oak.",
+   "blend": "assets/blender/furniture/sideboard_vintage.blend",
+   "glb": "assets/models/furniture/sideboard_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/sideboard_vintage_03.glb",
+   "size_m": [
+    1.62,
+    0.528,
+    1.1
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1388,
+   "materials": [
+    "metal_black",
+    "oak",
     "chrome",
     "ash",
     "glass",
@@ -27133,6 +30087,92 @@
    }
   },
   {
+   "id": "sofa_retro_02",
+   "name": "60s tuxedo sofa",
+   "family": "sofa_retro",
+   "group": "living",
+   "type": "sofa",
+   "style": "retro",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Avocado tuxedo sofa on tapered walnut legs.",
+   "blend": "assets/blender/furniture/sofa_retro.blend",
+   "glb": "assets/models/furniture/sofa_retro_02.glb",
+   "res_path": "res://assets/models/furniture/sofa_retro_02.glb",
+   "size_m": [
+    2.0,
+    0.89,
+    0.876
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2320,
+   "materials": [
+    "wood_walnut",
+    "avocado",
+    "mustard",
+    "burnt_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_retro_03",
+   "name": "70s modular sofa, mustard",
+   "family": "sofa_retro",
+   "group": "living",
+   "type": "sofa",
+   "style": "retro",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The modular sofa in mustard corduroy.",
+   "blend": "assets/blender/furniture/sofa_retro.blend",
+   "glb": "assets/models/furniture/sofa_retro_03.glb",
+   "res_path": "res://assets/models/furniture/sofa_retro_03.glb",
+   "size_m": [
+    2.14,
+    0.952,
+    0.856
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2608,
+   "materials": [
+    "mustard",
+    "wood_dark",
+    "burnt_orange",
+    "wood_walnut"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "sofa_rustic_01",
    "name": "Farmhouse roll-arm sofa",
    "family": "sofa_rustic",
@@ -27419,6 +30459,89 @@
    "triangles": 4196,
    "materials": [
     "faded_rose",
+    "chalk_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_vintage_02",
+   "name": "Channel-back deco sofa",
+   "family": "sofa_vintage",
+   "group": "living",
+   "type": "sofa",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Mustard velvet channel-back sofa on a stepped black plinth.",
+   "blend": "assets/blender/furniture/sofa_vintage.blend",
+   "glb": "assets/models/furniture/sofa_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/sofa_vintage_02.glb",
+   "size_m": [
+    1.9,
+    0.89,
+    0.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3780,
+   "materials": [
+    "metal_black",
+    "mustard",
+    "deco_green"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_vintage_03",
+   "name": "Camelback sofa, blue",
+   "family": "sofa_vintage",
+   "group": "living",
+   "type": "sofa",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The camelback sofa in dusty blue.",
+   "blend": "assets/blender/furniture/sofa_vintage.blend",
+   "glb": "assets/models/furniture/sofa_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/sofa_vintage_03.glb",
+   "size_m": [
+    2.036,
+    0.938,
+    0.87
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 4196,
+   "materials": [
+    "dusty_blue",
     "chalk_white"
    ],
    "collision": "box",
@@ -28555,6 +31678,97 @@
    }
   },
   {
+   "id": "tv_unit_retro_02",
+   "name": "90s TV stand",
+   "family": "tv_unit_retro",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "retro",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black stand with a wide CRT, a console, a VCR and tapes.",
+   "blend": "assets/blender/furniture/tv_unit_retro.blend",
+   "glb": "assets/models/furniture/tv_unit_retro_02.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_retro_02.glb",
+   "size_m": [
+    1.2,
+    0.798,
+    1.1
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1444,
+   "materials": [
+    "charcoal",
+    "rubber",
+    "screen_on",
+    "chrome",
+    "appliance_cream",
+    "red_vinyl",
+    "memphis_teal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_retro_03",
+   "name": "70s TV cabinet, avocado",
+   "family": "tv_unit_retro",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "retro",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The TV cabinet with avocado doors.",
+   "blend": "assets/blender/furniture/tv_unit_retro.blend",
+   "glb": "assets/models/furniture/tv_unit_retro_03.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_retro_03.glb",
+   "size_m": [
+    1.4,
+    0.669,
+    1.288
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 908,
+   "materials": [
+    "chrome",
+    "wood_walnut",
+    "avocado",
+    "charcoal",
+    "screen_on",
+    "rubber"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "tv_unit_rustic_01",
    "name": "Farmhouse console",
    "family": "tv_unit_rustic",
@@ -28842,6 +32056,98 @@
    "materials": [
     "metal_black",
     "wood_walnut",
+    "chrome",
+    "ash",
+    "linen",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_vintage_02",
+   "name": "Painted low cabinet",
+   "family": "tv_unit_vintage",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk-white cabinet with glass knobs and a vase of roses.",
+   "blend": "assets/blender/furniture/tv_unit_vintage.blend",
+   "glb": "assets/models/furniture/tv_unit_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_vintage_02.glb",
+   "size_m": [
+    1.52,
+    0.513,
+    0.995
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2748,
+   "materials": [
+    "chalk_white",
+    "glass",
+    "faded_rose",
+    "flower_pink",
+    "flower_cream",
+    "leather_tan",
+    "deco_green",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_vintage_03",
+   "name": "Radiogram, limed oak",
+   "family": "tv_unit_vintage",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The radiogram in pale limed oak.",
+   "blend": "assets/blender/furniture/tv_unit_vintage.blend",
+   "glb": "assets/models/furniture/tv_unit_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_vintage_03.glb",
+   "size_m": [
+    1.52,
+    0.492,
+    0.96
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1324,
+   "materials": [
+    "metal_black",
+    "oak",
     "chrome",
     "ash",
     "linen",
@@ -30011,6 +33317,92 @@
    }
   },
   {
+   "id": "wardrobe_retro_02",
+   "name": "70s panel wardrobe",
+   "family": "wardrobe_retro",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "retro",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut wardrobe with orange panels and round pulls.",
+   "blend": "assets/blender/furniture/wardrobe_retro.blend",
+   "glb": "assets/models/furniture/wardrobe_retro_02.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_retro_02.glb",
+   "size_m": [
+    1.32,
+    0.638,
+    1.95
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 708,
+   "materials": [
+    "charcoal",
+    "wood_walnut",
+    "burnt_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_retro_03",
+   "name": "90s wardrobe, teal",
+   "family": "wardrobe_retro",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "retro",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The laminate wardrobe with teal and yellow doors.",
+   "blend": "assets/blender/furniture/wardrobe_retro.blend",
+   "glb": "assets/models/furniture/wardrobe_retro_03.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_retro_03.glb",
+   "size_m": [
+    1.2,
+    0.616,
+    1.95
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 260,
+   "materials": [
+    "laminate_white",
+    "charcoal",
+    "memphis_teal",
+    "chrome",
+    "retro_yellow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "wardrobe_rustic_01",
    "name": "Farmhouse armoire",
    "family": "wardrobe_rustic",
@@ -30286,6 +33678,92 @@
    "materials": [
     "metal_black",
     "wood_walnut",
+    "chrome",
+    "mirror"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_vintage_02",
+   "name": "Painted mirror armoire",
+   "family": "wardrobe_vintage",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk-white armoire with a mirror door and a carved crest.",
+   "blend": "assets/blender/furniture/wardrobe_vintage.blend",
+   "glb": "assets/models/furniture/wardrobe_vintage_02.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_vintage_02.glb",
+   "size_m": [
+    1.36,
+    0.64,
+    2.03
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1416,
+   "materials": [
+    "chalk_white",
+    "glass",
+    "mirror",
+    "faded_rose"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_vintage_03",
+   "name": "Deco wardrobe, limed oak",
+   "family": "wardrobe_vintage",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The deco wardrobe in pale limed oak.",
+   "blend": "assets/blender/furniture/wardrobe_vintage.blend",
+   "glb": "assets/models/furniture/wardrobe_vintage_03.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_vintage_03.glb",
+   "size_m": [
+    1.42,
+    0.628,
+    1.95
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1272,
+   "materials": [
+    "metal_black",
+    "oak",
     "chrome",
     "mirror"
    ],
@@ -33828,6 +37306,95 @@
    }
   },
   {
+   "id": "plant_retro_02",
+   "name": "60s planter on legs",
+   "family": "plant_retro",
+   "group": "plants",
+   "type": "plant",
+   "style": "retro",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Fiddle-leaf fig in a white planter on walnut legs.",
+   "blend": "assets/blender/plants/plant_retro.blend",
+   "glb": "assets/models/plants/plant_retro_02.glb",
+   "res_path": "res://assets/models/plants/plant_retro_02.glb",
+   "size_m": [
+    0.367,
+    0.345,
+    1.564
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 944,
+   "materials": [
+    "wood_walnut",
+    "laminate_white",
+    "soil",
+    "stem",
+    "leaf",
+    "leaf_dark"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_retro_03",
+   "name": "Snake plant, avocado pot",
+   "family": "plant_retro",
+   "group": "plants",
+   "type": "plant",
+   "style": "retro",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The snake plant in an avocado pot.",
+   "blend": "assets/blender/plants/plant_retro.blend",
+   "glb": "assets/models/plants/plant_retro_03.glb",
+   "res_path": "res://assets/models/plants/plant_retro_03.glb",
+   "size_m": [
+    0.349,
+    0.357,
+    1.625
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1312,
+   "materials": [
+    "charcoal",
+    "avocado",
+    "soil",
+    "stem",
+    "macrame"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_retro.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "plant_rustic_01",
    "name": "Olive in a bucket",
    "family": "plant_rustic",
@@ -34118,6 +37685,96 @@
    "materials": [
     "chalk_white",
     "deco_green",
+    "soil",
+    "stem",
+    "leaf_dark",
+    "leaf"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_vintage_02",
+   "name": "Fern on iron stand",
+   "family": "plant_vintage",
+   "group": "plants",
+   "type": "plant",
+   "style": "vintage",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Trailing fern on a black wrought iron tripod.",
+   "blend": "assets/blender/plants/plant_vintage.blend",
+   "glb": "assets/models/plants/plant_vintage_02.glb",
+   "res_path": "res://assets/models/plants/plant_vintage_02.glb",
+   "size_m": [
+    0.637,
+    0.646,
+    0.856
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2750,
+   "materials": [
+    "metal_black",
+    "ceramic_white",
+    "soil",
+    "stem",
+    "leaf_light",
+    "leaf"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_vintage_03",
+   "name": "Column plant, walnut",
+   "family": "plant_vintage",
+   "group": "plants",
+   "type": "plant",
+   "style": "vintage",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "The plant on a walnut column in a rose urn.",
+   "blend": "assets/blender/plants/plant_vintage.blend",
+   "glb": "assets/models/plants/plant_vintage_03.glb",
+   "res_path": "res://assets/models/plants/plant_vintage_03.glb",
+   "size_m": [
+    0.788,
+    0.768,
+    1.679
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1340,
+   "materials": [
+    "wood_walnut",
+    "faded_rose",
     "soil",
     "stem",
     "leaf_dark",
@@ -34515,7 +38172,7 @@
    }
   }
  ],
- "generated": "2026-12-05 11:46",
+ "generated": "2026-12-05 12:06",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **814** in **299** families (manifest written 2026-12-05 11:46).
+- Assets: **898** in **299** families (manifest written 2026-12-05 12:06).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -24,10 +24,10 @@ Contents:
 - [armchair_luxury](#armchair-luxury) (3)
 - [armchair_midcentury](#armchair-midcentury) (3)
 - [armchair_minimal](#armchair-minimal) (3)
-- [armchair_retro](#armchair-retro) (1)
+- [armchair_retro](#armchair-retro) (3)
 - [armchair_rustic](#armchair-rustic) (3)
 - [armchair_scandi](#armchair-scandi) (3)
-- [armchair_vintage](#armchair-vintage) (1)
+- [armchair_vintage](#armchair-vintage) (3)
 - [bar_cart](#bar-cart) (2)
 - [bar_stool](#bar-stool) (4)
 - [bathtub](#bathtub) (2)
@@ -39,10 +39,10 @@ Contents:
 - [bed_double_luxury](#bed-double-luxury) (3)
 - [bed_double_midcentury](#bed-double-midcentury) (3)
 - [bed_double_minimal](#bed-double-minimal) (3)
-- [bed_double_retro](#bed-double-retro) (1)
+- [bed_double_retro](#bed-double-retro) (3)
 - [bed_double_rustic](#bed-double-rustic) (3)
 - [bed_double_scandi](#bed-double-scandi) (3)
-- [bed_double_vintage](#bed-double-vintage) (1)
+- [bed_double_vintage](#bed-double-vintage) (3)
 - [bed_single](#bed-single) (5)
 - [bookshelf](#bookshelf) (4)
 - [bookshelf_boho](#bookshelf-boho) (3)
@@ -51,10 +51,10 @@ Contents:
 - [bookshelf_luxury](#bookshelf-luxury) (3)
 - [bookshelf_midcentury](#bookshelf-midcentury) (3)
 - [bookshelf_minimal](#bookshelf-minimal) (3)
-- [bookshelf_retro](#bookshelf-retro) (1)
+- [bookshelf_retro](#bookshelf-retro) (3)
 - [bookshelf_rustic](#bookshelf-rustic) (3)
 - [bookshelf_scandi](#bookshelf-scandi) (3)
-- [bookshelf_vintage](#bookshelf-vintage) (1)
+- [bookshelf_vintage](#bookshelf-vintage) (3)
 - [clothes_rail](#clothes-rail) (1)
 - [coat_stand](#coat-stand) (3)
 - [coffee_table](#coffee-table) (5)
@@ -64,10 +64,10 @@ Contents:
 - [coffee_table_luxury](#coffee-table-luxury) (3)
 - [coffee_table_midcentury](#coffee-table-midcentury) (3)
 - [coffee_table_minimal](#coffee-table-minimal) (3)
-- [coffee_table_retro](#coffee-table-retro) (1)
+- [coffee_table_retro](#coffee-table-retro) (3)
 - [coffee_table_rustic](#coffee-table-rustic) (3)
 - [coffee_table_scandi](#coffee-table-scandi) (3)
-- [coffee_table_vintage](#coffee-table-vintage) (1)
+- [coffee_table_vintage](#coffee-table-vintage) (3)
 - [console_table](#console-table) (4)
 - [desk](#desk) (4)
 - [desk_boho](#desk-boho) (3)
@@ -78,19 +78,19 @@ Contents:
 - [desk_chair_luxury](#desk-chair-luxury) (3)
 - [desk_chair_midcentury](#desk-chair-midcentury) (3)
 - [desk_chair_minimal](#desk-chair-minimal) (3)
-- [desk_chair_retro](#desk-chair-retro) (1)
+- [desk_chair_retro](#desk-chair-retro) (3)
 - [desk_chair_rustic](#desk-chair-rustic) (3)
 - [desk_chair_scandi](#desk-chair-scandi) (3)
-- [desk_chair_vintage](#desk-chair-vintage) (1)
+- [desk_chair_vintage](#desk-chair-vintage) (3)
 - [desk_classic](#desk-classic) (3)
 - [desk_industrial](#desk-industrial) (3)
 - [desk_luxury](#desk-luxury) (3)
 - [desk_midcentury](#desk-midcentury) (3)
 - [desk_minimal](#desk-minimal) (3)
-- [desk_retro](#desk-retro) (1)
+- [desk_retro](#desk-retro) (3)
 - [desk_rustic](#desk-rustic) (3)
 - [desk_scandi](#desk-scandi) (3)
-- [desk_vintage](#desk-vintage) (1)
+- [desk_vintage](#desk-vintage) (3)
 - [dining_chair](#dining-chair) (6)
 - [dining_chair_boho](#dining-chair-boho) (3)
 - [dining_chair_classic](#dining-chair-classic) (3)
@@ -98,10 +98,10 @@ Contents:
 - [dining_chair_luxury](#dining-chair-luxury) (3)
 - [dining_chair_midcentury](#dining-chair-midcentury) (3)
 - [dining_chair_minimal](#dining-chair-minimal) (3)
-- [dining_chair_retro](#dining-chair-retro) (1)
+- [dining_chair_retro](#dining-chair-retro) (3)
 - [dining_chair_rustic](#dining-chair-rustic) (3)
 - [dining_chair_scandi](#dining-chair-scandi) (3)
-- [dining_chair_vintage](#dining-chair-vintage) (1)
+- [dining_chair_vintage](#dining-chair-vintage) (3)
 - [dining_table](#dining-table) (5)
 - [dining_table_boho](#dining-table-boho) (3)
 - [dining_table_classic](#dining-table-classic) (3)
@@ -109,10 +109,10 @@ Contents:
 - [dining_table_luxury](#dining-table-luxury) (3)
 - [dining_table_midcentury](#dining-table-midcentury) (3)
 - [dining_table_minimal](#dining-table-minimal) (3)
-- [dining_table_retro](#dining-table-retro) (1)
+- [dining_table_retro](#dining-table-retro) (3)
 - [dining_table_rustic](#dining-table-rustic) (3)
 - [dining_table_scandi](#dining-table-scandi) (3)
-- [dining_table_vintage](#dining-table-vintage) (1)
+- [dining_table_vintage](#dining-table-vintage) (3)
 - [dresser](#dresser) (4)
 - [dresser_boho](#dresser-boho) (3)
 - [dresser_classic](#dresser-classic) (3)
@@ -120,10 +120,10 @@ Contents:
 - [dresser_luxury](#dresser-luxury) (3)
 - [dresser_midcentury](#dresser-midcentury) (3)
 - [dresser_minimal](#dresser-minimal) (3)
-- [dresser_retro](#dresser-retro) (1)
+- [dresser_retro](#dresser-retro) (3)
 - [dresser_rustic](#dresser-rustic) (3)
 - [dresser_scandi](#dresser-scandi) (3)
-- [dresser_vintage](#dresser-vintage) (1)
+- [dresser_vintage](#dresser-vintage) (3)
 - [dressing_table](#dressing-table) (2)
 - [kids_table](#kids-table) (1)
 - [nightstand](#nightstand) (4)
@@ -133,10 +133,10 @@ Contents:
 - [nightstand_luxury](#nightstand-luxury) (3)
 - [nightstand_midcentury](#nightstand-midcentury) (3)
 - [nightstand_minimal](#nightstand-minimal) (3)
-- [nightstand_retro](#nightstand-retro) (1)
+- [nightstand_retro](#nightstand-retro) (3)
 - [nightstand_rustic](#nightstand-rustic) (3)
 - [nightstand_scandi](#nightstand-scandi) (3)
-- [nightstand_vintage](#nightstand-vintage) (1)
+- [nightstand_vintage](#nightstand-vintage) (3)
 - [piano](#piano) (2)
 - [pouf](#pouf) (3)
 - [rocking_chair](#rocking-chair) (1)
@@ -148,10 +148,10 @@ Contents:
 - [side_table_luxury](#side-table-luxury) (3)
 - [side_table_midcentury](#side-table-midcentury) (3)
 - [side_table_minimal](#side-table-minimal) (3)
-- [side_table_retro](#side-table-retro) (1)
+- [side_table_retro](#side-table-retro) (3)
 - [side_table_rustic](#side-table-rustic) (3)
 - [side_table_scandi](#side-table-scandi) (3)
-- [side_table_vintage](#side-table-vintage) (1)
+- [side_table_vintage](#side-table-vintage) (3)
 - [sideboard](#sideboard) (3)
 - [sideboard_boho](#sideboard-boho) (3)
 - [sideboard_classic](#sideboard-classic) (3)
@@ -159,10 +159,10 @@ Contents:
 - [sideboard_luxury](#sideboard-luxury) (3)
 - [sideboard_midcentury](#sideboard-midcentury) (3)
 - [sideboard_minimal](#sideboard-minimal) (3)
-- [sideboard_retro](#sideboard-retro) (1)
+- [sideboard_retro](#sideboard-retro) (3)
 - [sideboard_rustic](#sideboard-rustic) (3)
 - [sideboard_scandi](#sideboard-scandi) (3)
-- [sideboard_vintage](#sideboard-vintage) (1)
+- [sideboard_vintage](#sideboard-vintage) (3)
 - [sofa](#sofa) (6)
 - [sofa_boho](#sofa-boho) (3)
 - [sofa_classic](#sofa-classic) (3)
@@ -170,10 +170,10 @@ Contents:
 - [sofa_luxury](#sofa-luxury) (3)
 - [sofa_midcentury](#sofa-midcentury) (3)
 - [sofa_minimal](#sofa-minimal) (3)
-- [sofa_retro](#sofa-retro) (1)
+- [sofa_retro](#sofa-retro) (3)
 - [sofa_rustic](#sofa-rustic) (3)
 - [sofa_scandi](#sofa-scandi) (3)
-- [sofa_vintage](#sofa-vintage) (1)
+- [sofa_vintage](#sofa-vintage) (3)
 - [toilet](#toilet) (2)
 - [toy_chest](#toy-chest) (1)
 - [tv_unit](#tv-unit) (4)
@@ -183,10 +183,10 @@ Contents:
 - [tv_unit_luxury](#tv-unit-luxury) (3)
 - [tv_unit_midcentury](#tv-unit-midcentury) (3)
 - [tv_unit_minimal](#tv-unit-minimal) (3)
-- [tv_unit_retro](#tv-unit-retro) (1)
+- [tv_unit_retro](#tv-unit-retro) (3)
 - [tv_unit_rustic](#tv-unit-rustic) (3)
 - [tv_unit_scandi](#tv-unit-scandi) (3)
-- [tv_unit_vintage](#tv-unit-vintage) (1)
+- [tv_unit_vintage](#tv-unit-vintage) (3)
 - [vanity](#vanity) (4)
 - [wardrobe](#wardrobe) (4)
 - [wardrobe_boho](#wardrobe-boho) (3)
@@ -195,10 +195,10 @@ Contents:
 - [wardrobe_luxury](#wardrobe-luxury) (3)
 - [wardrobe_midcentury](#wardrobe-midcentury) (3)
 - [wardrobe_minimal](#wardrobe-minimal) (3)
-- [wardrobe_retro](#wardrobe-retro) (1)
+- [wardrobe_retro](#wardrobe-retro) (3)
 - [wardrobe_rustic](#wardrobe-rustic) (3)
 - [wardrobe_scandi](#wardrobe-scandi) (3)
-- [wardrobe_vintage](#wardrobe-vintage) (1)
+- [wardrobe_vintage](#wardrobe-vintage) (3)
 - [coffee_machine](#coffee-machine) (2)
 - [kettle](#kettle) (1)
 - [refrigerator](#refrigerator) (4)
@@ -217,10 +217,10 @@ Contents:
 - [floor_lamp_luxury](#floor-lamp-luxury) (3)
 - [floor_lamp_midcentury](#floor-lamp-midcentury) (3)
 - [floor_lamp_minimal](#floor-lamp-minimal) (3)
-- [floor_lamp_retro](#floor-lamp-retro) (1)
+- [floor_lamp_retro](#floor-lamp-retro) (3)
 - [floor_lamp_rustic](#floor-lamp-rustic) (3)
 - [floor_lamp_scandi](#floor-lamp-scandi) (3)
-- [floor_lamp_vintage](#floor-lamp-vintage) (1)
+- [floor_lamp_vintage](#floor-lamp-vintage) (3)
 - [floor_mirror](#floor-mirror) (2)
 - [fruit_bowl](#fruit-bowl) (1)
 - [gift_box](#gift-box) (2)
@@ -233,10 +233,10 @@ Contents:
 - [pendant_lamp_luxury](#pendant-lamp-luxury) (3)
 - [pendant_lamp_midcentury](#pendant-lamp-midcentury) (3)
 - [pendant_lamp_minimal](#pendant-lamp-minimal) (3)
-- [pendant_lamp_retro](#pendant-lamp-retro) (1)
+- [pendant_lamp_retro](#pendant-lamp-retro) (3)
 - [pendant_lamp_rustic](#pendant-lamp-rustic) (3)
 - [pendant_lamp_scandi](#pendant-lamp-scandi) (3)
-- [pendant_lamp_vintage](#pendant-lamp-vintage) (1)
+- [pendant_lamp_vintage](#pendant-lamp-vintage) (3)
 - [pet_bed](#pet-bed) (2)
 - [photo_frame](#photo-frame) (4)
 - [record_player](#record-player) (3)
@@ -247,10 +247,10 @@ Contents:
 - [rug_luxury](#rug-luxury) (3)
 - [rug_midcentury](#rug-midcentury) (3)
 - [rug_minimal](#rug-minimal) (3)
-- [rug_retro](#rug-retro) (1)
+- [rug_retro](#rug-retro) (3)
 - [rug_rustic](#rug-rustic) (3)
 - [rug_scandi](#rug-scandi) (3)
-- [rug_vintage](#rug-vintage) (1)
+- [rug_vintage](#rug-vintage) (3)
 - [table_lamp](#table-lamp) (6)
 - [table_lamp_boho](#table-lamp-boho) (3)
 - [table_lamp_classic](#table-lamp-classic) (3)
@@ -258,10 +258,10 @@ Contents:
 - [table_lamp_luxury](#table-lamp-luxury) (3)
 - [table_lamp_midcentury](#table-lamp-midcentury) (3)
 - [table_lamp_minimal](#table-lamp-minimal) (3)
-- [table_lamp_retro](#table-lamp-retro) (1)
+- [table_lamp_retro](#table-lamp-retro) (3)
 - [table_lamp_rustic](#table-lamp-rustic) (3)
 - [table_lamp_scandi](#table-lamp-scandi) (3)
-- [table_lamp_vintage](#table-lamp-vintage) (1)
+- [table_lamp_vintage](#table-lamp-vintage) (3)
 - [teepee](#teepee) (1)
 - [towel_stand](#towel-stand) (2)
 - [toy](#toy) (6)
@@ -272,10 +272,10 @@ Contents:
 - [wall_art_luxury](#wall-art-luxury) (3)
 - [wall_art_midcentury](#wall-art-midcentury) (3)
 - [wall_art_minimal](#wall-art-minimal) (3)
-- [wall_art_retro](#wall-art-retro) (1)
+- [wall_art_retro](#wall-art-retro) (3)
 - [wall_art_rustic](#wall-art-rustic) (3)
 - [wall_art_scandi](#wall-art-scandi) (3)
-- [wall_art_vintage](#wall-art-vintage) (1)
+- [wall_art_vintage](#wall-art-vintage) (3)
 - [wall_clock](#wall-clock) (3)
 - [wall_mirror](#wall-mirror) (4)
 - [wall_shelf](#wall-shelf) (3)
@@ -288,10 +288,10 @@ Contents:
 - [plant_luxury](#plant-luxury) (3)
 - [plant_midcentury](#plant-midcentury) (3)
 - [plant_minimal](#plant-minimal) (3)
-- [plant_retro](#plant-retro) (1)
+- [plant_retro](#plant-retro) (3)
 - [plant_rustic](#plant-rustic) (3)
 - [plant_scandi](#plant-scandi) (3)
-- [plant_vintage](#plant-vintage) (1)
+- [plant_vintage](#plant-vintage) (3)
 - [planter](#planter) (4)
 - [bbq](#bbq) (4)
 - [bird_bath](#bird-bath) (2)
@@ -473,8 +473,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `armchair_retro_01` | 60s pod chair | 1.10 × 1.10 × 1.07 | 1820 | box | generated | ok | ok |
+| `armchair_retro_02` | 70s bean bag | 0.90 × 0.90 × 0.83 | 1064 | box | generated | ok | ok |
+| `armchair_retro_03` | 60s pod chair, orange | 1.10 × 1.10 × 1.07 | 1820 | box | generated | ok | ok |
 
 - `armchair_retro_01` (`assets/models/furniture/armchair_retro_01.glb`): White shell pod chair with a red lining on a disc foot.
+- `armchair_retro_02` (`assets/models/furniture/armchair_retro_02.glb`): Burnt orange vinyl bean bag.
+- `armchair_retro_03` (`assets/models/furniture/armchair_retro_03.glb`): The pod chair with an orange lining.
 
 ## armchair_rustic
 
@@ -520,8 +524,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `armchair_vintage_01` | Deco club chair | 0.86 × 0.86 × 0.74 | 1700 | box | generated | ok | ok |
+| `armchair_vintage_02` | Linen wingback | 0.87 × 0.87 × 1.08 | 2440 | box | generated | ok | ok |
+| `armchair_vintage_03` | Deco club chair, green | 0.86 × 0.86 × 0.74 | 1700 | box | generated | ok | ok |
 
 - `armchair_vintage_01` (`assets/models/furniture/armchair_vintage_01.glb`): Tan leather club chair with barrel arms on a walnut ring.
+- `armchair_vintage_02` (`assets/models/furniture/armchair_vintage_02.glb`): Cream linen wingback with turned legs and a rose cushion.
+- `armchair_vintage_03` (`assets/models/furniture/armchair_vintage_03.glb`): The club chair in green leather.
 
 ## bar_cart
 
@@ -728,8 +736,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bed_double_retro_01` | 70s platform bed | 2.70 × 2.29 × 1.06 | 3120 | box | generated | ok | ok |
+| `bed_double_retro_02` | 80s memphis bed | 1.64 × 2.16 × 1.15 | 1688 | box | generated | ok | ok |
+| `bed_double_retro_03` | 70s platform bed, avocado | 2.70 × 2.29 × 1.06 | 3120 | box | generated | ok | ok |
 
 - `bed_double_retro_01` (`assets/models/furniture/bed_double_retro_01.glb`): Walnut platform with a padded headboard, side shelves and lamps.
+- `bed_double_retro_02` (`assets/models/furniture/bed_double_retro_02.glb`): Black bed with a colour-block headboard.
+- `bed_double_retro_03` (`assets/models/furniture/bed_double_retro_03.glb`): The platform bed with avocado padding.
 
 ## bed_double_rustic
 
@@ -775,8 +787,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bed_double_vintage_01` | Brass bedstead | 1.59 × 2.14 × 1.45 | 3156 | box | generated | ok | ok |
+| `bed_double_vintage_02` | Deco waterfall bed | 1.60 × 2.15 × 1.20 | 1668 | box | generated | ok | ok |
+| `bed_double_vintage_03` | Iron bedstead, white | 1.59 × 2.14 × 1.45 | 3156 | box | generated | ok | ok |
 
 - `bed_double_vintage_01` (`assets/models/furniture/bed_double_vintage_01.glb`): Brass bed with ball finials and a faded rose quilt.
+- `bed_double_vintage_02` (`assets/models/furniture/bed_double_vintage_02.glb`): Walnut bed with rounded ends and chrome bands.
+- `bed_double_vintage_03` (`assets/models/furniture/bed_double_vintage_03.glb`): The bedstead painted white with a blue quilt.
 
 ## bed_single
 
@@ -931,8 +947,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bookshelf_retro_01` | 70s cube shelves | 1.23 × 0.38 × 1.20 | 1108 | box | generated | ok | ok |
+| `bookshelf_retro_02` | 50s ladder shelf | 1.01 × 0.31 × 1.56 | 1372 | box | generated | ok | ok |
+| `bookshelf_retro_03` | Cube shelves, teal | 1.23 × 0.38 × 1.20 | 1108 | box | generated | ok | ok |
 
 - `bookshelf_retro_01` (`assets/models/furniture/bookshelf_retro_01.glb`): White and orange cubes with records, a turntable and books.
+- `bookshelf_retro_02` (`assets/models/furniture/bookshelf_retro_02.glb`): Black wire ladder shelf with walnut shelves and brass balls.
+- `bookshelf_retro_03` (`assets/models/furniture/bookshelf_retro_03.glb`): The cube shelves with teal cubes.
 
 ## bookshelf_rustic
 
@@ -978,8 +998,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `bookshelf_vintage_01` | Waterfall bookcase | 1.00 × 0.32 × 1.50 | 882 | box | generated | ok | ok |
+| `bookshelf_vintage_02` | Barrister bookcase | 0.95 × 0.39 × 1.65 | 3164 | box | generated | ok | ok |
+| `bookshelf_vintage_03` | Waterfall bookcase, white | 1.00 × 0.32 × 1.50 | 882 | box | generated | ok | ok |
 
 - `bookshelf_vintage_01` (`assets/models/furniture/bookshelf_vintage_01.glb`): Deco bookcase with stepped rounded sides, books and a bust.
+- `bookshelf_vintage_02` (`assets/models/furniture/bookshelf_vintage_02.glb`): Stacked glass-front sections in dark oak.
+- `bookshelf_vintage_03` (`assets/models/furniture/bookshelf_vintage_03.glb`): The waterfall bookcase painted white.
 
 ## clothes_rail
 
@@ -1144,8 +1168,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `coffee_table_retro_01` | 80s memphis table | 1.10 × 0.60 × 0.41 | 780 | box | generated | ok | ok |
+| `coffee_table_retro_02` | 70s smoked glass table | 1.23 × 0.68 × 0.64 | 400 | box | generated | ok | ok |
+| `coffee_table_retro_03` | 80s memphis table, swapped | 1.10 × 0.60 × 0.41 | 780 | box | generated | ok | ok |
 
 - `coffee_table_retro_01` (`assets/models/furniture/coffee_table_retro_01.glb`): White laminate top with squiggles on a pink cylinder and a teal cube.
+- `coffee_table_retro_02` (`assets/models/furniture/coffee_table_retro_02.glb`): Chrome frame table with smoked glass shelves.
+- `coffee_table_retro_03` (`assets/models/furniture/coffee_table_retro_03.glb`): The memphis table with a teal drum and pink cube.
 
 ## coffee_table_rustic
 
@@ -1191,8 +1219,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `coffee_table_vintage_01` | Deco racetrack table | 1.16 × 0.61 × 0.64 | 744 | box | generated | ok | ok |
+| `coffee_table_vintage_02` | Steamer trunk table | 1.02 × 0.58 × 0.64 | 1376 | box | generated | ok | ok |
+| `coffee_table_vintage_03` | Racetrack table, limed oak | 1.16 × 0.61 × 0.64 | 744 | box | generated | ok | ok |
 
 - `coffee_table_vintage_01` (`assets/models/furniture/coffee_table_vintage_01.glb`): Rounded walnut coffee table with a black band on a stepped base.
+- `coffee_table_vintage_02` (`assets/models/furniture/coffee_table_vintage_02.glb`): Tan leather steamer trunk with walnut slats and brass corners.
+- `coffee_table_vintage_03` (`assets/models/furniture/coffee_table_vintage_03.glb`): The racetrack table in pale limed oak.
 
 ## console_table
 
@@ -1382,8 +1414,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_chair_retro_01` | 80s office chair | 0.60 × 0.66 × 1.00 | 936 | box | generated | ok | ok |
+| `desk_chair_retro_02` | 70s swivel chair | 0.64 × 0.54 × 1.09 | 1972 | box | generated | ok | ok |
+| `desk_chair_retro_03` | 80s office chair, red | 0.60 × 0.66 × 1.00 | 936 | box | generated | ok | ok |
 
 - `desk_chair_retro_01` (`assets/models/furniture/desk_chair_retro_01.glb`): Teal office chair on a five-star base with arms.
+- `desk_chair_retro_02` (`assets/models/furniture/desk_chair_retro_02.glb`): Tan leather swivel chair on a chrome base.
+- `desk_chair_retro_03` (`assets/models/furniture/desk_chair_retro_03.glb`): The office chair in red.
 
 ## desk_chair_rustic
 
@@ -1429,8 +1465,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_chair_vintage_01` | Deco tank chair | 0.62 × 0.53 × 0.85 | 524 | box | generated | ok | ok |
+| `desk_chair_vintage_02` | Tubular cantilever chair | 0.46 × 0.53 × 0.89 | 588 | box | generated | ok | ok |
+| `desk_chair_vintage_03` | Tank chair, burgundy | 0.62 × 0.53 × 0.85 | 524 | box | generated | ok | ok |
 
 - `desk_chair_vintage_01` (`assets/models/furniture/desk_chair_vintage_01.glb`): Walnut-sided tank chair with green upholstery.
+- `desk_chair_vintage_02` (`assets/models/furniture/desk_chair_vintage_02.glb`): Chrome cantilever chair with a tan leather seat.
+- `desk_chair_vintage_03` (`assets/models/furniture/desk_chair_vintage_03.glb`): The tank chair in burgundy.
 
 ## desk_classic
 
@@ -1527,8 +1567,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_retro_01` | 90s computer desk | 1.20 × 0.69 × 1.18 | 1408 | box | generated | ok | ok |
+| `desk_retro_02` | 70s typewriter desk | 1.30 × 0.62 × 1.09 | 912 | box | generated | ok | ok |
+| `desk_retro_03` | 90s computer desk, swapped | 1.20 × 0.69 × 1.18 | 1408 | box | generated | ok | ok |
 
 - `desk_retro_01` (`assets/models/furniture/desk_retro_01.glb`): Laminate desk with a beige CRT computer, keyboard and mouse.
+- `desk_retro_02` (`assets/models/furniture/desk_retro_02.glb`): Walnut desk with a typewriter and a red telephone.
+- `desk_retro_03` (`assets/models/furniture/desk_retro_03.glb`): The computer desk with colours swapped.
 
 ## desk_rustic
 
@@ -1574,8 +1618,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `desk_vintage_01` | Deco waterfall desk | 1.31 × 0.62 × 1.12 | 572 | box | generated | ok | ok |
+| `desk_vintage_02` | Lady's writing desk | 1.12 × 0.59 × 0.98 | 1484 | box | generated | ok | ok |
+| `desk_vintage_03` | Waterfall desk, oak | 1.31 × 0.62 × 1.12 | 572 | box | generated | ok | ok |
 
 - `desk_vintage_01` (`assets/models/furniture/desk_vintage_01.glb`): Walnut desk with a rounded drawer pedestal and a green lamp.
+- `desk_vintage_02` (`assets/models/furniture/desk_vintage_02.glb`): Painted writing desk with a gallery of rose drawers.
+- `desk_vintage_03` (`assets/models/furniture/desk_vintage_03.glb`): The waterfall desk in oak with a burgundy lamp.
 
 ## dining_chair
 
@@ -1713,8 +1761,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_chair_retro_01` | 50s diner chair | 0.46 × 0.50 × 0.90 | 552 | box | generated | ok | ok |
+| `dining_chair_retro_02` | 60s shell chair | 0.48 × 0.51 × 0.89 | 568 | box | generated | ok | ok |
+| `dining_chair_retro_03` | 50s diner chair, turquoise | 0.46 × 0.50 × 0.90 | 552 | box | generated | ok | ok |
 
 - `dining_chair_retro_01` (`assets/models/furniture/dining_chair_retro_01.glb`): Chrome tube chair with red vinyl seat and back.
+- `dining_chair_retro_02` (`assets/models/furniture/dining_chair_retro_02.glb`): White moulded shell chair on walnut legs.
+- `dining_chair_retro_03` (`assets/models/furniture/dining_chair_retro_03.glb`): The diner chair in turquoise vinyl.
 
 ## dining_chair_rustic
 
@@ -1760,8 +1812,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_chair_vintage_01` | Bentwood café chair | 0.45 × 0.48 × 0.97 | 1212 | box | generated | ok | ok |
+| `dining_chair_vintage_02` | Medallion chair | 0.47 × 0.48 × 1.02 | 1580 | box | generated | ok | ok |
+| `dining_chair_vintage_03` | Bentwood chair, natural | 0.45 × 0.48 × 0.97 | 1212 | box | generated | ok | ok |
 
 - `dining_chair_vintage_01` (`assets/models/furniture/dining_chair_vintage_01.glb`): Black bentwood chair with a round cane seat.
+- `dining_chair_vintage_02` (`assets/models/furniture/dining_chair_vintage_02.glb`): Chalk-white medallion chair with a rose seat.
+- `dining_chair_vintage_03` (`assets/models/furniture/dining_chair_vintage_03.glb`): The bentwood chair in natural walnut.
 
 ## dining_table
 
@@ -1897,8 +1953,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_table_retro_01` | 50s diner table | 1.22 × 0.81 × 0.90 | 830 | box | generated | ok | ok |
+| `dining_table_retro_02` | 60s pedestal table | 1.20 × 1.20 × 0.98 | 1222 | box | generated | ok | ok |
+| `dining_table_retro_03` | 50s diner table, turquoise | 1.22 × 0.81 × 0.90 | 830 | box | generated | ok | ok |
 
 - `dining_table_retro_01` (`assets/models/furniture/dining_table_retro_01.glb`): Red laminate table with a chrome edge on a chrome pedestal.
+- `dining_table_retro_02` (`assets/models/furniture/dining_table_retro_02.glb`): Round white table on a flared pedestal.
+- `dining_table_retro_03` (`assets/models/furniture/dining_table_retro_03.glb`): The diner table in turquoise.
 
 ## dining_table_rustic
 
@@ -1944,8 +2004,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dining_table_vintage_01` | Painted pedestal table | 1.10 × 1.10 × 0.99 | 1876 | box | generated | ok | ok |
+| `dining_table_vintage_02` | Deco oval table | 1.71 × 0.96 × 0.83 | 1076 | box | generated | ok | ok |
+| `dining_table_vintage_03` | Pedestal table, walnut | 1.10 × 1.10 × 0.99 | 1876 | box | generated | ok | ok |
 
 - `dining_table_vintage_01` (`assets/models/furniture/dining_table_vintage_01.glb`): Chalk-white round table on a turned column with scrolled feet.
+- `dining_table_vintage_02` (`assets/models/furniture/dining_table_vintage_02.glb`): Walnut racetrack table on a stepped pedestal.
+- `dining_table_vintage_03` (`assets/models/furniture/dining_table_vintage_03.glb`): The pedestal table in walnut.
 
 ## dresser
 
@@ -2078,8 +2142,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dresser_retro_01` | 50s pastel chest | 1.10 × 0.49 × 1.42 | 1580 | box | generated | ok | ok |
+| `dresser_retro_02` | 80s lacquer chest | 1.12 × 0.51 × 1.48 | 1668 | box | generated | ok | ok |
+| `dresser_retro_03` | 50s chest, pink | 1.10 × 0.49 × 1.42 | 1580 | box | generated | ok | ok |
 
 - `dresser_retro_01` (`assets/models/furniture/dresser_retro_01.glb`): Cream chest with mint drawers, chrome pulls and a boomerang mirror.
+- `dresser_retro_02` (`assets/models/furniture/dresser_retro_02.glb`): Black lacquer chest with chrome pulls and a round mirror.
+- `dresser_retro_03` (`assets/models/furniture/dresser_retro_03.glb`): The pastel chest with pink drawers.
 
 ## dresser_rustic
 
@@ -2125,8 +2193,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `dresser_vintage_01` | Waterfall vanity | 1.10 × 0.47 × 1.58 | 1550 | box | generated | ok | ok |
+| `dresser_vintage_02` | Triple-mirror dressing table | 1.12 × 0.54 × 1.40 | 3126 | box | generated | ok | ok |
+| `dresser_vintage_03` | Waterfall vanity, limed oak | 1.10 × 0.47 × 1.58 | 1550 | box | generated | ok | ok |
 
 - `dresser_vintage_01` (`assets/models/furniture/dresser_vintage_01.glb`): Rounded walnut vanity with chrome pulls and a large round mirror.
+- `dresser_vintage_02` (`assets/models/furniture/dresser_vintage_02.glb`): Chalk-white dressing table with a three-part mirror.
+- `dresser_vintage_03` (`assets/models/furniture/dresser_vintage_03.glb`): The waterfall vanity in pale limed oak.
 
 ## dressing_table
 
@@ -2288,8 +2360,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `nightstand_retro_01` | 60s pop bedside | 0.44 × 0.44 × 0.74 | 560 | box | generated | ok | ok |
+| `nightstand_retro_02` | 70s cube bedside | 0.46 × 0.42 × 0.83 | 600 | box | generated | ok | ok |
+| `nightstand_retro_03` | 60s pop bedside, teal | 0.44 × 0.44 × 0.74 | 560 | box | generated | ok | ok |
 
 - `nightstand_retro_01` (`assets/models/furniture/nightstand_retro_01.glb`): Rounded white plastic cube with red drawers and a mushroom lamp.
+- `nightstand_retro_02` (`assets/models/furniture/nightstand_retro_02.glb`): Walnut cube with an orange drawer and a glass dome lamp.
+- `nightstand_retro_03` (`assets/models/furniture/nightstand_retro_03.glb`): The pop bedside with teal drawers.
 
 ## nightstand_rustic
 
@@ -2335,8 +2411,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `nightstand_vintage_01` | Painted bedside | 0.51 × 0.42 × 0.88 | 1396 | box | generated | ok | ok |
+| `nightstand_vintage_02` | Deco bedside | 0.52 × 0.41 × 0.82 | 960 | box | generated | ok | ok |
+| `nightstand_vintage_03` | Painted bedside, sage | 0.51 × 0.42 × 0.88 | 1396 | box | generated | ok | ok |
 
 - `nightstand_vintage_01` (`assets/models/furniture/nightstand_vintage_01.glb`): Chalk-white bedside with a curved apron and a glass knob.
+- `nightstand_vintage_02` (`assets/models/furniture/nightstand_vintage_02.glb`): Rounded walnut bedside with chrome bands and a globe lamp.
+- `nightstand_vintage_03` (`assets/models/furniture/nightstand_vintage_03.glb`): The painted bedside in sage.
 
 ## piano
 
@@ -2529,8 +2609,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `side_table_retro_01` | 50s kidney table | 0.77 × 0.31 × 0.69 | 632 | box | generated | ok | ok |
+| `side_table_retro_02` | 60s pop drum table | 0.44 × 0.45 × 0.67 | 602 | box | generated | ok | ok |
+| `side_table_retro_03` | 50s kidney table, pink | 0.77 × 0.31 × 0.69 | 632 | box | generated | ok | ok |
 
 - `side_table_retro_01` (`assets/models/furniture/side_table_retro_01.glb`): Turquoise kidney top on splayed legs with brass ball feet.
+- `side_table_retro_02` (`assets/models/furniture/side_table_retro_02.glb`): Glossy red plastic drum table with a grip hole.
+- `side_table_retro_03` (`assets/models/furniture/side_table_retro_03.glb`): The kidney table in pink.
 
 ## side_table_rustic
 
@@ -2576,8 +2660,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `side_table_vintage_01` | Painted lace table | 0.54 × 0.54 × 0.82 | 2660 | box | generated | ok | ok |
+| `side_table_vintage_02` | Chrome hoop table | 0.54 × 0.54 × 0.75 | 1168 | box | generated | ok | ok |
+| `side_table_vintage_03` | Lace table, rose | 0.54 × 0.54 × 0.82 | 2660 | box | generated | ok | ok |
 
 - `side_table_vintage_01` (`assets/models/furniture/side_table_vintage_01.glb`): Chalk-white side table with turned legs, a scalloped apron and a doily.
+- `side_table_vintage_02` (`assets/models/furniture/side_table_vintage_02.glb`): Two round glass shelves on chrome hoops.
+- `side_table_vintage_03` (`assets/models/furniture/side_table_vintage_03.glb`): The lace table painted faded rose.
 
 ## sideboard
 
@@ -2708,8 +2796,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sideboard_retro_01` | 80s memphis sideboard | 1.54 × 0.50 × 1.04 | 1772 | box | generated | ok | ok |
+| `sideboard_retro_02` | 70s credenza | 1.72 × 0.49 × 0.91 | 1564 | box | generated | ok | ok |
+| `sideboard_retro_03` | Memphis sideboard, red | 1.54 × 0.50 × 1.04 | 1772 | box | generated | ok | ok |
 
 - `sideboard_retro_01` (`assets/models/furniture/sideboard_retro_01.glb`): White sideboard with pink, teal and yellow doors on striped legs.
+- `sideboard_retro_02` (`assets/models/furniture/sideboard_retro_02.glb`): Walnut credenza with orange doors and a record player.
+- `sideboard_retro_03` (`assets/models/furniture/sideboard_retro_03.glb`): The memphis sideboard in red, black and yellow.
 
 ## sideboard_rustic
 
@@ -2755,8 +2847,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sideboard_vintage_01` | Deco sideboard | 1.62 × 0.53 × 1.10 | 1388 | box | generated | ok | ok |
+| `sideboard_vintage_02` | Painted buffet with plates | 1.56 × 0.54 × 1.32 | 3412 | box | generated | ok | ok |
+| `sideboard_vintage_03` | Deco sideboard, limed oak | 1.62 × 0.53 × 1.10 | 1388 | box | generated | ok | ok |
 
 - `sideboard_vintage_01` (`assets/models/furniture/sideboard_vintage_01.glb`): Rounded walnut sideboard with chrome bands and bar handles.
+- `sideboard_vintage_02` (`assets/models/furniture/sideboard_vintage_02.glb`): Chalk-white buffet with a plate rack and china.
+- `sideboard_vintage_03` (`assets/models/furniture/sideboard_vintage_03.glb`): The deco sideboard in pale limed oak.
 
 ## sofa
 
@@ -2894,8 +2990,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sofa_retro_01` | 70s modular sofa | 2.14 × 0.95 × 0.86 | 2608 | box | generated | ok | ok |
+| `sofa_retro_02` | 60s tuxedo sofa | 2.00 × 0.89 × 0.88 | 2320 | box | generated | ok | ok |
+| `sofa_retro_03` | 70s modular sofa, mustard | 2.14 × 0.95 × 0.86 | 2608 | box | generated | ok | ok |
 
 - `sofa_retro_01` (`assets/models/furniture/sofa_retro_01.glb`): Three chunky burnt-orange corduroy modules with rounded backs.
+- `sofa_retro_02` (`assets/models/furniture/sofa_retro_02.glb`): Avocado tuxedo sofa on tapered walnut legs.
+- `sofa_retro_03` (`assets/models/furniture/sofa_retro_03.glb`): The modular sofa in mustard corduroy.
 
 ## sofa_rustic
 
@@ -2941,8 +3041,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `sofa_vintage_01` | Camelback sofa | 2.04 × 0.94 × 0.87 | 4196 | box | generated | ok | ok |
+| `sofa_vintage_02` | Channel-back deco sofa | 1.90 × 0.89 × 0.90 | 3780 | box | generated | ok | ok |
+| `sofa_vintage_03` | Camelback sofa, blue | 2.04 × 0.94 × 0.87 | 4196 | box | generated | ok | ok |
 
 - `sofa_vintage_01` (`assets/models/furniture/sofa_vintage_01.glb`): Faded rose camelback sofa with rolled arms and a pleated skirt.
+- `sofa_vintage_02` (`assets/models/furniture/sofa_vintage_02.glb`): Mustard velvet channel-back sofa on a stepped black plinth.
+- `sofa_vintage_03` (`assets/models/furniture/sofa_vintage_03.glb`): The camelback sofa in dusty blue.
 
 ## toilet
 
@@ -3104,8 +3208,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `tv_unit_retro_01` | 70s TV cabinet | 1.40 × 0.67 × 1.29 | 908 | box | generated | ok | ok |
+| `tv_unit_retro_02` | 90s TV stand | 1.20 × 0.80 × 1.10 | 1444 | box | generated | ok | ok |
+| `tv_unit_retro_03` | 70s TV cabinet, avocado | 1.40 × 0.67 × 1.29 | 908 | box | generated | ok | ok |
 
 - `tv_unit_retro_01` (`assets/models/furniture/tv_unit_retro_01.glb`): Walnut cabinet with orange doors, a CRT set with rabbit ears and a VCR.
+- `tv_unit_retro_02` (`assets/models/furniture/tv_unit_retro_02.glb`): Black stand with a wide CRT, a console, a VCR and tapes.
+- `tv_unit_retro_03` (`assets/models/furniture/tv_unit_retro_03.glb`): The TV cabinet with avocado doors.
 
 ## tv_unit_rustic
 
@@ -3151,8 +3259,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `tv_unit_vintage_01` | Radiogram console | 1.52 × 0.49 × 0.96 | 1324 | box | generated | ok | ok |
+| `tv_unit_vintage_02` | Painted low cabinet | 1.52 × 0.51 × 0.99 | 2748 | box | generated | ok | ok |
+| `tv_unit_vintage_03` | Radiogram, limed oak | 1.52 × 0.49 × 0.96 | 1324 | box | generated | ok | ok |
 
 - `tv_unit_vintage_01` (`assets/models/furniture/tv_unit_vintage_01.glb`): Rounded walnut console with chrome bands and a cathedral radio.
+- `tv_unit_vintage_02` (`assets/models/furniture/tv_unit_vintage_02.glb`): Chalk-white cabinet with glass knobs and a vase of roses.
+- `tv_unit_vintage_03` (`assets/models/furniture/tv_unit_vintage_03.glb`): The radiogram in pale limed oak.
 
 ## vanity
 
@@ -3305,8 +3417,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wardrobe_retro_01` | 90s pastel wardrobe | 1.20 × 0.62 × 1.95 | 260 | box | generated | ok | ok |
+| `wardrobe_retro_02` | 70s panel wardrobe | 1.32 × 0.64 × 1.95 | 708 | box | generated | ok | ok |
+| `wardrobe_retro_03` | 90s wardrobe, teal | 1.20 × 0.62 × 1.95 | 260 | box | generated | ok | ok |
 
 - `wardrobe_retro_01` (`assets/models/furniture/wardrobe_retro_01.glb`): White laminate wardrobe with mint and pink doors.
+- `wardrobe_retro_02` (`assets/models/furniture/wardrobe_retro_02.glb`): Walnut wardrobe with orange panels and round pulls.
+- `wardrobe_retro_03` (`assets/models/furniture/wardrobe_retro_03.glb`): The laminate wardrobe with teal and yellow doors.
 
 ## wardrobe_rustic
 
@@ -3352,8 +3468,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wardrobe_vintage_01` | Deco wardrobe | 1.42 × 0.63 × 1.95 | 1272 | box | generated | ok | ok |
+| `wardrobe_vintage_02` | Painted mirror armoire | 1.36 × 0.64 × 2.03 | 1416 | box | generated | ok | ok |
+| `wardrobe_vintage_03` | Deco wardrobe, limed oak | 1.42 × 0.63 × 1.95 | 1272 | box | generated | ok | ok |
 
 - `wardrobe_vintage_01` (`assets/models/furniture/wardrobe_vintage_01.glb`): Rounded walnut wardrobe with chrome bars and a round mirror.
+- `wardrobe_vintage_02` (`assets/models/furniture/wardrobe_vintage_02.glb`): Chalk-white armoire with a mirror door and a carved crest.
+- `wardrobe_vintage_03` (`assets/models/furniture/wardrobe_vintage_03.glb`): The deco wardrobe in pale limed oak.
 
 ## coffee_machine
 
@@ -3655,8 +3775,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `floor_lamp_retro_01` | 50s atomic tripod lamp | 0.63 × 0.59 × 1.69 | 700 | cylinder | generated | ok | ok |
+| `floor_lamp_retro_02` | 70s arc lamp | 0.48 × 1.05 × 1.91 | 574 | cylinder | generated | ok | ok |
+| `floor_lamp_retro_03` | Atomic tripod lamp, 70s | 0.63 × 0.59 × 1.69 | 700 | cylinder | generated | ok | ok |
 
 - `floor_lamp_retro_01` (`assets/models/decor/floor_lamp_retro_01.glb`): Tripod lamp with red, yellow and teal cone shades.
+- `floor_lamp_retro_02` (`assets/models/decor/floor_lamp_retro_02.glb`): Chrome arc lamp on a marble block.
+- `floor_lamp_retro_03` (`assets/models/decor/floor_lamp_retro_03.glb`): The tripod lamp in orange, yellow and avocado.
 
 ## floor_lamp_rustic
 
@@ -3702,8 +3826,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `floor_lamp_vintage_01` | Deco torchère | 0.46 × 0.46 × 1.73 | 1030 | cylinder | generated | ok | ok |
+| `floor_lamp_vintage_02` | Pleated column lamp | 0.55 × 0.55 × 1.60 | 1522 | cylinder | generated | ok | ok |
+| `floor_lamp_vintage_03` | Torchère, brass | 0.46 × 0.46 × 1.73 | 1030 | cylinder | generated | ok | ok |
 
 - `floor_lamp_vintage_01` (`assets/models/decor/floor_lamp_vintage_01.glb`): Chrome uplighter with a frosted bowl on a stepped base.
+- `floor_lamp_vintage_02` (`assets/models/decor/floor_lamp_vintage_02.glb`): Turned white column with a pleated rose shade.
+- `floor_lamp_vintage_03` (`assets/models/decor/floor_lamp_vintage_03.glb`): The torchère in brass on walnut.
 
 ## floor_mirror
 
@@ -3913,8 +4041,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `pendant_lamp_retro_01` | 70s orange dome pendant | 0.52 × 0.52 × 0.77 | 694 | none | generated | ok | ok |
+| `pendant_lamp_retro_02` | 60s globe pendant | 0.47 × 0.47 × 0.82 | 1036 | none | generated | ok | ok |
+| `pendant_lamp_retro_03` | 70s dome pendant, avocado | 0.52 × 0.52 × 0.77 | 694 | none | generated | ok | ok |
 
 - `pendant_lamp_retro_01` (`assets/models/decor/pendant_lamp_retro_01.glb`): Glossy orange dome pendant with a white rim.
+- `pendant_lamp_retro_02` (`assets/models/decor/pendant_lamp_retro_02.glb`): Opal globe with a chrome band.
+- `pendant_lamp_retro_03` (`assets/models/decor/pendant_lamp_retro_03.glb`): The dome pendant in avocado.
 
 ## pendant_lamp_rustic
 
@@ -3963,8 +4095,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `pendant_lamp_vintage_01` | Tiered glass pendant | 0.61 × 0.61 × 0.74 | 1416 | none | generated | ok | ok |
+| `pendant_lamp_vintage_02` | Schoolhouse pendant | 0.36 × 0.36 × 0.88 | 884 | none | generated | ok | ok |
+| `pendant_lamp_vintage_03` | Tiered pendant, brass | 0.61 × 0.61 × 0.74 | 1416 | none | generated | ok | ok |
 
 - `pendant_lamp_vintage_01` (`assets/models/decor/pendant_lamp_vintage_01.glb`): Three frosted glass tiers on chrome rods.
+- `pendant_lamp_vintage_02` (`assets/models/decor/pendant_lamp_vintage_02.glb`): Opal glass globe in a brass fitter.
+- `pendant_lamp_vintage_03` (`assets/models/decor/pendant_lamp_vintage_03.glb`): The tiered glass pendant on brass rods.
 
 ## pet_bed
 
@@ -4155,8 +4291,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `rug_retro_01` | 70s ring shag rug | 2.20 × 2.20 × 0.11 | 2556 | none | generated | ok | ok |
+| `rug_retro_02` | 80s memphis rug | 2.20 × 1.50 × 0.04 | 1208 | none | generated | ok | ok |
+| `rug_retro_03` | 70s ring rug, avocado | 2.20 × 2.20 × 0.11 | 2556 | none | generated | ok | ok |
 
 - `rug_retro_01` (`assets/models/decor/rug_retro_01.glb`): Round brown shag rug with orange, mustard and cream rings.
+- `rug_retro_02` (`assets/models/decor/rug_retro_02.glb`): White rug with squiggles, dots and triangles.
+- `rug_retro_03` (`assets/models/decor/rug_retro_03.glb`): The ring shag rug on avocado.
 
 ## rug_rustic
 
@@ -4202,8 +4342,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `rug_vintage_01` | Deco fan rug | 2.40 × 1.60 × 0.02 | 752 | none | generated | ok | ok |
+| `rug_vintage_02` | Cabbage-rose rug | 2.40 × 1.60 × 0.02 | 2280 | none | generated | ok | ok |
+| `rug_vintage_03` | Deco fan rug, green | 2.40 × 1.60 × 0.02 | 752 | none | generated | ok | ok |
 
 - `rug_vintage_01` (`assets/models/decor/rug_vintage_01.glb`): Cream rug with a black border and gold fan corners.
+- `rug_vintage_02` (`assets/models/decor/rug_vintage_02.glb`): Cream rug with faded roses and a sage border.
+- `rug_vintage_03` (`assets/models/decor/rug_vintage_03.glb`): The deco fan rug on deep green.
 
 ## table_lamp
 
@@ -4340,8 +4484,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `table_lamp_retro_01` | 60s lava lamp | 0.22 × 0.22 × 0.55 | 808 | cylinder | generated | ok | ok |
+| `table_lamp_retro_02` | 60s mushroom lamp | 0.36 × 0.36 × 0.36 | 452 | cylinder | generated | ok | ok |
+| `table_lamp_retro_03` | 60s mushroom lamp, yellow | 0.36 × 0.36 × 0.36 | 452 | cylinder | generated | ok | ok |
 
 - `table_lamp_retro_01` (`assets/models/decor/table_lamp_retro_01.glb`): Chrome lava lamp with glowing blobs.
+- `table_lamp_retro_02` (`assets/models/decor/table_lamp_retro_02.glb`): Glossy orange mushroom lamp.
+- `table_lamp_retro_03` (`assets/models/decor/table_lamp_retro_03.glb`): The mushroom lamp in yellow.
 
 ## table_lamp_rustic
 
@@ -4387,8 +4535,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `table_lamp_vintage_01` | Leaded glass lamp | 0.45 × 0.45 × 0.54 | 966 | cylinder | generated | ok | ok |
+| `table_lamp_vintage_02` | Chrome globe lamp | 0.25 × 0.25 × 0.51 | 1044 | cylinder | generated | ok | ok |
+| `table_lamp_vintage_03` | Leaded lamp, blue | 0.45 × 0.45 × 0.54 | 966 | cylinder | generated | ok | ok |
 
 - `table_lamp_vintage_01` (`assets/models/decor/table_lamp_vintage_01.glb`): Dome lamp of green, amber and rose glass on a bronze base.
+- `table_lamp_vintage_02` (`assets/models/decor/table_lamp_vintage_02.glb`): Frosted globe on a stepped chrome base.
+- `table_lamp_vintage_03` (`assets/models/decor/table_lamp_vintage_03.glb`): The leaded glass lamp in blue and rose.
 
 ## teepee
 
@@ -4580,8 +4732,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wall_art_retro_01` | 80s memphis print | 0.70 × 0.04 × 0.90 | 572 | none | generated | ok | ok |
+| `wall_art_retro_02` | 60s starburst clock | 0.76 × 0.05 × 0.76 | 1440 | none | generated | ok | ok |
+| `wall_art_retro_03` | Memphis print, swapped | 0.70 × 0.04 × 0.90 | 572 | none | generated | ok | ok |
 
 - `wall_art_retro_01` (`assets/models/decor/wall_art_retro_01.glb`): Framed print with squiggles, circles, triangles and dots.
+- `wall_art_retro_02` (`assets/models/decor/wall_art_retro_02.glb`): Brass starburst wall clock with a walnut face.
+- `wall_art_retro_03` (`assets/models/decor/wall_art_retro_03.glb`): The memphis print with colours swapped.
 
 ## wall_art_rustic
 
@@ -4630,8 +4786,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `wall_art_vintage_01` | Sunburst mirror | 0.95 × 0.04 × 0.95 | 968 | none | generated | ok | ok |
+| `wall_art_vintage_02` | Deco sunrise poster | 0.56 × 0.04 × 0.78 | 320 | none | generated | ok | ok |
+| `wall_art_vintage_03` | Sunburst mirror, silver | 0.95 × 0.04 × 0.95 | 968 | none | generated | ok | ok |
 
 - `wall_art_vintage_01` (`assets/models/decor/wall_art_vintage_01.glb`): Round mirror with gilt sunburst rays.
+- `wall_art_vintage_02` (`assets/models/decor/wall_art_vintage_02.glb`): Gold-framed poster of a sunrise over stepped hills.
+- `wall_art_vintage_03` (`assets/models/decor/wall_art_vintage_03.glb`): The sunburst mirror in silver.
 
 ## wall_clock
 
@@ -4864,8 +5024,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `plant_retro_01` | 50s snake plant | 0.35 × 0.36 × 1.62 | 1312 | cylinder | generated | ok | ok |
+| `plant_retro_02` | 60s planter on legs | 0.37 × 0.34 × 1.56 | 944 | cylinder | generated | ok | ok |
+| `plant_retro_03` | Snake plant, avocado pot | 0.35 × 0.36 × 1.62 | 1312 | cylinder | generated | ok | ok |
 
 - `plant_retro_01` (`assets/models/plants/plant_retro_01.glb`): Snake plant in an orange pot on a three-leg wire stand.
+- `plant_retro_02` (`assets/models/plants/plant_retro_02.glb`): Fiddle-leaf fig in a white planter on walnut legs.
+- `plant_retro_03` (`assets/models/plants/plant_retro_03.glb`): The snake plant in an avocado pot.
 
 ## plant_rustic
 
@@ -4911,8 +5075,12 @@ Contents:
 | Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
 |---|---|---|---|---|---|---|---|
 | `plant_vintage_01` | Plant on a column | 0.79 × 0.77 × 1.68 | 1340 | cylinder | generated | ok | ok |
+| `plant_vintage_02` | Fern on iron stand | 0.64 × 0.65 × 0.86 | 2750 | cylinder | generated | ok | ok |
+| `plant_vintage_03` | Column plant, walnut | 0.79 × 0.77 × 1.68 | 1340 | cylinder | generated | ok | ok |
 
 - `plant_vintage_01` (`assets/models/plants/plant_vintage_01.glb`): Leafy plant in a green urn on a fluted column.
+- `plant_vintage_02` (`assets/models/plants/plant_vintage_02.glb`): Trailing fern on a black wrought iron tripod.
+- `plant_vintage_03` (`assets/models/plants/plant_vintage_03.glb`): The plant on a walnut column in a rose urn.
 
 ## planter
 

@@ -338,3 +338,7 @@ FAMILIES = fams(STYLE, SUFFIX, [
     item("desk", desk, "90s computer desk", "Laminate desk with a beige CRT computer, keyboard and mouse."),
     item("desk_chair", desk_chair, "80s office chair", "Teal office chair on a five-star base with arms."),
 ])
+
+from families.style_common import attach  # noqa: E402
+from families.style_retro_more import MORE  # noqa: E402
+attach(FAMILIES, SUFFIX, MORE)
