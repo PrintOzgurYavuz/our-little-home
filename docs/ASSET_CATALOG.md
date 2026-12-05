@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **123** in **38** families (manifest written 2026-12-05 01:32).
+- Assets: **140** in **44** families (manifest written 2026-12-05 01:42).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -19,6 +19,7 @@ Contents:
 - [camera](#camera) (5)
 - [armchair](#armchair) (4)
 - [bar_stool](#bar-stool) (3)
+- [bed_bench](#bed-bench) (3)
 - [bed_double](#bed-double) (4)
 - [bed_single](#bed-single) (3)
 - [bookshelf](#bookshelf) (3)
@@ -31,6 +32,9 @@ Contents:
 - [dining_table](#dining-table) (3)
 - [dresser](#dresser) (3)
 - [nightstand](#nightstand) (3)
+- [shoe_bench](#shoe-bench) (2)
+- [side_table](#side-table) (3)
+- [sideboard](#sideboard) (3)
 - [sofa](#sofa) (4)
 - [tv_unit](#tv-unit) (3)
 - [vanity](#vanity) (3)
@@ -42,7 +46,9 @@ Contents:
 - [table_lamp](#table-lamp) (4)
 - [toy](#toy) (3)
 - [vase](#vase) (3)
+- [wall_clock](#wall-clock) (3)
 - [wall_mirror](#wall-mirror) (3)
+- [wall_shelf](#wall-shelf) (3)
 - [flower_vase](#flower-vase) (4)
 - [plant](#plant) (5)
 - [planter](#planter) (3)
@@ -113,6 +119,24 @@ Contents:
 - `bar_stool_01` (`assets/models/furniture/bar_stool_01.glb`): Round oak seat on four splayed legs with a brass foot ring.
 - `bar_stool_02` (`assets/models/furniture/bar_stool_02.glb`): Black metal frame, tan leather seat and a low back pad.
 - `bar_stool_03` (`assets/models/furniture/bar_stool_03.glb`): Woven rattan drum body with a sage seat cushion.
+
+## bed_bench
+
+- Category `furniture`, priority P2, room: master.
+- Replaces: bench_master.
+- Blender source: `assets/blender/furniture/bed_bench.blend`.
+- Contact sheet: [bed_bench.jpg](asset_previews/bed_bench.jpg)
+- Anchors: seat_height 0.44 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bed_bench_01` | Tufted linen bench | 1.60 × 0.45 × 0.45 | 824 | box | generated | ok | ok |
+| `bed_bench_02` | Oak slat bench | 1.60 × 0.41 × 0.49 | 2068 | box | generated | ok | ok |
+| `bed_bench_03` | Velvet storage ottoman | 1.60 × 0.46 × 0.45 | 596 | box | generated | ok | ok |
+
+- `bed_bench_01` (`assets/models/furniture/bed_bench_01.glb`): Padded linen top with button tufting on tapered wooden legs.
+- `bed_bench_02` (`assets/models/furniture/bed_bench_02.glb`): Slatted oak bench with a lower shelf and a sage bolster cushion.
+- `bed_bench_03` (`assets/models/furniture/bed_bench_03.glb`): Channelled velvet storage box with a padded lid on a slim dark plinth.
 
 ## bed_double
 
@@ -327,6 +351,56 @@ Contents:
 - `nightstand_02` (`assets/models/furniture/nightstand_02.glb`): Cream chest with ceramic knobs on bun feet.
 - `nightstand_03` (`assets/models/furniture/nightstand_03.glb`): Round top and lower shelf on three splayed legs.
 
+## shoe_bench
+
+- Category `furniture`, priority P2, room: hall.
+- Replaces: shoe_bench.
+- Blender source: `assets/blender/furniture/shoe_bench.blend`.
+- Contact sheet: [shoe_bench.jpg](asset_previews/shoe_bench.jpg)
+- Anchors: seat_height 0.45 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `shoe_bench_01` | Cushioned shoe bench | 1.00 × 0.40 × 0.45 | 5464 | box | generated | ok | ok |
+| `shoe_bench_02` | Basket hall bench | 1.00 × 0.40 × 0.45 | 1428 | box | generated | ok | ok |
+
+- `shoe_bench_01` (`assets/models/furniture/shoe_bench_01.glb`): Oak frame with two open shelves of shoes and an ochre seat cushion.
+- `shoe_bench_02` (`assets/models/furniture/shoe_bench_02.glb`): Oak bench with three lidded wicker baskets and leather pulls.
+
+## side_table
+
+- Category `furniture`, priority P2, room: study, upper hall, living.
+- Replaces: side_table_study, side_table_uphall.
+- Blender source: `assets/blender/furniture/side_table.blend`.
+- Contact sheet: [side_table.jpg](asset_previews/side_table.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `side_table_01` | Oak tripod side table | 0.45 × 0.45 × 0.50 | 820 | cylinder | generated | ok | ok |
+| `side_table_02` | Rattan drum table | 0.45 × 0.45 × 0.50 | 1328 | cylinder | generated | ok | ok |
+| `side_table_03` | C-frame side table | 0.45 × 0.42 × 0.50 | 176 | cylinder | generated | ok | ok |
+
+- `side_table_01` (`assets/models/furniture/side_table_01.glb`): Round oak top on three splayed legs with a lower shelf.
+- `side_table_02` (`assets/models/furniture/side_table_02.glb`): Woven rattan barrel with banding and a wooden lid.
+- `side_table_03` (`assets/models/furniture/side_table_03.glb`): Black metal C frame with a rounded walnut top that can slide over an arm.
+
+## sideboard
+
+- Category `furniture`, priority P1, room: living.
+- Replaces: sideboard.
+- Blender source: `assets/blender/furniture/sideboard.blend`.
+- Contact sheet: [sideboard.jpg](asset_previews/sideboard.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sideboard_01` | Oak slatted sideboard | 1.62 × 0.49 × 0.75 | 5656 | box | generated | ok | ok |
+| `sideboard_02` | Walnut credenza | 1.62 × 0.48 × 0.71 | 944 | box | generated | ok | ok |
+| `sideboard_03` | Cream glass buffet | 1.62 × 0.50 × 0.78 | 2128 | box | generated | ok | ok |
+
+- `sideboard_01` (`assets/models/furniture/sideboard_01.glb`): Four fluted slat doors on tapered oak legs with slim brass pulls.
+- `sideboard_02` (`assets/models/furniture/sideboard_02.glb`): Two doors either side of three drawers with cut-out pulls, on black hairpin legs.
+- `sideboard_03` (`assets/models/furniture/sideboard_03.glb`): Painted cream buffet with glass doors over drawers, oak top, turned feet and plates inside.
+
 ## sofa
 
 - Category `furniture`, priority P1, room: living.
@@ -527,6 +601,24 @@ Contents:
 - `vase_02` (`assets/models/decor/vase_02.glb`): Three small bottles on an oak tray.
 - `vase_03` (`assets/models/decor/vase_03.glb`): Round ribbed vase in warm ochre.
 
+## wall_clock
+
+- Category `decor`, priority P3, room: kitchen, living, study.
+- Replaces: (new wall decor).
+- Blender source: `assets/blender/decor/wall_clock.blend`.
+- Contact sheet: [wall_clock.jpg](asset_previews/wall_clock.jpg)
+- Note: Wall mounted, face toward the room.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wall_clock_01` | Oak wall clock | 0.40 × 0.06 × 0.40 | 844 | none | generated | ok | ok |
+| `wall_clock_02` | Sunburst clock | 0.42 × 0.04 × 0.42 | 2396 | none | generated | ok | ok |
+| `wall_clock_03` | Station clock | 0.38 × 0.07 × 0.38 | 856 | none | generated | ok | ok |
+
+- `wall_clock_01` (`assets/models/decor/wall_clock_01.glb`): Round oak rim, cream face with tick marks and brass hands.
+- `wall_clock_02` (`assets/models/decor/wall_clock_02.glb`): Brass sunburst rays tipped with beads around a small white face.
+- `wall_clock_03` (`assets/models/decor/wall_clock_03.glb`): Black rim, white face with bold bars and a terracotta second hand.
+
 ## wall_mirror
 
 - Category `decor`, priority P2, room: hall, bathrooms, bedrooms.
@@ -544,6 +636,24 @@ Contents:
 - `wall_mirror_01` (`assets/models/decor/wall_mirror_01.glb`): Tall arched mirror in an oak frame.
 - `wall_mirror_02` (`assets/models/decor/wall_mirror_02.glb`): Round brass ring mirror on a leather strap.
 - `wall_mirror_03` (`assets/models/decor/wall_mirror_03.glb`): Small round mirror inside long and short rattan rays.
+
+## wall_shelf
+
+- Category `decor`, priority P3, room: girl, boy, study, kitchen.
+- Replaces: shelf_girl, wall shelves.
+- Blender source: `assets/blender/decor/wall_shelf.blend`.
+- Contact sheet: [wall_shelf.jpg](asset_previews/wall_shelf.jpg)
+- Note: Wall mounted: the back (+Z in Godot is the front) goes against the wall.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wall_shelf_01` | Floating oak shelf | 1.00 × 0.24 × 0.26 | 1188 | none | generated | ok | ok |
+| `wall_shelf_02` | Two-tier kitchen shelf | 1.00 × 0.23 × 0.54 | 1332 | none | generated | ok | ok |
+| `wall_shelf_03` | Cloud shelf | 0.96 × 0.20 × 0.40 | 1856 | none | generated | ok | ok |
+
+- `wall_shelf_01` (`assets/models/decor/wall_shelf_01.glb`): Floating oak board with a row of books, a potted plant and a small photo frame.
+- `wall_shelf_02` (`assets/models/decor/wall_shelf_02.glb`): White two-tier shelf with a brass rail and hooks, cups and jars.
+- `wall_shelf_03` (`assets/models/decor/wall_shelf_03.glb`): White cloud-shaped back with a pink ledge and three soft balls: for the children's rooms.
 
 ## flower_vase
 

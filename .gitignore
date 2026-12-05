@@ -36,3 +36,6 @@ config/supabase.json
 
 # Build output
 build/
+
+# Blender backlog worker lock (local only)
+assets/blender/.backlog_lock

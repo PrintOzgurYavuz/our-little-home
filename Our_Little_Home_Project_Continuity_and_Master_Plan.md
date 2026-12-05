@@ -2081,3 +2081,9 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 -   Catalog: `docs/ASSET_CATALOG.md`. Log:
     `docs/BLENDER_ASSET_GENERATION_LOG.md`.
 -   The villa is unchanged: nothing loads these models yet.
+
+### 5 December 2026 --- Blender backlog batches 7-8 (17 models, not placed)
+
+- New `docs/BLENDER_BACKLOG.md`: a prioritised queue of every model still worth making, worked top to bottom.
+- New families in `families/home_extras.py`: sideboard ×3, side_table ×3, bed_bench ×3, shoe_bench ×2, wall_shelf ×3, wall_clock ×3.
+- Library now 140 models; verify_exports, Godot import and `asset_library_test` pass. Nothing is placed in the villa.

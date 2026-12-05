@@ -1,0 +1,224 @@
+# Blender model backlog
+
+What can still be modelled for the villa and the garden, product by
+product, in the order it will be built. This is the work queue: the
+builder takes the first unticked line, models it, validates it, and ticks
+it here.
+
+- Rules for every model: the same as the library. See
+  [BLENDER_ASSET_VARIATION_PLAN.md](BLENDER_ASSET_VARIATION_PLAN.md) §7:
+  - front faces −Y in Blender (+Z in Godot);
+  - origin at the bottom centre;
+  - one mesh;
+  - shared palette materials;
+  - size within the family tolerance.
+- Nothing here is placed in the villa. Only files are added: a `.blend`,
+  GLBs, a contact sheet and manifest entries.
+- How to build a family:
+  ```
+  blender -b --factory-startup --python assets/blender/scripts/build_library.py -- <family>
+  ```
+  Then run `verify_exports.py`, Godot `--import`, the
+  `asset_library_test` and `write_catalog.py`, and look at the contact
+  sheet.
+- Status marks:
+  - `[ ]` to do;
+  - `[x]` built and validated;
+  - `[-]` dropped (the reason is written next to it).
+
+Priority, from the top:
+1. Pieces that are in the villa but have **no model of their own yet**
+   (procedural boxes or KayKit stand-ins).
+2. **More variants of the big P1 pieces** the player sees all the time.
+3. Bathrooms and the garden.
+4. Special props.
+5. P2 and P3 variants.
+6. Seasonal extras.
+
+---
+
+## Batch 7 — living and bedroom pieces with no model yet
+
+### sideboard (living `sideboard`, 1.60×0.45×0.75) — new family
+- [x] `sideboard_01` Oak sideboard: four slatted doors on tapered legs, brass pulls.
+- [x] `sideboard_02` Walnut credenza: two doors and three drawers, hairpin legs, low and long.
+- [x] `sideboard_03` Cream painted buffet: two glass doors over drawers, turned feet.
+
+### side_table (`side_table_study`, `side_table_uphall`, 0.45×0.45×0.50) — new family
+- [x] `side_table_01` Round oak side table: tripod legs and a lower shelf.
+- [x] `side_table_02` Drum table: rattan barrel with a wooden lid.
+- [x] `side_table_03` C-shaped metal side table with a walnut top.
+
+### bed_bench (`bench_master`, 1.60×0.45×0.45) — new family
+- [x] `bed_bench_01` Upholstered linen bench with button tufting, wooden legs.
+- [x] `bed_bench_02` Oak slat bench with a rolled cushion.
+- [x] `bed_bench_03` Storage ottoman bench: velvet lid, plinth base.
+
+## Batch 8 — hall and wall pieces
+
+### shoe_bench (`shoe_bench`, 1.00×0.40×0.45) — new family
+- [x] `shoe_bench_01` Bench with a cushion top and two open shoe shelves.
+- [x] `shoe_bench_02` Oak bench with three wicker baskets.
+
+### wall_shelf (`shelf_girl`, wall shelves, 1.00×0.25×0.30) — new family
+- [x] `wall_shelf_01` Floating oak shelf with books and a small plant.
+- [x] `wall_shelf_02` Two-tier white shelf with a rail and hooks.
+- [x] `wall_shelf_03` Cloud shelf for a child's room: soft wave outline.
+
+### wall_clock (new, 0.40 Ø × 0.05) — new family
+- [x] `wall_clock_01` Round oak clock with a cream face and brass hands.
+- [x] `wall_clock_02` Sunburst brass clock.
+- [x] `wall_clock_03` Minimal black station clock.
+
+## Batch 9 — living room P1 variants
+
+- [ ] `sofa_05` Terracotta corduroy sofa: three channel cushions, low arms, wooden plinth.
+- [ ] `sofa_06` Leather chesterfield-style sofa: tufted rolled arms and back, turned feet.
+- [ ] `armchair_05` Pink bouclé shell chair on a swivel disc base.
+- [ ] `armchair_06` Leather sling chair: wooden frame and leather seat.
+- [ ] `coffee_table_04` Round travertine (stone) table: a drum pedestal.
+- [ ] `coffee_table_05` Nesting pair: an oak round table and a smaller black one.
+
+## Batch 10 — bedroom P1 variants
+
+- [ ] `bed_double_05` Rattan cane headboard bed with an oak frame.
+- [ ] `bed_double_06` Four-poster bed with a light wood canopy frame.
+- [ ] `bed_single_04` House-frame children's bed: wooden roof outline.
+- [ ] `bed_single_05` Daybed with a back and side rails, bolster pillows.
+- [ ] `nightstand_04` Floating-look nightstand: one drawer, rounded corners, brass legs.
+
+## Batch 11 — kitchen and dining P1 variants
+
+- [ ] `dining_table_04` Round pedestal table: a tulip-style base.
+- [ ] `dining_table_05` Farmhouse trestle table: thick top, cross braces.
+- [ ] `dining_chair_05` Windsor spindle chair.
+- [ ] `dining_chair_06` Upholstered dining chair with a curved velvet back.
+- [ ] `bar_stool_04` Backed rattan counter stool with a footrest ring.
+
+## Batch 12 — bathrooms
+
+### towel_stand (`towel_stand`, 0.55×0.30×1.00) — new family
+- [ ] `towel_stand_01` Oak ladder towel rail with draped towels.
+- [ ] `towel_stand_02` Brass valet stand with two bars.
+
+### laundry_basket (`laundry_basket`, 0.45 Ø × 0.55) — new family
+- [ ] `laundry_basket_01` Woven wicker basket with a lid.
+- [ ] `laundry_basket_02` Linen hamper on a wooden frame.
+- [ ] `laundry_basket_03` Seagrass belly basket with rope handles.
+
+### toilet (`toilet_wc`, `toilet`, 0.40×0.65×0.80) — new family
+- [ ] `toilet_01` Close-coupled ceramic toilet with a cistern.
+- [ ] `toilet_02` Wall-hung style toilet with a flush plate.
+
+### bathtub (`bathtub`, 1.70×0.80×0.55) — new family
+- [ ] `bathtub_01` Freestanding oval tub.
+- [ ] `bathtub_02` Clawfoot roll-top tub with brass feet.
+
+## Batch 13 — garden
+
+### park_bench (park benches, 1.60×0.60×0.85) — new family
+- [ ] `park_bench_01` Cast-iron frame bench with wooden slats.
+- [ ] `park_bench_02` Teak garden bench with curved arms.
+- [ ] `park_bench_03` Backless stone-and-wood bench.
+
+### garden_swing (new, 2.00×1.20×2.00) — new family
+- [ ] `garden_swing_01` A-frame wooden swing bench with cushions.
+- [ ] `garden_swing_02` Hanging rattan egg chair on a stand.
+
+### bird_bath (new, 0.50 Ø × 0.75) — new family
+- [ ] `bird_bath_01` Stone bird bath on a pedestal.
+- [ ] `bird_bath_02` Ceramic bowl bird bath on a metal tripod.
+
+### fire_table (the pergola fire table, 1.00×1.00×0.45) — new family
+- [ ] `fire_table_01` Square concrete fire table with glowing coals.
+- [ ] `fire_table_02` Round metal fire bowl on legs.
+
+## Batch 14 — outdoor variants and outdoor rugs
+
+- [ ] `garden_lounger_04` Wicker daybed lounger with a canopy-free cushion.
+- [ ] `garden_sofa_04` Teak frame sofa with deep cushions.
+- [ ] `bbq_04` Kettle charcoal grill on three legs.
+- [ ] `garden_table_04` Round mosaic bistro table.
+
+### outdoor_rug (pergola rug, 2.00×3.00) — new family
+- [ ] `outdoor_rug_01` Striped jute-look rug.
+- [ ] `outdoor_rug_02` Round woven rug.
+- [ ] `outdoor_rug_03` Geometric diamond rug.
+
+## Batch 15 — special props (models only, no interaction change)
+
+### record_player (record player corner, 0.45×0.35×0.15) — new family
+- [ ] `record_player_01` Wooden case turntable with a dust lid.
+- [ ] `record_player_02` Suitcase record player.
+- [ ] `record_player_03` Gramophone with a brass horn.
+
+### photo_frame (table frames, 0.20×0.10×0.25) — new family
+- [ ] `photo_frame_01` Oak frame with a stand.
+- [ ] `photo_frame_02` Brass ornate frame.
+- [ ] `photo_frame_03` Double hinged frame.
+- [ ] `photo_frame_04` Polaroid-style clip stand.
+
+### dog_house and pet_bed (the garden dog house, 1.00×1.20×1.00) — new families
+- [ ] `dog_house_01` Painted wooden dog house with a pitched roof.
+- [ ] `dog_house_02` Modern flat-roof dog house.
+- [ ] `pet_bed_01` Round plush pet bed.
+- [ ] `pet_bed_02` Wooden-frame pet bed with a cushion.
+
+## Batch 16 — P2 variants
+
+- [ ] `wardrobe_04` Rattan-door wardrobe.
+- [ ] `dresser_04` Pastel six-drawer chest.
+- [ ] `bookshelf_04` Ladder bookshelf.
+- [ ] `desk_04` Roll-top style writing desk.
+- [ ] `desk_chair_04` Cane-back wooden desk chair on castors.
+- [ ] `tv_unit_04` Fluted oak TV console.
+- [ ] `refrigerator_04` Retro rounded fridge in pink.
+- [ ] `television_04` Retro tube TV on legs.
+- [ ] `console_table_04` Half-moon console.
+- [ ] `vanity_04` Marble-top vanity with a wooden base.
+
+## Batch 17 — P3 decor variants
+
+- [ ] `floor_lamp_05` Tripod lamp with a drum shade.
+- [ ] `floor_lamp_06` Paper lantern floor lamp.
+- [ ] `table_lamp_05` Mushroom lamp.
+- [ ] `table_lamp_06` Ceramic gourd lamp with a pleated shade.
+- [ ] `rug_05` Round rug with a scalloped edge.
+- [ ] `rug_06` Runner rug for halls.
+- [ ] `plant_06` Bird of paradise.
+- [ ] `plant_07` Hanging-style pothos on a stand.
+- [ ] `plant_08` Snake plant in a basket.
+- [ ] `flower_vase_05` Wildflower jug.
+- [ ] `vase_04` Ribbed amphora vase.
+- [ ] `vase_05` Bud vase trio.
+- [ ] `wall_mirror_04` Sunburst mirror.
+- [ ] `toy_04` Wooden rocking horse.
+- [ ] `toy_05` Toy block stack.
+- [ ] `toy_06` Plush bunny.
+- [ ] `planter_04` Raised wooden planter box with herbs.
+- [ ] `parasol_03` Square cantilever parasol.
+- [ ] `garden_lantern_04` Paper lantern string post.
+- [ ] `coat_stand_03` Wall coat rack with a shelf.
+
+## Batch 18 — seasonal (the gift date is 16 December)
+
+### christmas_tree (new, 1.20 Ø × 2.00) — new family
+- [ ] `christmas_tree_01` Fir tree with warm lights and baubles in a basket.
+- [ ] `christmas_tree_02` Small tabletop tree.
+
+### gift_box (new, set ≈0.60×0.40×0.35) — new family
+- [ ] `gift_box_01` Stack of three wrapped gifts with ribbons.
+- [ ] `gift_box_02` One big gift box with a bow.
+
+### candles (new, ≈0.30×0.20×0.25) — new family
+- [ ] `candles_01` Candle cluster on a tray.
+- [ ] `candles_02` Brass candlestick pair.
+
+---
+
+## Progress log
+
+| Date and time | Built | Notes |
+|---|---|---|
+| 2026-12-05 02:05 | sideboard ×3, side_table ×3, bed_bench ×3 | Batch 7. Drum bands refitted to the profile; C-table base rounded. |
+| 2026-12-05 02:30 | shoe_bench ×2, wall_shelf ×3, wall_clock ×3 | Batch 8. Shoes rebuilt with soles and heel collars; mugs hang from the shelf rail. |
