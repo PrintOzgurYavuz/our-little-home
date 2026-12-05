@@ -65,9 +65,21 @@ func _ready() -> void:
 	_check(letter_result.has("record"), "A: letter created locally")
 	var letter_id: String = (letter_result["record"] as LetterRecord).id if letter_result.has("record") else ""
 	SaveManager.set_letter_pin(letter_id, "fridge")
+	# Furnish, Decorate and material choices.
+	var assets: Array = SaveManager.ASSET_CATALOG.all_ids()
+	var asset_a: String = str(assets[0])
+	var asset_b: String = str(assets[1])
+	SaveManager.FINISH_LIBRARY.ensure_loaded()
+	var wall_id: String = str(SaveManager.FINISH_LIBRARY.walls()[0]["id"])
+	SaveManager.MATERIAL_LIBRARY.ensure_loaded()
+	var material_id: String = str(SaveManager.MATERIAL_LIBRARY.all_materials()[0]["id"])
+	_check(SaveManager.set_furniture_choice("sofa", asset_a) == "", "A: furniture choice saved locally")
+	_check(SaveManager.set_room_finish("living", wall_id, "") == "", "A: room finish saved locally")
+	_check(SaveManager.set_object_materials("sofa:" + asset_a, asset_a, {"body": material_id}) == "", "A: object materials saved locally")
 	_check(SyncManager.pending_count >= 2, "A: changes are counted as waiting (%d)" % SyncManager.pending_count)
 	await _wait_sync()
 	_check(SyncManager.status == "idle" and SyncManager.pending_count == 0, "A: changes sent (status %s, waiting %d, %s)" % [SyncManager.status, SyncManager.pending_count, SyncManager.detail])
+	_check(not SyncManager.choices_unavailable, "A: the server has the choice functions")
 	SyncManager.stop()
 	await SessionManager.sign_out()
 
@@ -86,6 +98,10 @@ func _ready() -> void:
 	_check(pulled_letter != null and pulled_letter.open_when_text == "Open when you test" and pulled_letter.pin_spot == "fridge", "B: sees A's letter on the fridge with its sentence")
 	_check(pulled_letter != null and not SaveManager.is_letter_editable_by_me(pulled_letter), "B: A's letter words are read-only for B")
 	_check(SaveManager.update_letter(letter_id, "hacked", "hacked", "regular", "", "").has("error"), "B: changing A's words is refused locally")
+	_check(SaveManager.get_furniture_choice("sofa") == asset_a, "B: sees A's sofa choice")
+	_check(SaveManager.get_room_finish("living")["wall"] == wall_id, "B: sees A's living-room wall")
+	_check(SaveManager.get_object_materials("sofa:" + asset_a).get("body", "") == material_id, "B: sees A's sofa material")
+	SaveManager.set_furniture_choice("sofa", asset_b)
 	# B edits the memory, moves and reads the letter.
 	SaveManager.update_memory(memory_id, "Probe photo " + stamp + " (B)", "edited by B", "Test", 0, "", "")
 	# B hangs A's letter on a wall (no house is loaded here, so set it directly).
@@ -111,6 +127,10 @@ func _ready() -> void:
 	await _wait_sync()
 	var edited: MemoryRecord = SaveManager.get_memory(memory_id)
 	_check(edited != null and edited.description == "edited by B", "A: sees B's edit")
+	_check(SaveManager.get_furniture_choice("sofa") == asset_b, "A: sees B's sofa change")
+	SaveManager.set_furniture_choice("sofa", "")
+	SaveManager.set_room_finish("living", "", "")
+	SaveManager.set_object_materials("sofa:" + asset_a, asset_a, {})
 	var moved: LetterRecord = SaveManager.get_letter(letter_id)
 	_check(
 		moved != null and moved.pin_spot == "" and JSON.stringify(moved.placement, "", true) == JSON.stringify(PROBE_PLACEMENT, "", true),
@@ -128,6 +148,10 @@ func _ready() -> void:
 	await _wait_sync()
 	var drawer: LetterRecord = SaveManager.get_letter(letter_id)
 	_check(drawer != null and drawer.placement.is_empty() and drawer.pin_spot == "", "A: the letter is back in the drawer after a fresh download")
+	_check(
+		SaveManager.get_all_furniture_choices().is_empty() and SaveManager.get_room_finishes().is_empty() and SaveManager.get_all_object_materials().is_empty(),
+		"A: back-to-original choices stay original after a fresh download"
+	)
 	# A deletes both; they disappear from the server copy too.
 	SaveManager.delete_memory(memory_id)
 	SaveManager.delete_letter(letter_id)

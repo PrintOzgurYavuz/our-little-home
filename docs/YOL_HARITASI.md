@@ -117,4 +117,4 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
   - Çizim çağrıları %22-63 azaldı ve görüntü aynı kaldı (`docs/PERFORMANCE.md`).
 - **5 Aralık, gece: Eşitleme (4) kodu bitti.**
   - Furnish, Decorate ve malzeme seçimleri ortak evde partnere gidiyor; sahte sunucu testiyle doğrulandı.
-  - Gerçek sunucuya tablo eklemek için Supabase girişin gerekiyor; rapordaki 1. karar.
+  - Sunucuya tablo eklendi; iki test hesabıyla canlı deneme geçti (33/33).

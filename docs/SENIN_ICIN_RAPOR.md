@@ -8,22 +8,24 @@ En yeni iş en üstte. Her başlıkta neyin bittiği, neyin denendiği ve neyin 
 
 ## Bekleyen kararların (acele yok)
 
-1. **Supabase'e giriş (senin yapman gereken tek iş):** Eşya, dekor ve malzeme seçimlerinin partnere gitmesi için sunucuya yeni bir tablo eklenmesi gerekiyor. Uygulamadaki tarayıcıda Supabase oturumu kapanmış; girişi ben yapamıyorum.
-   - Sen Supabase'e giriş yapınca SQL'i ben çalıştırırım ve iki hesapla canlı deneme yaparım.
-   - İstersen kendin de yapabilirsin: `supabase/migrations/20261207000000_home_choices.sql` dosyasını SQL Editor'a yapıştırıp Run'a basman yeterli. Sadece ekleme yapıyor, mevcut hiçbir şeyi değiştirmiyor.
-2. **Ses üretimi:** Ücretsiz yerel modeller (müzik için ACE-Step 1.5, efekt için Stable Audio Open Small) kurulsun mu? Sen müsait olana kadar bekliyorum. Ayrıntısı aşağıda, "Ses ve sesli konuşma" başlığında.
-3. **Telefondan iş bırakma:** `docs/INBOX.md` dosyası açılsın mı? Ayrıntısı aşağıda, "Telefondan iş bırakmak" başlığında.
-4. **Karakter tasarımı:** Karakterlerin görünüşünü kendim seçtim. Saç, kıyafet ve ten rengini kolayca değiştirebilirim; beğenmediğin bir şey olursa söyle.
+1. **Ses üretimi:** Ücretsiz yerel modeller (müzik için ACE-Step 1.5, efekt için Stable Audio Open Small) kurulsun mu? Sen müsait olana kadar bekliyorum. Ayrıntısı aşağıda, "Ses ve sesli konuşma" başlığında.
+2. **Telefondan iş bırakma:** `docs/INBOX.md` dosyası açılsın mı? Ayrıntısı aşağıda, "Telefondan iş bırakmak" başlığında.
+3. **Karakter tasarımı:** Karakterlerin görünüşünü kendim seçtim. Saç, kıyafet ve ten rengini kolayca değiştirebilirim; beğenmediğin bir şey olursa söyle.
 
 ---
 
-## 5 Aralık, gece: Seçimlerin partnere gitmesi (4. madde) — kod bitti, sunucu adımı sende
+## 5 Aralık, gece: Seçimlerin partnere gitmesi (4. madde) — bitti, canlı denendi
 
 - **Ne yapıyor:** Ortak evde Furnish'te seçilen eşyalar, Decorate'teki duvar ve zemin seçimleri ve eşya malzemeleri artık anılar ve mektuplar gibi partnerin bilgisayarına gidiyor. Gelen değişiklik evde hemen görünüyor.
 - **Çakışma kuralı:** İkiniz farklı eşyaları değiştirirseniz ikisi de kalır. Aynı eşyayı aynı anda değiştirirseniz son eşitlenen kazanır. Bu, anılardaki kuralın aynısı.
 - **Denendi:** Sahte bir sunucuyla yaptığım testte gönderme, alma, çakışma, "orijinale dön", bozuk veri, sayfalama, sunucu hazır değilken ve internet kopukken davranış kontrol edildi. Hepsi geçti.
-- **Eksik:** Gerçek sunucuya yeni tablo eklenmedi, çünkü Supabase oturumun kapalı (yukarıdaki 1. karar). Tablo yokken oyun bozulmuyor: seçimler sadece o bilgisayarda kalıyor, anılar ve mektuplar eşitlenmeye devam ediyor.
-- **İki bilgisayarda canlı deneme:** Tablo eklenince yapacağım.
+- **Sunucu:** Sen Chrome'da giriş yapınca yeni tabloyu SQL Editor'da çalıştırdım; "Success" verdi. Supabase "tehlikeli işlem" uyarısı gösterdi; sebebi, yeni tablonun kendi erişim kuralını yeniden kuran `drop policy if exists` satırıydı. Mevcut verilere dokunulmadı.
+- **Canlı deneme:** İki test hesabıyla yapıldı, 33 kontrolün hepsi geçti.
+  - A'nın seçtiği kanepe, duvar ve kumaş B'ye gitti.
+  - B kanepeyi değiştirdi, A gördü.
+  - A her şeyi orijinale döndürdü; sıfırdan indirince de orijinal kaldı.
+  - Anı, fotoğraf ve mektup eşitlemesi de hâlâ çalışıyor.
+- **Opera:** Kullanamıyorum. Claude eklentisi Opera'da çalışmıyor (sekme grubu desteği yok). Chrome'da çalışıyor; bugün Chrome'u kullandım.
 
 ## 5 Aralık, gece: Performans kontrolü (2. madde) — bitti
 

@@ -2352,3 +2352,4 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - The waiting count includes choices.
   - A server without the new functions switches choice sync off without breaking the rest.
 - Checks: the new `tests/choice_sync_test.tscn` (fake server) passes. Details in `docs/sync_design.md`.
+- Applied live the same evening: the user signed in to the Supabase dashboard in Chrome, and the migration was run in the SQL Editor ("Success. No rows returned"). The dashboard warned about a destructive operation; this came from `drop policy if exists` on the new table's own policy. `tools/live_sync_probe.tscn` gained choice checks (sent, received, changed by the partner, back to original after a fresh download); all 33 checks passed with the two test accounts.

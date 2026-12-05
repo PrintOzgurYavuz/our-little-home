@@ -291,4 +291,5 @@ phase 6 hardening beyond secure token storage may slip after it.
     -   **Waiting count:** the pause menu's "waiting" count includes unsent choices.
     -   **Older server:** if the server does not have the two functions yet (404 / PGRST202), choice sync switches itself off for the session. Memories and letters keep syncing.
 -   **Tests:** `tests/choice_sync_test.tscn` runs against a fake server in the test. It covers sending, receiving, a clash, back-to-original, a malformed row, paging, a server without the functions, and a network error.
+-   **Live:** the migration was applied to the project on 5 December 2026. `tools/live_sync_probe.tscn` now also checks choices between the two test accounts: sent, received, changed by the other account, back to original after a fresh download. All 33 checks passed.
 -   `supabase/apply_in_sql_editor.sql` is the first-setup script and still holds only the first two migrations. Apply the later migrations in order after it.
