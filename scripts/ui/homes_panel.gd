@@ -28,6 +28,7 @@ var _status_label: Label
 var _back_button: Button
 var _name_edit: LineEdit
 var _join_code_edit: LineEdit
+var _avatar_chooser: AvatarChooser
 var _invitation_code: String = ""
 var _invitation_home_id: String = ""
 var _busy: bool = false
@@ -391,6 +392,7 @@ func _build_add_offline() -> void:
 	_name_edit = _line_edit("Name of the home", 80)
 	_name_edit.name = "OfflineHomeNameField"
 	_cards.add_child(_name_edit)
+	_add_avatar_chooser()
 	var create: Button = _button("Create home", _on_create_offline_pressed)
 	create.name = "CreateOfflineHomeButton"
 	_cards.add_child(create)
@@ -427,6 +429,7 @@ func _build_add_shared() -> void:
 	var create: Button = _button("Create", _on_create_shared_pressed)
 	create.name = "CreateHomeButton"
 	create_row.add_child(create)
+	_add_avatar_chooser()
 
 	_add_section_title("Join with an invitation code")
 	var join_row: HBoxContainer = HBoxContainer.new()
@@ -464,11 +467,28 @@ func _enter_shared_home(home_id: String) -> void:
 	AppManager.start_game()
 
 
+## "Who will you be?" with the two characters; the choice is saved when the
+## home is created.
+func _add_avatar_chooser() -> void:
+	_add_section_title("Who will you be in this home?")
+	_avatar_chooser = AvatarChooser.new(SaveManager.get_avatar_kind())
+	_cards.add_child(_avatar_chooser)
+	_add_note("You can change this later in Settings. Press V in the house to see yourself.")
+
+
+func _save_avatar_choice() -> void:
+	if is_instance_valid(_avatar_chooser):
+		var error: String = SaveManager.set_avatar_kind(_avatar_chooser.selected_kind)
+		if error != "":
+			push_warning(error)
+
+
 func _on_create_offline_pressed() -> void:
 	var result: Dictionary = SaveManager.create_offline_home(_name_edit.text)
 	if result.has("error"):
 		_status_label.text = str(result["error"])
 		return
+	_save_avatar_choice()
 	view = "list"
 	_refresh()
 	_status_label.text = "\"%s\" was added. Press Enter to walk in." % str(result["name"])
@@ -484,6 +504,7 @@ func _on_create_shared_pressed() -> void:
 	if not bool(result.get("ok", false)):
 		_status_label.text = "Not created: %s" % str(result.get("error", "the server refused it."))
 		return
+	_save_avatar_choice()
 	view = "list"
 	_refresh()
 	_status_label.text = "Shared home created. Use \"Invite someone\" to get a code for the other person."

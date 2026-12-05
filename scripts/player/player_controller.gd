@@ -8,17 +8,97 @@ class_name PlayerController
 @onready var camera: Camera3D = $Camera3D
 @onready var photo_carry_controller: PhotoCarryController = $Camera3D/PhotoCarryController
 
+## Eye height of the first-person camera.
+const EYE_HEIGHT: float = 1.6
+## Third-person view: distance behind the eyes, and the shoulder offset.
+const THIRD_PERSON_DISTANCE: float = 2.9
+const THIRD_PERSON_SHOULDER: Vector3 = Vector3(0.45, 0.32, 0.0)
+const CAMERA_WALL_MARGIN: float = 0.22
+const INTERACTION_DISTANCE: float = 3.0
+
+var avatar: Avatar
+var third_person: bool = false
+
 var _gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 var _look_pitch: float = 0.0
+var _interaction_ray: RayCast3D
 
 
 func _ready() -> void:
 	add_to_group("player")
 	mouse_sensitivity = SaveManager.get_setting_float("mouse_sensitivity", mouse_sensitivity)
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	avatar = Avatar.new(SaveManager.get_avatar_kind())
+	avatar.name = "Avatar"
+	add_child(avatar)
+	avatar.set_shadow_only(true)
+	SaveManager.avatar_changed.connect(_on_avatar_changed)
+	_interaction_ray = get_node_or_null("Camera3D/InteractionController/RayCast3D") as RayCast3D
+	if _interaction_ray != null:
+		_interaction_ray.add_exception(self)
+
+
+func _on_avatar_changed(kind: String) -> void:
+	if is_instance_valid(avatar):
+		avatar.set_kind(kind)
+
+
+## Switches between the first-person view and a view from behind the
+## shoulder that shows the player's own character.
+func set_third_person(enabled: bool) -> void:
+	third_person = enabled
+	if is_instance_valid(avatar):
+		avatar.set_shadow_only(not enabled)
+	if not enabled:
+		camera.position = Vector3(0.0, EYE_HEIGHT, 0.0)
+	_update_camera()
+
+
+func _process(_delta: float) -> void:
+	if third_person:
+		var carry: PhotoCarryController = photo_carry_controller
+		if is_instance_valid(carry) and carry.is_carrying():
+			# A carried photo is held in front of the eyes, so look from them.
+			set_third_person(false)
+			return
+	_update_camera()
+
+
+func _update_camera() -> void:
+	var eye: Vector3 = Vector3(0.0, EYE_HEIGHT, 0.0)
+	if not third_person:
+		camera.position = eye
+		if _interaction_ray != null:
+			_interaction_ray.target_position = Vector3(0.0, 0.0, -INTERACTION_DISTANCE)
+		return
+	# Behind and a little over the right shoulder, pulled in before walls.
+	var back: Vector3 = Basis(Vector3.RIGHT, _look_pitch) * Vector3(0.0, 0.0, THIRD_PERSON_DISTANCE)
+	var wanted: Vector3 = eye + THIRD_PERSON_SHOULDER + back
+	var from_world: Vector3 = to_global(eye + Vector3(0.0, THIRD_PERSON_SHOULDER.y, 0.0))
+	var to_world: Vector3 = to_global(wanted)
+	var distance: float = THIRD_PERSON_DISTANCE
+	if is_inside_tree():
+		var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from_world, to_world, 1, [get_rid()])
+		var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+		if not hit.is_empty():
+			var free_length: float = from_world.distance_to(hit["position"]) - CAMERA_WALL_MARGIN
+			distance = clampf(free_length / from_world.distance_to(to_world), 0.0, 1.0) * THIRD_PERSON_DISTANCE
+	var fraction: float = distance / THIRD_PERSON_DISTANCE
+	camera.position = eye + Vector3(0.0, THIRD_PERSON_SHOULDER.y, 0.0) + (THIRD_PERSON_SHOULDER * Vector3(1.0, 0.0, 1.0) + back) * fraction
+	if _interaction_ray != null:
+		# Reach is still measured from the eyes.
+		_interaction_ray.target_position = Vector3(0.0, 0.0, -(INTERACTION_DISTANCE + distance))
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if (
+		event.is_action_pressed("toggle_view")
+		and not AppManager.is_paused
+		and not UIManager.blocks_player_movement()
+	):
+		set_third_person(not third_person)
+		get_viewport().set_input_as_handled()
+		return
 	if (
 		event is InputEventMouseMotion
 		and not AppManager.is_paused
@@ -31,6 +111,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if AppManager.is_paused or UIManager.is_camera_import_open():
 		velocity = Vector3.ZERO
+		if is_instance_valid(avatar):
+			avatar.set_motion(0.0, true)
 		return
 
 	var input_blocked: bool = UIManager.blocks_player_movement()
@@ -56,6 +138,8 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0.0, move_speed)
 
 	move_and_slide()
+	if is_instance_valid(avatar):
+		avatar.set_motion(Vector2(velocity.x, velocity.z).length(), is_on_floor())
 	_update_footsteps()
 
 

@@ -6,6 +6,7 @@ signal room_finishes_changed
 ## A placed object's saved materials changed; "" means all objects (home switch).
 signal object_materials_changed(object_id: String)
 ## A furniture place's chosen model changed; "" means all places (home switch).
+signal avatar_changed(kind: String)
 signal furniture_choices_changed(place_id: String)
 
 const DATA_DIRECTORY: String = "user://memories"
@@ -44,7 +45,10 @@ const DEFAULT_SETTINGS: Dictionary = {
 	"music_volume": 0.7,
 	"sfx_volume": 0.8,
 	"audio_muted": false,
+	## The player's character: "female" or "male" (see Avatar.KINDS).
+	"avatar": "female",
 }
+const AVATAR_KINDS: PackedStringArray = ["female", "male"]
 
 var _memories: Dictionary = {}
 var _letters: Dictionary = {}
@@ -501,11 +505,30 @@ func save_user_settings(settings: Dictionary) -> Dictionary:
 	if not muted is bool:
 		return {"error": "The audio mute setting must be on or off."}
 	next_settings["audio_muted"] = muted
+	var avatar: Variant = settings.get("avatar", next_settings.get("avatar", DEFAULT_SETTINGS["avatar"]))
+	if not AVATAR_KINDS.has(str(avatar)) or not avatar is String:
+		return {"error": "The character must be \"female\" or \"male\"."}
+	next_settings["avatar"] = avatar
 	var save_error: String = _write_settings(next_settings)
 	if save_error != "":
 		return {"error": save_error}
 	_settings = next_settings
 	return {"ok": true, "settings": get_user_settings()}
+
+
+## The player's character kind, "female" or "male".
+func get_avatar_kind() -> String:
+	var value: Variant = _settings.get("avatar", DEFAULT_SETTINGS["avatar"])
+	return str(value) if AVATAR_KINDS.has(str(value)) else str(DEFAULT_SETTINGS["avatar"])
+
+
+## Saves the character kind and tells the players in the scene. Returns "" or an error.
+func set_avatar_kind(kind: String) -> String:
+	var result: Dictionary = save_user_settings({"avatar": kind})
+	if result.has("error"):
+		return str(result["error"])
+	avatar_changed.emit(kind)
+	return ""
 
 
 func get_setting_float(setting_name: String, fallback: float) -> float:
@@ -1359,6 +1382,8 @@ func _is_valid_settings_document(document: Dictionary) -> bool:
 		var maximum: float = 0.006 if key == "mouse_sensitivity" else 1.0
 		if float(value) < minimum or float(value) > maximum:
 			return false
+	if settings.has("avatar") and not (settings["avatar"] is String and AVATAR_KINDS.has(settings["avatar"])):
+		return false
 	return not settings.has("audio_muted") or settings["audio_muted"] is bool
 
 
@@ -1375,6 +1400,9 @@ func _validated_settings(raw: Dictionary) -> Dictionary:
 	var muted: Variant = raw.get("audio_muted", values["audio_muted"])
 	if muted is bool:
 		values["audio_muted"] = muted
+	var avatar: Variant = raw.get("avatar", values["avatar"])
+	if avatar is String and AVATAR_KINDS.has(avatar):
+		values["avatar"] = avatar
 	return values
 
 

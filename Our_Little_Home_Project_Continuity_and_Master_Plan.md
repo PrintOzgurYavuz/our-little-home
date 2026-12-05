@@ -2314,3 +2314,19 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 - Pushed to GitHub: the material system, extra decoration, Furnish and the `backup-2026-12-05-pre-furnish` tag.
 - Furnish "Whole room": pressing Try again with the same style now moves every place to its next variant of that style. This is covered by `furniture_places_test`.
 - An occasional exit code 139 in `release_settings_test` (and once in `material_customization_test`) was traced. The test quits while `SessionManager._in_background` still runs its sign-in restore thread. Godot warns "A Thread object is being destroyed without its completion having been realized". The code is from before Furnish and was left unchanged; it only affects quitting mid-restore.
+
+### 5 December 2026 --- The player's character (woman or man)
+
+- The user asked for a visible character with two genders, chosen when creating a home, with simple animation, as a step towards both partners being in the house at the same time. They left the design to me.
+- Backup first: tag `backup-2026-12-05-pre-character`, folder `C:\Users\yavuz\OurLittleHome_Backups\2026-12-05_pre-character\` (git bundle and save-data zip).
+- Built (details in `docs/CHARACTER.md`):
+  - `scripts/player/avatar.gd` (`Avatar`): two soft low-poly figures made in code from capsules, spheres and boxes, with joints at the hips, shoulders and neck. Procedural walk, idle breathing, blinking and a jump pose.
+    - `get_network_state()` and `apply_network_state()` are ready for the partner's avatar later (smoothed position and turn).
+  - `PlayerController` carries the avatar. In first person it only casts a shadow. **V** switches to a view from behind the shoulder; the camera is pulled in before walls, and the interaction reach is kept. Carrying a photo returns to first person.
+  - `scripts/ui/avatar_chooser.gd` (`AvatarChooser`): two cards with turning 3D previews. Shown when creating a home ("Who will you be in this home?") and in Settings.
+  - `SaveManager`: setting `"avatar"` (`"female"` or `"male"`, default `"female"`), validated on load and save; `get_avatar_kind`, `set_avatar_kind` and the `avatar_changed` signal. Other settings keep it.
+  - Input action `toggle_view` (V). README controls updated.
+- Checks:
+  - New `tests/avatar_test.tscn` passes; all 18 other tests pass (`release_settings_test` again printed "passed" and then exited with 139, the known thread-on-quit crash).
+  - Screenshots with `tools/avatar_shot.tscn` and `tools/avatar_game_shot.tscn`: both characters front, face, side walking and back; in the living room and the street in third person; first person looking down; the Settings panel. The Settings panel first ran off a 720-pixel-high window and was made more compact.
+- Not done yet: sending the avatar state between the two computers (live presence). See `docs/YOL_HARITASI.md`.

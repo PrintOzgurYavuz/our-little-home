@@ -57,6 +57,28 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [ ] Furnish açıkken eşyaya bakıp E'ye basınca o yerin seçilmesi. Yapmamaya karar verdim: eşyanın etrafına konacak hedef kutusu, üstündeki kamera, mektup ve anı nesnelerinin önünü kesebilir. Duraklatma menüsünden açmak daha güvenli.
 - [x] Işığı koruyan abajur malzemesi, böylece lamba abajurları da değişebilir.
 
+### Faz 3: Görünen karakter (5 Aralık, senin isteğin)
+
+- [x] Tarihli yedek: `backup-2026-12-05-pre-character`.
+- [x] İki karakter, Kadın ve Erkek. Evin yumuşak, low-poly havasına uyan sade figürler, kodla kuruldu (`docs/CHARACTER.md`).
+- [x] Basit animasyon: yürürken kol ve bacak sallanması; dururken nefes, göz kırpma, hafif baş dönüşü; zıplarken kollar kalkar.
+- [x] Ev oluştururken seçim ("Bu evde kim olacaksın?") ve Ayarlar'dan değiştirme.
+- [x] Birinci şahısta kendi gövden görünmez ama gölgen yerde görünür. **V** ile omzunun arkasından kendini görürsün.
+- [x] Partner için hazırlık: karakterin konumu, yönü ve hızı küçük bir pakete dönüşüp başka bir bilgisayarda yumuşakça oynatılabiliyor. Testte doğrulandı.
+- [ ] Canlı birliktelik (aynı anda evde olmak, birbirini görmek, değişikliklerin anında gitmesi). Aşağıdaki nota bak.
+
+**Canlı birliktelik mümkün mü? Evet, bence mümkün.**
+- **Yol:** Supabase Realtime. Her ev için bir kanal açılır; Godot buna `WebSocketPeer` ile bağlanır.
+  - "Presence" kimin evde olduğunu söyler.
+  - "Broadcast" saniyede 5-10 kez karakter konumunu taşır.
+  - Furnish, Decorate, malzeme, anı ve mektup değişikliklerinde de "şu değişti" mesajı gider; diğer taraf hemen eşitleme yapar.
+- **Maliyet:** Ücretsiz Supabase planı iki kişi için fazlasıyla yeter.
+- **Zor kısımlar:**
+  - Bağlantı kopunca yeniden bağlanma.
+  - İkisi aynı anda aynı eşyayı değiştirirse son gelen kazanır.
+  - Gerçek iki bilgisayarda deneme yapılmalı.
+- **Tahmini iş:** 2-3 gün. Önce Furnish, Decorate ve malzeme seçimlerinin normal eşitlemesi gerekiyor; o, sıradaki 4. madde.
+
 ## Sonraki fikirler (şimdi yapılmayacak)
 
 - **Dükkan binaları (senin fikrin):** Mahalledeki bazı binalar dükkan olur; içine girip eşyayı orada görür ve seçersin.
@@ -67,7 +89,6 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
     - her stile bir dükkan, örneğin İskandinav dükkanı;
     - satın alma ya da kilit açma kuralı, örneğin oyun içi para.
   - **Dikkat:** Naz'ın doğum günü sürümünde gerekmez. Doğum gününden sonra satış planıyla birlikte ele alınmalı.
-- Furnish ve Decorate seçimlerini Supabase ile partnerin cihazına eşitleme.
 - Serbest yerleştirme: yeni bir yere eşya ekleme, taşıma, döndürme. Bu çok daha büyük bir iş.
 - Ses üretimi (ACE-Step ve Stable Audio Open Small); senin kararını bekliyor.
 - Telefondan iş bırakma (`docs/INBOX.md`); senin kararını bekliyor.
@@ -87,3 +108,6 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
   - Commitler GitHub'a gönderildi.
   - Abajurlar artık malzeme panelinde değişebiliyor ve ışık vermeye devam ediyor. Bunu testle doğruladım; karanlık bir deneme sahnesinde de baktım: lacivert, adaçayı ve kiremit renkli abajurlar ışık veriyor.
   - "Bakıp E'ye basma" özelliğini bilerek yapmadım, gerekçesi yukarıda.
+- **5 Aralık, akşam: Faz 3 (karakter) bitti.**
+  - İki karakter, seçim ekranları ve V görünümü hazır; testler geçiyor ve ekran görüntüleriyle baktım.
+  - Sırada performans kontrolü (2) ve Furnish/Decorate/malzeme eşitlemesi (4) var.

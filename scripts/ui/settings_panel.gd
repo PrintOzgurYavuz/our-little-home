@@ -12,6 +12,7 @@ var _master_slider: HSlider
 var _music_slider: HSlider
 var _sfx_slider: HSlider
 var _mute_toggle: CheckButton
+var _avatar_chooser: AvatarChooser
 var _close_button: Button
 var _status_label: Label
 var _save_timer: Timer
@@ -88,7 +89,7 @@ func _build_interface() -> void:
 
 	var contents: VBoxContainer = VBoxContainer.new()
 	contents.name = "Contents"
-	contents.add_theme_constant_override("separation", 14)
+	contents.add_theme_constant_override("separation", 9)
 	_card.add_child(contents)
 	var heading: Label = _make_label("Settings", 28, TEXT_COLOR)
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -105,6 +106,10 @@ func _build_interface() -> void:
 	_mute_toggle.text = "Mute all audio"
 	_mute_toggle.toggled.connect(_on_mute_toggled)
 	contents.add_child(_mute_toggle)
+	contents.add_child(_make_label("Your character (V in the house shows you from behind)", 14, MUTED_COLOR))
+	_avatar_chooser = AvatarChooser.new(SaveManager.get_avatar_kind(), Vector2(118, 132))
+	_avatar_chooser.kind_selected.connect(_on_avatar_selected)
+	contents.add_child(_avatar_chooser)
 	_status_label = _make_label("", 13, MUTED_COLOR)
 	_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	contents.add_child(_status_label)
@@ -145,6 +150,15 @@ func _load_controls() -> void:
 	_music_slider.set_value_no_signal(float(_settings.get("music_volume", 0.7)))
 	_sfx_slider.set_value_no_signal(float(_settings.get("sfx_volume", 0.8)))
 	_mute_toggle.set_pressed_no_signal(bool(_settings.get("audio_muted", false)))
+	_avatar_chooser.select(str(_settings.get("avatar", Avatar.DEFAULT_KIND)))
+
+
+func _on_avatar_selected(kind: String) -> void:
+	_save_timer.stop()
+	_persist_settings()
+	var error: String = SaveManager.set_avatar_kind(kind)
+	_status_label.text = error if error != "" else "Character changed."
+	_settings = SaveManager.get_user_settings()
 
 
 func _on_slider_changed(_value: float) -> void:
@@ -201,5 +215,5 @@ func _panel_style() -> StyleBoxFlat:
 	style.border_color = Color(0.67, 0.61, 0.48, 0.85)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(14)
-	style.set_content_margin_all(28)
+	style.set_content_margin_all(22)
 	return style

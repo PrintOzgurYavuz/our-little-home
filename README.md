@@ -30,11 +30,12 @@ synchronized.
 | Jump | Space |
 | Interact | E |
 | Rotate a carried photo | Q / R |
+| See yourself from behind / back to first person | V |
 | Pause, close the topmost panel, or resume | Escape |
 
 Use the main menu's **My Homes** button and choose **Enter** on the home saved on this computer (no account needed). The game starts fullscreen; **F11** toggles windowed mode. The main and pause menus
 both provide **Settings** for mouse sensitivity, master/music/effects volume,
-and muting. Settings are saved locally.
+muting and your character (woman or man). Settings are saved locally.
 
 ## Current features
 
