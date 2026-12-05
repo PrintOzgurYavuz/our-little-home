@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **457** in **278** families (manifest written 2026-12-05 10:07).
+- Assets: **478** in **299** families (manifest written 2026-12-05 10:13).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -24,6 +24,7 @@ Contents:
 - [armchair_luxury](#armchair-luxury) (1)
 - [armchair_midcentury](#armchair-midcentury) (1)
 - [armchair_minimal](#armchair-minimal) (1)
+- [armchair_retro](#armchair-retro) (1)
 - [armchair_rustic](#armchair-rustic) (1)
 - [armchair_scandi](#armchair-scandi) (1)
 - [armchair_vintage](#armchair-vintage) (1)
@@ -38,6 +39,7 @@ Contents:
 - [bed_double_luxury](#bed-double-luxury) (1)
 - [bed_double_midcentury](#bed-double-midcentury) (1)
 - [bed_double_minimal](#bed-double-minimal) (1)
+- [bed_double_retro](#bed-double-retro) (1)
 - [bed_double_rustic](#bed-double-rustic) (1)
 - [bed_double_scandi](#bed-double-scandi) (1)
 - [bed_double_vintage](#bed-double-vintage) (1)
@@ -49,6 +51,7 @@ Contents:
 - [bookshelf_luxury](#bookshelf-luxury) (1)
 - [bookshelf_midcentury](#bookshelf-midcentury) (1)
 - [bookshelf_minimal](#bookshelf-minimal) (1)
+- [bookshelf_retro](#bookshelf-retro) (1)
 - [bookshelf_rustic](#bookshelf-rustic) (1)
 - [bookshelf_scandi](#bookshelf-scandi) (1)
 - [bookshelf_vintage](#bookshelf-vintage) (1)
@@ -61,6 +64,7 @@ Contents:
 - [coffee_table_luxury](#coffee-table-luxury) (1)
 - [coffee_table_midcentury](#coffee-table-midcentury) (1)
 - [coffee_table_minimal](#coffee-table-minimal) (1)
+- [coffee_table_retro](#coffee-table-retro) (1)
 - [coffee_table_rustic](#coffee-table-rustic) (1)
 - [coffee_table_scandi](#coffee-table-scandi) (1)
 - [coffee_table_vintage](#coffee-table-vintage) (1)
@@ -74,6 +78,7 @@ Contents:
 - [desk_chair_luxury](#desk-chair-luxury) (1)
 - [desk_chair_midcentury](#desk-chair-midcentury) (1)
 - [desk_chair_minimal](#desk-chair-minimal) (1)
+- [desk_chair_retro](#desk-chair-retro) (1)
 - [desk_chair_rustic](#desk-chair-rustic) (1)
 - [desk_chair_scandi](#desk-chair-scandi) (1)
 - [desk_chair_vintage](#desk-chair-vintage) (1)
@@ -82,6 +87,7 @@ Contents:
 - [desk_luxury](#desk-luxury) (1)
 - [desk_midcentury](#desk-midcentury) (1)
 - [desk_minimal](#desk-minimal) (1)
+- [desk_retro](#desk-retro) (1)
 - [desk_rustic](#desk-rustic) (1)
 - [desk_scandi](#desk-scandi) (1)
 - [desk_vintage](#desk-vintage) (1)
@@ -92,6 +98,7 @@ Contents:
 - [dining_chair_luxury](#dining-chair-luxury) (1)
 - [dining_chair_midcentury](#dining-chair-midcentury) (1)
 - [dining_chair_minimal](#dining-chair-minimal) (1)
+- [dining_chair_retro](#dining-chair-retro) (1)
 - [dining_chair_rustic](#dining-chair-rustic) (1)
 - [dining_chair_scandi](#dining-chair-scandi) (1)
 - [dining_chair_vintage](#dining-chair-vintage) (1)
@@ -102,6 +109,7 @@ Contents:
 - [dining_table_luxury](#dining-table-luxury) (1)
 - [dining_table_midcentury](#dining-table-midcentury) (1)
 - [dining_table_minimal](#dining-table-minimal) (1)
+- [dining_table_retro](#dining-table-retro) (1)
 - [dining_table_rustic](#dining-table-rustic) (1)
 - [dining_table_scandi](#dining-table-scandi) (1)
 - [dining_table_vintage](#dining-table-vintage) (1)
@@ -112,6 +120,7 @@ Contents:
 - [dresser_luxury](#dresser-luxury) (1)
 - [dresser_midcentury](#dresser-midcentury) (1)
 - [dresser_minimal](#dresser-minimal) (1)
+- [dresser_retro](#dresser-retro) (1)
 - [dresser_rustic](#dresser-rustic) (1)
 - [dresser_scandi](#dresser-scandi) (1)
 - [dresser_vintage](#dresser-vintage) (1)
@@ -124,6 +133,7 @@ Contents:
 - [nightstand_luxury](#nightstand-luxury) (1)
 - [nightstand_midcentury](#nightstand-midcentury) (1)
 - [nightstand_minimal](#nightstand-minimal) (1)
+- [nightstand_retro](#nightstand-retro) (1)
 - [nightstand_rustic](#nightstand-rustic) (1)
 - [nightstand_scandi](#nightstand-scandi) (1)
 - [nightstand_vintage](#nightstand-vintage) (1)
@@ -138,6 +148,7 @@ Contents:
 - [side_table_luxury](#side-table-luxury) (1)
 - [side_table_midcentury](#side-table-midcentury) (1)
 - [side_table_minimal](#side-table-minimal) (1)
+- [side_table_retro](#side-table-retro) (1)
 - [side_table_rustic](#side-table-rustic) (1)
 - [side_table_scandi](#side-table-scandi) (1)
 - [side_table_vintage](#side-table-vintage) (1)
@@ -148,6 +159,7 @@ Contents:
 - [sideboard_luxury](#sideboard-luxury) (1)
 - [sideboard_midcentury](#sideboard-midcentury) (1)
 - [sideboard_minimal](#sideboard-minimal) (1)
+- [sideboard_retro](#sideboard-retro) (1)
 - [sideboard_rustic](#sideboard-rustic) (1)
 - [sideboard_scandi](#sideboard-scandi) (1)
 - [sideboard_vintage](#sideboard-vintage) (1)
@@ -158,6 +170,7 @@ Contents:
 - [sofa_luxury](#sofa-luxury) (1)
 - [sofa_midcentury](#sofa-midcentury) (1)
 - [sofa_minimal](#sofa-minimal) (1)
+- [sofa_retro](#sofa-retro) (1)
 - [sofa_rustic](#sofa-rustic) (1)
 - [sofa_scandi](#sofa-scandi) (1)
 - [sofa_vintage](#sofa-vintage) (1)
@@ -170,6 +183,7 @@ Contents:
 - [tv_unit_luxury](#tv-unit-luxury) (1)
 - [tv_unit_midcentury](#tv-unit-midcentury) (1)
 - [tv_unit_minimal](#tv-unit-minimal) (1)
+- [tv_unit_retro](#tv-unit-retro) (1)
 - [tv_unit_rustic](#tv-unit-rustic) (1)
 - [tv_unit_scandi](#tv-unit-scandi) (1)
 - [tv_unit_vintage](#tv-unit-vintage) (1)
@@ -181,6 +195,7 @@ Contents:
 - [wardrobe_luxury](#wardrobe-luxury) (1)
 - [wardrobe_midcentury](#wardrobe-midcentury) (1)
 - [wardrobe_minimal](#wardrobe-minimal) (1)
+- [wardrobe_retro](#wardrobe-retro) (1)
 - [wardrobe_rustic](#wardrobe-rustic) (1)
 - [wardrobe_scandi](#wardrobe-scandi) (1)
 - [wardrobe_vintage](#wardrobe-vintage) (1)
@@ -202,6 +217,7 @@ Contents:
 - [floor_lamp_luxury](#floor-lamp-luxury) (1)
 - [floor_lamp_midcentury](#floor-lamp-midcentury) (1)
 - [floor_lamp_minimal](#floor-lamp-minimal) (1)
+- [floor_lamp_retro](#floor-lamp-retro) (1)
 - [floor_lamp_rustic](#floor-lamp-rustic) (1)
 - [floor_lamp_scandi](#floor-lamp-scandi) (1)
 - [floor_lamp_vintage](#floor-lamp-vintage) (1)
@@ -217,6 +233,7 @@ Contents:
 - [pendant_lamp_luxury](#pendant-lamp-luxury) (1)
 - [pendant_lamp_midcentury](#pendant-lamp-midcentury) (1)
 - [pendant_lamp_minimal](#pendant-lamp-minimal) (1)
+- [pendant_lamp_retro](#pendant-lamp-retro) (1)
 - [pendant_lamp_rustic](#pendant-lamp-rustic) (1)
 - [pendant_lamp_scandi](#pendant-lamp-scandi) (1)
 - [pendant_lamp_vintage](#pendant-lamp-vintage) (1)
@@ -230,6 +247,7 @@ Contents:
 - [rug_luxury](#rug-luxury) (1)
 - [rug_midcentury](#rug-midcentury) (1)
 - [rug_minimal](#rug-minimal) (1)
+- [rug_retro](#rug-retro) (1)
 - [rug_rustic](#rug-rustic) (1)
 - [rug_scandi](#rug-scandi) (1)
 - [rug_vintage](#rug-vintage) (1)
@@ -240,6 +258,7 @@ Contents:
 - [table_lamp_luxury](#table-lamp-luxury) (1)
 - [table_lamp_midcentury](#table-lamp-midcentury) (1)
 - [table_lamp_minimal](#table-lamp-minimal) (1)
+- [table_lamp_retro](#table-lamp-retro) (1)
 - [table_lamp_rustic](#table-lamp-rustic) (1)
 - [table_lamp_scandi](#table-lamp-scandi) (1)
 - [table_lamp_vintage](#table-lamp-vintage) (1)
@@ -253,6 +272,7 @@ Contents:
 - [wall_art_luxury](#wall-art-luxury) (1)
 - [wall_art_midcentury](#wall-art-midcentury) (1)
 - [wall_art_minimal](#wall-art-minimal) (1)
+- [wall_art_retro](#wall-art-retro) (1)
 - [wall_art_rustic](#wall-art-rustic) (1)
 - [wall_art_scandi](#wall-art-scandi) (1)
 - [wall_art_vintage](#wall-art-vintage) (1)
@@ -268,6 +288,7 @@ Contents:
 - [plant_luxury](#plant-luxury) (1)
 - [plant_midcentury](#plant-midcentury) (1)
 - [plant_minimal](#plant-minimal) (1)
+- [plant_retro](#plant-retro) (1)
 - [plant_rustic](#plant-rustic) (1)
 - [plant_scandi](#plant-scandi) (1)
 - [plant_vintage](#plant-vintage) (1)
@@ -417,6 +438,19 @@ Contents:
 | `armchair_minimal_01` | Minimal cube armchair | 0.82 × 0.85 × 0.69 | 872 | box | generated | ok | ok |
 
 - `armchair_minimal_01` (`assets/models/furniture/armchair_minimal_01.glb`): Square grey cube armchair on a black recess.
+
+## armchair_retro
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/armchair_retro.blend`.
+- Contact sheet: [armchair_retro.jpg](asset_previews/armchair_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `armchair_retro_01` | 60s pod chair | 1.10 × 1.10 × 1.07 | 1820 | box | generated | ok | ok |
+
+- `armchair_retro_01` (`assets/models/furniture/armchair_retro_01.glb`): White shell pod chair with a red lining on a disc foot.
 
 ## armchair_rustic
 
@@ -628,6 +662,19 @@ Contents:
 
 - `bed_double_minimal_01` (`assets/models/furniture/bed_double_minimal_01.glb`): Low ash platform bed with a grey padded headboard and white linen.
 
+## bed_double_retro
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bed_double_retro.blend`.
+- Contact sheet: [bed_double_retro.jpg](asset_previews/bed_double_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bed_double_retro_01` | 70s platform bed | 2.70 × 2.29 × 1.06 | 3120 | box | generated | ok | ok |
+
+- `bed_double_retro_01` (`assets/models/furniture/bed_double_retro_01.glb`): Walnut platform with a padded headboard, side shelves and lamps.
+
 ## bed_double_rustic
 
 - Category `furniture`, priority P3, room: bedroom.
@@ -785,6 +832,19 @@ Contents:
 | `bookshelf_minimal_01` | Minimal steel bookshelf | 0.90 × 0.35 × 1.90 | 472 | box | generated | ok | ok |
 
 - `bookshelf_minimal_01` (`assets/models/furniture/bookshelf_minimal_01.glb`): Thin black frame with ash shelves, a few books and a vase.
+
+## bookshelf_retro
+
+- Category `furniture`, priority P3, room: living, study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bookshelf_retro.blend`.
+- Contact sheet: [bookshelf_retro.jpg](asset_previews/bookshelf_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bookshelf_retro_01` | 70s cube shelves | 1.23 × 0.38 × 1.20 | 1108 | box | generated | ok | ok |
+
+- `bookshelf_retro_01` (`assets/models/furniture/bookshelf_retro_01.glb`): White and orange cubes with records, a turntable and books.
 
 ## bookshelf_rustic
 
@@ -953,6 +1013,19 @@ Contents:
 | `coffee_table_minimal_01` | Minimal slab coffee table | 1.20 × 0.60 × 0.41 | 426 | box | generated | ok | ok |
 
 - `coffee_table_minimal_01` (`assets/models/furniture/coffee_table_minimal_01.glb`): Low white slab table on a recessed black base, one book and a bowl.
+
+## coffee_table_retro
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/coffee_table_retro.blend`.
+- Contact sheet: [coffee_table_retro.jpg](asset_previews/coffee_table_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `coffee_table_retro_01` | 80s memphis table | 1.10 × 0.60 × 0.41 | 780 | box | generated | ok | ok |
+
+- `coffee_table_retro_01` (`assets/models/furniture/coffee_table_retro_01.glb`): White laminate top with squiggles on a pink cylinder and a teal cube.
 
 ## coffee_table_rustic
 
@@ -1143,6 +1216,19 @@ Contents:
 
 - `desk_chair_minimal_01` (`assets/models/furniture/desk_chair_minimal_01.glb`): Grey felt shell on a black four-star base.
 
+## desk_chair_retro
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_chair_retro.blend`.
+- Contact sheet: [desk_chair_retro.jpg](asset_previews/desk_chair_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_chair_retro_01` | 80s office chair | 0.60 × 0.66 × 1.00 | 936 | box | generated | ok | ok |
+
+- `desk_chair_retro_01` (`assets/models/furniture/desk_chair_retro_01.glb`): Teal office chair on a five-star base with arms.
+
 ## desk_chair_rustic
 
 - Category `furniture`, priority P3, room: study.
@@ -1246,6 +1332,19 @@ Contents:
 | `desk_minimal_01` | Minimal desk | 1.40 × 0.65 × 0.78 | 300 | box | generated | ok | ok |
 
 - `desk_minimal_01` (`assets/models/furniture/desk_minimal_01.glb`): White desk on black sled frames with a slim drawer and a closed laptop.
+
+## desk_retro
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_retro.blend`.
+- Contact sheet: [desk_retro.jpg](asset_previews/desk_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_retro_01` | 90s computer desk | 1.20 × 0.69 × 1.18 | 1408 | box | generated | ok | ok |
+
+- `desk_retro_01` (`assets/models/furniture/desk_retro_01.glb`): Laminate desk with a beige CRT computer, keyboard and mouse.
 
 ## desk_rustic
 
@@ -1388,6 +1487,19 @@ Contents:
 
 - `dining_chair_minimal_01` (`assets/models/furniture/dining_chair_minimal_01.glb`): Black steel frame chair with an ash seat and back panel.
 
+## dining_chair_retro
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_chair_retro.blend`.
+- Contact sheet: [dining_chair_retro.jpg](asset_previews/dining_chair_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_chair_retro_01` | 50s diner chair | 0.46 × 0.50 × 0.90 | 552 | box | generated | ok | ok |
+
+- `dining_chair_retro_01` (`assets/models/furniture/dining_chair_retro_01.glb`): Chrome tube chair with red vinyl seat and back.
+
 ## dining_chair_rustic
 
 - Category `furniture`, priority P3, room: dining.
@@ -1527,6 +1639,19 @@ Contents:
 
 - `dining_table_minimal_01` (`assets/models/furniture/dining_table_minimal_01.glb`): Ash slab top on two thin black rectangle frames.
 
+## dining_table_retro
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_table_retro.blend`.
+- Contact sheet: [dining_table_retro.jpg](asset_previews/dining_table_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_table_retro_01` | 50s diner table | 1.22 × 0.81 × 0.90 | 830 | box | generated | ok | ok |
+
+- `dining_table_retro_01` (`assets/models/furniture/dining_table_retro_01.glb`): Red laminate table with a chrome edge on a chrome pedestal.
+
 ## dining_table_rustic
 
 - Category `furniture`, priority P3, room: dining.
@@ -1662,6 +1787,19 @@ Contents:
 | `dresser_minimal_01` | Minimal ash dresser | 1.20 × 0.47 × 0.80 | 300 | box | generated | ok | ok |
 
 - `dresser_minimal_01` (`assets/models/furniture/dresser_minimal_01.glb`): Six flush ash drawers with cut pulls on thin black legs.
+
+## dresser_retro
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dresser_retro.blend`.
+- Contact sheet: [dresser_retro.jpg](asset_previews/dresser_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dresser_retro_01` | 50s pastel chest | 1.10 × 0.49 × 1.42 | 1580 | box | generated | ok | ok |
+
+- `dresser_retro_01` (`assets/models/furniture/dresser_retro_01.glb`): Cream chest with mint drawers, chrome pulls and a boomerang mirror.
 
 ## dresser_rustic
 
@@ -1827,6 +1965,19 @@ Contents:
 | `nightstand_minimal_01` | Minimal nightstand | 0.45 × 0.40 × 0.56 | 448 | box | generated | ok | ok |
 
 - `nightstand_minimal_01` (`assets/models/furniture/nightstand_minimal_01.glb`): White handleless box with one drawer and a globe light.
+
+## nightstand_retro
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/nightstand_retro.blend`.
+- Contact sheet: [nightstand_retro.jpg](asset_previews/nightstand_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `nightstand_retro_01` | 60s pop bedside | 0.44 × 0.44 × 0.74 | 560 | box | generated | ok | ok |
+
+- `nightstand_retro_01` (`assets/models/furniture/nightstand_retro_01.glb`): Rounded white plastic cube with red drawers and a mushroom lamp.
 
 ## nightstand_rustic
 
@@ -2024,6 +2175,19 @@ Contents:
 
 - `side_table_minimal_01` (`assets/models/furniture/side_table_minimal_01.glb`): Round ash top on a single black steel stem.
 
+## side_table_retro
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/side_table_retro.blend`.
+- Contact sheet: [side_table_retro.jpg](asset_previews/side_table_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `side_table_retro_01` | 50s kidney table | 0.77 × 0.31 × 0.69 | 632 | box | generated | ok | ok |
+
+- `side_table_retro_01` (`assets/models/furniture/side_table_retro_01.glb`): Turquoise kidney top on splayed legs with brass ball feet.
+
 ## side_table_rustic
 
 - Category `furniture`, priority P3, room: living.
@@ -2157,6 +2321,19 @@ Contents:
 | `sideboard_minimal_01` | Minimal sideboard | 1.80 × 0.47 × 1.10 | 500 | box | generated | ok | ok |
 
 - `sideboard_minimal_01` (`assets/models/furniture/sideboard_minimal_01.glb`): White handleless four-door sideboard with a vase and a tray.
+
+## sideboard_retro
+
+- Category `furniture`, priority P3, room: dining, living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sideboard_retro.blend`.
+- Contact sheet: [sideboard_retro.jpg](asset_previews/sideboard_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sideboard_retro_01` | 80s memphis sideboard | 1.54 × 0.50 × 1.04 | 1772 | box | generated | ok | ok |
+
+- `sideboard_retro_01` (`assets/models/furniture/sideboard_retro_01.glb`): White sideboard with pink, teal and yellow doors on striped legs.
 
 ## sideboard_rustic
 
@@ -2298,6 +2475,19 @@ Contents:
 | `sofa_minimal_01` | Minimal low sofa | 2.20 × 0.95 × 0.82 | 1248 | box | generated | ok | ok |
 
 - `sofa_minimal_01` (`assets/models/furniture/sofa_minimal_01.glb`): Low deep grey three-seater on a recessed black plinth, two plain cushions.
+
+## sofa_retro
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sofa_retro.blend`.
+- Contact sheet: [sofa_retro.jpg](asset_previews/sofa_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sofa_retro_01` | 70s modular sofa | 2.14 × 0.95 × 0.86 | 2608 | box | generated | ok | ok |
+
+- `sofa_retro_01` (`assets/models/furniture/sofa_retro_01.glb`): Three chunky burnt-orange corduroy modules with rounded backs.
 
 ## sofa_rustic
 
@@ -2464,6 +2654,19 @@ Contents:
 
 - `tv_unit_minimal_01` (`assets/models/furniture/tv_unit_minimal_01.glb`): Long white low board with handleless drawers and an open grey centre.
 
+## tv_unit_retro
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/tv_unit_retro.blend`.
+- Contact sheet: [tv_unit_retro.jpg](asset_previews/tv_unit_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `tv_unit_retro_01` | 70s TV cabinet | 1.40 × 0.67 × 1.29 | 908 | box | generated | ok | ok |
+
+- `tv_unit_retro_01` (`assets/models/furniture/tv_unit_retro_01.glb`): Walnut cabinet with orange doors, a CRT set with rabbit ears and a VCR.
+
 ## tv_unit_rustic
 
 - Category `furniture`, priority P3, room: living.
@@ -2619,6 +2822,19 @@ Contents:
 | `wardrobe_minimal_01` | Minimal wardrobe | 1.50 × 0.62 × 2.20 | 192 | box | generated | ok | ok |
 
 - `wardrobe_minimal_01` (`assets/models/furniture/wardrobe_minimal_01.glb`): Tall white three-door handleless wardrobe.
+
+## wardrobe_retro
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/wardrobe_retro.blend`.
+- Contact sheet: [wardrobe_retro.jpg](asset_previews/wardrobe_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wardrobe_retro_01` | 90s pastel wardrobe | 1.20 × 0.62 × 1.95 | 260 | box | generated | ok | ok |
+
+- `wardrobe_retro_01` (`assets/models/furniture/wardrobe_retro_01.glb`): White laminate wardrobe with mint and pink doors.
 
 ## wardrobe_rustic
 
@@ -2925,6 +3141,19 @@ Contents:
 
 - `floor_lamp_minimal_01` (`assets/models/decor/floor_lamp_minimal_01.glb`): Black tube lamp arcing to a small white dome.
 
+## floor_lamp_retro
+
+- Category `decor`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/floor_lamp_retro.blend`.
+- Contact sheet: [floor_lamp_retro.jpg](asset_previews/floor_lamp_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `floor_lamp_retro_01` | 50s atomic tripod lamp | 0.63 × 0.59 × 1.69 | 700 | cylinder | generated | ok | ok |
+
+- `floor_lamp_retro_01` (`assets/models/decor/floor_lamp_retro_01.glb`): Tripod lamp with red, yellow and teal cone shades.
+
 ## floor_lamp_rustic
 
 - Category `decor`, priority P3, room: living.
@@ -3137,6 +3366,20 @@ Contents:
 
 - `pendant_lamp_minimal_01` (`assets/models/decor/pendant_lamp_minimal_01.glb`): Matte white cone pendant on a thin cord. Ceiling lamp: the top of the model touches the ceiling.
 
+## pendant_lamp_retro
+
+- Category `decor`, priority P3, room: ceiling.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/pendant_lamp_retro.blend`.
+- Contact sheet: [pendant_lamp_retro.jpg](asset_previews/pendant_lamp_retro.jpg)
+- Note: Ceiling lamp: the top of the model touches the ceiling.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `pendant_lamp_retro_01` | 70s orange dome pendant | 0.52 × 0.52 × 0.77 | 694 | none | generated | ok | ok |
+
+- `pendant_lamp_retro_01` (`assets/models/decor/pendant_lamp_retro_01.glb`): Glossy orange dome pendant with a white rim.
+
 ## pendant_lamp_rustic
 
 - Category `decor`, priority P3, room: ceiling.
@@ -3334,6 +3577,19 @@ Contents:
 
 - `rug_minimal_01` (`assets/models/decor/rug_minimal_01.glb`): Plain warm-grey wool rug with a bound edge.
 
+## rug_retro
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/rug_retro.blend`.
+- Contact sheet: [rug_retro.jpg](asset_previews/rug_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `rug_retro_01` | 70s ring shag rug | 2.20 × 2.20 × 0.11 | 2556 | none | generated | ok | ok |
+
+- `rug_retro_01` (`assets/models/decor/rug_retro_01.glb`): Round brown shag rug with orange, mustard and cream rings.
+
 ## rug_rustic
 
 - Category `decor`, priority P3, room: living, bedroom.
@@ -3473,6 +3729,19 @@ Contents:
 | `table_lamp_minimal_01` | Minimal globe lamp | 0.24 × 0.24 × 0.35 | 596 | cylinder | generated | ok | ok |
 
 - `table_lamp_minimal_01` (`assets/models/decor/table_lamp_minimal_01.glb`): White glass globe on a short black base.
+
+## table_lamp_retro
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/table_lamp_retro.blend`.
+- Contact sheet: [table_lamp_retro.jpg](asset_previews/table_lamp_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `table_lamp_retro_01` | 60s lava lamp | 0.22 × 0.22 × 0.55 | 808 | cylinder | generated | ok | ok |
+
+- `table_lamp_retro_01` (`assets/models/decor/table_lamp_retro_01.glb`): Chrome lava lamp with glowing blobs.
 
 ## table_lamp_rustic
 
@@ -3667,6 +3936,20 @@ Contents:
 | `wall_art_minimal_01` | Minimal ink arc print | 0.80 × 0.04 × 1.00 | 172 | none | generated | ok | ok |
 
 - `wall_art_minimal_01` (`assets/models/decor/wall_art_minimal_01.glb`): Large thin black frame with one ink arc on white. Hangs on a wall; origin at the bottom.
+
+## wall_art_retro
+
+- Category `decor`, priority P3, room: any wall.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/wall_art_retro.blend`.
+- Contact sheet: [wall_art_retro.jpg](asset_previews/wall_art_retro.jpg)
+- Note: Hangs on a wall; origin at the bottom centre, back at +Y.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wall_art_retro_01` | 80s memphis print | 0.70 × 0.04 × 0.90 | 572 | none | generated | ok | ok |
+
+- `wall_art_retro_01` (`assets/models/decor/wall_art_retro_01.glb`): Framed print with squiggles, circles, triangles and dots.
 
 ## wall_art_rustic
 
@@ -3906,6 +4189,19 @@ Contents:
 | `plant_minimal_01` | Snake plant | 0.32 × 0.32 × 1.08 | 284 | cylinder | generated | ok | ok |
 
 - `plant_minimal_01` (`assets/models/plants/plant_minimal_01.glb`): Tall snake plant in a white cylinder pot.
+
+## plant_retro
+
+- Category `plants`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/plants/plant_retro.blend`.
+- Contact sheet: [plant_retro.jpg](asset_previews/plant_retro.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `plant_retro_01` | 50s snake plant | 0.35 × 0.36 × 1.62 | 1312 | cylinder | generated | ok | ok |
+
+- `plant_retro_01` (`assets/models/plants/plant_retro_01.glb`): Snake plant in an orange pot on a three-leg wire stand.
 
 ## plant_rustic
 
