@@ -13,6 +13,7 @@ var _interaction_hud: InteractionHUD
 var _account_panel: Control
 var _decorate_panel: DecoratePanel
 var _material_panel: MaterialPanel
+var _furnish_panel: FurnishPanel
 
 
 func register_pause_menu(pause_menu: CanvasLayer) -> void:
@@ -108,6 +109,40 @@ func is_material_panel_open() -> bool:
 	return is_instance_valid(_material_panel) and _material_panel.is_open
 
 
+func get_material_panel() -> MaterialPanel:
+	return _material_panel if is_instance_valid(_material_panel) else null
+
+
+func register_furnish_panel(furnish_panel: FurnishPanel) -> void:
+	_furnish_panel = furnish_panel
+
+
+func unregister_furnish_panel(furnish_panel: FurnishPanel) -> void:
+	if _furnish_panel == furnish_panel:
+		_furnish_panel = null
+
+
+## Opens Furnish on the room the player stands in.
+func open_furnish() -> void:
+	if not is_instance_valid(_furnish_panel):
+		return
+	var start_room: String = ""
+	var villa: Node = get_tree().get_first_node_in_group("villa_ground_floor")
+	var player: Node = get_tree().get_first_node_in_group("player")
+	if villa != null and player is Node3D:
+		start_room = preload("res://scripts/house/villa_decor.gd").room_at(villa.get("layout_data"), (player as Node3D).global_position)
+	_furnish_panel.open_panel(start_room)
+
+
+func close_furnish() -> void:
+	if is_instance_valid(_furnish_panel):
+		_furnish_panel.close_panel()
+
+
+func is_furnish_open() -> bool:
+	return is_instance_valid(_furnish_panel) and _furnish_panel.is_open
+
+
 func register_account_panel(account_panel: Control) -> void:
 	_account_panel = account_panel
 
@@ -150,6 +185,8 @@ func close_topmost_overlay() -> bool:
 		close_account_panel()
 	elif is_decorate_open():
 		close_decorate()
+	elif is_furnish_open():
+		close_furnish()
 	elif is_material_panel_open():
 		close_material_panel()
 	elif is_settings_open():
@@ -236,6 +273,7 @@ func blocks_player_movement() -> bool:
 		or is_settings_open()
 		or is_account_panel_open()
 		or is_decorate_open()
+		or is_furnish_open()
 		or is_material_panel_open()
 	):
 		return true

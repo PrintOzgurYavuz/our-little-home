@@ -5,6 +5,8 @@ signal letters_changed
 signal room_finishes_changed
 ## A placed object's saved materials changed; "" means all objects (home switch).
 signal object_materials_changed(object_id: String)
+## A furniture place's chosen model changed; "" means all places (home switch).
+signal furniture_choices_changed(place_id: String)
 
 const DATA_DIRECTORY: String = "user://memories"
 const MEDIA_DIRECTORY: String = "user://memories/media"
@@ -25,6 +27,11 @@ const FINISH_LIBRARY = preload("res://scripts/house/finish_library.gd")
 const OBJECT_MATERIALS_FILE: String = "user://object_materials.json"
 const MATERIAL_LIBRARY = preload("res://scripts/customization/material_library.gd")
 const MAX_OBJECT_MATERIAL_SLOTS: int = 32
+## Library model chosen per furniture place (Furnish). A missing file means
+## every place keeps its original piece. Shared homes keep their own copy.
+const FURNITURE_CHOICES_FILE: String = "user://furniture_choices.json"
+const ASSET_CATALOG = preload("res://scripts/customization/asset_catalog.gd")
+const MAX_FURNITURE_PLACES: int = 256
 ## Shared homes keep their own memories, media and letters here, one folder
 ## per home id. The device home keeps using the folders above.
 const HOMES_DIRECTORY: String = "user://homes"
@@ -63,6 +70,10 @@ var _object_materials_file: String = OBJECT_MATERIALS_FILE
 ## object_id -> {"asset_id": String, "slots": {slot_id: material_id}, "updated_at": String}
 var _object_materials: Dictionary = {}
 var _object_materials_writable: bool = true
+var _furniture_file: String = FURNITURE_CHOICES_FILE
+## place_id -> {"asset_id": String, "updated_at": String}
+var _furniture_choices: Dictionary = {}
+var _furniture_writable: bool = true
 
 
 func _ready() -> void:
@@ -88,6 +99,7 @@ func set_active_home(home_id: String) -> String:
 	letters_changed.emit()
 	room_finishes_changed.emit()
 	object_materials_changed.emit("")
+	furniture_choices_changed.emit("")
 	return ""
 
 
@@ -112,6 +124,7 @@ func _open_home_stores() -> void:
 		_letter_file = LETTER_DATA_FILE
 		_decor_file = DECOR_FILE
 		_object_materials_file = OBJECT_MATERIALS_FILE
+		_furniture_file = FURNITURE_CHOICES_FILE
 	else:
 		var home_directory: String = get_home_directory(active_home_id)
 		_memory_file = home_directory.path_join("memories.json")
@@ -119,6 +132,7 @@ func _open_home_stores() -> void:
 		_letter_file = home_directory.path_join("letters.json")
 		_decor_file = home_directory.path_join("decor.json")
 		_object_materials_file = home_directory.path_join("object_materials.json")
+		_furniture_file = home_directory.path_join("furniture_choices.json")
 	for directory: String in [_media_directory, _letter_file.get_base_dir()]:
 		var directory_error: Error = DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
 		if directory_error != OK:
@@ -127,6 +141,7 @@ func _open_home_stores() -> void:
 	_load_letters()
 	_load_room_finishes()
 	_load_object_materials()
+	_load_furniture_choices()
 
 
 # --- Homes kept only on this computer ----------------------------------------
@@ -1897,4 +1912,107 @@ func _clean_object_materials(objects: Dictionary) -> Dictionary:
 			"slots": slots,
 			"updated_at": updated if updated is String else "",
 		}
+	return result
+
+
+# --- Furniture choices (Furnish) ---------------------------------------------------
+
+## The library asset chosen for a furniture place, or "" for its original piece.
+func get_furniture_choice(place_id: String) -> String:
+	return str((_furniture_choices.get(place_id, {}) as Dictionary).get("asset_id", ""))
+
+
+## Every chosen place: place_id -> asset_id.
+func get_all_furniture_choices() -> Dictionary:
+	var result: Dictionary = {}
+	for place_id: String in _furniture_choices:
+		result[place_id] = str(_furniture_choices[place_id]["asset_id"])
+	return result
+
+
+## Saves several places at once: place_id -> asset_id ("" = back to the original
+## piece). Whether a model suits a place is checked by the caller (FurniturePlaces);
+## here ids are checked and the asset must exist. Returns "" or an error; on error
+## nothing changes.
+func set_furniture_choices(changes: Dictionary) -> String:
+	if changes.is_empty():
+		return ""
+	var next: Dictionary = _furniture_choices.duplicate(true)
+	var stamp: String = _utc_timestamp()
+	for place_id: Variant in changes:
+		if not place_id is String or not is_valid_object_key(place_id):
+			return "Furniture place '%s' is not valid." % str(place_id)
+		var asset_id: Variant = changes[place_id]
+		if not asset_id is String:
+			return "The model for '%s' is not valid." % place_id
+		if asset_id == "":
+			next.erase(place_id)
+			continue
+		if not is_valid_object_key(asset_id) or not ASSET_CATALOG.has_asset(asset_id):
+			return "Unknown model '%s'." % asset_id
+		next[place_id] = {"asset_id": asset_id, "updated_at": stamp}
+	if next.size() > MAX_FURNITURE_PLACES:
+		return "Too many furniture places."
+	if not _furniture_writable:
+		return "Furniture choices are read-only because the saved file could not be read safely."
+	var error: String = _write_document_store(_furniture_file, {"schema_version": 1, "places": next}, "furniture")
+	if error != "":
+		return error
+	_furniture_choices = next
+	for place_id: String in changes:
+		furniture_choices_changed.emit(place_id)
+	return ""
+
+
+func set_furniture_choice(place_id: String, asset_id: String) -> String:
+	return set_furniture_choices({place_id: asset_id})
+
+
+func _load_furniture_choices() -> void:
+	_furniture_choices = {}
+	_furniture_writable = true
+	var primary_exists: bool = FileAccess.file_exists(_furniture_file)
+	if primary_exists:
+		var primary: Dictionary = _read_json_document(_furniture_file, "furniture")
+		if _is_valid_furniture_document(primary):
+			_furniture_choices = _clean_furniture_choices(primary["data"]["places"])
+			return
+	var backup_path: String = _furniture_file + ".bak"
+	if FileAccess.file_exists(backup_path):
+		var backup: Dictionary = _read_json_document(backup_path, "furniture backup")
+		if _is_valid_furniture_document(backup):
+			_furniture_choices = _clean_furniture_choices(backup["data"]["places"])
+			# Keep a damaged primary file untouched and do not write over it.
+			_furniture_writable = not primary_exists
+			push_warning("Loaded furniture choices from their previous saved copy.")
+			return
+	if primary_exists:
+		_furniture_writable = false
+		push_warning("The furniture file could not be read; every place keeps its original piece and the file was left untouched.")
+
+
+func _is_valid_furniture_document(document: Dictionary) -> bool:
+	if not bool(document.get("ok", false)):
+		return false
+	var data: Dictionary = document["data"]
+	return (
+		(data.get("schema_version", null) is int or data.get("schema_version", null) is float)
+		and int(data["schema_version"]) == 1
+		and data.get("places", null) is Dictionary
+	)
+
+
+## Keeps well-formed entries. Unknown asset ids are kept (a newer game may know
+## them); places show their original piece for them.
+func _clean_furniture_choices(places: Dictionary) -> Dictionary:
+	var result: Dictionary = {}
+	for key: Variant in places:
+		if not key is String or not is_valid_object_key(key) or not places[key] is Dictionary:
+			continue
+		var entry: Dictionary = places[key]
+		var asset: Variant = entry.get("asset_id", "")
+		if not asset is String or not is_valid_object_key(asset):
+			continue
+		var updated: Variant = entry.get("updated_at", "")
+		result[key] = {"asset_id": asset, "updated_at": updated if updated is String else ""}
 	return result

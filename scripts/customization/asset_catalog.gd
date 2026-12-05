@@ -31,6 +31,15 @@ static func has_asset(asset_id: String) -> bool:
 	return _by_id.has(asset_id)
 
 
+## Every asset id, in catalogue order.
+static func all_ids() -> Array[String]:
+	ensure_loaded()
+	var result: Array[String] = []
+	for key: Variant in _by_id.keys():
+		result.append(str(key))
+	return result
+
+
 static func get_entry(asset_id: String) -> Dictionary:
 	ensure_loaded()
 	return _by_id.get(asset_id, {})

@@ -31,24 +31,24 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 
 ### Faz 1: Eşya seçme sistemi (asıl istek)
 
-- [ ] 1. Tarihli yedek: git etiketi, repo bundle ve kayıt verisi zip'i.
-- [ ] 2. Yer kuralları dosyası `content/furniture_places.json`:
+- [x] 1. Tarihli yedek: git etiketi, repo bundle ve kayıt verisi zip'i.
+- [x] 2. Yer kuralları dosyası `content/furniture_places.json`:
   - türler ve kabul ettikleri model aileleri;
   - villadaki her eşya yerinin türü.
-- [ ] 3. SaveManager'a `furniture_choices.json` deposu: ev başına, doğrulamalı, `.bak` ve salt-okunur korumalı.
-- [ ] 4. Villada uygulama:
+- [x] 3. SaveManager'a `furniture_choices.json` deposu: ev başına, doğrulamalı, `.bak` ve salt-okunur korumalı.
+- [x] 4. Villada uygulama:
   - eski parçayı gizle, seçilen modeli yerleştir;
   - süsleri taşı;
   - malzeme seçimlerini uygula.
-- [ ] 5. Furnish paneli:
+- [x] 5. Furnish paneli:
   - oda, yer listesi, stil filtresi, model ızgarası;
   - canlı ön izleme;
   - Keep, Undo, Close;
   - "Change materials" düğmesi.
-- [ ] 6. Model küçük resimleri: her aday model için önceden render edilmiş küçük resim.
-- [ ] 7. Bahçe ve havuz yerleri: şezlonglar, oturma köşesi kanepesi ve koltukları, ateş masası, balkon.
-- [ ] 8. Tek tıkla oda stili: "Bu odayı İskandinav yap" gibi; odadaki her yere o stilin parçası önizlenir.
-- [ ] 9. Testler, oyunda ekran görüntüleri, belgeler (`docs/FURNITURE_SYSTEM.md`), değişiklik günlüğü, commit.
+- [x] 6. Model küçük resimleri: her aday model için önceden render edilmiş küçük resim.
+- [x] 7. Bahçe ve havuz yerleri: şezlonglar, oturma köşesi kanepesi ve koltukları, ateş masası, balkon.
+- [x] 8. Tek tıkla oda stili: "Bu odayı İskandinav yap" gibi; odadaki her yere o stilin parçası önizlenir.
+- [x] 9. Testler, oyunda ekran görüntüleri, belgeler (`docs/FURNITURE_SYSTEM.md`), değişiklik günlüğü, commit.
 
 ### Faz 2: İzin gerektirmeyen ekstralar (Faz 1 bitip zaman kalırsa)
 
@@ -75,4 +75,10 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 
 ## İlerleme notları
 
-(Her adım bitince buraya kısa not düşeceğim.)
+- **5 Aralık, akşamüstü: Faz 1'in 9 adımının hepsi bitti.**
+  - Furnish duraklatma menüsünde.
+  - 77 iç mekân ve 7 bahçe yeri var, 712 model resmi üretildi.
+  - Testlerin hepsi geçiyor ve oyunda ekran görüntüleriyle kontrol edildi.
+  - Ayrıntı: `docs/FURNITURE_SYSTEM.md`.
+  - Ekran görüntülerinde bir sorun bulup düzelttim: raflı yüksek masalarda masa lambası ve laptop havada kalıyordu. Artık böyle masalarda gizleniyorlar; perdeler yerinde kalıyor.
+- Sırada Faz 2 var.

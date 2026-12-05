@@ -437,13 +437,25 @@ func _lounge_corner(center: Vector2) -> void:
 	# L-shaped rattan sofa along the west and north sides of the pad.
 	var west_x: float = center.x - 1.6
 	var north_z: float = center.y - 1.45
-	_sofa_block(Vector3(west_x, 0.0, center.y + 0.15), Vector3(0.85, 0.42, 2.5), Vector3(-1, 0, 0))
-	_sofa_block(Vector3(center.x + 0.2, 0.0, north_z), Vector3(2.2, 0.42, 0.85), Vector3(0, 0, -1))
+	# Each piece is a Furnish place, so it can be swapped for a library model.
+	var first_part: int = get_child_count()
+	var west_base: Vector3 = Vector3(west_x, 0.0, center.y + 0.15)
+	_sofa_block(west_base, Vector3(0.85, 0.42, 2.5), Vector3(-1, 0, 0))
+	FurniturePlaces.wrap_place(self, first_part, "lounge_sofa_west", "garden_sofa", "Lounge sofa (west)", "garden",
+		west_base, Vector3(0.85, 0.82, 2.5), Vector3(-1, 0, 0))
+	first_part = get_child_count()
+	var north_base: Vector3 = Vector3(center.x + 0.2, 0.0, north_z)
+	_sofa_block(north_base, Vector3(2.2, 0.42, 0.85), Vector3(0, 0, -1))
+	FurniturePlaces.wrap_place(self, first_part, "lounge_sofa_north", "garden_sofa", "Lounge sofa (north)", "garden",
+		north_base, Vector3(2.2, 0.82, 0.85), Vector3(0, 0, -1))
 	# Low fire table in the middle with a glowing bowl.
+	first_part = get_child_count()
 	_box_body("FireTable", Vector3(center.x + 0.1, 0.2, center.y + 0.15), Vector3(1.1, 0.4, 0.8), "concrete", "villa_exterior", true)
 	_visual_box("FireTray", Vector3(center.x + 0.1, 0.41, center.y + 0.15), Vector3(0.6, 0.02, 0.3), "charcoal")
 	for flame: int in range(4):
 		_visual_sphere("FireGlow", Vector3(center.x - 0.12 + float(flame) * 0.15, 0.45, center.y + 0.15), 0.05, "fire_glow")
+	FurniturePlaces.wrap_place(self, first_part, "lounge_fire_table", "fire_table", "Fire table", "garden",
+		Vector3(center.x + 0.1, 0.0, center.y + 0.15), Vector3(1.1, 0.45, 0.8), Vector3(0, 0, -1))
 	var fire_light: OmniLight3D = OmniLight3D.new()
 	fire_light.name = "FireTableLight"
 	fire_light.light_color = Color(1.0, 0.55, 0.25)
@@ -452,8 +464,13 @@ func _lounge_corner(center: Vector2) -> void:
 	fire_light.position = Vector3(center.x + 0.1, 0.7, center.y + 0.15)
 	add_child(fire_light)
 	# Two armchairs facing the sofa.
-	for offset: float in [-0.7, 0.7]:
-		_sofa_block(Vector3(center.x + 1.45, 0.0, center.y + 0.6 + offset * 0.75), Vector3(0.8, 0.42, 0.8), Vector3(1, 0, 0))
+	for index: int in range(2):
+		var offset: float = [-0.7, 0.7][index]
+		first_part = get_child_count()
+		var chair_base: Vector3 = Vector3(center.x + 1.45, 0.0, center.y + 0.6 + offset * 0.75)
+		_sofa_block(chair_base, Vector3(0.8, 0.42, 0.8), Vector3(1, 0, 0))
+		FurniturePlaces.wrap_place(self, first_part, "lounge_armchair_%d" % (index + 1), "garden_armchair", "Lounge armchair %d" % (index + 1), "garden",
+			chair_base, Vector3(0.8, 0.82, 0.8), Vector3(1, 0, 0))
 
 
 ## Woven frame, seat cushion, back cushions; back_dir points to the back.

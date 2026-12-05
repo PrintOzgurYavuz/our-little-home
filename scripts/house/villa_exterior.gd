@@ -168,7 +168,11 @@ func _build_pool(deck: Rect2, pool: Rect2) -> void:
 	var lounger_x: float = (deck.position.x + pool.position.x) / 2.0
 	for lounger_index: int in range(2):
 		var z: float = center.y + (lounger_index - 0.5) * 1.5
+		var first_part: int = get_child_count()
 		_lounger(Vector3(lounger_x, 0.0, z))
+		# Furnish can swap each lounger for a library model.
+		FurniturePlaces.wrap_place(self, first_part, "pool_lounger_%d" % (lounger_index + 1), "garden_lounger",
+			"Pool lounger %d" % (lounger_index + 1), "garden", Vector3(lounger_x, 0.0, z), Vector3(1.95, 0.8, 0.66), Vector3(-1.0, 0.0, 0.0))
 	_lounger_side_table(Vector3(lounger_x - 0.55, 0.0, center.y))
 
 

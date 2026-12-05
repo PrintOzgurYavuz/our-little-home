@@ -51,6 +51,11 @@ func _ready() -> void:
 	_build_balcony_railings()
 	_build_stairwell_guardrails()
 	FURNITURE_BUILDER.new().build(self, layout_data)
+	# Furnish: places whose piece can be swapped for a library model.
+	var furniture_places: FurniturePlaces = FurniturePlaces.new()
+	furniture_places.name = "FurniturePlaces"
+	add_child(furniture_places)
+	furniture_places.setup_villa(layout_data, get_node_or_null("VillaFurniture"))
 	ARTWORK_BUILDER.new().build(self, layout_data)
 	# Wall and floor finishes picked in Decorate (old saves: the original look).
 	add_to_group("villa_ground_floor")

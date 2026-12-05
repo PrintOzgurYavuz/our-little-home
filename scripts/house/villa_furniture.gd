@@ -136,13 +136,31 @@ func _build_item(root: Node3D, item: Dictionary, floor_height: float) -> void:
 	node.set_meta("floor_index", int(item["floor"]))
 	node.set_meta("height", size.y)
 	root.add_child(node)
+	# Furnish (FurniturePlaces) swaps the piece: it needs the facing, the
+	# footprint, and which children are the piece and which are dressing on it.
+	node.set_meta("back_direction", _back_direction(item_id))
+	node.set_meta("footprint", size)
+	node.set_meta("wall_direction", _nearest_wall_direction(item_id))
+	var first_part: int = node.get_child_count()
 	if not _add_model(node, item_id, size):
 		_build_procedural(node, item_id, size)
+	_tag_children(node, first_part, "base")
+	var first_decor: int = node.get_child_count()
 	_add_room_decor(node, item_id, size)
+	_tag_children(node, first_decor, "decor")
+	# Window curtains belong to the wall, not to the desk under them.
+	for child: Node in node.get_children():
+		if str(child.name).begins_with("Curtain"):
+			child.set_meta("furniture_part", "fixture")
 	if bool(item.get("collision", true)) and not item_id.begins_with("rug") and not _OPEN_IDS.has(item_id):
 		var collision_height: float = size.y * (0.42 if _kind(item_id) == "plant" else 1.0)
 		var collision_scale: float = 0.42 if _kind(item_id) == "plant" else 0.9
 		_add_collision(node, Vector3(size.x * collision_scale, collision_height, size.z * collision_scale))
+
+
+func _tag_children(node: Node3D, from_index: int, part: String) -> void:
+	for index: int in range(from_index, node.get_child_count()):
+		node.get_child(index).set_meta("furniture_part", part)
 
 
 static func model_name_for(item_id: String) -> String:

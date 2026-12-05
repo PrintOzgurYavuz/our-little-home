@@ -11,6 +11,8 @@ const TEXT_COLOR: Color = Color(0.94, 0.89, 0.78, 1.0)
 const MUTED_COLOR: Color = Color(0.76, 0.69, 0.53, 1.0)
 const SWATCH_SIZE: Vector2i = Vector2i(96, 40)
 
+signal closed
+
 var is_open: bool = false
 var target: CustomizableObject
 var slot_id: String = ""
@@ -71,6 +73,7 @@ func close_panel() -> void:
 	hide()
 	if not AppManager.is_paused:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	closed.emit()
 
 
 func set_slot(new_slot: String) -> void:

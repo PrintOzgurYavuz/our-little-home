@@ -14,11 +14,45 @@ En yeni iş en üstte. Her başlıkta neyin bittiği, neyin denendiği ve neyin 
 
 ---
 
-## 5 Aralık, öğleden sonra: Eşya seçme sistemi (devam ediyor)
+## 5 Aralık, öğleden sonra: Eşya seçme sistemi (Furnish) — bitti
 
-İsteğin: evdeki her yer için (koltuk, şezlong vb.) kütüphanedeki modellerden istediğimizi seçebilmek. Dükkan binası fikrin "sonraki fikirler" listesine yazıldı.
+İsteğin: evdeki her yer için (koltuk, şezlong vb.) kütüphanedeki modellerden istediğimizi seçebilmek. Dükkan binası fikrin `docs/YOL_HARITASI.md` içinde "Sonraki fikirler" listesinde; kısa değerlendirmemi de oraya yazdım.
 
-Plan ve ilerleme: `docs/YOL_HARITASI.md`. Bu bölümü iş ilerledikçe güncelleyeceğim.
+**Nasıl kullanılır**
+1. Oyunda Esc ile duraklat ve yeni **Furnish** düğmesine bas. Panel bulunduğun odada açılır.
+2. Oda ve yer seç; örneğin "Living room" ve "Sofa".
+3. Altta o yere uyan modeller resimleriyle listelenir. İstersen stile göre süzersin (İskandinav, bohem…).
+4. Bir modele tıklayınca evde hemen görünür.
+   - "Keep this look" kaydeder.
+   - "Undo" ve "Close" kaydedilmemiş değişikliği geri alır.
+5. **Whole room:** bir stil seçip "Try"a basınca odadaki her yer o stilin parçasıyla değişir. Örneğin salonun tamamı bir anda İskandinav olur.
+6. **Change materials:** kaydedilmiş bir parçanın kumaşını ve rengini değiştirmek için malzeme panelini açar; panel kapanınca Furnish geri gelir.
+
+**Neler var**
+- 77 iç mekân yeri ve 7 bahçe yeri.
+  - Bahçe yerleri: havuz başındaki 2 şezlong, oturma köşesindeki 2 kanepe, 2 koltuk ve ateş masası.
+- Her yere sadece kendi türü gelir. Kanepe yerine yatak konamaz; çocuk odalarına tek kişilik yatak gelir.
+- 712 modelin küçük resmi üretildi.
+- **Dokunulmayanlar:** buzdolabı (fotoğraflı kapılar), mutfak tezgâhı, ada, duş ve koridor halıları.
+- **Varsayılan görünüm değişmedi.** Sen seçmedikçe ev aynen eskisi gibi.
+- Eski eşya silinmiyor, sadece gizleniyor. "Original" seçince birebir geri geliyor.
+- Seçimler her ev için ayrı dosyaya kaydediliyor (`furniture_choices.json`). Anılara, mektuplara ve fotoğraflara dokunulmuyor.
+
+**Kontrol**
+- Yeni test ve diğer 17 testin hepsi geçiyor.
+- Oyunda 18 ekran görüntüsüyle baktım: salon 5 farklı stilde, mutfak, çalışma odası, hol, yatak odası, çocuk odaları, banyo, merdiven sahanlığı, bahçe köşesi, havuz, panel ve menü.
+- **Bulup düzelttiğim sorun:** Rafları olan yüksek masalarda masa lambası ve laptop havada kalıyordu. Artık gizleniyorlar; perdeler yerinde kalıyor.
+
+**Emin olmadığım ve eksik olanlar**
+- İki test bazen "geçti" yazdıktan sonra kapanırken çöküyor (çıkış kodu 139). Tekrar çalıştırınca temiz kapandı. Bu değişiklikten önce de olup olmadığından emin değilim.
+- Kameralar ve mektuplar gibi başka sistemlerin eşya üstüne koyduğu şeyler eski yükseklikte kalıyor. Kontrol ettiğim odalarda sorun görmedim.
+- Kütüphanedeki lambalar odayı aydınlatmıyor. Işık, eski lambanın yerinden gelmeye devam ediyor.
+- Seçimler partnerin cihazına henüz gitmiyor.
+- Bazı yerlere az model uyuyor; örneğin balkon masasına tek model uyuyor.
+
+**Yedek:** `backup-2026-12-05-pre-furnish` etiketi ve `C:\Users\yavuz\OurLittleHome_Backups\2026-12-05_pre-furnish\` klasörü.
+
+Ayrıntılar `docs/FURNITURE_SYSTEM.md` içinde. Kendi adınla commit edildi.
 
 ---
 

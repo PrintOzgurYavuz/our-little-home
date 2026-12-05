@@ -2256,3 +2256,49 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - `asset_library_test` (969 assets) and `material_customization_test` pass.
   - Showroom pages were checked for cushions, book stacks, candle holders, cloches and lanterns.
 - Library now 969 assets. Nothing is placed in the villa yet.
+
+### 5 December 2026 --- Furnish: choosing the furniture at each place
+
+- The user asked for a system to choose, for every place in the house, which library model stands there (sofas, loungers and the rest). They asked me to decide the plan myself and keep going without questions.
+  - The plan is in `docs/YOL_HARITASI.md`.
+  - The user's idea of shops in the neighbourhood buildings is listed there as a later idea.
+  - A running report for the user is in `docs/SENIN_ICIN_RAPOR.md`.
+- Backup first:
+  - Tag `backup-2026-12-05-pre-furnish`.
+  - Folder `C:\Users\yavuz\OurLittleHome_Backups\2026-12-05_pre-furnish\`, which holds a git bundle and a save-data zip.
+- What was built (full details in `docs/FURNITURE_SYSTEM.md`):
+  - `content/furniture_places.json`: 36 kinds and 77 indoor places.
+    - Each kind lists the families and style types it offers, a fit rule and a decor rule.
+    - The fridge, kitchen run, island, shower and runners stay out.
+  - `scripts/house/furniture_places.gd` (`FurniturePlaces`) finds places, offers the models that suit and fit them, and previews, keeps and shows choices.
+    - The original piece is only hidden.
+    - The model keeps its proportions, is centred and faces like the original.
+    - Dressing on the piece moves, hides or stays by the kind's rule.
+    - The chosen model is a `CustomizableObject` (`<place>:<asset>`), so its materials can change too.
+  - Outdoor places, made with `FurniturePlaces.wrap_place`: two pool loungers, two lounge sofas, two lounge armchairs and the fire table.
+  - `villa_furniture.gd` now tags each piece with its facing, footprint, nearest wall and base/decor parts. Window curtains are tagged as fixtures. The look is unchanged.
+  - `scripts/ui/furnish_panel.gd` (`FurnishPanel`), opened with the new **Furnish** button in the pause menu:
+    - room, place and style menus;
+    - a model grid with pictures and live preview;
+    - "Whole room" in one style;
+    - Keep, Undo, Change materials (opens the material panel and comes back) and Close.
+  - `SaveManager`: new store `furniture_choices.json`, one per home, with `{schema_version: 1, places: {id: {asset_id, updated_at}}}`.
+    - Atomic writes with a .bak copy; a damaged file is never overwritten.
+    - Switching homes reloads it.
+    - Other stores are unchanged.
+  - `MaterialPanel` gets a `closed` signal. `UIManager` gets open, close and is-open for Furnish, Esc support and movement blocking.
+  - `tools/thumbnails.tscn` rendered 712 model pictures into `assets/thumbnails/models/` (9.4 MB).
+  - `tools/furnish_shot.tscn` renders rooms in whole-room styles and only previews.
+- Checks:
+  - The new `tests/furniture_places_test.tscn` passes.
+  - All 17 other tests pass.
+    - `material_customization_test` and `release_settings_test` sometimes end with exit code 139 after printing "passed".
+    - On a second run they ended cleanly. It looks like a crash on exit.
+    - I am not sure whether it happened before this change.
+  - In-game screenshots were checked: the living room in five styles, the kitchen, study, hall, main bedroom, kids' rooms, en-suite, landing, lounge corner, pool loungers, the panel and the pause menu.
+  - Found and fixed in the screenshots: desk dressing floated above desks with a hutch. It now hides when the new top is more than 15 cm away, and the curtains stay.
+  - No real save file was written.
+- Not done yet:
+  - Choices are not synced to the partner's device.
+  - Things placed by other systems on furniture (cameras, letters) keep their height.
+  - Library lamps do not light the room.

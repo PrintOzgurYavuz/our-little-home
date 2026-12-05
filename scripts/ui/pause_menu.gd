@@ -30,6 +30,14 @@ func _build_decorate_button() -> void:
 	button.pressed.connect(UIManager.open_decorate)
 	contents.add_child(button)
 	contents.move_child(button, $CenterContainer/PausePanel/PauseContents/LettersButton.get_index() + 1)
+	# Furnish sits under Decorate: choose the furniture at each place.
+	var furnish: Button = Button.new()
+	furnish.name = "FurnishButton"
+	furnish.text = "Furnish"
+	furnish.custom_minimum_size = Vector2(0, 44)
+	furnish.pressed.connect(UIManager.open_furnish)
+	contents.add_child(furnish)
+	contents.move_child(furnish, button.get_index() + 1)
 
 
 func _resume() -> void:

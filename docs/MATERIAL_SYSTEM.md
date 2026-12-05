@@ -182,7 +182,7 @@ The test fails when the material-applying line is broken on purpose (checked onc
 
 ## Known limitations
 
-- **The villa does not use the library models yet.** The real game has no customisable pieces until they are placed with `CustomizableObject.from_asset("villa:<layout id>", "<asset id>")`. Only the sandbox shows them today.
+- **Only pieces chosen in Furnish are customisable in the villa.** Since 5 December 2026, Furnish (`docs/FURNITURE_SYSTEM.md`) places library models at the villa's furniture places as `CustomizableObject`s with the id `<place>:<asset>`. Its "Change materials" button opens this panel. The original KayKit pieces stay as they are.
 - **The KayKit pieces in the villa cannot be customised per part** (one texture atlas). They could get a single "whole piece" slot, but that would flatten their detail, so it was not done.
 - **Glowing parts are locked.** Changing a lamp shade's fabric would lose its glow. Supporting it needs a material that keeps the emission.
 - **Colours look brighter in direct sun** on the terrace than in the warm indoor light. Judge colours indoors.
@@ -191,7 +191,7 @@ The test fails when the material-applying line is broken on purpose (checked onc
 
 ## Next steps
 
-1. Choose which library pieces replace villa furniture, and build them from the layout as `CustomizableObject`s with ids `villa:<layout id>`. This changes the villa, so make a dated backup first.
+1. Done on 5 December 2026: Furnish places library pieces in the villa (`docs/FURNITURE_SYSTEM.md`).
 2. Optional: a "whole piece" tint slot for KayKit models, or retire them.
 3. A material for glowing parts that keeps the emission, so lamp shades can change.
 4. Sync `object_materials.json` and `decor.json` with Supabase per record, using `updated_at`.

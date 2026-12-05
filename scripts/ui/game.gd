@@ -7,6 +7,7 @@ extends Node
 @onready var settings_panel: SettingsPanel = $SettingsPanel
 @onready var decorate_panel: DecoratePanel = $DecoratePanel
 var material_panel: MaterialPanel
+var furnish_panel: FurnishPanel
 
 
 func _ready() -> void:
@@ -24,6 +25,10 @@ func _ready() -> void:
 	material_panel.name = "MaterialPanel"
 	add_child(material_panel)
 	UIManager.register_material_panel(material_panel)
+	furnish_panel = FurnishPanel.new()
+	furnish_panel.name = "FurnishPanel"
+	add_child(furnish_panel)
+	UIManager.register_furnish_panel(furnish_panel)
 	AppManager.set_paused(false)
 	AudioManager.start_background_music()
 
@@ -36,3 +41,4 @@ func _exit_tree() -> void:
 	UIManager.unregister_settings_panel(settings_panel)
 	UIManager.unregister_decorate_panel(decorate_panel)
 	UIManager.unregister_material_panel(material_panel)
+	UIManager.unregister_furnish_panel(furnish_panel)

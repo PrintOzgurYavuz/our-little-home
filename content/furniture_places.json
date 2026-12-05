@@ -1,0 +1,703 @@
+{
+ "schema_version": 1,
+ "notes": "Furnish: which library models each furniture place accepts. kinds: families (exact asset family) and types (style-library 'type'); fit 'fit' keeps the model's proportions and shrinks it into the place, 'stretch' spreads a rug over it. min_fit drops models that would have to shrink more than that. Places are villa_layout.json furniture ids; pieces not listed (kitchen run, island, fridge, shower, hall runners, small WC basin) keep their original look. Outdoor places are built in code by FurniturePlaces. decor: what happens to the dressing built on the original piece (lamps, books, bedding) when a model is chosen: 'move' lifts it to the new top, 'hide' hides it (the model has its own), 'keep' leaves it where it is.",
+ "styles": {
+  "core": "House collection",
+  "minimalist": "Minimalist",
+  "scandinavian": "Scandinavian",
+  "mid_century": "Mid-century",
+  "industrial": "Industrial",
+  "rustic": "Rustic",
+  "bohemian": "Bohemian",
+  "modern_luxury": "Modern luxury",
+  "classic": "Classic",
+  "vintage": "Vintage",
+  "retro": "Retro"
+ },
+ "min_fit": 0.72,
+ "kinds": {
+  "sofa": {
+   "name": "Sofa",
+   "families": [
+    "sofa"
+   ],
+   "types": [
+    "sofa"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "armchair": {
+   "name": "Armchair",
+   "families": [
+    "armchair",
+    "rocking_chair"
+   ],
+   "types": [
+    "armchair"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "coffee_table": {
+   "name": "Coffee table",
+   "families": [
+    "coffee_table"
+   ],
+   "types": [
+    "coffee_table"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "dining_table": {
+   "name": "Dining table",
+   "families": [
+    "dining_table"
+   ],
+   "types": [
+    "dining_table"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "dining_chair": {
+   "name": "Chair",
+   "families": [
+    "dining_chair"
+   ],
+   "types": [
+    "dining_chair"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "desk_chair": {
+   "name": "Desk chair",
+   "families": [
+    "desk_chair"
+   ],
+   "types": [
+    "desk_chair"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "bar_stool": {
+   "name": "Bar stool",
+   "families": [
+    "bar_stool"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "bed_double": {
+   "name": "Double bed",
+   "families": [
+    "bed_double"
+   ],
+   "types": [
+    "bed_double"
+   ],
+   "fit": "fit",
+   "decor": "hide"
+  },
+  "bed_single": {
+   "name": "Single bed",
+   "families": [
+    "bed_single"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "hide"
+  },
+  "nightstand": {
+   "name": "Nightstand",
+   "families": [
+    "nightstand"
+   ],
+   "types": [
+    "nightstand"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "sideboard": {
+   "name": "Sideboard",
+   "families": [
+    "sideboard",
+    "console_table"
+   ],
+   "types": [
+    "sideboard"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "console": {
+   "name": "Console",
+   "families": [
+    "console_table",
+    "sideboard",
+    "shoe_bench"
+   ],
+   "types": [
+    "sideboard"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "dresser": {
+   "name": "Chest of drawers",
+   "families": [
+    "dresser"
+   ],
+   "types": [
+    "dresser"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "wardrobe": {
+   "name": "Wardrobe",
+   "families": [
+    "wardrobe"
+   ],
+   "types": [
+    "wardrobe"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "desk": {
+   "name": "Desk",
+   "families": [
+    "desk"
+   ],
+   "types": [
+    "desk"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "dressing_table": {
+   "name": "Dressing table",
+   "families": [
+    "dressing_table",
+    "desk"
+   ],
+   "types": [
+    "desk"
+   ],
+   "fit": "fit",
+   "decor": "hide"
+  },
+  "bookshelf": {
+   "name": "Bookshelf",
+   "families": [
+    "bookshelf"
+   ],
+   "types": [
+    "bookshelf"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "tv_unit": {
+   "name": "TV unit",
+   "families": [
+    "tv_unit"
+   ],
+   "types": [
+    "tv_unit"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "rug": {
+   "name": "Rug",
+   "families": [
+    "rug"
+   ],
+   "types": [
+    "rug"
+   ],
+   "fit": "stretch",
+   "decor": "move"
+  },
+  "floor_lamp": {
+   "name": "Floor lamp",
+   "families": [
+    "floor_lamp"
+   ],
+   "types": [
+    "floor_lamp"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "table_lamp": {
+   "name": "Table lamp",
+   "families": [
+    "table_lamp"
+   ],
+   "types": [
+    "table_lamp"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "plant": {
+   "name": "Plant",
+   "families": [
+    "plant",
+    "planter"
+   ],
+   "types": [
+    "plant"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "side_table": {
+   "name": "Side table",
+   "families": [
+    "side_table"
+   ],
+   "types": [
+    "side_table"
+   ],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "bench": {
+   "name": "Bench",
+   "families": [
+    "bed_bench",
+    "shoe_bench"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "coat_stand": {
+   "name": "Coat stand",
+   "families": [
+    "coat_stand"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "hide"
+  },
+  "towel_stand": {
+   "name": "Towel stand",
+   "families": [
+    "towel_stand"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "hide"
+  },
+  "laundry_basket": {
+   "name": "Laundry basket",
+   "families": [
+    "laundry_basket"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "hide"
+  },
+  "bathtub": {
+   "name": "Bathtub",
+   "families": [
+    "bathtub"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "toilet": {
+   "name": "Toilet",
+   "families": [
+    "toilet"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "vanity": {
+   "name": "Washstand",
+   "families": [
+    "vanity"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "garden_table": {
+   "name": "Garden table",
+   "families": [
+    "garden_table"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "garden_chair": {
+   "name": "Garden chair",
+   "families": [
+    "garden_chair"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "garden_lounger": {
+   "name": "Lounger",
+   "families": [
+    "garden_lounger"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "garden_sofa": {
+   "name": "Garden sofa",
+   "families": [
+    "garden_sofa"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "garden_armchair": {
+   "name": "Garden armchair",
+   "families": [
+    "garden_armchair"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "move"
+  },
+  "fire_table": {
+   "name": "Fire table",
+   "families": [
+    "fire_table"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "move"
+  }
+ },
+ "places": {
+  "sofa": {
+   "kind": "sofa",
+   "name": "Sofa"
+  },
+  "armchair_w": {
+   "kind": "armchair",
+   "name": "Left armchair"
+  },
+  "armchair_e": {
+   "kind": "armchair",
+   "name": "Right armchair"
+  },
+  "coffee_table": {
+   "kind": "coffee_table",
+   "name": "Coffee table"
+  },
+  "sideboard": {
+   "kind": "sideboard",
+   "name": "Sideboard"
+  },
+  "plant_l1": {
+   "kind": "plant",
+   "name": "Plant by the window"
+  },
+  "plant_l2": {
+   "kind": "plant",
+   "name": "Second plant"
+  },
+  "rug_living": {
+   "kind": "rug",
+   "name": "Living-room rug"
+  },
+  "tv_unit": {
+   "kind": "tv_unit",
+   "name": "TV unit"
+  },
+  "floorlamp_living": {
+   "kind": "floor_lamp",
+   "name": "Floor lamp"
+  },
+  "stool1": {
+   "kind": "bar_stool",
+   "name": "Island stool 1"
+  },
+  "stool2": {
+   "kind": "bar_stool",
+   "name": "Island stool 2"
+  },
+  "stool3": {
+   "kind": "bar_stool",
+   "name": "Island stool 3"
+  },
+  "dining_table": {
+   "kind": "dining_table",
+   "name": "Dining table"
+  },
+  "chair_d1": {
+   "kind": "dining_chair",
+   "name": "Dining chair 1"
+  },
+  "chair_d2": {
+   "kind": "dining_chair",
+   "name": "Dining chair 2"
+  },
+  "chair_d3": {
+   "kind": "dining_chair",
+   "name": "Dining chair 3"
+  },
+  "chair_d4": {
+   "kind": "dining_chair",
+   "name": "Dining chair 4"
+  },
+  "desk": {
+   "kind": "desk",
+   "name": "Desk"
+  },
+  "desk_chair": {
+   "kind": "desk_chair",
+   "name": "Desk chair"
+  },
+  "bookshelf": {
+   "kind": "bookshelf",
+   "name": "Bookshelf"
+  },
+  "rug_study": {
+   "kind": "rug",
+   "name": "Study rug"
+  },
+  "floorlamp_study": {
+   "kind": "floor_lamp",
+   "name": "Floor lamp"
+  },
+  "side_table_study": {
+   "kind": "side_table",
+   "name": "Side table"
+  },
+  "dresser_study": {
+   "kind": "dresser",
+   "name": "Chest of drawers"
+  },
+  "reading_armchair": {
+   "kind": "armchair",
+   "name": "Reading armchair"
+  },
+  "shoe_bench": {
+   "kind": "bench",
+   "name": "Shoe bench"
+  },
+  "coat_stand": {
+   "kind": "coat_stand",
+   "name": "Coat stand"
+  },
+  "console_hall0": {
+   "kind": "console",
+   "name": "Hall console"
+  },
+  "plant_hall": {
+   "kind": "plant",
+   "name": "Hall plant"
+  },
+  "toilet_wc": {
+   "kind": "toilet",
+   "name": "Toilet"
+  },
+  "hall_console": {
+   "kind": "console",
+   "name": "Landing console"
+  },
+  "armchair_uphall": {
+   "kind": "armchair",
+   "name": "Landing armchair"
+  },
+  "side_table_uphall": {
+   "kind": "side_table",
+   "name": "Landing side table"
+  },
+  "floorlamp_uphall": {
+   "kind": "floor_lamp",
+   "name": "Landing floor lamp"
+  },
+  "plant_uphall": {
+   "kind": "plant",
+   "name": "Landing plant"
+  },
+  "rug_master": {
+   "kind": "rug",
+   "name": "Bedroom rug"
+  },
+  "bed_master": {
+   "kind": "bed_double",
+   "name": "Bed"
+  },
+  "nightstand_l": {
+   "kind": "nightstand",
+   "name": "Left nightstand"
+  },
+  "nightstand_r": {
+   "kind": "nightstand",
+   "name": "Right nightstand"
+  },
+  "wardrobe_master": {
+   "kind": "wardrobe",
+   "name": "Wardrobe"
+  },
+  "desk_master": {
+   "kind": "desk",
+   "name": "Writing desk"
+  },
+  "chair_master": {
+   "kind": "dining_chair",
+   "name": "Desk chair"
+  },
+  "dresser_master": {
+   "kind": "dresser",
+   "name": "Chest of drawers"
+  },
+  "armchair_master": {
+   "kind": "armchair",
+   "name": "Armchair"
+  },
+  "floorlamp_master": {
+   "kind": "floor_lamp",
+   "name": "Floor lamp"
+  },
+  "rug_master_corner": {
+   "kind": "rug",
+   "name": "Corner rug"
+  },
+  "bench_master": {
+   "kind": "bench",
+   "name": "Bed bench"
+  },
+  "plant_master": {
+   "kind": "plant",
+   "name": "Plant"
+  },
+  "balcony_table": {
+   "kind": "garden_table",
+   "name": "Balcony table"
+  },
+  "balcony_chair1": {
+   "kind": "garden_chair",
+   "name": "Balcony chair 1"
+  },
+  "balcony_chair2": {
+   "kind": "garden_chair",
+   "name": "Balcony chair 2"
+  },
+  "bed_girl": {
+   "kind": "bed_single",
+   "name": "Bed"
+  },
+  "nightstand_girl": {
+   "kind": "nightstand",
+   "name": "Nightstand"
+  },
+  "lamp_girl": {
+   "kind": "table_lamp",
+   "name": "Bedside lamp"
+  },
+  "rug_girl": {
+   "kind": "rug",
+   "name": "Rug"
+  },
+  "armchair_girl": {
+   "kind": "armchair",
+   "name": "Armchair"
+  },
+  "floorlamp_girl": {
+   "kind": "floor_lamp",
+   "name": "Floor lamp"
+  },
+  "chair_girl": {
+   "kind": "dining_chair",
+   "name": "Chair"
+  },
+  "plant_girl": {
+   "kind": "plant",
+   "name": "Plant"
+  },
+  "desk_girl": {
+   "kind": "dressing_table",
+   "name": "Dressing table"
+  },
+  "wardrobe_girl": {
+   "kind": "wardrobe",
+   "name": "Wardrobe"
+  },
+  "bed_boy": {
+   "kind": "bed_single",
+   "name": "Bed"
+  },
+  "nightstand_boy_a": {
+   "kind": "nightstand",
+   "name": "Nightstand"
+  },
+  "nightstand_boy_b": {
+   "kind": "nightstand",
+   "name": "Second nightstand"
+  },
+  "lamp_boy": {
+   "kind": "table_lamp",
+   "name": "Bedside lamp"
+  },
+  "rug_boy": {
+   "kind": "rug",
+   "name": "Rug"
+  },
+  "chair_boy": {
+   "kind": "dining_chair",
+   "name": "Chair"
+  },
+  "plant_boy": {
+   "kind": "plant",
+   "name": "Plant"
+  },
+  "desk_boy": {
+   "kind": "desk",
+   "name": "Desk"
+  },
+  "wardrobe_boy": {
+   "kind": "wardrobe",
+   "name": "Wardrobe"
+  },
+  "bathtub": {
+   "kind": "bathtub",
+   "name": "Bathtub"
+  },
+  "toilet": {
+   "kind": "toilet",
+   "name": "Toilet"
+  },
+  "vanity": {
+   "kind": "vanity",
+   "name": "Washstand"
+  },
+  "towel_stand": {
+   "kind": "towel_stand",
+   "name": "Towel stand"
+  },
+  "laundry_basket": {
+   "kind": "laundry_basket",
+   "name": "Laundry basket"
+  },
+  "plant_bath": {
+   "kind": "plant",
+   "name": "Plant"
+  }
+ }
+}
