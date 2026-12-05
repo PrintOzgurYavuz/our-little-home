@@ -397,6 +397,125 @@
    }
   },
   {
+   "id": "laundry_basket_01",
+   "name": "Lidded wicker basket",
+   "family": "laundry_basket",
+   "category": "decor",
+   "room": "ensuite, bedrooms",
+   "replaces": "laundry_basket",
+   "priority": 3,
+   "description": "Tapered woven basket with rattan bands, a lid and a wooden knob.",
+   "blend": "assets/blender/decor/laundry_basket.blend",
+   "glb": "assets/models/decor/laundry_basket_01.glb",
+   "res_path": "res://assets/models/decor/laundry_basket_01.glb",
+   "size_m": [
+    0.45,
+    0.45,
+    0.572
+   ],
+   "target_m": [
+    0.45,
+    0.45,
+    0.55
+   ],
+   "triangles": 1382,
+   "materials": [
+    "wicker",
+    "rattan",
+    "wood_mid"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/laundry_basket.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "laundry_basket_02",
+   "name": "Linen X-frame hamper",
+   "family": "laundry_basket",
+   "category": "decor",
+   "room": "ensuite, bedrooms",
+   "replaces": "laundry_basket",
+   "priority": 3,
+   "description": "Linen bag hung in a crossed oak frame with a pink towel on top.",
+   "blend": "assets/blender/decor/laundry_basket.blend",
+   "glb": "assets/models/decor/laundry_basket_02.glb",
+   "res_path": "res://assets/models/decor/laundry_basket_02.glb",
+   "size_m": [
+    0.428,
+    0.432,
+    0.577
+   ],
+   "target_m": [
+    0.45,
+    0.45,
+    0.55
+   ],
+   "triangles": 710,
+   "materials": [
+    "oak",
+    "linen",
+    "pink_light"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/laundry_basket.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "laundry_basket_03",
+   "name": "Seagrass belly basket",
+   "family": "laundry_basket",
+   "category": "decor",
+   "room": "ensuite, bedrooms",
+   "replaces": "laundry_basket",
+   "priority": 3,
+   "description": "Round-bellied seagrass basket with rope handles and a folded sage towel.",
+   "blend": "assets/blender/decor/laundry_basket.blend",
+   "glb": "assets/models/decor/laundry_basket_03.glb",
+   "res_path": "res://assets/models/decor/laundry_basket_03.glb",
+   "size_m": [
+    0.504,
+    0.453,
+    0.55
+   ],
+   "target_m": [
+    0.45,
+    0.45,
+    0.55
+   ],
+   "triangles": 1986,
+   "materials": [
+    "wicker",
+    "linen_shadow",
+    "rattan",
+    "linen",
+    "sage"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/laundry_basket.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "rug_01",
    "name": "Striped flat-weave",
    "family": "rug",
@@ -709,6 +828,86 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/table_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "towel_stand_01",
+   "name": "Oak ladder towel rail",
+   "family": "towel_stand",
+   "category": "decor",
+   "room": "ensuite, WC",
+   "replaces": "towel_stand",
+   "priority": 2,
+   "description": "Oak ladder leaning on the wall with a striped cream towel and a pink hand towel.",
+   "blend": "assets/blender/decor/towel_stand.blend",
+   "glb": "assets/models/decor/towel_stand_01.glb",
+   "res_path": "res://assets/models/decor/towel_stand_01.glb",
+   "size_m": [
+    0.54,
+    0.288,
+    0.993
+   ],
+   "target_m": [
+    0.55,
+    null,
+    1.0
+   ],
+   "triangles": 876,
+   "materials": [
+    "oak",
+    "cream",
+    "sage",
+    "pink_light"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/towel_stand.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "towel_stand_02",
+   "name": "Brass valet stand",
+   "family": "towel_stand",
+   "category": "decor",
+   "room": "ensuite, WC",
+   "replaces": "towel_stand",
+   "priority": 2,
+   "description": "Freestanding brass stand on a flat foot with two staggered bars, a white and an ochre towel.",
+   "blend": "assets/blender/decor/towel_stand.blend",
+   "glb": "assets/models/decor/towel_stand_02.glb",
+   "res_path": "res://assets/models/decor/towel_stand_02.glb",
+   "size_m": [
+    0.52,
+    0.182,
+    0.988
+   ],
+   "target_m": [
+    0.55,
+    null,
+    1.0
+   ],
+   "triangles": 1424,
+   "materials": [
+    "brass",
+    "white_paint",
+    "navy",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/towel_stand.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -1705,6 +1904,83 @@
     "seat_height": 0.65
    },
    "preview": "docs/asset_previews/bar_stool.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bathtub_01",
+   "name": "Freestanding oval tub",
+   "family": "bathtub",
+   "category": "furniture",
+   "room": "ensuite",
+   "replaces": "bathtub",
+   "priority": 2,
+   "description": "White oval tub with a rolled rim and a floor-standing brass mixer.",
+   "blend": "assets/blender/furniture/bathtub.blend",
+   "glb": "assets/models/furniture/bathtub_01.glb",
+   "res_path": "res://assets/models/furniture/bathtub_01.glb",
+   "size_m": [
+    1.708,
+    0.81,
+    0.96
+   ],
+   "target_m": [
+    1.7,
+    0.8,
+    null
+   ],
+   "triangles": 1194,
+   "materials": [
+    "ceramic_white",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bathtub.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bathtub_02",
+   "name": "Clawfoot roll-top tub",
+   "family": "bathtub",
+   "category": "furniture",
+   "room": "ensuite",
+   "replaces": "bathtub",
+   "priority": 2,
+   "description": "Sage-painted outside, white inside, rolled rim, brass ball-and-claw feet and a brass spout.",
+   "blend": "assets/blender/furniture/bathtub.blend",
+   "glb": "assets/models/furniture/bathtub_02.glb",
+   "res_path": "res://assets/models/furniture/bathtub_02.glb",
+   "size_m": [
+    1.649,
+    0.81,
+    0.654
+   ],
+   "target_m": [
+    1.7,
+    0.8,
+    null
+   ],
+   "triangles": 2298,
+   "materials": [
+    "sage",
+    "ceramic_white",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bathtub.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -4373,6 +4649,87 @@
    }
   },
   {
+   "id": "toilet_01",
+   "name": "Close-coupled toilet",
+   "family": "toilet",
+   "category": "furniture",
+   "room": "WC, ensuite",
+   "replaces": "toilet_wc, toilet",
+   "priority": 3,
+   "description": "White ceramic pedestal bowl with seat, closed lid and a rounded cistern with a chrome button.",
+   "blend": "assets/blender/furniture/toilet.blend",
+   "glb": "assets/models/furniture/toilet_01.glb",
+   "res_path": "res://assets/models/furniture/toilet_01.glb",
+   "size_m": [
+    0.4,
+    0.641,
+    0.83
+   ],
+   "target_m": [
+    null,
+    0.65,
+    null
+   ],
+   "triangles": 1240,
+   "materials": [
+    "ceramic_white",
+    "chrome"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Cistern or frame against the wall (+Y in Blender, -Z in Godot).",
+   "anchors": {},
+   "preview": "docs/asset_previews/toilet.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "toilet_02",
+   "name": "Wall-hung toilet",
+   "family": "toilet",
+   "category": "furniture",
+   "room": "WC, ensuite",
+   "replaces": "toilet_wc, toilet",
+   "priority": 3,
+   "description": "Wall-hung bowl on a boxed-in frame with a brass flush plate, travertine ledge and a small plant.",
+   "blend": "assets/blender/furniture/toilet.blend",
+   "glb": "assets/models/furniture/toilet_02.glb",
+   "res_path": "res://assets/models/furniture/toilet_02.glb",
+   "size_m": [
+    0.54,
+    0.681,
+    1.193
+   ],
+   "target_m": [
+    null,
+    0.65,
+    null
+   ],
+   "triangles": 1760,
+   "materials": [
+    "white_paint",
+    "travertine",
+    "brass",
+    "ceramic_white",
+    "ceramic_glaze",
+    "leaf",
+    "leaf_light"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Cistern or frame against the wall (+Y in Blender, -Z in Godot).",
+   "anchors": {},
+   "preview": "docs/asset_previews/toilet.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "tv_unit_01",
    "name": "Slatted oak media unit",
    "family": "tv_unit",
@@ -4883,6 +5240,212 @@
    }
   },
   {
+   "id": "bbq_04",
+   "name": "Kamado grill table",
+   "family": "bbq",
+   "category": "outdoor",
+   "room": "terrace",
+   "replaces": "_barbecue() in villa_garden_extras.gd",
+   "priority": 1,
+   "description": "Sage ceramic egg grill set into a teak table with side boards and a tool jar.",
+   "blend": "assets/blender/outdoor/bbq.blend",
+   "glb": "assets/models/outdoor/bbq_04.glb",
+   "res_path": "res://assets/models/outdoor/bbq_04.glb",
+   "size_m": [
+    1.4,
+    0.655,
+    1.15
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2064,
+   "materials": [
+    "teak",
+    "sage",
+    "metal_black",
+    "wood_dark",
+    "wood_mid",
+    "ceramic_white",
+    "stainless"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bbq.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bird_bath_01",
+   "name": "Stone bird bath",
+   "family": "bird_bath",
+   "category": "outdoor",
+   "room": "garden",
+   "replaces": "(new garden decor)",
+   "priority": 3,
+   "description": "Turned stone plinth, baluster and basin with water and a little robin on the rim.",
+   "blend": "assets/blender/outdoor/bird_bath.blend",
+   "glb": "assets/models/outdoor/bird_bath_01.glb",
+   "res_path": "res://assets/models/outdoor/bird_bath_01.glb",
+   "size_m": [
+    0.5,
+    0.5,
+    0.802
+   ],
+   "target_m": [
+    0.5,
+    0.5,
+    null
+   ],
+   "triangles": 1182,
+   "materials": [
+    "stone",
+    "glass",
+    "rust",
+    "ochre"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bird_bath.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bird_bath_02",
+   "name": "Ceramic tripod bird bath",
+   "family": "bird_bath",
+   "category": "outdoor",
+   "room": "garden",
+   "replaces": "(new garden decor)",
+   "priority": 3,
+   "description": "Glazed teal bowl with water and pebbles on a black metal tripod.",
+   "blend": "assets/blender/outdoor/bird_bath.blend",
+   "glb": "assets/models/outdoor/bird_bath_02.glb",
+   "res_path": "res://assets/models/outdoor/bird_bath_02.glb",
+   "size_m": [
+    0.5,
+    0.5,
+    0.702
+   ],
+   "target_m": [
+    0.5,
+    0.5,
+    null
+   ],
+   "triangles": 1216,
+   "materials": [
+    "metal_black",
+    "ceramic_glaze",
+    "glass",
+    "stone",
+    "concrete",
+    "cream"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bird_bath.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "fire_table_01",
+   "name": "Concrete fire table",
+   "family": "fire_table",
+   "category": "outdoor",
+   "room": "pergola, terrace",
+   "replaces": "pergola fire table",
+   "priority": 2,
+   "description": "Square concrete table with a black burner tray, lava stones and low flames.",
+   "blend": "assets/blender/outdoor/fire_table.blend",
+   "glb": "assets/models/outdoor/fire_table_01.glb",
+   "res_path": "res://assets/models/outdoor/fire_table_01.glb",
+   "size_m": [
+    1.04,
+    1.04,
+    0.65
+   ],
+   "target_m": [
+    1.0,
+    1.0,
+    null
+   ],
+   "triangles": 1814,
+   "materials": [
+    "concrete",
+    "metal_black",
+    "charcoal",
+    "stone",
+    "fire_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/fire_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "fire_table_02",
+   "name": "Rust fire bowl",
+   "family": "fire_table",
+   "category": "outdoor",
+   "room": "pergola, terrace",
+   "replaces": "pergola fire table",
+   "priority": 2,
+   "description": "Wide rust-coloured bowl on three black legs with crossed logs and flames.",
+   "blend": "assets/blender/outdoor/fire_table.blend",
+   "glb": "assets/models/outdoor/fire_table_02.glb",
+   "res_path": "res://assets/models/outdoor/fire_table_02.glb",
+   "size_m": [
+    0.964,
+    0.964,
+    0.635
+   ],
+   "target_m": [
+    1.0,
+    1.0,
+    null
+   ],
+   "triangles": 1072,
+   "materials": [
+    "metal_black",
+    "rust",
+    "wood_dark",
+    "fire_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/fire_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "garden_armchair_01",
    "name": "Rattan bowl chair",
    "family": "garden_armchair",
@@ -5316,6 +5879,46 @@
    }
   },
   {
+   "id": "garden_lounger_04",
+   "name": "Curved resin lounger",
+   "family": "garden_lounger",
+   "category": "outdoor",
+   "room": "pool deck",
+   "replaces": "_lounger() in villa_exterior.gd",
+   "priority": 1,
+   "description": "White curved lounger body with back wheels and a segmented sage cushion.",
+   "blend": "assets/blender/outdoor/garden_lounger.blend",
+   "glb": "assets/models/outdoor/garden_lounger_04.glb",
+   "res_path": "res://assets/models/outdoor/garden_lounger_04.glb",
+   "size_m": [
+    0.68,
+    1.944,
+    0.935
+   ],
+   "target_m": [
+    0.68,
+    1.95,
+    null
+   ],
+   "triangles": 2692,
+   "materials": [
+    "white_paint",
+    "charcoal",
+    "sage",
+    "outdoor_fabric"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Length runs along Y with the head at +Y; the live loungers lie along X with feet toward +X (rotate 90 degrees).",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_lounger.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "garden_sofa_01",
    "name": "Rattan garden sofa",
    "family": "garden_sofa",
@@ -5435,6 +6038,132 @@
     "seat_height": 0.42
    },
    "preview": "docs/asset_previews/garden_sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_sofa_04",
+   "name": "Pallet sofa",
+   "family": "garden_sofa",
+   "category": "outdoor",
+   "room": "lounge corner, pergola",
+   "replaces": "_sofa_block() lounge corner",
+   "priority": 1,
+   "description": "Two stacked light-wood pallets and a pallet back with thick cream, striped and terracotta cushions.",
+   "blend": "assets/blender/outdoor/garden_sofa.blend",
+   "glb": "assets/models/outdoor/garden_sofa_04.glb",
+   "res_path": "res://assets/models/outdoor/garden_sofa_04.glb",
+   "size_m": [
+    2.0,
+    0.89,
+    0.839
+   ],
+   "target_m": [
+    2.0,
+    0.85,
+    null
+   ],
+   "triangles": 4800,
+   "materials": [
+    "wood_light",
+    "outdoor_fabric",
+    "outdoor_stripe",
+    "terracotta",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.42
+   },
+   "preview": "docs/asset_previews/garden_sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_swing_01",
+   "name": "A-frame swing bench",
+   "family": "garden_swing",
+   "category": "outdoor",
+   "room": "garden lawn, pergola",
+   "replaces": "(new garden seat)",
+   "priority": 2,
+   "description": "White A-frame with a hanging bench on chains, linen seat cushion and two pillows.",
+   "blend": "assets/blender/outdoor/garden_swing.blend",
+   "glb": "assets/models/outdoor/garden_swing_01.glb",
+   "res_path": "res://assets/models/outdoor/garden_swing_01.glb",
+   "size_m": [
+    2.04,
+    1.177,
+    2.011
+   ],
+   "target_m": [
+    null,
+    null,
+    2.0
+   ],
+   "triangles": 1632,
+   "materials": [
+    "white_paint",
+    "metal",
+    "outdoor_fabric",
+    "outdoor_stripe",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_swing.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_swing_02",
+   "name": "Rattan egg chair",
+   "family": "garden_swing",
+   "category": "outdoor",
+   "room": "garden lawn, pergola",
+   "replaces": "(new garden seat)",
+   "priority": 2,
+   "description": "Open-fronted rattan egg chair hanging from a curved black stand, cream and striped cushions.",
+   "blend": "assets/blender/outdoor/garden_swing.blend",
+   "glb": "assets/models/outdoor/garden_swing_02.glb",
+   "res_path": "res://assets/models/outdoor/garden_swing_02.glb",
+   "size_m": [
+    0.84,
+    0.962,
+    1.982
+   ],
+   "target_m": [
+    null,
+    null,
+    2.0
+   ],
+   "triangles": 1412,
+   "materials": [
+    "metal_black",
+    "metal",
+    "rattan",
+    "wicker",
+    "outdoor_fabric",
+    "outdoor_stripe"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_swing.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -5564,6 +6293,167 @@
    }
   },
   {
+   "id": "garden_table_04",
+   "name": "White lattice oval table",
+   "family": "garden_table",
+   "category": "outdoor",
+   "room": "pergola, balcony, terrace",
+   "replaces": "picnic_table, balcony_table, lounger side table",
+   "priority": 2,
+   "description": "White cast-metal oval table with a lattice top, curved legs and a ring stretcher.",
+   "blend": "assets/blender/outdoor/garden_table.blend",
+   "glb": "assets/models/outdoor/garden_table_04.glb",
+   "res_path": "res://assets/models/outdoor/garden_table_04.glb",
+   "size_m": [
+    1.6,
+    0.9,
+    0.766
+   ],
+   "target_m": [
+    null,
+    null,
+    0.75
+   ],
+   "triangles": 2272,
+   "materials": [
+    "white_paint",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.74
+   },
+   "preview": "docs/asset_previews/garden_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "outdoor_rug_01",
+   "name": "Striped jute rug",
+   "family": "outdoor_rug",
+   "category": "outdoor",
+   "room": "pergola, terrace, balcony",
+   "replaces": "pergola outdoor rug",
+   "priority": 3,
+   "description": "Natural rug with terracotta, cream and sage stripes and fringed ends.",
+   "blend": "assets/blender/outdoor/outdoor_rug.blend",
+   "glb": "assets/models/outdoor/outdoor_rug_01.glb",
+   "res_path": "res://assets/models/outdoor/outdoor_rug_01.glb",
+   "size_m": [
+    2.0,
+    3.14,
+    0.015
+   ],
+   "target_m": [
+    2.0,
+    null,
+    null
+   ],
+   "triangles": 888,
+   "materials": [
+    "rug_wool",
+    "terracotta",
+    "cream",
+    "outdoor_stripe",
+    "linen"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/outdoor_rug.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "outdoor_rug_02",
+   "name": "Round braided rug",
+   "family": "outdoor_rug",
+   "category": "outdoor",
+   "room": "pergola, terrace, balcony",
+   "replaces": "pergola outdoor rug",
+   "priority": 3,
+   "description": "Two-metre round rug in sage and cream rings.",
+   "blend": "assets/blender/outdoor/outdoor_rug.blend",
+   "glb": "assets/models/outdoor/outdoor_rug_02.glb",
+   "res_path": "res://assets/models/outdoor/outdoor_rug_02.glb",
+   "size_m": [
+    2.016,
+    2.016,
+    0.016
+   ],
+   "target_m": [
+    2.0,
+    null,
+    null
+   ],
+   "triangles": 3244,
+   "materials": [
+    "sage",
+    "cream",
+    "outdoor_stripe",
+    "linen_shadow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/outdoor_rug.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "outdoor_rug_03",
+   "name": "Diamond pattern rug",
+   "family": "outdoor_rug",
+   "category": "outdoor",
+   "room": "pergola, terrace, balcony",
+   "replaces": "pergola outdoor rug",
+   "priority": 3,
+   "description": "Cream rug with a terracotta border and alternating ochre and sage diamonds.",
+   "blend": "assets/blender/outdoor/outdoor_rug.blend",
+   "glb": "assets/models/outdoor/outdoor_rug_03.glb",
+   "res_path": "res://assets/models/outdoor/outdoor_rug_03.glb",
+   "size_m": [
+    2.0,
+    3.0,
+    0.019
+   ],
+   "target_m": [
+    2.0,
+    null,
+    null
+   ],
+   "triangles": 312,
+   "materials": [
+    "outdoor_fabric",
+    "terracotta",
+    "sage",
+    "ochre"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/outdoor_rug.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "parasol_01",
    "name": "Market parasol",
    "family": "parasol",
@@ -5637,6 +6527,128 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/parasol.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "park_bench_01",
+   "name": "Cast-iron park bench",
+   "family": "park_bench",
+   "category": "outdoor",
+   "room": "garden, park, pergola",
+   "replaces": "park benches, picnic benches",
+   "priority": 2,
+   "description": "Black scrolled cast-iron ends with teak slats on the seat and the reclined back.",
+   "blend": "assets/blender/outdoor/park_bench.blend",
+   "glb": "assets/models/outdoor/park_bench_01.glb",
+   "res_path": "res://assets/models/outdoor/park_bench_01.glb",
+   "size_m": [
+    1.6,
+    0.618,
+    0.846
+   ],
+   "target_m": [
+    1.6,
+    null,
+    null
+   ],
+   "triangles": 1740,
+   "materials": [
+    "metal_black",
+    "teak"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.45
+   },
+   "preview": "docs/asset_previews/park_bench.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "park_bench_02",
+   "name": "Teak garden bench",
+   "family": "park_bench",
+   "category": "outdoor",
+   "room": "garden, park, pergola",
+   "replaces": "park benches, picnic benches",
+   "priority": 2,
+   "description": "Teak bench with curved arms, a slatted back and a striped seat cushion.",
+   "blend": "assets/blender/outdoor/park_bench.blend",
+   "glb": "assets/models/outdoor/park_bench_02.glb",
+   "res_path": "res://assets/models/outdoor/park_bench_02.glb",
+   "size_m": [
+    1.55,
+    0.635,
+    0.92
+   ],
+   "target_m": [
+    1.6,
+    null,
+    null
+   ],
+   "triangles": 3656,
+   "materials": [
+    "teak",
+    "outdoor_stripe"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.45
+   },
+   "preview": "docs/asset_previews/park_bench.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "park_bench_03",
+   "name": "Stone and plank bench",
+   "family": "park_bench",
+   "category": "outdoor",
+   "room": "garden, park, pergola",
+   "replaces": "park benches, picnic benches",
+   "priority": 2,
+   "description": "Backless bench: a thick teak plank on two stone blocks with an ochre cushion.",
+   "blend": "assets/blender/outdoor/park_bench.blend",
+   "glb": "assets/models/outdoor/park_bench_03.glb",
+   "res_path": "res://assets/models/outdoor/park_bench_03.glb",
+   "size_m": [
+    1.602,
+    0.45,
+    0.531
+   ],
+   "target_m": [
+    1.6,
+    null,
+    null
+   ],
+   "triangles": 548,
+   "materials": [
+    "stone",
+    "teak",
+    "wood_dark",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.45
+   },
+   "preview": "docs/asset_previews/park_bench.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -6348,7 +7360,7 @@
    }
   }
  ],
- "generated": "2026-12-05 01:46",
+ "generated": "2026-12-05 01:52",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

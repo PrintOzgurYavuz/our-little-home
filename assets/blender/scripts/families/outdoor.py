@@ -432,6 +432,105 @@ def garden_lantern_03(a):
     a.add(sphere(0.03, (0, 0, 0.52), segments=8, rings=6), "stone")
 
 
+def bbq_04(a):
+    # Kamado egg grill set into a teak table with two side shelves.
+    w, d = 1.4, 0.6
+    leg_set(a, "teak", w, d, 0.78, style="square", inset=0.03, thick=0.06)
+    a.box("teak", (w, d, 0.04), (0, 0, 0.78), bevel=0.008)
+    a.box("teak", (w - 0.08, d - 0.08, 0.025), (0, 0, 0.2), bevel=0.004)
+    for sy in (-1, 1):
+        a.box("teak", (w - 0.08, 0.025, 0.1), (0, sy * (d / 2 - 0.02), 0.72), bevel=0.004)
+    egg = [(0.0, 0.42), (0.16, 0.44), (0.25, 0.55), (0.28, 0.7), (0.27, 0.82)]
+    a.add(lathe(egg, at=(0, 0, 0), segments=28, cap_top=False), "sage")
+    lid = [(0.272, 0.0), (0.26, 0.1), (0.2, 0.2), (0.1, 0.25), (0.0, 0.26)]
+    a.add(lathe(lid, at=(0, 0, 0.83), segments=28, cap_bottom=False), "sage")
+    a.add(torus(0.275, 0.01, at=(0, 0, 0.83), segments=28, minor_segments=4), "metal_black")
+    a.add(cylinder(0.05, 0.06, (0, 0, 1.11), segments=14), "metal_black")
+    a.add(cylinder(0.06, 0.01, (0, 0, 1.145), segments=14), "metal_black")
+    a.add(tube([(0, -0.25, 0.97), (0, -0.33, 0.97), (0, -0.33, 0.93)], 0.012, 6), "metal_black")
+    a.box("wood_dark", (0.14, 0.03, 0.03), (0, -0.34, 0.975), bevel=0.008)
+    a.box("metal_black", (0.1, 0.01, 0.06), (0, -0.25, 0.5))
+    for x in (-0.5, 0.5):
+        a.box("wood_mid", (0.25, 0.18, 0.03), (x, 0.05, 0.815), bevel=0.006)
+    a.add(cylinder(0.06, 0.15, (0.52, -0.12, 0.875), segments=14), "ceramic_white")
+    for k in range(3):
+        a.add(cylinder(0.005, 0.3, (0.5 + k * 0.025, -0.12, 0.95), segments=6, rot=(0.1 * (k - 1), 0.1, 0)), "stainless")
+
+
+def garden_sofa_04(a):
+    # Pallet sofa: two stacked pallets, a pallet back and thick outdoor cushions.
+    w, d = 2.0, 0.85
+    for z in (0.0, 0.14):
+        for k in range(9):
+            x = -w / 2 + 0.06 + k * (w - 0.12) / 8
+            a.box("wood_light", (0.1, d, 0.022), (x, 0, z + 0.131), bevel=0.003)
+        for y in (-d / 2 + 0.05, 0.0, d / 2 - 0.05):
+            a.box("wood_light", (w, 0.09, 0.1), (0, y, z + 0.06), bevel=0.006)
+    for k in range(7):
+        z = 0.32 + k * 0.065
+        a.box("wood_light", (w, 0.022, 0.055), (0, d / 2 - 0.04, z), bevel=0.003)
+    for x in (-w / 2 + 0.05, 0.0, w / 2 - 0.05):
+        a.box("wood_light", (0.09, 0.08, 0.5), (x, d / 2 - 0.0, 0.53), bevel=0.006)
+    for i in range(2):
+        a.add(cushion((w / 2 - 0.02, d - 0.12, 0.15), at=(-w / 4 + i * w / 2, -0.06, 0.36), round_=0.05, crown=0.15), "outdoor_fabric")
+    for x, mat in ((-0.55, "outdoor_stripe"), (0.0, "outdoor_fabric"), (0.55, "terracotta")):
+        a.add(cushion((0.55, 0.16, 0.42), at=(x, d / 2 - 0.16, 0.62), round_=0.06, crown=0.25, rot=(-0.2, 0, 0)), mat)
+    a.add(cushion((0.38, 0.12, 0.38), at=(0.72, 0.1, 0.6), round_=0.06, crown=0.35, rot=(-0.3, 0, -0.25)), "ochre")
+
+
+def garden_table_04(a):
+    # White cast-metal oval table with a lattice top and curved legs.
+    w, d, h = 1.6, 0.9, 0.75
+    ring = [((w / 2 - 0.025) * math.cos(2 * math.pi * k / 48), (d / 2 - 0.025) * math.sin(2 * math.pi * k / 48), h - 0.02) for k in range(49)]
+    a.add(tube(ring, 0.025, 8), "white_paint")
+    inner = cylinder(0.5, 0.006, segments=40)
+    bmesh.ops.scale(inner, vec=Vector((w - 0.12, d - 0.12, 1.0)), verts=inner.verts)
+    bmesh.ops.translate(inner, vec=Vector((0, 0, h - 0.031)), verts=inner.verts)
+    a.add(inner, "charcoal")
+    for k in range(-7, 8):
+        x = k * 0.09
+        half = (d - 0.12) / 2 * math.sqrt(max(0.0, 1 - (x / ((w - 0.12) / 2)) ** 2))
+        if half > 0.02:
+            a.box("white_paint", (0.018, half * 2, 0.024), (x, 0, h - 0.018))
+    for k in range(-4, 5):
+        y = k * 0.09
+        half = (w - 0.12) / 2 * math.sqrt(max(0.0, 1 - (y / ((d - 0.12) / 2)) ** 2))
+        if half > 0.02:
+            a.box("white_paint", (half * 2, 0.018, 0.024), (0, y, h - 0.018))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            leg = []
+            for k in range(9):
+                t = k / 8
+                spread = 0.21 * t * t
+                leg.append((sx * (0.45 + spread), sy * (0.22 + spread * 0.55), (h - 0.03) * (1 - t)))
+            a.add(tube(leg, 0.02, 8), "white_paint")
+    zr = 0.25
+    t = 1 - zr / (h - 0.03)
+    rx, ry = (0.45 + 0.21 * t * t) * math.sqrt(2), (0.22 + 0.21 * t * t * 0.55) * math.sqrt(2)
+    a.add(tube([(rx * math.cos(2 * math.pi * k / 40), ry * math.sin(2 * math.pi * k / 40), zr) for k in range(41)], 0.012, 6), "white_paint")
+
+
+def garden_lounger_04(a):
+    # White resin lounger with a curved body, back wheels and a sage cushion.
+    L, W = 1.95, 0.68
+    prof = [(-L / 2, 0.24), (-L / 2 + 0.3, 0.3), (0.1, 0.32), (0.3, 0.36), (0.55, 0.6), (L / 2 - 0.05, 0.86)]
+    for (y0, z0), (y1, z1) in zip(prof, prof[1:]):
+        ln = math.hypot(y1 - y0, z1 - z0)
+        ang = math.atan2(z1 - z0, y1 - y0)
+        a.box("white_paint", (W, ln + 0.03, 0.04), (0, (y0 + y1) / 2, (z0 + z1) / 2), rot=(ang, 0, 0), bevel=0.012)
+    for sx in (-1, 1):
+        a.box("white_paint", (0.05, 0.08, 0.24), (sx * (W / 2 - 0.05), -L / 2 + 0.12, 0.12), bevel=0.01)
+        a.box("white_paint", (0.05, 0.1, 0.3), (sx * (W / 2 - 0.05), 0.3, 0.17), bevel=0.01)
+        a.add(cylinder(0.08, 0.04, (sx * (W / 2 - 0.02), L / 2 - 0.25, 0.08), segments=16, axis="X", bevel=0.008), "charcoal")
+        a.box("white_paint", (0.05, 0.12, 0.42), (sx * (W / 2 - 0.05), L / 2 - 0.25, 0.3), rot=(-0.3, 0, 0), bevel=0.01)
+    for (y0, z0), (y1, z1) in zip(prof, prof[1:]):
+        ln = math.hypot(y1 - y0, z1 - z0)
+        ang = math.atan2(z1 - z0, y1 - y0)
+        a.add(cushion((W - 0.1, ln + 0.04, 0.06), at=(0, (y0 + y1) / 2, (z0 + z1) / 2 + 0.045), round_=0.025, crown=0.1, rot=(ang, 0, 0)), "sage")
+    a.add(cushion((W - 0.2, 0.16, 0.1), at=(0, L / 2 - 0.2, 0.86), round_=0.05, crown=0.3, rot=(0.95, 0, 0)), "outdoor_fabric")
+
+
 FAMILIES = [
     {"family": "bbq", "group": "outdoor", "category": "outdoor", "room": "terrace", "replaces": "_barbecue() in villa_garden_extras.gd",
      "priority": 1, "target": (None, None, None), "tolerance": 0.2, "tri_budget": 8000, "collision": "box",
@@ -439,6 +538,7 @@ FAMILIES = [
          {"id": "bbq_01", "name": "Gas grill cart", "build": bbq_01, "desc": "Black cart with stainless doors, side shelves, knobs, rounded hood and wheels."},
          {"id": "bbq_02", "name": "Terracotta kettle grill", "build": bbq_02, "desc": "Round kettle and lid on three legs with an ash pan and a wooden handle."},
          {"id": "bbq_03", "name": "Brick and stone barbecue", "build": bbq_03, "desc": "Built-in brick base with a wood store, glowing grill, stone chimney hood and teak shelf."},
+         {"id": "bbq_04", "name": "Kamado grill table", "build": bbq_04, "desc": "Sage ceramic egg grill set into a teak table with side boards and a tool jar."},
      ]},
     {"family": "garden_sofa", "group": "outdoor", "category": "outdoor", "room": "lounge corner, pergola",
      "replaces": "_sofa_block() lounge corner", "priority": 1, "target": (2.0, 0.85, None), "tolerance": 0.12,
@@ -447,6 +547,7 @@ FAMILIES = [
          {"id": "garden_sofa_01", "name": "Rattan garden sofa", "build": garden_sofa_01, "desc": "Woven rattan frame with cream seat and back cushions and a striped pillow."},
          {"id": "garden_sofa_02", "name": "Teak slatted sofa", "build": garden_sofa_02, "desc": "Slatted teak bench-sofa with a striped seat pad and two pillows."},
          {"id": "garden_sofa_03", "name": "Low lounge sofa", "build": garden_sofa_03, "desc": "Charcoal tube frame with deep sage cushions and an ochre pillow."},
+         {"id": "garden_sofa_04", "name": "Pallet sofa", "build": garden_sofa_04, "desc": "Two stacked light-wood pallets and a pallet back with thick cream, striped and terracotta cushions."},
      ]},
     {"family": "garden_armchair", "group": "outdoor", "category": "outdoor", "room": "lounge corner, pool deck",
      "replaces": "(new seat type)", "priority": 2, "target": (0.8, 0.8, None), "tolerance": 0.15, "tri_budget": 5000,
@@ -470,6 +571,7 @@ FAMILIES = [
          {"id": "garden_table_01", "name": "Teak dining table", "build": garden_table_01, "desc": "1.6 m slatted teak table with a parasol collar."},
          {"id": "garden_table_02", "name": "Mosaic bistro table", "build": garden_table_02, "desc": "Round tiled top in terracotta, blue, cream, ochre and sage on a tripod base."},
          {"id": "garden_table_03", "name": "Picnic table", "build": garden_table_03, "desc": "Light wood picnic table with attached benches and A-frame legs."},
+         {"id": "garden_table_04", "name": "White lattice oval table", "build": garden_table_04, "desc": "White cast-metal oval table with a lattice top, curved legs and a ring stretcher."},
      ]},
     {"family": "garden_lounger", "group": "outdoor", "category": "outdoor", "room": "pool deck", "replaces": "_lounger() in villa_exterior.gd",
      "priority": 1, "target": (0.68, 1.95, None), "tolerance": 0.1, "tri_budget": 4000, "collision": "box",
@@ -478,6 +580,7 @@ FAMILIES = [
          {"id": "garden_lounger_01", "name": "Teak lounger", "build": garden_lounger_01, "desc": "Slatted teak lounger with raised back, cream pad, striped head pillow and wheels."},
          {"id": "garden_lounger_02", "name": "Rattan daybed lounger", "build": garden_lounger_02, "desc": "Woven rattan base with curved sides and a thick sage mattress."},
          {"id": "garden_lounger_03", "name": "Sling deck lounger", "build": garden_lounger_03, "desc": "White metal frame with a striped canvas sling and a head pillow."},
+         {"id": "garden_lounger_04", "name": "Curved resin lounger", "build": garden_lounger_04, "desc": "White curved lounger body with back wheels and a segmented sage cushion."},
      ]},
     {"family": "planter", "group": "outdoor", "category": "plants", "room": "terrace, pergola, pool deck",
      "replaces": "PergolaPot, PotPlant (villa_garden_extras.gd)", "priority": 2, "target": (None, None, None), "tolerance": 0.2,

@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **156** in **44** families (manifest written 2026-12-05 01:46).
+- Assets: **181** in **53** families (manifest written 2026-12-05 01:52).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -19,6 +19,7 @@ Contents:
 - [camera](#camera) (5)
 - [armchair](#armchair) (6)
 - [bar_stool](#bar-stool) (4)
+- [bathtub](#bathtub) (2)
 - [bed_bench](#bed-bench) (3)
 - [bed_double](#bed-double) (6)
 - [bed_single](#bed-single) (5)
@@ -36,14 +37,17 @@ Contents:
 - [side_table](#side-table) (3)
 - [sideboard](#sideboard) (3)
 - [sofa](#sofa) (6)
+- [toilet](#toilet) (2)
 - [tv_unit](#tv-unit) (3)
 - [vanity](#vanity) (3)
 - [wardrobe](#wardrobe) (3)
 - [refrigerator](#refrigerator) (3)
 - [television](#television) (3)
 - [floor_lamp](#floor-lamp) (4)
+- [laundry_basket](#laundry-basket) (3)
 - [rug](#rug) (4)
 - [table_lamp](#table-lamp) (4)
+- [towel_stand](#towel-stand) (2)
 - [toy](#toy) (3)
 - [vase](#vase) (3)
 - [wall_clock](#wall-clock) (3)
@@ -52,14 +56,19 @@ Contents:
 - [flower_vase](#flower-vase) (4)
 - [plant](#plant) (5)
 - [planter](#planter) (3)
-- [bbq](#bbq) (3)
+- [bbq](#bbq) (4)
+- [bird_bath](#bird-bath) (2)
+- [fire_table](#fire-table) (2)
 - [garden_armchair](#garden-armchair) (2)
 - [garden_chair](#garden-chair) (3)
 - [garden_lantern](#garden-lantern) (3)
-- [garden_lounger](#garden-lounger) (3)
-- [garden_sofa](#garden-sofa) (3)
-- [garden_table](#garden-table) (3)
+- [garden_lounger](#garden-lounger) (4)
+- [garden_sofa](#garden-sofa) (4)
+- [garden_swing](#garden-swing) (2)
+- [garden_table](#garden-table) (4)
+- [outdoor_rug](#outdoor-rug) (3)
 - [parasol](#parasol) (2)
+- [park_bench](#park-bench) (3)
 
 ## camera
 
@@ -125,6 +134,21 @@ Contents:
 - `bar_stool_02` (`assets/models/furniture/bar_stool_02.glb`): Black metal frame, tan leather seat and a low back pad.
 - `bar_stool_03` (`assets/models/furniture/bar_stool_03.glb`): Woven rattan drum body with a sage seat cushion.
 - `bar_stool_04` (`assets/models/furniture/bar_stool_04.glb`): Oak stool with a cane back panel, linen seat pad and a brass foot ring.
+
+## bathtub
+
+- Category `furniture`, priority P2, room: ensuite.
+- Replaces: bathtub.
+- Blender source: `assets/blender/furniture/bathtub.blend`.
+- Contact sheet: [bathtub.jpg](asset_previews/bathtub.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bathtub_01` | Freestanding oval tub | 1.71 × 0.81 × 0.96 | 1194 | box | generated | ok | ok |
+| `bathtub_02` | Clawfoot roll-top tub | 1.65 × 0.81 × 0.65 | 2298 | box | generated | ok | ok |
+
+- `bathtub_01` (`assets/models/furniture/bathtub_01.glb`): White oval tub with a rolled rim and a floor-standing brass mixer.
+- `bathtub_02` (`assets/models/furniture/bathtub_02.glb`): Sage-painted outside, white inside, rolled rim, brass ball-and-claw feet and a brass spout.
 
 ## bed_bench
 
@@ -453,6 +477,22 @@ Contents:
 - `sofa_05` (`assets/models/furniture/sofa_05.glb`): Low track arms with corduroy wales, channel back, three seat cushions on a walnut plinth.
 - `sofa_06` (`assets/models/furniture/sofa_06.glb`): Rolled arms level with the back, button-tufted tan leather, turned dark feet.
 
+## toilet
+
+- Category `furniture`, priority P3, room: WC, ensuite.
+- Replaces: toilet_wc, toilet.
+- Blender source: `assets/blender/furniture/toilet.blend`.
+- Contact sheet: [toilet.jpg](asset_previews/toilet.jpg)
+- Note: Cistern or frame against the wall (+Y in Blender, -Z in Godot).
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `toilet_01` | Close-coupled toilet | 0.40 × 0.64 × 0.83 | 1240 | box | generated | ok | ok |
+| `toilet_02` | Wall-hung toilet | 0.54 × 0.68 × 1.19 | 1760 | box | generated | ok | ok |
+
+- `toilet_01` (`assets/models/furniture/toilet_01.glb`): White ceramic pedestal bowl with seat, closed lid and a rounded cistern with a chrome button.
+- `toilet_02` (`assets/models/furniture/toilet_02.glb`): Wall-hung bowl on a boxed-in frame with a brass flush plate, travertine ledge and a small plant.
+
 ## tv_unit
 
 - Category `furniture`, priority P1, room: living.
@@ -560,6 +600,23 @@ Contents:
 - `floor_lamp_03` (`assets/models/decor/floor_lamp_03.glb`): Round ribbed paper lantern on a slim black stand.
 - `floor_lamp_04` (`assets/models/decor/floor_lamp_04.glb`): Turned wooden column and a blush pleated shade.
 
+## laundry_basket
+
+- Category `decor`, priority P3, room: ensuite, bedrooms.
+- Replaces: laundry_basket.
+- Blender source: `assets/blender/decor/laundry_basket.blend`.
+- Contact sheet: [laundry_basket.jpg](asset_previews/laundry_basket.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `laundry_basket_01` | Lidded wicker basket | 0.45 × 0.45 × 0.57 | 1382 | cylinder | generated | ok | ok |
+| `laundry_basket_02` | Linen X-frame hamper | 0.43 × 0.43 × 0.58 | 710 | cylinder | generated | ok | ok |
+| `laundry_basket_03` | Seagrass belly basket | 0.50 × 0.45 × 0.55 | 1986 | cylinder | generated | ok | ok |
+
+- `laundry_basket_01` (`assets/models/decor/laundry_basket_01.glb`): Tapered woven basket with rattan bands, a lid and a wooden knob.
+- `laundry_basket_02` (`assets/models/decor/laundry_basket_02.glb`): Linen bag hung in a crossed oak frame with a pink towel on top.
+- `laundry_basket_03` (`assets/models/decor/laundry_basket_03.glb`): Round-bellied seagrass basket with rope handles and a folded sage towel.
+
 ## rug
 
 - Category `decor`, priority P2, room: all rooms.
@@ -598,6 +655,21 @@ Contents:
 - `table_lamp_02` (`assets/models/decor/table_lamp_02.glb`): Rounded mushroom cap on a slim stem.
 - `table_lamp_03` (`assets/models/decor/table_lamp_03.glb`): Bent brass arm and a small sage dome.
 - `table_lamp_04` (`assets/models/decor/table_lamp_04.glb`): Cream house with a pink roof and glowing windows.
+
+## towel_stand
+
+- Category `decor`, priority P2, room: ensuite, WC.
+- Replaces: towel_stand.
+- Blender source: `assets/blender/decor/towel_stand.blend`.
+- Contact sheet: [towel_stand.jpg](asset_previews/towel_stand.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `towel_stand_01` | Oak ladder towel rail | 0.54 × 0.29 × 0.99 | 876 | box | generated | ok | ok |
+| `towel_stand_02` | Brass valet stand | 0.52 × 0.18 × 0.99 | 1424 | box | generated | ok | ok |
+
+- `towel_stand_01` (`assets/models/decor/towel_stand_01.glb`): Oak ladder leaning on the wall with a striped cream towel and a pink hand towel.
+- `towel_stand_02` (`assets/models/decor/towel_stand_02.glb`): Freestanding brass stand on a flat foot with two staggered bars, a white and an ochre towel.
 
 ## toy
 
@@ -756,10 +828,42 @@ Contents:
 | `bbq_01` | Gas grill cart | 1.40 × 0.61 × 1.23 | 1232 | box | generated | ok | ok |
 | `bbq_02` | Terracotta kettle grill | 0.73 × 0.64 × 1.17 | 1276 | box | generated | ok | ok |
 | `bbq_03` | Brick and stone barbecue | 1.46 × 0.69 × 1.90 | 1004 | box | generated | ok | ok |
+| `bbq_04` | Kamado grill table | 1.40 × 0.66 × 1.15 | 2064 | box | generated | ok | ok |
 
 - `bbq_01` (`assets/models/outdoor/bbq_01.glb`): Black cart with stainless doors, side shelves, knobs, rounded hood and wheels.
 - `bbq_02` (`assets/models/outdoor/bbq_02.glb`): Round kettle and lid on three legs with an ash pan and a wooden handle.
 - `bbq_03` (`assets/models/outdoor/bbq_03.glb`): Built-in brick base with a wood store, glowing grill, stone chimney hood and teak shelf.
+- `bbq_04` (`assets/models/outdoor/bbq_04.glb`): Sage ceramic egg grill set into a teak table with side boards and a tool jar.
+
+## bird_bath
+
+- Category `outdoor`, priority P3, room: garden.
+- Replaces: (new garden decor).
+- Blender source: `assets/blender/outdoor/bird_bath.blend`.
+- Contact sheet: [bird_bath.jpg](asset_previews/bird_bath.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bird_bath_01` | Stone bird bath | 0.50 × 0.50 × 0.80 | 1182 | cylinder | generated | ok | ok |
+| `bird_bath_02` | Ceramic tripod bird bath | 0.50 × 0.50 × 0.70 | 1216 | cylinder | generated | ok | ok |
+
+- `bird_bath_01` (`assets/models/outdoor/bird_bath_01.glb`): Turned stone plinth, baluster and basin with water and a little robin on the rim.
+- `bird_bath_02` (`assets/models/outdoor/bird_bath_02.glb`): Glazed teal bowl with water and pebbles on a black metal tripod.
+
+## fire_table
+
+- Category `outdoor`, priority P2, room: pergola, terrace.
+- Replaces: pergola fire table.
+- Blender source: `assets/blender/outdoor/fire_table.blend`.
+- Contact sheet: [fire_table.jpg](asset_previews/fire_table.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `fire_table_01` | Concrete fire table | 1.04 × 1.04 × 0.65 | 1814 | box | generated | ok | ok |
+| `fire_table_02` | Rust fire bowl | 0.96 × 0.96 × 0.64 | 1072 | box | generated | ok | ok |
+
+- `fire_table_01` (`assets/models/outdoor/fire_table_01.glb`): Square concrete table with a black burner tray, lava stones and low flames.
+- `fire_table_02` (`assets/models/outdoor/fire_table_02.glb`): Wide rust-coloured bowl on three black legs with crossed logs and flames.
 
 ## garden_armchair
 
@@ -824,10 +928,12 @@ Contents:
 | `garden_lounger_01` | Teak lounger | 0.66 × 1.95 × 0.97 | 2396 | box | generated | ok | ok |
 | `garden_lounger_02` | Rattan daybed lounger | 0.70 × 1.95 × 0.78 | 1128 | box | generated | ok | ok |
 | `garden_lounger_03` | Sling deck lounger | 0.61 × 1.87 × 0.87 | 458 | box | generated | ok | ok |
+| `garden_lounger_04` | Curved resin lounger | 0.68 × 1.94 × 0.94 | 2692 | box | generated | ok | ok |
 
 - `garden_lounger_01` (`assets/models/outdoor/garden_lounger_01.glb`): Slatted teak lounger with raised back, cream pad, striped head pillow and wheels.
 - `garden_lounger_02` (`assets/models/outdoor/garden_lounger_02.glb`): Woven rattan base with curved sides and a thick sage mattress.
 - `garden_lounger_03` (`assets/models/outdoor/garden_lounger_03.glb`): White metal frame with a striped canvas sling and a head pillow.
+- `garden_lounger_04` (`assets/models/outdoor/garden_lounger_04.glb`): White curved lounger body with back wheels and a segmented sage cushion.
 
 ## garden_sofa
 
@@ -842,10 +948,27 @@ Contents:
 | `garden_sofa_01` | Rattan garden sofa | 2.00 × 0.86 × 0.89 | 3172 | box | generated | ok | ok |
 | `garden_sofa_02` | Teak slatted sofa | 2.00 × 0.80 × 0.86 | 2724 | box | generated | ok | ok |
 | `garden_sofa_03` | Low lounge sofa | 2.00 × 0.90 × 0.76 | 1064 | box | generated | ok | ok |
+| `garden_sofa_04` | Pallet sofa | 2.00 × 0.89 × 0.84 | 4800 | box | generated | ok | ok |
 
 - `garden_sofa_01` (`assets/models/outdoor/garden_sofa_01.glb`): Woven rattan frame with cream seat and back cushions and a striped pillow.
 - `garden_sofa_02` (`assets/models/outdoor/garden_sofa_02.glb`): Slatted teak bench-sofa with a striped seat pad and two pillows.
 - `garden_sofa_03` (`assets/models/outdoor/garden_sofa_03.glb`): Charcoal tube frame with deep sage cushions and an ochre pillow.
+- `garden_sofa_04` (`assets/models/outdoor/garden_sofa_04.glb`): Two stacked light-wood pallets and a pallet back with thick cream, striped and terracotta cushions.
+
+## garden_swing
+
+- Category `outdoor`, priority P2, room: garden lawn, pergola.
+- Replaces: (new garden seat).
+- Blender source: `assets/blender/outdoor/garden_swing.blend`.
+- Contact sheet: [garden_swing.jpg](asset_previews/garden_swing.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `garden_swing_01` | A-frame swing bench | 2.04 × 1.18 × 2.01 | 1632 | box | generated | ok | ok |
+| `garden_swing_02` | Rattan egg chair | 0.84 × 0.96 × 1.98 | 1412 | box | generated | ok | ok |
+
+- `garden_swing_01` (`assets/models/outdoor/garden_swing_01.glb`): White A-frame with a hanging bench on chains, linen seat cushion and two pillows.
+- `garden_swing_02` (`assets/models/outdoor/garden_swing_02.glb`): Open-fronted rattan egg chair hanging from a curved black stand, cream and striped cushions.
 
 ## garden_table
 
@@ -860,10 +983,29 @@ Contents:
 | `garden_table_01` | Teak dining table | 1.60 × 0.89 × 0.78 | 1656 | box | generated | ok | ok |
 | `garden_table_02` | Mosaic bistro table | 0.90 × 0.90 × 0.76 | 1260 | box | generated | ok | ok |
 | `garden_table_03` | Picnic table | 1.80 × 1.55 × 0.76 | 1268 | box | generated | ok | ok |
+| `garden_table_04` | White lattice oval table | 1.60 × 0.90 × 0.77 | 2272 | box | generated | ok | ok |
 
 - `garden_table_01` (`assets/models/outdoor/garden_table_01.glb`): 1.6 m slatted teak table with a parasol collar.
 - `garden_table_02` (`assets/models/outdoor/garden_table_02.glb`): Round tiled top in terracotta, blue, cream, ochre and sage on a tripod base.
 - `garden_table_03` (`assets/models/outdoor/garden_table_03.glb`): Light wood picnic table with attached benches and A-frame legs.
+- `garden_table_04` (`assets/models/outdoor/garden_table_04.glb`): White cast-metal oval table with a lattice top, curved legs and a ring stretcher.
+
+## outdoor_rug
+
+- Category `outdoor`, priority P3, room: pergola, terrace, balcony.
+- Replaces: pergola outdoor rug.
+- Blender source: `assets/blender/outdoor/outdoor_rug.blend`.
+- Contact sheet: [outdoor_rug.jpg](asset_previews/outdoor_rug.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `outdoor_rug_01` | Striped jute rug | 2.00 × 3.14 × 0.01 | 888 | none | generated | ok | ok |
+| `outdoor_rug_02` | Round braided rug | 2.02 × 2.02 × 0.02 | 3244 | none | generated | ok | ok |
+| `outdoor_rug_03` | Diamond pattern rug | 2.00 × 3.00 × 0.02 | 312 | none | generated | ok | ok |
+
+- `outdoor_rug_01` (`assets/models/outdoor/outdoor_rug_01.glb`): Natural rug with terracotta, cream and sage stripes and fringed ends.
+- `outdoor_rug_02` (`assets/models/outdoor/outdoor_rug_02.glb`): Two-metre round rug in sage and cream rings.
+- `outdoor_rug_03` (`assets/models/outdoor/outdoor_rug_03.glb`): Cream rug with a terracotta border and alternating ochre and sage diamonds.
 
 ## parasol
 
@@ -879,3 +1021,21 @@ Contents:
 
 - `parasol_01` (`assets/models/outdoor/parasol_01.glb`): Round cream canopy with a striped fringe on a teak pole.
 - `parasol_02` (`assets/models/outdoor/parasol_02.glb`): Square striped canopy offset from a charcoal post on a cross base.
+
+## park_bench
+
+- Category `outdoor`, priority P2, room: garden, park, pergola.
+- Replaces: park benches, picnic benches.
+- Blender source: `assets/blender/outdoor/park_bench.blend`.
+- Contact sheet: [park_bench.jpg](asset_previews/park_bench.jpg)
+- Anchors: seat_height 0.45 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `park_bench_01` | Cast-iron park bench | 1.60 × 0.62 × 0.85 | 1740 | box | generated | ok | ok |
+| `park_bench_02` | Teak garden bench | 1.55 × 0.64 × 0.92 | 3656 | box | generated | ok | ok |
+| `park_bench_03` | Stone and plank bench | 1.60 × 0.45 × 0.53 | 548 | box | generated | ok | ok |
+
+- `park_bench_01` (`assets/models/outdoor/park_bench_01.glb`): Black scrolled cast-iron ends with teak slats on the seat and the reclined back.
+- `park_bench_02` (`assets/models/outdoor/park_bench_02.glb`): Teak bench with curved arms, a slatted back and a striped seat cushion.
+- `park_bench_03` (`assets/models/outdoor/park_bench_03.glb`): Backless bench: a thick teak plank on two stone blocks with an ochre cushion.

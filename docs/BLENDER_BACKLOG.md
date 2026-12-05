@@ -98,52 +98,52 @@ Priority, from the top:
 ## Batch 12 — bathrooms
 
 ### towel_stand (`towel_stand`, 0.55×0.30×1.00) — new family
-- [ ] `towel_stand_01` Oak ladder towel rail with draped towels.
-- [ ] `towel_stand_02` Brass valet stand with two bars.
+- [x] `towel_stand_01` Oak ladder towel rail with draped towels.
+- [x] `towel_stand_02` Brass valet stand with two bars.
 
 ### laundry_basket (`laundry_basket`, 0.45 Ø × 0.55) — new family
-- [ ] `laundry_basket_01` Woven wicker basket with a lid.
-- [ ] `laundry_basket_02` Linen hamper on a wooden frame.
-- [ ] `laundry_basket_03` Seagrass belly basket with rope handles.
+- [x] `laundry_basket_01` Woven wicker basket with a lid.
+- [x] `laundry_basket_02` Linen hamper on a wooden frame.
+- [x] `laundry_basket_03` Seagrass belly basket with rope handles.
 
 ### toilet (`toilet_wc`, `toilet`, 0.40×0.65×0.80) — new family
-- [ ] `toilet_01` Close-coupled ceramic toilet with a cistern.
-- [ ] `toilet_02` Wall-hung style toilet with a flush plate.
+- [x] `toilet_01` Close-coupled ceramic toilet with a cistern.
+- [x] `toilet_02` Wall-hung style toilet with a flush plate.
 
 ### bathtub (`bathtub`, 1.70×0.80×0.55) — new family
-- [ ] `bathtub_01` Freestanding oval tub.
-- [ ] `bathtub_02` Clawfoot roll-top tub with brass feet.
+- [x] `bathtub_01` Freestanding oval tub.
+- [x] `bathtub_02` Clawfoot roll-top tub with brass feet.
 
 ## Batch 13 — garden
 
 ### park_bench (park benches, 1.60×0.60×0.85) — new family
-- [ ] `park_bench_01` Cast-iron frame bench with wooden slats.
-- [ ] `park_bench_02` Teak garden bench with curved arms.
-- [ ] `park_bench_03` Backless stone-and-wood bench.
+- [x] `park_bench_01` Cast-iron frame bench with wooden slats.
+- [x] `park_bench_02` Teak garden bench with curved arms.
+- [x] `park_bench_03` Backless stone-and-wood bench.
 
 ### garden_swing (new, 2.00×1.20×2.00) — new family
-- [ ] `garden_swing_01` A-frame wooden swing bench with cushions.
-- [ ] `garden_swing_02` Hanging rattan egg chair on a stand.
+- [x] `garden_swing_01` A-frame wooden swing bench with cushions.
+- [x] `garden_swing_02` Hanging rattan egg chair on a stand.
 
 ### bird_bath (new, 0.50 Ø × 0.75) — new family
-- [ ] `bird_bath_01` Stone bird bath on a pedestal.
-- [ ] `bird_bath_02` Ceramic bowl bird bath on a metal tripod.
+- [x] `bird_bath_01` Stone bird bath on a pedestal.
+- [x] `bird_bath_02` Ceramic bowl bird bath on a metal tripod.
 
 ### fire_table (the pergola fire table, 1.00×1.00×0.45) — new family
-- [ ] `fire_table_01` Square concrete fire table with glowing coals.
-- [ ] `fire_table_02` Round metal fire bowl on legs.
+- [x] `fire_table_01` Square concrete fire table with a burner tray, lava stones and flames (a glass guard rendered as an opaque box, so it was left out).
+- [x] `fire_table_02` Round metal fire bowl on legs.
 
 ## Batch 14 — outdoor variants and outdoor rugs
 
-- [ ] `garden_lounger_04` Wicker daybed lounger with a canopy-free cushion.
-- [ ] `garden_sofa_04` Teak frame sofa with deep cushions.
-- [ ] `bbq_04` Kettle charcoal grill on three legs.
-- [ ] `garden_table_04` Round mosaic bistro table.
+- [x] `garden_lounger_04` Curved white resin lounger with back wheels (changed: a rattan daybed already exists as `garden_lounger_02`).
+- [x] `garden_sofa_04` Pallet sofa with thick cushions (changed: a teak sofa already exists as `garden_sofa_02`).
+- [x] `bbq_04` Kamado egg grill set into a teak table (changed: a kettle grill already exists as `bbq_02`).
+- [x] `garden_table_04` White lattice oval table (changed: a mosaic bistro table already exists as `garden_table_02`).
 
 ### outdoor_rug (pergola rug, 2.00×3.00) — new family
-- [ ] `outdoor_rug_01` Striped jute-look rug.
-- [ ] `outdoor_rug_02` Round woven rug.
-- [ ] `outdoor_rug_03` Geometric diamond rug.
+- [x] `outdoor_rug_01` Striped jute-look rug.
+- [x] `outdoor_rug_02` Round woven rug.
+- [x] `outdoor_rug_03` Geometric diamond rug.
 
 ## Batch 15 — special props (models only, no interaction change)
 
@@ -225,3 +225,6 @@ Priority, from the top:
 | 2026-12-05 03:00 | sofa_05–06, armchair_05–06, coffee_table_04–05 | Batch 9. New palette colours `travertine` and `boucle`. |
 | 2026-12-05 03:20 | bed_double_05–06, bed_single_04–05, nightstand_04 | Batch 10. Two ideas changed to avoid repeating existing beds. Four-poster is 2.05 m tall. |
 | 2026-12-05 03:40 | dining_table_04–05, dining_chair_05–06, bar_stool_04 | Batch 11. Three ideas changed so they don't repeat existing designs. |
+| 2026-12-05 04:10 | towel_stand ×2, laundry_basket ×3, toilet ×2, bathtub ×2 | Batch 12, new module `families/bath_garden.py`. |
+| 2026-12-05 04:35 | park_bench ×3, garden_swing ×2, bird_bath ×2, fire_table ×2, outdoor_rug ×3 | Batch 13 and the rugs of batch 14. |
+| 2026-12-05 05:00 | bbq_04, garden_sofa_04, garden_table_04, garden_lounger_04 | Batch 14. All four ideas changed: the planned ones already existed. |

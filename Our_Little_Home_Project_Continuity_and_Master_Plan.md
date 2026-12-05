@@ -2094,3 +2094,9 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 - Ideas that would have repeated an existing design were swapped for new ones; `docs/BLENDER_BACKLOG.md` notes each change.
 - Python `__pycache__` folders were committed by mistake earlier; they are now untracked and ignored.
 - Library now 156 models; verify, Godot import and `asset_library_test` pass.
+
+### 5 December 2026 --- Blender backlog batches 12-14 (25 models, not placed)
+
+- Bathrooms (new `families/bath_garden.py`): towel_stand ×2, laundry_basket ×3, toilet ×2, bathtub ×2.
+- Garden: park_bench ×3, garden_swing ×2, bird_bath ×2, fire_table ×2, outdoor_rug ×3; plus bbq_04, garden_sofa_04, garden_table_04, garden_lounger_04.
+- Library now 181 models; verify, Godot import and `asset_library_test` pass.
