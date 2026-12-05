@@ -67,6 +67,14 @@ var _viewer_tween: Tween
 var _lock_label: Label
 ## True while a sealed (not yet openable) letter is shown.
 var is_locked_view: bool = false
+## True while an unread letter is shown folded with its seal unbroken.
+var is_sealed_view: bool = false
+## The outside of the folded letter: what it says on it, and its seal.
+var _seal_cover: Control
+var _seal_cover_label: Label
+var _seal_cover_to: Label
+var _viewer_open_button: Button
+var _open_confirm: Control
 var _delete_dialog: ConfirmationDialog
 
 
@@ -105,8 +113,9 @@ func open_letter_viewer(letter_id: String, from_mailbox: bool = false) -> void:
 		_show_locked_letter(letter, from_mailbox)
 		return
 	if not letter.opened:
-		# First time this letter is read: a small chime as the seal breaks.
-		AudioManager.play_effect(ProceduralAudio.chime(), AudioManager.SFX_BUS, "chime", 0.5, 1.0, -8.0)
+		# Unread: it stays folded and sealed until the reader chooses Open.
+		_show_sealed_letter(letter, from_mailbox)
+		return
 	result = SaveManager.mark_letter_opened(letter_id)
 	if result.has("error"):
 		push_error(str(result["error"]))
@@ -121,9 +130,93 @@ func open_letter_viewer(letter_id: String, from_mailbox: bool = false) -> void:
 	_update_place_buttons(letter)
 	_lock_label.hide()
 	is_locked_view = false
+	_set_seal_cover(false, letter)
 	_show_screen(_viewer_panel)
 	is_open = true
 	is_viewer_open = true
+	_play_unfold()
+
+
+## An unread letter: folded, wax seal unbroken, "Open when..." (or its
+## title) written on the outside. Nothing is marked read until the reader
+## presses Open and confirms.
+func _show_sealed_letter(letter: LetterRecord, from_mailbox: bool) -> void:
+	_return_to_mailbox = from_mailbox
+	_previewing_editor = false
+	_select_letter(letter.id)
+	_show_letter(letter.title, letter.body, SaveManager.get_letter_open_when(letter), letter.sender_label, letter.recipient_label)
+	_viewer_edit_button.text = "F   Edit"
+	_viewer_back_button.text = "Back to the desk"
+	_viewer_back_button.visible = from_mailbox
+	_update_place_buttons(letter)
+	_lock_label.hide()
+	is_locked_view = false
+	_set_seal_cover(true, letter)
+	_viewer_open_button.visible = true
+	_show_screen(_viewer_panel)
+	is_open = true
+	is_viewer_open = true
+	_hold_folded()
+	AudioManager.play_effect(ProceduralAudio.paper(), AudioManager.SFX_BUS, "paper", 0.2, 1.1, -6.0)
+
+
+## Shows or hides the outside of the folded letter.
+func _set_seal_cover(sealed: bool, letter: LetterRecord) -> void:
+	is_sealed_view = sealed
+	_open_confirm.hide()
+	_viewer_open_button.visible = false
+	_seal_cover.visible = sealed or is_locked_view
+	if letter == null or not _seal_cover.visible:
+		return
+	# Its "Open when..." sentence or Open When category; a plain letter
+	# shows its title.
+	var outside: String = letter.open_when_text.strip_edges()
+	if outside == "" and letter.category_id != "regular":
+		outside = SaveManager.get_letter_open_when(letter)
+	if outside == "":
+		outside = letter.title.strip_edges()
+	_seal_cover_label.text = outside
+	_seal_cover_to.text = "To " + letter.recipient_label if letter.recipient_label.strip_edges() != "" else ""
+	_seal_cover_to.visible = _seal_cover_to.text != ""
+
+
+## The folded letter settles in without opening.
+func _hold_folded() -> void:
+	if _viewer_tween != null:
+		_viewer_tween.kill()
+	_fold_material.set_shader_parameter("fold", 1.0)
+	_viewer_paper.pivot_offset = VIEWER_PAPER_SIZE * 0.5
+	_viewer_paper.scale = Vector2(0.9, 0.9)
+	_viewer_paper.rotation_degrees = -4.0
+	_viewer_tween = create_tween()
+	_viewer_tween.tween_property(_viewer_paper, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## "Open" pressed: ask first, the seal cannot be put back.
+func _ask_to_open() -> void:
+	if not is_sealed_view:
+		return
+	_viewer_open_button.visible = false
+	_open_confirm.show()
+
+
+func _cancel_open() -> void:
+	_open_confirm.hide()
+	_viewer_open_button.visible = is_sealed_view
+
+
+## Confirmed: the seal breaks with a small chime and the letter unfolds.
+func _break_seal() -> void:
+	if not is_sealed_view or _selected_id == "":
+		return
+	var result: Dictionary = SaveManager.mark_letter_opened(_selected_id)
+	if result.has("error"):
+		_open_confirm.hide()
+		_lock_label.text = "Could not open the letter: %s" % str(result["error"])
+		_lock_label.show()
+		return
+	AudioManager.play_effect(ProceduralAudio.chime(), AudioManager.SFX_BUS, "chime", 0.5, 1.0, -8.0)
+	_set_seal_cover(false, null)
 	_play_unfold()
 
 
@@ -144,6 +237,7 @@ func _show_locked_letter(letter: LetterRecord, from_mailbox: bool) -> void:
 	_viewer_back_button.visible = from_mailbox
 	_update_place_buttons(letter)
 	is_locked_view = true
+	_set_seal_cover(false, letter)
 	_show_screen(_viewer_panel)
 	is_open = true
 	is_viewer_open = true
@@ -177,6 +271,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	if key.physical_keycode == KEY_F:
 		_edit_viewed_letter()
+		get_viewport().set_input_as_handled()
+	elif key.physical_keycode == KEY_O and is_sealed_view and not _open_confirm.visible:
+		_ask_to_open()
 		get_viewport().set_input_as_handled()
 
 
@@ -382,6 +479,7 @@ func _build_viewer() -> void:
 	_lock_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_lock_label.hide()
 	_viewer_panel.add_child(_lock_label)
+	_build_seal_cover()
 
 	var hints: HBoxContainer = HBoxContainer.new()
 	hints.name = "ViewerButtons"
@@ -392,11 +490,90 @@ func _build_viewer() -> void:
 	hints.offset_right = -36
 	hints.offset_bottom = -30
 	_viewer_panel.add_child(hints)
+	_viewer_open_button = _add_key_hint(hints, "O   Open", _ask_to_open)
+	_viewer_open_button.name = "OpenSealedLetterButton"
+	_viewer_open_button.visible = false
 	_viewer_back_button = _add_key_hint(hints, "Back to the desk", _back_from_viewer)
 	_viewer_take_button = _add_key_hint(hints, "Take it to hang up", _take_viewed_letter)
 	_viewer_drawer_button = _add_key_hint(hints, "Put it in the drawer", _drawer_viewed_letter)
 	_viewer_edit_button = _add_key_hint(hints, "F   Edit", _edit_viewed_letter)
 	_viewer_close_button = _add_key_hint(hints, "E   Close", close_ui)
+
+
+## The outside of the folded letter (its lower half on screen): the "Open
+## when..." line in handwriting, who it is for, and a red wax seal. Below
+## it, the "Are you sure?" question shown after Open, above the letter.
+func _build_seal_cover() -> void:
+	_seal_cover = Control.new()
+	_seal_cover.name = "SealCover"
+	_seal_cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_seal_cover.set_anchors_preset(Control.PRESET_CENTER)
+	_seal_cover.offset_left = -VIEWER_PAPER_SIZE.x / 2.0 + 40.0
+	_seal_cover.offset_right = VIEWER_PAPER_SIZE.x / 2.0 - 40.0
+	_seal_cover.offset_top = 24.0
+	_seal_cover.offset_bottom = VIEWER_PAPER_SIZE.y / 2.0 - 20.0
+	_seal_cover.hide()
+	_viewer_panel.add_child(_seal_cover)
+	var column: VBoxContainer = VBoxContainer.new()
+	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.add_theme_constant_override("separation", 10)
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_seal_cover.add_child(column)
+	_seal_cover_label = _make_label("", 40, INK_COLOR)
+	_seal_cover_label.name = "SealCoverText"
+	_seal_cover_label.add_theme_font_override("font", HANDWRITING_FONT)
+	_seal_cover_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_seal_cover_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(_seal_cover_label)
+	_seal_cover_to = _make_label("", 18, INK_MUTED_COLOR)
+	_seal_cover_to.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(_seal_cover_to)
+	var seal_row: CenterContainer = CenterContainer.new()
+	seal_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(seal_row)
+	var seal: Panel = Panel.new()
+	seal.name = "WaxSeal"
+	seal.custom_minimum_size = Vector2(58, 58)
+	seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var wax: StyleBoxFlat = StyleBoxFlat.new()
+	wax.bg_color = Color(0.62, 0.11, 0.12)
+	wax.set_corner_radius_all(29)
+	wax.border_color = Color(0.45, 0.06, 0.07)
+	wax.set_border_width_all(4)
+	wax.shadow_color = Color(0, 0, 0, 0.25)
+	wax.shadow_size = 3
+	seal.add_theme_stylebox_override("panel", wax)
+	seal_row.add_child(seal)
+	var heart: Label = _make_label("♥", 26, Color(0.85, 0.45, 0.42))
+	heart.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	heart.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heart.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	seal.add_child(heart)
+
+	_open_confirm = PanelContainer.new()
+	_open_confirm.name = "OpenConfirm"
+	_open_confirm.add_theme_stylebox_override("panel", _panel_style(Color(0.10, 0.08, 0.07, 0.92), 14, 18))
+	_open_confirm.set_anchors_preset(Control.PRESET_CENTER)
+	_open_confirm.offset_left = -260
+	_open_confirm.offset_right = 260
+	# In the empty space above the folded letter.
+	_open_confirm.offset_top = -150.0
+	_open_confirm.offset_bottom = -30.0
+	_open_confirm.hide()
+	_viewer_panel.add_child(_open_confirm)
+	var confirm_column: VBoxContainer = _make_column(_open_confirm, 10)
+	var question: Label = _make_label("Are you sure you want to open it?\nOnce the seal is broken it cannot be sealed again.", 17, LIGHT_TEXT_COLOR)
+	question.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	confirm_column.add_child(question)
+	var answers: HBoxContainer = HBoxContainer.new()
+	answers.alignment = BoxContainer.ALIGNMENT_CENTER
+	answers.add_theme_constant_override("separation", 12)
+	confirm_column.add_child(answers)
+	var yes: Button = _add_key_hint(answers, "Yes, open it", _break_seal)
+	yes.name = "ConfirmOpenButton"
+	var no: Button = _add_key_hint(answers, "Not yet", _cancel_open)
+	no.name = "CancelOpenButton"
 
 
 # --- Small builders ---------------------------------------------------------
@@ -556,6 +733,9 @@ func _show_screen(screen: Control) -> void:
 	_backdrop.show()
 	_mailbox_panel.hide()
 	_viewer_panel.hide()
+	if screen != _viewer_panel:
+		is_sealed_view = false
+		_open_confirm.hide()
 	screen.show()
 	_backdrop.color = Color(0.03, 0.02, 0.02, 0.86 if screen == _viewer_panel else 0.78)
 	var tween: Tween = create_tween()

@@ -2007,3 +2007,31 @@ Owner's next wishes, sent while 0.1.6 was being finished.
     the flush position. Screenshot checked; owner's data unchanged.
 -   From now on: no itch.io release per batch and GitHub push only every
     few batches (owner's wish); batches are committed locally.
+
+### 5 December 2026 --- sealed letters wait for Open
+
+-   An unread letter no longer opens by itself. Interacting with it (on a
+    wall, a board, the fridge, or from the desk drawer) shows it folded in
+    the viewer with its wax seal unbroken. The outside says its "Open
+    when..." sentence; without one its Open When category; a plain letter
+    shows its title. "To ..." is added when the letter names a reader.
+-   An "O   Open" button (key O) asks first: "Are you sure you want to
+    open it? Once the seal is broken it cannot be sealed again." with
+    "Yes, open it" and "Not yet". Only "Yes" marks the letter read, plays
+    the chime and unfolds it. "Not yet" leaves it folded and unread.
+    Letters already read unfold straight away as before.
+-   `letter_ui.gd`: `_show_sealed_letter`, `_set_seal_cover`,
+    `_hold_folded`, `_ask_to_open`, `_cancel_open`, `_break_seal`,
+    `_build_seal_cover`, `is_sealed_view`.
+-   `letter_system_test` checks the whole flow (stays folded, not marked
+    read, cover text, Not yet, Yes, a read letter unfolds at once). It now
+    counts letters relative to what the store already holds and uses
+    another board when the fridge is full. `tools/letter_shot` also saves
+    the sealed and the confirm screens.
+-   Lesson: a first draft of the test hit a script error mid-way (it used
+    a fridge note node that had been rebuilt). The test still printed
+    "passed" and left its test letters ("Fridge note 0-6" and others) in
+    the local letter store. Found with the owner-data checksums, the store
+    was put back from the backup taken before the session, and the
+    checksums matched again. The suite script now also counts
+    "SCRIPT ERROR" lines per test.

@@ -99,6 +99,7 @@ func _run_tests() -> void:
 			"Birthday letters should carry a birthday condition without a date lock."
 		)
 
+	var sad_before: int = SaveManager.get_letters_for_category("sad").size()
 	var update_result: Dictionary = SaveManager.update_letter(
 		created.id,
 		"An edited note",
@@ -109,7 +110,7 @@ func _run_tests() -> void:
 	)
 	_check(not update_result.has("error"), "Existing letters should be editable.")
 	_check(
-		SaveManager.get_letters_for_category("sad").size() == 1,
+		SaveManager.get_letters_for_category("sad").size() == sad_before + 1,
 		"Letters should be grouped using their selected category."
 	)
 	SaveManager._load_letters()
@@ -188,6 +189,9 @@ func _run_tests() -> void:
 	if birthday != null:
 		letter_ui._open_mailbox_letter(birthday.id)
 		_check(letter_ui.is_viewer_open, "Selecting a mailbox item should open the dedicated letter viewer.")
+		_check(letter_ui.is_sealed_view and not SaveManager.get_letter(birthday.id).opened, "An unread letter should wait sealed for Open.")
+		letter_ui._ask_to_open()
+		letter_ui._break_seal()
 		_check(SaveManager.get_letter(birthday.id).opened, "Reading a letter should mark it opened.")
 		_check(
 			_mailbox_has_status(letter_ui, birthday.title, "Opened"),
@@ -285,25 +289,63 @@ func _test_pinning(game: Node, letter_ui: LetterUI) -> void:
 		fridge.get_pinned_letter_nodes().size() == fridge.get_slot_count(),
 		"Every pinned fridge letter should appear on the fridge (%d before)." % before_fridge
 	)
+	# The house may already hold the reader's own fridge letters: use the first
+	# test letter that actually went up.
 	var note: PinnedLetter = null
 	for node: PinnedLetter in fridge.get_pinned_letter_nodes():
-		if node.letter_id == pinned_ids[0]:
+		if pinned_ids.has(node.letter_id) and (note == null or pinned_ids.find(node.letter_id) < pinned_ids.find(note.letter_id)):
 			note = node
-	_check(note != null, "The first pinned letter should be on the fridge door.")
+	if note == null and capacity_left == 0:
+		# The fridge is full of the reader's own letters: hang a test letter
+		# on another board instead.
+		for board: Node in get_tree().get_nodes_in_group("letter_boards"):
+			var other: LetterBoard = board as LetterBoard
+			if other == fridge or SaveManager.set_letter_pin(pinned_ids[0], other.spot_id).has("error"):
+				continue
+			for node: PinnedLetter in other.get_pinned_letter_nodes():
+				if node.letter_id == pinned_ids[0]:
+					note = node
+			break
+	if note != null:
+		pinned_ids.erase(note.letter_id)
+		pinned_ids.push_front(note.letter_id)
+	_check(note != null, "A pinned test letter should be on a board.")
 	if note != null:
 		var title_label: Label3D = note.get_node("FrontFlap/Title")
 		var category_label: Label3D = note.get_node("FrontFlap/Category")
 		_check(
-			category_label.text == "Open When You're Sad" and title_label.text == "Fridge note 0",
+			category_label.text == "Open When You're Sad" and title_label.text == SaveManager.get_letter(note.letter_id).title,
 			"A pinned letter should show its open-when label and title."
 		)
 		_check(note.has_node("FrontFlap/WaxSeal"), "Unread pinned letters should carry a wax seal.")
 		note.interact(null)
-		_check(letter_ui.is_viewer_open, "Interacting with a pinned letter should open it.")
-		_check(letter_ui.get_fold_amount() > 0.9, "The letter should start folded in half.")
+		_check(letter_ui.is_viewer_open, "Interacting with a pinned letter should show it.")
+		_check(letter_ui.is_sealed_view, "An unread letter should be shown sealed, not opened.")
 		await get_tree().create_timer(1.6, true).timeout
-		_check(letter_ui.get_fold_amount() < 0.01, "The letter should unfold to be read.")
-		_check(SaveManager.get_letter(pinned_ids[0]).opened, "Reading a pinned letter should mark it opened.")
+		_check(letter_ui.get_fold_amount() > 0.99, "A sealed letter should stay folded on its own.")
+		_check(not SaveManager.get_letter(pinned_ids[0]).opened, "Looking at a sealed letter should not mark it opened.")
+		_check(letter_ui._seal_cover.visible and letter_ui._seal_cover_label.text == "Open When You're Sad", "The folded letter should show its open-when text.")
+		var open_button: Button = letter_ui.find_child("OpenSealedLetterButton", true, false)
+		_check(open_button != null and open_button.visible, "A sealed letter should offer an Open button.")
+		open_button.pressed.emit()
+		_check(letter_ui._open_confirm.visible, "Open should ask 'are you sure?' first.")
+		_check(not SaveManager.get_letter(pinned_ids[0]).opened, "Asking should not open the letter yet.")
+		(letter_ui.find_child("CancelOpenButton", true, false) as Button).pressed.emit()
+		_check(not letter_ui._open_confirm.visible and letter_ui.is_sealed_view, "Not yet should keep the seal.")
+		_check(letter_ui.get_fold_amount() > 0.99, "Not yet should leave the letter folded.")
+		open_button.pressed.emit()
+		(letter_ui.find_child("ConfirmOpenButton", true, false) as Button).pressed.emit()
+		_check(SaveManager.get_letter(pinned_ids[0]).opened, "Confirming should mark the letter opened.")
+		_check(not letter_ui.is_sealed_view and not letter_ui._seal_cover.visible, "Confirming should break the seal.")
+		await get_tree().create_timer(1.6, true).timeout
+		_check(letter_ui.get_fold_amount() < 0.01, "The letter should unfold once opened.")
+		letter_ui.close_ui()
+		# Already read: it unfolds straight away next time. (Breaking the seal
+		# rebuilds the board, so open it by id rather than through the old node.)
+		letter_ui.open_letter_viewer(pinned_ids[0])
+		_check(not letter_ui.is_sealed_view, "A letter already read should not be sealed again.")
+		await get_tree().create_timer(1.6, true).timeout
+		_check(letter_ui.get_fold_amount() < 0.01, "A read letter should unfold straight away.")
 		letter_ui.close_ui()
 
 	# The desk editor no longer picks a spot: it offers "take it in hand",

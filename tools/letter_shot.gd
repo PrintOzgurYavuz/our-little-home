@@ -55,6 +55,15 @@ func _ready() -> void:
 		print("saved ", shot[0], " at ", shot[2])
 	# The viewer with the new buttons.
 	UIManager.open_letter_viewer(board_letter.id)
+	var letter_ui: LetterUI = game.get_node("LetterUI")
+	await get_tree().create_timer(1.0).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("letter_sealed.png"))
+	letter_ui._ask_to_open()
+	await get_tree().create_timer(0.5).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join("letter_sealed_confirm.png"))
+	letter_ui._break_seal()
 	await get_tree().create_timer(2.5).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("letter_viewer.png"))
