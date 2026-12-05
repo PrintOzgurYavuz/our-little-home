@@ -1,0 +1,308 @@
+extends Node3D
+class_name CustomizableObject
+## A placed model whose surfaces can take materials from the material library.
+##
+## Slots come from the model's own imported materials: every surface that uses
+## the Blender material "linen" belongs to the slot "linen", whatever mesh it is
+## on. A slot's category ("fabric") decides which library materials fit it.
+##
+## Changes are made with per-instance surface overrides
+## (MeshInstance3D.set_surface_override_material), so the imported scene, its
+## meshes and its materials are never edited, and two copies of the same model
+## can wear different materials. "Original" removes the override again.
+##
+## Choices are saved per object_id through SaveManager (object_materials.json).
+## The object shows a preview until keep_changes() or discard_preview().
+
+signal appearance_changed(customizable: CustomizableObject)
+
+const MATERIAL_LIBRARY = preload("res://scripts/customization/material_library.gd")
+const ASSET_CATALOG = preload("res://scripts/customization/asset_catalog.gd")
+const GROUP: String = "customizable_objects"
+const ORIGINAL: String = ""
+
+## Stable id used in the save file, for example "villa:sofa" or "sandbox:sofa_a".
+@export var object_id: String = ""
+## Asset id from assets/models/asset_library.json, when the model comes from it.
+@export var asset_id: String = ""
+@export var display_name: String = ""
+## Adds a box the player can aim at; interacting opens the material panel.
+@export var add_interaction: bool = true
+
+## slot_id -> {"label", "category", "source", "targets": [[MeshInstance3D, surface, original_override]]}
+var _slots: Dictionary = {}
+var _slot_order: Array[String] = []
+## slot_id -> material id ("" = original) for choices not saved yet.
+var _preview: Dictionary = {}
+var _scanned: bool = false
+var _target: Node
+
+
+## Builds a customisable object from a library asset. Returns null when the
+## asset or its scene is missing.
+static func from_asset(new_object_id: String, new_asset_id: String) -> CustomizableObject:
+	var path: String = ASSET_CATALOG.scene_path(new_asset_id)
+	if path == "" or not ResourceLoader.exists(path):
+		push_warning("Customisable object %s: asset %s has no scene." % [new_object_id, new_asset_id])
+		return null
+	var scene: PackedScene = load(path) as PackedScene
+	if scene == null:
+		return null
+	var object: CustomizableObject = CustomizableObject.new()
+	object.object_id = new_object_id
+	object.asset_id = new_asset_id
+	object.name = new_object_id.validate_node_name().replace(":", "_")
+	object.add_child(scene.instantiate())
+	return object
+
+
+func _ready() -> void:
+	add_to_group(GROUP)
+	if display_name == "":
+		display_name = ASSET_CATALOG.display_name(asset_id) if asset_id != "" else name.capitalize()
+	scan_slots()
+	if add_interaction:
+		_add_interaction_box()
+	if not SaveManager.object_materials_changed.is_connected(_on_saved_choices_changed):
+		SaveManager.object_materials_changed.connect(_on_saved_choices_changed)
+	apply_saved()
+
+
+func _exit_tree() -> void:
+	if SaveManager.object_materials_changed.is_connected(_on_saved_choices_changed):
+		SaveManager.object_materials_changed.disconnect(_on_saved_choices_changed)
+
+
+## Finds the customisable surfaces. Safe to call again after the model changes.
+func scan_slots() -> void:
+	_slots = {}
+	_slot_order = []
+	var hint: String = ASSET_CATALOG.kind_hint(asset_id) if asset_id != "" else name
+	for mesh_instance: MeshInstance3D in _mesh_instances(self):
+		if mesh_instance.mesh == null:
+			continue
+		for surface: int in mesh_instance.mesh.get_surface_count():
+			var source: Material = mesh_instance.mesh.surface_get_material(surface)
+			if source == null:
+				continue
+			var slot_id: String = slot_id_for(source.resource_name)
+			if slot_id == "":
+				continue
+			var category: String = MATERIAL_LIBRARY.slot_category_for(slot_id, hint, source)
+			if category == "":
+				continue
+			if not _slots.has(slot_id):
+				_slots[slot_id] = {
+					"label": _slot_label(slot_id, category),
+					"category": category,
+					"source": source.resource_name,
+					"targets": [],
+				}
+				_slot_order.append(slot_id)
+			(_slots[slot_id]["targets"] as Array).append([
+				mesh_instance, surface, mesh_instance.get_surface_override_material(surface)
+			])
+	_scanned = true
+
+
+## Imported names can carry Blender's ".001" suffixes; slots use the clean name.
+static func slot_id_for(source_name: String) -> String:
+	var clean: String = source_name.to_lower().strip_edges()
+	var dot: int = clean.find(".")
+	if dot > 0:
+		clean = clean.substr(0, dot)
+	var pattern: RegEx = RegEx.new()
+	pattern.compile("^[a-z0-9_]{1,48}$")
+	return clean if pattern.search(clean) != null else ""
+
+
+func slot_ids() -> Array[String]:
+	return _slot_order.duplicate()
+
+
+func has_slot(slot_id: String) -> bool:
+	return _slots.has(slot_id)
+
+
+func slot_label(slot_id: String) -> String:
+	return str(_slots.get(slot_id, {}).get("label", slot_id))
+
+
+func slot_category(slot_id: String) -> String:
+	return str(_slots.get(slot_id, {}).get("category", ""))
+
+
+func surface_count(slot_id: String) -> int:
+	return (_slots.get(slot_id, {}).get("targets", []) as Array).size()
+
+
+## Library materials this slot accepts, its own category first.
+func compatible_materials(slot_id: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for category: String in MATERIAL_LIBRARY.compatible_categories(slot_category(slot_id)):
+		result.append_array(MATERIAL_LIBRARY.materials_in(category))
+	return result
+
+
+func can_use(slot_id: String, material_id: String) -> bool:
+	if not has_slot(slot_id):
+		return false
+	return material_id == ORIGINAL or MATERIAL_LIBRARY.is_compatible(slot_category(slot_id), material_id)
+
+
+## Saved choices for this object: slot_id -> material id.
+func saved_choices() -> Dictionary:
+	return SaveManager.get_object_materials(object_id)
+
+
+## What the slot shows now, previewed or saved ("" = original).
+func current_choice(slot_id: String) -> String:
+	if _preview.has(slot_id):
+		return str(_preview[slot_id])
+	return str(saved_choices().get(slot_id, ORIGINAL))
+
+
+## Shows a material on one slot without saving. Returns "" or an error.
+func preview_material(slot_id: String, material_id: String) -> String:
+	if not has_slot(slot_id):
+		return "This object has no '%s' surface." % slot_id
+	if not can_use(slot_id, material_id):
+		return "%s does not suit the %s." % [MATERIAL_LIBRARY.get_entry(material_id).get("name", material_id), slot_label(slot_id).to_lower()]
+	_preview[slot_id] = material_id
+	_show(slot_id, material_id)
+	appearance_changed.emit(self)
+	return ""
+
+
+func has_unsaved_changes() -> bool:
+	var saved: Dictionary = saved_choices()
+	for slot_id: String in _preview:
+		if str(_preview[slot_id]) != str(saved.get(slot_id, ORIGINAL)):
+			return true
+	return false
+
+
+## Saves the previewed slots. Returns "" or the save error (then the preview stays).
+func keep_changes() -> String:
+	if _preview.is_empty():
+		return ""
+	var next: Dictionary = saved_choices()
+	for slot_id: String in _preview:
+		if str(_preview[slot_id]) == ORIGINAL:
+			next.erase(slot_id)
+		else:
+			next[slot_id] = str(_preview[slot_id])
+	var error: String = SaveManager.set_object_materials(object_id, asset_id, next)
+	if error != "":
+		return error
+	_preview = {}
+	apply_saved()
+	return ""
+
+
+## Drops the preview and shows the saved look again.
+func discard_preview() -> void:
+	_preview = {}
+	apply_saved()
+
+
+## Previews "original" on every slot (still needs keep_changes()).
+func preview_all_original() -> void:
+	for slot_id: String in _slot_order:
+		_preview[slot_id] = ORIGINAL
+		_show(slot_id, ORIGINAL)
+	appearance_changed.emit(self)
+
+
+## Shows the saved look. Saved slots this model does not have, and materials
+## that no longer exist or no longer fit, are left out (and kept in the file).
+func apply_saved() -> void:
+	if not _scanned:
+		return
+	var saved: Dictionary = saved_choices()
+	for slot_id: String in _slot_order:
+		var choice: String = str(_preview.get(slot_id, saved.get(slot_id, ORIGINAL)))
+		if not can_use(slot_id, choice):
+			choice = ORIGINAL
+		_show(slot_id, choice)
+	appearance_changed.emit(self)
+
+
+## The material a surface shows now (for tests and tools).
+func shown_material(slot_id: String, index: int = 0) -> Material:
+	var targets: Array = _slots.get(slot_id, {}).get("targets", [])
+	if index >= targets.size():
+		return null
+	var target: Array = targets[index]
+	var mesh_instance: MeshInstance3D = target[0]
+	return mesh_instance.get_active_material(int(target[1]))
+
+
+func _show(slot_id: String, material_id: String) -> void:
+	var material: Material = null if material_id == ORIGINAL else MATERIAL_LIBRARY.get_material(material_id)
+	for target: Array in _slots[slot_id]["targets"]:
+		var mesh_instance: MeshInstance3D = target[0]
+		if not is_instance_valid(mesh_instance):
+			continue
+		# "Original" puts back whatever override the scene itself had (usually none).
+		mesh_instance.set_surface_override_material(int(target[1]), material if material != null else target[2])
+
+
+func _on_saved_choices_changed(changed_id: String) -> void:
+	if changed_id == "" or changed_id == object_id:
+		if changed_id == "":
+			_preview = {}
+		apply_saved()
+
+
+func _slot_label(slot_id: String, category: String) -> String:
+	return "%s (%s)" % [MATERIAL_LIBRARY.category_name(category), slot_id.replace("_", " ")]
+
+
+func _mesh_instances(root: Node) -> Array[MeshInstance3D]:
+	var result: Array[MeshInstance3D] = []
+	if root is MeshInstance3D:
+		result.append(root as MeshInstance3D)
+	for child: Node in root.get_children():
+		if child == _target:
+			continue
+		result.append_array(_mesh_instances(child))
+	return result
+
+
+## A box around the model, on the interaction layer, that opens the panel.
+func _add_interaction_box() -> void:
+	var bounds: AABB = _local_bounds(self, Transform3D())
+	if bounds.size.x <= 0.0 or bounds.size.y <= 0.0 or bounds.size.z <= 0.0:
+		return
+	var body: CustomizeTarget = CustomizeTarget.new()
+	body.name = "CustomizeTarget"
+	body.customizable = self
+	body.display_name = display_name
+	body.interaction_prompt = "Change the materials of the %s" % display_name.to_lower()
+	var shape: CollisionShape3D = CollisionShape3D.new()
+	var box: BoxShape3D = BoxShape3D.new()
+	box.size = bounds.size
+	shape.shape = box
+	shape.position = bounds.get_center()
+	body.add_child(shape)
+	_target = body
+	add_child(body)
+
+
+func _local_bounds(node: Node, parent_transform: Transform3D) -> AABB:
+	var transform: Transform3D = parent_transform
+	if node != self and node is Node3D:
+		transform = parent_transform * (node as Node3D).transform
+	var result: AABB = AABB()
+	var has_result: bool = false
+	if node is MeshInstance3D and (node as MeshInstance3D).mesh != null:
+		result = transform * (node as MeshInstance3D).get_aabb()
+		has_result = true
+	for child: Node in node.get_children():
+		var child_bounds: AABB = _local_bounds(child, transform)
+		if child_bounds.size == Vector3.ZERO:
+			continue
+		result = child_bounds if not has_result else result.merge(child_bounds)
+		has_result = true
+	return result

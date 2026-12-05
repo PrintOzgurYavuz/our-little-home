@@ -1,0 +1,1827 @@
+{
+ "schema_version": 1,
+ "categories": {
+  "wood": "Wood",
+  "painted": "Painted and lacquer",
+  "fabric": "Fabric",
+  "leather": "Leather",
+  "metal": "Metal",
+  "stone": "Stone",
+  "ceramic": "Ceramic",
+  "glass": "Glass",
+  "plastic": "Plastic and laminate",
+  "concrete": "Concrete",
+  "natural": "Rattan and fibre",
+  "decorative": "Decorative"
+ },
+ "slot_compatibility": {
+  "wood": [
+   "wood",
+   "painted"
+  ],
+  "painted": [
+   "painted",
+   "wood",
+   "plastic"
+  ],
+  "fabric": [
+   "fabric",
+   "leather"
+  ],
+  "leather": [
+   "leather",
+   "fabric"
+  ],
+  "metal": [
+   "metal",
+   "painted"
+  ],
+  "stone": [
+   "stone",
+   "concrete",
+   "ceramic"
+  ],
+  "ceramic": [
+   "ceramic",
+   "stone",
+   "painted"
+  ],
+  "glass": [
+   "glass"
+  ],
+  "plastic": [
+   "plastic",
+   "painted"
+  ],
+  "concrete": [
+   "concrete",
+   "stone"
+  ],
+  "natural": [
+   "natural",
+   "wood"
+  ],
+  "decorative": [
+   "decorative",
+   "painted",
+   "metal"
+  ]
+ },
+ "soft_words": [
+  "sofa",
+  "armchair",
+  "bed",
+  "rug",
+  "chair",
+  "cushion",
+  "pouf",
+  "ottoman",
+  "bench",
+  "beanbag",
+  "bean_bag",
+  "blanket",
+  "curtain",
+  "pillow",
+  "lounger",
+  "daybed",
+  "headboard",
+  "stool",
+  "throw",
+  "towel",
+  "hammock"
+ ],
+ "source_materials": {
+  "wood_light": "wood",
+  "wood_mid": "wood",
+  "wood_dark": "wood",
+  "wood_walnut": "wood",
+  "oak": "wood",
+  "teak": "wood",
+  "ash": "wood",
+  "birch": "wood",
+  "knotty_pine": "wood",
+  "reclaimed": "wood",
+  "mahogany": "wood",
+  "linen": "fabric",
+  "linen_shadow": "fabric",
+  "sofa": "fabric",
+  "velvet": "fabric",
+  "pink_fabric": "fabric",
+  "plush": "fabric",
+  "denim": "fabric",
+  "boucle": "fabric",
+  "felt_grey": "fabric",
+  "velvet_emerald": "fabric",
+  "velvet_blush": "fabric",
+  "velvet_navy": "fabric",
+  "outdoor_fabric": "fabric",
+  "outdoor_stripe": "fabric",
+  "rug_wool": "fabric",
+  "damask": "fabric",
+  "leather_tan": "leather",
+  "leather_dark": "leather",
+  "leatherette": "leather",
+  "cognac": "leather",
+  "metal": "metal",
+  "metal_black": "metal",
+  "chrome": "metal",
+  "stainless": "metal",
+  "brass": "metal",
+  "gold": "metal",
+  "steel_raw": "metal",
+  "stone": "stone",
+  "marble": "stone",
+  "marble_vein": "stone",
+  "travertine": "stone",
+  "concrete": "concrete",
+  "ceramic_white": "ceramic",
+  "ceramic_glaze": "ceramic",
+  "ceramic_blue": "ceramic",
+  "glass": "glass",
+  "smoked_glass": "glass",
+  "laminate_white": "plastic",
+  "red_vinyl": "plastic",
+  "retro_yellow": "plastic",
+  "memphis_pink": "plastic",
+  "memphis_teal": "plastic",
+  "rubber": "plastic",
+  "appliance": "painted",
+  "appliance_mint": "painted",
+  "appliance_cream": "painted",
+  "white_paint": "painted",
+  "deco_green": "painted",
+  "wicker": "natural",
+  "rattan": "natural",
+  "macrame": "natural",
+  "sheepskin": "decorative",
+  "cream": "auto",
+  "sage": "auto",
+  "rose": "auto",
+  "pink_light": "auto",
+  "ochre": "auto",
+  "terracotta": "auto",
+  "rust": "auto",
+  "navy": "auto",
+  "charcoal": "auto",
+  "matte_white": "auto",
+  "warm_grey": "auto",
+  "dusty_blue": "auto",
+  "mustard": "auto",
+  "teal": "auto",
+  "burnt_orange": "auto",
+  "chalk_white": "auto",
+  "emerald": "auto",
+  "plum": "auto",
+  "burgundy": "auto",
+  "faded_rose": "auto",
+  "avocado": "auto",
+  "lamp_glow": null,
+  "lampshade": null,
+  "fire_glow": null,
+  "screen": null,
+  "screen_on": null,
+  "flash_white": null,
+  "lens_glass": null,
+  "mirror": null,
+  "leaf": null,
+  "leaf_light": null,
+  "leaf_dark": null,
+  "stem": null,
+  "soil": null,
+  "flower_pink": null,
+  "flower_cream": null,
+  "flower_orange": null,
+  "flower_yellow": null,
+  "flower_lilac": null,
+  "book_rust": null,
+  "book_sage": null,
+  "book_blue": null,
+  "book_cream": null
+ },
+ "materials": [
+  {
+   "id": "wood_oak_light",
+   "name": "Light oak",
+   "category": "wood",
+   "color": [
+    0.824,
+    0.706,
+    0.549
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "scandinavian",
+    "minimalist"
+   ]
+  },
+  {
+   "id": "wood_oak",
+   "name": "Natural oak",
+   "category": "wood",
+   "color": [
+    0.761,
+    0.604,
+    0.42
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "scandinavian",
+    "rustic"
+   ]
+  },
+  {
+   "id": "wood_birch",
+   "name": "Birch",
+   "category": "wood",
+   "color": [
+    0.89,
+    0.82,
+    0.682
+   ],
+   "roughness": 0.65,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "scandinavian"
+   ]
+  },
+  {
+   "id": "wood_ash",
+   "name": "Pale ash",
+   "category": "wood",
+   "color": [
+    0.863,
+    0.78,
+    0.647
+   ],
+   "roughness": 0.65,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "minimalist"
+   ]
+  },
+  {
+   "id": "wood_pine",
+   "name": "Honey pine",
+   "category": "wood",
+   "color": [
+    0.784,
+    0.576,
+    0.353
+   ],
+   "roughness": 0.7,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "rustic"
+   ]
+  },
+  {
+   "id": "wood_teak",
+   "name": "Teak",
+   "category": "wood",
+   "color": [
+    0.58,
+    0.4,
+    0.247
+   ],
+   "roughness": 0.65,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "mid_century"
+   ]
+  },
+  {
+   "id": "wood_cherry",
+   "name": "Cherry",
+   "category": "wood",
+   "color": [
+    0.557,
+    0.306,
+    0.2
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "classic"
+   ]
+  },
+  {
+   "id": "wood_walnut",
+   "name": "Walnut",
+   "category": "wood",
+   "color": [
+    0.42,
+    0.29,
+    0.2
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "mid_century",
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "wood_dark_walnut",
+   "name": "Dark walnut",
+   "category": "wood",
+   "color": [
+    0.29,
+    0.196,
+    0.141
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "classic",
+    "vintage"
+   ]
+  },
+  {
+   "id": "wood_mahogany",
+   "name": "Mahogany",
+   "category": "wood",
+   "color": [
+    0.353,
+    0.141,
+    0.086
+   ],
+   "roughness": 0.45,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "classic"
+   ]
+  },
+  {
+   "id": "wood_ebony",
+   "name": "Ebony stain",
+   "category": "wood",
+   "color": [
+    0.169,
+    0.129,
+    0.11
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "modern_luxury",
+    "industrial"
+   ]
+  },
+  {
+   "id": "wood_whitewashed",
+   "name": "Whitewashed oak",
+   "category": "wood",
+   "color": [
+    0.902,
+    0.863,
+    0.796
+   ],
+   "roughness": 0.7,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "rustic",
+    "scandinavian"
+   ]
+  },
+  {
+   "id": "wood_greywashed",
+   "name": "Grey-washed oak",
+   "category": "wood",
+   "color": [
+    0.659,
+    0.631,
+    0.588
+   ],
+   "roughness": 0.7,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "minimalist",
+    "industrial"
+   ]
+  },
+  {
+   "id": "wood_reclaimed",
+   "name": "Reclaimed timber",
+   "category": "wood",
+   "color": [
+    0.431,
+    0.329,
+    0.251
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Wood098",
+    "tile": 0.45,
+    "strength": 0.25
+   },
+   "styles": [
+    "industrial",
+    "rustic"
+   ]
+  },
+  {
+   "id": "painted_chalk_white",
+   "name": "Chalk white",
+   "category": "painted",
+   "color": [
+    0.937,
+    0.922,
+    0.886
+   ],
+   "roughness": 0.7,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_warm_white",
+   "name": "Warm white",
+   "category": "painted",
+   "color": [
+    0.949,
+    0.91,
+    0.847
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_cream",
+   "name": "Cream",
+   "category": "painted",
+   "color": [
+    0.929,
+    0.89,
+    0.8
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_greige",
+   "name": "Greige",
+   "category": "painted",
+   "color": [
+    0.812,
+    0.769,
+    0.706
+   ],
+   "roughness": 0.65,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_warm_grey",
+   "name": "Warm grey",
+   "category": "painted",
+   "color": [
+    0.604,
+    0.58,
+    0.549
+   ],
+   "roughness": 0.65,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_charcoal",
+   "name": "Charcoal",
+   "category": "painted",
+   "color": [
+    0.18,
+    0.18,
+    0.188
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_black",
+   "name": "Satin black",
+   "category": "painted",
+   "color": [
+    0.094,
+    0.094,
+    0.102
+   ],
+   "roughness": 0.45,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_sage",
+   "name": "Sage",
+   "category": "painted",
+   "color": [
+    0.561,
+    0.659,
+    0.533
+   ],
+   "roughness": 0.65,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_olive",
+   "name": "Olive",
+   "category": "painted",
+   "color": [
+    0.467,
+    0.502,
+    0.31
+   ],
+   "roughness": 0.65,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_dusty_blue",
+   "name": "Dusty blue",
+   "category": "painted",
+   "color": [
+    0.525,
+    0.627,
+    0.729
+   ],
+   "roughness": 0.65,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_navy",
+   "name": "Navy",
+   "category": "painted",
+   "color": [
+    0.149,
+    0.196,
+    0.31
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_forest",
+   "name": "Forest green",
+   "category": "painted",
+   "color": [
+    0.184,
+    0.29,
+    0.227
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_terracotta",
+   "name": "Terracotta",
+   "category": "painted",
+   "color": [
+    0.71,
+    0.396,
+    0.29
+   ],
+   "roughness": 0.7,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_blush",
+   "name": "Blush",
+   "category": "painted",
+   "color": [
+    0.886,
+    0.71,
+    0.682
+   ],
+   "roughness": 0.65,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_mustard",
+   "name": "Mustard",
+   "category": "painted",
+   "color": [
+    0.824,
+    0.624,
+    0.208
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0
+  },
+  {
+   "id": "painted_red_lacquer",
+   "name": "Red lacquer",
+   "category": "painted",
+   "color": [
+    0.639,
+    0.141,
+    0.165
+   ],
+   "roughness": 0.25,
+   "metallic": 0.0
+  },
+  {
+   "id": "fabric_linen",
+   "name": "Natural linen",
+   "category": "fabric",
+   "color": [
+    0.792,
+    0.733,
+    0.639
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_oatmeal",
+   "name": "Oatmeal weave",
+   "category": "fabric",
+   "color": [
+    0.847,
+    0.796,
+    0.706
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_cotton_white",
+   "name": "White cotton",
+   "category": "fabric",
+   "color": [
+    0.945,
+    0.933,
+    0.906
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_boucle",
+   "name": "Cream bouclé",
+   "category": "fabric",
+   "color": [
+    0.941,
+    0.902,
+    0.863
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_grey_wool",
+   "name": "Grey wool",
+   "category": "fabric",
+   "color": [
+    0.561,
+    0.557,
+    0.541
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_charcoal_felt",
+   "name": "Charcoal felt",
+   "category": "fabric",
+   "color": [
+    0.235,
+    0.235,
+    0.243
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_sage_linen",
+   "name": "Sage linen",
+   "category": "fabric",
+   "color": [
+    0.557,
+    0.616,
+    0.51
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_denim",
+   "name": "Denim",
+   "category": "fabric",
+   "color": [
+    0.357,
+    0.459,
+    0.565
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_terracotta",
+   "name": "Terracotta weave",
+   "category": "fabric",
+   "color": [
+    0.69,
+    0.392,
+    0.275
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_mustard",
+   "name": "Mustard weave",
+   "category": "fabric",
+   "color": [
+    0.82,
+    0.608,
+    0.18
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_velvet_emerald",
+   "name": "Emerald velvet",
+   "category": "fabric",
+   "color": [
+    0.067,
+    0.322,
+    0.243
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_velvet_navy",
+   "name": "Navy velvet",
+   "category": "fabric",
+   "color": [
+    0.106,
+    0.145,
+    0.278
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_velvet_blush",
+   "name": "Blush velvet",
+   "category": "fabric",
+   "color": [
+    0.882,
+    0.663,
+    0.639
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_velvet_rust",
+   "name": "Rust velvet",
+   "category": "fabric",
+   "color": [
+    0.557,
+    0.243,
+    0.133
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_velvet_plum",
+   "name": "Plum velvet",
+   "category": "fabric",
+   "color": [
+    0.369,
+    0.149,
+    0.282
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_velvet_teal",
+   "name": "Teal velvet",
+   "category": "fabric",
+   "color": [
+    0.122,
+    0.4,
+    0.412
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_pink",
+   "name": "Rose cotton",
+   "category": "fabric",
+   "color": [
+    0.851,
+    0.616,
+    0.627
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "fabric_stripe_blue",
+   "name": "Ticking blue",
+   "category": "fabric",
+   "color": [
+    0.616,
+    0.698,
+    0.769
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.18,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "leather_tan",
+   "name": "Tan leather",
+   "category": "leather",
+   "color": [
+    0.612,
+    0.408,
+    0.255
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Paper001",
+    "tile": 0.3,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "leather_cognac",
+   "name": "Cognac leather",
+   "category": "leather",
+   "color": [
+    0.478,
+    0.227,
+    0.102
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Paper001",
+    "tile": 0.3,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "leather_chocolate",
+   "name": "Chocolate leather",
+   "category": "leather",
+   "color": [
+    0.29,
+    0.188,
+    0.133
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Paper001",
+    "tile": 0.3,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "leather_black",
+   "name": "Black leather",
+   "category": "leather",
+   "color": [
+    0.118,
+    0.11,
+    0.11
+   ],
+   "roughness": 0.45,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Paper001",
+    "tile": 0.3,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "leather_oxblood",
+   "name": "Oxblood leather",
+   "category": "leather",
+   "color": [
+    0.353,
+    0.11,
+    0.118
+   ],
+   "roughness": 0.45,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Paper001",
+    "tile": 0.3,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "leather_olive",
+   "name": "Olive leather",
+   "category": "leather",
+   "color": [
+    0.369,
+    0.373,
+    0.22
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Paper001",
+    "tile": 0.3,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "leather_cream",
+   "name": "Cream leather",
+   "category": "leather",
+   "color": [
+    0.902,
+    0.855,
+    0.769
+   ],
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Paper001",
+    "tile": 0.3,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "metal_brass",
+   "name": "Polished brass",
+   "category": "metal",
+   "color": [
+    0.8,
+    0.639,
+    0.341
+   ],
+   "roughness": 0.3,
+   "metallic": 0.6
+  },
+  {
+   "id": "metal_brushed_brass",
+   "name": "Brushed brass",
+   "category": "metal",
+   "color": [
+    0.722,
+    0.584,
+    0.353
+   ],
+   "roughness": 0.5,
+   "metallic": 0.5
+  },
+  {
+   "id": "metal_gold",
+   "name": "Gold",
+   "category": "metal",
+   "color": [
+    0.851,
+    0.678,
+    0.322
+   ],
+   "roughness": 0.3,
+   "metallic": 0.8
+  },
+  {
+   "id": "metal_copper",
+   "name": "Copper",
+   "category": "metal",
+   "color": [
+    0.722,
+    0.451,
+    0.29
+   ],
+   "roughness": 0.35,
+   "metallic": 0.65
+  },
+  {
+   "id": "metal_bronze",
+   "name": "Antique bronze",
+   "category": "metal",
+   "color": [
+    0.431,
+    0.322,
+    0.212
+   ],
+   "roughness": 0.45,
+   "metallic": 0.55
+  },
+  {
+   "id": "metal_chrome",
+   "name": "Chrome",
+   "category": "metal",
+   "color": [
+    0.804,
+    0.808,
+    0.827
+   ],
+   "roughness": 0.2,
+   "metallic": 0.7
+  },
+  {
+   "id": "metal_stainless",
+   "name": "Brushed steel",
+   "category": "metal",
+   "color": [
+    0.706,
+    0.714,
+    0.722
+   ],
+   "roughness": 0.4,
+   "metallic": 0.5
+  },
+  {
+   "id": "metal_black_steel",
+   "name": "Black steel",
+   "category": "metal",
+   "color": [
+    0.122,
+    0.122,
+    0.129
+   ],
+   "roughness": 0.45,
+   "metallic": 0.35
+  },
+  {
+   "id": "metal_raw_steel",
+   "name": "Raw steel",
+   "category": "metal",
+   "color": [
+    0.376,
+    0.376,
+    0.376
+   ],
+   "roughness": 0.45,
+   "metallic": 0.7
+  },
+  {
+   "id": "metal_white_powder",
+   "name": "White powder coat",
+   "category": "metal",
+   "color": [
+    0.925,
+    0.922,
+    0.906
+   ],
+   "roughness": 0.55,
+   "metallic": 0.1
+  },
+  {
+   "id": "stone_marble_white",
+   "name": "White marble",
+   "category": "stone",
+   "color": [
+    0.941,
+    0.933,
+    0.918
+   ],
+   "roughness": 0.2,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Plaster001",
+    "tile": 0.6,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "stone_marble_green",
+   "name": "Green marble",
+   "category": "stone",
+   "color": [
+    0.184,
+    0.353,
+    0.286
+   ],
+   "roughness": 0.2,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Plaster001",
+    "tile": 0.6,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "stone_marble_black",
+   "name": "Black marble",
+   "category": "stone",
+   "color": [
+    0.137,
+    0.137,
+    0.145
+   ],
+   "roughness": 0.2,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Plaster001",
+    "tile": 0.6,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "stone_travertine",
+   "name": "Travertine",
+   "category": "stone",
+   "color": [
+    0.859,
+    0.788,
+    0.671
+   ],
+   "roughness": 0.75,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Plaster001",
+    "tile": 0.6,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "stone_sandstone",
+   "name": "Sandstone",
+   "category": "stone",
+   "color": [
+    0.78,
+    0.682,
+    0.533
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Plaster001",
+    "tile": 0.6,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "stone_granite",
+   "name": "Grey granite",
+   "category": "stone",
+   "color": [
+    0.486,
+    0.482,
+    0.475
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Plaster001",
+    "tile": 0.6,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "stone_slate",
+   "name": "Slate",
+   "category": "stone",
+   "color": [
+    0.275,
+    0.286,
+    0.302
+   ],
+   "roughness": 0.7,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Plaster001",
+    "tile": 0.6,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "stone_terrazzo",
+   "name": "Terrazzo",
+   "category": "stone",
+   "color": [
+    0.902,
+    0.871,
+    0.824
+   ],
+   "roughness": 0.45,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Plaster001",
+    "tile": 0.6,
+    "strength": 0.2
+   }
+  },
+  {
+   "id": "ceramic_white",
+   "name": "White glaze",
+   "category": "ceramic",
+   "color": [
+    0.922,
+    0.906,
+    0.875
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0
+  },
+  {
+   "id": "ceramic_celadon",
+   "name": "Celadon glaze",
+   "category": "ceramic",
+   "color": [
+    0.561,
+    0.702,
+    0.651
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0
+  },
+  {
+   "id": "ceramic_cobalt",
+   "name": "Cobalt glaze",
+   "category": "ceramic",
+   "color": [
+    0.2,
+    0.337,
+    0.549
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0
+  },
+  {
+   "id": "ceramic_terracotta",
+   "name": "Raw terracotta",
+   "category": "ceramic",
+   "color": [
+    0.659,
+    0.365,
+    0.247
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0
+  },
+  {
+   "id": "ceramic_speckled",
+   "name": "Speckled stoneware",
+   "category": "ceramic",
+   "color": [
+    0.839,
+    0.8,
+    0.737
+   ],
+   "roughness": 0.6,
+   "metallic": 0.0
+  },
+  {
+   "id": "ceramic_black_matte",
+   "name": "Matte black clay",
+   "category": "ceramic",
+   "color": [
+    0.165,
+    0.157,
+    0.157
+   ],
+   "roughness": 0.8,
+   "metallic": 0.0
+  },
+  {
+   "id": "ceramic_blush",
+   "name": "Blush glaze",
+   "category": "ceramic",
+   "color": [
+    0.89,
+    0.706,
+    0.667
+   ],
+   "roughness": 0.3,
+   "metallic": 0.0
+  },
+  {
+   "id": "glass_clear",
+   "name": "Clear glass",
+   "category": "glass",
+   "color": [
+    0.788,
+    0.875,
+    0.886
+   ],
+   "roughness": 0.05,
+   "metallic": 0.0,
+   "alpha": 0.35
+  },
+  {
+   "id": "glass_frosted",
+   "name": "Frosted glass",
+   "category": "glass",
+   "color": [
+    0.894,
+    0.925,
+    0.925
+   ],
+   "roughness": 0.45,
+   "metallic": 0.0,
+   "alpha": 0.6
+  },
+  {
+   "id": "glass_smoked",
+   "name": "Smoked glass",
+   "category": "glass",
+   "color": [
+    0.227,
+    0.212,
+    0.204
+   ],
+   "roughness": 0.08,
+   "metallic": 0.0,
+   "alpha": 0.55
+  },
+  {
+   "id": "glass_amber",
+   "name": "Amber glass",
+   "category": "glass",
+   "color": [
+    0.761,
+    0.478,
+    0.165
+   ],
+   "roughness": 0.08,
+   "metallic": 0.0,
+   "alpha": 0.5
+  },
+  {
+   "id": "glass_green",
+   "name": "Green glass",
+   "category": "glass",
+   "color": [
+    0.369,
+    0.549,
+    0.416
+   ],
+   "roughness": 0.08,
+   "metallic": 0.0,
+   "alpha": 0.5
+  },
+  {
+   "id": "plastic_white_laminate",
+   "name": "White laminate",
+   "category": "plastic",
+   "color": [
+    0.949,
+    0.949,
+    0.937
+   ],
+   "roughness": 0.4,
+   "metallic": 0.0
+  },
+  {
+   "id": "plastic_black",
+   "name": "Black plastic",
+   "category": "plastic",
+   "color": [
+    0.102,
+    0.102,
+    0.102
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0
+  },
+  {
+   "id": "plastic_red_vinyl",
+   "name": "Red vinyl",
+   "category": "plastic",
+   "color": [
+    0.749,
+    0.102,
+    0.122
+   ],
+   "roughness": 0.35,
+   "metallic": 0.0
+  },
+  {
+   "id": "plastic_retro_yellow",
+   "name": "Retro yellow",
+   "category": "plastic",
+   "color": [
+    0.961,
+    0.8,
+    0.2
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0
+  },
+  {
+   "id": "plastic_memphis_pink",
+   "name": "Memphis pink",
+   "category": "plastic",
+   "color": [
+    0.949,
+    0.522,
+    0.659
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0
+  },
+  {
+   "id": "plastic_memphis_teal",
+   "name": "Memphis teal",
+   "category": "plastic",
+   "color": [
+    0.2,
+    0.702,
+    0.678
+   ],
+   "roughness": 0.5,
+   "metallic": 0.0
+  },
+  {
+   "id": "plastic_mint",
+   "name": "Mint enamel",
+   "category": "plastic",
+   "color": [
+    0.659,
+    0.8,
+    0.729
+   ],
+   "roughness": 0.4,
+   "metallic": 0.0
+  },
+  {
+   "id": "concrete_light",
+   "name": "Light concrete",
+   "category": "concrete",
+   "color": [
+    0.722,
+    0.71,
+    0.686
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Plaster001",
+    "tile": 0.5,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "concrete_dark",
+   "name": "Dark concrete",
+   "category": "concrete",
+   "color": [
+    0.431,
+    0.424,
+    0.412
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Plaster001",
+    "tile": 0.5,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "concrete_microcement",
+   "name": "Warm microcement",
+   "category": "concrete",
+   "color": [
+    0.788,
+    0.733,
+    0.659
+   ],
+   "roughness": 0.75,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Plaster001",
+    "tile": 0.5,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "concrete_polished",
+   "name": "Polished concrete",
+   "category": "concrete",
+   "color": [
+    0.612,
+    0.6,
+    0.58
+   ],
+   "roughness": 0.45,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Plaster001",
+    "tile": 0.5,
+    "strength": 0.35
+   }
+  },
+  {
+   "id": "natural_rattan",
+   "name": "Natural rattan",
+   "category": "natural",
+   "color": [
+    0.78,
+    0.635,
+    0.439
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.12,
+    "strength": 0.6
+   }
+  },
+  {
+   "id": "natural_wicker_dark",
+   "name": "Dark wicker",
+   "category": "natural",
+   "color": [
+    0.478,
+    0.353,
+    0.22
+   ],
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.12,
+    "strength": 0.6
+   }
+  },
+  {
+   "id": "natural_cane",
+   "name": "Pale cane",
+   "category": "natural",
+   "color": [
+    0.863,
+    0.757,
+    0.592
+   ],
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.12,
+    "strength": 0.6
+   }
+  },
+  {
+   "id": "natural_jute",
+   "name": "Jute",
+   "category": "natural",
+   "color": [
+    0.722,
+    0.604,
+    0.416
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.12,
+    "strength": 0.6
+   }
+  },
+  {
+   "id": "natural_seagrass",
+   "name": "Seagrass",
+   "category": "natural",
+   "color": [
+    0.62,
+    0.604,
+    0.416
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.12,
+    "strength": 0.6
+   }
+  },
+  {
+   "id": "natural_macrame",
+   "name": "Cotton rope",
+   "category": "natural",
+   "color": [
+    0.933,
+    0.902,
+    0.839
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0,
+   "relief": {
+    "texture": "Carpet016",
+    "tile": 0.12,
+    "strength": 0.6
+   }
+  },
+  {
+   "id": "decorative_gold_leaf",
+   "name": "Gold leaf",
+   "category": "decorative",
+   "color": [
+    0.831,
+    0.686,
+    0.353
+   ],
+   "roughness": 0.35,
+   "metallic": 0.75
+  },
+  {
+   "id": "decorative_pearl",
+   "name": "Mother of pearl",
+   "category": "decorative",
+   "color": [
+    0.933,
+    0.91,
+    0.894
+   ],
+   "roughness": 0.25,
+   "metallic": 0.2
+  },
+  {
+   "id": "decorative_cork",
+   "name": "Cork",
+   "category": "decorative",
+   "color": [
+    0.725,
+    0.545,
+    0.361
+   ],
+   "roughness": 0.95,
+   "metallic": 0.0
+  },
+  {
+   "id": "decorative_sheepskin",
+   "name": "Sheepskin",
+   "category": "decorative",
+   "color": [
+    0.957,
+    0.941,
+    0.902
+   ],
+   "roughness": 1.0,
+   "metallic": 0.0
+  },
+  {
+   "id": "decorative_lacquer_black",
+   "name": "Black lacquer",
+   "category": "decorative",
+   "color": [
+    0.063,
+    0.063,
+    0.071
+   ],
+   "roughness": 0.15,
+   "metallic": 0.0
+  }
+ ]
+}

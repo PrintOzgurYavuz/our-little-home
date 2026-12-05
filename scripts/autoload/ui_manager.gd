@@ -12,6 +12,7 @@ var _settings_panel: SettingsPanel
 var _interaction_hud: InteractionHUD
 var _account_panel: Control
 var _decorate_panel: DecoratePanel
+var _material_panel: MaterialPanel
 
 
 func register_pause_menu(pause_menu: CanvasLayer) -> void:
@@ -83,6 +84,30 @@ func is_decorate_open() -> bool:
 	return is_instance_valid(_decorate_panel) and _decorate_panel.is_open
 
 
+func register_material_panel(material_panel: MaterialPanel) -> void:
+	_material_panel = material_panel
+
+
+func unregister_material_panel(material_panel: MaterialPanel) -> void:
+	if _material_panel == material_panel:
+		_material_panel = null
+
+
+## Opens the material panel for one customisable object.
+func open_material_panel(object: CustomizableObject) -> void:
+	if is_instance_valid(_material_panel) and is_instance_valid(object):
+		_material_panel.open_for(object)
+
+
+func close_material_panel() -> void:
+	if is_instance_valid(_material_panel):
+		_material_panel.close_panel()
+
+
+func is_material_panel_open() -> bool:
+	return is_instance_valid(_material_panel) and _material_panel.is_open
+
+
 func register_account_panel(account_panel: Control) -> void:
 	_account_panel = account_panel
 
@@ -125,6 +150,8 @@ func close_topmost_overlay() -> bool:
 		close_account_panel()
 	elif is_decorate_open():
 		close_decorate()
+	elif is_material_panel_open():
+		close_material_panel()
 	elif is_settings_open():
 		close_settings()
 	elif is_memory_ui_open():
@@ -209,6 +236,7 @@ func blocks_player_movement() -> bool:
 		or is_settings_open()
 		or is_account_panel_open()
 		or is_decorate_open()
+		or is_material_panel_open()
 	):
 		return true
 	var focus: Control = get_viewport().gui_get_focus_owner()

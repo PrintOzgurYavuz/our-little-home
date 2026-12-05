@@ -3,6 +3,8 @@ extends Node
 signal memories_changed
 signal letters_changed
 signal room_finishes_changed
+## A placed object's saved materials changed; "" means all objects (home switch).
+signal object_materials_changed(object_id: String)
 
 const DATA_DIRECTORY: String = "user://memories"
 const MEDIA_DIRECTORY: String = "user://memories/media"
@@ -18,6 +20,11 @@ const SETTINGS_FILE: String = "user://settings.json"
 ## original look.
 const DECOR_FILE: String = "user://decor.json"
 const FINISH_LIBRARY = preload("res://scripts/house/finish_library.gd")
+## Materials chosen per placed object (CustomizableObject), stored apart from
+## memories and letters. Shared homes keep their own copy in their home folder.
+const OBJECT_MATERIALS_FILE: String = "user://object_materials.json"
+const MATERIAL_LIBRARY = preload("res://scripts/customization/material_library.gd")
+const MAX_OBJECT_MATERIAL_SLOTS: int = 32
 ## Shared homes keep their own memories, media and letters here, one folder
 ## per home id. The device home keeps using the folders above.
 const HOMES_DIRECTORY: String = "user://homes"
@@ -52,6 +59,10 @@ var _letter_file: String = LETTER_DATA_FILE
 var _decor_file: String = DECOR_FILE
 var _room_finishes: Dictionary = {}
 var _decor_store_writable: bool = true
+var _object_materials_file: String = OBJECT_MATERIALS_FILE
+## object_id -> {"asset_id": String, "slots": {slot_id: material_id}, "updated_at": String}
+var _object_materials: Dictionary = {}
+var _object_materials_writable: bool = true
 
 
 func _ready() -> void:
@@ -76,6 +87,7 @@ func set_active_home(home_id: String) -> String:
 	memories_changed.emit()
 	letters_changed.emit()
 	room_finishes_changed.emit()
+	object_materials_changed.emit("")
 	return ""
 
 
@@ -99,12 +111,14 @@ func _open_home_stores() -> void:
 		_media_directory = MEDIA_DIRECTORY
 		_letter_file = LETTER_DATA_FILE
 		_decor_file = DECOR_FILE
+		_object_materials_file = OBJECT_MATERIALS_FILE
 	else:
 		var home_directory: String = get_home_directory(active_home_id)
 		_memory_file = home_directory.path_join("memories.json")
 		_media_directory = home_directory.path_join("media")
 		_letter_file = home_directory.path_join("letters.json")
 		_decor_file = home_directory.path_join("decor.json")
+		_object_materials_file = home_directory.path_join("object_materials.json")
 	for directory: String in [_media_directory, _letter_file.get_base_dir()]:
 		var directory_error: Error = DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
 		if directory_error != OK:
@@ -112,6 +126,7 @@ func _open_home_stores() -> void:
 	_load_memories()
 	_load_letters()
 	_load_room_finishes()
+	_load_object_materials()
 
 
 # --- Homes kept only on this computer ----------------------------------------
@@ -1761,4 +1776,125 @@ func _clean_room_finishes(rooms: Dictionary) -> Dictionary:
 		if wall == "" and floor_id == "":
 			continue
 		result[key] = {"wall": wall, "floor": floor_id}
+	return result
+
+
+# --- Object materials (CustomizableObject) --------------------------------------
+
+## Saved slot choices of one object: slot_id -> material id. Empty when none.
+func get_object_materials(object_id: String) -> Dictionary:
+	var entry: Dictionary = _object_materials.get(object_id, {})
+	return (entry.get("slots", {}) as Dictionary).duplicate()
+
+
+## Every saved object: object_id -> {"asset_id", "slots", "updated_at"}.
+func get_all_object_materials() -> Dictionary:
+	return _object_materials.duplicate(true)
+
+
+## Saves one object's slot choices. An empty slots dictionary forgets the object.
+## Returns "" or an error; on error nothing changes.
+func set_object_materials(object_id: String, asset_id: String, slots: Dictionary) -> String:
+	if not is_valid_object_key(object_id):
+		return "That object id is not valid."
+	if asset_id != "" and not is_valid_object_key(asset_id):
+		return "That asset id is not valid."
+	if slots.size() > MAX_OBJECT_MATERIAL_SLOTS:
+		return "Too many material slots for one object."
+	var clean_slots: Dictionary = {}
+	for slot_id: Variant in slots:
+		if not slot_id is String or not is_valid_slot_key(slot_id):
+			return "Material slot '%s' is not valid." % str(slot_id)
+		var material_id: Variant = slots[slot_id]
+		if not material_id is String or not MATERIAL_LIBRARY.has_material(material_id):
+			return "Unknown material '%s'." % str(material_id)
+		clean_slots[slot_id] = material_id
+	if not _object_materials_writable:
+		return "Object materials are read-only because the saved file could not be read safely."
+	var next: Dictionary = _object_materials.duplicate(true)
+	if clean_slots.is_empty():
+		next.erase(object_id)
+	else:
+		next[object_id] = {"asset_id": asset_id, "slots": clean_slots, "updated_at": _utc_timestamp()}
+	var error: String = _write_document_store(
+		_object_materials_file, {"schema_version": 1, "objects": next}, "object material"
+	)
+	if error != "":
+		return error
+	_object_materials = next
+	object_materials_changed.emit(object_id)
+	return ""
+
+
+## Object ids look like "villa:sofa" or "sandbox:sofa_a"; asset ids like "sofa_03".
+static func is_valid_object_key(key: String) -> bool:
+	var pattern: RegEx = RegEx.new()
+	pattern.compile("^[a-z0-9][a-z0-9_.:-]{0,63}$")
+	return pattern.search(key) != null
+
+
+static func is_valid_slot_key(key: String) -> bool:
+	var pattern: RegEx = RegEx.new()
+	pattern.compile("^[a-z0-9_]{1,48}$")
+	return pattern.search(key) != null
+
+
+func _load_object_materials() -> void:
+	_object_materials = {}
+	_object_materials_writable = true
+	var primary_exists: bool = FileAccess.file_exists(_object_materials_file)
+	if primary_exists:
+		var primary: Dictionary = _read_json_document(_object_materials_file, "object material")
+		if _is_valid_object_materials_document(primary):
+			_object_materials = _clean_object_materials(primary["data"]["objects"])
+			return
+	var backup_path: String = _object_materials_file + ".bak"
+	if FileAccess.file_exists(backup_path):
+		var backup: Dictionary = _read_json_document(backup_path, "object material backup")
+		if _is_valid_object_materials_document(backup):
+			_object_materials = _clean_object_materials(backup["data"]["objects"])
+			# Keep a damaged primary file untouched and do not write over it.
+			_object_materials_writable = not primary_exists
+			push_warning("Loaded object materials from their previous saved copy.")
+			return
+	if primary_exists:
+		_object_materials_writable = false
+		push_warning("The object material file could not be read; objects keep their original look and the file was left untouched.")
+
+
+func _is_valid_object_materials_document(document: Dictionary) -> bool:
+	if not bool(document.get("ok", false)):
+		return false
+	var data: Dictionary = document["data"]
+	return (
+		(data.get("schema_version", null) is int or data.get("schema_version", null) is float)
+		and int(data["schema_version"]) == 1
+		and data.get("objects", null) is Dictionary
+	)
+
+
+## Keeps well-formed entries. Unknown material ids are kept (a newer game may
+## know them); objects ignore them when they are shown.
+func _clean_object_materials(objects: Dictionary) -> Dictionary:
+	var result: Dictionary = {}
+	for key: Variant in objects:
+		if not key is String or not is_valid_object_key(key) or not objects[key] is Dictionary:
+			continue
+		var entry: Dictionary = objects[key]
+		if not entry.get("slots") is Dictionary:
+			continue
+		var slots: Dictionary = {}
+		for slot_id: Variant in entry["slots"]:
+			var material_id: Variant = entry["slots"][slot_id]
+			if slot_id is String and is_valid_slot_key(slot_id) and material_id is String and material_id != "":
+				slots[slot_id] = material_id
+		if slots.is_empty():
+			continue
+		var asset: Variant = entry.get("asset_id", "")
+		var updated: Variant = entry.get("updated_at", "")
+		result[key] = {
+			"asset_id": asset if asset is String else "",
+			"slots": slots,
+			"updated_at": updated if updated is String else "",
+		}
 	return result

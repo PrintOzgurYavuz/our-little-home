@@ -2190,3 +2190,37 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - The showroom light is warmer than the villa, so judge colours with `decor_shot`.
 - Tests: the new `tests/decorate_test.tscn` and all 15 existing tests pass.
 - Not done yet: decor choices stay on this device. They are not synced to the partner's device through Supabase.
+
+### 5 December 2026 --- Object material system (sandbox only, not in the villa yet)
+
+- The user asked for a reusable system to change the materials of furniture and decor in the game. It had to be a real foundation, not recolouring.
+- Backup first:
+  - Tag `backup-2026-12-05-pre-materials` (pushed).
+  - Folder `C:\Users\yavuz\OurLittleHome_Backups\2026-12-05_pre-materials\`, which holds a git bundle and a save-data zip.
+- What the audit found:
+  - The 898 library models share 106 named Blender materials, which Godot keeps as surface materials.
+  - None of these models are in the villa yet; the villa uses KayKit models, each with a single texture atlas.
+- What was built (full details in `docs/MATERIAL_SYSTEM.md`):
+  - `content/materials.json`, made by `tools/make_materials.py`: 12 categories and 107 shared materials. It also has slot rules for all 106 palette names and a slot-to-category compatibility table.
+  - `scripts/customization/`: `material_library.gd`, `asset_catalog.gd`, `customizable_object.gd` (`CustomizableObject`) and `customize_target.gd` (`CustomizeTarget`).
+    - Slots come from each model's own materials.
+    - Changes are per-instance surface overrides, so imported assets are never edited and identical pieces can differ.
+  - `scripts/ui/material_panel.gd` (`MaterialPanel`): aim at a piece and press E. Pick a slot, filter by category and preview swatches. Then Keep, Undo, All original or Close (Close and Esc drop anything not kept).
+  - `SaveManager`: new store `object_materials.json`, one per home, with `{schema_version: 1, objects: {id: {asset_id, slots, updated_at}}}`.
+    - Atomic writes with a .bak copy; a damaged file is never overwritten.
+    - Other stores are unchanged.
+  - Wiring: `UIManager` (open, close and Esc; blocks movement), `interaction_controller.gd` (blocks input while the panel is open) and `game.gd` (builds the panel).
+  - `tools/material_sandbox.tscn`: the real game with seven library pieces on the terrace, saving to a sandbox file.
+- Checks:
+  - The new `tests/material_customization_test.tscn` passes. It also fails, as it should, when the line that applies materials is broken on purpose.
+  - All 16 existing tests pass.
+  - A windowed sandbox run was checked with screenshots:
+    - one sofa turned navy velvet while its twin stayed the same;
+    - the panel showed;
+    - the interaction ray hit the sofa, showed the prompt and opened the panel.
+  - No real save file was written.
+- Not done yet:
+  - Library pieces are not placed in the villa, so the real game has nothing customisable yet.
+  - KayKit pieces cannot be customised per part.
+  - Glowing parts are locked.
+  - There is no sync to the partner's device.

@@ -6,6 +6,7 @@ extends Node
 @onready var birthday_ending_ui: BirthdayEndingUI = $BirthdayEndingUI
 @onready var settings_panel: SettingsPanel = $SettingsPanel
 @onready var decorate_panel: DecoratePanel = $DecoratePanel
+var material_panel: MaterialPanel
 
 
 func _ready() -> void:
@@ -18,6 +19,11 @@ func _ready() -> void:
 	UIManager.register_birthday_ending_ui(birthday_ending_ui)
 	UIManager.register_settings_panel(settings_panel)
 	UIManager.register_decorate_panel(decorate_panel)
+	# The object material panel is built in code; it has no scene of its own.
+	material_panel = MaterialPanel.new()
+	material_panel.name = "MaterialPanel"
+	add_child(material_panel)
+	UIManager.register_material_panel(material_panel)
 	AppManager.set_paused(false)
 	AudioManager.start_background_music()
 
@@ -29,3 +35,4 @@ func _exit_tree() -> void:
 	UIManager.unregister_birthday_ending_ui(birthday_ending_ui)
 	UIManager.unregister_settings_panel(settings_panel)
 	UIManager.unregister_decorate_panel(decorate_panel)
+	UIManager.unregister_material_panel(material_panel)
