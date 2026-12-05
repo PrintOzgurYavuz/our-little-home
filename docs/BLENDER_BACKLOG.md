@@ -251,15 +251,15 @@ Priority, from the top:
 ## Batch 21 — bedroom and dressing
 
 ### dressing_table (new, 1.10×0.45×0.78 plus mirror) — new family
-- [ ] `dressing_table_01` Kidney dressing table with a skirt and a round mirror.
-- [ ] `dressing_table_02` Oak dressing table with a tri-fold mirror and a stool.
+- [x] `dressing_table_01` Kidney dressing table with a skirt and a round mirror.
+- [x] `dressing_table_02` Oak dressing table with a tri-fold mirror and a stool.
 
 ### floor_mirror (new, 0.60×0.40×1.70) — new family
-- [ ] `floor_mirror_01` Arched floor mirror leaning on a wall.
-- [ ] `floor_mirror_02` Cheval mirror on an oak stand.
+- [x] `floor_mirror_01` Arched floor mirror leaning on a wall.
+- [x] `floor_mirror_02` Cheval mirror on an oak stand.
 
 ### clothes_rail (new, 1.20×0.45×1.60) — new family
-- [ ] `clothes_rail_01` Brass rail with hanging clothes and a shoe shelf.
+- [x] `clothes_rail_01` Brass rail with hanging clothes and a shoe shelf.
 
 ## Batch 22 — children's rooms
 
@@ -310,3 +310,4 @@ Priority, from the top:
 | 2026-12-05 07:35 | christmas_tree ×2, gift_box ×2, candles ×2 | Batch 18. All 18 planned batches done; batches 19-24 added. |
 | 2026-12-05 08:00 | birthday_cake ×2, balloons ×2, party_decor ×2 | Batch 19, new module `families/party_home.py`. Heart balloons rebuilt as stacked heart prisms so they read as hearts. |
 | 2026-12-05 08:35 | pouf ×3, bar_cart ×2, piano ×2, magazine_rack ×2 | Batch 20. Vase on piano_02 swapped for a framed photo to stay under the height. |
+| 2026-12-05 09:00 | dressing_table ×2, floor_mirror ×2, clothes_rail_01 | Batch 21. |

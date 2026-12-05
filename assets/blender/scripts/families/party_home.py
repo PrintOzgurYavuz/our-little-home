@@ -371,6 +371,159 @@ def magazine_rack_02(a):
         a.add(cylinder(0.005, 0.04, (-0.11 + k * 0.044, -0.232, 0.165), segments=4), "linen")
 
 
+# --- Dressing tables (1.10 x 0.45 x 0.78, mirror above) ---------------------------------
+
+
+def _kidney(w, d, n=40):
+    pts = []
+    for k in range(n):
+        t = 2 * math.pi * k / n
+        x, y = w / 2 * math.cos(t), d / 2 * math.sin(t)
+        if y < 0:
+            y *= 1.0 - 0.5 * math.exp(-(x / (w * 0.22)) ** 2)
+        pts.append((x, y))
+    return pts
+
+
+def _skirt(outline, z0, z1, pleat=0.008):
+    """Vertical fabric wall along a closed outline with little pleat ripples."""
+    bm = bmesh.new()
+    lo, hi = [], []
+    for k, (x, y) in enumerate(outline):
+        ln = math.hypot(x, y) or 1.0
+        off = pleat if k % 2 else -pleat
+        px, py = x + x / ln * off, y + y / ln * off
+        lo.append(bm.verts.new((px * 1.03, py * 1.03, z0)))
+        hi.append(bm.verts.new((x, y, z1)))
+    n = len(outline)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
+    bm.faces.new(list(reversed(lo)))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def _perfume(a, x, y, z, mat="rose", h=0.08):
+    a.add(cylinder(0.022, h * 0.7, (x, y, z + h * 0.35), segments=10, bevel=0.004), mat)
+    a.add(sphere(0.014, (x, y, z + h * 0.85), segments=8, rings=5), "brass")
+
+
+def dressing_table_01(a):
+    # Kidney dressing table in a pleated blush skirt, glass-look top, round brass mirror, perfumes.
+    out = _kidney(1.1, 0.45)
+    a.add(prism(out, 0.03, at=(0, 0, 0.765), axis="Z"), "white_paint")
+    a.add(_skirt(out, 0.0, 0.75), "pink_light")
+    a.add(tube([(x * 1.005, y * 1.005, 0.748) for x, y in out] + [(out[0][0] * 1.005, out[0][1] * 1.005, 0.748)], 0.008, 5), "rose")
+    a.add(torus(0.3, 0.018, at=(0, 0.16, 1.12), segments=36, minor_segments=6, rot=(math.pi / 2, 0, 0)), "brass")
+    a.add(cylinder(0.3, 0.01, (0, 0.16, 1.12), segments=36, axis="Y"), "mirror")
+    for sx in (-1, 1):
+        a.add(cylinder(0.008, 0.36, (sx * 0.3, 0.17, 0.96), segments=8), "brass")
+        a.add(sphere(0.02, (sx * 0.3, 0.17, 0.79), segments=8, rings=5), "brass")
+    a.add(cylinder(0.1, 0.008, (0.32, -0.02, 0.784), segments=20), "brass")
+    for k, mat in enumerate(("rose", "glass", "flower_lilac")):
+        _perfume(a, 0.27 + k * 0.05, -0.02 + 0.03 * (k % 2), 0.788, mat, 0.07 + 0.02 * (k % 2))
+    a.add(lathe([(0.04, 0.0), (0.05, 0.04), (0.04, 0.09), (0.045, 0.1)], at=(-0.36, 0.0, 0.78), segments=12), "ceramic_white")
+    for k in range(3):
+        flower(a, (-0.37 + 0.02 * k, 0.0, 0.12 + 0.78 + 0.01 * k), 0.03, ("flower_pink", "flower_cream", "flower_pink")[k])
+
+
+def dressing_table_02(a):
+    # Oak dressing table with three drawers, a tri-fold mirror and a round upholstered stool.
+    a.box("oak", (1.1, 0.45, 0.035), (0, 0, 0.76), bevel=0.006)
+    leg_set(a, "oak", 1.1, 0.45, 0.745, style="tapered", inset=0.05, thick=0.05)
+    a.box("oak", (1.0, 0.36, 0.14), (0, 0, 0.67), bevel=0.003)
+    for k, x in enumerate((-0.35, 0.0, 0.35)):
+        a.box("oak", (0.3, 0.012, 0.11), (x, -0.185, 0.67), bevel=0.003)
+        a.add(sphere(0.013, (x, -0.195, 0.67), segments=8, rings=5), "brass")
+    # Tri-fold mirror on a low plinth.
+    a.box("oak", (0.86, 0.14, 0.05), (0, 0.12, 0.8025), bevel=0.004)
+    a.box("oak", (0.42, 0.03, 0.62), (0, 0.15, 1.14), bevel=0.006)
+    a.box("mirror", (0.36, 0.034, 0.56), (0, 0.148, 1.14))
+    for sx in (-1, 1):
+        ang = sx * 0.45
+        cx = sx * (0.21 + 0.11 * math.cos(ang))
+        cy = 0.15 - 0.11 * math.sin(abs(ang))
+        a.box("oak", (0.22, 0.03, 0.5), (cx, cy, 1.08), rot=(0, 0, ang), bevel=0.005)
+        a.box("mirror", (0.17, 0.034, 0.44), (cx, cy - 0.002, 1.08), rot=(0, 0, ang))
+    # Stool tucked half under the front.
+    a.add(cushion((0.4, 0.4, 0.09), (0, -0.33, 0.44), round_=0.04, crown=0.2), "boucle")
+    a.add(cylinder(0.2, 0.04, (0, -0.33, 0.39), segments=24), "oak")
+    for k in range(4):
+        ang = math.pi / 4 + k * math.pi / 2
+        x, y = math.cos(ang) * 0.14, -0.33 + math.sin(ang) * 0.14
+        a.add(tube([(x * 1.25, -0.33 + (y + 0.33) * 1.25, 0.0), (x, y, 0.38)], 0.014, 8), "oak")
+
+
+# --- Floor mirrors (0.60 x 0.40 x 1.70) -----------------------------------------------
+
+
+def _arch(w, h, n=14):
+    r = w / 2
+    pts = [(r, 0.0), (r, h - r)]
+    pts += [(r * math.cos(math.pi * k / n), h - r + r * math.sin(math.pi * k / n)) for k in range(1, n)]
+    pts += [(-r, h - r), (-r, 0.0)]
+    return pts
+
+
+def floor_mirror_01(a):
+    # Tall arched mirror in a slim black frame, leaning back against the wall.
+    tilt = (-0.12, 0, 0)
+    a.add(prism(_arch(0.6, 1.7), 0.03, at=(0, 0.1, 0.0), axis="Y", rot=tilt), "metal_black")
+    inner = [(x * 0.9, 0.04 + z * (1.62 / 1.7)) for x, z in _arch(0.6, 1.7)]
+    a.add(prism(inner, 0.034, at=(0, 0.098, 0.0), axis="Y", rot=tilt), "mirror")
+    a.box("rubber", (0.5, 0.03, 0.012), (0, 0.1, 0.006))
+
+
+def floor_mirror_02(a):
+    # Cheval mirror: oval glass swinging between two oak uprights on splayed feet.
+    for sx in (-1, 1):
+        x = sx * 0.29
+        a.add(cylinder(0.02, 1.5, (x, 0.0, 0.79), r2=0.017, segments=10), "oak")
+        a.box("oak", (0.05, 0.4, 0.05), (x, 0.0, 0.035), bevel=0.012)
+        a.add(sphere(0.026, (x, 0.0, 1.56), segments=10, rings=6), "oak")
+        a.add(cylinder(0.022, 0.04, (sx * 0.255, 0.0, 0.95), segments=10, axis="X"), "brass")
+    a.add(cylinder(0.014, 0.56, (0, 0.0, 0.2), segments=8, axis="X"), "oak")
+    oval = [(0.24 * math.cos(2 * math.pi * k / 40), 0.95 + 0.58 * math.sin(2 * math.pi * k / 40)) for k in range(40)]
+    rot = (-0.08, 0, 0)
+    a.add(prism([(u, v - 0.95) for u, v in oval], 0.03, at=(0, 0, 0.95), axis="Y", rot=rot), "oak")
+    a.add(prism([(u * 0.88, (v - 0.95) * 0.93) for u, v in oval], 0.034, at=(0, -0.002, 0.95), axis="Y", rot=rot), "mirror")
+
+
+# --- Clothes rail (1.20 x 0.45 x 1.60) ------------------------------------------------
+
+
+def _garment(a, y_shift, x, mat, kind):
+    if kind == "dress":
+        poly = [(-0.05, 1.42), (-0.14, 1.36), (-0.12, 1.12), (-0.24, 0.66), (0.24, 0.66), (0.12, 1.12), (0.14, 1.36), (0.05, 1.42)]
+    elif kind == "shirt":
+        poly = [(-0.05, 1.42), (-0.2, 1.36), (-0.21, 1.2), (-0.17, 1.2), (-0.17, 0.92), (0.17, 0.92), (0.17, 1.2), (0.21, 1.2), (0.2, 1.36), (0.05, 1.42)]
+    else:
+        poly = [(-0.05, 1.42), (-0.22, 1.35), (-0.24, 0.8), (0.24, 0.8), (0.22, 1.35), (0.05, 1.42)]
+    a.add(prism([(u + y_shift, v) for u, v in poly], 0.03, at=(x, 0, 0), axis="X"), mat)
+    a.add(tube([(x, -0.18, 1.41), (x, 0.0, 1.5), (x, 0.18, 1.41), (x, -0.18, 1.41)], 0.004, 4), "brass")
+    a.add(tube([(x, 0.0, 1.5), (x, 0.0, 1.56), (x, 0.02, 1.575)], 0.004, 4), "brass")
+
+
+def clothes_rail_01(a):
+    # Brass clothes rail on an oak shelf base: dresses, a shirt and a coat; folded knits and a basket below.
+    w = 1.2
+    a.box("oak", (w, 0.45, 0.03), (0, 0, 0.12), bevel=0.004)
+    for sx in (-1, 1):
+        x = sx * (w / 2 - 0.02)
+        a.box("brass", (0.025, 0.45, 0.025), (x, 0, 0.0125))
+        a.add(cylinder(0.014, 1.58, (x, 0, 0.8), segments=10), "brass")
+    a.add(cylinder(0.014, w - 0.02, (0, 0, 1.58), segments=10, axis="X"), "brass")
+    items = [("dress", "rose"), ("shirt", "cream"), ("coat", "ochre"), ("dress", "navy"), ("shirt", "sage"), ("dress", "pink_light"), ("coat", "linen_shadow")]
+    for k, (kind, mat) in enumerate(items):
+        _garment(a, 0.0, -0.42 + k * 0.14, mat, kind)
+    for k, mat in enumerate(("cream", "rust", "sage")):
+        a.box(mat, (0.3, 0.26, 0.05), (-0.3, 0.0, 0.16 + k * 0.05), rot=(0, 0, 0.05 * (k - 1)), bevel=0.015)
+    a.add(lathe([(0.0, 0.0), (0.14, 0.0), (0.16, 0.18), (0.15, 0.18), (0.13, 0.01), (0.0, 0.01)], at=(0.3, 0.0, 0.135), segments=20), "wicker")
+    for sx in (-1, 1):
+        a.box("leather_tan", (0.1, 0.24, 0.05), (0.05 + sx * 0.06, -0.04, 0.16), bevel=0.02)
+
+
 FAMILIES = [
     {"family": "birthday_cake", "group": "party", "category": "decor", "room": "kitchen, dining table",
      "replaces": "(new: the birthday)", "priority": 2,
@@ -428,5 +581,26 @@ FAMILIES = [
      "variants": [
          {"id": "magazine_rack_01", "name": "Leather sling rack", "build": magazine_rack_01, "desc": "Walnut X-frame with a tan leather sling holding magazines."},
          {"id": "magazine_rack_02", "name": "Blanket basket", "build": magazine_rack_02, "desc": "Round woven basket with rope handles and a sage throw over the rim."},
+     ]},
+    {"family": "dressing_table", "group": "bedroom", "category": "furniture", "room": "bedroom",
+     "replaces": "(new)", "priority": 3,
+     "target": (1.1, None, None), "tolerance": 0.12, "tri_budget": 6000, "collision": "box",
+     "notes": "Height includes the mirror; depth includes the stool on dressing_table_02.",
+     "variants": [
+         {"id": "dressing_table_01", "name": "Skirted kidney table", "build": dressing_table_01, "desc": "Kidney dressing table in a pleated blush skirt with a round brass mirror, perfumes and flowers."},
+         {"id": "dressing_table_02", "name": "Oak tri-fold table", "build": dressing_table_02, "desc": "Oak dressing table with three drawers, a tri-fold mirror and a boucle stool."},
+     ]},
+    {"family": "floor_mirror", "group": "bedroom", "category": "decor", "room": "bedroom, hall",
+     "replaces": "(new)", "priority": 3,
+     "target": (0.6, None, 1.7), "tolerance": 0.12, "tri_budget": 1500, "collision": "box",
+     "variants": [
+         {"id": "floor_mirror_01", "name": "Arched leaning mirror", "build": floor_mirror_01, "desc": "Tall arched mirror in a slim black frame, leaning against the wall."},
+         {"id": "floor_mirror_02", "name": "Cheval mirror", "build": floor_mirror_02, "desc": "Oval mirror swinging between two oak uprights on splayed feet."},
+     ]},
+    {"family": "clothes_rail", "group": "bedroom", "category": "furniture", "room": "bedroom, dressing",
+     "replaces": "(new)", "priority": 4,
+     "target": (1.2, 0.45, 1.6), "tolerance": 0.12, "tri_budget": 3000, "collision": "box",
+     "variants": [
+         {"id": "clothes_rail_01", "name": "Brass clothes rail", "build": clothes_rail_01, "desc": "Brass rail on an oak shelf base with dresses, shirts and coats, folded knits, a basket and shoes."},
      ]},
 ]

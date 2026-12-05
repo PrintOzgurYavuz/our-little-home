@@ -818,6 +818,84 @@
    }
   },
   {
+   "id": "floor_mirror_01",
+   "name": "Arched leaning mirror",
+   "family": "floor_mirror",
+   "category": "decor",
+   "room": "bedroom, hall",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Tall arched mirror in a slim black frame, leaning against the wall.",
+   "blend": "assets/blender/decor/floor_mirror.blend",
+   "glb": "assets/models/decor/floor_mirror_01.glb",
+   "res_path": "res://assets/models/decor/floor_mirror_01.glb",
+   "size_m": [
+    0.6,
+    0.233,
+    1.691
+   ],
+   "target_m": [
+    0.6,
+    null,
+    1.7
+   ],
+   "triangles": 140,
+   "materials": [
+    "metal_black",
+    "mirror",
+    "rubber"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_mirror.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_mirror_02",
+   "name": "Cheval mirror",
+   "family": "floor_mirror",
+   "category": "decor",
+   "room": "bedroom, hall",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Oval mirror swinging between two oak uprights on splayed feet.",
+   "blend": "assets/blender/decor/floor_mirror.blend",
+   "glb": "assets/models/decor/floor_mirror_02.glb",
+   "res_path": "res://assets/models/decor/floor_mirror_02.glb",
+   "size_m": [
+    0.63,
+    0.4,
+    1.576
+   ],
+   "target_m": [
+    0.6,
+    null,
+    1.7
+   ],
+   "triangles": 900,
+   "materials": [
+    "oak",
+    "brass",
+    "mirror"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_mirror.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "gift_box_01",
    "name": "Stack of gifts",
    "family": "gift_box",
@@ -4321,6 +4399,54 @@
    }
   },
   {
+   "id": "clothes_rail_01",
+   "name": "Brass clothes rail",
+   "family": "clothes_rail",
+   "category": "furniture",
+   "room": "bedroom, dressing",
+   "replaces": "(new)",
+   "priority": 4,
+   "description": "Brass rail on an oak shelf base with dresses, shirts and coats, folded knits, a basket and shoes.",
+   "blend": "assets/blender/furniture/clothes_rail.blend",
+   "glb": "assets/models/furniture/clothes_rail_01.glb",
+   "res_path": "res://assets/models/furniture/clothes_rail_01.glb",
+   "size_m": [
+    1.2,
+    0.48,
+    1.593
+   ],
+   "target_m": [
+    1.2,
+    0.45,
+    1.6
+   ],
+   "triangles": 1472,
+   "materials": [
+    "oak",
+    "brass",
+    "rose",
+    "cream",
+    "ochre",
+    "navy",
+    "sage",
+    "pink_light",
+    "linen_shadow",
+    "rust",
+    "wicker",
+    "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/clothes_rail.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "coat_stand_01",
    "name": "Turned coat stand",
    "family": "coat_stand",
@@ -5706,6 +5832,93 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/dresser.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dressing_table_01",
+   "name": "Skirted kidney table",
+   "family": "dressing_table",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Kidney dressing table in a pleated blush skirt with a round brass mirror, perfumes and flowers.",
+   "blend": "assets/blender/furniture/dressing_table.blend",
+   "glb": "assets/models/furniture/dressing_table_01.glb",
+   "res_path": "res://assets/models/furniture/dressing_table_01.glb",
+   "size_m": [
+    1.135,
+    0.412,
+    1.438
+   ],
+   "target_m": [
+    1.1,
+    null,
+    null
+   ],
+   "triangles": 3152,
+   "materials": [
+    "white_paint",
+    "pink_light",
+    "rose",
+    "brass",
+    "mirror",
+    "glass",
+    "flower_lilac",
+    "ceramic_white",
+    "flower_pink",
+    "flower_yellow",
+    "flower_cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Height includes the mirror; depth includes the stool on dressing_table_02.",
+   "anchors": {},
+   "preview": "docs/asset_previews/dressing_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dressing_table_02",
+   "name": "Oak tri-fold table",
+   "family": "dressing_table",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Oak dressing table with three drawers, a tri-fold mirror and a boucle stool.",
+   "blend": "assets/blender/furniture/dressing_table.blend",
+   "glb": "assets/models/furniture/dressing_table_02.glb",
+   "res_path": "res://assets/models/furniture/dressing_table_02.glb",
+   "size_m": [
+    1.1,
+    0.755,
+    1.451
+   ],
+   "target_m": [
+    1.1,
+    null,
+    null
+   ],
+   "triangles": 1736,
+   "materials": [
+    "oak",
+    "brass",
+    "mirror",
+    "boucle"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Height includes the mirror; depth includes the stool on dressing_table_02.",
+   "anchors": {},
+   "preview": "docs/asset_previews/dressing_table.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -9946,7 +10159,7 @@
    }
   }
  ],
- "generated": "2026-12-05 02:11",
+ "generated": "2026-12-05 02:13",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

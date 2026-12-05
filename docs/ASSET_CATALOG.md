@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **243** in **67** families (manifest written 2026-12-05 02:11).
+- Assets: **248** in **70** families (manifest written 2026-12-05 02:13).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -25,6 +25,7 @@ Contents:
 - [bed_double](#bed-double) (6)
 - [bed_single](#bed-single) (5)
 - [bookshelf](#bookshelf) (4)
+- [clothes_rail](#clothes-rail) (1)
 - [coat_stand](#coat-stand) (3)
 - [coffee_table](#coffee-table) (5)
 - [console_table](#console-table) (4)
@@ -33,6 +34,7 @@ Contents:
 - [dining_chair](#dining-chair) (6)
 - [dining_table](#dining-table) (5)
 - [dresser](#dresser) (4)
+- [dressing_table](#dressing-table) (2)
 - [nightstand](#nightstand) (4)
 - [piano](#piano) (2)
 - [pouf](#pouf) (3)
@@ -50,6 +52,7 @@ Contents:
 - [birthday_cake](#birthday-cake) (2)
 - [candles](#candles) (2)
 - [floor_lamp](#floor-lamp) (6)
+- [floor_mirror](#floor-mirror) (2)
 - [gift_box](#gift-box) (2)
 - [laundry_basket](#laundry-basket) (3)
 - [magazine_rack](#magazine-rack) (2)
@@ -263,6 +266,19 @@ Contents:
 - `bookshelf_03` (`assets/models/furniture/bookshelf_03.glb`): Cream 3x4 cube unit with fabric bins and books, 1.4 m tall (kids' rooms).
 - `bookshelf_04` (`assets/models/furniture/bookshelf_04.glb`): Oak bookcase with an arched crown, open glazing-bar doors over full shelves and two drawers below.
 
+## clothes_rail
+
+- Category `furniture`, priority P4, room: bedroom, dressing.
+- Replaces: (new).
+- Blender source: `assets/blender/furniture/clothes_rail.blend`.
+- Contact sheet: [clothes_rail.jpg](asset_previews/clothes_rail.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `clothes_rail_01` | Brass clothes rail | 1.20 × 0.48 × 1.59 | 1472 | box | generated | ok | ok |
+
+- `clothes_rail_01` (`assets/models/furniture/clothes_rail_01.glb`): Brass rail on an oak shelf base with dresses, shirts and coats, folded knits, a basket and shoes.
+
 ## coat_stand
 
 - Category `furniture`, priority P3, room: entrance hall.
@@ -424,6 +440,22 @@ Contents:
 - `dresser_02` (`assets/models/furniture/dresser_02.glb`): Cream carcass with sage doors and drawers, oak top and plinth, brass bars.
 - `dresser_03` (`assets/models/furniture/dresser_03.glb`): Walnut body, rattan fronts with glass doors, leather pulls, hairpin legs.
 - `dresser_04` (`assets/models/furniture/dresser_04.glb`): Blush three-drawer chest with a scalloped apron, brass shell pulls and an oak top.
+
+## dressing_table
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (new).
+- Blender source: `assets/blender/furniture/dressing_table.blend`.
+- Contact sheet: [dressing_table.jpg](asset_previews/dressing_table.jpg)
+- Note: Height includes the mirror; depth includes the stool on dressing_table_02.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dressing_table_01` | Skirted kidney table | 1.14 × 0.41 × 1.44 | 3152 | box | generated | ok | ok |
+| `dressing_table_02` | Oak tri-fold table | 1.10 × 0.76 × 1.45 | 1736 | box | generated | ok | ok |
+
+- `dressing_table_01` (`assets/models/furniture/dressing_table_01.glb`): Kidney dressing table in a pleated blush skirt with a round brass mirror, perfumes and flowers.
+- `dressing_table_02` (`assets/models/furniture/dressing_table_02.glb`): Oak dressing table with three drawers, a tri-fold mirror and a boucle stool.
 
 ## nightstand
 
@@ -732,6 +764,21 @@ Contents:
 - `floor_lamp_04` (`assets/models/decor/floor_lamp_04.glb`): Turned wooden column and a blush pleated shade.
 - `floor_lamp_05` (`assets/models/decor/floor_lamp_05.glb`): Glowing opal globe on a slim brass stem with a travertine base.
 - `floor_lamp_06` (`assets/models/decor/floor_lamp_06.glb`): Flared blush column under a big pink dome that glows from below.
+
+## floor_mirror
+
+- Category `decor`, priority P3, room: bedroom, hall.
+- Replaces: (new).
+- Blender source: `assets/blender/decor/floor_mirror.blend`.
+- Contact sheet: [floor_mirror.jpg](asset_previews/floor_mirror.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `floor_mirror_01` | Arched leaning mirror | 0.60 × 0.23 × 1.69 | 140 | box | generated | ok | ok |
+| `floor_mirror_02` | Cheval mirror | 0.63 × 0.40 × 1.58 | 900 | box | generated | ok | ok |
+
+- `floor_mirror_01` (`assets/models/decor/floor_mirror_01.glb`): Tall arched mirror in a slim black frame, leaning against the wall.
+- `floor_mirror_02` (`assets/models/decor/floor_mirror_02.glb`): Oval mirror swinging between two oak uprights on splayed feet.
 
 ## gift_box
 
