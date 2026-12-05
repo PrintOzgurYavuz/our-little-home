@@ -33,7 +33,8 @@ func _run_tests() -> void:
 			for animation_name: String in ["Idle", "Walk", "Run", "HoldIdle", "HoldWalk", "HoldRun"]:
 				_check((players[0] as AnimationPlayer).has_animation(animation_name), "%s avatar should have the %s animation." % [kind, animation_name])
 		var top: float = _top_of(avatar)
-		_check(top > 1.6 and top < 1.9, "%s avatar should be about 1.7 m tall (got %.2f)." % [kind, top])
+		# Big hair (Amara's afro) may add up to about 20 cm on top.
+		_check(top > 1.6 and top < 1.95, "%s avatar should be about 1.7 m tall, hair included (got %.2f)." % [kind, top])
 		_check(avatar.get_animation_name() == "Idle", "A standing avatar should play Idle.")
 		avatar.queue_free()
 	_check(Avatar.clean_kind("robot") == Avatar.DEFAULT_KIND, "Unknown kinds should fall back to the default.")
@@ -161,13 +162,46 @@ func _run_tests() -> void:
 	await get_tree().process_frame
 	var picked: Array[String] = []
 	chooser.kind_selected.connect(func(kind: String) -> void: picked.append(kind))
-	var female_button: Button = chooser.get_node("Choose_female")
-	var male_button: Button = chooser.get_node("Choose_male")
+	var female_button: Button = chooser.find_child("Choose_female", true, false)
+	var male_button: Button = chooser.find_child("Choose_male", true, false)
 	_check(male_button.button_pressed and not female_button.button_pressed, "The chooser should show the current character.")
 	female_button.pressed.emit()
 	_check(chooser.selected_kind == "female" and picked == ["female"], "Clicking a card should choose it.")
 	_check(female_button.button_pressed and not male_button.button_pressed, "Only the chosen card should look pressed.")
+	var cards: Array[Node] = chooser.find_children("Choose_*", "Button", true, false)
+	_check(cards.size() == Avatar.KINDS.size(), "The chooser should show every character once (%d)." % cards.size())
+	var women: Node = chooser.get_node("WomenSide")
+	var men: Node = chooser.get_node("MenSide")
+	_check(women.get_index() < men.get_index(), "Women should be on the left, men on the right.")
+	for kind: String in ["female", "amara", "mei", "priya"]:
+		_check(women.find_child("Choose_" + kind, true, false) != null, "%s should be on the Women side." % kind)
+	for kind: String in ["male", "kwame", "kenji", "omar", "mateo"]:
+		_check(men.find_child("Choose_" + kind, true, false) != null, "%s should be on the Men side." % kind)
+	var name_labels: int = 0
+	for card: Node in cards:
+		name_labels += card.find_children("*", "Label", true, false).size()
+	_check(name_labels == 0, "The cards should show no names (%d labels)." % name_labels)
+	for kind: String in Avatar.KINDS:
+		_check(Avatar.LABELS.has(kind) and SaveManager.AVATAR_KINDS.has(kind), "%s should have a name and be allowed in the settings." % kind)
 	chooser.queue_free()
+	# The new characters can be chosen and saved like the first two.
+	_check(SaveManager.set_avatar_kind("amara") == "" and SaveManager.get_avatar_kind() == "amara", "A new character should be saved.")
+	# The main screen's "Choose Character" opens the chooser and saves at once.
+	var main_screen: Control = (load("res://scenes/main/main_menu.tscn") as PackedScene).instantiate()
+	add_child(main_screen)
+	await get_tree().process_frame
+	var character_button: Button = main_screen.find_child("CharacterButton", true, false) as Button
+	_check(character_button != null and character_button.text == "Choose Character", "The main screen should have Choose Character.")
+	if character_button != null:
+		character_button.pressed.emit()
+		var screen: CharacterScreen = main_screen.call("get_character_screen")
+		_check(screen.visible and screen.chooser.selected_kind == "amara", "The character screen should open on the saved character.")
+		(screen.chooser.find_child("Choose_kenji", true, false) as Button).pressed.emit()
+		_check(SaveManager.get_avatar_kind() == "kenji", "Choosing on the main screen should save at once.")
+		(screen.find_child("BackButton", true, false) as Button).pressed.emit()
+		_check(not screen.visible, "Done should go back to the menu.")
+	main_screen.queue_free()
+	await get_tree().process_frame
 	var settings_panel: SettingsPanel = (load("res://scenes/ui/settings_panel.tscn") as PackedScene).instantiate()
 	add_child(settings_panel)
 	await get_tree().process_frame

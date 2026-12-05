@@ -107,7 +107,7 @@ func _build_interface() -> void:
 	_mute_toggle.toggled.connect(_on_mute_toggled)
 	contents.add_child(_mute_toggle)
 	contents.add_child(_make_label("Your character (V in the house shows you from behind)", 14, MUTED_COLOR))
-	_avatar_chooser = AvatarChooser.new(SaveManager.get_avatar_kind(), Vector2(118, 132))
+	_avatar_chooser = AvatarChooser.new(SaveManager.get_avatar_kind(), Vector2(58, 88), 5)
 	_avatar_chooser.kind_selected.connect(_on_avatar_selected)
 	contents.add_child(_avatar_chooser)
 	_status_label = _make_label("", 13, MUTED_COLOR)

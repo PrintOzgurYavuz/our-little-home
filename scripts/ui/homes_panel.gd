@@ -471,7 +471,7 @@ func _enter_shared_home(home_id: String) -> void:
 ## home is created.
 func _add_avatar_chooser() -> void:
 	_add_section_title("Who will you be in this home?")
-	_avatar_chooser = AvatarChooser.new(SaveManager.get_avatar_kind())
+	_avatar_chooser = AvatarChooser.new(SaveManager.get_avatar_kind(), Vector2(96, 124))
 	_cards.add_child(_avatar_chooser)
 	_add_note("You can change this later in Settings. Press V in the house to see yourself.")
 

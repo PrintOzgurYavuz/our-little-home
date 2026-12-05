@@ -86,6 +86,9 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Animasyon hızı hareket hızına bağlı; gövde gidilen yöne dönüyor.
 - [x] Fotoğraf ya da mektup alınca arkadan görünüm kalıyor; karakter onu iki eliyle tutuyor.
 - [x] Gölgeler ve dokular uzakta da daha net.
+- [x] Yedi yeni karakter, farklı kökenlerden (Amara, Mei, Priya; Kwame, Kenji, Omar, Mateo). Hepsi Blender'da, aynı animasyonlarla.
+- [x] Ana menüde "Choose Character": solda kadınlar, sağda erkekler, isimsiz, sadece görünüş.
+- [x] Canlı evde partnerin karakteri katı (içinden geçilmiyor); menüdeyse gizlenmiyor, başının üstünde "Paused" yazıyor.
 
 ### Faz 4: Home Studio (5 Aralık gece, senin uzun isteğin)
 
@@ -102,7 +105,7 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Bütün odayı tek stile çevirme (her tıklamada stilin sonraki modeli).
 - [x] "Önce / sonra" düğmesi: basılı tutunca kayıtlı hali gösteriyor.
 - [x] Değiştirilemeyen sabit şeyler (mutfak tezgâhı, duş) tıklamayı tutuyor.
-- [ ] Eski Furnish ve Decorate panellerini koddan tamamen kaldırmak (şimdilik menüde yoklar, kodda duruyorlar).
+- [x] Eski Furnish ve Decorate panelleri koddan da kaldırıldı (5 Aralık).
 
 ## Sonraki fikirler (şimdi yapılmayacak)
 

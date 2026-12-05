@@ -26,6 +26,8 @@ var _interaction_ray: RayCast3D
 
 func _ready() -> void:
 	add_to_group("player")
+	# The partner's character in a shared home is solid (LiveHome).
+	collision_mask |= LiveHome.PARTNER_LAYER
 	mouse_sensitivity = SaveManager.get_setting_float("mouse_sensitivity", mouse_sensitivity)
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	avatar = Avatar.new(SaveManager.get_avatar_kind())

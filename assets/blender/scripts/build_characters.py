@@ -64,6 +64,64 @@ LOOKS = {
 }
 
 
+# Every character: its body frame ("woman" or "man" proportions), colours,
+# hair style, clothes and small face differences. The file is <id>.glb.
+# Skin and hair colours cover a range of people; faces stay in the same soft
+# style for everyone (no exaggerated features).
+CHARACTERS = {
+    "woman": {"frame": "woman", "look": LOOKS["woman"], "hair": "long", "outfit": "skirt"},
+    "man": {"frame": "man", "look": LOOKS["man"], "hair": "quiff", "outfit": "trousers"},
+    "mei": {
+        "frame": "woman", "hair": "bob", "outfit": "trousers",
+        "look": {"skin": (0.97, 0.84, 0.72), "hair": (0.06, 0.05, 0.05), "top": (0.62, 0.72, 0.86),
+                 "top_dark": (0.52, 0.62, 0.76), "bottom": (0.25, 0.27, 0.33), "shoes": (0.93, 0.92, 0.90),
+                 "cheek": (0.97, 0.66, 0.64), "lips": (0.82, 0.46, 0.48), "eyes": (0.10, 0.07, 0.06)},
+        "eye_height": 0.9,
+    },
+    "amara": {
+        "frame": "woman", "hair": "afro", "outfit": "skirt",
+        "look": {"skin": (0.42, 0.27, 0.19), "hair": (0.07, 0.05, 0.04), "top": (0.93, 0.70, 0.25),
+                 "top_dark": (0.80, 0.57, 0.18), "bottom": (0.20, 0.42, 0.40), "shoes": (0.88, 0.84, 0.78),
+                 "cheek": (0.50, 0.29, 0.22), "lips": (0.36, 0.18, 0.15), "eyes": (0.08, 0.05, 0.04)},
+        "nose": (1.25, 0.95), "lips_size": 1.35,
+    },
+    "kwame": {
+        "frame": "man", "hair": "coily", "outfit": "trousers", "beard": "short",
+        "look": {"skin": (0.33, 0.21, 0.15), "hair": (0.05, 0.04, 0.035), "top": (0.30, 0.45, 0.70),
+                 "top_dark": (0.24, 0.37, 0.60), "bottom": (0.82, 0.76, 0.64), "shoes": (0.25, 0.17, 0.12),
+                 "cheek": (0.40, 0.23, 0.17), "lips": (0.30, 0.16, 0.13), "eyes": (0.07, 0.05, 0.04)},
+        "nose": (1.3, 0.95), "lips_size": 1.3,
+    },
+    "priya": {
+        "frame": "woman", "hair": "braid", "outfit": "trousers",
+        "look": {"skin": (0.72, 0.51, 0.37), "hair": (0.09, 0.06, 0.05), "top": (0.20, 0.56, 0.56),
+                 "top_dark": (0.15, 0.46, 0.46), "bottom": (0.93, 0.88, 0.80), "shoes": (0.55, 0.30, 0.22),
+                 "cheek": (0.80, 0.50, 0.42), "lips": (0.60, 0.32, 0.30), "eyes": (0.10, 0.07, 0.05)},
+        "nose": (1.1, 1.0),
+    },
+    "mateo": {
+        "frame": "man", "hair": "wavy", "outfit": "trousers",
+        "look": {"skin": (0.80, 0.60, 0.45), "hair": (0.12, 0.08, 0.06), "top": (0.78, 0.42, 0.30),
+                 "top_dark": (0.66, 0.34, 0.24), "bottom": (0.30, 0.36, 0.48), "shoes": (0.32, 0.22, 0.16),
+                 "cheek": (0.86, 0.55, 0.46), "lips": (0.64, 0.36, 0.32), "eyes": (0.12, 0.08, 0.06)},
+    },
+    "omar": {
+        "frame": "man", "hair": "short", "outfit": "trousers", "beard": "full",
+        "look": {"skin": (0.76, 0.57, 0.43), "hair": (0.08, 0.06, 0.05), "top": (0.86, 0.83, 0.74),
+                 "top_dark": (0.74, 0.71, 0.62), "bottom": (0.38, 0.40, 0.30), "shoes": (0.36, 0.25, 0.18),
+                 "cheek": (0.82, 0.52, 0.44), "lips": (0.60, 0.34, 0.30), "eyes": (0.10, 0.07, 0.05)},
+        "nose": (1.1, 1.1),
+    },
+    "kenji": {
+        "frame": "man", "hair": "side", "outfit": "trousers",
+        "look": {"skin": (0.95, 0.80, 0.66), "hair": (0.05, 0.045, 0.045), "top": (0.30, 0.30, 0.32),
+                 "top_dark": (0.22, 0.22, 0.24), "bottom": (0.76, 0.70, 0.58), "shoes": (0.90, 0.88, 0.84),
+                 "cheek": (0.95, 0.64, 0.58), "lips": (0.74, 0.44, 0.42), "eyes": (0.08, 0.06, 0.05)},
+        "eye_height": 0.9,
+    },
+}
+
+
 def srgb_to_linear(c):
     return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 
@@ -302,10 +360,10 @@ def nearest_region(co, kind):
     return best
 
 
-def body_material(co, kind, mats):
+def body_material(co, kind, mats, bare_legs=None):
     a, b = nearest_region(co, kind)
     key = a.split(".")[0] + "-" + b.split(".")[0]
-    woman = kind == "woman"
+    woman = kind == "woman" if bare_legs is None else bare_legs
     if key in ("ankle-heel", "heel-toe") or co.z < 0.125:
         return mats["shoes"]
     if key in ("wrist-handmid", "handmid-handtip"):
@@ -329,20 +387,21 @@ def body_material(co, kind, mats):
     return mats["top"]
 
 
-def build_character(kind):
-    look = LOOKS[kind]
-    woman = kind == "woman"
-    mats = {name: make_material("%s_%s" % (kind, name), rgb, 0.85 if name not in ("eyes", "lips") else 0.4)
+def build_character(char_id):
+    info = CHARACTERS[char_id]
+    look = info["look"]
+    kind = info["frame"]
+    skirt = info.get("outfit") == "skirt"
+    eye_height = info.get("eye_height", 1.0)
+    nose_x, nose_z = info.get("nose", (1.0, 1.0))
+    lips_size = info.get("lips_size", 1.0)
+    mats = {name: make_material("%s_%s" % (char_id, name), rgb, 0.85 if name not in ("eyes", "lips") else 0.4)
             for name, rgb in look.items()}
-    mats["white"] = make_material(kind + "_eye_white", (0.98, 0.97, 0.95), 0.3)
+    mats["white"] = make_material(char_id + "_eye_white", (0.98, 0.97, 0.95), 0.3)
     builder = Builder()
 
     # Body: one smooth piece, coloured by region.
     body = skin_body(kind)
-    groups = {}
-    for f in body.faces:
-        m = body_material(f.calc_center_median(), kind, mats)
-        groups.setdefault(m.name, []).append(f)
     # Split per material so each face keeps its colour.
     body_index_map = {}
     offset = len(builder.bm.verts)
@@ -350,7 +409,7 @@ def build_character(kind):
     for v in body.verts:
         vmap[v] = builder.bm.verts.new(v.co)
     for f in body.faces:
-        m = body_material(f.calc_center_median(), kind, mats)
+        m = body_material(f.calc_center_median(), kind, mats, skirt)
         nf = builder.bm.faces.new([vmap[v] for v in f.verts])
         nf.material_index = builder.mat_index(m)
         nf.smooth = True
@@ -374,8 +433,8 @@ def build_character(kind):
     # Eyes: white, iris, highlight; slightly large for a friendly look.
     for sx in (1, -1):
         eye_c = hc + Vector((sx * 0.046, -0.112, 0.004))
-        builder.add_bmesh(uv_sphere(eye_c, 0.024, (1.0, 0.45, 1.2), 16, 10), mats["white"], head_bone)
-        builder.add_bmesh(uv_sphere(eye_c + Vector((0, -0.007, -0.002)), 0.018, (0.95, 0.4, 1.15), 16, 10), mats["eyes"], head_bone)
+        builder.add_bmesh(uv_sphere(eye_c, 0.024, (1.0, 0.45, 1.2 * eye_height), 16, 10), mats["white"], head_bone)
+        builder.add_bmesh(uv_sphere(eye_c + Vector((0, -0.007, -0.002)), 0.018, (0.95, 0.4, 1.15 * eye_height), 16, 10), mats["eyes"], head_bone)
         builder.add_bmesh(uv_sphere(eye_c + Vector((sx * -0.005, -0.0145, 0.008)), 0.0055, (1, 0.5, 1), 8, 6), mats["white"], head_bone)
         # Brows.
         brow = tube([
@@ -387,15 +446,17 @@ def build_character(kind):
         # Cheeks.
         builder.add_bmesh(uv_sphere(hc + Vector((sx * 0.072, -0.095, -0.034)), 0.022, (1.0, 0.35, 0.6), 12, 8), mats["cheek"], head_bone)
     # Nose and smile.
-    builder.add_bmesh(uv_sphere(hc + Vector((0, -0.128, -0.028)), 0.014, (1.0, 0.8, 0.9), 12, 8), mats["skin"], head_bone)
+    builder.add_bmesh(uv_sphere(hc + Vector((0, -0.128, -0.028)), 0.014, (1.0 * nose_x, 0.8, 0.9 * nose_z), 12, 8), mats["skin"], head_bone)
     smile = []
     for i in range(7):
         t = (i / 6.0) * 2 - 1
-        smile.append((hc + Vector((t * 0.022, -0.1235 + abs(t) * 0.004, -0.063 + t * t * 0.007)), 0.0035))
+        smile.append((hc + Vector((t * 0.022, -0.1235 + abs(t) * 0.004, -0.063 + t * t * 0.007)), 0.0035 * lips_size))
     builder.add_bmesh(tube(smile, 6), mats["lips"], head_bone)
 
-    build_hair(builder, kind, hc, mats["hair"])
-    if woman:
+    build_hair(builder, info["hair"], hc, mats["hair"])
+    if info.get("beard"):
+        build_beard(builder, info["beard"], hc, mats["hair"])
+    if skirt:
         build_skirt(builder, mats["bottom"], mats["top_dark"])
     else:
         # Jumper hem: a soft band that hides where the jumper meets the trousers.
@@ -404,20 +465,22 @@ def build_character(kind):
         belt, _ = cone((0, 0, 0.96), 0.153, 0.153, 0.016, 0.73, 32, 1)
         builder.add_bmesh(belt, mats["shoes"], {"Hips": 1.0})
 
-    mesh = bpy.data.meshes.new(kind + "_mesh")
+    mesh = bpy.data.meshes.new(char_id + "_mesh")
     builder.bm.to_mesh(mesh)
     for m in builder.materials:
         mesh.materials.append(m)
-    obj = bpy.data.objects.new(kind.capitalize(), mesh)
+    obj = bpy.data.objects.new(char_id.capitalize(), mesh)
     bpy.context.scene.collection.objects.link(obj)
     fixed = builder.fixed
     builder.bm.free()
     return obj, fixed
 
 
-def build_hair(builder, kind, hc, mat):
+def build_hair(builder, style, hc, mat):
+    if style in ("bob", "afro", "coily", "braid", "wavy", "short", "side"):
+        return build_hair_style(builder, style, hc, mat)
     head_bone = {"Head": 1.0}
-    woman = kind == "woman"
+    woman = style == "long"
     # Cap: a sphere a little bigger than the head, cut along the hairline.
     cap = uv_sphere(hc + Vector((0, 0.004, 0.006)), 0.134, (1.03, 1.0, 1.07), 32, 18)
     if woman:
@@ -462,6 +525,162 @@ def build_hair(builder, kind, hc, mat):
         for sx in (1, -1):
             side = uv_sphere(hc + Vector((sx * 0.118, 0.02, 0.025)), 0.05, (0.42, 1.25, 0.9), 12, 8)
             builder.add_bmesh(side, mat, head_bone)
+
+
+def hair_cap(builder, hc, mat, tight=False, low_front=False):
+    """The cap and the back of the head every style starts from."""
+    head_bone = {"Head": 1.0}
+    radius = 0.129 if tight else 0.134
+    cap = uv_sphere(hc + Vector((0, 0.004, 0.006)), radius, (1.03, 1.0, 1.07), 32, 18)
+    if low_front:
+        cut_below_plane(cap, hc + Vector((0, -0.1, 0.05)), Vector((0, 0.38, 1)).normalized())
+    else:
+        cut_below_plane(cap, hc + Vector((0, -0.1, 0.06)), Vector((0, 0.55, 1)).normalized())
+    builder.add_bmesh(cap, mat, head_bone)
+    back = uv_sphere(hc + Vector((0, 0.03 if not tight else 0.02, 0.0)), 0.128 if not tight else 0.124, (1.03, 0.98, 1.03), 24, 14)
+    cut_below_plane(back, hc + Vector((0, 0.0, 0.0)), Vector((0, 1, 0.35)).normalized())
+    builder.add_bmesh(back, mat, head_bone)
+
+
+def curl_bumps(builder, centre, radius, scale, mat, count, bump, keep, weights):
+    """Small round bumps spread over an ellipsoid: curly texture."""
+    golden = math.pi * (3 - math.sqrt(5))
+    for i in range(count):
+        z = 1 - 2 * (i + 0.5) / count
+        r = math.sqrt(max(0.0, 1 - z * z))
+        a = golden * i
+        d = Vector((math.cos(a) * r * scale[0], math.sin(a) * r * scale[1], z * scale[2]))
+        p = centre + d * radius
+        if keep(p):
+            builder.add_bmesh(uv_sphere(p, bump, (1, 1, 1), 8, 6), mat, weights)
+
+
+def build_hair_style(builder, style, hc, mat):
+    head_bone = {"Head": 1.0}
+    if style == "afro":
+        # A full rounded afro framing the face, with curls on its surface.
+        hair_cap(builder, hc, mat, low_front=True)
+        centre = hc + Vector((0, 0.035, 0.05))
+        big = uv_sphere(centre, 0.2, (1.08, 1.0, 0.95), 32, 20)
+        face_cut = lambda p: (p.y - hc.y + 0.05) * 1.0 + (p.z - hc.z - 0.05) * 0.55 > 0
+        cut_below_plane(big, hc + Vector((0, -0.05, 0.05)), Vector((0, 1, 0.55)).normalized())
+        builder.add_bmesh(big, mat, head_bone)
+        curl_bumps(builder, centre, 0.2, (1.08, 1.0, 0.95), mat, 140, 0.03, face_cut, head_bone)
+    elif style == "coily":
+        # Short, close coils.
+        hair_cap(builder, hc, mat, tight=True)
+        top = hc + Vector((0, 0.01, 0.01))
+        keep = lambda p: (p - hc).normalized().dot(Vector((0, 0.55, 1)).normalized()) > 0.12 and p.z > hc.z - 0.02
+        curl_bumps(builder, top, 0.132, (1.03, 1.0, 1.07), mat, 160, 0.014, keep, head_bone)
+    elif style == "short":
+        # Short, neat hair with a soft top.
+        hair_cap(builder, hc, mat)
+        for sx in (1, -1):
+            builder.add_bmesh(uv_sphere(hc + Vector((sx * 0.118, 0.02, 0.025)), 0.048, (0.4, 1.2, 0.85), 12, 8), mat, head_bone)
+        builder.add_bmesh(uv_sphere(hc + Vector((0, -0.02, 0.11)), 0.09, (1.15, 1.0, 0.45), 16, 10), mat, head_bone)
+    elif style == "side":
+        # Straight hair with a fringe swept to one side.
+        hair_cap(builder, hc, mat)
+        for i in range(6):
+            x = 0.08 - i * 0.03
+            strand = tube([
+                (hc + Vector((x + 0.02, -0.07, 0.115)), 0.022),
+                (hc + Vector((x - 0.01, -0.118, 0.075)), 0.026),
+                (hc + Vector((x - 0.045, -0.126, 0.035)), 0.012),
+            ], 10)
+            builder.add_bmesh(strand, mat, head_bone)
+        for sx in (1, -1):
+            builder.add_bmesh(uv_sphere(hc + Vector((sx * 0.12, 0.015, 0.02)), 0.05, (0.42, 1.25, 0.95), 12, 8), mat, head_bone)
+    elif style == "bob":
+        # A chin-length bob with a straight fringe.
+        hair_cap(builder, hc, mat, low_front=True)
+        for i in range(9):
+            x = -0.085 + i * 0.0212
+            strand = tube([
+                (hc + Vector((x, -0.08, 0.12)), 0.02),
+                (hc + Vector((x * 1.02, -0.125, 0.075)), 0.022),
+                (hc + Vector((x * 1.02, -0.13, 0.042)), 0.016),
+            ], 8)
+            builder.add_bmesh(strand, mat, head_bone)
+        strands = 17
+        for i in range(strands):
+            a = math.radians(-112 + 224 * i / (strands - 1))
+            sx, sy = math.sin(a), math.cos(a)
+            top = hc + Vector((sx * 0.11, sy * 0.1 + 0.01, 0.07))
+            mid = hc + Vector((sx * 0.14, sy * 0.125 + 0.02, -0.04))
+            end = hc + Vector((sx * 0.145, sy * 0.12 + 0.02, -0.105))
+            builder.add_bmesh(tube([(top, 0.04), (mid, 0.045), (end, 0.03)], 12), mat, head_bone)
+    elif style == "braid":
+        # Hair parted in the middle, back in one long braid.
+        hair_cap(builder, hc, mat, low_front=True)
+        for sx in (1, -1):
+            builder.add_bmesh(tube([
+                (hc + Vector((sx * 0.02, -0.11, 0.1)), 0.02),
+                (hc + Vector((sx * 0.09, -0.1, 0.06)), 0.03),
+                (hc + Vector((sx * 0.128, -0.05, 0.0)), 0.03),
+                (hc + Vector((sx * 0.11, 0.06, -0.06)), 0.025),
+            ], 10), mat, head_bone)
+        start = hc + Vector((0, 0.115, -0.07))
+        links = 13
+        step = 0.045
+        for i in range(links):
+            t = i / (links - 1)
+            p = start + Vector((0.01 * (1 if i % 2 == 0 else -1), 0.02 + 0.03 * t, -step * i))
+            r = 0.036 - 0.014 * t
+            w = {"Head": 1.0} if p.z > 1.5 else ({"Head": 0.5, "Neck": 0.5} if p.z > 1.4 else {"Chest": 1.0})
+            builder.add_bmesh(uv_sphere(p, r, (1.05, 0.8, 1.45), 12, 8), mat, w)
+        end = start + Vector((0, 0.05, -step * links + 0.005))
+        builder.add_bmesh(tube([(end + Vector((0, 0, 0.03)), 0.014), (end, 0.02), (end + Vector((0, 0, -0.05)), 0.006)], 8), mat, {"Chest": 1.0})
+    elif style == "wavy":
+        # Medium wavy hair to the neck, with a loose fringe.
+        hair_cap(builder, hc, mat)
+        for i in range(5):
+            x = 0.07 - i * 0.035
+            strand = tube([
+                (hc + Vector((x, -0.075, 0.12)), 0.024),
+                (hc + Vector((x + 0.015, -0.118, 0.09)), 0.028),
+                (hc + Vector((x - 0.01, -0.125, 0.055)), 0.014),
+            ], 10)
+            builder.add_bmesh(strand, mat, head_bone)
+        strands = 13
+        for i in range(strands):
+            a = math.radians(-100 + 200 * i / (strands - 1))
+            sx, sy = math.sin(a), math.cos(a)
+            points = []
+            for k in range(5):
+                t = k / 4
+                wave = math.sin(t * math.pi * 2 + i) * 0.012
+                points.append((hc + Vector((sx * (0.125 + 0.015 * t) + wave * sy, sy * (0.11 + 0.02 * t) + 0.01, 0.06 - 0.17 * t)), 0.036 - 0.014 * t))
+            weights = lambda co, hc=hc: {"Head": 1.0} if co.z > hc.z - 0.08 else {"Head": 0.7, "Neck": 0.3}
+            builder.add_bmesh(tube(points, 12), mat, weights)
+
+
+def build_beard(builder, style, hc, mat):
+    """A beard along the jaw and a moustache; the mouth stays visible."""
+    head_bone = {"Head": 1.0}
+    shell = uv_sphere(hc, 0.1305 if style == "full" else 0.128, (1.0, 0.97, 1.07), 32, 18)
+    for v in shell.verts:
+        rel = v.co - hc
+        if rel.z < 0:
+            k = 1.0 - min(-rel.z / 0.13, 1.0) * 0.22
+            v.co.x = hc.x + rel.x * k
+            v.co.y = hc.y + rel.y * (1.0 - min(-rel.z / 0.13, 1.0) * 0.08)
+    top = -0.03 if style == "full" else -0.078
+    cut_below_plane(shell, hc + Vector((0, 0, top)), Vector((0, 0, -1)))
+    cut_below_plane(shell, hc + Vector((0, 0.03, 0)), Vector((0, -1, 0)))
+    # Keep the cheeks near the mouth clear.
+    if style == "full":
+        cut_below_plane(shell, hc + Vector((0, -0.112, -0.074)), Vector((0, 0.35, -1)).normalized())
+    builder.add_bmesh(shell, mat, head_bone)
+    if style == "full":
+        builder.add_bmesh(uv_sphere(hc + Vector((0, -0.12, -0.112)), 0.04, (1.1, 0.5, 0.7), 12, 8), mat, head_bone)
+    moustache = tube([
+        (hc + Vector((0.032, -0.118, -0.06)), 0.005),
+        (hc + Vector((0.012, -0.127, -0.05)), 0.0075),
+        (hc + Vector((-0.012, -0.127, -0.05)), 0.0075),
+        (hc + Vector((-0.032, -0.118, -0.06)), 0.005),
+    ], 8)
+    builder.add_bmesh(moustache, mat, head_bone)
 
 
 def build_skirt(builder, mat, band_mat):
@@ -708,14 +927,18 @@ def main():
     os.makedirs(blend_dir, exist_ok=True)
     results = []
     # One character per file, so each export carries only its own actions.
-    for kind in ("woman", "man"):
+    only = [a for a in sys.argv[sys.argv.index("--") + 2:]] if "--" in sys.argv else []
+    for char_id in CHARACTERS:
+        if only and char_id not in only:
+            continue
         clear_scene()
-        body, fixed = build_character(kind)
-        rig = build_armature(kind)
-        assign_weights(body, rig, kind, fixed)
+        frame = CHARACTERS[char_id]["frame"]
+        body, fixed = build_character(char_id)
+        rig = build_armature(frame)
+        assign_weights(body, rig, frame, fixed)
         build_animations(rig)
-        results.append(export(kind, rig, body, out_dir))
-        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(blend_dir, kind + ".blend"))
+        results.append(export(char_id, rig, body, out_dir))
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(blend_dir, char_id + ".blend"))
     print("CHARACTERS_EXPORTED", results)
 
 

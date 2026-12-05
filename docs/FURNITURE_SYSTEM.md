@@ -25,7 +25,7 @@ Furnish lets the player choose which library model stands at each furniture plac
   - Window curtains above the study desk belong to the wall and always stay.
 - **The collision box stays the same**, so the player still cannot walk through the piece.
 - **Materials.** The chosen model is a `CustomizableObject` with the object id `<place>:<asset>`.
-  - Its colours and fabrics are changed with the material panel ("Change materials" in Furnish).
+  - Its colours and fabrics are changed in the Home Studio (the Study computer).
   - Material choices are kept per place and model: switching the sofa away and back brings its colours back.
 
 ## Files
@@ -33,8 +33,8 @@ Furnish lets the player choose which library model stands at each furniture plac
 ```
 content/furniture_places.json     kinds (families, style types, fit, decor), places, styles, min_fit
 scripts/house/furniture_places.gd FurniturePlaces: finds places, offers models, previews, keeps, shows
-scripts/ui/furnish_panel.gd       FurnishPanel: room, place, style filter, model grid, whole-room
-                                  style, Keep / Undo / Change materials / Close
+scripts/ui/design_studio.gd       the Home Studio, where models are chosen (the old Furnish panel
+                                  was removed on 5 Dec 2026)
 assets/thumbnails/models/*.png    a picture of every offered model (712), made by tools/thumbnails.tscn
 SaveManager                       furniture_choices.json per home
 villa_furniture.gd                tags each piece: facing, footprint, nearest wall, base/decor parts

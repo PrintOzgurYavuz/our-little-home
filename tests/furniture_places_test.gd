@@ -1,7 +1,8 @@
 extends Node
 ## Furnish: the place rules, swapping a villa piece for a library model and
 ## back, decor following the new piece, saving and loading the choices,
-## damaged-file safety, per-place material choices and the Furnish panel.
+## damaged-file safety and per-place material choices (the Home Studio is in
+## design_studio_test).
 ## Uses its own save files under user://cache, never the player's.
 
 const HOUSE_SCENE: PackedScene = preload("res://scenes/house/house.tscn")
@@ -42,7 +43,6 @@ func _run_tests() -> void:
 		await _check_saving()
 		_check_store_safety()
 		await _check_outdoor()
-		await _check_panel()
 	house.queue_free()
 	await get_tree().process_frame
 	_finish()
@@ -240,70 +240,6 @@ func _check_outdoor() -> void:
 	_check(bounds.size.x > bounds.size.z, "A library lounger lies along the deck like the original (%s)." % bounds.size)
 	_places.discard_preview()
 	_check(frame.visible, "The original lounger comes back.")
-	await get_tree().process_frame
-
-
-func _check_panel() -> void:
-	var panel: FurnishPanel = FurnishPanel.new()
-	get_tree().root.add_child(panel)
-	await get_tree().process_frame
-	panel.open_panel("living")
-	_check(panel.is_open and panel.room_id == "living", "Furnish must open on the living room.")
-	var room_menu: OptionButton = panel.find_child("RoomSelect", true, false)
-	_check(room_menu != null and room_menu.item_count == _places.rooms().size(), "The room menu lists every room with places.")
-	panel.set_place("sofa")
-	var grid: GridContainer = panel.find_child("ModelGrid", true, false)
-	_check(grid.get_child_count() == _places.candidates("sofa").size() + 1, "The grid shows Original plus every suitable sofa.")
-	var materials_button: Button = panel._materials_button
-	_check(materials_button.disabled, "Materials need a library piece first.")
-	var choice: String = _places.candidates("sofa")[2]
-	_check(panel.preview_model(choice) == "", "Clicking a model previews it.")
-	_check(_places.shown_choice("sofa") == choice, "The house shows the clicked model.")
-	_check(materials_button.disabled, "Materials wait until the look is kept.")
-	_check(panel.preview_model("bed_double_01") != "", "A bed is refused at the sofa.")
-	# Style filter keeps one style.
-	var styles: OptionButton = panel.find_child("StyleSelect", true, false)
-	styles.select(2)
-	styles.item_selected.emit(2)
-	var style: String = str(styles.get_item_metadata(2))
-	for child: Node in grid.get_children():
-		var asset_id: String = str(child.get_meta("asset_id", ""))
-		_check(asset_id == "" or FurniturePlaces.style_of(asset_id) == style, "The style filter must show only %s pieces." % style)
-	# Close drops the preview.
-	panel.close_panel()
-	_check(_places.shown_choice("sofa") == "", "Closing without keeping brings the original back.")
-	# Keep saves; materials then open for the kept piece and Furnish comes back.
-	AppManager.is_paused = true
-	panel.open_panel("", "sofa")
-	_check(panel.place_id == "sofa", "Furnish can open on a place.")
-	panel.preview_model(choice)
-	_check(panel.keep_changes() == "", "Keep saves the sofa.")
-	_check(SaveManager.get_furniture_choice("sofa") == choice, "The kept sofa is saved.")
-	_check(not materials_button.disabled, "Materials open for a kept library piece.")
-	var material_panel: MaterialPanel = MaterialPanel.new()
-	get_tree().root.add_child(material_panel)
-	UIManager.register_material_panel(material_panel)
-	panel.open_materials()
-	_check(material_panel.is_open and material_panel.target == _places.customizable_at("sofa"), "Change materials opens the material panel on the sofa.")
-	_check(not panel.is_open, "Furnish steps aside for the material panel.")
-	material_panel.close_panel()
-	_check(panel.is_open and panel.place_id == "sofa", "Furnish comes back after the material panel.")
-	# Whole room in one style, then undo.
-	var changed: int = panel.preview_room_style("scandinavian")
-	_check(changed >= 5, "A whole-room style should change most living-room pieces (%d)." % changed)
-	_check(FurniturePlaces.style_of(_places.current_choice("armchair_w")) == "scandinavian", "The armchair follows the room style.")
-	var first_round: String = _places.current_choice("armchair_w")
-	panel.preview_room_style("scandinavian")
-	var second_round: String = _places.current_choice("armchair_w")
-	_check(second_round != first_round and FurniturePlaces.style_of(second_round) == "scandinavian", "Trying the style again shows its next variant.")
-	panel.undo_changes()
-	_check(_places.shown_choice("sofa") == choice and _places.shown_choice("armchair_w") == "", "Undo goes back to the kept look.")
-	panel.close_panel()
-	AppManager.is_paused = false
-	UIManager.unregister_material_panel(material_panel)
-	material_panel.queue_free()
-	panel.queue_free()
-	SaveManager.set_furniture_choice("sofa", "")
 	await get_tree().process_frame
 
 

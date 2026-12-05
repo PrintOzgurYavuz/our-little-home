@@ -1,6 +1,6 @@
 extends Node
-## Decorate: the finish catalogue, saving per-room choices, painting the villa,
-## and the panel's preview / keep / undo. Uses its own decor file under
+## Wall and floor finishes: the finish catalogue, saving per-room choices and
+## painting the villa (the Home Studio's own panel is in design_studio_test). Uses its own decor file under
 ## user://cache, never the player's saved decoration.
 
 const HOUSE_SCENE: PackedScene = preload("res://scenes/house/house.tscn")
@@ -32,7 +32,6 @@ func _run_tests() -> void:
 	get_tree().root.add_child(house)
 	await get_tree().physics_frame
 	_check_villa()
-	await _check_panel()
 	house.queue_free()
 	await get_tree().process_frame
 	_finish()
@@ -125,48 +124,6 @@ func _check_villa() -> void:
 	var inside: Vector3 = Vector3((float(living_room["x0"]) + float(living_room["x1"])) / 2.0, 0.9, (float(living_room["y0"]) + float(living_room["y1"])) / 2.0)
 	_check(VILLA_DECOR.room_at(layout, inside) == "living", "room_at must find the living room.")
 	_check(VILLA_DECOR.room_at(layout, Vector3(-500, 0, -500)) == "", "room_at outside the house gives no room.")
-
-
-func _check_panel() -> void:
-	var panel: DecoratePanel = DecoratePanel.new()
-	get_tree().root.add_child(panel)
-	await get_tree().process_frame
-	panel.open_panel("kitchen")
-	_check(panel.is_open and panel.room_id == "kitchen", "The panel must open on the requested room.")
-	_check(panel.get_node_or_null("MarginContainer") != null or panel.get_child_count() > 0, "The panel must build its interface.")
-	panel.set_surface("walls")
-	panel.preview_finish("wall_paint_mustard")
-	_check(_paint_nodes("kitchen")[0].material_override == FINISH_LIBRARY.get_material("wall_paint_mustard"), "Preview must show at once.")
-	_check(panel.has_unsaved_changes(), "A preview is not kept yet.")
-	_check(SaveManager.get_room_finish("kitchen")["wall"] == "", "A preview must not be saved.")
-	panel.close_panel()
-	_check(_paint_nodes("kitchen")[0].material_override == HOUSE_MATERIALS.get_material("paint_kitchen"), "Closing without keeping must undo the preview.")
-	panel.open_panel("girl")
-	panel.set_surface("floors")
-	panel.preview_finish("floor_carpet_blush")
-	panel.set_room("boy")
-	panel.set_surface("walls")
-	panel.preview_finish("wall_stripe_sage")
-	_check(panel.keep_changes() == "", "Keep must save every previewed room.")
-	_check(SaveManager.get_room_finish("girl")["floor"] == "floor_carpet_blush", "The girl's room floor must be kept.")
-	_check(SaveManager.get_room_finish("boy")["wall"] == "wall_stripe_sage", "The boy's room walls must be kept.")
-	_check(not panel.has_unsaved_changes(), "Nothing is pending after Keep.")
-	panel.preview_finish("wall_paint_navy")
-	panel.undo_changes()
-	_check(_paint_nodes("boy")[0].material_override == FINISH_LIBRARY.get_material("wall_stripe_sage"), "Undo must go back to the kept look.")
-	panel.preview_finish("")
-	_check(_paint_nodes("boy")[0].material_override == HOUSE_MATERIALS.get_material("paint_boy"), "The Original swatch must show the original look.")
-	panel.close_panel()
-	_check(not panel.is_open, "The panel must close.")
-	var swatches: int = 0
-	panel.open_panel("living")
-	for child: Node in panel.find_children("Swatch_*", "Button", true, false):
-		swatches += 1
-	_check(swatches == FINISH_LIBRARY.walls().size() + 1, "The walls tab must list every wall finish plus Original (have %d)." % swatches)
-	panel.close_panel()
-	panel.queue_free()
-	SaveManager.set_room_finish("girl", "", "")
-	SaveManager.set_room_finish("boy", "", "")
 
 
 func _paint_nodes(room_id: String) -> Array[MeshInstance3D]:

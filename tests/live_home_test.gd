@@ -202,6 +202,34 @@ func _check_live_home(partner: LiveChannel) -> void:
 		await _frames(30)
 		_check(avatar.global_position.x > 1.5, "The character should walk smoothly to the new place (%s)." % avatar.global_position)
 		_check(avatar.holding, "Holding a photo should show on the partner too.")
+		# The partner is solid: walking into them stops us; the interaction
+		# ray does not hit them.
+		var solid: AnimatableBody3D = avatar.get_node_or_null("SolidBody") as AnimatableBody3D
+		_check(solid != null and solid.collision_layer == LiveHome.PARTNER_LAYER, "The partner should have a solid body.")
+		var walker: CharacterBody3D = CharacterBody3D.new()
+		var walker_shape: CollisionShape3D = CollisionShape3D.new()
+		var walker_capsule: CapsuleShape3D = CapsuleShape3D.new()
+		walker_capsule.radius = 0.35
+		walker_capsule.height = 1.8
+		walker_shape.shape = walker_capsule
+		walker_shape.position = Vector3(0.0, 0.9, 0.0)
+		walker.add_child(walker_shape)
+		walker.collision_layer = 0
+		walker.collision_mask = 1 | LiveHome.PARTNER_LAYER
+		add_child(walker)
+		walker.global_position = avatar.global_position + Vector3(-2.0, 0.0, 0.0)
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		var hit: KinematicCollision3D = walker.move_and_collide(Vector3(3.0, 0.0, 0.0))
+		_check(hit != null and hit.get_collider() == solid, "Walking into the partner should stop at their body.")
+		_check(walker.global_position.distance_to(avatar.global_position) > 0.5, "We should stop beside the partner, not inside (%.2f m)." % walker.global_position.distance_to(avatar.global_position))
+		var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(avatar.global_position + Vector3(-2.0, 1.0, 0.0), avatar.global_position + Vector3(2.0, 1.0, 0.0), 3)
+		_check(get_viewport().world_3d.direct_space_state.intersect_ray(ray).is_empty(), "The interaction ray should pass the partner.")
+		avatar.visible = false
+		await get_tree().physics_frame
+		_check(solid.collision_layer == 0, "A hidden partner should not block the way.")
+		avatar.visible = true
+		walker.queue_free()
 
 	# We walk: the partner gets our moves, a few times a second, not every frame.
 	var moves: Array = []
@@ -236,11 +264,24 @@ func _check_live_home(partner: LiveChannel) -> void:
 	await _frames(2)
 	_check(LiveHome.sync_requests == asked + 1, "The partner's hint should start a sync here.")
 
-	# Quiet for a while (in a menu): hidden. Then gone: removed with a notice.
+	# In a menu: still there, with "Paused" above the head; back: the label goes.
 	if avatar != null:
+		var label: Label3D = avatar.get_node("NameLabel") as Label3D
+		partner.broadcast("move", {"kind": "female", "position": [2.0, 0.0, 2.0], "yaw": 0.5, "facing": 0.0, "speed": 0.0, "on_floor": true, "holding": false, "paused": true})
+		await _frames(3)
+		_check(avatar.visible and label.text == "Özgür
+Paused", "A partner in the pause menu should stay visible with Paused (%s)." % label.text)
+		partner.broadcast("move", {"kind": "female", "position": [2.0, 0.0, 2.0], "yaw": 0.5, "facing": 0.0, "speed": 0.0, "on_floor": true, "holding": false, "paused": false})
+		await _frames(3)
+		_check(label.text == "Özgür", "Back in the game, Paused should go (%s)." % label.text)
+		partner.broadcast("bye", {})
+		await _frames(3)
+		_check(avatar.visible and label.text.ends_with("Paused"), "In the main menu the partner should stay, marked Paused.")
+		partner.broadcast("move", {"kind": "female", "position": [2.0, 0.0, 2.0], "yaw": 0.5, "facing": 0.0, "speed": 0.0, "on_floor": true, "holding": false})
+		await _frames(3)
 		LiveHome.partners["key-a"]["quiet"] = LiveHome.PARTNER_QUIET_SECONDS + 1.0
 		await _frames(2)
-		_check(not avatar.visible, "A quiet partner should be hidden.")
+		_check(avatar.visible and LiveHome.is_partner_paused("key-a"), "A quiet partner should stay visible and show Paused.")
 	partner.close()
 	await _frames(3)
 	_check(not LiveHome.partners.has("key-a") and LiveHome.last_notice == "Özgür left the home", "A partner who leaves should be removed with a notice (%s)." % LiveHome.last_notice)

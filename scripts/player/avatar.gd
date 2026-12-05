@@ -2,8 +2,9 @@ extends Node3D
 class_name Avatar
 ## The player's character, made in Blender (assets/blender/scripts/build_characters.py)
 ## with a skeleton and six animations: Idle, Walk, Run, HoldIdle, HoldWalk,
-## HoldRun. Two kinds: "female" (assets/characters/woman.glb) and "male"
-## (man.glb). The same node is meant for the partner seen in a shared home
+## HoldRun. Nine kinds (KINDS): "female" (assets/characters/woman.glb),
+## "male" (man.glb) and seven more with different skin tones, hair and
+## faces (amara.glb, kwame.glb ...). The same node is meant for the partner seen in a shared home
 ## later: the owner calls set_motion() every frame (or apply_network_state()
 ## for a remote one).
 ##
@@ -11,11 +12,23 @@ class_name Avatar
 ## the direction of movement (set_motion's direction), and the animation
 ## plays at a speed that matches how fast it moves, so feet do not slide.
 
-const KINDS: PackedStringArray = ["female", "male"]
+const KINDS: PackedStringArray = ["female", "male", "amara", "kwame", "mei", "kenji", "priya", "omar", "mateo"]
 const DEFAULT_KIND: String = "female"
 const SCENES: Dictionary = {
 	"female": "res://assets/characters/woman.glb",
 	"male": "res://assets/characters/man.glb",
+	"amara": "res://assets/characters/amara.glb",
+	"kwame": "res://assets/characters/kwame.glb",
+	"mei": "res://assets/characters/mei.glb",
+	"kenji": "res://assets/characters/kenji.glb",
+	"priya": "res://assets/characters/priya.glb",
+	"omar": "res://assets/characters/omar.glb",
+	"mateo": "res://assets/characters/mateo.glb",
+}
+## What the chooser shows under each character.
+const LABELS: Dictionary = {
+	"female": "Woman", "male": "Man", "amara": "Amara", "kwame": "Kwame", "mei": "Mei",
+	"kenji": "Kenji", "priya": "Priya", "omar": "Omar", "mateo": "Mateo",
 }
 ## Metres covered by one cycle of each animation at speed_scale 1
 ## (see build_characters.py).

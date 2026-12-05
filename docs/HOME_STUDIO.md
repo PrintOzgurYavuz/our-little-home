@@ -128,9 +128,8 @@ Nothing new is stored.
 ## The old panels
 
 - The pause menu no longer has Decorate and Furnish. It says the changes are made at the Study computer.
-- `DecoratePanel`, `FurnishPanel` and `MaterialPanel` are still in the code and their tests still run.
-- Aiming at a library piece in the house and pressing E now opens the studio on that piece.
-- The old panels could be removed later.
+- `DecoratePanel` and `FurnishPanel` were removed from the code on 5 Dec 2026 (with `tools/furnish_shot`). `MaterialPanel` stays: the house still uses it for photo frames and other single objects.
+- Aiming at a library piece in the house and pressing E opens the studio on that piece.
 
 ## Tests
 

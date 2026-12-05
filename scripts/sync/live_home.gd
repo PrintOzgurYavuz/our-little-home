@@ -6,7 +6,7 @@ extends Node
 ## - presence says who else is home right now;
 ## - while walking in the house, where we are and how we move is sent a few
 ##   times a second, and the partner is shown as their own character, with
-##   their name above the head;
+##   their name above the head ("Paused" under it while they are in a menu);
 ## - after one of us changes something and it is synced, a short "changed"
 ##   message makes the other game fetch it at once instead of within 10 s.
 ##
@@ -19,11 +19,16 @@ signal partners_changed
 const MOVE_INTERVAL_SECONDS: float = 0.12
 ## Standing still: a reminder that we are still here this often.
 const KEEPALIVE_SECONDS: float = 2.0
-## No position for this long: the partner's character is hidden (they left
-## the house for a menu, or the connection paused).
+## No position for this long: the partner's character shows "Paused" (the
+## connection paused, or their game is busy).
 const PARTNER_QUIET_SECONDS: float = 8.0
 const TOKEN_CHECK_SECONDS: float = 60.0
 const NAME_HEIGHT: float = 2.05
+## Physics layer of the partner's body. The player collides with it; the
+## interaction ray (layers 1 and 2) and the Home Studio's picking do not.
+const PARTNER_LAYER: int = 1 << 5
+const BODY_RADIUS: float = 0.28
+const BODY_HEIGHT: float = 1.7
 
 ## Tests turn it off and drive a LiveChannel themselves.
 var enabled: bool = true
@@ -185,7 +190,7 @@ func _on_presence_changed() -> void:
 			var avatar: Variant = partners[key]["avatar"]
 			if is_instance_valid(avatar):
 				(avatar as Avatar).set_kind(str(meta.get("kind", Avatar.DEFAULT_KIND)))
-				_set_name_label(avatar as Avatar, str(meta.get("name", "Partner")))
+				_set_name_label(avatar as Avatar, _label_text(partners[key]))
 	partners_changed.emit()
 
 
@@ -205,10 +210,11 @@ func _on_broadcast(event_name: String, payload: Dictionary, from_key: String) ->
 			if avatar != null:
 				avatar.visible = true
 				avatar.apply_network_state(payload)
+			_set_paused(from_key, bool(payload.get("paused", false)))
 		"bye":
-			var entry: Variant = partners.get(from_key)
-			if entry is Dictionary and is_instance_valid((entry as Dictionary)["avatar"]):
-				((entry as Dictionary)["avatar"] as Avatar).visible = false
+			# Back in the main menu: they stay where they were, marked paused.
+			if partners.has(from_key):
+				_set_paused(from_key, true)
 
 
 ## The partner's character in the house, made on first use. null when no house
@@ -226,9 +232,51 @@ func _partner_avatar(key: String) -> Avatar:
 	avatar.add_to_group("live_partner")
 	world.add_child(avatar)
 	avatar.set_shadow_only(false)
-	_set_name_label(avatar, str(meta.get("name", "Partner")))
+	_set_name_label(avatar, _label_text(entry))
+	_add_body(avatar)
 	entry["avatar"] = avatar
 	return avatar
+
+
+## A solid capsule that moves with the partner, so you cannot walk through
+## each other. Switched off while their character is hidden.
+func _add_body(avatar: Avatar) -> void:
+	var body: AnimatableBody3D = AnimatableBody3D.new()
+	body.name = "SolidBody"
+	body.sync_to_physics = false
+	body.collision_layer = PARTNER_LAYER
+	body.collision_mask = 0
+	var shape: CollisionShape3D = CollisionShape3D.new()
+	var capsule: CapsuleShape3D = CapsuleShape3D.new()
+	capsule.radius = BODY_RADIUS
+	capsule.height = BODY_HEIGHT
+	shape.shape = capsule
+	shape.position = Vector3(0.0, BODY_HEIGHT * 0.5, 0.0)
+	body.add_child(shape)
+	avatar.add_child(body)
+	avatar.visibility_changed.connect(func() -> void:
+		body.collision_layer = PARTNER_LAYER if avatar.visible else 0)
+
+
+## The partner is in a menu (pause menu, main menu) or has gone quiet: their
+## character stays where it is, with "Paused" under the name.
+func _set_paused(key: String, paused: bool) -> void:
+	var entry: Dictionary = partners[key]
+	if bool(entry.get("paused", false)) == paused:
+		return
+	entry["paused"] = paused
+	if is_instance_valid(entry["avatar"]):
+		_set_name_label(entry["avatar"] as Avatar, _label_text(entry))
+
+
+func is_partner_paused(key: String) -> bool:
+	return partners.has(key) and bool(partners[key].get("paused", false))
+
+
+func _label_text(entry: Dictionary) -> String:
+	var name_text: String = str((entry["meta"] as Dictionary).get("name", "Partner"))
+	return name_text + "
+Paused" if bool(entry.get("paused", false)) else name_text
 
 
 func _set_name_label(avatar: Avatar, text: String) -> void:
@@ -303,7 +351,7 @@ func show_notice(text: String) -> void:
 	_notice_left = 4.0
 
 
-# --- Every frame: send where we are, hide quiet partners --------------------------
+# --- Every frame: send where we are, mark quiet partners paused -------------------
 
 func _process(delta: float) -> void:
 	if _notice_left > 0.0:
@@ -313,8 +361,8 @@ func _process(delta: float) -> void:
 	for key: Variant in partners:
 		var entry: Dictionary = partners[key]
 		entry["quiet"] = float(entry["quiet"]) + delta
-		if float(entry["quiet"]) > PARTNER_QUIET_SECONDS and is_instance_valid(entry["avatar"]):
-			(entry["avatar"] as Avatar).visible = false
+		if float(entry["quiet"]) > PARTNER_QUIET_SECONDS:
+			_set_paused(str(key), true)
 	if home_id == "":
 		return
 	_since_token_check += delta
@@ -347,7 +395,10 @@ func _own_state() -> Dictionary:
 	var player: PlayerController = get_tree().get_first_node_in_group("player") as PlayerController
 	if player == null or not is_instance_valid(player.avatar) or not player.is_inside_tree():
 		return {}
-	return player.avatar.get_network_state()
+	var state: Dictionary = player.avatar.get_network_state()
+	# In the pause menu (or another menu over the house) the partner sees "Paused".
+	state["paused"] = AppManager.is_paused
+	return state
 
 
 func _refresh_token() -> void:

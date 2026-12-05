@@ -26,8 +26,8 @@ func _exit_tree() -> void:
 		LiveHome.channel.connection_changed.disconnect(_refresh_sync)
 
 
-## Furnishing and decorating moved to the Home Studio (the Study computer).
-## The old Decorate and Furnish panels stay in the code but have no button.
+## Furniture, colours, walls and floors are changed in the Home Studio (the
+## computer in the Study).
 func _build_studio_hint() -> void:
 	var contents: VBoxContainer = $CenterContainer/PausePanel/PauseContents
 	var hint: Label = Label.new()
@@ -39,26 +39,6 @@ at the computer in the Study."
 	hint.add_theme_color_override("font_color", Color(0.76, 0.69, 0.53, 1.0))
 	contents.add_child(hint)
 	contents.move_child(hint, $CenterContainer/PausePanel/PauseContents/LettersButton.get_index() + 1)
-
-
-## The old pause-menu buttons (no longer added; kept for reference).
-func _build_decorate_button() -> void:
-	var contents: VBoxContainer = $CenterContainer/PausePanel/PauseContents
-	var button: Button = Button.new()
-	button.name = "DecorateButton"
-	button.text = "Decorate"
-	button.custom_minimum_size = Vector2(0, 44)
-	button.pressed.connect(UIManager.open_decorate)
-	contents.add_child(button)
-	contents.move_child(button, $CenterContainer/PausePanel/PauseContents/LettersButton.get_index() + 1)
-	# Furnish sits under Decorate: choose the furniture at each place.
-	var furnish: Button = Button.new()
-	furnish.name = "FurnishButton"
-	furnish.text = "Furnish"
-	furnish.custom_minimum_size = Vector2(0, 44)
-	furnish.pressed.connect(UIManager.open_furnish)
-	contents.add_child(furnish)
-	contents.move_child(furnish, button.get_index() + 1)
 
 
 func _resume() -> void:

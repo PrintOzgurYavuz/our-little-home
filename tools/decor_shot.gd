@@ -75,25 +75,4 @@ func _ready() -> void:
 		print("saved ", name)
 		index += 1
 	VILLA_DECOR.apply_saved(get_tree())
-	# The Decorate panel itself, opened where the player stands, with a preview.
-	if player is Node3D:
-		(player as Node3D).global_position = Vector3(6.0, 0.9, 4.0)
-	camera.global_position = VIEWS["living"][0]
-	camera.look_at(VIEWS["living"][1], Vector3.UP)
-	UIManager.open_decorate()
-	var panel: Node = game.get_node_or_null("DecoratePanel")
-	if panel != null:
-		panel.call("preview_finish", "wall_botanical")
-		for i: int in 8:
-			await get_tree().process_frame
-		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_jpg(out_dir.path_join("panel_walls.jpg"), 0.85)
-		panel.call("set_surface", "floors")
-		panel.call("preview_finish", "floor_herringbone_oak")
-		for i: int in 8:
-			await get_tree().process_frame
-		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_jpg(out_dir.path_join("panel_floors.jpg"), 0.85)
-		print("saved panel shots")
-		panel.call("close_panel")
 	get_tree().quit()

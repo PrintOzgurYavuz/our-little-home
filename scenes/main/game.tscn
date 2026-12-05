@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/game.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/house/house.tscn" id="2"]
@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/birthday_ending_ui.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="8"]
 [ext_resource type="Environment" path="res://scenes/main/world_environment.tres" id="9"]
-[ext_resource type="Script" path="res://scripts/ui/decorate_panel.gd" id="10"]
 
 
 [node name="Game" type="Node"]
@@ -33,5 +32,3 @@ position = Vector3(6.5, 3.15, 5.9)
 
 [node name="SettingsPanel" parent="." instance=ExtResource("8")]
 
-[node name="DecoratePanel" type="CanvasLayer" parent="."]
-script = ExtResource("10")

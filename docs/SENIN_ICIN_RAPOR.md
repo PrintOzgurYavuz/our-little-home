@@ -10,10 +10,19 @@ En yeni iş en üstte. Her başlıkta neyin bittiği, neyin denendiği ve neyin 
 
 1. **Ses üretimi:** Ücretsiz yerel modeller (müzik için ACE-Step 1.5, efekt için Stable Audio Open Small) kurulsun mu? Sen müsait olana kadar bekliyorum. Ayrıntısı aşağıda, "Ses ve sesli konuşma" başlığında.
 2. **Telefondan iş bırakma:** `docs/INBOX.md` dosyası açılsın mı? Ayrıntısı aşağıda, "Telefondan iş bırakmak" başlığında.
-3. **Karakter tasarımı:** Karakterler artık Blender'da. Görünüşlerini yine ben seçtim; saç, kıyafet ve ten rengini script'ten kolayca değiştirebilirim.
-4. **Eski Furnish ve Decorate panelleri:** Menüden kaldırıldılar, kodda duruyorlar. Home Studio'yu deneyip beğenirsen kodu da silerim.
+3. **Karakter tasarımı:** Dokuz karakterin görünüşünü ben seçtim. Beğenmediğin biri olursa saç, kıyafet, ten rengini script'ten kolayca değiştiririm.
 
 ---
+
+## 5 Aralık gece: Yeni karakterler, Choose Character, çarpışma, "Paused"
+
+- **Yedi yeni karakter (Blender):** Kadınlar: Amara (koyu ten, afro saç, etek), Mei (açık ten, kısa siyah küt saç), Priya (buğday ten, uzun örgü saç). Erkekler: Kwame (koyu ten, kısa kıvırcık saç, sakal), Kenji (yana taranmış siyah saç), Omar (gür sakal), Mateo (dalgalı saç). Hepsinde aynı 6 animasyon var. Yüzler aynı temel şekilde, burun, dudak ve göz yüksekliğinde küçük farklar var.
+- **Ana menüde "Choose Character":** Solda Women, sağda Men. Kartlarda isim yok, sadece dönen karakter. Tıklayınca hemen kaydediliyor. Aynı seçim ev kurarken ve Settings'te de var (Settings'te küçük, her taraf tek sıra).
+- **Çarpışma:** Partnerin karakterinin içinden artık geçemiyorsun. E ile etkileşim ve Home Studio onu görmüyor. Birim testiyle denedim; iki gerçek pencereyle henüz denemedim.
+- **"Paused":** Partner duraklatma menüsündeyse, ana menüye döndüyse ya da 8 saniye ses vermezse karakteri yerinde kalıyor, adının altında "Paused" yazıyor. Oyuna dönünce yazı kalkıyor.
+- **Eski Furnish ve Decorate panelleri** koddan da silindi. Malzeme paneli kalıyor; fotoğraf çerçevesi gibi tek eşyalar için hâlâ kullanılıyor.
+- **Denendi:** 23 testin hepsi; ana menü, karakter ekranı ve Settings ekran görüntüleri.
+- **Emin olmadığım:** Amara'nın afrosu onu diğerlerinden ~15 cm uzun gösteriyor; bence doğal duruyor ama istersen küçültürüm.
 
 ## 5 Aralık akşam: Canlı birliktelik (aynı anda evde olmak)
 

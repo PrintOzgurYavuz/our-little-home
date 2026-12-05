@@ -1,29 +1,63 @@
 extends HBoxContainer
 class_name AvatarChooser
-## Two cards, one per character kind, each with a small turning 3D preview.
-## Used when creating a home and in Settings.
+## The characters to play as, in two sides: Women on the left, Men on the
+## right. One card per character, with only a small turning 3D preview (no
+## name: the look is enough). Used on the main menu's character screen, when
+## creating a home and in Settings.
 
 signal kind_selected(kind: String)
 
-const CARD_SIZE: Vector2 = Vector2(150, 190)
-const LABELS: Dictionary = {"female": "Woman", "male": "Man"}
+const CARD_SIZE: Vector2 = Vector2(124, 160)
+## Cards per row on each side.
+const COLUMNS_PER_SIDE: int = 3
+const SIDES: Array[Dictionary] = [
+	{"name": "WomenSide", "title": "Women", "kinds": ["female", "amara", "mei", "priya"]},
+	{"name": "MenSide", "title": "Men", "kinds": ["male", "kwame", "kenji", "omar", "mateo"]},
+]
 
 var selected_kind: String = Avatar.DEFAULT_KIND
 var _buttons: Dictionary = {}
 var _previews: Array[Avatar] = []
-
-
 var _card_size: Vector2 = CARD_SIZE
 
 
-func _init(start_kind: String = Avatar.DEFAULT_KIND, card_size: Vector2 = CARD_SIZE) -> void:
+func _init(start_kind: String = Avatar.DEFAULT_KIND, card_size: Vector2 = CARD_SIZE, columns_per_side: int = COLUMNS_PER_SIDE) -> void:
 	_card_size = card_size
 	selected_kind = Avatar.clean_kind(start_kind)
 	name = "AvatarChooser"
+	size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	alignment = BoxContainer.ALIGNMENT_CENTER
-	add_theme_constant_override("separation", 14)
+	add_theme_constant_override("separation", 18)
+	var placed: Array[String] = []
+	for index: int in SIDES.size():
+		var side: Dictionary = SIDES[index]
+		if index > 0:
+			add_child(VSeparator.new())
+		var column: VBoxContainer = VBoxContainer.new()
+		column.name = side["name"]
+		column.add_theme_constant_override("separation", 8)
+		add_child(column)
+		var title: Label = Label.new()
+		title.name = "Title"
+		title.text = side["title"]
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		title.add_theme_font_size_override("font_size", 18)
+		column.add_child(title)
+		var grid: GridContainer = GridContainer.new()
+		grid.name = "Cards"
+		grid.columns = columns_per_side
+		grid.add_theme_constant_override("h_separation", 8)
+		grid.add_theme_constant_override("v_separation", 8)
+		column.add_child(grid)
+		for kind: String in side["kinds"]:
+			if Avatar.KINDS.has(kind):
+				grid.add_child(_card(kind))
+				placed.append(kind)
+	# A character added to Avatar.KINDS but not to a side still shows up.
 	for kind: String in Avatar.KINDS:
-		add_child(_card(kind))
+		if not placed.has(kind):
+			push_warning("AvatarChooser: %s is on no side." % kind)
+			(get_child(get_child_count() - 1).get_node("Cards") as GridContainer).add_child(_card(kind))
 	_refresh()
 
 
@@ -48,10 +82,10 @@ func _card(kind: String) -> Control:
 
 	var box: VBoxContainer = VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	box.offset_left = 6
-	box.offset_top = 6
-	box.offset_right = -6
-	box.offset_bottom = -6
+	box.offset_left = 4
+	box.offset_top = 4
+	box.offset_right = -4
+	box.offset_bottom = -4
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(box)
 
@@ -88,11 +122,6 @@ func _card(kind: String) -> Control:
 	camera.look_at_from_position(Vector3(0.0, 1.05, 4.0), Vector3(0.0, 0.92, 0.0), Vector3.UP)
 	viewport.add_child(camera)
 
-	var label: Label = Label.new()
-	label.text = str(LABELS[kind])
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_child(label)
 	return button
 
 

@@ -45,10 +45,10 @@ const DEFAULT_SETTINGS: Dictionary = {
 	"music_volume": 0.7,
 	"sfx_volume": 0.8,
 	"audio_muted": false,
-	## The player's character: "female" or "male" (see Avatar.KINDS).
+	## The player's character: one of Avatar.KINDS.
 	"avatar": "female",
 }
-const AVATAR_KINDS: PackedStringArray = ["female", "male"]
+const AVATAR_KINDS: PackedStringArray = Avatar.KINDS
 
 var _memories: Dictionary = {}
 var _letters: Dictionary = {}
@@ -520,7 +520,7 @@ func save_user_settings(settings: Dictionary) -> Dictionary:
 	return {"ok": true, "settings": get_user_settings()}
 
 
-## The player's character kind, "female" or "male".
+## The player's character kind, one of Avatar.KINDS.
 func get_avatar_kind() -> String:
 	var value: Variant = _settings.get("avatar", DEFAULT_SETTINGS["avatar"])
 	return str(value) if AVATAR_KINDS.has(str(value)) else str(DEFAULT_SETTINGS["avatar"])

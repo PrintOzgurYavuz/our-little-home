@@ -5,9 +5,7 @@ extends Node
 @onready var letter_ui: LetterUI = $LetterUI
 @onready var birthday_ending_ui: BirthdayEndingUI = $BirthdayEndingUI
 @onready var settings_panel: SettingsPanel = $SettingsPanel
-@onready var decorate_panel: DecoratePanel = $DecoratePanel
 var material_panel: MaterialPanel
-var furnish_panel: FurnishPanel
 var design_studio: DesignStudio
 
 
@@ -20,16 +18,11 @@ func _ready() -> void:
 	UIManager.register_letter_ui(letter_ui)
 	UIManager.register_birthday_ending_ui(birthday_ending_ui)
 	UIManager.register_settings_panel(settings_panel)
-	UIManager.register_decorate_panel(decorate_panel)
 	# The object material panel is built in code; it has no scene of its own.
 	material_panel = MaterialPanel.new()
 	material_panel.name = "MaterialPanel"
 	add_child(material_panel)
 	UIManager.register_material_panel(material_panel)
-	furnish_panel = FurnishPanel.new()
-	furnish_panel.name = "FurnishPanel"
-	add_child(furnish_panel)
-	UIManager.register_furnish_panel(furnish_panel)
 	# The Home Studio and its computer on the Study desk.
 	design_studio = DesignStudio.new()
 	add_child(design_studio)
@@ -47,9 +40,7 @@ func _exit_tree() -> void:
 	UIManager.unregister_letter_ui(letter_ui)
 	UIManager.unregister_birthday_ending_ui(birthday_ending_ui)
 	UIManager.unregister_settings_panel(settings_panel)
-	UIManager.unregister_decorate_panel(decorate_panel)
 	UIManager.unregister_material_panel(material_panel)
-	UIManager.unregister_furnish_panel(furnish_panel)
 	UIManager.unregister_design_studio(design_studio)
 
 

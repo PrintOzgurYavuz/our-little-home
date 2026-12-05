@@ -2431,3 +2431,12 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - Full suite: 23 tests.
 - Not done: two different computers; collision between the two characters.
 
+### 5 December 2026 --- More characters, Choose Character, partner collision and "Paused"; old panels removed
+
+- **Characters.** `build_characters.py` now has a `CHARACTERS` table (frame, look colours, hair style, outfit, beard, eye height, nose, lips). Seven new characters of different origins on the woman and man frames: Amara, Mei, Priya; Kwame, Kenji, Omar, Mateo. New hair styles (afro, coily, short, side, bob, braid, wavy) and beards (short, full). `Avatar.KINDS` and `SaveManager.AVATAR_KINDS` include them.
+- **Chooser.** `AvatarChooser` is now two sides, Women (left) and Men (right), cards with a turning preview and no names; `columns_per_side` is a parameter. `CharacterScreen` adds "Choose Character" to the main menu (saves on click). Settings uses one row per side.
+- **Partner collision.** `LiveHome` gives the partner's avatar a `SolidBody` (`AnimatableBody3D`, capsule) on `PARTNER_LAYER`; the player's mask includes it; the interaction ray and studio picking do not. Hidden avatars drop the layer.
+- **Paused.** `move` carries `paused` (pause menu open). A paused, "bye" or quiet partner stays visible with "Paused" under the name instead of being hidden.
+- **Removed.** `DecoratePanel`, `FurnishPanel` and `tools/furnish_shot`; references in `game.tscn`, `game.gd`, `UIManager`, the pause menu, tests and `tools/decor_shot.gd`.
+- Checks: `avatar_test` (sides, no names, every kind, main-menu screen saves), `live_home_test` (collision, Paused on pause, bye and quiet), full suite of 23 tests; screenshots of the chooser screens.
+- Not done: collision and Paused seen in two real windows.
