@@ -221,6 +221,124 @@ def pet_bed_02(a):
     a.add(cushion((0.28, 0.18, 0.06), at=(-0.2, 0.12, 0.21), round_=0.03, crown=0.3, rot=(0.1, 0, 0.3)), "ochre")
 
 
+def _fir(a, seed, base_z, height, radius, tiers, mats=("leaf_dark", "leaf")):
+    """Layered fir: stacked drooping cones of needles, a trunk inside."""
+    r = rng(seed)
+    for t in range(tiers):
+        f = t / tiers
+        z0 = base_z + height * f * 0.92
+        rad = radius * (1 - f) * 0.95 + 0.05
+        h = height / tiers * 1.6
+        cone = lathe([(rad, 0.0), (rad * 0.82, h * 0.18), (rad * 0.35, h * 0.7), (0.0, h)], segments=14, cap_bottom=True, cap_top=False)
+        for v in cone.verts:
+            ang = math.atan2(v.co.y, v.co.x)
+            if v.co.z < 0.01:
+                v.co.z -= 0.05 * (1 + math.sin(ang * 7 + t)) * rad
+        bmesh.ops.translate(cone, vec=Vector((0, 0, z0)), verts=cone.verts)
+        a.add(cone, mats[t % 2])
+    return r
+
+
+def christmas_tree_01(a):
+    # Fir tree with warm lights, baubles and a star, in a woven basket.
+    a.add(lathe([(0.2, 0.0), (0.24, 0.28), (0.25, 0.3)], segments=20, cap_top=False), "wicker")
+    for z in (0.08, 0.17, 0.25):
+        a.add(torus(0.215 + z * 0.12, 0.007, at=(0, 0, z), segments=20, minor_segments=4), "rattan")
+    a.add(cylinder(0.23, 0.01, (0, 0, 0.27), segments=20), "soil")
+    a.add(cylinder(0.045, 0.3, (0, 0, 0.35), segments=10), "wood_dark")
+    r = _fir(a, 3, 0.4, 1.5, 0.6, 6)
+    for k in range(34):
+        f = r.uniform(0.05, 0.9)
+        z = 0.42 + 1.4 * f
+        rad = (0.6 * (1 - f) + 0.05) * 0.86
+        ang = r.uniform(0, 2 * math.pi)
+        mat = ("lamp_glow", "terracotta", "brass", "lamp_glow", "pink_fabric", "lamp_glow")[k % 6]
+        size = 0.018 if mat == "lamp_glow" else 0.035
+        a.add(sphere(size, (math.cos(ang) * rad, math.sin(ang) * rad, z), segments=8, rings=5), mat)
+    star = []
+    for k in range(10):
+        ang = math.pi / 2 + math.pi * k / 5
+        rr = 0.09 if k % 2 == 0 else 0.04
+        star.append((math.cos(ang) * rr, math.sin(ang) * rr))
+    a.add(prism(star, 0.025, at=(0, 0, 2.03), axis="Y"), "brass")
+
+
+def christmas_tree_02(a):
+    # Small tabletop tree in a terracotta pot with a red ribbon and white dots of snow.
+    a.add(lathe([(0.07, 0.0), (0.1, 0.12), (0.11, 0.13)], segments=18, cap_top=False), "terracotta")
+    a.add(torus(0.1, 0.012, at=(0, 0, 0.07), segments=18, minor_segments=4), "rust")
+    a.add(cylinder(0.1, 0.008, (0, 0, 0.12), segments=18), "soil")
+    a.add(cylinder(0.015, 0.08, (0, 0, 0.14), segments=8), "wood_dark")
+    r = _fir(a, 5, 0.16, 0.42, 0.2, 4)
+    for k in range(16):
+        f = r.uniform(0.05, 0.85)
+        rad = (0.2 * (1 - f) + 0.05) * 0.85
+        ang = r.uniform(0, 2 * math.pi)
+        a.add(sphere(0.012, (math.cos(ang) * rad, math.sin(ang) * rad, 0.18 + 0.4 * f), segments=6, rings=4),
+              ("white_paint", "rust")[k % 2])
+    a.add(sphere(0.022, (0, 0, 0.62), segments=10, rings=6), "brass")
+
+
+def _gift(a, w, d, h, at, paper, ribbon, rot=0.0, bow=True):
+    x, y, z = at
+    a.box(paper, (w, d, h), (x, y, z + h / 2), rot=(0, 0, rot), bevel=0.006)
+    c, s = math.cos(rot), math.sin(rot)
+    a.box(ribbon, (w + 0.004, 0.025, h + 0.004), (x, y, z + h / 2), rot=(0, 0, rot))
+    a.box(ribbon, (0.025, d + 0.004, h + 0.004), (x, y, z + h / 2), rot=(0, 0, rot))
+    if bow:
+        for sx in (-1, 1):
+            a.add(sphere(0.035, (x + c * sx * 0.03, y + s * sx * 0.03, z + h + 0.015), scale=(1.2, 0.6, 0.6), segments=10, rings=6, rot=(0, 0, rot)), ribbon)
+        a.add(sphere(0.015, (x, y, z + h + 0.012), segments=8, rings=5), ribbon)
+
+
+def gift_box_01(a):
+    # Stack of three wrapped gifts with ribbons and bows.
+    _gift(a, 0.4, 0.3, 0.18, (0, 0, 0), "sage", "cream")
+    _gift(a, 0.28, 0.22, 0.13, (0.02, 0.01, 0.18), "pink_fabric", "brass", rot=0.25)
+    _gift(a, 0.16, 0.14, 0.1, (-0.01, 0.0, 0.31), "cream", "rust", rot=-0.2)
+    _gift(a, 0.18, 0.18, 0.12, (0.3, -0.06, 0), "navy", "brass", rot=0.5)
+
+
+def gift_box_02(a):
+    # One big round hat-box gift with a wide ribbon and a large bow, a tag on a string.
+    a.add(cylinder(0.24, 0.3, (0, 0, 0.15), segments=32, bevel=0.01), "pink_light")
+    a.add(cylinder(0.25, 0.06, (0, 0, 0.3), segments=32, bevel=0.012), "pink_fabric")
+    for ang in (0.0, math.pi / 2):
+        a.box("cream", (0.52, 0.05, 0.005), (0, 0, 0.333), rot=(0, 0, ang))
+        for sx in (-1, 1):
+            a.box("cream", (0.005, 0.05, 0.33), (math.cos(ang) * sx * 0.25, math.sin(ang) * sx * 0.25, 0.165), rot=(0, 0, ang))
+    for k in range(4):
+        ang = math.pi / 4 + math.pi / 2 * k
+        a.add(sphere(0.06, (math.cos(ang) * 0.06, math.sin(ang) * 0.06, 0.36), scale=(1.4, 0.6, 0.7), segments=12, rings=6, rot=(0, -0.4, ang)), "cream")
+    a.add(sphere(0.03, (0, 0, 0.37), segments=10, rings=6), "cream")
+    a.add(tube([(0.17, -0.17, 0.33), (0.2, -0.22, 0.25), (0.21, -0.23, 0.2)], 0.002, 4), "charcoal")
+    a.box("ochre", (0.06, 0.004, 0.04), (0.21, -0.235, 0.18), rot=(0, 0, 0.6))
+
+
+def candles_01(a):
+    # Candle cluster on a round oak tray with pebbles.
+    a.add(cylinder(0.16, 0.02, (0, 0, 0.01), segments=28, bevel=0.005), "oak")
+    for x, y, h, r in ((-0.06, 0.03, 0.2, 0.035), (0.04, 0.05, 0.14, 0.03), (0.06, -0.05, 0.09, 0.035), (-0.03, -0.07, 0.11, 0.025)):
+        a.add(cylinder(r, h, (x, y, 0.02 + h / 2), segments=14, bevel=0.004), "cream")
+        a.add(cylinder(0.002, 0.012, (x, y, 0.02 + h + 0.006), segments=4), "charcoal")
+        a.add(lathe([(0.0, 0.0), (0.008, 0.008), (0.0, 0.035)], at=(x, y, 0.02 + h + 0.008), segments=8), "fire_glow")
+    for k, (x, y) in enumerate(((0.11, 0.05), (0.1, -0.1), (-0.11, -0.04))):
+        a.add(sphere(0.018, (x, y, 0.028), scale=(1.3, 1, 0.6), segments=8, rings=5), ("stone", "concrete", "cream")[k])
+    a.add(leaf(0.08, 0.025, at=(-0.12, 0.08, 0.025), yaw=2.5, pitch=0.1, bend=0.1), "leaf_dark")
+
+
+def candles_02(a):
+    # Pair of turned brass candlesticks with tall tapers, one a little shorter.
+    for x, scale, mat in ((-0.07, 1.0, "cream"), (0.07, 0.8, "pink_light")):
+        prof = [(0.06, 0.0), (0.06, 0.012), (0.025, 0.03), (0.016, 0.06), (0.028, 0.08), (0.014, 0.1), (0.013, 0.2), (0.03, 0.21), (0.026, 0.23), (0.016, 0.23)]
+        prof = [(rr * (0.9 + 0.1 * scale), z * scale) for rr, z in prof]
+        a.add(lathe(prof, at=(x, 0, 0), segments=16), "brass")
+        top = 0.23 * scale
+        a.add(cylinder(0.011, 0.2, (x, 0, top + 0.1), segments=10), mat)
+        a.add(cylinder(0.0015, 0.01, (x, 0, top + 0.205), segments=4), "charcoal")
+        a.add(lathe([(0.0, 0.0), (0.007, 0.008), (0.0, 0.03)], at=(x, 0, top + 0.208), segments=8), "fire_glow")
+
+
 FAMILIES = [
     {"family": "record_player", "group": "props", "category": "decor", "room": "record corner, living",
      "replaces": "record player corner (model only)", "priority": 2,
@@ -265,5 +383,32 @@ FAMILIES = [
           "desc": "Round pink plush bed with a raised rim, cream centre and a toy bone."},
          {"id": "pet_bed_02", "name": "Oak frame pet bed", "build": pet_bed_02,
           "desc": "Little oak bed on legs with a navy cushion, an ochre pillow and a cut-out handle."},
+     ]},
+    {"family": "christmas_tree", "group": "seasonal", "category": "plants", "room": "living, hall",
+     "replaces": "(new seasonal)", "priority": 3,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 7000, "collision": "cylinder",
+     "variants": [
+         {"id": "christmas_tree_01", "name": "Fir tree in a basket", "build": christmas_tree_01,
+          "desc": "Two-metre layered fir with warm lights, terracotta, brass and pink baubles and a brass star, in a woven basket."},
+         {"id": "christmas_tree_02", "name": "Tabletop fir", "build": christmas_tree_02,
+          "desc": "Small fir in a terracotta pot with a rust ribbon, white and red dots and a brass topper."},
+     ]},
+    {"family": "gift_box", "group": "seasonal", "category": "decor", "room": "living, by the tree",
+     "replaces": "(new seasonal)", "priority": 3,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 3000, "collision": "box",
+     "variants": [
+         {"id": "gift_box_01", "name": "Stack of gifts", "build": gift_box_01,
+          "desc": "Three stacked gifts in sage, pink and cream with ribbons and bows, and a navy box beside them."},
+         {"id": "gift_box_02", "name": "Round hat-box gift", "build": gift_box_02,
+          "desc": "Blush round box with a cream ribbon, a big bow and a little ochre tag."},
+     ]},
+    {"family": "candles", "group": "seasonal", "category": "decor", "room": "tables, shelves",
+     "replaces": "(new decor)", "priority": 3,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 2500, "collision": "none",
+     "variants": [
+         {"id": "candles_01", "name": "Candle tray", "build": candles_01,
+          "desc": "Four lit pillar candles of different heights on an oak tray with pebbles and a leaf."},
+         {"id": "candles_02", "name": "Brass candlesticks", "build": candles_02,
+          "desc": "A pair of turned brass candlesticks with cream and blush tapers, both lit."},
      ]},
 ]

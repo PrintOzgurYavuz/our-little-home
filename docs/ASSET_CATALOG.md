@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **222** in **57** families (manifest written 2026-12-05 02:03).
+- Assets: **228** in **60** families (manifest written 2026-12-05 02:05).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -43,7 +43,9 @@ Contents:
 - [wardrobe](#wardrobe) (4)
 - [refrigerator](#refrigerator) (4)
 - [television](#television) (4)
+- [candles](#candles) (2)
 - [floor_lamp](#floor-lamp) (6)
+- [gift_box](#gift-box) (2)
 - [laundry_basket](#laundry-basket) (3)
 - [pet_bed](#pet-bed) (2)
 - [photo_frame](#photo-frame) (4)
@@ -56,6 +58,7 @@ Contents:
 - [wall_clock](#wall-clock) (3)
 - [wall_mirror](#wall-mirror) (4)
 - [wall_shelf](#wall-shelf) (3)
+- [christmas_tree](#christmas-tree) (2)
 - [flower_vase](#flower-vase) (5)
 - [plant](#plant) (8)
 - [planter](#planter) (4)
@@ -606,6 +609,21 @@ Contents:
 - `television_03` (`assets/models/appliances/television_03.glb`): Oak frame and cream mat so it reads as a picture when off.
 - `television_04` (`assets/models/appliances/television_04.glb`): Flat screen in a rounded walnut case on four tapered legs with brass details.
 
+## candles
+
+- Category `decor`, priority P3, room: tables, shelves.
+- Replaces: (new decor).
+- Blender source: `assets/blender/decor/candles.blend`.
+- Contact sheet: [candles.jpg](asset_previews/candles.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `candles_01` | Candle tray | 0.34 × 0.32 × 0.26 | 1320 | none | generated | ok | ok |
+| `candles_02` | Brass candlesticks | 0.26 × 0.12 × 0.47 | 760 | none | generated | ok | ok |
+
+- `candles_01` (`assets/models/decor/candles_01.glb`): Four lit pillar candles of different heights on an oak tray with pebbles and a leaf.
+- `candles_02` (`assets/models/decor/candles_02.glb`): A pair of turned brass candlesticks with cream and blush tapers, both lit.
+
 ## floor_lamp
 
 - Category `decor`, priority P2, room: living, study, master, girl, upper hall.
@@ -629,6 +647,21 @@ Contents:
 - `floor_lamp_04` (`assets/models/decor/floor_lamp_04.glb`): Turned wooden column and a blush pleated shade.
 - `floor_lamp_05` (`assets/models/decor/floor_lamp_05.glb`): Glowing opal globe on a slim brass stem with a travertine base.
 - `floor_lamp_06` (`assets/models/decor/floor_lamp_06.glb`): Flared blush column under a big pink dome that glows from below.
+
+## gift_box
+
+- Category `decor`, priority P3, room: living, by the tree.
+- Replaces: (new seasonal).
+- Blender source: `assets/blender/decor/gift_box.blend`.
+- Contact sheet: [gift_box.jpg](asset_previews/gift_box.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `gift_box_01` | Stack of gifts | 0.62 × 0.33 × 0.45 | 1584 | box | generated | ok | ok |
+| `gift_box_02` | Round hat-box gift | 0.52 × 0.52 × 0.41 | 1444 | box | generated | ok | ok |
+
+- `gift_box_01` (`assets/models/decor/gift_box_01.glb`): Three stacked gifts in sage, pink and cream with ribbons and bows, and a navy box beside them.
+- `gift_box_02` (`assets/models/decor/gift_box_02.glb`): Blush round box with a cream ribbon, a big bow and a little ochre tag.
 
 ## laundry_basket
 
@@ -861,6 +894,21 @@ Contents:
 - `wall_shelf_01` (`assets/models/decor/wall_shelf_01.glb`): Floating oak board with a row of books, a potted plant and a small photo frame.
 - `wall_shelf_02` (`assets/models/decor/wall_shelf_02.glb`): White two-tier shelf with a brass rail and hooks, cups and jars.
 - `wall_shelf_03` (`assets/models/decor/wall_shelf_03.glb`): White cloud-shaped back with a pink ledge and three soft balls: for the children's rooms.
+
+## christmas_tree
+
+- Category `plants`, priority P3, room: living, hall.
+- Replaces: (new seasonal).
+- Blender source: `assets/blender/plants/christmas_tree.blend`.
+- Contact sheet: [christmas_tree.jpg](asset_previews/christmas_tree.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `christmas_tree_01` | Fir tree in a basket | 1.24 × 1.21 × 2.12 | 3394 | cylinder | generated | ok | ok |
+| `christmas_tree_02` | Tabletop fir | 0.48 × 0.47 × 0.64 | 1332 | cylinder | generated | ok | ok |
+
+- `christmas_tree_01` (`assets/models/plants/christmas_tree_01.glb`): Two-metre layered fir with warm lights, terracotta, brass and pink baubles and a brass star, in a woven basket.
+- `christmas_tree_02` (`assets/models/plants/christmas_tree_02.glb`): Small fir in a terracotta pot with a rust ribbon, white and red dots and a brass topper.
 
 ## flower_vase
 

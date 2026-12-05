@@ -203,16 +203,92 @@ Priority, from the top:
 ## Batch 18 — seasonal (the gift date is 16 December)
 
 ### christmas_tree (new, 1.20 Ø × 2.00) — new family
-- [ ] `christmas_tree_01` Fir tree with warm lights and baubles in a basket.
-- [ ] `christmas_tree_02` Small tabletop tree.
+- [x] `christmas_tree_01` Fir tree with warm lights and baubles in a basket.
+- [x] `christmas_tree_02` Small tabletop tree.
 
 ### gift_box (new, set ≈0.60×0.40×0.35) — new family
-- [ ] `gift_box_01` Stack of three wrapped gifts with ribbons.
-- [ ] `gift_box_02` One big gift box with a bow.
+- [x] `gift_box_01` Stack of three wrapped gifts with ribbons.
+- [x] `gift_box_02` One big gift box with a bow.
 
 ### candles (new, ≈0.30×0.20×0.25) — new family
-- [ ] `candles_01` Candle cluster on a tray.
-- [ ] `candles_02` Brass candlestick pair.
+- [x] `candles_01` Candle cluster on a tray.
+- [x] `candles_02` Brass candlestick pair.
+
+
+## Batch 19 — the birthday (added after the first 18 batches were done)
+
+### birthday_cake (new, ≈0.35 Ø × 0.35) — new family
+- [ ] `birthday_cake_01` Two-tier cream cake with pink drips, berries and lit candles on a stand.
+- [ ] `birthday_cake_02` Round chocolate cake with a "heart" topper and sprinkles.
+
+### balloons (new, ≈0.6×0.6×1.8) — new family
+- [ ] `balloons_01` Bundle of five balloons on strings tied to a weight.
+- [ ] `balloons_02` Heart and round balloons in rose and gold.
+
+### party_decor (new) — new family
+- [ ] `party_decor_01` Bunting garland on two little posts.
+- [ ] `party_decor_02` Champagne bucket with a bottle and two glasses.
+
+## Batch 20 — living room extras
+
+### pouf (new, 0.55 Ø × 0.42) — new family
+- [ ] `pouf_01` Knitted round pouf.
+- [ ] `pouf_02` Leather ottoman cube with piping.
+- [ ] `pouf_03` Velvet tufted round ottoman on brass feet.
+
+### bar_cart (new, 0.80×0.45×0.85) — new family
+- [ ] `bar_cart_01` Brass two-tier bar cart with glasses and bottles.
+- [ ] `bar_cart_02` Oak trolley with a tray top and big wheels.
+
+### piano (new, 1.50×0.60×1.25) — new family
+- [ ] `piano_01` Upright piano in walnut with a bench.
+- [ ] `piano_02` Painted cream upright piano with candle holders.
+
+### magazine_rack (new, 0.40×0.30×0.50) — new family
+- [ ] `magazine_rack_01` Leather sling magazine rack.
+- [ ] `magazine_rack_02` Blanket basket with a folded throw.
+
+## Batch 21 — bedroom and dressing
+
+### dressing_table (new, 1.10×0.45×0.78 plus mirror) — new family
+- [ ] `dressing_table_01` Kidney dressing table with a skirt and a round mirror.
+- [ ] `dressing_table_02` Oak dressing table with a tri-fold mirror and a stool.
+
+### floor_mirror (new, 0.60×0.40×1.70) — new family
+- [ ] `floor_mirror_01` Arched floor mirror leaning on a wall.
+- [ ] `floor_mirror_02` Cheval mirror on an oak stand.
+
+### clothes_rail (new, 1.20×0.45×1.60) — new family
+- [ ] `clothes_rail_01` Brass rail with hanging clothes and a shoe shelf.
+
+## Batch 22 — children's rooms
+
+- [ ] `teepee_01` Linen play tent with poles, bunting and a floor cushion.
+- [ ] `toy_chest_01` Painted toy chest with a lid and toys peeking out.
+- [ ] `kids_table_01` Little table with two chairs.
+- [ ] `rocking_chair_01` Oak rocking chair with a cushion.
+- [ ] `easel_01` Children's drawing easel with paper and crayons.
+
+## Batch 23 — kitchen counter
+
+- [ ] `coffee_machine_01` Espresso machine in cream.
+- [ ] `coffee_machine_02` Pour-over set: kettle, dripper and jar.
+- [ ] `kettle_01` Retro kettle on a base.
+- [ ] `toaster_01` Two-slot retro toaster.
+- [ ] `stand_mixer_01` Stand mixer in mint.
+- [ ] `fruit_bowl_01` Wooden bowl of mixed fruit.
+- [ ] `bread_board_01` Board with a loaf and a knife.
+
+## Batch 24 — garden extras
+
+- [ ] `hammock_01` Rope hammock on a wooden stand.
+- [ ] `rose_arch_01` Garden arch covered with climbing roses.
+- [ ] `fountain_01` Tiered stone fountain with water.
+- [ ] `wheelbarrow_01` Wooden wheelbarrow with flower pots.
+- [ ] `watering_can_01` Zinc watering can.
+- [ ] `potting_bench_01` Potting bench with pots and tools.
+- [ ] `mailbox_01` Post-mounted mailbox (model only).
+- [ ] `garden_gnome_01` Small garden gnome.
 
 ---
 
@@ -231,3 +307,4 @@ Priority, from the top:
 | 2026-12-05 05:30 | record_player ×3, photo_frame ×4, dog_house ×2, pet_bed ×2 | Batch 15, new module `families/props.py`. Dog-house roof slope fixed; donut bed centre rebuilt. |
 | 2026-12-05 06:15 | wardrobe_04, dresser_04, bookshelf_04, desk_04, desk_chair_04, tv_unit_04, refrigerator_04, television_04, console_table_04, vanity_04 | Batch 16. Glass panes render opaque, so the bookcase uses open glazing bars; roll-top hood rebuilt; open cubby cut into the TV unit. |
 | 2026-12-05 07:10 | 20 decor variants (lamps, rugs, plants, vases, mirror, toys, planter, parasol, lantern, coat stand) | Batch 17. Thirteen ideas changed: they already existed or did not fit the family size. |
+| 2026-12-05 07:35 | christmas_tree ×2, gift_box ×2, candles ×2 | Batch 18. All 18 planned batches done; batches 19-24 added. |

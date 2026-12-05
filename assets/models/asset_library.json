@@ -318,6 +318,90 @@
    }
   },
   {
+   "id": "candles_01",
+   "name": "Candle tray",
+   "family": "candles",
+   "category": "decor",
+   "room": "tables, shelves",
+   "replaces": "(new decor)",
+   "priority": 3,
+   "description": "Four lit pillar candles of different heights on an oak tray with pebbles and a leaf.",
+   "blend": "assets/blender/decor/candles.blend",
+   "glb": "assets/models/decor/candles_01.glb",
+   "res_path": "res://assets/models/decor/candles_01.glb",
+   "size_m": [
+    0.344,
+    0.32,
+    0.263
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1320,
+   "materials": [
+    "oak",
+    "cream",
+    "charcoal",
+    "fire_glow",
+    "stone",
+    "concrete",
+    "leaf_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/candles.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "candles_02",
+   "name": "Brass candlesticks",
+   "family": "candles",
+   "category": "decor",
+   "room": "tables, shelves",
+   "replaces": "(new decor)",
+   "priority": 3,
+   "description": "A pair of turned brass candlesticks with cream and blush tapers, both lit.",
+   "blend": "assets/blender/decor/candles.blend",
+   "glb": "assets/models/decor/candles_02.glb",
+   "res_path": "res://assets/models/decor/candles_02.glb",
+   "size_m": [
+    0.259,
+    0.12,
+    0.468
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 760,
+   "materials": [
+    "brass",
+    "cream",
+    "charcoal",
+    "fire_glow",
+    "pink_light"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/candles.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_lamp_01",
    "name": "Tripod drum lamp",
    "family": "floor_lamp",
@@ -549,6 +633,89 @@
    "notes": "Shade insides use the emissive lamp_glow material; a real light still needs an OmniLight3D.",
    "anchors": {},
    "preview": "docs/asset_previews/floor_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "gift_box_01",
+   "name": "Stack of gifts",
+   "family": "gift_box",
+   "category": "decor",
+   "room": "living, by the tree",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Three stacked gifts in sage, pink and cream with ribbons and bows, and a navy box beside them.",
+   "blend": "assets/blender/decor/gift_box.blend",
+   "glb": "assets/models/decor/gift_box_01.glb",
+   "res_path": "res://assets/models/decor/gift_box_01.glb",
+   "size_m": [
+    0.622,
+    0.332,
+    0.448
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1584,
+   "materials": [
+    "sage",
+    "cream",
+    "pink_fabric",
+    "brass",
+    "rust",
+    "navy"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/gift_box.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "gift_box_02",
+   "name": "Round hat-box gift",
+   "family": "gift_box",
+   "category": "decor",
+   "room": "living, by the tree",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Blush round box with a cream ribbon, a big bow and a little ochre tag.",
+   "blend": "assets/blender/decor/gift_box.blend",
+   "glb": "assets/models/decor/gift_box_02.glb",
+   "res_path": "res://assets/models/decor/gift_box_02.glb",
+   "size_m": [
+    0.52,
+    0.52,
+    0.41
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1444,
+   "materials": [
+    "pink_light",
+    "pink_fabric",
+    "cream",
+    "charcoal",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/gift_box.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -8125,6 +8292,96 @@
    }
   },
   {
+   "id": "christmas_tree_01",
+   "name": "Fir tree in a basket",
+   "family": "christmas_tree",
+   "category": "plants",
+   "room": "living, hall",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Two-metre layered fir with warm lights, terracotta, brass and pink baubles and a brass star, in a woven basket.",
+   "blend": "assets/blender/plants/christmas_tree.blend",
+   "glb": "assets/models/plants/christmas_tree_01.glb",
+   "res_path": "res://assets/models/plants/christmas_tree_01.glb",
+   "size_m": [
+    1.24,
+    1.209,
+    2.12
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3394,
+   "materials": [
+    "wicker",
+    "rattan",
+    "soil",
+    "wood_dark",
+    "leaf_dark",
+    "leaf",
+    "lamp_glow",
+    "terracotta",
+    "brass",
+    "pink_fabric"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/christmas_tree.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "christmas_tree_02",
+   "name": "Tabletop fir",
+   "family": "christmas_tree",
+   "category": "plants",
+   "room": "living, hall",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Small fir in a terracotta pot with a rust ribbon, white and red dots and a brass topper.",
+   "blend": "assets/blender/plants/christmas_tree.blend",
+   "glb": "assets/models/plants/christmas_tree_02.glb",
+   "res_path": "res://assets/models/plants/christmas_tree_02.glb",
+   "size_m": [
+    0.48,
+    0.468,
+    0.642
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1332,
+   "materials": [
+    "terracotta",
+    "rust",
+    "soil",
+    "wood_dark",
+    "leaf_dark",
+    "leaf",
+    "white_paint",
+    "brass"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/christmas_tree.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "flower_vase_01",
    "name": "Pink and cream posy",
    "family": "flower_vase",
@@ -9043,7 +9300,7 @@
    }
   }
  ],
- "generated": "2026-12-05 02:03",
+ "generated": "2026-12-05 02:05",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",
