@@ -143,6 +143,233 @@ def party_decor_02(a):
         a.add(lathe([(0.03, 0.0), (0.03, 0.004), (0.004, 0.01), (0.004, 0.1), (0.045, 0.12), (0.05, 0.14)], at=(x, 0.06 if x < 0.15 else -0.05, 0.012), segments=16, cap_top=False), "glass")
         a.add(cylinder(0.04, 0.004, (x, 0.06 if x < 0.15 else -0.05, 0.142), segments=14), "flower_yellow")
 
+# --- Poufs (0.55 x 0.55 x 0.42) -------------------------------------------------------
+
+
+def _ring_pts(w, d, r, z):
+    pts = [(x, y, z) for x, y in rounded_rect(w, d, r, steps=3)]
+    return pts + [pts[0]]
+
+
+def pouf_01(a):
+    # Chunky knitted round pouf: barrel body wrapped in raised cable ribs, button in the top.
+    prof = [(0.0, 0.0), (0.22, 0.0), (0.26, 0.04), (0.275, 0.2), (0.265, 0.34), (0.23, 0.4), (0.12, 0.42), (0.0, 0.42)]
+    a.add(lathe(prof, segments=32), "cream")
+    n = 18
+    for k in range(n):
+        ang = 2 * math.pi * k / n
+        c, s = math.cos(ang), math.sin(ang)
+        pts = [(c * (r_ + 0.006), s * (r_ + 0.006), z) for r_, z in prof[1:-1]]
+        a.add(tube(pts, 0.016, 6), "linen")
+    a.add(torus(0.06, 0.012, at=(0, 0, 0.418), segments=16, minor_segments=5), "linen")
+    a.add(sphere(0.022, (0, 0, 0.42), scale=(1, 1, 0.6), segments=10, rings=6), "linen_shadow")
+
+
+def pouf_02(a):
+    # Tan leather ottoman cube with contrast piping and a stitched seam band.
+    a.add(cushion((0.5, 0.5, 0.4), (0, 0, 0.215), round_=0.04, crown=0.08), "leather_tan")
+    for z in (0.03, 0.4):
+        a.add(tube(_ring_pts(0.49, 0.49, 0.05, z), 0.008, 6), "leather_dark")
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            a.add(cylinder(0.02, 0.016, (sx * 0.2, sy * 0.2, 0.008), segments=8), "leather_dark")
+    a.box("leather_dark", (0.12, 0.02, 0.035), (0, -0.252, 0.3), bevel=0.008)
+
+
+def pouf_03(a):
+    # Round velvet ottoman, deep-buttoned top, on four brass tapered feet with a brass band.
+    a.add(cylinder(0.27, 0.025, (0, 0, 0.1), segments=32), "brass")
+    a.add(lathe([(0.0, 0.11), (0.27, 0.11), (0.275, 0.3), (0.26, 0.37), (0.2, 0.405), (0.0, 0.415)], segments=32), "velvet")
+    for k in range(4):
+        ang = math.pi / 4 + k * math.pi / 2
+        x, y = math.cos(ang) * 0.2, math.sin(ang) * 0.2
+        a.add(cylinder(0.012, 0.09, (x, y, 0.045), r2=0.02, segments=10), "brass")
+    a.add(sphere(0.014, (0, 0, 0.412), scale=(1, 1, 0.6), segments=8, rings=5), "brass")
+    for ring, n in ((0.1, 6), (0.19, 12)):
+        for k in range(n):
+            ang = 2 * math.pi * k / n + (0.26 if n == 12 else 0)
+            z = 0.405 if ring < 0.15 else 0.385
+            a.add(sphere(0.012, (math.cos(ang) * ring, math.sin(ang) * ring, z), scale=(1, 1, 0.6), segments=8, rings=5), "brass")
+            a.add(sphere(0.02, (math.cos(ang) * ring, math.sin(ang) * ring, z - 0.004), scale=(1, 1, 0.35), segments=8, rings=5), "plush")
+
+
+# --- Bar carts (0.80 x 0.45 x 0.85) ----------------------------------------------------
+
+
+def _bottle(a, x, y, z, h, r, glass, cap="brass"):
+    a.add(lathe([(r, 0.0), (r, h * 0.62), (r * 0.35, h * 0.8), (r * 0.3, h * 0.95)], at=(x, y, z), segments=12), glass)
+    a.add(cylinder(r * 0.36, h * 0.08, (x, y, z + h * 0.97), segments=8), cap)
+
+
+def _tumbler(a, x, y, z, mat="glass"):
+    a.add(lathe([(0.032, 0.0), (0.035, 0.08), (0.032, 0.08), (0.028, 0.008), (0.0, 0.008)], at=(x, y, z), segments=12, cap_bottom=True, cap_top=False), mat)
+
+
+def bar_cart_01(a):
+    # Brass two-tier bar cart: mirror trays with gallery rails, loop handle, wheels; bottles below, glasses above.
+    w, d = 0.7, 0.42
+    for tz in (0.2, 0.6):
+        a.box("mirror", (w, d, 0.012), (0, 0, tz))
+        a.add(tube(_ring_pts(w, d, 0.02, tz + 0.045), 0.006, 6), "brass")
+        a.add(tube(_ring_pts(w, d, 0.02, tz + 0.006), 0.01, 6), "brass")
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x, y = sx * (w / 2 - 0.01), sy * (d / 2 - 0.01)
+            top = 0.85 if sx > 0 else 0.66
+            a.add(cylinder(0.011, top - 0.08, (x, y, 0.08 + (top - 0.08) / 2), segments=10), "brass")
+            if sx < 0:
+                a.add(torus(0.045, 0.012, at=(x, y, 0.06), segments=16, minor_segments=5, rot=(math.pi / 2, 0, 0)), "rubber")
+                a.add(cylinder(0.015, 0.03, (x, y, 0.06), segments=8, axis="Y"), "brass")
+            else:
+                a.add(sphere(0.022, (x, y, 0.07), segments=8, rings=6), "brass")
+    hx = w / 2 - 0.01
+    a.add(tube([(hx, -d / 2 + 0.01, 0.85), (hx + 0.06, -d / 2 + 0.03, 0.85), (hx + 0.06, d / 2 - 0.03, 0.85), (hx, d / 2 - 0.01, 0.85)], 0.012, 8), "brass")
+    for k, (mat, h) in enumerate((("leaf_dark", 0.3), ("ochre", 0.26), ("glass", 0.28), ("rose", 0.24))):
+        _bottle(a, -0.24 + k * 0.15, 0.04 * (-1) ** k, 0.206, h, 0.04, mat)
+    a.add(lathe([(0.06, 0.0), (0.065, 0.09), (0.04, 0.14), (0.018, 0.16), (0.022, 0.19)], at=(-0.2, 0.05, 0.606), segments=14), "glass")
+    a.add(sphere(0.022, (-0.2, 0.05, 0.81), segments=8, rings=6), "glass")
+    for k in range(4):
+        _tumbler(a, 0.0 + (k % 2) * 0.08, -0.06 + (k // 2) * 0.09, 0.606)
+    a.add(cylinder(0.07, 0.01, (0.22, 0.0, 0.611), segments=16), "wood_walnut")
+    for k in range(3):
+        a.add(sphere(0.03, (0.2 + 0.03 * k, -0.01 + 0.02 * (k % 2), 0.64), segments=10, rings=6), ("flower_yellow", "leaf_light", "flower_orange")[k])
+
+
+def bar_cart_02(a):
+    # Oak trolley: lipped tray top, lower shelf, two big spoked wheels at one end and a turned handle.
+    w, d = 0.72, 0.42
+    for tz, lip in ((0.72, 0.05), (0.26, 0.03)):
+        a.box("oak", (w, d, 0.018), (0, 0, tz))
+        for sy in (-1, 1):
+            a.box("oak", (w, 0.014, lip), (0, sy * (d / 2 - 0.007), tz + lip / 2), bevel=0.003)
+        for sx in (-1, 1):
+            a.box("oak", (0.014, d, lip), (sx * (w / 2 - 0.007), 0, tz + lip / 2), bevel=0.003)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x, y = sx * (w / 2 - 0.02), sy * (d / 2 + 0.012)
+            a.box("oak", (0.035, 0.024, 0.74), (x, y, 0.37 + (0.04 if sx < 0 else 0.0)), bevel=0.004)
+    for sy in (-1, 1):
+        y = sy * (d / 2 + 0.035)
+        x = -w / 2 + 0.02
+        a.add(torus(0.15, 0.018, at=(x, y, 0.16), segments=24, minor_segments=6, rot=(math.pi / 2, 0, 0)), "wood_dark")
+        a.add(cylinder(0.025, 0.04, (x, y, 0.16), segments=10, axis="Y"), "metal_black")
+        for k in range(6):
+            ang = math.pi * k / 6
+            a.box("oak", (0.29, 0.012, 0.016), (x, y, 0.16), rot=(0, ang, 0))
+    a.add(cylinder(0.012, d + 0.1, (-w / 2 + 0.02, 0, 0.16), segments=8, axis="Y"), "metal_black")
+    a.add(cylinder(0.016, d + 0.04, (w / 2 + 0.03, 0, 0.82), segments=10, axis="Y"), "oak")
+    for sy in (-1, 1):
+        a.box("oak", (0.05, 0.02, 0.03), (w / 2 + 0.005, sy * (d / 2 + 0.012), 0.82))
+    for k in range(3):
+        _bottle(a, -0.2 + k * 0.12, 0.05, 0.28, 0.26, 0.036, ("leaf_dark", "glass", "ochre")[k], cap="charcoal")
+    a.add(lathe([(0.07, 0.0), (0.1, 0.06), (0.105, 0.065)], at=(0.12, 0.0, 0.73), segments=16, cap_top=False), "ceramic_white")
+    for k in range(4):
+        a.add(sphere(0.03, (0.1 + 0.03 * (k % 2), -0.02 + 0.03 * (k // 2), 0.775), segments=8, rings=6), ("rust", "flower_yellow", "leaf_light", "rust")[k])
+    _tumbler(a, -0.12, -0.06, 0.73)
+    _tumbler(a, -0.2, 0.04, 0.73)
+
+
+# --- Pianos (1.50 x 0.60 x 1.25) ------------------------------------------------------
+
+
+def _upright(a, body, trim, keys_y=-0.2):
+    w = 1.5
+    # Main case behind the keys.
+    a.box(body, (w, 0.36, 1.2), (0, 0.12, 0.6), bevel=0.006)
+    a.box(body, (w + 0.03, 0.4, 0.04), (0, 0.11, 1.22), bevel=0.01)
+    # Cheeks and the keybed.
+    for sx in (-1, 1):
+        a.box(body, (0.06, 0.4, 0.34), (sx * (w / 2 - 0.03), -0.08, 0.84), bevel=0.01)
+        a.box(body, (0.08, 0.08, 0.66), (sx * (w / 2 - 0.08), -0.24, 0.33), bevel=0.008)
+        a.box(body, (0.12, 0.12, 0.03), (sx * (w / 2 - 0.08), -0.24, 0.015), bevel=0.006)
+    a.box(body, (w - 0.12, 0.36, 0.06), (0, -0.1, 0.69), bevel=0.004)
+    a.box(body, (w - 0.18, 0.02, 0.1), (0, -0.275, 0.7), bevel=0.004)
+    # Keys: 52 naturals, sharps in the usual 2-3 pattern.
+    kw, n = 1.24 / 52, 52
+    x0 = -0.62 + kw / 2
+    for k in range(n):
+        a.box("white_paint", (kw - 0.002, 0.14, 0.02), (x0 + k * kw, -0.19, 0.73))
+    for k in range(n - 1):
+        if (k + 5) % 7 in (0, 1, 3, 4, 5):
+            a.box("charcoal", (kw * 0.55, 0.09, 0.022), (x0 + (k + 0.5) * kw, -0.165, 0.745))
+    # Fallboard folded back, music desk, lower panel, pedals.
+    a.box(body, (w - 0.14, 0.04, 0.16), (0, -0.07, 0.83), bevel=0.004)
+    a.box(body, (0.7, 0.025, 0.22), (0, -0.05, 1.03), rot=(-0.15, 0, 0), bevel=0.004)
+    a.box(trim, (w - 0.3, 0.01, 0.5), (0, -0.065, 0.36), bevel=0.003)
+    a.box(trim, (w - 0.4, 0.012, 0.36), (0, -0.07, 0.36), bevel=0.003)
+    a.box(body, (0.4, 0.08, 0.06), (0, -0.09, 0.07), bevel=0.006)
+    for k in (-1, 0, 1):
+        a.box("brass", (0.03, 0.09, 0.015), (k * 0.07, -0.16, 0.07), rot=(0.12, 0, 0), bevel=0.004)
+
+
+def _piano_bench(a, mat, y):
+    a.add(cushion((0.72, 0.34, 0.06), (0, y, 0.48), round_=0.02, crown=0.1), mat)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            a.add(cylinder(0.018, 0.45, (sx * 0.31, y + sy * 0.13, 0.225), r2=0.024, segments=8), mat)
+    a.box(mat, (0.62, 0.02, 0.06), (0, y, 0.12))
+
+
+def piano_01(a):
+    # Walnut upright with brass pedals, a carved lower panel and its matching bench.
+    _upright(a, "wood_walnut", "wood_dark")
+    _piano_bench(a, "wood_walnut", -0.62)
+    a.add(cushion((0.66, 0.3, 0.04), (0, -0.62, 0.52), round_=0.015, crown=0.15), "leather_dark")
+    a.box("cream", (0.22, 0.01, 0.28), (-0.12, -0.075, 1.12), rot=(-0.15, 0, 0))
+    a.box("cream", (0.22, 0.01, 0.28), (0.12, -0.075, 1.12), rot=(-0.15, 0, 0))
+
+
+def piano_02(a):
+    # Painted cream upright with brass swing candle holders, a lace runner and a framed photo.
+    _upright(a, "appliance_cream", "cream")
+    for sx in (-1, 1):
+        x = sx * 0.62
+        a.add(tube([(x, -0.06, 1.0), (x, -0.14, 1.02), (x + sx * 0.03, -0.18, 1.04)], 0.007, 6), "brass")
+        a.add(cylinder(0.035, 0.012, (x + sx * 0.03, -0.18, 1.05), segments=12), "brass")
+        a.add(cylinder(0.011, 0.1, (x + sx * 0.03, -0.18, 1.105), segments=8), "cream")
+        _flame(a, x + sx * 0.03, -0.18, 1.155)
+    a.box("white_paint", (0.9, 0.3, 0.004), (0, 0.12, 1.242))
+    # A little framed photo leaning on the lid.
+    a.box("brass", (0.14, 0.012, 0.11), (0.45, 0.14, 1.3), rot=(0.18, 0, 0), bevel=0.003)
+    a.box("cream", (0.11, 0.004, 0.08), (0.45, 0.133, 1.3), rot=(0.18, 0, 0))
+
+
+# --- Magazine racks (0.40 x 0.30 x 0.50) ----------------------------------------------
+
+
+def magazine_rack_01(a):
+    # Walnut X-frame with a tan leather sling holding magazines.
+    for sx in (-1, 1):
+        x = sx * 0.19
+        for sy in (-1, 1):
+            a.add(tube([(x, sy * 0.15, 0.0), (x, -sy * 0.12, 0.48)], 0.012, 8), "wood_walnut")
+    for sy in (-1, 1):
+        a.add(cylinder(0.012, 0.4, (0, sy * 0.12, 0.48), segments=10, axis="X"), "brass")
+    sling = [(0.12, 0.48), (0.1, 0.3), (0.05, 0.18), (0.0, 0.16), (-0.05, 0.18), (-0.1, 0.3), (-0.12, 0.48)]
+    outer = [(y, z) for y, z in sling]
+    inner = [(y * 0.9, z + 0.012) for y, z in reversed(sling)]
+    a.add(prism(outer + inner, 0.34, axis="X"), "leather_tan")
+    mats = ("pink_light", "navy", "cream", "sage")
+    for k in range(4):
+        a.box(mats[k], (0.3, 0.012, 0.32), (0.0, -0.04 + k * 0.025, 0.33), rot=(0.15 - 0.1 * k, 0, 0))
+
+
+def magazine_rack_02(a):
+    # Round woven basket with rope handles and a knitted throw folded over its rim.
+    a.add(lathe([(0.0, 0.0), (0.17, 0.0), (0.2, 0.05), (0.21, 0.42), (0.2, 0.42), (0.19, 0.06), (0.0, 0.015)], segments=28), "wicker")
+    for k in range(9):
+        z = 0.06 + k * 0.042
+        a.add(torus(0.205, 0.008, at=(0, 0, z), segments=28, minor_segments=4), "rattan")
+    a.add(torus(0.205, 0.014, at=(0, 0, 0.42), segments=28, minor_segments=5), "rattan")
+    for sx in (-1, 1):
+        a.add(torus(0.045, 0.01, at=(sx * 0.205, 0, 0.36), segments=12, minor_segments=4, rot=(0, math.pi / 2, 0)), "linen_shadow")
+    # Throw: a soft roll inside, falling over the front rim as a draped panel.
+    a.add(cushion((0.34, 0.24, 0.12), (0, 0.02, 0.4), round_=0.05, crown=0.3), "sage")
+    drape = [(-0.08, 0.46), (-0.13, 0.43), (-0.215, 0.38), (-0.225, 0.2), (-0.235, 0.18), (-0.205, 0.38), (-0.12, 0.42)]
+    a.add(prism(drape, 0.26, axis="X"), "sage")
+    for k in range(6):
+        a.add(cylinder(0.005, 0.04, (-0.11 + k * 0.044, -0.232, 0.165), segments=4), "linen")
+
 
 FAMILIES = [
     {"family": "birthday_cake", "group": "party", "category": "decor", "room": "kitchen, dining table",
@@ -171,5 +398,35 @@ FAMILIES = [
           "desc": "Colourful pennant garland strung between two white posts on stone feet."},
          {"id": "party_decor_02", "name": "Champagne bucket", "build": party_decor_02,
           "desc": "Brass ice bucket with a bottle on a tray beside two filled coupe glasses."},
+     ]},
+    {"family": "pouf", "group": "living", "category": "furniture", "room": "living, bedroom",
+     "replaces": "(new)", "priority": 3,
+     "target": (0.55, 0.55, 0.42), "tolerance": 0.15, "tri_budget": 4000, "collision": "cylinder",
+     "variants": [
+         {"id": "pouf_01", "name": "Knitted pouf", "build": pouf_01, "desc": "Chunky cream knitted round pouf with raised cable ribs."},
+         {"id": "pouf_02", "name": "Leather cube ottoman", "build": pouf_02, "desc": "Tan leather cube ottoman with dark piping and a pull tab."},
+         {"id": "pouf_03", "name": "Velvet tufted ottoman", "build": pouf_03, "desc": "Round velvet ottoman, deep-buttoned top, on brass feet with a brass band."},
+     ]},
+    {"family": "bar_cart", "group": "living", "category": "furniture", "room": "living, dining",
+     "replaces": "(new)", "priority": 3,
+     "target": (0.8, 0.5, 0.85), "tolerance": 0.15, "tri_budget": 6000, "collision": "box",
+     "variants": [
+         {"id": "bar_cart_01", "name": "Brass bar cart", "build": bar_cart_01, "desc": "Brass two-tier cart with mirror trays, bottles below, decanter, glasses and lemons on top."},
+         {"id": "bar_cart_02", "name": "Oak trolley", "build": bar_cart_02, "desc": "Oak trolley with a lipped tray, big spoked wheels, bottles and a fruit bowl."},
+     ]},
+    {"family": "piano", "group": "living", "category": "furniture", "room": "living",
+     "replaces": "(new)", "priority": 3,
+     "target": (1.5, None, 1.25), "tolerance": 0.12, "tri_budget": 8000, "collision": "box",
+     "notes": "Depth includes the bench in front (piano_01).",
+     "variants": [
+         {"id": "piano_01", "name": "Walnut upright piano", "build": piano_01, "desc": "Walnut upright piano with open music, brass pedals and a matching bench."},
+         {"id": "piano_02", "name": "Cream upright piano", "build": piano_02, "desc": "Painted cream upright with brass candle holders, a runner and a small framed photo."},
+     ]},
+    {"family": "magazine_rack", "group": "living", "category": "decor", "room": "living",
+     "replaces": "(new)", "priority": 4,
+     "target": (0.4, None, 0.5), "tolerance": 0.15, "tri_budget": 3600, "collision": "box",
+     "variants": [
+         {"id": "magazine_rack_01", "name": "Leather sling rack", "build": magazine_rack_01, "desc": "Walnut X-frame with a tan leather sling holding magazines."},
+         {"id": "magazine_rack_02", "name": "Blanket basket", "build": magazine_rack_02, "desc": "Round woven basket with rope handles and a sage throw over the rim."},
      ]},
 ]

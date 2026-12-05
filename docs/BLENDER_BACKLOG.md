@@ -232,21 +232,21 @@ Priority, from the top:
 ## Batch 20 — living room extras
 
 ### pouf (new, 0.55 Ø × 0.42) — new family
-- [ ] `pouf_01` Knitted round pouf.
-- [ ] `pouf_02` Leather ottoman cube with piping.
-- [ ] `pouf_03` Velvet tufted round ottoman on brass feet.
+- [x] `pouf_01` Knitted round pouf.
+- [x] `pouf_02` Leather ottoman cube with piping.
+- [x] `pouf_03` Velvet tufted round ottoman on brass feet.
 
 ### bar_cart (new, 0.80×0.45×0.85) — new family
-- [ ] `bar_cart_01` Brass two-tier bar cart with glasses and bottles.
-- [ ] `bar_cart_02` Oak trolley with a tray top and big wheels.
+- [x] `bar_cart_01` Brass two-tier bar cart with glasses and bottles.
+- [x] `bar_cart_02` Oak trolley with a tray top and big wheels.
 
 ### piano (new, 1.50×0.60×1.25) — new family
-- [ ] `piano_01` Upright piano in walnut with a bench.
-- [ ] `piano_02` Painted cream upright piano with candle holders.
+- [x] `piano_01` Upright piano in walnut with a bench.
+- [x] `piano_02` Painted cream upright piano with candle holders (a small framed photo instead of a vase: the vase broke the height).
 
 ### magazine_rack (new, 0.40×0.30×0.50) — new family
-- [ ] `magazine_rack_01` Leather sling magazine rack.
-- [ ] `magazine_rack_02` Blanket basket with a folded throw.
+- [x] `magazine_rack_01` Leather sling magazine rack.
+- [x] `magazine_rack_02` Blanket basket with a folded throw.
 
 ## Batch 21 — bedroom and dressing
 
@@ -309,3 +309,4 @@ Priority, from the top:
 | 2026-12-05 07:10 | 20 decor variants (lamps, rugs, plants, vases, mirror, toys, planter, parasol, lantern, coat stand) | Batch 17. Thirteen ideas changed: they already existed or did not fit the family size. |
 | 2026-12-05 07:35 | christmas_tree ×2, gift_box ×2, candles ×2 | Batch 18. All 18 planned batches done; batches 19-24 added. |
 | 2026-12-05 08:00 | birthday_cake ×2, balloons ×2, party_decor ×2 | Batch 19, new module `families/party_home.py`. Heart balloons rebuilt as stacked heart prisms so they read as hearts. |
+| 2026-12-05 08:35 | pouf ×3, bar_cart ×2, piano ×2, magazine_rack ×2 | Batch 20. Vase on piano_02 swapped for a framed photo to stay under the height. |

@@ -1020,6 +1020,90 @@
    }
   },
   {
+   "id": "magazine_rack_01",
+   "name": "Leather sling rack",
+   "family": "magazine_rack",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(new)",
+   "priority": 4,
+   "description": "Walnut X-frame with a tan leather sling holding magazines.",
+   "blend": "assets/blender/decor/magazine_rack.blend",
+   "glb": "assets/models/decor/magazine_rack_01.glb",
+   "res_path": "res://assets/models/decor/magazine_rack_01.glb",
+   "size_m": [
+    0.404,
+    0.321,
+    0.498
+   ],
+   "target_m": [
+    0.4,
+    null,
+    0.5
+   ],
+   "triangles": 284,
+   "materials": [
+    "wood_walnut",
+    "brass",
+    "leather_tan",
+    "pink_light",
+    "navy",
+    "cream",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/magazine_rack.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "magazine_rack_02",
+   "name": "Blanket basket",
+   "family": "magazine_rack",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(new)",
+   "priority": 4,
+   "description": "Round woven basket with rope handles and a sage throw over the rim.",
+   "blend": "assets/blender/decor/magazine_rack.blend",
+   "glb": "assets/models/decor/magazine_rack_02.glb",
+   "res_path": "res://assets/models/decor/magazine_rack_02.glb",
+   "size_m": [
+    0.438,
+    0.456,
+    0.466
+   ],
+   "target_m": [
+    0.4,
+    null,
+    0.5
+   ],
+   "triangles": 3052,
+   "materials": [
+    "wicker",
+    "rattan",
+    "linen_shadow",
+    "sage",
+    "linen"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/magazine_rack.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "party_decor_01",
    "name": "Bunting garland",
    "family": "party_decor",
@@ -3105,6 +3189,100 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/armchair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bar_cart_01",
+   "name": "Brass bar cart",
+   "family": "bar_cart",
+   "category": "furniture",
+   "room": "living, dining",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Brass two-tier cart with mirror trays, bottles below, decanter, glasses and lemons on top.",
+   "blend": "assets/blender/furniture/bar_cart.blend",
+   "glb": "assets/models/furniture/bar_cart_01.glb",
+   "res_path": "res://assets/models/furniture/bar_cart_01.glb",
+   "size_m": [
+    0.807,
+    0.444,
+    0.859
+   ],
+   "target_m": [
+    0.8,
+    0.5,
+    0.85
+   ],
+   "triangles": 2996,
+   "materials": [
+    "mirror",
+    "brass",
+    "rubber",
+    "leaf_dark",
+    "ochre",
+    "glass",
+    "rose",
+    "wood_walnut",
+    "flower_yellow",
+    "leaf_light",
+    "flower_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bar_cart.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bar_cart_02",
+   "name": "Oak trolley",
+   "family": "bar_cart",
+   "category": "furniture",
+   "room": "living, dining",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Oak trolley with a lipped tray, big spoked wheels, bottles and a fruit bowl.",
+   "blend": "assets/blender/furniture/bar_cart.blend",
+   "glb": "assets/models/furniture/bar_cart_02.glb",
+   "res_path": "res://assets/models/furniture/bar_cart_02.glb",
+   "size_m": [
+    0.913,
+    0.53,
+    0.844
+   ],
+   "target_m": [
+    0.8,
+    0.5,
+    0.85
+   ],
+   "triangles": 3146,
+   "materials": [
+    "oak",
+    "wood_dark",
+    "metal_black",
+    "leaf_dark",
+    "charcoal",
+    "glass",
+    "ochre",
+    "ceramic_white",
+    "rust",
+    "flower_yellow",
+    "leaf_light"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bar_cart.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -5682,6 +5860,207 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/nightstand.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "piano_01",
+   "name": "Walnut upright piano",
+   "family": "piano",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Walnut upright piano with open music, brass pedals and a matching bench.",
+   "blend": "assets/blender/furniture/piano.blend",
+   "glb": "assets/models/furniture/piano_01.glb",
+   "res_path": "res://assets/models/furniture/piano_01.glb",
+   "size_m": [
+    1.53,
+    1.1,
+    1.259
+   ],
+   "target_m": [
+    1.5,
+    null,
+    1.25
+   ],
+   "triangles": 3524,
+   "materials": [
+    "wood_walnut",
+    "white_paint",
+    "charcoal",
+    "wood_dark",
+    "brass",
+    "leather_dark",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Depth includes the bench in front (piano_01).",
+   "anchors": {},
+   "preview": "docs/asset_previews/piano.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "piano_02",
+   "name": "Cream upright piano",
+   "family": "piano",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Painted cream upright with brass candle holders, a runner and a small framed photo.",
+   "blend": "assets/blender/furniture/piano.blend",
+   "glb": "assets/models/furniture/piano_02.glb",
+   "res_path": "res://assets/models/furniture/piano_02.glb",
+   "size_m": [
+    1.53,
+    0.61,
+    1.355
+   ],
+   "target_m": [
+    1.5,
+    null,
+    1.25
+   ],
+   "triangles": 3396,
+   "materials": [
+    "appliance_cream",
+    "white_paint",
+    "charcoal",
+    "cream",
+    "brass",
+    "fire_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Depth includes the bench in front (piano_01).",
+   "anchors": {},
+   "preview": "docs/asset_previews/piano.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pouf_01",
+   "name": "Knitted pouf",
+   "family": "pouf",
+   "category": "furniture",
+   "room": "living, bedroom",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Chunky cream knitted round pouf with raised cable ribs.",
+   "blend": "assets/blender/furniture/pouf.blend",
+   "glb": "assets/models/furniture/pouf_01.glb",
+   "res_path": "res://assets/models/furniture/pouf_01.glb",
+   "size_m": [
+    0.59,
+    0.585,
+    0.443
+   ],
+   "target_m": [
+    0.55,
+    0.55,
+    0.42
+   ],
+   "triangles": 1860,
+   "materials": [
+    "cream",
+    "linen",
+    "linen_shadow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/pouf.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pouf_02",
+   "name": "Leather cube ottoman",
+   "family": "pouf",
+   "category": "furniture",
+   "room": "living, bedroom",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Tan leather cube ottoman with dark piping and a pull tab.",
+   "blend": "assets/blender/furniture/pouf.blend",
+   "glb": "assets/models/furniture/pouf_02.glb",
+   "res_path": "res://assets/models/furniture/pouf_02.glb",
+   "size_m": [
+    0.506,
+    0.515,
+    0.416
+   ],
+   "target_m": [
+    0.55,
+    0.55,
+    0.42
+   ],
+   "triangles": 808,
+   "materials": [
+    "leather_tan",
+    "leather_dark"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/pouf.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pouf_03",
+   "name": "Velvet tufted ottoman",
+   "family": "pouf",
+   "category": "furniture",
+   "room": "living, bedroom",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Round velvet ottoman, deep-buttoned top, on brass feet with a brass band.",
+   "blend": "assets/blender/furniture/pouf.blend",
+   "glb": "assets/models/furniture/pouf_03.glb",
+   "res_path": "res://assets/models/furniture/pouf_03.glb",
+   "size_m": [
+    0.55,
+    0.55,
+    0.42
+   ],
+   "target_m": [
+    0.55,
+    0.55,
+    0.42
+   ],
+   "triangles": 2892,
+   "materials": [
+    "brass",
+    "velvet",
+    "plush"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/pouf.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -9567,7 +9946,7 @@
    }
   }
  ],
- "generated": "2026-12-05 02:08",
+ "generated": "2026-12-05 02:11",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

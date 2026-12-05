@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **234** in **63** families (manifest written 2026-12-05 02:08).
+- Assets: **243** in **67** families (manifest written 2026-12-05 02:11).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -18,6 +18,7 @@ Contents:
 
 - [camera](#camera) (5)
 - [armchair](#armchair) (6)
+- [bar_cart](#bar-cart) (2)
 - [bar_stool](#bar-stool) (4)
 - [bathtub](#bathtub) (2)
 - [bed_bench](#bed-bench) (3)
@@ -33,6 +34,8 @@ Contents:
 - [dining_table](#dining-table) (5)
 - [dresser](#dresser) (4)
 - [nightstand](#nightstand) (4)
+- [piano](#piano) (2)
+- [pouf](#pouf) (3)
 - [shoe_bench](#shoe-bench) (2)
 - [side_table](#side-table) (3)
 - [sideboard](#sideboard) (3)
@@ -49,6 +52,7 @@ Contents:
 - [floor_lamp](#floor-lamp) (6)
 - [gift_box](#gift-box) (2)
 - [laundry_basket](#laundry-basket) (3)
+- [magazine_rack](#magazine-rack) (2)
 - [party_decor](#party-decor) (2)
 - [pet_bed](#pet-bed) (2)
 - [photo_frame](#photo-frame) (4)
@@ -124,6 +128,21 @@ Contents:
 - `armchair_04` (`assets/models/furniture/armchair_04.glb`): Straight oak frame with woven cane panels and linen cushions.
 - `armchair_05` (`assets/models/furniture/armchair_05.glb`): Soft pink boucle shell and seat on a round brass swivel base.
 - `armchair_06` (`assets/models/furniture/armchair_06.glb`): Open oak frame with a tan leather sling seat and a cream lumbar pillow.
+
+## bar_cart
+
+- Category `furniture`, priority P3, room: living, dining.
+- Replaces: (new).
+- Blender source: `assets/blender/furniture/bar_cart.blend`.
+- Contact sheet: [bar_cart.jpg](asset_previews/bar_cart.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bar_cart_01` | Brass bar cart | 0.81 × 0.44 × 0.86 | 2996 | box | generated | ok | ok |
+| `bar_cart_02` | Oak trolley | 0.91 × 0.53 × 0.84 | 3146 | box | generated | ok | ok |
+
+- `bar_cart_01` (`assets/models/furniture/bar_cart_01.glb`): Brass two-tier cart with mirror trays, bottles below, decanter, glasses and lemons on top.
+- `bar_cart_02` (`assets/models/furniture/bar_cart_02.glb`): Oak trolley with a lipped tray, big spoked wheels, bottles and a fruit bowl.
 
 ## bar_stool
 
@@ -425,6 +444,39 @@ Contents:
 - `nightstand_03` (`assets/models/furniture/nightstand_03.glb`): Round top and lower shelf on three splayed legs.
 - `nightstand_04` (`assets/models/furniture/nightstand_04.glb`): Soft-cornered cream box with one drawer and an open niche on slim brass legs, oak top.
 
+## piano
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (new).
+- Blender source: `assets/blender/furniture/piano.blend`.
+- Contact sheet: [piano.jpg](asset_previews/piano.jpg)
+- Note: Depth includes the bench in front (piano_01).
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `piano_01` | Walnut upright piano | 1.53 × 1.10 × 1.26 | 3524 | box | generated | ok | ok |
+| `piano_02` | Cream upright piano | 1.53 × 0.61 × 1.35 | 3396 | box | generated | ok | ok |
+
+- `piano_01` (`assets/models/furniture/piano_01.glb`): Walnut upright piano with open music, brass pedals and a matching bench.
+- `piano_02` (`assets/models/furniture/piano_02.glb`): Painted cream upright with brass candle holders, a runner and a small framed photo.
+
+## pouf
+
+- Category `furniture`, priority P3, room: living, bedroom.
+- Replaces: (new).
+- Blender source: `assets/blender/furniture/pouf.blend`.
+- Contact sheet: [pouf.jpg](asset_previews/pouf.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `pouf_01` | Knitted pouf | 0.59 × 0.58 × 0.44 | 1860 | cylinder | generated | ok | ok |
+| `pouf_02` | Leather cube ottoman | 0.51 × 0.52 × 0.42 | 808 | cylinder | generated | ok | ok |
+| `pouf_03` | Velvet tufted ottoman | 0.55 × 0.55 × 0.42 | 2892 | cylinder | generated | ok | ok |
+
+- `pouf_01` (`assets/models/furniture/pouf_01.glb`): Chunky cream knitted round pouf with raised cable ribs.
+- `pouf_02` (`assets/models/furniture/pouf_02.glb`): Tan leather cube ottoman with dark piping and a pull tab.
+- `pouf_03` (`assets/models/furniture/pouf_03.glb`): Round velvet ottoman, deep-buttoned top, on brass feet with a brass band.
+
 ## shoe_bench
 
 - Category `furniture`, priority P2, room: hall.
@@ -712,6 +764,21 @@ Contents:
 - `laundry_basket_01` (`assets/models/decor/laundry_basket_01.glb`): Tapered woven basket with rattan bands, a lid and a wooden knob.
 - `laundry_basket_02` (`assets/models/decor/laundry_basket_02.glb`): Linen bag hung in a crossed oak frame with a pink towel on top.
 - `laundry_basket_03` (`assets/models/decor/laundry_basket_03.glb`): Round-bellied seagrass basket with rope handles and a folded sage towel.
+
+## magazine_rack
+
+- Category `decor`, priority P4, room: living.
+- Replaces: (new).
+- Blender source: `assets/blender/decor/magazine_rack.blend`.
+- Contact sheet: [magazine_rack.jpg](asset_previews/magazine_rack.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `magazine_rack_01` | Leather sling rack | 0.40 × 0.32 × 0.50 | 284 | box | generated | ok | ok |
+| `magazine_rack_02` | Blanket basket | 0.44 × 0.46 × 0.47 | 3052 | box | generated | ok | ok |
+
+- `magazine_rack_01` (`assets/models/decor/magazine_rack_01.glb`): Walnut X-frame with a tan leather sling holding magazines.
+- `magazine_rack_02` (`assets/models/decor/magazine_rack_02.glb`): Round woven basket with rope handles and a sage throw over the rim.
 
 ## party_decor
 
