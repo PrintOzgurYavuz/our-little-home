@@ -15,6 +15,8 @@ class_name DesignRoomView
 ## each furniture place, the room's wall paint and its floor, built when the
 ## room is entered and rebuilt when a place changes. A physics ray from the
 ## camera finds the nearest one; colliders of cut-away walls are switched off.
+## Fixed things inside the room get colliders too ("blockers"), which catch the
+## ray and give no target, so nothing is picked through them.
 
 signal hover_changed(target: Dictionary)
 
@@ -27,6 +29,8 @@ const WALL_CUT: float = 0.14
 const ROOM_MARGIN: float = 0.3
 ## Outdoors, anything that starts this high above the ground is cut away.
 const OUTDOOR_CUT_HEIGHT: float = 2.6
+## Fixed meshes smaller than this (longest side, metres) do not block picks.
+const MIN_BLOCKER_SIZE: float = 0.4
 const HIGHLIGHT_SHADER: Shader = preload("res://shaders/design_highlight.gdshader")
 
 var room: Dictionary = {}
@@ -44,6 +48,9 @@ var _cut_mask: int = -1
 ## target key -> {"target": Dictionary, "bodies": Array[StaticBody3D], "meshes": Array}
 var _pickables: Dictionary = {}
 var _body_keys: Dictionary = {}
+## Colliders of fixed things in the room (kitchen run, shower, built-ins) that
+## cannot be changed but must not be clicked through.
+var _blockers: Array[StaticBody3D] = []
 var _hovered: String = ""
 var _selected: String = ""
 var _hover_material: ShaderMaterial
@@ -91,6 +98,10 @@ func leave() -> void:
 		_free_pickable(key)
 	_pickables = {}
 	_body_keys = {}
+	for body: StaticBody3D in _blockers:
+		if is_instance_valid(body):
+			body.queue_free()
+	_blockers = []
 	if places != null and places.place_changed.is_connected(_on_place_changed):
 		places.place_changed.disconnect(_on_place_changed)
 	room = {}
@@ -225,7 +236,67 @@ func _build_pickables() -> void:
 			for child: Node in node.find_children("*", "MeshInstance3D", true, false):
 				floors.append(child)
 		_add_pickable({"type": "floor", "id": room_id, "name": "Floor"}, floors)
+	_build_blockers()
 	_refresh_pick_layers()
+
+
+## Fixed meshes standing inside an indoor room, away from its walls and above
+## its floor, that belong to no furniture place and no pickable.
+func _build_blockers() -> void:
+	if bool(room.get("outdoor", false)):
+		return
+	var picked: Dictionary = {}
+	for key: String in _pickables:
+		for mesh_variant: Variant in _pickables[key]["meshes"]:
+			picked[mesh_variant] = true
+	var inner: Rect2 = (room["rect"] as Rect2).grow(-WALL_CUT)
+	var low: float = float(room["floor_y"])
+	var high: float = low + float(room["height"])
+	for entry: Array in _meshes:
+		var geometry: GeometryInstance3D = entry[0]
+		if not is_instance_valid(geometry) or not geometry is MeshInstance3D or picked.has(geometry):
+			continue
+		var mesh_instance: MeshInstance3D = geometry
+		if mesh_instance.mesh == null or not mesh_instance.is_visible_in_tree():
+			continue
+		var box: AABB = entry[1]
+		if box.position.y < low + 0.03 or box.end.y > high - 0.1:
+			continue
+		# Small things (a photo camera on a table) let the click reach the
+		# furniture they stand on.
+		if box.get_longest_axis_size() < MIN_BLOCKER_SIZE:
+			continue
+		if not inner.encloses(Rect2(box.position.x, box.position.z, box.size.x, box.size.z)):
+			continue
+		if _in_place(mesh_instance):
+			continue
+		var shape: Shape3D = mesh_instance.mesh.create_trimesh_shape()
+		if shape == null:
+			continue
+		var body: StaticBody3D = StaticBody3D.new()
+		body.name = "Blocker"
+		body.collision_layer = PICK_LAYER
+		body.collision_mask = 0
+		body.set_meta("design_mesh", mesh_instance)
+		var collider: CollisionShape3D = CollisionShape3D.new()
+		collider.shape = shape
+		body.add_child(collider)
+		add_child(body)
+		body.global_transform = mesh_instance.global_transform
+		_blockers.append(body)
+
+
+func _in_place(node: Node) -> bool:
+	var parent: Node = node.get_parent()
+	while parent != null and parent != scene_root:
+		if parent.is_in_group(FurniturePlaces.PLACE_GROUP):
+			return true
+		parent = parent.get_parent()
+	return false
+
+
+func blocker_count() -> int:
+	return _blockers.size()
 
 
 func _build_place(place_id: String) -> void:
@@ -286,6 +357,11 @@ func _refresh_pick_layers() -> void:
 			var mesh_instance: Variant = body.get_meta("design_mesh", null)
 			var cut: bool = is_instance_valid(mesh_instance) and _hidden.has(mesh_instance)
 			body.collision_layer = 0 if cut else PICK_LAYER
+	for body: StaticBody3D in _blockers:
+		if is_instance_valid(body):
+			var blocker_mesh: Variant = body.get_meta("design_mesh", null)
+			var hidden: bool = not is_instance_valid(blocker_mesh) or _hidden.has(blocker_mesh) or not (blocker_mesh as Node3D).is_visible_in_tree()
+			body.collision_layer = 0 if hidden else PICK_LAYER
 
 
 func _on_place_changed(place_id: String) -> void:

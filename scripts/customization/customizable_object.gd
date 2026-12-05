@@ -36,6 +36,12 @@ var _slot_order: Array[String] = []
 var _preview: Dictionary = {}
 var _scanned: bool = false
 var _target: Node
+## When set, the surfaces of these nodes are scanned instead of this node's
+## own children: used for the house's original pieces, which are built in code
+## and stay where they are (see for_original()).
+var scan_roots: Array[Node] = []
+## The kind of piece ("sofa"), to tell upholstery from paint; else the asset's.
+var kind_hint: String = ""
 
 
 ## Builds a customisable object from a library asset. Returns null when the
@@ -53,6 +59,20 @@ static func from_asset(new_object_id: String, new_asset_id: String) -> Customiza
 	object.asset_id = new_asset_id
 	object.name = new_object_id.validate_node_name().replace(":", "_")
 	object.add_child(scene.instantiate())
+	return object
+
+
+## Materials for an original piece of the house: its parts keep their meshes;
+## a part's material_override (a named house material such as "linen") is a
+## slot. Saved under object_id like any other object.
+static func for_original(new_object_id: String, new_display_name: String, kind: String, parts: Array[Node]) -> CustomizableObject:
+	var object: CustomizableObject = CustomizableObject.new()
+	object.object_id = new_object_id
+	object.display_name = new_display_name
+	object.kind_hint = kind
+	object.add_interaction = false
+	object.scan_roots = parts
+	object.name = "OriginalMaterials"
 	return object
 
 
@@ -77,9 +97,20 @@ func _exit_tree() -> void:
 func scan_slots() -> void:
 	_slots = {}
 	_slot_order = []
-	var hint: String = ASSET_CATALOG.kind_hint(asset_id) if asset_id != "" else name
-	for mesh_instance: MeshInstance3D in _mesh_instances(self):
+	var hint: String = kind_hint if kind_hint != "" else (ASSET_CATALOG.kind_hint(asset_id) if asset_id != "" else name)
+	var meshes: Array[MeshInstance3D] = []
+	if scan_roots.is_empty():
+		meshes = _mesh_instances(self)
+	else:
+		for root: Node in scan_roots:
+			if is_instance_valid(root):
+				meshes.append_array(_mesh_instances(root))
+	for mesh_instance: MeshInstance3D in meshes:
 		if mesh_instance.mesh == null:
+			continue
+		if mesh_instance.material_override != null:
+			# A whole-mesh material (the house's own pieces): surface -1.
+			_add_target(mesh_instance, -1, mesh_instance.material_override, mesh_instance.material_override, hint)
 			continue
 		for surface: int in mesh_instance.mesh.get_surface_count():
 			var source: Material = mesh_instance.mesh.surface_get_material(surface)
@@ -103,6 +134,24 @@ func scan_slots() -> void:
 				mesh_instance, surface, mesh_instance.get_surface_override_material(surface)
 			])
 	_scanned = true
+
+
+func _add_target(mesh_instance: MeshInstance3D, surface: int, source: Material, original: Material, hint: String) -> void:
+	var slot_id: String = slot_id_for(source.resource_name)
+	if slot_id == "":
+		return
+	var category: String = MATERIAL_LIBRARY.slot_category_for(slot_id, hint, source)
+	if category == "":
+		return
+	if not _slots.has(slot_id):
+		_slots[slot_id] = {
+			"label": _slot_label(slot_id, category),
+			"category": category,
+			"source": source.resource_name,
+			"targets": [],
+		}
+		_slot_order.append(slot_id)
+	(_slots[slot_id]["targets"] as Array).append([mesh_instance, surface, original])
 
 
 ## Imported names can carry Blender's ".001" suffixes; slots use the clean name.
@@ -174,6 +223,11 @@ func preview_material(slot_id: String, material_id: String) -> String:
 	return ""
 
 
+## The previewed slots, slot id -> material id (a copy).
+func preview_choices() -> Dictionary:
+	return _preview.duplicate()
+
+
 func has_unsaved_changes() -> bool:
 	var saved: Dictionary = saved_choices()
 	for slot_id: String in _preview:
@@ -235,6 +289,8 @@ func shown_material(slot_id: String, index: int = 0) -> Material:
 		return null
 	var target: Array = targets[index]
 	var mesh_instance: MeshInstance3D = target[0]
+	if int(target[1]) < 0:
+		return mesh_instance.material_override
 	return mesh_instance.get_active_material(int(target[1]))
 
 
@@ -244,6 +300,15 @@ func _show(slot_id: String, material_id: String) -> void:
 	for target: Array in _slots[slot_id]["targets"]:
 		var mesh_instance: MeshInstance3D = target[0]
 		if not is_instance_valid(mesh_instance):
+			continue
+		if int(target[1]) < 0:
+			var whole: Material = target[2]
+			if material_id != ORIGINAL:
+				whole = material
+				if glowing:
+					var lit: BaseMaterial3D = target[2] as BaseMaterial3D
+					whole = MATERIAL_LIBRARY.get_glow_material(material_id, lit.emission_energy_multiplier if lit != null and lit.emission_enabled else 0.4)
+			mesh_instance.material_override = whole
 			continue
 		if glowing and material_id != ORIGINAL:
 			# Lamp shades keep glowing as brightly as the imported shade did.

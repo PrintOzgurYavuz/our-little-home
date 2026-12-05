@@ -20,9 +20,14 @@ Since 5 December 2026 the home is changed at a desktop computer on the Study des
 5. **The piece's panel** (right side). It shows only what that piece supports:
    - **Models:** library models of the same kind that fit the place, with pictures and a style filter. "Original" brings back the house's own piece.
    - **Materials:** each surface of the shown model (Fabric, Wood, Metal and so on) with its colour swatches.
-     - The house's original pieces keep their own colours; the panel says to choose a library model first.
+     - The house's original pieces have surfaces too (since 5 Dec 2026): 81 of the 84 pieces can change colour without choosing a library model. The towel stand, the laundry basket and the coat stand cannot yet.
    - **Walls** and **Floor** (click a wall or the floor): the Decorate finishes, in groups (Paint, Wallpaper, Panelling; Wood, Stone and tile, Soft).
-6. **Preview, Apply, Discard.**
+6. **The whole room at once.** "Style the whole room" in the top bar opens style cards (Minimalist, Scandinavian, Industrial and so on, each with small pictures of its pieces, plus "Original pieces").
+   - One click gives every piece of the room a model of that style.
+   - Clicking the same style again moves every piece on to its next model of that style (variant 2, 3, then back to 1).
+   - Pieces with no model of the style keep theirs. Each piece can still be changed on its own afterwards.
+7. **Before and after.** While "Hold to see before" is held, the room shows its saved look; letting go brings every waiting change back (models, colours, walls and floors).
+8. **Preview, Apply, Discard.**
    - Every click shows the change in the real house at once, nothing is saved yet, and the top bar counts the changes waiting.
    - **Apply** keeps them all. **Discard** puts the saved look back.
    - **Undo changes to this piece** affects only the selected piece.
@@ -159,8 +164,8 @@ Nothing new is stored.
 
 ## Known limits
 
-- **Original pieces have no material choices** (they are built in code without named surfaces). Choosing a library model gives them.
+- **Three original pieces have no surfaces to colour** (towel stand, laundry basket, coat stand).
 - **Long walls are not clipped.** A wall that runs past the room is shown whole, so its end can stick out beside the room.
-- **Not everything blocks a click.** Pieces that cannot be changed (the kitchen run, the shower) do not catch the mouse, so in rare angles a rug can be picked "through" them.
+- **Fixed things catch clicks only inside the room.** Since 5 Dec 2026, fixed things standing inside a room (the kitchen run, the shower, the computer) block the mouse, so nothing is picked through them. Things hung on walls or touching them do not block.
 - **Far views can lose small things.** In the garden, small objects far from the camera can disappear, because of the draw distances in `RenderBudget`.
 - **Rooms that change in another way** (for example a photo hung by the partner) appear in the studio, but the room picture is renewed only when the studio changes that room.

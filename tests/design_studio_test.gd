@@ -120,6 +120,90 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	studio.hover_at(Vector2(-50, -50))
 	_check(view.get_hovered() == "", "Pointing at nothing should clear the hover.")
 
+	# How many original pieces offer their own surfaces (printed for the docs).
+	var with_slots: int = 0
+	var without: Array[String] = []
+	for place_id: String in studio.places.place_ids():
+		var piece: CustomizableObject = studio.places.materials_object(place_id)
+		if piece != null and not piece.slot_ids().is_empty():
+			with_slots += 1
+		else:
+			without.append(place_id)
+	print("Original pieces with surfaces: %d of %d (without: %s)" % [with_slots, studio.places.place_ids().size(), ", ".join(without)])
+	_check(with_slots * 2 > studio.places.place_ids().size(), "Most original pieces should offer surfaces.")
+
+	# The original sofa's own fabric can change too (no library model needed).
+	var original: CustomizableObject = studio.places.materials_object("sofa")
+	_check(original != null and original.object_id == "sofa:original" and not original.slot_ids().is_empty(), "The original sofa should offer its own surfaces.")
+	if original != null and not original.slot_ids().is_empty():
+		var original_slot: String = original.slot_ids()[0]
+		var before: Material = original.shown_material(original_slot)
+		var options: Array[Dictionary] = original.compatible_materials(original_slot)
+		_check(not options.is_empty(), "The original sofa's surface should have materials to choose.")
+		if not options.is_empty():
+			_check(studio.choose_material("sofa", original_slot, str(options[0]["id"])) == "", "Choosing a material for the original sofa should work.")
+			_check(original.shown_material(original_slot) != before, "The original sofa should show the new material.")
+			_check(studio.pending_count() == 1, "The original's material should wait for Apply.")
+			studio.discard_changes()
+			_check(original.shown_material(original_slot) == before, "Discard should bring the original material back.")
+
+	# The whole room in one style, cycling variants; then back to the originals.
+	var styles: Array[String] = studio.room_styles()
+	print("Living room styles: ", ", ".join(styles))
+	_check(not styles.is_empty(), "The living room should offer styles.")
+	if not styles.is_empty():
+		var changed: int = studio.preview_room_style(styles[0])
+		_check(changed >= 2, "A room style should change several pieces (%d did)." % changed)
+		_check(studio.pending_count() >= changed, "Every styled piece should wait for Apply.")
+		var first_look: Dictionary = {}
+		for place_id: String in studio.places.unsaved_places():
+			first_look[place_id] = studio.places.current_choice(place_id)
+			_check(FurniturePlaces.style_of(studio.places.current_choice(place_id)) == styles[0], "%s should show a %s model." % [place_id, styles[0]])
+		studio.preview_room_style(styles[0])
+		var moved: int = 0
+		for place_id: String in first_look:
+			if studio.places.current_choice(place_id) != first_look[place_id]:
+				moved += 1
+		print("Second variant moved %d of %d pieces." % [moved, first_look.size()])
+		_check(moved >= 1 or first_look.size() == 0, "Trying the style again should show other variants where there are some.")
+		_check(SaveManager.get_furniture_choice("sofa") == "", "A room style should not be saved before Apply.")
+		studio._select({"type": "room", "id": "living", "name": "Whole room"})
+		_check(studio.capabilities(studio.selected) == ["room"], "The whole room should offer styles.")
+		_check(studio.find_child("RoomStyles", true, false) != null, "The style cards should be shown.")
+		studio.preview_room_original()
+		_check(studio.places.unsaved_places().is_empty() or studio.pending_count() == 0, "Original pieces everywhere should leave nothing to apply.")
+		studio.discard_changes()
+		studio._select({})
+
+	# Compare: hold shows the saved look, letting go brings every change back.
+	var compare_models: Array[String] = studio.places.candidates("sofa")
+	var original_sofa: CustomizableObject = studio.places.materials_object("sofa")
+	if not compare_models.is_empty():
+		studio.choose_model("sofa", compare_models[0])
+		var library_sofa: CustomizableObject = studio.places.materials_object("sofa")
+		var compare_slot: String = library_sofa.slot_ids()[0] if library_sofa != null and not library_sofa.slot_ids().is_empty() else ""
+		var compare_material: String = ""
+		if compare_slot != "":
+			var options_c: Array[Dictionary] = library_sofa.compatible_materials(compare_slot)
+			if options_c.size() > 1:
+				compare_material = str(options_c[1]["id"])
+				studio.choose_material("sofa", compare_slot, compare_material)
+		var compare_wall: String = str(FINISH_LIBRARY.walls()[1]["id"])
+		studio.choose_finish("living", "walls", compare_wall)
+		var waiting: int = studio.pending_count()
+		studio.set_comparing(true)
+		_check(studio.comparing and studio.places.shown_choice("sofa") == "", "Comparing should show the saved (original) sofa.")
+		_check(studio.pending_count() == waiting, "Comparing should not lose the waiting changes.")
+		_check(studio.places.materials_object("sofa") == original_sofa, "Comparing should show the original sofa's surfaces.")
+		studio.set_comparing(false)
+		_check(studio.places.shown_choice("sofa") == compare_models[0], "Letting go should bring the chosen sofa back.")
+		if compare_material != "":
+			_check(studio.places.materials_object("sofa").current_choice(compare_slot) == compare_material, "Letting go should bring the chosen material back.")
+		_check(studio._finish_choice("living")["wall"] == compare_wall, "Letting go should bring the wall finish back.")
+		_check(studio.pending_count() == waiting, "After comparing the same changes should wait (%d, was %d)." % [studio.pending_count(), waiting])
+		studio.discard_changes()
+		_check(studio.pending_count() == 0 and studio.places.shown_choice("sofa") == "", "Discard after comparing should clear everything.")
+
 	# Model: preview, discard, preview again, then apply.
 	var models: Array[String] = studio.places.candidates("sofa")
 	_check(not models.is_empty(), "The sofa should have library models.")
@@ -153,6 +237,34 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	_check(object != null and not SaveManager.get_object_materials(object.object_id).is_empty(), "Apply should save the material.")
 	_check(SaveManager.get_room_finish("living")["wall"] == wall_id, "Apply should save the wall finish.")
 	_check(studio.pending_count() == 0, "Nothing should wait after Apply.")
+
+	# Fixed things (kitchen run, shower) catch clicks; the pieces stay pickable.
+	var blocked_rooms: int = 0
+	var reachable: int = 0
+	var total_places: int = 0
+	var report: Array[String] = []
+	for room_entry: Dictionary in studio.rooms:
+		studio.open_room(room_entry)
+		await get_tree().process_frame
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		var count: int = studio.room_view.blocker_count()
+		if count > 0:
+			blocked_rooms += 1
+		var room_reachable: int = 0
+		for place_id: String in room_entry.get("places", []):
+			var centre_point: Vector2 = studio.room_view.screen_point_of({"type": "place", "id": place_id})
+			if centre_point.x < 0.0:
+				continue
+			total_places += 1
+			if studio.room_view.pick(centre_point).get("id", "") == place_id:
+				room_reachable += 1
+		reachable += room_reachable
+		report.append("%s %d blockers, %d/%d pickable" % [room_entry["id"], count, room_reachable, (room_entry.get("places", []) as Array).size()])
+	print("Blockers: ", "; ".join(report))
+	_check(blocked_rooms >= 2, "Fixed things in some rooms should block clicks (%d rooms)." % blocked_rooms)
+	_check(reachable * 10 >= total_places * 8, "Most pieces should still be pickable at their middle (%d of %d)." % [reachable, total_places])
+	studio.open_room(studio._room_by_id("living"))
 
 	# Leaving: everything cut away comes back; the player's camera returns.
 	await studio._close_now()

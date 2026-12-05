@@ -25,6 +25,9 @@ const GROUP: String = "furniture_places"
 const PLACE_GROUP: String = "furniture_place"
 const ORIGINAL: String = ""
 const CHOICE_NODE: String = "FurnishChoice"
+const ORIGINAL_MATERIALS: String = "OriginalMaterials"
+## The object-id suffix of an original piece's materials ("sofa:original").
+const ORIGINAL_ID: String = "original"
 ## A model may stand this much wider or deeper than its place before it shrinks.
 const OVERHANG: float = 1.15
 ## Dressing only moves to a new top this close to the old one; a much taller
@@ -200,6 +203,7 @@ func collect_places() -> void:
 			continue
 		_places[place_id] = node
 		_shown[place_id] = ORIGINAL
+		_add_original_materials(place_id)
 		_show(place_id, _saved_or_original(place_id))
 
 
@@ -313,6 +317,33 @@ func customizable_at(place_id: String) -> CustomizableObject:
 		if child is CustomizableObject:
 			return child
 	return null
+
+
+## The object whose materials can change at a place now: the library model
+## when one is shown, else the original piece's own (OriginalMaterials).
+func materials_object(place_id: String) -> CustomizableObject:
+	var library: CustomizableObject = customizable_at(place_id)
+	if library != null:
+		return library
+	if not has_place(place_id) or shown_choice(place_id) != ORIGINAL:
+		return null
+	return place_node(place_id).get_node_or_null(ORIGINAL_MATERIALS) as CustomizableObject
+
+
+## The original piece's surfaces as a CustomizableObject ("<place>:original"),
+## so its fabrics, woods and paints can change like a library model's.
+func _add_original_materials(place_id: String) -> void:
+	var node: Node3D = place_node(place_id)
+	if node == null or node.get_node_or_null(ORIGINAL_MATERIALS) != null:
+		return
+	var parts: Array[Node] = []
+	for child: Node in node.get_children():
+		if str(child.get_meta("furniture_part", "")) == "base":
+			parts.append(child)
+	if parts.is_empty():
+		return
+	var object: CustomizableObject = CustomizableObject.for_original(object_id_for(place_id, ORIGINAL_ID), place_name(place_id), place_kind(place_id), parts)
+	node.add_child(object)
 
 
 ## The side the back of a model faces at a place. Usually the place's own

@@ -2404,3 +2404,13 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - `tools/live_lock_probe.tscn` with the two test accounts, each with its own token: 17 of 17 checks, covering all seven lock scenarios with a 15 s lease.
   - `tools/live_sync_probe.tscn` still passes.
   - Not tested: two machines running the full game at once.
+
+### 5 December 2026 --- Home Studio additions: original-piece materials, room styles, before/after, blockers
+
+- The user asked for more while away. Added to the Home Studio:
+  - **Original pieces take materials.** `CustomizableObject.for_original` scans the place's `base` children; a mesh with a named `material_override` becomes a whole-mesh target (surface -1). `FurniturePlaces` adds one per place (`<place>:original`, node `OriginalMaterials`), and `materials_object(place_id)` returns the library model's object or this one. 81 of 84 places have surfaces (not: towel_stand, laundry_basket, coat_stand).
+  - **Whole-room style.** "Style the whole room" selects a `room` target whose panel shows style cards. `DesignStudio.preview_room_style(style)` previews a model of that style on every place that has one, the next variant on each repeat; `preview_room_original()` previews the originals. Nothing is saved before Apply.
+  - **Before/after.** "Hold to see before" calls `set_comparing(true)`: model, material and finish previews are put aside and the saved look is shown; `set_comparing(false)` brings them back (`CustomizableObject.preview_choices()`). `pending_count()` keeps counting them meanwhile. Choosing, Apply and Discard end comparing first.
+  - **Blockers.** `DesignRoomView._build_blockers()` gives colliders to fixed meshes standing inside an indoor room (away from walls, above the floor, not in a furniture place). The ray stops on them and returns no target.
+- Checks: `tests/design_studio_test.tscn` covers the four (styles and variants, comparing with a model, a material and a wall, blockers per room with most pieces still pickable).
+

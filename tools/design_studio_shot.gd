@@ -75,7 +75,33 @@ func _ready() -> void:
 			await _frames(8)
 			await _shot("09_wall_panel")
 			studio.discard_changes()
+			studio._select({"type": "room", "id": "living", "name": "Whole room"})
+			var styles: Array[String] = studio.room_styles()
+			var pick_style: String = "scandinavian" if "scandinavian" in styles else styles[0]
+			studio.preview_room_style(pick_style)
+			await _frames(20)
+			await _shot("11_room_style")
+			studio.set_comparing(true)
+			await _frames(20)
+			await _shot("12_compare_before")
+			studio.set_comparing(false)
+			await _frames(20)
+			await _shot("13_compare_after")
+			studio.discard_changes()
 			studio._select({})
+		if room_id == "living":
+			var sofa_original: CustomizableObject = studio.places.materials_object("sofa")
+			if sofa_original != null and not sofa_original.slot_ids().is_empty():
+				var slot: String = sofa_original.slot_ids()[0]
+				var options: Array[Dictionary] = sofa_original.compatible_materials(slot)
+				if options.size() > 3:
+					studio._select({"type": "place", "id": "sofa", "name": "Sofa"})
+					studio._on_tab("materials")
+					studio.choose_material("sofa", slot, str(options[3]["id"]))
+					await _frames(10)
+					await _shot("14_original_sofa_colour")
+					studio.discard_changes()
+					studio._select({})
 	studio._show_rooms_screen()
 	await _frames(10)
 	await studio._close_now()

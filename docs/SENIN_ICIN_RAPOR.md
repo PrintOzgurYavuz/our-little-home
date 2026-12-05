@@ -15,6 +15,28 @@ En yeni iş en üstte. Her başlıkta neyin bittiği, neyin denendiği ve neyin 
 
 ---
 
+## 5 Aralık, maç sırasında: Home Studio'ya eklenenler
+
+"Biraz daha bir şeyler ekle" dedin. Studio'ya şunları ekledim:
+
+- **Evin kendi eşyalarının rengi:** Eskiden evin orijinal eşyalarının rengi değişmiyordu, önce kütüphaneden model seçmen gerekiyordu. Artık 84 eşyanın 81'inin kumaşı, ahşabı ve metali doğrudan değişiyor. Havlu askısı, çamaşır sepeti ve portmanto henüz değişmiyor.
+- **Bütün odayı tek stile çevirme:** Üst çubukta "Style the whole room" düğmesi var.
+  - Stil kartlarından birine (Minimalist, İskandinav, Endüstriyel vb.) tıklayınca odadaki her eşya o stilden bir modele geçiyor.
+  - Aynı karta yeniden tıklayınca her eşya o stilin bir sonraki modeline geçiyor.
+  - "Original pieces" kartı her şeyi evin kendi eşyalarına döndürüyor.
+  - Sonra yine tek tek değiştirebilirsin. Hiçbiri Apply'a basmadan kaydedilmiyor.
+- **Önce / sonra:** "Hold to see before" düğmesini basılı tuttuğun sürece oda kayıtlı haliyle görünüyor. Bırakınca bütün değişikliklerin (model, renk, duvar, zemin) geri geliyor.
+- **Tıklama içinden geçmiyor:** Mutfak tezgâhı, duş, bilgisayar gibi değiştirilemeyen sabit şeyler artık fareyi tutuyor, arkalarındaki halı yanlışlıkla seçilmiyor. Duvara asılı ya da duvara değen şeyler tutmuyor.
+- **Denendi:**
+  - Home Studio testine bu dördü için kontroller ekledim. 22 testin hepsi geçti.
+  - Oturma odası İskandinav stiline 10 eşyayla geçti. İkinci tıklamada 10 eşyanın hepsi başka bir modele geçti.
+  - Önce/sonra: model, kumaş ve duvar kaplaması basılı tutarken kayboluyor, bırakınca aynen geri geliyor.
+  - Sabit şeyler: 13 odanın 11'inde var. Eşyaların çoğu ortasından tıklanınca seçiliyor. Seçilmeyenler, örneğin yatağın altındaki halı, başka bir eşyanın arkasında kalanlar.
+  - Oyunun içinde ekran görüntüleri aldım.
+- **Emin olmadığım:** Evin kendi kanepesinin tek bir yüzeyi var ve panelde "Painted and lacquer" (boya ve cila) başlığıyla çıkıyor; kumaş gibi görünmüyor. Bunun nedeni, o kanepenin kodda tek malzemeyle yapılmış olması.
+
+---
+
 ## 5 Aralık, gece geç: Home Studio (eşya değiştirmenin yeni hali)
 
 - **Nasıl açılır:** Çalışma odasındaki masada artık bir bilgisayar var. Ona bakıp **E**'ye bas. Karakter odada kalıyor, sadece kamera değişiyor. Duraklatma menüsündeki Furnish ve Decorate düğmeleri kalktı.

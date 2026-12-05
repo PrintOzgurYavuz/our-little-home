@@ -97,7 +97,10 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Senkronda "sunucuda onaylanan değişiklik kazanır" kuralı.
 - [x] Sunucu kilidi canlı kuruldu; iki test hesabıyla 7 senaryonun hepsi gerçek sunucuda geçti (17/17).
 - [ ] İki gerçek bilgisayarda, ikisi de oyundayken deneme (sen ve Naz).
-- [ ] Orijinal (kodla yapılmış) eşyalara malzeme seçimi; şimdilik önce kütüphaneden bir model seçmek gerekiyor.
+- [x] Orijinal (kodla yapılmış) eşyalara malzeme seçimi: 84 eşyanın 81'i (havlu askısı, çamaşır sepeti, portmanto hariç).
+- [x] Bütün odayı tek stile çevirme (her tıklamada stilin sonraki modeli).
+- [x] "Önce / sonra" düğmesi: basılı tutunca kayıtlı hali gösteriyor.
+- [x] Değiştirilemeyen sabit şeyler (mutfak tezgâhı, duş) tıklamayı tutuyor.
 - [ ] Eski Furnish ve Decorate panellerini koddan tamamen kaldırmak (şimdilik menüde yoklar, kodda duruyorlar).
 
 ## Sonraki fikirler (şimdi yapılmayacak)

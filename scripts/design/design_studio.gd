@@ -78,6 +78,10 @@ var _active_tab: String = ""
 var _style_filter: String = ""
 ## Material previews: CustomizableObjects with a preview, and finish previews.
 var _touched_objects: Array = []
+## True while the saved look is shown for comparison (the preview is kept aside).
+var comparing: bool = false
+var _compare_snapshot: Dictionary = {}
+var _compare_button: Button
 var _finish_preview: Dictionary = {}
 var _dirty_rooms: Dictionary = {}
 var _drag_button: int = 0
@@ -87,6 +91,9 @@ var _busy: bool = false
 var _icons: Dictionary = {}
 var _picture_job_running: bool = false
 var _picture_view: DesignRoomView
+## "room/style" -> how many times that style was tried (next variant each time).
+var _room_style_round: Dictionary = {}
+var _room_style_button: Button
 
 
 func _ready() -> void:
@@ -437,6 +444,8 @@ func capabilities(target: Dictionary) -> Array[String]:
 			result.append("wall")
 		"floor":
 			result.append("floor")
+		"room":
+			result.append("room")
 	return result
 
 
@@ -455,10 +464,12 @@ func _refresh_object_panel() -> void:
 			_object_subtitle.text = "%s · walls" % current_room.get("name", "")
 		"floor":
 			_object_subtitle.text = "%s · floor" % current_room.get("name", "")
+		"room":
+			_object_subtitle.text = "%s · every piece at once" % current_room.get("name", "")
 	for child: Node in _tab_row.get_children():
 		child.queue_free()
 	var tabs: Array[String] = capabilities(selected)
-	var titles: Dictionary = {"models": "Models", "materials": "Materials", "wall": "Wall finish", "floor": "Floor finish"}
+	var titles: Dictionary = {"models": "Models", "materials": "Materials", "wall": "Wall finish", "floor": "Floor finish", "room": "Styles"}
 	for tab: String in tabs:
 		var tab_button: Button = Button.new()
 		tab_button.name = "Tab_%s" % tab
@@ -490,6 +501,8 @@ func _fill_tab() -> void:
 			_fill_finishes("walls")
 		"floor":
 			_fill_finishes("floors")
+		"room":
+			_fill_room_styles()
 
 
 func _fill_models() -> void:
@@ -559,6 +572,7 @@ func _model_tile(place_id: String, asset_id: String, title: String, chosen: bool
 
 ## Shows a model at a place (preview until Apply).
 func choose_model(place_id: String, asset_id: String) -> String:
+	set_comparing(false)
 	var error: String = lock.commit_error()
 	if error == "":
 		error = places.preview(place_id, asset_id)
@@ -572,9 +586,9 @@ func choose_model(place_id: String, asset_id: String) -> String:
 
 func _fill_materials() -> void:
 	var place_id: String = str(selected["id"])
-	var object: CustomizableObject = places.customizable_at(place_id)
+	var object: CustomizableObject = places.materials_object(place_id)
 	if object == null or object.slot_ids().is_empty():
-		var note: Label = _label("The original piece keeps its own colours. Choose a model from the library (Models) to change its fabrics, woods and metals.", 14, MUTED)
+		var note: Label = _label("This piece has no surfaces whose colour can change.", 14, MUTED)
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_tab_content.add_child(note)
 		return
@@ -598,8 +612,9 @@ func _fill_materials() -> void:
 
 ## Shows a material on one surface of the piece at a place (preview until Apply).
 func choose_material(place_id: String, slot_id: String, material_id: String) -> String:
+	set_comparing(false)
 	var error: String = lock.commit_error()
-	var object: CustomizableObject = places.customizable_at(place_id) if places != null else null
+	var object: CustomizableObject = places.materials_object(place_id) if places != null else null
 	if error == "" and object == null:
 		error = "This piece has no surfaces to change."
 	if error == "":
@@ -612,6 +627,127 @@ func choose_material(place_id: String, slot_id: String, material_id: String) -> 
 	if not selected.is_empty():
 		_refresh_object_panel()
 	return error
+
+
+## Styles that at least one piece of the room has a model of, in style order.
+func room_styles() -> Array[String]:
+	var found: Dictionary = {}
+	for place_id: String in current_room.get("places", []):
+		for asset_id: String in places.candidates(place_id):
+			var style: String = FurniturePlaces.style_of(asset_id)
+			if style != "":
+				found[style] = int(found.get(style, 0)) + 1
+	var result: Array[String] = []
+	for style: String in FurniturePlaces.STYLE_ORDER:
+		if found.has(style):
+			result.append(style)
+	for style: Variant in found:
+		if not str(style) in result:
+			result.append(str(style))
+	return result
+
+
+func _fill_room_styles() -> void:
+	var note: Label = _label("Gives every piece of the room a model of one style. Click the same style again for its next variant. Each piece can still be changed on its own afterwards.", 13, MUTED)
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tab_content.add_child(note)
+	var grid: GridContainer = GridContainer.new()
+	grid.name = "RoomStyles"
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	_tab_content.add_child(grid)
+	grid.add_child(_style_card("original", "Original pieces", [""]))
+	for style: String in room_styles():
+		var examples: Array[String] = []
+		for place_id: String in current_room.get("places", []):
+			for asset_id: String in places.candidates(place_id):
+				if FurniturePlaces.style_of(asset_id) == style:
+					examples.append(asset_id)
+					break
+			if examples.size() >= 3:
+				break
+		grid.add_child(_style_card(style, FurniturePlaces.style_name(style), examples))
+
+
+func _style_card(style: String, title: String, examples: Array[String]) -> Button:
+	var card: Button = Button.new()
+	card.name = "Style_%s" % style
+	card.custom_minimum_size = Vector2(176, 104)
+	card.tooltip_text = title
+	card.add_theme_stylebox_override("normal", _box(CARD, 10, 6))
+	card.add_theme_stylebox_override("hover", _box(CARD_HOVER, 10, 6, ACCENT))
+	card.add_theme_stylebox_override("pressed", _box(CARD_HOVER, 10, 6, ACCENT))
+	card.disabled = not lock.is_editing()
+	card.pressed.connect(func() -> void:
+		if style == "original":
+			preview_room_original()
+		else:
+			preview_room_style(style))
+	var column: VBoxContainer = VBoxContainer.new()
+	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	column.offset_left = 6
+	column.offset_top = 6
+	column.offset_right = -6
+	column.offset_bottom = -6
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(column)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 2)
+	column.add_child(row)
+	for asset_id: String in examples:
+		var picture: TextureRect = TextureRect.new()
+		picture.texture = _thumbnail(asset_id)
+		picture.custom_minimum_size = Vector2(52, 52)
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(picture)
+	var label: Label = _label(title, 14, TEXT)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(label)
+	return card
+
+
+## Every piece of the room gets a model of the style (the next variant each
+## time the same style is tried). Pieces with no model of it keep theirs.
+## Returns how many pieces changed.
+func preview_room_style(style: String) -> int:
+	if lock.commit_error() != "" or current_room.is_empty():
+		_status_label.text = lock.commit_error()
+		return 0
+	var key: String = "%s/%s" % [current_room["id"], style]
+	var round_index: int = int(_room_style_round.get(key, -1)) + 1
+	_room_style_round[key] = round_index
+	var changed: int = 0
+	for place_id: String in current_room.get("places", []):
+		var of_style: Array[String] = []
+		for asset_id: String in places.candidates(place_id):
+			if FurniturePlaces.style_of(asset_id) == style:
+				of_style.append(asset_id)
+		if of_style.is_empty():
+			continue
+		if places.preview(place_id, of_style[round_index % of_style.size()]) == "":
+			changed += 1
+	_dirty_rooms[str(current_room["id"])] = true
+	_status_label.text = "%s style on %d piece%s (variant %d). Apply keeps it." % [FurniturePlaces.style_name(style), changed, "" if changed == 1 else "s", round_index + 1]
+	_refresh_pending()
+	_refresh_object_panel()
+	return changed
+
+
+## Every piece of the room back to the house's original piece (preview).
+func preview_room_original() -> void:
+	if lock.commit_error() != "" or current_room.is_empty():
+		_status_label.text = lock.commit_error()
+		return
+	for place_id: String in current_room.get("places", []):
+		places.preview(place_id, "")
+	_dirty_rooms[str(current_room["id"])] = true
+	_status_label.text = "Original pieces everywhere in the room. Apply keeps it."
+	_refresh_pending()
+	_refresh_object_panel()
 
 
 func _fill_finishes(surface: String) -> void:
@@ -651,6 +787,7 @@ func _finish_choice(room_id: String) -> Dictionary:
 
 ## Shows a wall or floor finish in a room (preview until Apply).
 func choose_finish(room_id: String, surface: String, finish_id: String) -> String:
+	set_comparing(false)
 	var error: String = lock.commit_error()
 	if error == "" and finish_id != "" and not FINISH_LIBRARY.has_finish(finish_id, surface):
 		error = "Unknown finish."
@@ -673,10 +810,14 @@ func _has_preview(target: Dictionary) -> bool:
 			var place_id: String = str(target["id"])
 			if place_id in places.unsaved_places():
 				return true
-			var object: CustomizableObject = places.customizable_at(place_id)
+			var object: CustomizableObject = places.materials_object(place_id)
 			return object != null and object.has_unsaved_changes()
 		"wall", "floor":
 			return _finish_differs(str(target["id"]))
+		"room":
+			for place_id: String in current_room.get("places", []):
+				if place_id in places.unsaved_places():
+					return true
 	return false
 
 
@@ -695,11 +836,16 @@ func undo_selected() -> void:
 	match str(selected["type"]):
 		"place":
 			var place_id: String = str(selected["id"])
-			var object: CustomizableObject = places.customizable_at(place_id)
+			var object: CustomizableObject = places.materials_object(place_id)
 			if object != null:
 				object.discard_preview()
 			if place_id in places.unsaved_places():
 				places.preview(place_id, places.saved_choice(place_id) if places.can_use(place_id, places.saved_choice(place_id)) else "")
+		"room":
+			for place_id: String in current_room.get("places", []):
+				if place_id in places.unsaved_places():
+					var saved: String = places.saved_choice(place_id)
+					places.preview(place_id, saved if places.can_use(place_id, saved) else "")
 		"wall", "floor":
 			var room_id: String = str(selected["id"])
 			_finish_preview.erase(room_id)
@@ -711,7 +857,62 @@ func undo_selected() -> void:
 
 # --- Apply and discard ------------------------------------------------------------
 
+## Shows the saved look (on) or the changes again (off). The changes are kept
+## aside meanwhile, models, materials and finishes alike, and come back as they
+## were. Nothing is saved either way.
+func set_comparing(on: bool) -> void:
+	if on == comparing:
+		return
+	if on:
+		if pending_count() == 0:
+			return
+		var models: Dictionary = {}
+		for place_id: String in places.unsaved_places():
+			models[place_id] = places.current_choice(place_id)
+		var materials: Dictionary = {}
+		for object: Variant in _touched_objects:
+			if is_instance_valid(object) and (object as CustomizableObject).has_unsaved_changes():
+				var custom: CustomizableObject = object
+				materials[custom.object_id] = custom.preview_choices()
+		_compare_snapshot = {"models": models, "materials": materials, "finishes": _finish_preview.duplicate(true)}
+		places.discard_preview()
+		for object: Variant in _touched_objects:
+			if is_instance_valid(object):
+				(object as CustomizableObject).discard_preview()
+		for room_id: String in _finish_preview:
+			var saved: Dictionary = SaveManager.get_room_finish(room_id)
+			VILLA_DECOR.apply_room(get_tree(), room_id, str(saved["wall"]), str(saved["floor"]))
+		comparing = true
+		_status_label.text = "This is the saved look. Let go to see your changes."
+	else:
+		comparing = false
+		var models: Dictionary = _compare_snapshot.get("models", {})
+		for place_id: String in models:
+			places.preview(place_id, str(models[place_id]))
+		var materials: Dictionary = _compare_snapshot.get("materials", {})
+		for object_id: String in materials:
+			var place_id: String = object_id.get_slice(":", 0)
+			var object: CustomizableObject = places.materials_object(place_id)
+			if object == null or object.object_id != object_id:
+				continue
+			var slots: Dictionary = materials[object_id]
+			for slot_id: String in slots:
+				object.preview_material(slot_id, str(slots[slot_id]))
+			if not object in _touched_objects:
+				_touched_objects.append(object)
+		_finish_preview = _compare_snapshot.get("finishes", {})
+		for room_id: String in _finish_preview:
+			var choice: Dictionary = _finish_preview[room_id]
+			VILLA_DECOR.apply_room(get_tree(), room_id, str(choice["wall"]), str(choice["floor"]))
+		_compare_snapshot = {}
+		_status_label.text = ""
+	_compare_button.text = "Showing the saved look" if comparing else "Hold to see before"
+	_refresh_pending()
+
+
 func pending_count() -> int:
+	if comparing:
+		return (_compare_snapshot["models"] as Dictionary).size() + (_compare_snapshot["materials"] as Dictionary).size() + (_compare_snapshot["finishes"] as Dictionary).size()
 	var count: int = 0
 	if places != null:
 		count += places.unsaved_places().size()
@@ -729,6 +930,7 @@ func pending_count() -> int:
 func apply_changes() -> String:
 	if _busy:
 		return "Busy."
+	set_comparing(false)
 	_busy = true
 	if lock.state == "editing":
 		await lock.renew()
@@ -772,6 +974,7 @@ func apply_changes() -> String:
 
 ## Drops every preview and shows the saved look.
 func discard_changes() -> void:
+	set_comparing(false)
 	if places != null:
 		places.discard_preview()
 	for object: Variant in _touched_objects:
@@ -792,6 +995,7 @@ func _refresh_pending() -> void:
 	_pending_label.text = "No changes yet" if count == 0 else "%d change%s not applied" % [count, "" if count == 1 else "s"]
 	_apply_button.disabled = count == 0 or not lock.is_editing()
 	_discard_button.disabled = count == 0
+	_compare_button.disabled = count == 0 and not comparing
 
 
 func _refresh_lock() -> void:
@@ -897,6 +1101,11 @@ func _build_interface() -> void:
 	bar.add_child(back)
 	_room_title = _label("", 22, TEXT)
 	bar.add_child(_room_title)
+	_room_style_button = _button("Style the whole room", "RoomStyleButton")
+	_room_style_button.pressed.connect(func() -> void:
+		if not current_room.is_empty():
+			_select({"type": "room", "id": str(current_room["id"]), "name": "Whole room"}))
+	bar.add_child(_room_style_button)
 	_room_lock_chip = _label("", 14, ACCENT)
 	_room_lock_chip.mouse_filter = Control.MOUSE_FILTER_STOP
 	bar.add_child(_room_lock_chip)
@@ -905,6 +1114,11 @@ func _build_interface() -> void:
 	bar.add_child(spacer)
 	_pending_label = _label("", 14, MUTED)
 	bar.add_child(_pending_label)
+	_compare_button = _button("Hold to see before", "CompareButton")
+	_compare_button.tooltip_text = "Shows the saved look while held, then your changes again."
+	_compare_button.button_down.connect(set_comparing.bind(true))
+	_compare_button.button_up.connect(set_comparing.bind(false))
+	bar.add_child(_compare_button)
 	_discard_button = _button("Discard", "DiscardButton")
 	_discard_button.pressed.connect(discard_changes)
 	bar.add_child(_discard_button)
