@@ -11,6 +11,9 @@ const AUTH_LOGOUT_PATH: String = "/auth/v1/logout"
 const REFRESH_BEFORE_EXPIRY_SECONDS: int = 45
 const MIN_PASSWORD_LENGTH: int = 6
 const MAX_PASSWORD_LENGTH: int = 72
+## Most people in one shared home, the owner included. The server enforces it
+## (supabase/migrations/20261210000000_home_member_limit.sql); this is for texts.
+const MAX_HOME_MEMBERS: int = 5
 
 var auth_state: String = "loading"
 var status_message: String = "Checking account configuration..."

@@ -282,6 +282,27 @@ Paused", "A partner in the pause menu should stay visible with Paused (%s)." % l
 		LiveHome.partners["key-a"]["quiet"] = LiveHome.PARTNER_QUIET_SECONDS + 1.0
 		await _frames(2)
 		_check(avatar.visible and LiveHome.is_partner_paused("key-a"), "A quiet partner should stay visible and show Paused.")
+	# A home holds up to five people: with three more members there, all four
+	# others are home at once, each with their own character.
+	var extra: Array[LiveChannel] = []
+	for index: int in SessionManager.MAX_HOME_MEMBERS - 2:
+		var key: String = "key-extra-%d" % index
+		_hub.allowed["token-extra-%d" % index] = [HOME]
+		var channel: LiveChannel = _channel()
+		channel.open("wss://test", "token-extra-%d" % index, HOME, key, {"name": "Guest %d" % index, "kind": "kenji"})
+		extra.append(channel)
+	await _frames(4)
+	for index: int in extra.size():
+		extra[index].broadcast("move", {"kind": "kenji", "position": [4.0 + index, 0.0, 2.0], "yaw": 0.0, "facing": 0.0, "speed": 0.0, "on_floor": true, "holding": false})
+	await _frames(3)
+	_check(LiveHome.partners.size() == SessionManager.MAX_HOME_MEMBERS - 1, "Four others should be home together (%d)." % LiveHome.partners.size())
+	var shown: Array = world.get_children().filter(func(node: Node) -> bool: return node is Avatar and node.visible)
+	_check(shown.size() == SessionManager.MAX_HOME_MEMBERS - 1, "Each of the four should have a character (%d)." % shown.size())
+	_check(LiveHome.partner_names().size() == 4 and LiveHome.status_text().contains("Guest 2"), "The menu line should name everyone (%s)." % LiveHome.status_text())
+	for channel: LiveChannel in extra:
+		channel.close()
+	await _frames(3)
+	_check(LiveHome.partners.size() == 1, "The three guests should be gone again (%d)." % LiveHome.partners.size())
 	partner.close()
 	await _frames(3)
 	_check(not LiveHome.partners.has("key-a") and LiveHome.last_notice == "Özgür left the home", "A partner who leaves should be removed with a notice (%s)." % LiveHome.last_notice)

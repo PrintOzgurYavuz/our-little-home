@@ -101,6 +101,7 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Senkronda "sunucuda onaylanan değişiklik kazanır" kuralı.
 - [x] Sunucu kilidi canlı kuruldu; iki test hesabıyla 7 senaryonun hepsi gerçek sunucuda geçti (17/17).
 - [ ] İki gerçek bilgisayarda, ikisi de oyundayken deneme (sen ve Naz).
+- [x] Bir evde en fazla 5 kişi (sahibi dahil); sunucu 6. kişiyi reddediyor (5 Aralık).
 - [x] Orijinal (kodla yapılmış) eşyalara malzeme seçimi: hepsi (137/137).
 - [x] Bütün odayı tek stile çevirme (her tıklamada stilin sonraki modeli).
 - [x] "Önce / sonra" düğmesi: basılı tutunca kayıtlı hali gösteriyor.

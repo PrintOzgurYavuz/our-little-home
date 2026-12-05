@@ -2456,3 +2456,11 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 - Checks: `furniture_places_test` (every layout item is a place, each new kind offers at least two models, TV offers exactly two), `design_studio_test` (137/137 surfaces, clip unit test, no copy outside its room, copies freed), full suite of 23 tests; `tools/fixed_pieces_shot.tscn` before/after and close-up shots.
 - `docs/SENIN_ICIN_RAPOR.md` deleted at the user's request.
 
+### 5 December 2026 --- Up to five people in a shared home
+
+- Request: raise the number of people in one home from 2 to 5.
+- Found: there was no limit at all, neither in the migrations nor on the live server (checked: no trigger, no count in `join_home_with_invitation`; homes had 1–2 members). The texts spoke of "you and someone else".
+- Server: `supabase/migrations/20261210000000_home_member_limit.sql`, applied live. `home_member_limit()` = 5, trigger `home_members_limit` before insert on `home_members` (locks the home row; the same person again is not counted), `create_home_invitation` refuses when full. Checked in a rolled-back transaction with the limit at 1 (refused as expected); afterwards the limit was 5 and no probe home was left.
+- Game: `SessionManager.MAX_HOME_MEMBERS = 5`; My Homes texts say "up to 5 people" and "a new code for each". Server refusals are shown as they come.
+- Checks: `live_home_test` now has four others at home at once (four characters, all named in the menu line, three leave again); `homes_menu_test`, `backend_foundation_test` pass.
+

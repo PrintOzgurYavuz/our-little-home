@@ -44,6 +44,13 @@ Since 5 December 2026, two people who open the same shared home at the same time
   - The walker changes the living room walls in the Home Studio: the other window shows the new walls 1–2 seconds later. Then the walls are put back.
   - Run three times on 5 Dec 2026 on this computer.
 
+## How many people
+
+- A shared home holds **at most five people**, the owner included (`SessionManager.MAX_HOME_MEMBERS`).
+- The server enforces it: `supabase/migrations/20261210000000_home_member_limit.sql` adds the trigger `home_members_limit` on `home_members` (it locks the home row, so two people joining at once cannot both become the sixth), and `create_home_invitation` refuses a new code when the home is full. Each code still lets exactly one person in.
+- Applied live on 5 Dec 2026. Checked in a rolled-back transaction with the limit set to 1: the owner went in, the same person again was fine, a second person was refused with "This home already has 1 people, the most a home can have." Afterwards the limit read 5 and nothing of the check was left.
+- In the game every other person at home gets their own character; `live_home_test` has four others at home at once.
+
 ## Known limits
 
 - **Not tested on two different computers yet** (two windows on one computer, through the real server). The network path is the same, so I expect it to work, but it has not been seen.

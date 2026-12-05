@@ -378,7 +378,7 @@ func _build_add_kind() -> void:
 	var shared: Button = _add_home_card(
 		"AddSharedCard",
 		"Shared with someone",
-		"A home you and someone else both walk into from your own computers. Needs an account.",
+		"A home up to %d people walk into from their own computers. Needs an account." % SessionManager.MAX_HOME_MEMBERS,
 		"Choose"
 	)
 	shared.name = "AddSharedButton"
@@ -407,7 +407,7 @@ func _build_add_shared() -> void:
 		_add_note("Shared homes need the online service, which is not set up in this build.")
 		return
 	if not SessionManager.is_authenticated():
-		_subtitle.text = "Shared homes belong to an account, so both of you can open them."
+		_subtitle.text = "Shared homes belong to an account, so everyone in them can open them."
 		var sign_in: Button = _add_home_card(
 			"SignInCard",
 			"Sign in first",
@@ -417,7 +417,7 @@ func _build_add_shared() -> void:
 		sign_in.name = "SignInButton"
 		sign_in.pressed.connect(UIManager.open_account_panel)
 		return
-	_subtitle.text = "Start a new home and invite someone, or join a home someone invited you to."
+	_subtitle.text = "Start a new home and invite up to %d people, or join a home someone invited you to." % (SessionManager.MAX_HOME_MEMBERS - 1)
 	_add_section_title("Create a new shared home")
 	var create_row: HBoxContainer = HBoxContainer.new()
 	create_row.add_theme_constant_override("separation", 8)
@@ -540,7 +540,7 @@ func _on_invite_pressed(home_id: String) -> void:
 	_invitation_code = str(data["token"])
 	_invitation_home_id = home_id
 	_refresh()
-	_status_label.text = "Give this code to the other person. They choose Add a home → Shared with someone → Join."
+	_status_label.text = "Give this code to one person (a new code for each, up to %d people in a home). They choose Add a home → Shared with someone → Join." % SessionManager.MAX_HOME_MEMBERS
 
 
 func _on_copy_code_pressed() -> void:
