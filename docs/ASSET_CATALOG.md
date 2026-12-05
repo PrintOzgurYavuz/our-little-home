@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **253** in **75** families (manifest written 2026-12-05 02:15).
+- Assets: **260** in **81** families (manifest written 2026-12-05 02:17).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -49,14 +49,20 @@ Contents:
 - [tv_unit](#tv-unit) (4)
 - [vanity](#vanity) (4)
 - [wardrobe](#wardrobe) (4)
+- [coffee_machine](#coffee-machine) (2)
+- [kettle](#kettle) (1)
 - [refrigerator](#refrigerator) (4)
+- [stand_mixer](#stand-mixer) (1)
 - [television](#television) (4)
+- [toaster](#toaster) (1)
 - [balloons](#balloons) (2)
 - [birthday_cake](#birthday-cake) (2)
+- [bread_board](#bread-board) (1)
 - [candles](#candles) (2)
 - [easel](#easel) (1)
 - [floor_lamp](#floor-lamp) (6)
 - [floor_mirror](#floor-mirror) (2)
+- [fruit_bowl](#fruit-bowl) (1)
 - [gift_box](#gift-box) (2)
 - [laundry_basket](#laundry-basket) (3)
 - [magazine_rack](#magazine-rack) (2)
@@ -701,6 +707,34 @@ Contents:
 - `wardrobe_03` (`assets/models/furniture/wardrobe_03.glb`): Open front with a brass rail of hanging clothes, top shelf boxes and a drawer base.
 - `wardrobe_04` (`assets/models/furniture/wardrobe_04.glb`): Oak wardrobe with woven rattan door panels, a cornice, tapered legs and brass bar pulls.
 
+## coffee_machine
+
+- Category `appliances`, priority P3, room: kitchen.
+- Replaces: (new).
+- Blender source: `assets/blender/appliances/coffee_machine.blend`.
+- Contact sheet: [coffee_machine.jpg](asset_previews/coffee_machine.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `coffee_machine_01` | Cream espresso machine | 0.30 × 0.35 × 0.35 | 1450 | box | generated | ok | ok |
+| `coffee_machine_02` | Pour-over set | 0.47 × 0.22 × 0.20 | 948 | box | generated | ok | ok |
+
+- `coffee_machine_01` (`assets/models/appliances/coffee_machine_01.glb`): Cream espresso machine with chrome tray, gauge, steam wand, portafilter and two cups.
+- `coffee_machine_02` (`assets/models/appliances/coffee_machine_02.glb`): Copper gooseneck kettle, glass carafe with a ceramic dripper and a coffee jar on a tray.
+
+## kettle
+
+- Category `appliances`, priority P4, room: kitchen.
+- Replaces: (new).
+- Blender source: `assets/blender/appliances/kettle.blend`.
+- Contact sheet: [kettle.jpg](asset_previews/kettle.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `kettle_01` | Retro mint kettle | 0.31 × 0.23 × 0.26 | 990 | cylinder | generated | ok | ok |
+
+- `kettle_01` (`assets/models/appliances/kettle_01.glb`): Plump mint kettle with a chrome band, curved spout and black handle on its base.
+
 ## refrigerator
 
 - Category `appliances`, priority P1, room: kitchen.
@@ -721,6 +755,19 @@ Contents:
 - `refrigerator_03` (`assets/models/appliances/refrigerator_03.glb`): Tall full-height doors, long stainless bars and a water dispenser niche.
 - `refrigerator_04` (`assets/models/appliances/refrigerator_04.glb`): Fridge hidden behind oak cabinet doors with leather pulls and a top cupboard, front plane at y = -0.325.
 
+## stand_mixer
+
+- Category `appliances`, priority P4, room: kitchen.
+- Replaces: (new).
+- Blender source: `assets/blender/appliances/stand_mixer.blend`.
+- Contact sheet: [stand_mixer.jpg](asset_previews/stand_mixer.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `stand_mixer_01` | Mint stand mixer | 0.39 × 0.24 × 0.40 | 1158 | box | generated | ok | ok |
+
+- `stand_mixer_01` (`assets/models/appliances/stand_mixer_01.glb`): Mint tilt-head stand mixer with a stainless bowl and a whisk.
+
 ## television
 
 - Category `appliances`, priority P1, room: living.
@@ -739,6 +786,19 @@ Contents:
 - `television_02` (`assets/models/appliances/television_02.glb`): Charcoal set on a rounded pedestal foot for standing on a unit.
 - `television_03` (`assets/models/appliances/television_03.glb`): Oak frame and cream mat so it reads as a picture when off.
 - `television_04` (`assets/models/appliances/television_04.glb`): Flat screen in a rounded walnut case on four tapered legs with brass details.
+
+## toaster
+
+- Category `appliances`, priority P4, room: kitchen.
+- Replaces: (new).
+- Blender source: `assets/blender/appliances/toaster.blend`.
+- Contact sheet: [toaster.jpg](asset_previews/toaster.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `toaster_01` | Retro toaster | 0.31 × 0.18 × 0.27 | 800 | box | generated | ok | ok |
+
+- `toaster_01` (`assets/models/appliances/toaster_01.glb`): Two-slot cream toaster with a chrome band and two slices popped up.
 
 ## balloons
 
@@ -769,6 +829,19 @@ Contents:
 
 - `birthday_cake_01` (`assets/models/decor/birthday_cake_01.glb`): Cream two-tier cake with pink drips, berries and five lit candles on a brass stand.
 - `birthday_cake_02` (`assets/models/decor/birthday_cake_02.glb`): Chocolate cake with cream swirls, sprinkles, a rose heart topper and three lit candles.
+
+## bread_board
+
+- Category `decor`, priority P4, room: kitchen.
+- Replaces: (new).
+- Blender source: `assets/blender/decor/bread_board.blend`.
+- Contact sheet: [bread_board.jpg](asset_previews/bread_board.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bread_board_01` | Bread board | 0.52 × 0.26 × 0.12 | 1100 | box | generated | ok | ok |
+
+- `bread_board_01` (`assets/models/decor/bread_board_01.glb`): Oak board with a scored sourdough loaf, two slices and a bread knife.
 
 ## candles
 
@@ -836,6 +909,19 @@ Contents:
 
 - `floor_mirror_01` (`assets/models/decor/floor_mirror_01.glb`): Tall arched mirror in a slim black frame, leaning against the wall.
 - `floor_mirror_02` (`assets/models/decor/floor_mirror_02.glb`): Oval mirror swinging between two oak uprights on splayed feet.
+
+## fruit_bowl
+
+- Category `decor`, priority P4, room: kitchen, dining table.
+- Replaces: (new).
+- Blender source: `assets/blender/decor/fruit_bowl.blend`.
+- Contact sheet: [fruit_bowl.jpg](asset_previews/fruit_bowl.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `fruit_bowl_01` | Fruit bowl | 0.32 × 0.32 × 0.19 | 2134 | cylinder | generated | ok | ok |
+
+- `fruit_bowl_01` (`assets/models/decor/fruit_bowl_01.glb`): Walnut bowl heaped with apples, oranges, a pear, grapes and bananas.
 
 ## gift_box
 

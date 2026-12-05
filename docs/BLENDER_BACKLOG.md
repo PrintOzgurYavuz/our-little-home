@@ -271,13 +271,13 @@ Priority, from the top:
 
 ## Batch 23 — kitchen counter
 
-- [ ] `coffee_machine_01` Espresso machine in cream.
-- [ ] `coffee_machine_02` Pour-over set: kettle, dripper and jar.
-- [ ] `kettle_01` Retro kettle on a base.
-- [ ] `toaster_01` Two-slot retro toaster.
-- [ ] `stand_mixer_01` Stand mixer in mint.
-- [ ] `fruit_bowl_01` Wooden bowl of mixed fruit.
-- [ ] `bread_board_01` Board with a loaf and a knife.
+- [x] `coffee_machine_01` Espresso machine in cream.
+- [x] `coffee_machine_02` Pour-over set: kettle, dripper and jar.
+- [x] `kettle_01` Retro kettle on a base.
+- [x] `toaster_01` Two-slot retro toaster.
+- [x] `stand_mixer_01` Stand mixer in mint.
+- [x] `fruit_bowl_01` Wooden bowl of mixed fruit.
+- [x] `bread_board_01` Board with a loaf and a knife.
 
 ## Batch 24 — garden extras
 
@@ -312,3 +312,4 @@ Priority, from the top:
 | 2026-12-05 08:35 | pouf ×3, bar_cart ×2, piano ×2, magazine_rack ×2 | Batch 20. Vase on piano_02 swapped for a framed photo to stay under the height. |
 | 2026-12-05 09:00 | dressing_table ×2, floor_mirror ×2, clothes_rail_01 | Batch 21. |
 | 2026-12-05 09:25 | teepee_01, toy_chest_01, kids_table_01, rocking_chair_01, easel_01 | Batch 22. |
+| 2026-12-05 09:50 | coffee_machine ×2, kettle_01, toaster_01, stand_mixer_01, fruit_bowl_01, bread_board_01 | Batch 23. |

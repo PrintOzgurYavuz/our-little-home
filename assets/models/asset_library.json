@@ -2,6 +2,131 @@
  "version": 1,
  "assets": [
   {
+   "id": "coffee_machine_01",
+   "name": "Cream espresso machine",
+   "family": "coffee_machine",
+   "category": "appliances",
+   "room": "kitchen",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Cream espresso machine with chrome tray, gauge, steam wand, portafilter and two cups.",
+   "blend": "assets/blender/appliances/coffee_machine.blend",
+   "glb": "assets/models/appliances/coffee_machine_01.glb",
+   "res_path": "res://assets/models/appliances/coffee_machine_01.glb",
+   "size_m": [
+    0.3,
+    0.35,
+    0.35
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1450,
+   "materials": [
+    "appliance_cream",
+    "chrome",
+    "charcoal",
+    "white_paint",
+    "ceramic_white",
+    "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_machine.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_machine_02",
+   "name": "Pour-over set",
+   "family": "coffee_machine",
+   "category": "appliances",
+   "room": "kitchen",
+   "replaces": "(new)",
+   "priority": 3,
+   "description": "Copper gooseneck kettle, glass carafe with a ceramic dripper and a coffee jar on a tray.",
+   "blend": "assets/blender/appliances/coffee_machine.blend",
+   "glb": "assets/models/appliances/coffee_machine_02.glb",
+   "res_path": "res://assets/models/appliances/coffee_machine_02.glb",
+   "size_m": [
+    0.466,
+    0.22,
+    0.201
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 948,
+   "materials": [
+    "wood_mid",
+    "rust",
+    "charcoal",
+    "glass",
+    "wood_dark",
+    "ceramic_white",
+    "cream",
+    "wood_light"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_machine.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "kettle_01",
+   "name": "Retro mint kettle",
+   "family": "kettle",
+   "category": "appliances",
+   "room": "kitchen",
+   "replaces": "(new)",
+   "priority": 4,
+   "description": "Plump mint kettle with a chrome band, curved spout and black handle on its base.",
+   "blend": "assets/blender/appliances/kettle.blend",
+   "glb": "assets/models/appliances/kettle_01.glb",
+   "res_path": "res://assets/models/appliances/kettle_01.glb",
+   "size_m": [
+    0.309,
+    0.23,
+    0.26
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 990,
+   "materials": [
+    "appliance_mint",
+    "chrome",
+    "charcoal"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/kettle.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "refrigerator_01",
    "name": "Stainless French-door fridge",
    "family": "refrigerator",
@@ -160,6 +285,45 @@
    }
   },
   {
+   "id": "stand_mixer_01",
+   "name": "Mint stand mixer",
+   "family": "stand_mixer",
+   "category": "appliances",
+   "room": "kitchen",
+   "replaces": "(new)",
+   "priority": 4,
+   "description": "Mint tilt-head stand mixer with a stainless bowl and a whisk.",
+   "blend": "assets/blender/appliances/stand_mixer.blend",
+   "glb": "assets/models/appliances/stand_mixer_01.glb",
+   "res_path": "res://assets/models/appliances/stand_mixer_01.glb",
+   "size_m": [
+    0.39,
+    0.24,
+    0.398
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1158,
+   "materials": [
+    "appliance_mint",
+    "chrome",
+    "stainless"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/stand_mixer.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "television_01",
    "name": "Slim wall TV",
    "family": "television",
@@ -313,6 +477,47 @@
    "notes": "Floor-standing: 1.35 m tall with its legs; for the wall frame use the other three.",
    "anchors": {},
    "preview": "docs/asset_previews/television.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "toaster_01",
+   "name": "Retro toaster",
+   "family": "toaster",
+   "category": "appliances",
+   "room": "kitchen",
+   "replaces": "(new)",
+   "priority": 4,
+   "description": "Two-slot cream toaster with a chrome band and two slices popped up.",
+   "blend": "assets/blender/appliances/toaster.blend",
+   "glb": "assets/models/appliances/toaster_01.glb",
+   "res_path": "res://assets/models/appliances/toaster_01.glb",
+   "size_m": [
+    0.312,
+    0.18,
+    0.27
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 800,
+   "materials": [
+    "appliance_cream",
+    "chrome",
+    "charcoal",
+    "ochre",
+    "rubber"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/toaster.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -493,6 +698,47 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/birthday_cake.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bread_board_01",
+   "name": "Bread board",
+   "family": "bread_board",
+   "category": "decor",
+   "room": "kitchen",
+   "replaces": "(new)",
+   "priority": 4,
+   "description": "Oak board with a scored sourdough loaf, two slices and a bread knife.",
+   "blend": "assets/blender/decor/bread_board.blend",
+   "glb": "assets/models/decor/bread_board_01.glb",
+   "res_path": "res://assets/models/decor/bread_board_01.glb",
+   "size_m": [
+    0.52,
+    0.26,
+    0.124
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1100,
+   "materials": [
+    "oak",
+    "wood_dark",
+    "ochre",
+    "cream",
+    "stainless"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bread_board.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -936,6 +1182,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/floor_mirror.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "fruit_bowl_01",
+   "name": "Fruit bowl",
+   "family": "fruit_bowl",
+   "category": "decor",
+   "room": "kitchen, dining table",
+   "replaces": "(new)",
+   "priority": 4,
+   "description": "Walnut bowl heaped with apples, oranges, a pear, grapes and bananas.",
+   "blend": "assets/blender/decor/fruit_bowl.blend",
+   "glb": "assets/models/decor/fruit_bowl_01.glb",
+   "res_path": "res://assets/models/decor/fruit_bowl_01.glb",
+   "size_m": [
+    0.32,
+    0.32,
+    0.194
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2134,
+   "materials": [
+    "wood_walnut",
+    "rust",
+    "stem",
+    "flower_orange",
+    "leaf_light",
+    "flower_lilac",
+    "flower_yellow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/fruit_bowl.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -10381,7 +10670,7 @@
    }
   }
  ],
- "generated": "2026-12-05 02:15",
+ "generated": "2026-12-05 02:17",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

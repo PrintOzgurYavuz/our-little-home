@@ -672,6 +672,134 @@ def easel_01(a):
     a.box("wood_light", (0.56, 0.02, 0.02), (0, 0.12, 0.4))
 
 
+# --- Kitchen counter -------------------------------------------------------------------
+
+
+def _cup(a, x, y, z, mat="ceramic_white", coffee=True):
+    a.add(cylinder(0.034, 0.006, (x, y, z + 0.003), segments=14), mat)
+    a.add(lathe([(0.02, 0.0), (0.026, 0.05), (0.022, 0.05), (0.017, 0.006), (0.0, 0.006)], at=(x, y, z + 0.006), segments=14, cap_top=False), mat)
+    a.add(torus(0.013, 0.004, at=(x + 0.03, y, z + 0.033), segments=10, minor_segments=4, rot=(math.pi / 2, 0, 0)), mat)
+    if coffee:
+        a.add(cylinder(0.022, 0.004, (x, y, z + 0.046), segments=12), "wood_dark")
+
+
+def coffee_machine_01(a):
+    # Cream espresso machine: chrome drip tray, gauge, steam wand, portafilter and two cups.
+    a.box("appliance_cream", (0.3, 0.28, 0.06), (0, 0.01, 0.03), bevel=0.012)
+    a.box("appliance_cream", (0.3, 0.14, 0.3), (0, 0.08, 0.2), bevel=0.02)
+    a.box("appliance_cream", (0.3, 0.27, 0.07), (0, 0.015, 0.315), bevel=0.02)
+    a.box("chrome", (0.24, 0.12, 0.012), (0, -0.06, 0.066))
+    for k in range(6):
+        a.box("charcoal", (0.2, 0.006, 0.002), (0, -0.1 + k * 0.016, 0.0725))
+    a.add(cylinder(0.036, 0.04, (0, -0.06, 0.262), segments=16), "chrome")
+    a.add(cylinder(0.034, 0.025, (0, -0.06, 0.232), segments=16), "chrome")
+    a.add(tube([(0.0, -0.09, 0.232), (0.0, -0.2, 0.228)], 0.011, 8), "charcoal")
+    a.add(cylinder(0.035, 0.012, (-0.07, -0.123, 0.315), segments=16, axis="Y"), "chrome")
+    a.add(cylinder(0.028, 0.004, (-0.07, -0.131, 0.315), segments=16, axis="Y"), "white_paint")
+    a.box("charcoal", (0.002, 0.002, 0.02), (-0.07, -0.134, 0.32), rot=(0, 0.6, 0))
+    a.add(tube([(0.11, -0.03, 0.28), (0.12, -0.1, 0.27), (0.12, -0.11, 0.17)], 0.006, 6), "chrome")
+    a.add(sphere(0.016, (0.11, -0.12, 0.3), segments=8, rings=5), "charcoal")
+    for x in (-0.03, 0.04):
+        _cup(a, x, -0.06, 0.072, coffee=x < 0)
+    for k in range(3):
+        a.add(lathe([(0.018, 0.0), (0.026, 0.05), (0.0, 0.05)], at=(-0.08 + k * 0.07, 0.07, 0.35), segments=12, rot=(math.pi, 0, 0)), "ceramic_white")
+
+
+def coffee_machine_02(a):
+    # Pour-over set on a wooden tray: copper gooseneck kettle, glass carafe with dripper, coffee jar.
+    a.box("wood_mid", (0.44, 0.22, 0.016), (0, 0, 0.008), bevel=0.004)
+    for sy in (-1, 1):
+        a.box("wood_mid", (0.44, 0.01, 0.022), (0, sy * 0.105, 0.019))
+    a.add(lathe([(0.065, 0.0), (0.075, 0.03), (0.075, 0.11), (0.05, 0.13), (0.03, 0.14)], at=(-0.13, 0.0, 0.016), segments=20), "rust")
+    a.add(sphere(0.012, (-0.13, 0.0, 0.16), segments=8, rings=5), "charcoal")
+    a.add(tube([(-0.07, 0.0, 0.04), (-0.03, 0.0, 0.07), (-0.02, 0.0, 0.14), (0.01, 0.0, 0.17)], 0.007, 6), "rust")
+    a.add(tube([(-0.2, 0.0, 0.05), (-0.235, 0.0, 0.1), (-0.21, 0.0, 0.15), (-0.17, 0.0, 0.145)], 0.009, 6), "charcoal")
+    a.add(lathe([(0.05, 0.0), (0.06, 0.04), (0.04, 0.1), (0.035, 0.11)], at=(0.07, 0.0, 0.016), segments=16, cap_top=False), "glass")
+    a.add(cylinder(0.045, 0.03, (0.07, 0.0, 0.045), segments=14), "wood_dark")
+    a.add(lathe([(0.02, 0.0), (0.06, 0.07), (0.065, 0.075)], at=(0.07, 0.0, 0.126), segments=16, cap_top=False), "ceramic_white")
+    a.add(cylinder(0.05, 0.005, (0.07, 0.0, 0.195), segments=14), "cream")
+    a.add(cylinder(0.04, 0.11, (0.18, 0.02, 0.071), segments=16), "glass")
+    a.add(cylinder(0.038, 0.06, (0.18, 0.02, 0.046), segments=16), "wood_dark")
+    a.add(cylinder(0.043, 0.02, (0.18, 0.02, 0.136), segments=16), "wood_light")
+
+
+def kettle_01(a):
+    # Retro mint kettle on its round base: plump body, curved spout, arched handle, chrome trim.
+    a.add(cylinder(0.09, 0.025, (0, 0, 0.0125), segments=24, bevel=0.006), "appliance_mint")
+    a.add(lathe([(0.08, 0.025), (0.11, 0.06), (0.115, 0.1), (0.1, 0.16), (0.06, 0.19), (0.0, 0.195)], segments=24), "appliance_mint")
+    a.add(torus(0.108, 0.006, at=(0, 0, 0.07), segments=24, minor_segments=4), "chrome")
+    a.add(cylinder(0.05, 0.012, (0, 0, 0.196), segments=16), "chrome")
+    a.add(sphere(0.018, (0, 0, 0.215), scale=(1, 1, 0.8), segments=10, rings=6), "charcoal")
+    a.add(tube([(0.09, 0.0, 0.08), (0.15, 0.0, 0.12), (0.18, 0.0, 0.17)], 0.016, 8), "appliance_mint")
+    a.add(tube([(-0.07, 0.0, 0.17), (-0.03, 0.0, 0.25), (0.05, 0.0, 0.25), (0.07, 0.0, 0.18)], 0.012, 8), "charcoal")
+    a.box("chrome", (0.02, 0.006, 0.012), (-0.1, -0.03, 0.02))
+
+
+def toaster_01(a):
+    # Two-slot retro toaster in cream with a chrome band, lever and two slices popped up.
+    a.add(cushion((0.28, 0.17, 0.18), (0, 0, 0.1), round_=0.05, crown=0.05), "appliance_cream")
+    a.box("chrome", (0.284, 0.174, 0.03), (0, 0, 0.06), bevel=0.012)
+    for sy in (-1, 1):
+        a.box("charcoal", (0.2, 0.03, 0.005), (0, sy * 0.04, 0.19))
+        a.box("ochre", (0.17, 0.02, 0.1), (0, sy * 0.04, 0.22), bevel=0.012)
+    a.box("charcoal", (0.03, 0.03, 0.015), (0.155, 0.0, 0.14), bevel=0.004)
+    a.add(cylinder(0.014, 0.01, (-0.07, -0.088, 0.1), segments=12, axis="Y"), "chrome")
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            a.add(cylinder(0.01, 0.012, (sx * 0.11, sy * 0.06, 0.006), segments=8), "rubber")
+
+
+def stand_mixer_01(a):
+    # Mint tilt-head stand mixer with a stainless bowl and a beater down in it.
+    a.box("appliance_mint", (0.36, 0.22, 0.04), (0.02, 0, 0.02), bevel=0.015)
+    a.add(cushion((0.12, 0.17, 0.28), (0.14, 0, 0.18), round_=0.05, crown=0.0), "appliance_mint")
+    a.add(cushion((0.36, 0.17, 0.13), (0.04, 0, 0.33), round_=0.06, crown=0.1), "appliance_mint")
+    a.add(cylinder(0.05, 0.03, (-0.15, 0, 0.33), segments=16, axis="X"), "chrome")
+    a.add(torus(0.08, 0.008, at=(0.06, 0, 0.27), segments=20, minor_segments=4), "chrome")
+    a.add(lathe([(0.05, 0.0), (0.06, 0.01), (0.11, 0.08), (0.12, 0.16), (0.11, 0.16), (0.1, 0.08), (0.05, 0.02), (0.0, 0.02)], at=(-0.05, 0, 0.04), segments=24), "stainless")
+    a.add(cylinder(0.008, 0.08, (-0.05, 0, 0.23), segments=6), "chrome")
+    for k in range(2):
+        ang = k * math.pi / 2
+        c, s = math.cos(ang), math.sin(ang)
+        a.add(tube([(-0.05 + c * 0.0, s * 0.0, 0.19), (-0.05 + c * 0.05, s * 0.05, 0.12), (-0.05, 0.0, 0.08), (-0.05 - c * 0.05, -s * 0.05, 0.12), (-0.05, 0.0, 0.19)], 0.004, 4), "chrome")
+    a.add(cylinder(0.012, 0.03, (0.19, -0.04, 0.32), segments=8, axis="X"), "chrome")
+
+
+def fruit_bowl_01(a):
+    # Turned wooden bowl heaped with apples, oranges, a pear, grapes and bananas.
+    a.add(lathe([(0.06, 0.0), (0.07, 0.012), (0.15, 0.07), (0.16, 0.09), (0.15, 0.09), (0.13, 0.06), (0.06, 0.024), (0.0, 0.024)], segments=28), "wood_walnut")
+    fruits = [(-0.06, -0.04, 0.08, 0.04, "rust"), (0.05, -0.05, 0.08, 0.042, "flower_orange"), (0.0, 0.06, 0.08, 0.04, "leaf_light"),
+              (0.07, 0.04, 0.085, 0.04, "flower_orange"), (-0.07, 0.04, 0.085, 0.038, "rust"), (0.0, -0.005, 0.13, 0.04, "rust")]
+    for x, y, z, r, mat in fruits:
+        a.add(sphere(r, (x, y, z), scale=(1, 1, 0.92), segments=12, rings=8), mat)
+        if mat != "flower_orange":
+            a.add(cylinder(0.003, 0.02, (x, y, z + r * 0.95), segments=4), "stem")
+    a.add(sphere(0.035, (-0.02, -0.08, 0.13), scale=(1, 1, 1.4), segments=10, rings=8, rot=(0.4, 0, 0)), "leaf_light")
+    rr = rng(23)
+    for k in range(12):
+        a.add(sphere(0.012, (0.09 + rr.uniform(-0.025, 0.025), -0.0 + rr.uniform(-0.03, 0.03), 0.11 + rr.uniform(-0.01, 0.03)), segments=6, rings=4), "flower_lilac")
+    for k in range(3):
+        ang = -0.3 + k * 0.18
+        a.add(tube([(-0.12, 0.0 + k * 0.02, 0.14), (-0.05, -0.02 + k * 0.02, 0.17 + 0.005 * k), (0.03, 0.0 + k * 0.02, 0.15)], 0.016, 6), "flower_yellow")
+    a.add(cylinder(0.008, 0.03, (-0.125, 0.02, 0.145), segments=6, axis="X"), "stem")
+
+
+def bread_board_01(a):
+    # Oak bread board with a scored sourdough loaf, two cut slices and a bread knife.
+    a.add(prism(rounded_rect(0.42, 0.26, 0.04, 4), 0.022, at=(0, 0, 0.011), axis="Z"), "oak")
+    a.add(prism(rounded_rect(0.12, 0.06, 0.03, 4), 0.022, at=(0.25, 0, 0.011), axis="Z"), "oak")
+    a.add(cylinder(0.012, 0.024, (0.28, 0, 0.011), segments=10), "wood_dark")
+    loaf = sphere(0.1, (-0.04, 0.02, 0.06), scale=(1.4, 0.95, 0.62), segments=18, rings=10)
+    a.add(loaf, "ochre")
+    for k in range(3):
+        a.box("cream", (0.012, 0.11, 0.008), (-0.1 + k * 0.06, 0.02, 0.118 - 0.008 * abs(k - 1)), rot=(0, 0.25 * (k - 1), 0.3))
+    for k in range(2):
+        a.box("cream", (0.012, 0.11, 0.08), (0.1 + k * 0.03, -0.02, 0.05), rot=(0, 0.55 + 0.1 * k, 0), bevel=0.01)
+        a.box("ochre", (0.014, 0.112, 0.082), (0.1 + k * 0.03, -0.02, 0.05), rot=(0, 0.55 + 0.1 * k, 0), bevel=0.012)
+    a.box("stainless", (0.22, 0.025, 0.003), (0.0, -0.1, 0.024))
+    a.box("wood_dark", (0.1, 0.022, 0.016), (0.16, -0.1, 0.03), bevel=0.005)
+
+
 FAMILIES = [
     {"family": "birthday_cake", "group": "party", "category": "decor", "room": "kitchen, dining table",
      "replaces": "(new: the birthday)", "priority": 2,
@@ -780,5 +908,42 @@ FAMILIES = [
      "target": (0.6, None, 1.15), "tolerance": 0.12, "tri_budget": 2000, "collision": "box",
      "variants": [
          {"id": "easel_01", "name": "Drawing easel", "build": easel_01, "desc": "Child's A-frame easel with a sun-and-house drawing, a crayon tray and a paper roll."},
+     ]},
+    {"family": "coffee_machine", "group": "kitchen_counter", "category": "appliances", "room": "kitchen",
+     "replaces": "(new)", "priority": 3,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 3000, "collision": "box",
+     "variants": [
+         {"id": "coffee_machine_01", "name": "Cream espresso machine", "build": coffee_machine_01, "desc": "Cream espresso machine with chrome tray, gauge, steam wand, portafilter and two cups."},
+         {"id": "coffee_machine_02", "name": "Pour-over set", "build": coffee_machine_02, "desc": "Copper gooseneck kettle, glass carafe with a ceramic dripper and a coffee jar on a tray."},
+     ]},
+    {"family": "kettle", "group": "kitchen_counter", "category": "appliances", "room": "kitchen",
+     "replaces": "(new)", "priority": 4,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 2000, "collision": "cylinder",
+     "variants": [
+         {"id": "kettle_01", "name": "Retro mint kettle", "build": kettle_01, "desc": "Plump mint kettle with a chrome band, curved spout and black handle on its base."},
+     ]},
+    {"family": "toaster", "group": "kitchen_counter", "category": "appliances", "room": "kitchen",
+     "replaces": "(new)", "priority": 4,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 2000, "collision": "box",
+     "variants": [
+         {"id": "toaster_01", "name": "Retro toaster", "build": toaster_01, "desc": "Two-slot cream toaster with a chrome band and two slices popped up."},
+     ]},
+    {"family": "stand_mixer", "group": "kitchen_counter", "category": "appliances", "room": "kitchen",
+     "replaces": "(new)", "priority": 4,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 3000, "collision": "box",
+     "variants": [
+         {"id": "stand_mixer_01", "name": "Mint stand mixer", "build": stand_mixer_01, "desc": "Mint tilt-head stand mixer with a stainless bowl and a whisk."},
+     ]},
+    {"family": "fruit_bowl", "group": "kitchen_counter", "category": "decor", "room": "kitchen, dining table",
+     "replaces": "(new)", "priority": 4,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 3000, "collision": "cylinder",
+     "variants": [
+         {"id": "fruit_bowl_01", "name": "Fruit bowl", "build": fruit_bowl_01, "desc": "Walnut bowl heaped with apples, oranges, a pear, grapes and bananas."},
+     ]},
+    {"family": "bread_board", "group": "kitchen_counter", "category": "decor", "room": "kitchen",
+     "replaces": "(new)", "priority": 4,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 1500, "collision": "box",
+     "variants": [
+         {"id": "bread_board_01", "name": "Bread board", "build": bread_board_01, "desc": "Oak board with a scored sourdough loaf, two slices and a bread knife."},
      ]},
 ]
