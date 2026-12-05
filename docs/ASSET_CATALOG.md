@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **228** in **60** families (manifest written 2026-12-05 02:05).
+- Assets: **234** in **63** families (manifest written 2026-12-05 02:08).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -43,10 +43,13 @@ Contents:
 - [wardrobe](#wardrobe) (4)
 - [refrigerator](#refrigerator) (4)
 - [television](#television) (4)
+- [balloons](#balloons) (2)
+- [birthday_cake](#birthday-cake) (2)
 - [candles](#candles) (2)
 - [floor_lamp](#floor-lamp) (6)
 - [gift_box](#gift-box) (2)
 - [laundry_basket](#laundry-basket) (3)
+- [party_decor](#party-decor) (2)
 - [pet_bed](#pet-bed) (2)
 - [photo_frame](#photo-frame) (4)
 - [record_player](#record-player) (3)
@@ -609,6 +612,36 @@ Contents:
 - `television_03` (`assets/models/appliances/television_03.glb`): Oak frame and cream mat so it reads as a picture when off.
 - `television_04` (`assets/models/appliances/television_04.glb`): Flat screen in a rounded walnut case on four tapered legs with brass details.
 
+## balloons
+
+- Category `decor`, priority P2, room: living, garden.
+- Replaces: (new: the birthday).
+- Blender source: `assets/blender/decor/balloons.blend`.
+- Contact sheet: [balloons.jpg](asset_previews/balloons.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `balloons_01` | Pastel balloon bundle | 0.69 × 0.64 × 1.79 | 2174 | none | generated | ok | ok |
+| `balloons_02` | Heart and gold balloons | 0.74 × 0.60 × 1.75 | 1956 | none | generated | ok | ok |
+
+- `balloons_01` (`assets/models/decor/balloons_01.glb`): Five pastel balloons on strings tied to a brass weight.
+- `balloons_02` (`assets/models/decor/balloons_02.glb`): Rose heart balloons and gold round ones tied to a little gift box.
+
+## birthday_cake
+
+- Category `decor`, priority P2, room: kitchen, dining table.
+- Replaces: (new: the birthday).
+- Blender source: `assets/blender/decor/birthday_cake.blend`.
+- Contact sheet: [birthday_cake.jpg](asset_previews/birthday_cake.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `birthday_cake_01` | Two-tier drip cake | 0.34 × 0.34 × 0.38 | 3586 | cylinder | generated | ok | ok |
+| `birthday_cake_02` | Chocolate heart cake | 0.34 × 0.34 × 0.28 | 1984 | cylinder | generated | ok | ok |
+
+- `birthday_cake_01` (`assets/models/decor/birthday_cake_01.glb`): Cream two-tier cake with pink drips, berries and five lit candles on a brass stand.
+- `birthday_cake_02` (`assets/models/decor/birthday_cake_02.glb`): Chocolate cake with cream swirls, sprinkles, a rose heart topper and three lit candles.
+
 ## candles
 
 - Category `decor`, priority P3, room: tables, shelves.
@@ -679,6 +712,21 @@ Contents:
 - `laundry_basket_01` (`assets/models/decor/laundry_basket_01.glb`): Tapered woven basket with rattan bands, a lid and a wooden knob.
 - `laundry_basket_02` (`assets/models/decor/laundry_basket_02.glb`): Linen bag hung in a crossed oak frame with a pink towel on top.
 - `laundry_basket_03` (`assets/models/decor/laundry_basket_03.glb`): Round-bellied seagrass basket with rope handles and a folded sage towel.
+
+## party_decor
+
+- Category `decor`, priority P3, room: garden, living.
+- Replaces: (new: the birthday).
+- Blender source: `assets/blender/decor/party_decor.blend`.
+- Contact sheet: [party_decor.jpg](asset_previews/party_decor.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `party_decor_01` | Bunting garland | 1.96 × 0.16 × 1.46 | 740 | none | generated | ok | ok |
+| `party_decor_02` | Champagne bucket | 0.41 × 0.40 × 0.38 | 2070 | none | generated | ok | ok |
+
+- `party_decor_01` (`assets/models/decor/party_decor_01.glb`): Colourful pennant garland strung between two white posts on stone feet.
+- `party_decor_02` (`assets/models/decor/party_decor_02.glb`): Brass ice bucket with a bottle on a tray beside two filled coupe glasses.
 
 ## pet_bed
 

@@ -318,6 +318,186 @@
    }
   },
   {
+   "id": "balloons_01",
+   "name": "Pastel balloon bundle",
+   "family": "balloons",
+   "category": "decor",
+   "room": "living, garden",
+   "replaces": "(new: the birthday)",
+   "priority": 2,
+   "description": "Five pastel balloons on strings tied to a brass weight.",
+   "blend": "assets/blender/decor/balloons.blend",
+   "glb": "assets/models/decor/balloons_01.glb",
+   "res_path": "res://assets/models/decor/balloons_01.glb",
+   "size_m": [
+    0.69,
+    0.64,
+    1.793
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2174,
+   "materials": [
+    "brass",
+    "pink_fabric",
+    "linen_shadow",
+    "flower_yellow",
+    "sage",
+    "denim",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/balloons.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "balloons_02",
+   "name": "Heart and gold balloons",
+   "family": "balloons",
+   "category": "decor",
+   "room": "living, garden",
+   "replaces": "(new: the birthday)",
+   "priority": 2,
+   "description": "Rose heart balloons and gold round ones tied to a little gift box.",
+   "blend": "assets/blender/decor/balloons.blend",
+   "glb": "assets/models/decor/balloons_02.glb",
+   "res_path": "res://assets/models/decor/balloons_02.glb",
+   "size_m": [
+    0.738,
+    0.605,
+    1.747
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1956,
+   "materials": [
+    "pink_light",
+    "brass",
+    "rose",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/balloons.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "birthday_cake_01",
+   "name": "Two-tier drip cake",
+   "family": "birthday_cake",
+   "category": "decor",
+   "room": "kitchen, dining table",
+   "replaces": "(new: the birthday)",
+   "priority": 2,
+   "description": "Cream two-tier cake with pink drips, berries and five lit candles on a brass stand.",
+   "blend": "assets/blender/decor/birthday_cake.blend",
+   "glb": "assets/models/decor/birthday_cake_01.glb",
+   "res_path": "res://assets/models/decor/birthday_cake_01.glb",
+   "size_m": [
+    0.34,
+    0.34,
+    0.378
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3586,
+   "materials": [
+    "brass",
+    "cream",
+    "pink_light",
+    "rust",
+    "navy",
+    "rose",
+    "pink_fabric",
+    "charcoal",
+    "fire_glow",
+    "sage",
+    "flower_yellow",
+    "denim",
+    "white_paint"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/birthday_cake.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "birthday_cake_02",
+   "name": "Chocolate heart cake",
+   "family": "birthday_cake",
+   "category": "decor",
+   "room": "kitchen, dining table",
+   "replaces": "(new: the birthday)",
+   "priority": 2,
+   "description": "Chocolate cake with cream swirls, sprinkles, a rose heart topper and three lit candles.",
+   "blend": "assets/blender/decor/birthday_cake.blend",
+   "glb": "assets/models/decor/birthday_cake_02.glb",
+   "res_path": "res://assets/models/decor/birthday_cake_02.glb",
+   "size_m": [
+    0.34,
+    0.34,
+    0.276
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1984,
+   "materials": [
+    "ceramic_white",
+    "wood_dark",
+    "cream",
+    "pink_fabric",
+    "flower_yellow",
+    "sage",
+    "white_paint",
+    "rose",
+    "brass",
+    "pink_light",
+    "charcoal",
+    "fire_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/birthday_cake.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "candles_01",
    "name": "Candle tray",
    "family": "candles",
@@ -835,6 +1015,93 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/laundry_basket.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "party_decor_01",
+   "name": "Bunting garland",
+   "family": "party_decor",
+   "category": "decor",
+   "room": "garden, living",
+   "replaces": "(new: the birthday)",
+   "priority": 3,
+   "description": "Colourful pennant garland strung between two white posts on stone feet.",
+   "blend": "assets/blender/decor/party_decor.blend",
+   "glb": "assets/models/decor/party_decor_01.glb",
+   "res_path": "res://assets/models/decor/party_decor_01.glb",
+   "size_m": [
+    1.96,
+    0.16,
+    1.462
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 740,
+   "materials": [
+    "stone",
+    "white_paint",
+    "brass",
+    "linen_shadow",
+    "pink_fabric",
+    "sage",
+    "flower_yellow",
+    "cream",
+    "denim",
+    "terracotta"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/party_decor.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "party_decor_02",
+   "name": "Champagne bucket",
+   "family": "party_decor",
+   "category": "decor",
+   "room": "garden, living",
+   "replaces": "(new: the birthday)",
+   "priority": 3,
+   "description": "Brass ice bucket with a bottle on a tray beside two filled coupe glasses.",
+   "blend": "assets/blender/decor/party_decor.blend",
+   "glb": "assets/models/decor/party_decor_02.glb",
+   "res_path": "res://assets/models/decor/party_decor_02.glb",
+   "size_m": [
+    0.41,
+    0.4,
+    0.379
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2070,
+   "materials": [
+    "brass",
+    "glass",
+    "leaf_dark",
+    "cream",
+    "flower_yellow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/party_decor.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -9300,7 +9567,7 @@
    }
   }
  ],
- "generated": "2026-12-05 02:05",
+ "generated": "2026-12-05 02:08",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

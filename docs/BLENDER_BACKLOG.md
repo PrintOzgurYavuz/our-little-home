@@ -218,16 +218,16 @@ Priority, from the top:
 ## Batch 19 — the birthday (added after the first 18 batches were done)
 
 ### birthday_cake (new, ≈0.35 Ø × 0.35) — new family
-- [ ] `birthday_cake_01` Two-tier cream cake with pink drips, berries and lit candles on a stand.
-- [ ] `birthday_cake_02` Round chocolate cake with a "heart" topper and sprinkles.
+- [x] `birthday_cake_01` Two-tier cream cake with pink drips, berries and lit candles on a stand.
+- [x] `birthday_cake_02` Round chocolate cake with a "heart" topper and sprinkles.
 
 ### balloons (new, ≈0.6×0.6×1.8) — new family
-- [ ] `balloons_01` Bundle of five balloons on strings tied to a weight.
-- [ ] `balloons_02` Heart and round balloons in rose and gold.
+- [x] `balloons_01` Bundle of five balloons on strings tied to a weight.
+- [x] `balloons_02` Heart and round balloons in rose and gold.
 
 ### party_decor (new) — new family
-- [ ] `party_decor_01` Bunting garland on two little posts.
-- [ ] `party_decor_02` Champagne bucket with a bottle and two glasses.
+- [x] `party_decor_01` Bunting garland on two little posts.
+- [x] `party_decor_02` Champagne bucket with a bottle and two glasses.
 
 ## Batch 20 — living room extras
 
@@ -308,3 +308,4 @@ Priority, from the top:
 | 2026-12-05 06:15 | wardrobe_04, dresser_04, bookshelf_04, desk_04, desk_chair_04, tv_unit_04, refrigerator_04, television_04, console_table_04, vanity_04 | Batch 16. Glass panes render opaque, so the bookcase uses open glazing bars; roll-top hood rebuilt; open cubby cut into the TV unit. |
 | 2026-12-05 07:10 | 20 decor variants (lamps, rugs, plants, vases, mirror, toys, planter, parasol, lantern, coat stand) | Batch 17. Thirteen ideas changed: they already existed or did not fit the family size. |
 | 2026-12-05 07:35 | christmas_tree ×2, gift_box ×2, candles ×2 | Batch 18. All 18 planned batches done; batches 19-24 added. |
+| 2026-12-05 08:00 | birthday_cake ×2, balloons ×2, party_decor ×2 | Batch 19, new module `families/party_home.py`. Heart balloons rebuilt as stacked heart prisms so they read as hearts. |
