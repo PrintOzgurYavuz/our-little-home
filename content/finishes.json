@@ -1,0 +1,2680 @@
+{
+ "schema_version": 1,
+ "notes": "Wall and floor finishes the player can pick per room. kind: paint (flat colour on plaster relief), texture (CC0 photo texture from assets/textures, tinted), pattern (drawn by shaders/finish_pattern.gdshader). Colours are sRGB 0-1. styles links each finish to the style libraries.",
+ "groups": {
+  "walls": {
+   "paint": "Paint",
+   "wallpaper": "Wallpaper",
+   "panelling": "Panelling",
+   "tile": "Tile",
+   "stone": "Brick, stone and plaster"
+  },
+  "floors": {
+   "wood": "Wood",
+   "stone": "Stone and tile",
+   "soft": "Soft"
+  }
+ },
+ "walls": [
+  {
+   "id": "wall_paint_chalk_white",
+   "name": "Chalk white",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.937,
+    0.922,
+    0.886
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "minimalist",
+    "scandinavian",
+    "rustic"
+   ]
+  },
+  {
+   "id": "wall_paint_warm_white",
+   "name": "Warm white",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.949,
+    0.91,
+    0.847
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "classic",
+    "vintage"
+   ]
+  },
+  {
+   "id": "wall_paint_greige",
+   "name": "Warm greige",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.812,
+    0.769,
+    0.706
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "minimalist",
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "wall_paint_mushroom",
+   "name": "Mushroom",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.702,
+    0.647,
+    0.584
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "minimalist",
+    "industrial"
+   ]
+  },
+  {
+   "id": "wall_paint_sage",
+   "name": "Sage green",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.561,
+    0.659,
+    0.533
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "scandinavian",
+    "rustic"
+   ]
+  },
+  {
+   "id": "wall_paint_olive",
+   "name": "Olive",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.525,
+    0.545,
+    0.361
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "mid_century",
+    "bohemian"
+   ]
+  },
+  {
+   "id": "wall_paint_dusty_blue",
+   "name": "Dusty blue",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.525,
+    0.627,
+    0.729
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "scandinavian",
+    "vintage"
+   ]
+  },
+  {
+   "id": "wall_paint_powder_blue",
+   "name": "Powder blue",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.663,
+    0.776,
+    0.871
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "retro",
+    "vintage"
+   ]
+  },
+  {
+   "id": "wall_paint_navy",
+   "name": "Navy",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.176,
+    0.227,
+    0.322
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "modern_luxury",
+    "classic"
+   ]
+  },
+  {
+   "id": "wall_paint_forest_green",
+   "name": "Forest green",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.231,
+    0.329,
+    0.267
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "classic",
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "wall_paint_teal",
+   "name": "Deep teal",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.184,
+    0.384,
+    0.4
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "mid_century",
+    "bohemian"
+   ]
+  },
+  {
+   "id": "wall_paint_mint",
+   "name": "Mint",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.624,
+    0.839,
+    0.745
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "retro"
+   ]
+  },
+  {
+   "id": "wall_paint_terracotta",
+   "name": "Terracotta",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.722,
+    0.412,
+    0.298
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "bohemian",
+    "rustic"
+   ]
+  },
+  {
+   "id": "wall_paint_burnt_orange",
+   "name": "Burnt orange",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.769,
+    0.416,
+    0.2
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "retro",
+    "mid_century"
+   ]
+  },
+  {
+   "id": "wall_paint_mustard",
+   "name": "Mustard",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.82,
+    0.631,
+    0.235
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "mid_century",
+    "retro"
+   ]
+  },
+  {
+   "id": "wall_paint_butter",
+   "name": "Butter yellow",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.941,
+    0.863,
+    0.612
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "vintage",
+    "retro"
+   ]
+  },
+  {
+   "id": "wall_paint_blush",
+   "name": "Blush pink",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.91,
+    0.765,
+    0.737
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "modern_luxury",
+    "vintage"
+   ]
+  },
+  {
+   "id": "wall_paint_dusty_rose",
+   "name": "Dusty rose",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.788,
+    0.604,
+    0.592
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "vintage",
+    "bohemian"
+   ]
+  },
+  {
+   "id": "wall_paint_peach",
+   "name": "Peach",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.945,
+    0.776,
+    0.643
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "retro",
+    "bohemian"
+   ]
+  },
+  {
+   "id": "wall_paint_lavender",
+   "name": "Lavender",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.682,
+    0.624,
+    0.796
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "vintage"
+   ]
+  },
+  {
+   "id": "wall_paint_plum",
+   "name": "Plum",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.369,
+    0.231,
+    0.31
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "bohemian",
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "wall_paint_burgundy",
+   "name": "Burgundy",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.431,
+    0.165,
+    0.2
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "classic"
+   ]
+  },
+  {
+   "id": "wall_paint_slate",
+   "name": "Slate grey",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.392,
+    0.427,
+    0.459
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "industrial",
+    "minimalist"
+   ]
+  },
+  {
+   "id": "wall_paint_charcoal",
+   "name": "Charcoal",
+   "group": "paint",
+   "kind": "paint",
+   "color": [
+    0.208,
+    0.208,
+    0.216
+   ],
+   "roughness": 0.85,
+   "styles": [
+    "industrial",
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "wall_stripe_sage",
+   "name": "Wide stripe, sage",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "stripes",
+   "colors": [
+    [
+     0.929,
+     0.902,
+     0.839
+    ],
+    [
+     0.616,
+     0.69,
+     0.561
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 0.16,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "scandinavian",
+    "classic"
+   ]
+  },
+  {
+   "id": "wall_stripe_blush",
+   "name": "Wide stripe, blush",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "stripes",
+   "colors": [
+    [
+     0.953,
+     0.906,
+     0.875
+    ],
+    [
+     0.894,
+     0.761,
+     0.729
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 0.14,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "vintage"
+   ]
+  },
+  {
+   "id": "wall_pinstripe_navy",
+   "name": "Pinstripe, navy",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "pinstripe",
+   "colors": [
+    [
+     0.18,
+     0.227,
+     0.333
+    ],
+    [
+     0.788,
+     0.706,
+     0.541
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 0.12,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "classic",
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "wall_floral_pink",
+   "name": "Small floral, pink",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "floral",
+   "colors": [
+    [
+     0.953,
+     0.918,
+     0.859
+    ],
+    [
+     0.886,
+     0.643,
+     0.651
+    ],
+    [
+     0.78,
+     0.482,
+     0.29
+    ]
+   ],
+   "scale": 0.14,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "vintage",
+    "rustic"
+   ]
+  },
+  {
+   "id": "wall_floral_blue",
+   "name": "Small floral, blue",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "floral",
+   "colors": [
+    [
+     0.933,
+     0.941,
+     0.925
+    ],
+    [
+     0.557,
+     0.659,
+     0.765
+    ],
+    [
+     0.851,
+     0.706,
+     0.29
+    ]
+   ],
+   "scale": 0.14,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "vintage",
+    "scandinavian"
+   ]
+  },
+  {
+   "id": "wall_botanical",
+   "name": "Botanical leaves",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "botanical",
+   "colors": [
+    [
+     0.933,
+     0.906,
+     0.843
+    ],
+    [
+     0.431,
+     0.58,
+     0.404
+    ],
+    [
+     0.247,
+     0.373,
+     0.251
+    ]
+   ],
+   "scale": 0.22,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "bohemian",
+    "scandinavian"
+   ]
+  },
+  {
+   "id": "wall_botanical_dark",
+   "name": "Botanical, dark green",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "botanical",
+   "colors": [
+    [
+     0.184,
+     0.267,
+     0.212
+    ],
+    [
+     0.49,
+     0.627,
+     0.431
+    ],
+    [
+     0.765,
+     0.827,
+     0.627
+    ]
+   ],
+   "scale": 0.24,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "bohemian",
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "wall_geometric",
+   "name": "Geometric triangles",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "geometric",
+   "colors": [
+    [
+     0.929,
+     0.894,
+     0.824
+    ],
+    [
+     0.827,
+     0.627,
+     0.247
+    ],
+    [
+     0.243,
+     0.431,
+     0.427
+    ]
+   ],
+   "scale": 0.3,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "mid_century",
+    "retro"
+   ]
+  },
+  {
+   "id": "wall_damask",
+   "name": "Damask",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "damask",
+   "colors": [
+    [
+     0.353,
+     0.141,
+     0.188
+    ],
+    [
+     0.722,
+     0.576,
+     0.353
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 0.32,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "classic"
+   ]
+  },
+  {
+   "id": "wall_damask_cream",
+   "name": "Damask, cream",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "damask",
+   "colors": [
+    [
+     0.937,
+     0.902,
+     0.824
+    ],
+    [
+     0.843,
+     0.769,
+     0.608
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 0.32,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "classic",
+    "vintage"
+   ]
+  },
+  {
+   "id": "wall_gingham",
+   "name": "Gingham, blue",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "gingham",
+   "colors": [
+    [
+     0.957,
+     0.949,
+     0.925
+    ],
+    [
+     0.616,
+     0.714,
+     0.816
+    ],
+    [
+     0.435,
+     0.561,
+     0.71
+    ]
+   ],
+   "scale": 0.08,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "rustic",
+    "vintage"
+   ]
+  },
+  {
+   "id": "wall_deco_fans",
+   "name": "Art deco fans",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "deco_fans",
+   "colors": [
+    [
+     0.133,
+     0.188,
+     0.247
+    ],
+    [
+     0.784,
+     0.651,
+     0.376
+    ],
+    [
+     0.878,
+     0.788,
+     0.529
+    ]
+   ],
+   "scale": 0.28,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "vintage",
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "wall_circles_70s",
+   "name": "70s circles",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "circles_70s",
+   "colors": [
+    [
+     0.914,
+     0.863,
+     0.753
+    ],
+    [
+     0.773,
+     0.416,
+     0.176
+    ],
+    [
+     0.478,
+     0.294,
+     0.165
+    ]
+   ],
+   "scale": 0.3,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "retro",
+    "mid_century"
+   ]
+  },
+  {
+   "id": "wall_memphis",
+   "name": "Memphis",
+   "group": "wallpaper",
+   "kind": "pattern",
+   "pattern": "memphis",
+   "colors": [
+    [
+     0.957,
+     0.949,
+     0.925
+    ],
+    [
+     0.914,
+     0.498,
+     0.639
+    ],
+    [
+     0.255,
+     0.722,
+     0.694
+    ]
+   ],
+   "scale": 0.28,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "retro"
+   ]
+  },
+  {
+   "id": "wall_panel_oak",
+   "name": "Oak panelling",
+   "group": "panelling",
+   "kind": "pattern",
+   "pattern": "wood_panel",
+   "colors": [
+    [
+     0.784,
+     0.608,
+     0.431
+    ],
+    [
+     0.718,
+     0.541,
+     0.369
+    ],
+    [
+     0.431,
+     0.31,
+     0.212
+    ]
+   ],
+   "scale": 0.16,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "Wood098",
+   "detail_mix": 0.6,
+   "styles": [
+    "rustic",
+    "scandinavian"
+   ]
+  },
+  {
+   "id": "wall_panel_walnut",
+   "name": "Walnut panelling",
+   "group": "panelling",
+   "kind": "pattern",
+   "pattern": "wood_panel",
+   "colors": [
+    [
+     0.42,
+     0.29,
+     0.208
+    ],
+    [
+     0.361,
+     0.247,
+     0.176
+    ],
+    [
+     0.18,
+     0.125,
+     0.098
+    ]
+   ],
+   "scale": 0.2,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "Wood098",
+   "detail_mix": 0.6,
+   "styles": [
+    "mid_century",
+    "classic"
+   ]
+  },
+  {
+   "id": "wall_wainscot_sage",
+   "name": "Wainscoting, white and sage",
+   "group": "panelling",
+   "kind": "pattern",
+   "pattern": "wainscot",
+   "colors": [
+    [
+     0.561,
+     0.659,
+     0.533
+    ],
+    [
+     0.945,
+     0.929,
+     0.894
+    ],
+    [
+     0.898,
+     0.875,
+     0.824
+    ]
+   ],
+   "scale": 0.6,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "classic",
+    "scandinavian"
+   ]
+  },
+  {
+   "id": "wall_wainscot_navy",
+   "name": "Wainscoting, navy and cream",
+   "group": "panelling",
+   "kind": "pattern",
+   "pattern": "wainscot",
+   "colors": [
+    [
+     0.937,
+     0.906,
+     0.839
+    ],
+    [
+     0.2,
+     0.255,
+     0.361
+    ],
+    [
+     0.165,
+     0.208,
+     0.286
+    ]
+   ],
+   "scale": 0.6,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "classic",
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "wall_wainscot_blush",
+   "name": "Wainscoting, blush",
+   "group": "panelling",
+   "kind": "pattern",
+   "pattern": "wainscot",
+   "colors": [
+    [
+     0.953,
+     0.91,
+     0.878
+    ],
+    [
+     0.851,
+     0.686,
+     0.659
+    ],
+    [
+     0.788,
+     0.604,
+     0.576
+    ]
+   ],
+   "scale": 0.55,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "vintage"
+   ]
+  },
+  {
+   "id": "wall_beadboard_white",
+   "name": "Beadboard, white",
+   "group": "panelling",
+   "kind": "pattern",
+   "pattern": "beadboard",
+   "colors": [
+    [
+     0.941,
+     0.925,
+     0.89
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 0.09,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "rustic",
+    "scandinavian"
+   ]
+  },
+  {
+   "id": "wall_beadboard_sage",
+   "name": "Beadboard, sage",
+   "group": "panelling",
+   "kind": "pattern",
+   "pattern": "beadboard",
+   "colors": [
+    [
+     0.561,
+     0.659,
+     0.533
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 0.09,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "rustic"
+   ]
+  },
+  {
+   "id": "wall_subway_white",
+   "name": "Subway tile, white",
+   "group": "tile",
+   "kind": "pattern",
+   "pattern": "subway",
+   "colors": [
+    [
+     0.949,
+     0.945,
+     0.925
+    ],
+    [
+     0.725,
+     0.706,
+     0.667
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 0.5,
+   "roughness": 0.25,
+   "jitter": 0.03,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "minimalist",
+    "industrial"
+   ]
+  },
+  {
+   "id": "wall_subway_green",
+   "name": "Subway tile, green",
+   "group": "tile",
+   "kind": "pattern",
+   "pattern": "subway",
+   "colors": [
+    [
+     0.435,
+     0.561,
+     0.471
+    ],
+    [
+     0.91,
+     0.89,
+     0.847
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 0.5,
+   "roughness": 0.25,
+   "jitter": 0.05,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "vintage",
+    "retro"
+   ]
+  },
+  {
+   "id": "wall_zellige_green",
+   "name": "Zellige tile, green",
+   "group": "tile",
+   "kind": "pattern",
+   "pattern": "zellige",
+   "colors": [
+    [
+     0.247,
+     0.478,
+     0.384
+    ],
+    [
+     0.361,
+     0.604,
+     0.494
+    ],
+    [
+     0.851,
+     0.831,
+     0.78
+    ]
+   ],
+   "scale": 0.1,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "bohemian",
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "wall_zellige_blue",
+   "name": "Zellige tile, blue",
+   "group": "tile",
+   "kind": "pattern",
+   "pattern": "zellige",
+   "colors": [
+    [
+     0.243,
+     0.424,
+     0.557
+    ],
+    [
+     0.361,
+     0.545,
+     0.682
+    ],
+    [
+     0.851,
+     0.831,
+     0.78
+    ]
+   ],
+   "scale": 0.1,
+   "roughness": 0.8,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "bohemian"
+   ]
+  },
+  {
+   "id": "wall_bath_tile",
+   "name": "Bathroom tile",
+   "group": "tile",
+   "kind": "texture",
+   "texture": "Tiles141",
+   "tile": 0.7,
+   "color": [
+    0.929,
+    0.929,
+    0.918
+   ],
+   "roughness": 0.3,
+   "normal": 0.35,
+   "styles": [
+    "minimalist"
+   ]
+  },
+  {
+   "id": "wall_brick_red",
+   "name": "Exposed brick",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "brick",
+   "colors": [
+    [
+     0.604,
+     0.329,
+     0.251
+    ],
+    [
+     0.69,
+     0.647,
+     0.588
+    ],
+    [
+     0.431,
+     0.227,
+     0.173
+    ]
+   ],
+   "scale": 0.5,
+   "roughness": 0.95,
+   "jitter": 0.1,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "industrial",
+    "rustic"
+   ]
+  },
+  {
+   "id": "wall_brick_white",
+   "name": "Whitewashed brick",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "brick",
+   "colors": [
+    [
+     0.914,
+     0.894,
+     0.855
+    ],
+    [
+     0.725,
+     0.686,
+     0.624
+    ],
+    [
+     0.827,
+     0.792,
+     0.733
+    ]
+   ],
+   "scale": 0.5,
+   "roughness": 0.95,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "scandinavian",
+    "rustic"
+   ]
+  },
+  {
+   "id": "wall_concrete",
+   "name": "Concrete",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "concrete",
+   "colors": [
+    [
+     0.635,
+     0.655,
+     0.667
+    ],
+    [
+     0.541,
+     0.565,
+     0.58
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 1.2,
+   "roughness": 0.9,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "industrial",
+    "minimalist"
+   ]
+  },
+  {
+   "id": "wall_limewash_sand",
+   "name": "Limewash, sand",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "limewash",
+   "colors": [
+    [
+     0.863,
+     0.804,
+     0.702
+    ],
+    [
+     0.725,
+     0.635,
+     0.494
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 1.6,
+   "roughness": 0.95,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "minimalist",
+    "bohemian"
+   ]
+  },
+  {
+   "id": "wall_limewash_terracotta",
+   "name": "Limewash, terracotta",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "limewash",
+   "colors": [
+    [
+     0.788,
+     0.541,
+     0.424
+    ],
+    [
+     0.627,
+     0.376,
+     0.247
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 1.6,
+   "roughness": 0.95,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "bohemian",
+    "rustic"
+   ]
+  },
+  {
+   "id": "wall_limewash_grey",
+   "name": "Limewash, grey",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "limewash",
+   "colors": [
+    [
+     0.741,
+     0.741,
+     0.722
+    ],
+    [
+     0.584,
+     0.592,
+     0.565
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 1.6,
+   "roughness": 0.95,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "minimalist",
+    "industrial"
+   ]
+  },
+  {
+   "id": "wall_marble_white",
+   "name": "Marble slab, white",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "marble",
+   "colors": [
+    [
+     0.933,
+     0.925,
+     0.91
+    ],
+    [
+     0.612,
+     0.604,
+     0.596
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 1.2,
+   "roughness": 0.2,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "modern_luxury",
+    "classic"
+   ]
+  },
+  {
+   "id": "wall_marble_green",
+   "name": "Marble slab, green",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "marble",
+   "colors": [
+    [
+     0.184,
+     0.318,
+     0.271
+    ],
+    [
+     0.843,
+     0.878,
+     0.839
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 1.0,
+   "roughness": 0.2,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "wall_cork",
+   "name": "Cork",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "cork",
+   "colors": [
+    [
+     0.722,
+     0.545,
+     0.369
+    ],
+    [
+     0.561,
+     0.4,
+     0.251
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 1.0,
+   "roughness": 1.0,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "mid_century",
+    "retro"
+   ]
+  },
+  {
+   "id": "wall_plaster",
+   "name": "Natural plaster",
+   "group": "stone",
+   "kind": "texture",
+   "texture": "Plaster001",
+   "tile": 2.5,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 0.9,
+   "normal": 0.6,
+   "styles": [
+    "rustic",
+    "minimalist"
+   ]
+  }
+ ],
+ "floors": [
+  {
+   "id": "floor_oak_light",
+   "name": "Light oak",
+   "group": "wood",
+   "kind": "texture",
+   "texture": "WoodFloor051",
+   "tile": 2.0,
+   "color": [
+    0.957,
+    0.886,
+    0.8
+   ],
+   "roughness": 0.7,
+   "normal": 0.6,
+   "styles": [
+    "scandinavian",
+    "minimalist"
+   ]
+  },
+  {
+   "id": "floor_oak",
+   "name": "Oak",
+   "group": "wood",
+   "kind": "texture",
+   "texture": "WoodFloor051",
+   "tile": 2.0,
+   "color": [
+    0.851,
+    0.737,
+    0.62
+   ],
+   "roughness": 0.7,
+   "normal": 0.6,
+   "styles": [
+    "rustic",
+    "classic"
+   ]
+  },
+  {
+   "id": "floor_honey",
+   "name": "Honey pine",
+   "group": "wood",
+   "kind": "texture",
+   "texture": "WoodFloor051",
+   "tile": 2.0,
+   "color": [
+    0.91,
+    0.718,
+    0.494
+   ],
+   "roughness": 0.7,
+   "normal": 0.6,
+   "styles": [
+    "rustic",
+    "retro"
+   ]
+  },
+  {
+   "id": "floor_walnut",
+   "name": "Walnut",
+   "group": "wood",
+   "kind": "texture",
+   "texture": "WoodFloor051",
+   "tile": 2.0,
+   "color": [
+    0.549,
+    0.416,
+    0.329
+   ],
+   "roughness": 0.7,
+   "normal": 0.6,
+   "styles": [
+    "mid_century",
+    "classic"
+   ]
+  },
+  {
+   "id": "floor_ash_grey",
+   "name": "Grey-washed ash",
+   "group": "wood",
+   "kind": "pattern",
+   "pattern": "boards",
+   "colors": [
+    [
+     0.725,
+     0.722,
+     0.698
+    ],
+    [
+     0.663,
+     0.659,
+     0.635
+    ],
+    [
+     0.467,
+     0.463,
+     0.435
+    ]
+   ],
+   "scale": 0.18,
+   "roughness": 0.6,
+   "jitter": 0.05,
+   "detail": "Wood098",
+   "detail_mix": 0.55,
+   "styles": [
+    "minimalist",
+    "industrial"
+   ]
+  },
+  {
+   "id": "floor_ebony",
+   "name": "Ebony stain",
+   "group": "wood",
+   "kind": "texture",
+   "texture": "WoodFloor051",
+   "tile": 2.0,
+   "color": [
+    0.353,
+    0.29,
+    0.259
+   ],
+   "roughness": 0.7,
+   "normal": 0.6,
+   "styles": [
+    "modern_luxury",
+    "industrial"
+   ]
+  },
+  {
+   "id": "floor_boards_white",
+   "name": "Painted boards, white",
+   "group": "wood",
+   "kind": "pattern",
+   "pattern": "boards",
+   "colors": [
+    [
+     0.918,
+     0.898,
+     0.859
+    ],
+    [
+     0.871,
+     0.843,
+     0.792
+    ],
+    [
+     0.725,
+     0.69,
+     0.635
+    ]
+   ],
+   "scale": 0.2,
+   "roughness": 0.6,
+   "jitter": 0.03,
+   "detail": "Wood098",
+   "detail_mix": 0.25,
+   "styles": [
+    "scandinavian",
+    "rustic"
+   ]
+  },
+  {
+   "id": "floor_boards_grey",
+   "name": "Painted boards, grey",
+   "group": "wood",
+   "kind": "pattern",
+   "pattern": "boards",
+   "colors": [
+    [
+     0.612,
+     0.604,
+     0.58
+    ],
+    [
+     0.557,
+     0.549,
+     0.525
+    ],
+    [
+     0.424,
+     0.416,
+     0.396
+    ]
+   ],
+   "scale": 0.2,
+   "roughness": 0.6,
+   "jitter": 0.03,
+   "detail": "Wood098",
+   "detail_mix": 0.25,
+   "styles": [
+    "rustic",
+    "vintage"
+   ]
+  },
+  {
+   "id": "floor_wide_oak",
+   "name": "Wide oak planks",
+   "group": "wood",
+   "kind": "pattern",
+   "pattern": "boards",
+   "colors": [
+    [
+     0.761,
+     0.58,
+     0.439
+    ],
+    [
+     0.69,
+     0.514,
+     0.388
+    ],
+    [
+     0.369,
+     0.263,
+     0.188
+    ]
+   ],
+   "scale": 0.24,
+   "roughness": 0.6,
+   "jitter": 0.08,
+   "detail": "Wood098",
+   "detail_mix": 0.7,
+   "styles": [
+    "rustic",
+    "scandinavian"
+   ]
+  },
+  {
+   "id": "floor_reclaimed",
+   "name": "Reclaimed planks",
+   "group": "wood",
+   "kind": "pattern",
+   "pattern": "boards",
+   "colors": [
+    [
+     0.541,
+     0.392,
+     0.282
+    ],
+    [
+     0.42,
+     0.298,
+     0.216
+    ],
+    [
+     0.2,
+     0.149,
+     0.114
+    ]
+   ],
+   "scale": 0.18,
+   "roughness": 0.6,
+   "jitter": 0.18,
+   "detail": "Wood098",
+   "detail_mix": 0.8,
+   "styles": [
+    "industrial",
+    "rustic"
+   ]
+  },
+  {
+   "id": "floor_herringbone_oak",
+   "name": "Herringbone, oak",
+   "group": "wood",
+   "kind": "pattern",
+   "pattern": "herringbone",
+   "colors": [
+    [
+     0.788,
+     0.612,
+     0.447
+    ],
+    [
+     0.722,
+     0.545,
+     0.388
+    ],
+    [
+     0.416,
+     0.302,
+     0.212
+    ]
+   ],
+   "scale": 0.09,
+   "roughness": 0.6,
+   "jitter": 0.08,
+   "detail": "Wood098",
+   "detail_mix": 0.6,
+   "styles": [
+    "classic",
+    "scandinavian"
+   ]
+  },
+  {
+   "id": "floor_herringbone_walnut",
+   "name": "Herringbone, walnut",
+   "group": "wood",
+   "kind": "pattern",
+   "pattern": "herringbone",
+   "colors": [
+    [
+     0.478,
+     0.333,
+     0.255
+    ],
+    [
+     0.416,
+     0.282,
+     0.212
+    ],
+    [
+     0.18,
+     0.125,
+     0.098
+    ]
+   ],
+   "scale": 0.09,
+   "roughness": 0.6,
+   "jitter": 0.08,
+   "detail": "Wood098",
+   "detail_mix": 0.6,
+   "styles": [
+    "classic",
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "floor_chevron_oak",
+   "name": "Chevron, oak",
+   "group": "wood",
+   "kind": "pattern",
+   "pattern": "chevron",
+   "colors": [
+    [
+     0.788,
+     0.627,
+     0.478
+    ],
+    [
+     0.71,
+     0.549,
+     0.4
+    ],
+    [
+     0.416,
+     0.302,
+     0.212
+    ]
+   ],
+   "scale": 0.45,
+   "roughness": 0.6,
+   "jitter": 0.08,
+   "detail": "Wood098",
+   "detail_mix": 0.6,
+   "styles": [
+    "modern_luxury",
+    "classic"
+   ]
+  },
+  {
+   "id": "floor_parquet",
+   "name": "Parquet squares",
+   "group": "wood",
+   "kind": "pattern",
+   "pattern": "parquet",
+   "colors": [
+    [
+     0.725,
+     0.541,
+     0.376
+    ],
+    [
+     0.647,
+     0.463,
+     0.314
+    ],
+    [
+     0.353,
+     0.243,
+     0.165
+    ]
+   ],
+   "scale": 0.5,
+   "roughness": 0.6,
+   "jitter": 0.08,
+   "detail": "Wood098",
+   "detail_mix": 0.6,
+   "styles": [
+    "vintage",
+    "mid_century"
+   ]
+  },
+  {
+   "id": "floor_marble_white",
+   "name": "White marble",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "marble",
+   "colors": [
+    [
+     0.937,
+     0.929,
+     0.914
+    ],
+    [
+     0.616,
+     0.608,
+     0.6
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 1.4,
+   "roughness": 0.15,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "modern_luxury",
+    "classic"
+   ]
+  },
+  {
+   "id": "floor_marble_green",
+   "name": "Green marble",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "marble",
+   "colors": [
+    [
+     0.18,
+     0.314,
+     0.267
+    ],
+    [
+     0.827,
+     0.871,
+     0.827
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 1.2,
+   "roughness": 0.15,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "floor_marble_black",
+   "name": "Black marble",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "marble",
+   "colors": [
+    [
+     0.137,
+     0.137,
+     0.145
+    ],
+    [
+     0.725,
+     0.706,
+     0.675
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 1.2,
+   "roughness": 0.15,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "modern_luxury",
+    "industrial"
+   ]
+  },
+  {
+   "id": "floor_terrazzo",
+   "name": "Terrazzo",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "terrazzo",
+   "colors": [
+    [
+     0.91,
+     0.89,
+     0.855
+    ],
+    [
+     0.706,
+     0.686,
+     0.651
+    ],
+    [
+     0.788,
+     0.561,
+     0.431
+    ]
+   ],
+   "scale": 0.5,
+   "roughness": 0.3,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "mid_century",
+    "retro"
+   ]
+  },
+  {
+   "id": "floor_terrazzo_pink",
+   "name": "Terrazzo, pink",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "terrazzo",
+   "colors": [
+    [
+     0.922,
+     0.812,
+     0.776
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.557,
+     0.62,
+     0.561
+    ]
+   ],
+   "scale": 0.5,
+   "roughness": 0.3,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "retro",
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "floor_concrete",
+   "name": "Polished concrete",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "concrete",
+   "colors": [
+    [
+     0.604,
+     0.616,
+     0.62
+    ],
+    [
+     0.518,
+     0.529,
+     0.541
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 1.5,
+   "roughness": 0.35,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "industrial",
+    "minimalist"
+   ]
+  },
+  {
+   "id": "floor_checker_bw",
+   "name": "Checkerboard, black and white",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "checker",
+   "colors": [
+    [
+     0.933,
+     0.922,
+     0.898
+    ],
+    [
+     0.165,
+     0.165,
+     0.173
+    ],
+    [
+     0.62,
+     0.604,
+     0.576
+    ]
+   ],
+   "scale": 0.35,
+   "roughness": 0.3,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "vintage",
+    "retro",
+    "classic"
+   ]
+  },
+  {
+   "id": "floor_checker_green",
+   "name": "Checkerboard, green and cream",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "checker",
+   "colors": [
+    [
+     0.929,
+     0.898,
+     0.824
+    ],
+    [
+     0.31,
+     0.431,
+     0.345
+    ],
+    [
+     0.62,
+     0.604,
+     0.576
+    ]
+   ],
+   "scale": 0.35,
+   "roughness": 0.3,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "vintage",
+    "bohemian"
+   ]
+  },
+  {
+   "id": "floor_hex_white",
+   "name": "Hexagon tile, white",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "hexagon",
+   "colors": [
+    [
+     0.945,
+     0.941,
+     0.925
+    ],
+    [
+     0.624,
+     0.612,
+     0.584
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 0.25,
+   "roughness": 0.3,
+   "jitter": 0.03,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "vintage",
+    "minimalist"
+   ]
+  },
+  {
+   "id": "floor_hex_terracotta",
+   "name": "Hexagon tile, terracotta",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "hexagon",
+   "colors": [
+    [
+     0.722,
+     0.412,
+     0.298
+    ],
+    [
+     0.851,
+     0.812,
+     0.753
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 0.3,
+   "roughness": 0.6,
+   "jitter": 0.1,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "bohemian",
+    "rustic"
+   ]
+  },
+  {
+   "id": "floor_encaustic_blue",
+   "name": "Encaustic tile, blue",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "encaustic",
+   "colors": [
+    [
+     0.937,
+     0.91,
+     0.855
+    ],
+    [
+     0.243,
+     0.424,
+     0.557
+    ],
+    [
+     0.141,
+     0.212,
+     0.294
+    ]
+   ],
+   "scale": 0.2,
+   "roughness": 0.4,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "bohemian",
+    "vintage"
+   ]
+  },
+  {
+   "id": "floor_encaustic_terracotta",
+   "name": "Encaustic tile, terracotta",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "encaustic",
+   "colors": [
+    [
+     0.937,
+     0.89,
+     0.808
+    ],
+    [
+     0.722,
+     0.412,
+     0.298
+    ],
+    [
+     0.29,
+     0.353,
+     0.282
+    ]
+   ],
+   "scale": 0.2,
+   "roughness": 0.4,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "bohemian",
+    "rustic"
+   ]
+  },
+  {
+   "id": "floor_terracotta",
+   "name": "Terracotta tile",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "tiles",
+   "colors": [
+    [
+     0.714,
+     0.416,
+     0.29
+    ],
+    [
+     0.812,
+     0.761,
+     0.69
+    ],
+    [
+     0.557,
+     0.29,
+     0.188
+    ]
+   ],
+   "scale": 0.3,
+   "roughness": 0.75,
+   "jitter": 0.12,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "rustic",
+    "bohemian"
+   ]
+  },
+  {
+   "id": "floor_slate",
+   "name": "Slate tile",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "tiles",
+   "colors": [
+    [
+     0.298,
+     0.314,
+     0.325
+    ],
+    [
+     0.227,
+     0.235,
+     0.243
+    ],
+    [
+     0.18,
+     0.196,
+     0.212
+    ]
+   ],
+   "scale": 0.45,
+   "roughness": 0.6,
+   "jitter": 0.1,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "industrial",
+    "rustic"
+   ]
+  },
+  {
+   "id": "floor_porcelain",
+   "name": "Large porcelain tile",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "tiles",
+   "colors": [
+    [
+     0.886,
+     0.871,
+     0.839
+    ],
+    [
+     0.788,
+     0.769,
+     0.729
+    ],
+    [
+     0.847,
+     0.824,
+     0.776
+    ]
+   ],
+   "scale": 0.6,
+   "roughness": 0.25,
+   "jitter": 0.02,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "minimalist",
+    "modern_luxury"
+   ]
+  },
+  {
+   "id": "floor_limestone",
+   "name": "Limestone flags",
+   "group": "stone",
+   "kind": "pattern",
+   "pattern": "tiles",
+   "colors": [
+    [
+     0.851,
+     0.812,
+     0.741
+    ],
+    [
+     0.718,
+     0.675,
+     0.596
+    ],
+    [
+     0.784,
+     0.733,
+     0.643
+    ]
+   ],
+   "scale": 0.6,
+   "roughness": 0.8,
+   "jitter": 0.07,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "rustic",
+    "classic"
+   ]
+  },
+  {
+   "id": "floor_bath_tile",
+   "name": "Bathroom tile",
+   "group": "stone",
+   "kind": "texture",
+   "texture": "Tiles141",
+   "tile": 0.9,
+   "color": [
+    0.894,
+    0.886,
+    0.867
+   ],
+   "roughness": 0.35,
+   "normal": 0.5,
+   "styles": [
+    "minimalist"
+   ]
+  },
+  {
+   "id": "floor_carpet_cream",
+   "name": "Carpet, cream",
+   "group": "soft",
+   "kind": "texture",
+   "texture": "Carpet016",
+   "tile": 0.6,
+   "color": [
+    0.91,
+    0.875,
+    0.812
+   ],
+   "roughness": 1.0,
+   "normal": 0.9,
+   "styles": [
+    "classic",
+    "minimalist"
+   ],
+   "albedo_texture": false
+  },
+  {
+   "id": "floor_carpet_grey",
+   "name": "Carpet, grey",
+   "group": "soft",
+   "kind": "texture",
+   "texture": "Carpet016",
+   "tile": 0.6,
+   "color": [
+    0.612,
+    0.624,
+    0.635
+   ],
+   "roughness": 1.0,
+   "normal": 0.9,
+   "styles": [
+    "minimalist",
+    "scandinavian"
+   ],
+   "albedo_texture": false
+  },
+  {
+   "id": "floor_carpet_navy",
+   "name": "Carpet, navy",
+   "group": "soft",
+   "kind": "texture",
+   "texture": "Carpet016",
+   "tile": 0.6,
+   "color": [
+    0.227,
+    0.271,
+    0.376
+   ],
+   "roughness": 1.0,
+   "normal": 0.9,
+   "styles": [
+    "classic",
+    "modern_luxury"
+   ],
+   "albedo_texture": false
+  },
+  {
+   "id": "floor_carpet_sage",
+   "name": "Carpet, sage",
+   "group": "soft",
+   "kind": "texture",
+   "texture": "Carpet016",
+   "tile": 0.6,
+   "color": [
+    0.525,
+    0.627,
+    0.486
+   ],
+   "roughness": 1.0,
+   "normal": 0.9,
+   "styles": [
+    "scandinavian",
+    "vintage"
+   ],
+   "albedo_texture": false
+  },
+  {
+   "id": "floor_carpet_blush",
+   "name": "Carpet, blush",
+   "group": "soft",
+   "kind": "texture",
+   "texture": "Carpet016",
+   "tile": 0.6,
+   "color": [
+    0.851,
+    0.702,
+    0.675
+   ],
+   "roughness": 1.0,
+   "normal": 0.9,
+   "styles": [
+    "vintage",
+    "modern_luxury"
+   ],
+   "albedo_texture": false
+  },
+  {
+   "id": "floor_carpet_rust",
+   "name": "Carpet, 70s rust",
+   "group": "soft",
+   "kind": "texture",
+   "texture": "Carpet016",
+   "tile": 0.6,
+   "color": [
+    0.635,
+    0.329,
+    0.173
+   ],
+   "roughness": 1.0,
+   "normal": 0.9,
+   "styles": [
+    "retro",
+    "mid_century"
+   ],
+   "albedo_texture": false
+  },
+  {
+   "id": "floor_cork",
+   "name": "Cork",
+   "group": "soft",
+   "kind": "pattern",
+   "pattern": "cork",
+   "colors": [
+    [
+     0.722,
+     0.545,
+     0.369
+    ],
+    [
+     0.576,
+     0.416,
+     0.263
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 1.0,
+   "roughness": 0.9,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "mid_century",
+    "retro"
+   ]
+  },
+  {
+   "id": "floor_sisal",
+   "name": "Sisal",
+   "group": "soft",
+   "kind": "pattern",
+   "pattern": "sisal",
+   "colors": [
+    [
+     0.804,
+     0.71,
+     0.553
+    ],
+    [
+     0.659,
+     0.557,
+     0.4
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "scale": 1.0,
+   "roughness": 1.0,
+   "jitter": 0.08,
+   "detail": "",
+   "detail_mix": 0.0,
+   "styles": [
+    "bohemian",
+    "scandinavian"
+   ]
+  }
+ ]
+}

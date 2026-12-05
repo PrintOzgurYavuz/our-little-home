@@ -17,6 +17,7 @@ const STRING_LIGHT_GALLERIES: Array[String] = ["G01_living_west", "U01_master_we
 const HOUSE_MATERIALS = preload("res://scripts/house/house_materials.gd")
 const FURNITURE_BUILDER = preload("res://scripts/house/villa_furniture.gd")
 const ARTWORK_BUILDER = preload("res://scripts/house/villa_artworks.gd")
+const VILLA_DECOR = preload("res://scripts/house/villa_decor.gd")
 
 var layout_data: Dictionary = {}
 
@@ -51,6 +52,15 @@ func _ready() -> void:
 	_build_stairwell_guardrails()
 	FURNITURE_BUILDER.new().build(self, layout_data)
 	ARTWORK_BUILDER.new().build(self, layout_data)
+	# Wall and floor finishes picked in Decorate (old saves: the original look).
+	add_to_group("villa_ground_floor")
+	VILLA_DECOR.apply_saved(get_tree())
+	if not SaveManager.room_finishes_changed.is_connected(_on_room_finishes_changed):
+		SaveManager.room_finishes_changed.connect(_on_room_finishes_changed)
+
+
+func _on_room_finishes_changed() -> void:
+	VILLA_DECOR.apply_saved(get_tree())
 
 
 func _load_layout() -> bool:
@@ -570,6 +580,7 @@ func _add_room_paint(panel: Node3D, face_normal: Vector2, length: float, height:
 		var paint: MeshInstance3D = MeshInstance3D.new()
 		paint.name = "RoomPaint_%s" % room_id
 		paint.add_to_group("villa_room_paint")
+		paint.set_meta("room_id", room_id)
 		var mesh: BoxMesh = BoxMesh.new()
 		mesh.size = Vector3(high - low, height, 0.003)
 		paint.mesh = mesh

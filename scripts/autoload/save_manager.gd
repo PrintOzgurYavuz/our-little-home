@@ -2,6 +2,7 @@ extends Node
 
 signal memories_changed
 signal letters_changed
+signal room_finishes_changed
 
 const DATA_DIRECTORY: String = "user://memories"
 const MEDIA_DIRECTORY: String = "user://memories/media"
@@ -12,6 +13,11 @@ const LETTER_CATEGORIES_FILE: String = "res://content/letters/categories.json"
 ## Places in the house where letters can be pinned, with how many letters fit.
 const LETTER_PIN_SPOTS: Dictionary = {"": 0, "fridge": 6, "corkboard": 6, "hallway": 6, "bedroom": 6}
 const SETTINGS_FILE: String = "user://settings.json"
+## Wall and floor finishes chosen per room (Decorate). Shared homes keep their
+## own copy in their home folder. A missing file means every room keeps its
+## original look.
+const DECOR_FILE: String = "user://decor.json"
+const FINISH_LIBRARY = preload("res://scripts/house/finish_library.gd")
 ## Shared homes keep their own memories, media and letters here, one folder
 ## per home id. The device home keeps using the folders above.
 const HOMES_DIRECTORY: String = "user://homes"
@@ -43,6 +49,9 @@ var current_user_id: String = ""
 var _memory_file: String = DATA_FILE
 var _media_directory: String = MEDIA_DIRECTORY
 var _letter_file: String = LETTER_DATA_FILE
+var _decor_file: String = DECOR_FILE
+var _room_finishes: Dictionary = {}
+var _decor_store_writable: bool = true
 
 
 func _ready() -> void:
@@ -66,6 +75,7 @@ func set_active_home(home_id: String) -> String:
 	_open_home_stores()
 	memories_changed.emit()
 	letters_changed.emit()
+	room_finishes_changed.emit()
 	return ""
 
 
@@ -88,17 +98,20 @@ func _open_home_stores() -> void:
 		_memory_file = DATA_FILE
 		_media_directory = MEDIA_DIRECTORY
 		_letter_file = LETTER_DATA_FILE
+		_decor_file = DECOR_FILE
 	else:
 		var home_directory: String = get_home_directory(active_home_id)
 		_memory_file = home_directory.path_join("memories.json")
 		_media_directory = home_directory.path_join("media")
 		_letter_file = home_directory.path_join("letters.json")
+		_decor_file = home_directory.path_join("decor.json")
 	for directory: String in [_media_directory, _letter_file.get_base_dir()]:
 		var directory_error: Error = DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
 		if directory_error != OK:
 			push_error("Could not create data directory %s (error %d)." % [directory, directory_error])
 	_load_memories()
 	_load_letters()
+	_load_room_finishes()
 
 
 # --- Homes kept only on this computer ----------------------------------------
@@ -1656,3 +1669,96 @@ func _create_memory_id() -> String:
 
 func _utc_timestamp() -> String:
 	return Time.get_datetime_string_from_system(true, true)
+
+
+# --- Room finishes (Decorate) --------------------------------------------------
+
+## room_id -> {"wall": finish_id, "floor": finish_id}; "" keeps the original.
+func get_room_finishes() -> Dictionary:
+	return _room_finishes.duplicate(true)
+
+
+func get_room_finish(room_id: String) -> Dictionary:
+	var entry: Dictionary = _room_finishes.get(room_id, {})
+	return {"wall": str(entry.get("wall", "")), "floor": str(entry.get("floor", ""))}
+
+
+## Saves one room's choice. Empty ids mean "original"; both empty forgets the room.
+func set_room_finish(room_id: String, wall_id: String, floor_id: String) -> String:
+	if not is_valid_room_key(room_id):
+		return "That room name is not valid."
+	if wall_id != "" and not FINISH_LIBRARY.has_finish(wall_id, "walls"):
+		return "Unknown wall finish '%s'." % wall_id
+	if floor_id != "" and not FINISH_LIBRARY.has_finish(floor_id, "floors"):
+		return "Unknown floor finish '%s'." % floor_id
+	if not _decor_store_writable:
+		return "Decoration choices are read-only because the saved file could not be read safely."
+	var next: Dictionary = _room_finishes.duplicate(true)
+	if wall_id == "" and floor_id == "":
+		next.erase(room_id)
+	else:
+		next[room_id] = {"wall": wall_id, "floor": floor_id}
+	var error: String = _write_document_store(_decor_file, {"schema_version": 1, "rooms": next}, "decoration")
+	if error != "":
+		return error
+	_room_finishes = next
+	room_finishes_changed.emit()
+	return ""
+
+
+static func is_valid_room_key(room_id: String) -> bool:
+	var pattern: RegEx = RegEx.new()
+	pattern.compile("^[a-z][a-z0-9_]{0,31}$")
+	return pattern.search(room_id) != null
+
+
+func _load_room_finishes() -> void:
+	_room_finishes = {}
+	_decor_store_writable = true
+	var primary_exists: bool = FileAccess.file_exists(_decor_file)
+	if primary_exists:
+		var primary: Dictionary = _read_json_document(_decor_file, "decoration")
+		if _is_valid_decor_document(primary):
+			_room_finishes = _clean_room_finishes(primary["data"]["rooms"])
+			return
+	var backup_path: String = _decor_file + ".bak"
+	if FileAccess.file_exists(backup_path):
+		var backup: Dictionary = _read_json_document(backup_path, "decoration backup")
+		if _is_valid_decor_document(backup):
+			_room_finishes = _clean_room_finishes(backup["data"]["rooms"])
+			# Keep a damaged primary file untouched and do not write over it.
+			_decor_store_writable = not primary_exists
+			push_warning("Loaded decoration choices from their previous saved copy.")
+			return
+	if primary_exists:
+		_decor_store_writable = false
+		push_warning("The decoration file could not be read; rooms keep their original look and the file was left untouched.")
+
+
+func _is_valid_decor_document(document: Dictionary) -> bool:
+	if not bool(document.get("ok", false)):
+		return false
+	var data: Dictionary = document["data"]
+	return (
+		(data.get("schema_version", null) is int or data.get("schema_version", null) is float)
+		and int(data["schema_version"]) == 1
+		and data.get("rooms", null) is Dictionary
+	)
+
+
+## Keeps well-formed entries only. Unknown finish ids are kept (a newer game
+## may know them) but are ignored when the villa is painted.
+func _clean_room_finishes(rooms: Dictionary) -> Dictionary:
+	var result: Dictionary = {}
+	for key: Variant in rooms:
+		if not key is String or not is_valid_room_key(key) or not rooms[key] is Dictionary:
+			continue
+		var entry: Dictionary = rooms[key]
+		var wall: Variant = entry.get("wall", "")
+		var floor_id: Variant = entry.get("floor", "")
+		if not wall is String or not floor_id is String:
+			continue
+		if wall == "" and floor_id == "":
+			continue
+		result[key] = {"wall": wall, "floor": floor_id}
+	return result

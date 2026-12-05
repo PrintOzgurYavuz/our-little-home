@@ -2151,3 +2151,42 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - Nothing is placed in the villa yet.
 - Next, when the user decides: second variants per style, then the wall paint and floor finishes and the Decorate mode.
   - The Decorate mode changes the villa and the save data, so it needs a new dated backup first.
+
+### 5 December 2026 --- Style variants 02-03, wall and floor finishes, Decorate mode
+
+- The user asked for the second and third variants of every style, then the wall and floor system with many different finishes, without stopping.
+- Variants: every style now has `_01`, `_02` and `_03` of all 21 types. `_02` is a new build; `_03` is a recolour.
+  - The modules are `families/style_<name>_more.py`.
+  - The library is now 898 assets. verify, Godot import and `asset_library_test` pass.
+- Backup before the villa and save changes:
+  - Tag `backup-2026-12-05-pre-decorate` (pushed).
+  - Folder `C:\Users\yavuz\OurLittleHome_Backups\2026-12-05_pre-decorate\`, which holds a git bundle, a project zip and a save-data zip.
+- Finishes: `content/finishes.json` is made by `tools/make_finishes.py`.
+  - Walls (60):
+    - 24 paints.
+    - 14 wallpapers.
+    - Panelling and wainscot.
+    - Tiles.
+    - Brick, concrete, limewash, marble, cork and plaster.
+  - Floors (39):
+    - Woods, including herringbone, chevron and parquet.
+    - Marble, terrazzo, checker, hexagon, encaustic, terracotta, slate and limestone.
+    - Carpets in six colours, cork and sisal.
+  - Kinds:
+    - Plain paint on plaster relief.
+    - A tinted CC0 photo texture.
+    - A pattern drawn by `shaders/finish_pattern.gdshader` (30 patterns, world-space, so they line up across walls).
+  - `scripts/house/finish_library.gd` reads the list and caches one material per finish.
+- Decorate mode:
+  - Pause menu → Decorate opens a panel at the right, starting in the room the player stands in.
+  - Choose the room, Walls or Floors, an optional group, then a swatch. The room changes at once.
+  - "Keep this look" saves. "Undo" and "Close" put back what was saved.
+  - Saved per room as `{schema_version: 1, rooms: {room_id: {wall, floor}}}` in `user://decor.json`, or in `homes/<id>/decor.json` for a shared home. The file is written atomically with a .bak copy. A damaged file is never overwritten.
+  - Old saves without the file keep today's look.
+  - `scripts/house/villa_decor.gd` swaps only materials on the existing villa meshes; nothing is rebuilt.
+- Tools:
+  - `tools/finish_showroom.tscn` shows all finishes page by page.
+  - `tools/decor_shot.tscn` shows chosen sets in real villa rooms without saving.
+  - The showroom light is warmer than the villa, so judge colours with `decor_shot`.
+- Tests: the new `tests/decorate_test.tscn` and all 15 existing tests pass.
+- Not done yet: decor choices stay on this device. They are not synced to the partner's device through Supabase.

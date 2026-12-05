@@ -9,6 +9,7 @@ func _ready() -> void:
 	$CenterContainer/PausePanel/PauseContents/MemoriesButton.pressed.connect(UIManager.open_memory_library)
 	$CenterContainer/PausePanel/PauseContents/LettersButton.pressed.connect(UIManager.open_letter_mailbox)
 	$CenterContainer/PausePanel/PauseContents/SettingsButton.pressed.connect(UIManager.open_settings)
+	_build_decorate_button()
 	_build_sync_row()
 	SyncManager.sync_status_changed.connect(_refresh_sync)
 	_refresh_sync()
@@ -17,6 +18,18 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if SyncManager.sync_status_changed.is_connected(_refresh_sync):
 		SyncManager.sync_status_changed.disconnect(_refresh_sync)
+
+
+## Decorate sits under Letters: pick wall and floor finishes for each room.
+func _build_decorate_button() -> void:
+	var contents: VBoxContainer = $CenterContainer/PausePanel/PauseContents
+	var button: Button = Button.new()
+	button.name = "DecorateButton"
+	button.text = "Decorate"
+	button.custom_minimum_size = Vector2(0, 44)
+	button.pressed.connect(UIManager.open_decorate)
+	contents.add_child(button)
+	contents.move_child(button, $CenterContainer/PausePanel/PauseContents/LettersButton.get_index() + 1)
 
 
 func _resume() -> void:

@@ -5,6 +5,7 @@ extends Node
 @onready var letter_ui: LetterUI = $LetterUI
 @onready var birthday_ending_ui: BirthdayEndingUI = $BirthdayEndingUI
 @onready var settings_panel: SettingsPanel = $SettingsPanel
+@onready var decorate_panel: DecoratePanel = $DecoratePanel
 
 
 func _ready() -> void:
@@ -16,6 +17,7 @@ func _ready() -> void:
 	UIManager.register_letter_ui(letter_ui)
 	UIManager.register_birthday_ending_ui(birthday_ending_ui)
 	UIManager.register_settings_panel(settings_panel)
+	UIManager.register_decorate_panel(decorate_panel)
 	AppManager.set_paused(false)
 	AudioManager.start_background_music()
 
@@ -26,3 +28,4 @@ func _exit_tree() -> void:
 	UIManager.unregister_letter_ui(letter_ui)
 	UIManager.unregister_birthday_ending_ui(birthday_ending_ui)
 	UIManager.unregister_settings_panel(settings_panel)
+	UIManager.unregister_decorate_panel(decorate_panel)

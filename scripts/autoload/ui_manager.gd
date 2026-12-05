@@ -11,6 +11,7 @@ var _birthday_ending_ui: BirthdayEndingUI
 var _settings_panel: SettingsPanel
 var _interaction_hud: InteractionHUD
 var _account_panel: Control
+var _decorate_panel: DecoratePanel
 
 
 func register_pause_menu(pause_menu: CanvasLayer) -> void:
@@ -50,6 +51,36 @@ func close_settings() -> void:
 
 func is_settings_open() -> bool:
 	return is_instance_valid(_settings_panel) and _settings_panel.is_open
+
+
+func register_decorate_panel(decorate_panel: DecoratePanel) -> void:
+	_decorate_panel = decorate_panel
+
+
+func unregister_decorate_panel(decorate_panel: DecoratePanel) -> void:
+	if _decorate_panel == decorate_panel:
+		_decorate_panel = null
+
+
+## Opens Decorate on the room the player stands in.
+func open_decorate() -> void:
+	if not is_instance_valid(_decorate_panel):
+		return
+	var start_room: String = ""
+	var villa: Node = get_tree().get_first_node_in_group("villa_ground_floor")
+	var player: Node = get_tree().get_first_node_in_group("player")
+	if villa != null and player is Node3D:
+		start_room = preload("res://scripts/house/villa_decor.gd").room_at(villa.get("layout_data"), (player as Node3D).global_position)
+	_decorate_panel.open_panel(start_room)
+
+
+func close_decorate() -> void:
+	if is_instance_valid(_decorate_panel):
+		_decorate_panel.close_panel()
+
+
+func is_decorate_open() -> bool:
+	return is_instance_valid(_decorate_panel) and _decorate_panel.is_open
 
 
 func register_account_panel(account_panel: Control) -> void:
@@ -92,6 +123,8 @@ func close_topmost_overlay() -> bool:
 		cancel_camera_import()
 	elif is_account_panel_open():
 		close_account_panel()
+	elif is_decorate_open():
+		close_decorate()
 	elif is_settings_open():
 		close_settings()
 	elif is_memory_ui_open():
@@ -175,6 +208,7 @@ func blocks_player_movement() -> bool:
 		or is_birthday_ending_open()
 		or is_settings_open()
 		or is_account_panel_open()
+		or is_decorate_open()
 	):
 		return true
 	var focus: Control = get_viewport().gui_get_focus_owner()
