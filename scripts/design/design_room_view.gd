@@ -123,6 +123,9 @@ func _collect_meshes() -> void:
 			continue
 		if is_ancestor_of(geometry):
 			continue
+		if _in_group_above(geometry, "live_partner"):
+			# The partner's character walks around: never cut, picked or a blocker.
+			continue
 		var box: AABB = geometry.global_transform * geometry.get_aabb()
 		_meshes.append([geometry, box, geometry.layers])
 
@@ -284,6 +287,15 @@ func _build_blockers() -> void:
 		add_child(body)
 		body.global_transform = mesh_instance.global_transform
 		_blockers.append(body)
+
+
+func _in_group_above(node: Node, group: String) -> bool:
+	var current: Node = node
+	while current != null and current != scene_root:
+		if current.is_in_group(group):
+			return true
+		current = current.get_parent()
+	return false
 
 
 func _in_place(node: Node) -> bool:

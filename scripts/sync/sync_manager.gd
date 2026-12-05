@@ -104,6 +104,11 @@ func sync_now() -> void:
 	_running = false
 
 
+## True while changes from the server are being written into the saves.
+func is_applying() -> bool:
+	return _applying
+
+
 func is_running() -> bool:
 	return _running
 

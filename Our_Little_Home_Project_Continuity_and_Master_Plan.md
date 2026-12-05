@@ -2414,3 +2414,20 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - **Blockers.** `DesignRoomView._build_blockers()` gives colliders to fixed meshes standing inside an indoor room (away from walls, above the floor, not in a furniture place). The ray stops on them and returns no target.
 - Checks: `tests/design_studio_test.tscn` covers the four (styles and variants, comparing with a model, a material and a wall, blockers per room with most pieces still pickable).
 
+### 5 December 2026 --- Live togetherness: see each other, changes in a second
+
+- Backup first: tag `backup-2026-12-05-pre-live-together`, plus a bundle and a save zip in `OurLittleHome_Backups/2026-12-05_pre-live-together/`.
+- Server: `supabase/migrations/20261209000000_live_home_channel.sql` (applied live). `live_home_topic_allowed(topic)` plus select and insert policies on `realtime.messages`, so only members of a home can use its private channel `home:<id>`.
+- Game:
+  - `LiveChannel` speaks the Realtime protocol: join, presence, broadcast, heartbeat, reconnect. Not-allowed answers stop; other server errors retry.
+  - `LiveSocket` wraps `WebSocketPeer`.
+  - Autoload `LiveHome` follows `SyncManager`'s home. It sends `move` (about 8 per second while moving) and `changed` (after a sync that sent our change). It shows the partner as an `Avatar` with a name label beside the player (group `live_partner`), plus notices and a pause-menu line.
+  - `SyncManager.is_applying()` keeps changes from the partner from bouncing back as hints.
+  - `DesignRoomView` ignores the partner's character.
+- Checks:
+  - `tests/live_home_test.tscn`, with a fake server.
+  - `tools/live_together_probe.tscn`, real server: 14/14.
+  - `tools/live_two_windows.tscn`: two real windows, separate `APPDATA` folders, the two test accounts. The partner was seen walking. A wall change arrived in 1–2 s.
+  - Full suite: 23 tests.
+- Not done: two different computers; collision between the two characters.
+

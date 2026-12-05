@@ -25,6 +25,14 @@ func _ready() -> void:
 	configuration_error = ""
 
 
+## The Realtime WebSocket address (with the public key), or "" offline.
+func realtime_url() -> String:
+	if not is_configured:
+		return ""
+	var base: String = _project_url.replace("https://", "wss://").replace("http://", "ws://")
+	return "%s/realtime/v1/websocket?apikey=%s&vsn=1.0.0" % [base, _public_key.uri_encode()]
+
+
 func request_json(
 	path: String,
 	method: HTTPClient.Method,

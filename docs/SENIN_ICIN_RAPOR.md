@@ -15,6 +15,32 @@ En yeni iş en üstte. Her başlıkta neyin bittiği, neyin denendiği ve neyin 
 
 ---
 
+## 5 Aralık akşam: Canlı birliktelik (aynı anda evde olmak)
+
+"Başla" dedin. Artık aynı ortak evi aynı anda açan iki kişi birbirini görüyor.
+
+- **"Naz is home":** Partner evi açınca ekranın üstünde kısa bir yazı çıkıyor. Çıkınca "left the home" diyor.
+- **Onun karakteri evde:** Partner gerçekten nasıl yürüyor, koşuyor ve dönüyorsa öyle görünüyor. Başının üstünde adı yazıyor. Fotoğraf taşıyorsa karakteri de elinde tutuyor.
+- **Menüdeyse gizleniyor:** Partner 8 saniye hareket etmezse (örneğin menüdeyse) karakteri gizleniyor, hareket edince geri geliyor.
+- **Değişiklikler hemen geliyor:** Biriniz Home Studio'da, anılarda ya da mektuplarda bir şey değiştirince diğerinde 1–2 saniyede görünüyor. Önceden 10–20 saniye sürüyordu.
+- **Duraklatma menüsü:** Senkron satırının altında "Together now: Naz is home" gibi bir satır var.
+- **Güvenlik:** Her evin kendi özel kanalı var. Sunucu sadece o evin üyelerini kanala alıyor. Başka bir evin kanalı ve girişsiz bağlantı reddediliyor; ikisini de gerçek sunucuda denedim. Kanaldan hiçbir şey kaydedilmiyor. Asıl kayıt yine normal senkronda.
+- **Sunucuya kural ekledim:** `20261209000000_live_home_channel.sql`'i Supabase'de çalıştırdım ("Success").
+- **Denendi:**
+  - Sahte sunucuyla yeni test: hepsi geçti.
+  - Gerçek sunucuda iki test hesabıyla 14/14 geçti. İkisi 0,4 saniyede bağlandı, bir hareket mesajı karşıya yaklaşık 80 ms'de ulaştı.
+  - **İki gerçek oyun penceresi:** Bu bilgisayarda iki ayrı oyun açtım. Her birinin kayıtları ve girişi ayrıydı, biri test-a, diğeri test-b ile "Test home A"daydı.
+    - B'nin ekranında A'nın karakteri salonda adıyla yürüdü ve koştu.
+    - A, Home Studio'da salonun duvar rengini değiştirdi; B'nin penceresinde 1–2 saniye sonra değişti. Sonra eski rengine geri koydum.
+  - 23 testin hepsi geçti.
+- **Emin olmadığım ve eksik olanlar:**
+  - İki **farklı bilgisayarda** henüz denenmedi. Ağ yolu aynı olduğu için çalışmasını bekliyorum ama görmedim. Sen ve Naz denediğinizde anlarız.
+  - Birbirinizin içinden geçebiliyorsunuz (çarpışma yok).
+  - Bir denemede test penceresi kapanırken takıldı. Sonraki iki denemede olmadı ve nedenini bilmiyorum.
+  - Günün ilk bağlantısında Supabase bir kez "MissingPartition" hatası verdi. Oyun bunu artık kendisi tekrar deniyor; birkaç saniye sonra düzeliyor.
+
+---
+
 ## 5 Aralık, maç sırasında: Home Studio'ya eklenenler
 
 "Biraz daha bir şeyler ekle" dedin. Studio'ya şunları ekledim:

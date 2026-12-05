@@ -12,12 +12,18 @@ func _ready() -> void:
 	_build_studio_hint()
 	_build_sync_row()
 	SyncManager.sync_status_changed.connect(_refresh_sync)
+	LiveHome.partners_changed.connect(_refresh_sync)
+	LiveHome.channel.connection_changed.connect(_refresh_sync)
 	_refresh_sync()
 
 
 func _exit_tree() -> void:
 	if SyncManager.sync_status_changed.is_connected(_refresh_sync):
 		SyncManager.sync_status_changed.disconnect(_refresh_sync)
+	if LiveHome.partners_changed.is_connected(_refresh_sync):
+		LiveHome.partners_changed.disconnect(_refresh_sync)
+	if LiveHome.channel.connection_changed.is_connected(_refresh_sync):
+		LiveHome.channel.connection_changed.disconnect(_refresh_sync)
 
 
 ## Furnishing and decorating moved to the Home Studio (the Study computer).
@@ -88,6 +94,10 @@ func _refresh_sync() -> void:
 			_sync_label.text = "Sync problem: %s" % SyncManager.detail
 		_:
 			_sync_label.text = _waiting_text("Everything is in sync%s." % (" (last at %s)" % SyncManager.last_synced_at if SyncManager.last_synced_at != "" else ""))
+	var live: String = LiveHome.status_text()
+	if live != "":
+		_sync_label.text += "
+" + live
 
 
 func _waiting_text(fallback: String) -> String:

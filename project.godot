@@ -26,6 +26,7 @@ AudioManager="*res://scripts/autoload/audio_manager.gd"
 BackendClient="*res://scripts/backend/backend_client.gd"
 SessionManager="*res://scripts/autoload/session_manager.gd"
 SyncManager="*res://scripts/sync/sync_manager.gd"
+LiveHome="*res://scripts/sync/live_home.gd"
 UIManager="*res://scripts/autoload/ui_manager.gd"
 
 [display]

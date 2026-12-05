@@ -65,7 +65,8 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Ev oluştururken seçim ("Bu evde kim olacaksın?") ve Ayarlar'dan değiştirme.
 - [x] Birinci şahısta kendi gövden görünmez ama gölgen yerde görünür. **V** ile omzunun arkasından kendini görürsün.
 - [x] Partner için hazırlık: karakterin konumu, yönü ve hızı küçük bir pakete dönüşüp başka bir bilgisayarda yumuşakça oynatılabiliyor. Testte doğrulandı.
-- [ ] Canlı birliktelik (aynı anda evde olmak, birbirini görmek, değişikliklerin anında gitmesi). Aşağıdaki nota bak.
+- [x] Canlı birliktelik: aynı anda evde olmak, birbirini görmek, değişikliklerin 1–2 saniyede gitmesi (5 Aralık akşam; `docs/LIVE_TOGETHER.md`). Gerçek sunucuda ve bu bilgisayarda iki oyun penceresiyle denendi.
+- [ ] Canlı birlikteliği iki farklı bilgisayarda denemek (sen ve Naz).
 
 **Canlı birliktelik mümkün mü? Evet, bence mümkün.**
 - **Yol:** Supabase Realtime. Her ev için bir kanal açılır; Godot buna `WebSocketPeer` ile bağlanır.
