@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **436** in **257** families (manifest written 2026-12-05 09:58).
+- Assets: **457** in **278** families (manifest written 2026-12-05 10:07).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -26,6 +26,7 @@ Contents:
 - [armchair_minimal](#armchair-minimal) (1)
 - [armchair_rustic](#armchair-rustic) (1)
 - [armchair_scandi](#armchair-scandi) (1)
+- [armchair_vintage](#armchair-vintage) (1)
 - [bar_cart](#bar-cart) (2)
 - [bar_stool](#bar-stool) (4)
 - [bathtub](#bathtub) (2)
@@ -39,6 +40,7 @@ Contents:
 - [bed_double_minimal](#bed-double-minimal) (1)
 - [bed_double_rustic](#bed-double-rustic) (1)
 - [bed_double_scandi](#bed-double-scandi) (1)
+- [bed_double_vintage](#bed-double-vintage) (1)
 - [bed_single](#bed-single) (5)
 - [bookshelf](#bookshelf) (4)
 - [bookshelf_boho](#bookshelf-boho) (1)
@@ -49,6 +51,7 @@ Contents:
 - [bookshelf_minimal](#bookshelf-minimal) (1)
 - [bookshelf_rustic](#bookshelf-rustic) (1)
 - [bookshelf_scandi](#bookshelf-scandi) (1)
+- [bookshelf_vintage](#bookshelf-vintage) (1)
 - [clothes_rail](#clothes-rail) (1)
 - [coat_stand](#coat-stand) (3)
 - [coffee_table](#coffee-table) (5)
@@ -60,6 +63,7 @@ Contents:
 - [coffee_table_minimal](#coffee-table-minimal) (1)
 - [coffee_table_rustic](#coffee-table-rustic) (1)
 - [coffee_table_scandi](#coffee-table-scandi) (1)
+- [coffee_table_vintage](#coffee-table-vintage) (1)
 - [console_table](#console-table) (4)
 - [desk](#desk) (4)
 - [desk_boho](#desk-boho) (1)
@@ -72,6 +76,7 @@ Contents:
 - [desk_chair_minimal](#desk-chair-minimal) (1)
 - [desk_chair_rustic](#desk-chair-rustic) (1)
 - [desk_chair_scandi](#desk-chair-scandi) (1)
+- [desk_chair_vintage](#desk-chair-vintage) (1)
 - [desk_classic](#desk-classic) (1)
 - [desk_industrial](#desk-industrial) (1)
 - [desk_luxury](#desk-luxury) (1)
@@ -79,6 +84,7 @@ Contents:
 - [desk_minimal](#desk-minimal) (1)
 - [desk_rustic](#desk-rustic) (1)
 - [desk_scandi](#desk-scandi) (1)
+- [desk_vintage](#desk-vintage) (1)
 - [dining_chair](#dining-chair) (6)
 - [dining_chair_boho](#dining-chair-boho) (1)
 - [dining_chair_classic](#dining-chair-classic) (1)
@@ -88,6 +94,7 @@ Contents:
 - [dining_chair_minimal](#dining-chair-minimal) (1)
 - [dining_chair_rustic](#dining-chair-rustic) (1)
 - [dining_chair_scandi](#dining-chair-scandi) (1)
+- [dining_chair_vintage](#dining-chair-vintage) (1)
 - [dining_table](#dining-table) (5)
 - [dining_table_boho](#dining-table-boho) (1)
 - [dining_table_classic](#dining-table-classic) (1)
@@ -97,6 +104,7 @@ Contents:
 - [dining_table_minimal](#dining-table-minimal) (1)
 - [dining_table_rustic](#dining-table-rustic) (1)
 - [dining_table_scandi](#dining-table-scandi) (1)
+- [dining_table_vintage](#dining-table-vintage) (1)
 - [dresser](#dresser) (4)
 - [dresser_boho](#dresser-boho) (1)
 - [dresser_classic](#dresser-classic) (1)
@@ -106,6 +114,7 @@ Contents:
 - [dresser_minimal](#dresser-minimal) (1)
 - [dresser_rustic](#dresser-rustic) (1)
 - [dresser_scandi](#dresser-scandi) (1)
+- [dresser_vintage](#dresser-vintage) (1)
 - [dressing_table](#dressing-table) (2)
 - [kids_table](#kids-table) (1)
 - [nightstand](#nightstand) (4)
@@ -117,6 +126,7 @@ Contents:
 - [nightstand_minimal](#nightstand-minimal) (1)
 - [nightstand_rustic](#nightstand-rustic) (1)
 - [nightstand_scandi](#nightstand-scandi) (1)
+- [nightstand_vintage](#nightstand-vintage) (1)
 - [piano](#piano) (2)
 - [pouf](#pouf) (3)
 - [rocking_chair](#rocking-chair) (1)
@@ -130,6 +140,7 @@ Contents:
 - [side_table_minimal](#side-table-minimal) (1)
 - [side_table_rustic](#side-table-rustic) (1)
 - [side_table_scandi](#side-table-scandi) (1)
+- [side_table_vintage](#side-table-vintage) (1)
 - [sideboard](#sideboard) (3)
 - [sideboard_boho](#sideboard-boho) (1)
 - [sideboard_classic](#sideboard-classic) (1)
@@ -139,6 +150,7 @@ Contents:
 - [sideboard_minimal](#sideboard-minimal) (1)
 - [sideboard_rustic](#sideboard-rustic) (1)
 - [sideboard_scandi](#sideboard-scandi) (1)
+- [sideboard_vintage](#sideboard-vintage) (1)
 - [sofa](#sofa) (6)
 - [sofa_boho](#sofa-boho) (1)
 - [sofa_classic](#sofa-classic) (1)
@@ -148,6 +160,7 @@ Contents:
 - [sofa_minimal](#sofa-minimal) (1)
 - [sofa_rustic](#sofa-rustic) (1)
 - [sofa_scandi](#sofa-scandi) (1)
+- [sofa_vintage](#sofa-vintage) (1)
 - [toilet](#toilet) (2)
 - [toy_chest](#toy-chest) (1)
 - [tv_unit](#tv-unit) (4)
@@ -159,6 +172,7 @@ Contents:
 - [tv_unit_minimal](#tv-unit-minimal) (1)
 - [tv_unit_rustic](#tv-unit-rustic) (1)
 - [tv_unit_scandi](#tv-unit-scandi) (1)
+- [tv_unit_vintage](#tv-unit-vintage) (1)
 - [vanity](#vanity) (4)
 - [wardrobe](#wardrobe) (4)
 - [wardrobe_boho](#wardrobe-boho) (1)
@@ -169,6 +183,7 @@ Contents:
 - [wardrobe_minimal](#wardrobe-minimal) (1)
 - [wardrobe_rustic](#wardrobe-rustic) (1)
 - [wardrobe_scandi](#wardrobe-scandi) (1)
+- [wardrobe_vintage](#wardrobe-vintage) (1)
 - [coffee_machine](#coffee-machine) (2)
 - [kettle](#kettle) (1)
 - [refrigerator](#refrigerator) (4)
@@ -189,6 +204,7 @@ Contents:
 - [floor_lamp_minimal](#floor-lamp-minimal) (1)
 - [floor_lamp_rustic](#floor-lamp-rustic) (1)
 - [floor_lamp_scandi](#floor-lamp-scandi) (1)
+- [floor_lamp_vintage](#floor-lamp-vintage) (1)
 - [floor_mirror](#floor-mirror) (2)
 - [fruit_bowl](#fruit-bowl) (1)
 - [gift_box](#gift-box) (2)
@@ -203,6 +219,7 @@ Contents:
 - [pendant_lamp_minimal](#pendant-lamp-minimal) (1)
 - [pendant_lamp_rustic](#pendant-lamp-rustic) (1)
 - [pendant_lamp_scandi](#pendant-lamp-scandi) (1)
+- [pendant_lamp_vintage](#pendant-lamp-vintage) (1)
 - [pet_bed](#pet-bed) (2)
 - [photo_frame](#photo-frame) (4)
 - [record_player](#record-player) (3)
@@ -215,6 +232,7 @@ Contents:
 - [rug_minimal](#rug-minimal) (1)
 - [rug_rustic](#rug-rustic) (1)
 - [rug_scandi](#rug-scandi) (1)
+- [rug_vintage](#rug-vintage) (1)
 - [table_lamp](#table-lamp) (6)
 - [table_lamp_boho](#table-lamp-boho) (1)
 - [table_lamp_classic](#table-lamp-classic) (1)
@@ -224,6 +242,7 @@ Contents:
 - [table_lamp_minimal](#table-lamp-minimal) (1)
 - [table_lamp_rustic](#table-lamp-rustic) (1)
 - [table_lamp_scandi](#table-lamp-scandi) (1)
+- [table_lamp_vintage](#table-lamp-vintage) (1)
 - [teepee](#teepee) (1)
 - [towel_stand](#towel-stand) (2)
 - [toy](#toy) (6)
@@ -236,6 +255,7 @@ Contents:
 - [wall_art_minimal](#wall-art-minimal) (1)
 - [wall_art_rustic](#wall-art-rustic) (1)
 - [wall_art_scandi](#wall-art-scandi) (1)
+- [wall_art_vintage](#wall-art-vintage) (1)
 - [wall_clock](#wall-clock) (3)
 - [wall_mirror](#wall-mirror) (4)
 - [wall_shelf](#wall-shelf) (3)
@@ -250,6 +270,7 @@ Contents:
 - [plant_minimal](#plant-minimal) (1)
 - [plant_rustic](#plant-rustic) (1)
 - [plant_scandi](#plant-scandi) (1)
+- [plant_vintage](#plant-vintage) (1)
 - [planter](#planter) (4)
 - [bbq](#bbq) (4)
 - [bird_bath](#bird-bath) (2)
@@ -422,6 +443,19 @@ Contents:
 | `armchair_scandi_01` | Scandi birch lounge chair | 0.73 × 0.82 × 0.95 | 1328 | box | generated | ok | ok |
 
 - `armchair_scandi_01` (`assets/models/furniture/armchair_scandi_01.glb`): Open birch frame lounge chair with dusty blue cushions and a sheepskin.
+
+## armchair_vintage
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/armchair_vintage.blend`.
+- Contact sheet: [armchair_vintage.jpg](asset_previews/armchair_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `armchair_vintage_01` | Deco club chair | 0.86 × 0.86 × 0.74 | 1700 | box | generated | ok | ok |
+
+- `armchair_vintage_01` (`assets/models/furniture/armchair_vintage_01.glb`): Tan leather club chair with barrel arms on a walnut ring.
 
 ## bar_cart
 
@@ -620,6 +654,19 @@ Contents:
 
 - `bed_double_scandi_01` (`assets/models/furniture/bed_double_scandi_01.glb`): Birch bed with a slatted headboard, sage and white linen and a sheepskin pillow.
 
+## bed_double_vintage
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bed_double_vintage.blend`.
+- Contact sheet: [bed_double_vintage.jpg](asset_previews/bed_double_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bed_double_vintage_01` | Brass bedstead | 1.59 × 2.14 × 1.45 | 3156 | box | generated | ok | ok |
+
+- `bed_double_vintage_01` (`assets/models/furniture/bed_double_vintage_01.glb`): Brass bed with ball finials and a faded rose quilt.
+
 ## bed_single
 
 - Category `furniture`, priority P1, room: girl's and boy's rooms.
@@ -764,6 +811,19 @@ Contents:
 | `bookshelf_scandi_01` | Scandi ladder shelf | 0.84 × 0.55 × 1.81 | 1180 | box | generated | ok | ok |
 
 - `bookshelf_scandi_01` (`assets/models/furniture/bookshelf_scandi_01.glb`): Leaning birch ladder shelf with books, a basket and plants.
+
+## bookshelf_vintage
+
+- Category `furniture`, priority P3, room: living, study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bookshelf_vintage.blend`.
+- Contact sheet: [bookshelf_vintage.jpg](asset_previews/bookshelf_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bookshelf_vintage_01` | Waterfall bookcase | 1.00 × 0.32 × 1.50 | 882 | box | generated | ok | ok |
+
+- `bookshelf_vintage_01` (`assets/models/furniture/bookshelf_vintage_01.glb`): Deco bookcase with stepped rounded sides, books and a bust.
 
 ## clothes_rail
 
@@ -919,6 +979,19 @@ Contents:
 | `coffee_table_scandi_01` | Scandi round tray table | 0.90 × 0.90 × 0.55 | 1412 | box | generated | ok | ok |
 
 - `coffee_table_scandi_01` (`assets/models/furniture/coffee_table_scandi_01.glb`): Round birch tray-top coffee table with a white lower shelf, vase, book and candle.
+
+## coffee_table_vintage
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/coffee_table_vintage.blend`.
+- Contact sheet: [coffee_table_vintage.jpg](asset_previews/coffee_table_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `coffee_table_vintage_01` | Deco racetrack table | 1.16 × 0.61 × 0.64 | 744 | box | generated | ok | ok |
+
+- `coffee_table_vintage_01` (`assets/models/furniture/coffee_table_vintage_01.glb`): Rounded walnut coffee table with a black band on a stepped base.
 
 ## console_table
 
@@ -1096,6 +1169,19 @@ Contents:
 
 - `desk_chair_scandi_01` (`assets/models/furniture/desk_chair_scandi_01.glb`): White shell chair on birch legs with a sage seat pad.
 
+## desk_chair_vintage
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_chair_vintage.blend`.
+- Contact sheet: [desk_chair_vintage.jpg](asset_previews/desk_chair_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_chair_vintage_01` | Deco tank chair | 0.62 × 0.53 × 0.85 | 524 | box | generated | ok | ok |
+
+- `desk_chair_vintage_01` (`assets/models/furniture/desk_chair_vintage_01.glb`): Walnut-sided tank chair with green upholstery.
+
 ## desk_classic
 
 - Category `furniture`, priority P3, room: study.
@@ -1186,6 +1272,19 @@ Contents:
 | `desk_scandi_01` | Scandi writing desk | 1.20 × 0.60 × 1.14 | 436 | box | generated | ok | ok |
 
 - `desk_scandi_01` (`assets/models/furniture/desk_scandi_01.glb`): Birch desk with a drawer, a shelf upstand, books and a mug.
+
+## desk_vintage
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_vintage.blend`.
+- Contact sheet: [desk_vintage.jpg](asset_previews/desk_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_vintage_01` | Deco waterfall desk | 1.31 × 0.62 × 1.12 | 572 | box | generated | ok | ok |
+
+- `desk_vintage_01` (`assets/models/furniture/desk_vintage_01.glb`): Walnut desk with a rounded drawer pedestal and a green lamp.
 
 ## dining_chair
 
@@ -1315,6 +1414,19 @@ Contents:
 
 - `dining_chair_scandi_01` (`assets/models/furniture/dining_chair_scandi_01.glb`): Birch spindle-back chair with a woven cord seat.
 
+## dining_chair_vintage
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_chair_vintage.blend`.
+- Contact sheet: [dining_chair_vintage.jpg](asset_previews/dining_chair_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_chair_vintage_01` | Bentwood café chair | 0.45 × 0.48 × 0.97 | 1212 | box | generated | ok | ok |
+
+- `dining_chair_vintage_01` (`assets/models/furniture/dining_chair_vintage_01.glb`): Black bentwood chair with a round cane seat.
+
 ## dining_table
 
 - Category `furniture`, priority P1, room: kitchen / dining.
@@ -1441,6 +1553,19 @@ Contents:
 
 - `dining_table_scandi_01` (`assets/models/furniture/dining_table_scandi_01.glb`): Oval birch dining table on splayed legs with a fruit bowl.
 
+## dining_table_vintage
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_table_vintage.blend`.
+- Contact sheet: [dining_table_vintage.jpg](asset_previews/dining_table_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_table_vintage_01` | Painted pedestal table | 1.10 × 1.10 × 0.99 | 1876 | box | generated | ok | ok |
+
+- `dining_table_vintage_01` (`assets/models/furniture/dining_table_vintage_01.glb`): Chalk-white round table on a turned column with scrolled feet.
+
 ## dresser
 
 - Category `furniture`, priority P2, room: master, study, living.
@@ -1563,6 +1688,19 @@ Contents:
 | `dresser_scandi_01` | Scandi chest of drawers | 0.92 × 0.48 × 1.30 | 960 | box | generated | ok | ok |
 
 - `dresser_scandi_01` (`assets/models/furniture/dresser_scandi_01.glb`): White four-drawer chest with a birch top and a framed print.
+
+## dresser_vintage
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dresser_vintage.blend`.
+- Contact sheet: [dresser_vintage.jpg](asset_previews/dresser_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dresser_vintage_01` | Waterfall vanity | 1.10 × 0.47 × 1.58 | 1550 | box | generated | ok | ok |
+
+- `dresser_vintage_01` (`assets/models/furniture/dresser_vintage_01.glb`): Rounded walnut vanity with chrome pulls and a large round mirror.
 
 ## dressing_table
 
@@ -1715,6 +1853,19 @@ Contents:
 | `nightstand_scandi_01` | Scandi nightstand | 0.47 × 0.43 × 0.82 | 1712 | box | generated | ok | ok |
 
 - `nightstand_scandi_01` (`assets/models/furniture/nightstand_scandi_01.glb`): Birch nightstand with a drawer, an open shelf and a little paper lamp.
+
+## nightstand_vintage
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/nightstand_vintage.blend`.
+- Contact sheet: [nightstand_vintage.jpg](asset_previews/nightstand_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `nightstand_vintage_01` | Painted bedside | 0.51 × 0.42 × 0.88 | 1396 | box | generated | ok | ok |
+
+- `nightstand_vintage_01` (`assets/models/furniture/nightstand_vintage_01.glb`): Chalk-white bedside with a curved apron and a glass knob.
 
 ## piano
 
@@ -1899,6 +2050,19 @@ Contents:
 
 - `side_table_scandi_01` (`assets/models/furniture/side_table_scandi_01.glb`): Birch three-legged stool table with a paper candle.
 
+## side_table_vintage
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/side_table_vintage.blend`.
+- Contact sheet: [side_table_vintage.jpg](asset_previews/side_table_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `side_table_vintage_01` | Painted lace table | 0.54 × 0.54 × 0.82 | 2660 | box | generated | ok | ok |
+
+- `side_table_vintage_01` (`assets/models/furniture/side_table_vintage_01.glb`): Chalk-white side table with turned legs, a scalloped apron and a doily.
+
 ## sideboard
 
 - Category `furniture`, priority P1, room: living.
@@ -2019,6 +2183,19 @@ Contents:
 | `sideboard_scandi_01` | Scandi sideboard | 1.62 × 0.50 × 1.10 | 2704 | box | generated | ok | ok |
 
 - `sideboard_scandi_01` (`assets/models/furniture/sideboard_scandi_01.glb`): White sideboard with a birch top, round knobs, a blue vase and a paper lamp.
+
+## sideboard_vintage
+
+- Category `furniture`, priority P3, room: dining, living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sideboard_vintage.blend`.
+- Contact sheet: [sideboard_vintage.jpg](asset_previews/sideboard_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sideboard_vintage_01` | Deco sideboard | 1.62 × 0.53 × 1.10 | 1388 | box | generated | ok | ok |
+
+- `sideboard_vintage_01` (`assets/models/furniture/sideboard_vintage_01.glb`): Rounded walnut sideboard with chrome bands and bar handles.
 
 ## sofa
 
@@ -2147,6 +2324,19 @@ Contents:
 | `sofa_scandi_01` | Scandi linen sofa | 2.10 × 0.96 × 0.88 | 2428 | box | generated | ok | ok |
 
 - `sofa_scandi_01` (`assets/models/furniture/sofa_scandi_01.glb`): Light linen three-seater on birch legs with sage and blue pillows and a sheepskin.
+
+## sofa_vintage
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sofa_vintage.blend`.
+- Contact sheet: [sofa_vintage.jpg](asset_previews/sofa_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sofa_vintage_01` | Camelback sofa | 2.04 × 0.94 × 0.87 | 4196 | box | generated | ok | ok |
+
+- `sofa_vintage_01` (`assets/models/furniture/sofa_vintage_01.glb`): Faded rose camelback sofa with rolled arms and a pleated skirt.
 
 ## toilet
 
@@ -2300,6 +2490,19 @@ Contents:
 
 - `tv_unit_scandi_01` (`assets/models/furniture/tv_unit_scandi_01.glb`): Birch TV unit with slatted doors and an open middle shelf.
 
+## tv_unit_vintage
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/tv_unit_vintage.blend`.
+- Contact sheet: [tv_unit_vintage.jpg](asset_previews/tv_unit_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `tv_unit_vintage_01` | Radiogram console | 1.52 × 0.49 × 0.96 | 1324 | box | generated | ok | ok |
+
+- `tv_unit_vintage_01` (`assets/models/furniture/tv_unit_vintage_01.glb`): Rounded walnut console with chrome bands and a cathedral radio.
+
 ## vanity
 
 - Category `furniture`, priority P2, room: ensuite, WC.
@@ -2442,6 +2645,19 @@ Contents:
 | `wardrobe_scandi_01` | Scandi wardrobe | 1.22 × 0.63 × 2.00 | 832 | box | generated | ok | ok |
 
 - `wardrobe_scandi_01` (`assets/models/furniture/wardrobe_scandi_01.glb`): White two-door wardrobe on birch legs with birch knobs.
+
+## wardrobe_vintage
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/wardrobe_vintage.blend`.
+- Contact sheet: [wardrobe_vintage.jpg](asset_previews/wardrobe_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wardrobe_vintage_01` | Deco wardrobe | 1.42 × 0.63 × 1.95 | 1272 | box | generated | ok | ok |
+
+- `wardrobe_vintage_01` (`assets/models/furniture/wardrobe_vintage_01.glb`): Rounded walnut wardrobe with chrome bars and a round mirror.
 
 ## coffee_machine
 
@@ -2735,6 +2951,19 @@ Contents:
 
 - `floor_lamp_scandi_01` (`assets/models/decor/floor_lamp_scandi_01.glb`): Birch tripod floor lamp with a white linen drum shade.
 
+## floor_lamp_vintage
+
+- Category `decor`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/floor_lamp_vintage.blend`.
+- Contact sheet: [floor_lamp_vintage.jpg](asset_previews/floor_lamp_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `floor_lamp_vintage_01` | Deco torchère | 0.46 × 0.46 × 1.73 | 1030 | cylinder | generated | ok | ok |
+
+- `floor_lamp_vintage_01` (`assets/models/decor/floor_lamp_vintage_01.glb`): Chrome uplighter with a frosted bowl on a stepped base.
+
 ## floor_mirror
 
 - Category `decor`, priority P3, room: bedroom, hall.
@@ -2936,6 +3165,20 @@ Contents:
 
 - `pendant_lamp_scandi_01` (`assets/models/decor/pendant_lamp_scandi_01.glb`): Round ribbed paper lantern on a white cord.
 
+## pendant_lamp_vintage
+
+- Category `decor`, priority P3, room: ceiling.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/pendant_lamp_vintage.blend`.
+- Contact sheet: [pendant_lamp_vintage.jpg](asset_previews/pendant_lamp_vintage.jpg)
+- Note: Ceiling lamp: the top of the model touches the ceiling.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `pendant_lamp_vintage_01` | Tiered glass pendant | 0.61 × 0.61 × 0.74 | 1416 | none | generated | ok | ok |
+
+- `pendant_lamp_vintage_01` (`assets/models/decor/pendant_lamp_vintage_01.glb`): Three frosted glass tiers on chrome rods.
+
 ## pet_bed
 
 - Category `decor`, priority P3, room: living, bedrooms.
@@ -3117,6 +3360,19 @@ Contents:
 
 - `rug_scandi_01` (`assets/models/decor/rug_scandi_01.glb`): Cream wool rug with grey diamonds, a blue stripe and fringes.
 
+## rug_vintage
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/rug_vintage.blend`.
+- Contact sheet: [rug_vintage.jpg](asset_previews/rug_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `rug_vintage_01` | Deco fan rug | 2.40 × 1.60 × 0.02 | 752 | none | generated | ok | ok |
+
+- `rug_vintage_01` (`assets/models/decor/rug_vintage_01.glb`): Cream rug with a black border and gold fan corners.
+
 ## table_lamp
 
 - Category `decor`, priority P3, room: nightstands, desks.
@@ -3243,6 +3499,19 @@ Contents:
 | `table_lamp_scandi_01` | Scandi ceramic lamp | 0.33 × 0.33 × 0.48 | 728 | cylinder | generated | ok | ok |
 
 - `table_lamp_scandi_01` (`assets/models/decor/table_lamp_scandi_01.glb`): Sage ceramic lamp with a pleated shade.
+
+## table_lamp_vintage
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/table_lamp_vintage.blend`.
+- Contact sheet: [table_lamp_vintage.jpg](asset_previews/table_lamp_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `table_lamp_vintage_01` | Leaded glass lamp | 0.45 × 0.45 × 0.54 | 966 | cylinder | generated | ok | ok |
+
+- `table_lamp_vintage_01` (`assets/models/decor/table_lamp_vintage_01.glb`): Dome lamp of green, amber and rose glass on a bronze base.
 
 ## teepee
 
@@ -3426,6 +3695,20 @@ Contents:
 | `wall_art_scandi_01` | Scandi botanical print | 0.50 × 0.03 × 0.70 | 300 | none | generated | ok | ok |
 
 - `wall_art_scandi_01` (`assets/models/decor/wall_art_scandi_01.glb`): Botanical leaf print in a slim birch frame.
+
+## wall_art_vintage
+
+- Category `decor`, priority P3, room: any wall.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/wall_art_vintage.blend`.
+- Contact sheet: [wall_art_vintage.jpg](asset_previews/wall_art_vintage.jpg)
+- Note: Hangs on a wall; origin at the bottom centre, back at +Y.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wall_art_vintage_01` | Sunburst mirror | 0.95 × 0.04 × 0.95 | 968 | none | generated | ok | ok |
+
+- `wall_art_vintage_01` (`assets/models/decor/wall_art_vintage_01.glb`): Round mirror with gilt sunburst rays.
 
 ## wall_clock
 
@@ -3649,6 +3932,19 @@ Contents:
 | `plant_scandi_01` | Fiddle leaf fig | 0.47 × 0.47 × 1.62 | 1120 | cylinder | generated | ok | ok |
 
 - `plant_scandi_01` (`assets/models/plants/plant_scandi_01.glb`): Fiddle leaf fig in a seagrass basket.
+
+## plant_vintage
+
+- Category `plants`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/plants/plant_vintage.blend`.
+- Contact sheet: [plant_vintage.jpg](asset_previews/plant_vintage.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `plant_vintage_01` | Plant on a column | 0.79 × 0.77 × 1.68 | 1340 | cylinder | generated | ok | ok |
+
+- `plant_vintage_01` (`assets/models/plants/plant_vintage_01.glb`): Leafy plant in a green urn on a fluted column.
 
 ## planter
 

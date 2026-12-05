@@ -1447,6 +1447,49 @@
    }
   },
   {
+   "id": "floor_lamp_vintage_01",
+   "name": "Deco torch\u00e8re",
+   "family": "floor_lamp_vintage",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "vintage",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chrome uplighter with a frosted bowl on a stepped base.",
+   "blend": "assets/blender/decor/floor_lamp_vintage.blend",
+   "glb": "assets/models/decor/floor_lamp_vintage_01.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_vintage_01.glb",
+   "size_m": [
+    0.462,
+    0.462,
+    1.726
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1030,
+   "materials": [
+    "metal_black",
+    "chrome",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_mirror_01",
    "name": "Arched leaning mirror",
    "family": "floor_mirror",
@@ -2274,6 +2317,48 @@
    "notes": "Ceiling lamp: the top of the model touches the ceiling.",
    "anchors": {},
    "preview": "docs/asset_previews/pendant_lamp_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_vintage_01",
+   "name": "Tiered glass pendant",
+   "family": "pendant_lamp_vintage",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "vintage",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Three frosted glass tiers on chrome rods.",
+   "blend": "assets/blender/decor/pendant_lamp_vintage.blend",
+   "glb": "assets/models/decor/pendant_lamp_vintage_01.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_vintage_01.glb",
+   "size_m": [
+    0.612,
+    0.612,
+    0.74
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1416,
+   "materials": [
+    "chrome",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -3233,6 +3318,49 @@
    }
   },
   {
+   "id": "rug_vintage_01",
+   "name": "Deco fan rug",
+   "family": "rug_vintage",
+   "group": "living",
+   "type": "rug",
+   "style": "vintage",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Cream rug with a black border and gold fan corners.",
+   "blend": "assets/blender/decor/rug_vintage.blend",
+   "glb": "assets/models/decor/rug_vintage_01.glb",
+   "res_path": "res://assets/models/decor/rug_vintage_01.glb",
+   "size_m": [
+    2.4,
+    1.6,
+    0.016
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 752,
+   "materials": [
+    "cream",
+    "charcoal",
+    "mustard",
+    "deco_green"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "table_lamp_01",
    "name": "Glazed gourd lamp",
    "family": "table_lamp",
@@ -3804,6 +3932,50 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/table_lamp_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_vintage_01",
+   "name": "Leaded glass lamp",
+   "family": "table_lamp_vintage",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "vintage",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Dome lamp of green, amber and rose glass on a bronze base.",
+   "blend": "assets/blender/decor/table_lamp_vintage.blend",
+   "glb": "assets/models/decor/table_lamp_vintage_01.glb",
+   "res_path": "res://assets/models/decor/table_lamp_vintage_01.glb",
+   "size_m": [
+    0.448,
+    0.448,
+    0.54
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 966,
+   "materials": [
+    "wood_dark",
+    "deco_green",
+    "mustard",
+    "faded_rose",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -4723,6 +4895,47 @@
    "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
    "anchors": {},
    "preview": "docs/asset_previews/wall_art_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_vintage_01",
+   "name": "Sunburst mirror",
+   "family": "wall_art_vintage",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "vintage",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round mirror with gilt sunburst rays.",
+   "blend": "assets/blender/decor/wall_art_vintage.blend",
+   "glb": "assets/models/decor/wall_art_vintage_01.glb",
+   "res_path": "res://assets/models/decor/wall_art_vintage_01.glb",
+   "size_m": [
+    0.948,
+    0.037,
+    0.952
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 968,
+   "materials": [
+    "gold",
+    "mirror"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -5693,6 +5906,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/armchair_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_vintage_01",
+   "name": "Deco club chair",
+   "family": "armchair_vintage",
+   "group": "living",
+   "type": "armchair",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Tan leather club chair with barrel arms on a walnut ring.",
+   "blend": "assets/blender/furniture/armchair_vintage.blend",
+   "glb": "assets/models/furniture/armchair_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/armchair_vintage_01.glb",
+   "size_m": [
+    0.864,
+    0.86,
+    0.736
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1700,
+   "materials": [
+    "wood_walnut",
+    "leather_tan",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -6786,6 +7041,50 @@
    }
   },
   {
+   "id": "bed_double_vintage_01",
+   "name": "Brass bedstead",
+   "family": "bed_double_vintage",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Brass bed with ball finials and a faded rose quilt.",
+   "blend": "assets/blender/furniture/bed_double_vintage.blend",
+   "glb": "assets/models/furniture/bed_double_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/bed_double_vintage_01.glb",
+   "size_m": [
+    1.59,
+    2.14,
+    1.446
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3156,
+   "materials": [
+    "chalk_white",
+    "faded_rose",
+    "cream",
+    "metal_black",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bed_single_01",
    "name": "Little house bed",
    "family": "bed_single",
@@ -7566,6 +7865,52 @@
    }
   },
   {
+   "id": "bookshelf_vintage_01",
+   "name": "Waterfall bookcase",
+   "family": "bookshelf_vintage",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Deco bookcase with stepped rounded sides, books and a bust.",
+   "blend": "assets/blender/furniture/bookshelf_vintage.blend",
+   "glb": "assets/models/furniture/bookshelf_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_vintage_01.glb",
+   "size_m": [
+    1.0,
+    0.32,
+    1.5
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 882,
+   "materials": [
+    "wood_walnut",
+    "deco_green",
+    "faded_rose",
+    "leather_tan",
+    "cream",
+    "charcoal",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "clothes_rail_01",
    "name": "Brass clothes rail",
    "family": "clothes_rail",
@@ -8271,6 +8616,50 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/coffee_table_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_vintage_01",
+   "name": "Deco racetrack table",
+   "family": "coffee_table_vintage",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rounded walnut coffee table with a black band on a stepped base.",
+   "blend": "assets/blender/furniture/coffee_table_vintage.blend",
+   "glb": "assets/models/furniture/coffee_table_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_vintage_01.glb",
+   "size_m": [
+    1.16,
+    0.61,
+    0.64
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 744,
+   "materials": [
+    "metal_black",
+    "wood_walnut",
+    "glass",
+    "deco_green",
+    "faded_rose"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -9145,6 +9534,47 @@
    }
   },
   {
+   "id": "desk_chair_vintage_01",
+   "name": "Deco tank chair",
+   "family": "desk_chair_vintage",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut-sided tank chair with green upholstery.",
+   "blend": "assets/blender/furniture/desk_chair_vintage.blend",
+   "glb": "assets/models/furniture/desk_chair_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_vintage_01.glb",
+   "size_m": [
+    0.62,
+    0.525,
+    0.852
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 524,
+   "materials": [
+    "wood_walnut",
+    "deco_green"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_classic_01",
    "name": "Partners' desk",
    "family": "desk_classic",
@@ -9453,6 +9883,52 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/desk_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_vintage_01",
+   "name": "Deco waterfall desk",
+   "family": "desk_vintage",
+   "group": "study",
+   "type": "desk",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Walnut desk with a rounded drawer pedestal and a green lamp.",
+   "blend": "assets/blender/furniture/desk_vintage.blend",
+   "glb": "assets/models/furniture/desk_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/desk_vintage_01.glb",
+   "size_m": [
+    1.31,
+    0.62,
+    1.12
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 572,
+   "materials": [
+    "wood_walnut",
+    "chrome",
+    "metal_black",
+    "brass",
+    "deco_green",
+    "faded_rose",
+    "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -10027,6 +10503,47 @@
    }
   },
   {
+   "id": "dining_chair_vintage_01",
+   "name": "Bentwood caf\u00e9 chair",
+   "family": "dining_chair_vintage",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Black bentwood chair with a round cane seat.",
+   "blend": "assets/blender/furniture/dining_chair_vintage.blend",
+   "glb": "assets/models/furniture/dining_chair_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_vintage_01.glb",
+   "size_m": [
+    0.452,
+    0.48,
+    0.975
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1212,
+   "materials": [
+    "metal_black",
+    "rattan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_table_01",
    "name": "Farmhouse oak table",
    "family": "dining_table",
@@ -10566,6 +11083,49 @@
    }
   },
   {
+   "id": "dining_table_vintage_01",
+   "name": "Painted pedestal table",
+   "family": "dining_table_vintage",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk-white round table on a turned column with scrolled feet.",
+   "blend": "assets/blender/furniture/dining_table_vintage.blend",
+   "glb": "assets/models/furniture/dining_table_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/dining_table_vintage_01.glb",
+   "size_m": [
+    1.1,
+    1.1,
+    0.99
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1876,
+   "materials": [
+    "chalk_white",
+    "glass",
+    "flower_pink",
+    "flower_cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dresser_01",
    "name": "Six-drawer chest",
    "family": "dresser",
@@ -11064,6 +11624,52 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/dresser_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_vintage_01",
+   "name": "Waterfall vanity",
+   "family": "dresser_vintage",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rounded walnut vanity with chrome pulls and a large round mirror.",
+   "blend": "assets/blender/furniture/dresser_vintage.blend",
+   "glb": "assets/models/furniture/dresser_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/dresser_vintage_01.glb",
+   "size_m": [
+    1.1,
+    0.472,
+    1.58
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1550,
+   "materials": [
+    "metal_black",
+    "wood_walnut",
+    "chrome",
+    "mirror",
+    "glass",
+    "flower_pink",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -11704,6 +12310,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/nightstand_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_vintage_01",
+   "name": "Painted bedside",
+   "family": "nightstand_vintage",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk-white bedside with a curved apron and a glass knob.",
+   "blend": "assets/blender/furniture/nightstand_vintage.blend",
+   "glb": "assets/models/furniture/nightstand_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/nightstand_vintage_01.glb",
+   "size_m": [
+    0.51,
+    0.419,
+    0.88
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1396,
+   "materials": [
+    "chalk_white",
+    "glass",
+    "faded_rose",
+    "flower_pink"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -12489,6 +13138,49 @@
    }
   },
   {
+   "id": "side_table_vintage_01",
+   "name": "Painted lace table",
+   "family": "side_table_vintage",
+   "group": "living",
+   "type": "side_table",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Chalk-white side table with turned legs, a scalloped apron and a doily.",
+   "blend": "assets/blender/furniture/side_table_vintage.blend",
+   "glb": "assets/models/furniture/side_table_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/side_table_vintage_01.glb",
+   "size_m": [
+    0.54,
+    0.54,
+    0.82
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2660,
+   "materials": [
+    "chalk_white",
+    "macrame",
+    "glass",
+    "flower_pink"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "sideboard_01",
    "name": "Oak slatted sideboard",
    "family": "sideboard",
@@ -12962,6 +13654,51 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sideboard_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_vintage_01",
+   "name": "Deco sideboard",
+   "family": "sideboard_vintage",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rounded walnut sideboard with chrome bands and bar handles.",
+   "blend": "assets/blender/furniture/sideboard_vintage.blend",
+   "glb": "assets/models/furniture/sideboard_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/sideboard_vintage_01.glb",
+   "size_m": [
+    1.62,
+    0.528,
+    1.1
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1388,
+   "materials": [
+    "metal_black",
+    "wood_walnut",
+    "chrome",
+    "ash",
+    "glass",
+    "deco_green"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -13563,6 +14300,47 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sofa_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_vintage_01",
+   "name": "Camelback sofa",
+   "family": "sofa_vintage",
+   "group": "living",
+   "type": "sofa",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Faded rose camelback sofa with rolled arms and a pleated skirt.",
+   "blend": "assets/blender/furniture/sofa_vintage.blend",
+   "glb": "assets/models/furniture/sofa_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/sofa_vintage_01.glb",
+   "size_m": [
+    2.036,
+    0.938,
+    0.87
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 4196,
+   "materials": [
+    "faded_rose",
+    "chalk_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -14214,6 +14992,51 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/tv_unit_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_vintage_01",
+   "name": "Radiogram console",
+   "family": "tv_unit_vintage",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rounded walnut console with chrome bands and a cathedral radio.",
+   "blend": "assets/blender/furniture/tv_unit_vintage.blend",
+   "glb": "assets/models/furniture/tv_unit_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_vintage_01.glb",
+   "size_m": [
+    1.52,
+    0.492,
+    0.96
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1324,
+   "materials": [
+    "metal_black",
+    "wood_walnut",
+    "chrome",
+    "ash",
+    "linen",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -14894,6 +15717,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/wardrobe_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_vintage_01",
+   "name": "Deco wardrobe",
+   "family": "wardrobe_vintage",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "vintage",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Rounded walnut wardrobe with chrome bars and a round mirror.",
+   "blend": "assets/blender/furniture/wardrobe_vintage.blend",
+   "glb": "assets/models/furniture/wardrobe_vintage_01.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_vintage_01.glb",
+   "size_m": [
+    1.42,
+    0.628,
+    1.95
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1272,
+   "materials": [
+    "metal_black",
+    "wood_walnut",
+    "chrome",
+    "mirror"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -17936,6 +18802,51 @@
    }
   },
   {
+   "id": "plant_vintage_01",
+   "name": "Plant on a column",
+   "family": "plant_vintage",
+   "group": "plants",
+   "type": "plant",
+   "style": "vintage",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Leafy plant in a green urn on a fluted column.",
+   "blend": "assets/blender/plants/plant_vintage.blend",
+   "glb": "assets/models/plants/plant_vintage_01.glb",
+   "res_path": "res://assets/models/plants/plant_vintage_01.glb",
+   "size_m": [
+    0.788,
+    0.768,
+    1.679
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1340,
+   "materials": [
+    "chalk_white",
+    "deco_green",
+    "soil",
+    "stem",
+    "leaf_dark",
+    "leaf"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "planter_01",
    "name": "Urn with ball shrub",
    "family": "planter",
@@ -18316,7 +19227,7 @@
    }
   }
  ],
- "generated": "2026-12-05 09:58",
+ "generated": "2026-12-05 10:07",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",
