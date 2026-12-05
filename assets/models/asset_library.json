@@ -1151,6 +1151,49 @@
    }
   },
   {
+   "id": "floor_lamp_scandi_01",
+   "name": "Scandi tripod lamp",
+   "family": "floor_lamp_scandi",
+   "group": "lighting",
+   "type": "floor_lamp",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Birch tripod floor lamp with a white linen drum shade.",
+   "blend": "assets/blender/decor/floor_lamp_scandi.blend",
+   "glb": "assets/models/decor/floor_lamp_scandi_01.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_scandi_01.glb",
+   "size_m": [
+    0.551,
+    0.537,
+    1.638
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 568,
+   "materials": [
+    "birch",
+    "brass",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_mirror_01",
    "name": "Arched leaning mirror",
    "family": "floor_mirror",
@@ -1682,6 +1725,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/pendant_lamp_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "pendant_lamp_scandi_01",
+   "name": "Paper lantern pendant",
+   "family": "pendant_lamp_scandi",
+   "group": "lighting",
+   "type": "pendant_lamp",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "ceiling",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round ribbed paper lantern on a white cord.",
+   "blend": "assets/blender/decor/pendant_lamp_scandi.blend",
+   "glb": "assets/models/decor/pendant_lamp_scandi_01.glb",
+   "res_path": "res://assets/models/decor/pendant_lamp_scandi_01.glb",
+   "size_m": [
+    0.51,
+    0.51,
+    0.98
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1120,
+   "materials": [
+    "matte_white",
+    "lampshade",
+    "linen_shadow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Ceiling lamp: the top of the model touches the ceiling.",
+   "anchors": {},
+   "preview": "docs/asset_previews/pendant_lamp_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -2339,6 +2424,48 @@
    }
   },
   {
+   "id": "rug_scandi_01",
+   "name": "Scandi wool rug",
+   "family": "rug_scandi",
+   "group": "living",
+   "type": "rug",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Cream wool rug with grey diamonds, a blue stripe and fringes.",
+   "blend": "assets/blender/decor/rug_scandi.blend",
+   "glb": "assets/models/decor/rug_scandi_01.glb",
+   "res_path": "res://assets/models/decor/rug_scandi_01.glb",
+   "size_m": [
+    2.5,
+    1.7,
+    0.015
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1220,
+   "materials": [
+    "sheepskin",
+    "felt_grey",
+    "dusty_blue"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "table_lamp_01",
    "name": "Glazed gourd lamp",
    "family": "table_lamp",
@@ -2610,6 +2737,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/table_lamp_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_scandi_01",
+   "name": "Scandi ceramic lamp",
+   "family": "table_lamp_scandi",
+   "group": "lighting",
+   "type": "table_lamp",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Sage ceramic lamp with a pleated shade.",
+   "blend": "assets/blender/decor/table_lamp_scandi.blend",
+   "glb": "assets/models/decor/table_lamp_scandi_01.glb",
+   "res_path": "res://assets/models/decor/table_lamp_scandi_01.glb",
+   "size_m": [
+    0.325,
+    0.325,
+    0.484
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 728,
+   "materials": [
+    "sage",
+    "brass",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -3222,6 +3392,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/wall_art_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_art_scandi_01",
+   "name": "Scandi botanical print",
+   "family": "wall_art_scandi",
+   "group": "decor",
+   "type": "wall_art",
+   "style": "scandinavian",
+   "category": "decor",
+   "room": "any wall",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Botanical leaf print in a slim birch frame.",
+   "blend": "assets/blender/decor/wall_art_scandi.blend",
+   "glb": "assets/models/decor/wall_art_scandi_01.glb",
+   "res_path": "res://assets/models/decor/wall_art_scandi_01.glb",
+   "size_m": [
+    0.5,
+    0.031,
+    0.7
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 300,
+   "materials": [
+    "birch",
+    "matte_white",
+    "sage",
+    "leaf_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; origin at the bottom centre, back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_art_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -3897,6 +4110,48 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/armchair_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_scandi_01",
+   "name": "Scandi birch lounge chair",
+   "family": "armchair_scandi",
+   "group": "living",
+   "type": "armchair",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Open birch frame lounge chair with dusty blue cushions and a sheepskin.",
+   "blend": "assets/blender/furniture/armchair_scandi.blend",
+   "glb": "assets/models/furniture/armchair_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/armchair_scandi_01.glb",
+   "size_m": [
+    0.73,
+    0.82,
+    0.947
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1328,
+   "materials": [
+    "birch",
+    "dusty_blue",
+    "sheepskin"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -4674,6 +4929,50 @@
    }
   },
   {
+   "id": "bed_double_scandi_01",
+   "name": "Scandi slatted bed",
+   "family": "bed_double_scandi",
+   "group": "bedroom",
+   "type": "bed_double",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Birch bed with a slatted headboard, sage and white linen and a sheepskin pillow.",
+   "blend": "assets/blender/furniture/bed_double_scandi.blend",
+   "glb": "assets/models/furniture/bed_double_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/bed_double_scandi_01.glb",
+   "size_m": [
+    1.665,
+    2.1,
+    1.0
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3352,
+   "materials": [
+    "birch",
+    "matte_white",
+    "sage",
+    "sheepskin",
+    "dusty_blue"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_double_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "bed_single_01",
    "name": "Little house bed",
    "family": "bed_single",
@@ -5118,6 +5417,52 @@
    }
   },
   {
+   "id": "bookshelf_scandi_01",
+   "name": "Scandi ladder shelf",
+   "family": "bookshelf_scandi",
+   "group": "living",
+   "type": "bookshelf",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living, study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Leaning birch ladder shelf with books, a basket and plants.",
+   "blend": "assets/blender/furniture/bookshelf_scandi.blend",
+   "glb": "assets/models/furniture/bookshelf_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_scandi_01.glb",
+   "size_m": [
+    0.84,
+    0.546,
+    1.808
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1180,
+   "materials": [
+    "birch",
+    "dusty_blue",
+    "matte_white",
+    "sage",
+    "wicker",
+    "linen",
+    "leaf"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "clothes_rail_01",
    "name": "Brass clothes rail",
    "family": "clothes_rail",
@@ -5512,6 +5857,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/coffee_table_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_scandi_01",
+   "name": "Scandi round tray table",
+   "family": "coffee_table_scandi",
+   "group": "living",
+   "type": "coffee_table",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Round birch tray-top coffee table with a white lower shelf, vase, book and candle.",
+   "blend": "assets/blender/furniture/coffee_table_scandi.blend",
+   "glb": "assets/models/furniture/coffee_table_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_scandi_01.glb",
+   "size_m": [
+    0.904,
+    0.904,
+    0.547
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1412,
+   "materials": [
+    "birch",
+    "matte_white",
+    "sage",
+    "dusty_blue"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -6043,6 +6431,48 @@
    }
   },
   {
+   "id": "desk_chair_scandi_01",
+   "name": "Scandi shell chair",
+   "family": "desk_chair_scandi",
+   "group": "study",
+   "type": "desk_chair",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White shell chair on birch legs with a sage seat pad.",
+   "blend": "assets/blender/furniture/desk_chair_scandi.blend",
+   "glb": "assets/models/furniture/desk_chair_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_scandi_01.glb",
+   "size_m": [
+    0.5,
+    0.5,
+    0.746
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 512,
+   "materials": [
+    "birch",
+    "matte_white",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_chair_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "desk_minimal_01",
    "name": "Minimal desk",
    "family": "desk_minimal",
@@ -6080,6 +6510,50 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/desk_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_scandi_01",
+   "name": "Scandi writing desk",
+   "family": "desk_scandi",
+   "group": "study",
+   "type": "desk",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "study",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Birch desk with a drawer, a shelf upstand, books and a mug.",
+   "blend": "assets/blender/furniture/desk_scandi.blend",
+   "glb": "assets/models/furniture/desk_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/desk_scandi_01.glb",
+   "size_m": [
+    1.2,
+    0.6,
+    1.14
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 436,
+   "materials": [
+    "birch",
+    "matte_white",
+    "dusty_blue",
+    "sage",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -6365,6 +6839,47 @@
    }
   },
   {
+   "id": "dining_chair_scandi_01",
+   "name": "Scandi spindle chair",
+   "family": "dining_chair_scandi",
+   "group": "dining",
+   "type": "dining_chair",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Birch spindle-back chair with a woven cord seat.",
+   "blend": "assets/blender/furniture/dining_chair_scandi.blend",
+   "glb": "assets/models/furniture/dining_chair_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_scandi_01.glb",
+   "size_m": [
+    0.452,
+    0.476,
+    0.801
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 536,
+   "materials": [
+    "birch",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_chair_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dining_table_01",
    "name": "Farmhouse oak table",
    "family": "dining_table",
@@ -6605,6 +7120,50 @@
    }
   },
   {
+   "id": "dining_table_scandi_01",
+   "name": "Scandi oval table",
+   "family": "dining_table_scandi",
+   "group": "dining",
+   "type": "dining_table",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "dining",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Oval birch dining table on splayed legs with a fruit bowl.",
+   "blend": "assets/blender/furniture/dining_table_scandi.blend",
+   "glb": "assets/models/furniture/dining_table_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/dining_table_scandi_01.glb",
+   "size_m": [
+    1.8,
+    0.9,
+    0.824
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 928,
+   "materials": [
+    "birch",
+    "ceramic_white",
+    "rust",
+    "flower_yellow",
+    "leaf_light"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dining_table_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "dresser_01",
    "name": "Six-drawer chest",
    "family": "dresser",
@@ -6802,6 +7361,49 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/dresser_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_scandi_01",
+   "name": "Scandi chest of drawers",
+   "family": "dresser_scandi",
+   "group": "bedroom",
+   "type": "dresser",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White four-drawer chest with a birch top and a framed print.",
+   "blend": "assets/blender/furniture/dresser_scandi.blend",
+   "glb": "assets/models/furniture/dresser_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/dresser_scandi_01.glb",
+   "size_m": [
+    0.92,
+    0.48,
+    1.3
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 960,
+   "materials": [
+    "birch",
+    "matte_white",
+    "wood_dark",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -7131,6 +7733,51 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/nightstand_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_scandi_01",
+   "name": "Scandi nightstand",
+   "family": "nightstand_scandi",
+   "group": "bedroom",
+   "type": "nightstand",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Birch nightstand with a drawer, an open shelf and a little paper lamp.",
+   "blend": "assets/blender/furniture/nightstand_scandi.blend",
+   "glb": "assets/models/furniture/nightstand_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/nightstand_scandi_01.glb",
+   "size_m": [
+    0.47,
+    0.433,
+    0.82
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1712,
+   "materials": [
+    "birch",
+    "matte_white",
+    "wood_dark",
+    "sage",
+    "lampshade",
+    "linen_shadow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -7620,6 +8267,47 @@
    }
   },
   {
+   "id": "side_table_scandi_01",
+   "name": "Scandi stool table",
+   "family": "side_table_scandi",
+   "group": "living",
+   "type": "side_table",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Birch three-legged stool table with a paper candle.",
+   "blend": "assets/blender/furniture/side_table_scandi.blend",
+   "glb": "assets/models/furniture/side_table_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/side_table_scandi_01.glb",
+   "size_m": [
+    0.4,
+    0.4,
+    0.6
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 732,
+   "materials": [
+    "birch",
+    "lampshade"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/side_table_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "sideboard_01",
    "name": "Oak slatted sideboard",
    "family": "sideboard",
@@ -7777,6 +8465,50 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sideboard_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sideboard_scandi_01",
+   "name": "Scandi sideboard",
+   "family": "sideboard_scandi",
+   "group": "dining",
+   "type": "sideboard",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "dining, living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White sideboard with a birch top, round knobs, a blue vase and a paper lamp.",
+   "blend": "assets/blender/furniture/sideboard_scandi.blend",
+   "glb": "assets/models/furniture/sideboard_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/sideboard_scandi_01.glb",
+   "size_m": [
+    1.62,
+    0.503,
+    1.1
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2704,
+   "materials": [
+    "birch",
+    "matte_white",
+    "dusty_blue",
+    "lampshade",
+    "linen_shadow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sideboard_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -8071,6 +8803,50 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/sofa_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_scandi_01",
+   "name": "Scandi linen sofa",
+   "family": "sofa_scandi",
+   "group": "living",
+   "type": "sofa",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Light linen three-seater on birch legs with sage and blue pillows and a sheepskin.",
+   "blend": "assets/blender/furniture/sofa_scandi.blend",
+   "glb": "assets/models/furniture/sofa_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/sofa_scandi_01.glb",
+   "size_m": [
+    2.1,
+    0.964,
+    0.876
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2428,
+   "materials": [
+    "birch",
+    "linen",
+    "sage",
+    "dusty_blue",
+    "sheepskin"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/sofa_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -8408,6 +9184,51 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/tv_unit_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_scandi_01",
+   "name": "Scandi slatted TV unit",
+   "family": "tv_unit_scandi",
+   "group": "living",
+   "type": "tv_unit",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Birch TV unit with slatted doors and an open middle shelf.",
+   "blend": "assets/blender/furniture/tv_unit_scandi.blend",
+   "glb": "assets/models/furniture/tv_unit_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_scandi_01.glb",
+   "size_m": [
+    1.62,
+    0.453,
+    0.79
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3808,
+   "materials": [
+    "birch",
+    "wood_dark",
+    "ceramic_white",
+    "dusty_blue",
+    "sage",
+    "matte_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -8795,6 +9616,47 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/wardrobe_minimal.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_scandi_01",
+   "name": "Scandi wardrobe",
+   "family": "wardrobe_scandi",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "scandinavian",
+   "category": "furniture",
+   "room": "bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "White two-door wardrobe on birch legs with birch knobs.",
+   "blend": "assets/blender/furniture/wardrobe_scandi.blend",
+   "glb": "assets/models/furniture/wardrobe_scandi_01.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_scandi_01.glb",
+   "size_m": [
+    1.22,
+    0.633,
+    2.0
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 832,
+   "materials": [
+    "birch",
+    "matte_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -11524,6 +12386,50 @@
    }
   },
   {
+   "id": "plant_scandi_01",
+   "name": "Fiddle leaf fig",
+   "family": "plant_scandi",
+   "group": "plants",
+   "type": "plant",
+   "style": "scandinavian",
+   "category": "plants",
+   "room": "living, bedroom",
+   "replaces": "(style library)",
+   "priority": 3,
+   "description": "Fiddle leaf fig in a seagrass basket.",
+   "blend": "assets/blender/plants/plant_scandi.blend",
+   "glb": "assets/models/plants/plant_scandi_01.glb",
+   "res_path": "res://assets/models/plants/plant_scandi_01.glb",
+   "size_m": [
+    0.471,
+    0.469,
+    1.621
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1120,
+   "materials": [
+    "wicker",
+    "soil",
+    "stem",
+    "leaf",
+    "leaf_dark"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant_scandi.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "planter_01",
    "name": "Urn with ball shrub",
    "family": "planter",
@@ -11904,7 +12810,7 @@
    }
   }
  ],
- "generated": "2026-12-05 08:44",
+ "generated": "2026-12-05 09:23",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

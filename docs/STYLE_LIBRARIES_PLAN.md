@@ -79,3 +79,4 @@ These are **materials**, not models. Each finish gets an id, a name, a style tag
 |---|---|
 | 2026-12-05 | Backup made; showroom tool written; all 268 models photographed in Godot; `type` and `style` fields added to the library; this plan written. |
 | 2026-12-05 | Style 1, minimalist: all 21 types built (`families/style_minimalist.py`), checked in the showroom. Library 289. |
+| 2026-12-05 | Style 2, Scandinavian: 21 types (`families/style_scandinavian.py`, shared helpers in `families/style_common.py`). Library 310. |

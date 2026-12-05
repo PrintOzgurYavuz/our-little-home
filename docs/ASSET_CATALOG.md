@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **289** in **110** families (manifest written 2026-12-05 08:44).
+- Assets: **310** in **131** families (manifest written 2026-12-05 09:23).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -19,51 +19,66 @@ Contents:
 - [camera](#camera) (5)
 - [armchair](#armchair) (6)
 - [armchair_minimal](#armchair-minimal) (1)
+- [armchair_scandi](#armchair-scandi) (1)
 - [bar_cart](#bar-cart) (2)
 - [bar_stool](#bar-stool) (4)
 - [bathtub](#bathtub) (2)
 - [bed_bench](#bed-bench) (3)
 - [bed_double](#bed-double) (6)
 - [bed_double_minimal](#bed-double-minimal) (1)
+- [bed_double_scandi](#bed-double-scandi) (1)
 - [bed_single](#bed-single) (5)
 - [bookshelf](#bookshelf) (4)
 - [bookshelf_minimal](#bookshelf-minimal) (1)
+- [bookshelf_scandi](#bookshelf-scandi) (1)
 - [clothes_rail](#clothes-rail) (1)
 - [coat_stand](#coat-stand) (3)
 - [coffee_table](#coffee-table) (5)
 - [coffee_table_minimal](#coffee-table-minimal) (1)
+- [coffee_table_scandi](#coffee-table-scandi) (1)
 - [console_table](#console-table) (4)
 - [desk](#desk) (4)
 - [desk_chair](#desk-chair) (4)
 - [desk_chair_minimal](#desk-chair-minimal) (1)
+- [desk_chair_scandi](#desk-chair-scandi) (1)
 - [desk_minimal](#desk-minimal) (1)
+- [desk_scandi](#desk-scandi) (1)
 - [dining_chair](#dining-chair) (6)
 - [dining_chair_minimal](#dining-chair-minimal) (1)
+- [dining_chair_scandi](#dining-chair-scandi) (1)
 - [dining_table](#dining-table) (5)
 - [dining_table_minimal](#dining-table-minimal) (1)
+- [dining_table_scandi](#dining-table-scandi) (1)
 - [dresser](#dresser) (4)
 - [dresser_minimal](#dresser-minimal) (1)
+- [dresser_scandi](#dresser-scandi) (1)
 - [dressing_table](#dressing-table) (2)
 - [kids_table](#kids-table) (1)
 - [nightstand](#nightstand) (4)
 - [nightstand_minimal](#nightstand-minimal) (1)
+- [nightstand_scandi](#nightstand-scandi) (1)
 - [piano](#piano) (2)
 - [pouf](#pouf) (3)
 - [rocking_chair](#rocking-chair) (1)
 - [shoe_bench](#shoe-bench) (2)
 - [side_table](#side-table) (3)
 - [side_table_minimal](#side-table-minimal) (1)
+- [side_table_scandi](#side-table-scandi) (1)
 - [sideboard](#sideboard) (3)
 - [sideboard_minimal](#sideboard-minimal) (1)
+- [sideboard_scandi](#sideboard-scandi) (1)
 - [sofa](#sofa) (6)
 - [sofa_minimal](#sofa-minimal) (1)
+- [sofa_scandi](#sofa-scandi) (1)
 - [toilet](#toilet) (2)
 - [toy_chest](#toy-chest) (1)
 - [tv_unit](#tv-unit) (4)
 - [tv_unit_minimal](#tv-unit-minimal) (1)
+- [tv_unit_scandi](#tv-unit-scandi) (1)
 - [vanity](#vanity) (4)
 - [wardrobe](#wardrobe) (4)
 - [wardrobe_minimal](#wardrobe-minimal) (1)
+- [wardrobe_scandi](#wardrobe-scandi) (1)
 - [coffee_machine](#coffee-machine) (2)
 - [kettle](#kettle) (1)
 - [refrigerator](#refrigerator) (4)
@@ -77,6 +92,7 @@ Contents:
 - [easel](#easel) (1)
 - [floor_lamp](#floor-lamp) (6)
 - [floor_lamp_minimal](#floor-lamp-minimal) (1)
+- [floor_lamp_scandi](#floor-lamp-scandi) (1)
 - [floor_mirror](#floor-mirror) (2)
 - [fruit_bowl](#fruit-bowl) (1)
 - [gift_box](#gift-box) (2)
@@ -84,18 +100,22 @@ Contents:
 - [magazine_rack](#magazine-rack) (2)
 - [party_decor](#party-decor) (2)
 - [pendant_lamp_minimal](#pendant-lamp-minimal) (1)
+- [pendant_lamp_scandi](#pendant-lamp-scandi) (1)
 - [pet_bed](#pet-bed) (2)
 - [photo_frame](#photo-frame) (4)
 - [record_player](#record-player) (3)
 - [rug](#rug) (6)
 - [rug_minimal](#rug-minimal) (1)
+- [rug_scandi](#rug-scandi) (1)
 - [table_lamp](#table-lamp) (6)
 - [table_lamp_minimal](#table-lamp-minimal) (1)
+- [table_lamp_scandi](#table-lamp-scandi) (1)
 - [teepee](#teepee) (1)
 - [towel_stand](#towel-stand) (2)
 - [toy](#toy) (6)
 - [vase](#vase) (5)
 - [wall_art_minimal](#wall-art-minimal) (1)
+- [wall_art_scandi](#wall-art-scandi) (1)
 - [wall_clock](#wall-clock) (3)
 - [wall_mirror](#wall-mirror) (4)
 - [wall_shelf](#wall-shelf) (3)
@@ -103,6 +123,7 @@ Contents:
 - [flower_vase](#flower-vase) (5)
 - [plant](#plant) (8)
 - [plant_minimal](#plant-minimal) (1)
+- [plant_scandi](#plant-scandi) (1)
 - [planter](#planter) (4)
 - [bbq](#bbq) (4)
 - [bird_bath](#bird-bath) (2)
@@ -184,6 +205,19 @@ Contents:
 | `armchair_minimal_01` | Minimal cube armchair | 0.82 × 0.85 × 0.69 | 872 | box | generated | ok | ok |
 
 - `armchair_minimal_01` (`assets/models/furniture/armchair_minimal_01.glb`): Square grey cube armchair on a black recess.
+
+## armchair_scandi
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/armchair_scandi.blend`.
+- Contact sheet: [armchair_scandi.jpg](asset_previews/armchair_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `armchair_scandi_01` | Scandi birch lounge chair | 0.73 × 0.82 × 0.95 | 1328 | box | generated | ok | ok |
+
+- `armchair_scandi_01` (`assets/models/furniture/armchair_scandi_01.glb`): Open birch frame lounge chair with dusty blue cushions and a sheepskin.
 
 ## bar_cart
 
@@ -291,6 +325,19 @@ Contents:
 
 - `bed_double_minimal_01` (`assets/models/furniture/bed_double_minimal_01.glb`): Low ash platform bed with a grey padded headboard and white linen.
 
+## bed_double_scandi
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bed_double_scandi.blend`.
+- Contact sheet: [bed_double_scandi.jpg](asset_previews/bed_double_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bed_double_scandi_01` | Scandi slatted bed | 1.67 × 2.10 × 1.00 | 3352 | box | generated | ok | ok |
+
+- `bed_double_scandi_01` (`assets/models/furniture/bed_double_scandi_01.glb`): Birch bed with a slatted headboard, sage and white linen and a sheepskin pillow.
+
 ## bed_single
 
 - Category `furniture`, priority P1, room: girl's and boy's rooms.
@@ -344,6 +391,19 @@ Contents:
 | `bookshelf_minimal_01` | Minimal steel bookshelf | 0.90 × 0.35 × 1.90 | 472 | box | generated | ok | ok |
 
 - `bookshelf_minimal_01` (`assets/models/furniture/bookshelf_minimal_01.glb`): Thin black frame with ash shelves, a few books and a vase.
+
+## bookshelf_scandi
+
+- Category `furniture`, priority P3, room: living, study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/bookshelf_scandi.blend`.
+- Contact sheet: [bookshelf_scandi.jpg](asset_previews/bookshelf_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bookshelf_scandi_01` | Scandi ladder shelf | 0.84 × 0.55 × 1.81 | 1180 | box | generated | ok | ok |
+
+- `bookshelf_scandi_01` (`assets/models/furniture/bookshelf_scandi_01.glb`): Leaning birch ladder shelf with books, a basket and plants.
 
 ## clothes_rail
 
@@ -408,6 +468,19 @@ Contents:
 | `coffee_table_minimal_01` | Minimal slab coffee table | 1.20 × 0.60 × 0.41 | 426 | box | generated | ok | ok |
 
 - `coffee_table_minimal_01` (`assets/models/furniture/coffee_table_minimal_01.glb`): Low white slab table on a recessed black base, one book and a bowl.
+
+## coffee_table_scandi
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/coffee_table_scandi.blend`.
+- Contact sheet: [coffee_table_scandi.jpg](asset_previews/coffee_table_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `coffee_table_scandi_01` | Scandi round tray table | 0.90 × 0.90 × 0.55 | 1412 | box | generated | ok | ok |
+
+- `coffee_table_scandi_01` (`assets/models/furniture/coffee_table_scandi_01.glb`): Round birch tray-top coffee table with a white lower shelf, vase, book and candle.
 
 ## console_table
 
@@ -481,6 +554,19 @@ Contents:
 
 - `desk_chair_minimal_01` (`assets/models/furniture/desk_chair_minimal_01.glb`): Grey felt shell on a black four-star base.
 
+## desk_chair_scandi
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_chair_scandi.blend`.
+- Contact sheet: [desk_chair_scandi.jpg](asset_previews/desk_chair_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_chair_scandi_01` | Scandi shell chair | 0.50 × 0.50 × 0.75 | 512 | box | generated | ok | ok |
+
+- `desk_chair_scandi_01` (`assets/models/furniture/desk_chair_scandi_01.glb`): White shell chair on birch legs with a sage seat pad.
+
 ## desk_minimal
 
 - Category `furniture`, priority P3, room: study.
@@ -493,6 +579,19 @@ Contents:
 | `desk_minimal_01` | Minimal desk | 1.40 × 0.65 × 0.78 | 300 | box | generated | ok | ok |
 
 - `desk_minimal_01` (`assets/models/furniture/desk_minimal_01.glb`): White desk on black sled frames with a slim drawer and a closed laptop.
+
+## desk_scandi
+
+- Category `furniture`, priority P3, room: study.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/desk_scandi.blend`.
+- Contact sheet: [desk_scandi.jpg](asset_previews/desk_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_scandi_01` | Scandi writing desk | 1.20 × 0.60 × 1.14 | 436 | box | generated | ok | ok |
+
+- `desk_scandi_01` (`assets/models/furniture/desk_scandi_01.glb`): Birch desk with a drawer, a shelf upstand, books and a mug.
 
 ## dining_chair
 
@@ -531,6 +630,19 @@ Contents:
 
 - `dining_chair_minimal_01` (`assets/models/furniture/dining_chair_minimal_01.glb`): Black steel frame chair with an ash seat and back panel.
 
+## dining_chair_scandi
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_chair_scandi.blend`.
+- Contact sheet: [dining_chair_scandi.jpg](asset_previews/dining_chair_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_chair_scandi_01` | Scandi spindle chair | 0.45 × 0.48 × 0.80 | 536 | box | generated | ok | ok |
+
+- `dining_chair_scandi_01` (`assets/models/furniture/dining_chair_scandi_01.glb`): Birch spindle-back chair with a woven cord seat.
+
 ## dining_table
 
 - Category `furniture`, priority P1, room: kitchen / dining.
@@ -566,6 +678,19 @@ Contents:
 
 - `dining_table_minimal_01` (`assets/models/furniture/dining_table_minimal_01.glb`): Ash slab top on two thin black rectangle frames.
 
+## dining_table_scandi
+
+- Category `furniture`, priority P3, room: dining.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dining_table_scandi.blend`.
+- Contact sheet: [dining_table_scandi.jpg](asset_previews/dining_table_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_table_scandi_01` | Scandi oval table | 1.80 × 0.90 × 0.82 | 928 | box | generated | ok | ok |
+
+- `dining_table_scandi_01` (`assets/models/furniture/dining_table_scandi_01.glb`): Oval birch dining table on splayed legs with a fruit bowl.
+
 ## dresser
 
 - Category `furniture`, priority P2, room: master, study, living.
@@ -597,6 +722,19 @@ Contents:
 | `dresser_minimal_01` | Minimal ash dresser | 1.20 × 0.47 × 0.80 | 300 | box | generated | ok | ok |
 
 - `dresser_minimal_01` (`assets/models/furniture/dresser_minimal_01.glb`): Six flush ash drawers with cut pulls on thin black legs.
+
+## dresser_scandi
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/dresser_scandi.blend`.
+- Contact sheet: [dresser_scandi.jpg](asset_previews/dresser_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dresser_scandi_01` | Scandi chest of drawers | 0.92 × 0.48 × 1.30 | 960 | box | generated | ok | ok |
+
+- `dresser_scandi_01` (`assets/models/furniture/dresser_scandi_01.glb`): White four-drawer chest with a birch top and a framed print.
 
 ## dressing_table
 
@@ -658,6 +796,19 @@ Contents:
 | `nightstand_minimal_01` | Minimal nightstand | 0.45 × 0.40 × 0.56 | 448 | box | generated | ok | ok |
 
 - `nightstand_minimal_01` (`assets/models/furniture/nightstand_minimal_01.glb`): White handleless box with one drawer and a globe light.
+
+## nightstand_scandi
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/nightstand_scandi.blend`.
+- Contact sheet: [nightstand_scandi.jpg](asset_previews/nightstand_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `nightstand_scandi_01` | Scandi nightstand | 0.47 × 0.43 × 0.82 | 1712 | box | generated | ok | ok |
+
+- `nightstand_scandi_01` (`assets/models/furniture/nightstand_scandi_01.glb`): Birch nightstand with a drawer, an open shelf and a little paper lamp.
 
 ## piano
 
@@ -751,6 +902,19 @@ Contents:
 
 - `side_table_minimal_01` (`assets/models/furniture/side_table_minimal_01.glb`): Round ash top on a single black steel stem.
 
+## side_table_scandi
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/side_table_scandi.blend`.
+- Contact sheet: [side_table_scandi.jpg](asset_previews/side_table_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `side_table_scandi_01` | Scandi stool table | 0.40 × 0.40 × 0.60 | 732 | box | generated | ok | ok |
+
+- `side_table_scandi_01` (`assets/models/furniture/side_table_scandi_01.glb`): Birch three-legged stool table with a paper candle.
+
 ## sideboard
 
 - Category `furniture`, priority P1, room: living.
@@ -780,6 +944,19 @@ Contents:
 | `sideboard_minimal_01` | Minimal sideboard | 1.80 × 0.47 × 1.10 | 500 | box | generated | ok | ok |
 
 - `sideboard_minimal_01` (`assets/models/furniture/sideboard_minimal_01.glb`): White handleless four-door sideboard with a vase and a tray.
+
+## sideboard_scandi
+
+- Category `furniture`, priority P3, room: dining, living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sideboard_scandi.blend`.
+- Contact sheet: [sideboard_scandi.jpg](asset_previews/sideboard_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sideboard_scandi_01` | Scandi sideboard | 1.62 × 0.50 × 1.10 | 2704 | box | generated | ok | ok |
+
+- `sideboard_scandi_01` (`assets/models/furniture/sideboard_scandi_01.glb`): White sideboard with a birch top, round knobs, a blue vase and a paper lamp.
 
 ## sofa
 
@@ -817,6 +994,19 @@ Contents:
 | `sofa_minimal_01` | Minimal low sofa | 2.20 × 0.95 × 0.82 | 1248 | box | generated | ok | ok |
 
 - `sofa_minimal_01` (`assets/models/furniture/sofa_minimal_01.glb`): Low deep grey three-seater on a recessed black plinth, two plain cushions.
+
+## sofa_scandi
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/sofa_scandi.blend`.
+- Contact sheet: [sofa_scandi.jpg](asset_previews/sofa_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sofa_scandi_01` | Scandi linen sofa | 2.10 × 0.96 × 0.88 | 2428 | box | generated | ok | ok |
+
+- `sofa_scandi_01` (`assets/models/furniture/sofa_scandi_01.glb`): Light linen three-seater on birch legs with sage and blue pillows and a sheepskin.
 
 ## toilet
 
@@ -879,6 +1069,19 @@ Contents:
 
 - `tv_unit_minimal_01` (`assets/models/furniture/tv_unit_minimal_01.glb`): Long white low board with handleless drawers and an open grey centre.
 
+## tv_unit_scandi
+
+- Category `furniture`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/tv_unit_scandi.blend`.
+- Contact sheet: [tv_unit_scandi.jpg](asset_previews/tv_unit_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `tv_unit_scandi_01` | Scandi slatted TV unit | 1.62 × 0.45 × 0.79 | 3808 | box | generated | ok | ok |
+
+- `tv_unit_scandi_01` (`assets/models/furniture/tv_unit_scandi_01.glb`): Birch TV unit with slatted doors and an open middle shelf.
+
 ## vanity
 
 - Category `furniture`, priority P2, room: ensuite, WC.
@@ -930,6 +1133,19 @@ Contents:
 | `wardrobe_minimal_01` | Minimal wardrobe | 1.50 × 0.62 × 2.20 | 192 | box | generated | ok | ok |
 
 - `wardrobe_minimal_01` (`assets/models/furniture/wardrobe_minimal_01.glb`): Tall white three-door handleless wardrobe.
+
+## wardrobe_scandi
+
+- Category `furniture`, priority P3, room: bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/furniture/wardrobe_scandi.blend`.
+- Contact sheet: [wardrobe_scandi.jpg](asset_previews/wardrobe_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wardrobe_scandi_01` | Scandi wardrobe | 1.22 × 0.63 × 2.00 | 832 | box | generated | ok | ok |
+
+- `wardrobe_scandi_01` (`assets/models/furniture/wardrobe_scandi_01.glb`): White two-door wardrobe on birch legs with birch knobs.
 
 ## coffee_machine
 
@@ -1132,6 +1348,19 @@ Contents:
 
 - `floor_lamp_minimal_01` (`assets/models/decor/floor_lamp_minimal_01.glb`): Black tube lamp arcing to a small white dome.
 
+## floor_lamp_scandi
+
+- Category `decor`, priority P3, room: living.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/floor_lamp_scandi.blend`.
+- Contact sheet: [floor_lamp_scandi.jpg](asset_previews/floor_lamp_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `floor_lamp_scandi_01` | Scandi tripod lamp | 0.55 × 0.54 × 1.64 | 568 | cylinder | generated | ok | ok |
+
+- `floor_lamp_scandi_01` (`assets/models/decor/floor_lamp_scandi_01.glb`): Birch tripod floor lamp with a white linen drum shade.
+
 ## floor_mirror
 
 - Category `decor`, priority P3, room: bedroom, hall.
@@ -1235,6 +1464,20 @@ Contents:
 
 - `pendant_lamp_minimal_01` (`assets/models/decor/pendant_lamp_minimal_01.glb`): Matte white cone pendant on a thin cord. Ceiling lamp: the top of the model touches the ceiling.
 
+## pendant_lamp_scandi
+
+- Category `decor`, priority P3, room: ceiling.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/pendant_lamp_scandi.blend`.
+- Contact sheet: [pendant_lamp_scandi.jpg](asset_previews/pendant_lamp_scandi.jpg)
+- Note: Ceiling lamp: the top of the model touches the ceiling.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `pendant_lamp_scandi_01` | Paper lantern pendant | 0.51 × 0.51 × 0.98 | 1120 | none | generated | ok | ok |
+
+- `pendant_lamp_scandi_01` (`assets/models/decor/pendant_lamp_scandi_01.glb`): Round ribbed paper lantern on a white cord.
+
 ## pet_bed
 
 - Category `decor`, priority P3, room: living, bedrooms.
@@ -1325,6 +1568,19 @@ Contents:
 
 - `rug_minimal_01` (`assets/models/decor/rug_minimal_01.glb`): Plain warm-grey wool rug with a bound edge.
 
+## rug_scandi
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/rug_scandi.blend`.
+- Contact sheet: [rug_scandi.jpg](asset_previews/rug_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `rug_scandi_01` | Scandi wool rug | 2.50 × 1.70 × 0.01 | 1220 | none | generated | ok | ok |
+
+- `rug_scandi_01` (`assets/models/decor/rug_scandi_01.glb`): Cream wool rug with grey diamonds, a blue stripe and fringes.
+
 ## table_lamp
 
 - Category `decor`, priority P3, room: nightstands, desks.
@@ -1360,6 +1616,19 @@ Contents:
 | `table_lamp_minimal_01` | Minimal globe lamp | 0.24 × 0.24 × 0.35 | 596 | cylinder | generated | ok | ok |
 
 - `table_lamp_minimal_01` (`assets/models/decor/table_lamp_minimal_01.glb`): White glass globe on a short black base.
+
+## table_lamp_scandi
+
+- Category `decor`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/table_lamp_scandi.blend`.
+- Contact sheet: [table_lamp_scandi.jpg](asset_previews/table_lamp_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `table_lamp_scandi_01` | Scandi ceramic lamp | 0.33 × 0.33 × 0.48 | 728 | cylinder | generated | ok | ok |
+
+- `table_lamp_scandi_01` (`assets/models/decor/table_lamp_scandi_01.glb`): Sage ceramic lamp with a pleated shade.
 
 ## teepee
 
@@ -1445,6 +1714,20 @@ Contents:
 | `wall_art_minimal_01` | Minimal ink arc print | 0.80 × 0.04 × 1.00 | 172 | none | generated | ok | ok |
 
 - `wall_art_minimal_01` (`assets/models/decor/wall_art_minimal_01.glb`): Large thin black frame with one ink arc on white. Hangs on a wall; origin at the bottom.
+
+## wall_art_scandi
+
+- Category `decor`, priority P3, room: any wall.
+- Replaces: (style library).
+- Blender source: `assets/blender/decor/wall_art_scandi.blend`.
+- Contact sheet: [wall_art_scandi.jpg](asset_previews/wall_art_scandi.jpg)
+- Note: Hangs on a wall; origin at the bottom centre, back at +Y.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wall_art_scandi_01` | Scandi botanical print | 0.50 × 0.03 × 0.70 | 300 | none | generated | ok | ok |
+
+- `wall_art_scandi_01` (`assets/models/decor/wall_art_scandi_01.glb`): Botanical leaf print in a slim birch frame.
 
 ## wall_clock
 
@@ -1577,6 +1860,19 @@ Contents:
 | `plant_minimal_01` | Snake plant | 0.32 × 0.32 × 1.08 | 284 | cylinder | generated | ok | ok |
 
 - `plant_minimal_01` (`assets/models/plants/plant_minimal_01.glb`): Tall snake plant in a white cylinder pot.
+
+## plant_scandi
+
+- Category `plants`, priority P3, room: living, bedroom.
+- Replaces: (style library).
+- Blender source: `assets/blender/plants/plant_scandi.blend`.
+- Contact sheet: [plant_scandi.jpg](asset_previews/plant_scandi.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `plant_scandi_01` | Fiddle leaf fig | 0.47 × 0.47 × 1.62 | 1120 | cylinder | generated | ok | ok |
+
+- `plant_scandi_01` (`assets/models/plants/plant_scandi_01.glb`): Fiddle leaf fig in a seagrass basket.
 
 ## planter
 
