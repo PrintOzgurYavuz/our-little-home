@@ -524,6 +524,154 @@ def clothes_rail_01(a):
         a.box("leather_tan", (0.1, 0.24, 0.05), (0.05 + sx * 0.06, -0.04, 0.16), bevel=0.02)
 
 
+# --- Children's rooms ------------------------------------------------------------------
+
+
+def _panel(p1, p2, p3, t=0.006):
+    """Thin triangle of cloth between three points (closed, so it shows from both sides)."""
+    bm = bmesh.new()
+    v1, v2, v3 = Vector(p1), Vector(p2), Vector(p3)
+    n = (v2 - v1).cross(v3 - v1).normalized() * (t / 2)
+    a = [bm.verts.new(v + n) for v in (v1, v2, v3)]
+    b = [bm.verts.new(v - n) for v in (v1, v2, v3)]
+    bm.faces.new(a)
+    bm.faces.new(list(reversed(b)))
+    for i in range(3):
+        j = (i + 1) % 3
+        bm.faces.new((a[i], b[i], b[j], a[j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def teepee_01(a):
+    # Linen play tent: five poles, open front with tied-back flaps, a little bunting and a floor cushion.
+    apex = Vector((0, 0.03, 1.38))
+    angs = [math.radians(d) for d in (-126, -54, 18, 90, 162)]
+    base = [Vector((math.cos(t) * 0.6, math.sin(t) * 0.6, 0.0)) for t in angs]
+    for b in base:
+        top = b + (apex - b) * 1.16
+        a.add(tube([tuple(b), tuple(top)], 0.016, 8), "wood_light")
+    for i in range(1, 5):
+        j = (i + 1) % 5
+        a.add(_panel(tuple(base[i]), tuple(base[j]), tuple(apex + Vector((0, 0, -0.03)))), "linen" if i % 2 else "cream")
+    # Front flaps folded back to each side.
+    for i, side in ((0, 1), (1, -1)):
+        b = base[i]
+        mid = b + (apex - b) * 0.55
+        a.add(_panel(tuple(b), tuple(b + (base[1 - i] - b) * 0.18), tuple(mid)), "linen")
+        a.add(torus(0.035, 0.006, at=tuple(b + (apex - b) * 0.35), segments=10, minor_segments=4), "rose")
+    # Bunting across the doorway.
+    l, r = base[0] + (apex - base[0]) * 0.62, base[1] + (apex - base[1]) * 0.62
+    pts = [l + (r - l) * (k / 8) + Vector((0, 0, -0.06 * math.sin(math.pi * k / 8))) for k in range(9)]
+    a.add(tube([tuple(p) for p in pts], 0.003, 4), "linen_shadow")
+    for k in range(1, 8):
+        p = pts[k]
+        a.add(prism([(-0.025, 0.0), (0.025, 0.0), (0.0, -0.06)], 0.003, at=(p.x, p.y - 0.004, p.z), axis="Y"), ("pink_fabric", "flower_yellow", "sage", "denim")[k % 4])
+    a.add(cylinder(0.42, 0.08, (0, 0.05, 0.04), segments=28, bevel=0.03), "pink_light")
+    a.add(cushion((0.32, 0.12, 0.22), (0.12, 0.25, 0.18), round_=0.05, crown=0.25, rot=(0.2, 0, 0.3)), "sage")
+    a.add(sphere(0.07, (-0.15, 0.1, 0.15), segments=10, rings=7), "leather_tan")
+    for sx in (-1, 1):
+        a.add(sphere(0.03, (-0.15 + sx * 0.055, 0.1, 0.21), segments=8, rings=5), "leather_tan")
+
+
+def toy_chest_01(a):
+    # Sage painted toy chest, lid propped open, a teddy, ball and blocks peeking out.
+    w, d, h = 0.8, 0.45, 0.48
+    a.box("sage", (w, d, 0.03), (0, 0, 0.065))
+    for sy in (-1, 1):
+        a.box("sage", (w, 0.03, h - 0.05), (0, sy * (d / 2 - 0.015), 0.05 + (h - 0.05) / 2), bevel=0.005)
+    for sx in (-1, 1):
+        a.box("sage", (0.03, d, h - 0.05), (sx * (w / 2 - 0.015), 0, 0.05 + (h - 0.05) / 2), bevel=0.005)
+        a.add(torus(0.04, 0.008, at=(sx * (w / 2 + 0.006), 0, 0.36), segments=12, minor_segments=4, rot=(0, math.pi / 2, 0)), "linen_shadow")
+    a.box("sage", (w + 0.02, d + 0.02, 0.06), (0, 0, 0.03), bevel=0.008)
+    a.box("white_paint", (0.36, 0.006, 0.2), (0, -d / 2 - 0.003, 0.28), bevel=0.003)
+    for k, mat in enumerate(("rose", "flower_yellow", "denim")):
+        a.add(prism([(-0.03, 0.0), (0.03, 0.0), (0.0, 0.05)], 0.008, at=(-0.08 + k * 0.08, -d / 2 - 0.008, 0.25), axis="Y"), mat)
+    # Lid stands open, leaning back.
+    a.box("sage", (w + 0.02, 0.03, d + 0.02), (0, d / 2 + 0.04, h + d / 2 - 0.02), rot=(-0.18, 0, 0), bevel=0.008)
+    # Toys.
+    a.add(sphere(0.1, (-0.18, 0.02, 0.46), segments=12, rings=8), "leather_tan")
+    for sx in (-1, 1):
+        a.add(sphere(0.04, (-0.18 + sx * 0.08, 0.02, 0.55), segments=8, rings=6), "leather_tan")
+    a.add(sphere(0.035, (-0.18, -0.08, 0.44), segments=8, rings=6), "cream")
+    for sx in (-1, 1):
+        a.add(sphere(0.012, (-0.18 + sx * 0.035, -0.088, 0.48), segments=6, rings=4), "charcoal")
+    a.add(sphere(0.09, (0.12, 0.05, 0.45), segments=14, rings=10), "rose")
+    a.add(torus(0.09, 0.01, at=(0.12, 0.05, 0.45), segments=16, minor_segments=4, rot=(0.6, 0.3, 0)), "white_paint")
+    for k, mat in enumerate(("flower_yellow", "denim", "rust")):
+        a.box(mat, (0.07, 0.07, 0.07), (0.28 - k * 0.04, -0.09 + k * 0.03, 0.46 + 0.03 * k), rot=(0.2 * k, 0.3, 0.4 * k), bevel=0.008)
+
+
+def _kid_chair(a, x, face, mat):
+    # face: +1 faces +X, -1 faces -X. Seat 0.3 high.
+    a.box(mat, (0.3, 0.3, 0.025), (x, 0, 0.3), bevel=0.006)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            a.add(cylinder(0.013, 0.29, (x + sx * 0.12, sy * 0.12, 0.145), segments=8), mat)
+    bx = x - face * 0.135
+    for sy in (-1, 1):
+        a.add(cylinder(0.013, 0.28, (bx, sy * 0.12, 0.45), segments=8), mat)
+    a.box(mat, (0.03, 0.29, 0.07), (bx, 0, 0.56), bevel=0.01)
+    for k in (-1, 0, 1):
+        a.add(cylinder(0.007, 0.2, (bx, k * 0.06, 0.42), segments=6), mat)
+
+
+def kids_table_01(a):
+    # Little round white table with two pastel chairs, paper and crayons on top.
+    a.add(cylinder(0.3, 0.025, (0, 0, 0.49), segments=28, bevel=0.006), "white_paint")
+    for k in range(4):
+        ang = math.pi / 4 + k * math.pi / 2
+        a.add(tube([(math.cos(ang) * 0.24, math.sin(ang) * 0.24, 0.0), (math.cos(ang) * 0.18, math.sin(ang) * 0.18, 0.48)], 0.016, 8), "wood_light")
+    _kid_chair(a, -0.45, 1, "pink_light")
+    _kid_chair(a, 0.45, -1, "appliance_mint")
+    a.box("white_paint", (0.21, 0.297, 0.002), (-0.05, 0.02, 0.504), rot=(0, 0, 0.2))
+    a.add(sphere(0.03, (-0.06, 0.04, 0.506), scale=(1, 1, 0.05), segments=10, rings=4), "flower_yellow")
+    for k, mat in enumerate(("rose", "denim", "leaf", "flower_orange")):
+        a.add(cylinder(0.005, 0.08, (0.12, -0.08 + k * 0.014, 0.508), segments=6, axis="X", rot=(0, 0, 0.1 * k)), mat)
+
+
+def rocking_chair_01(a):
+    # Oak spindle-back rocking chair with a seat cushion and a knitted throw on one arm.
+    for sx in (-1, 1):
+        x = sx * 0.26
+        pts = [(x, -0.48 + 0.96 * k / 12, 0.03 + 0.9 * (-0.48 + 0.96 * k / 12) ** 2 * (1.0 if k < 6 else 0.55)) for k in range(13)]
+        a.add(tube(pts, 0.018, 8), "oak")
+        a.add(tube([(x, -0.2, 0.05), (x, -0.22, 0.42)], 0.018, 8), "oak")
+        a.add(tube([(x, 0.18, 0.06), (x, 0.2, 0.42)], 0.018, 8), "oak")
+        a.add(tube([(x, 0.2, 0.42), (x, 0.26, 1.02)], 0.018, 8), "oak")
+        a.add(tube([(x, -0.22, 0.42), (x, -0.24, 0.62)], 0.015, 8), "oak")
+        a.box("oak", (0.07, 0.46, 0.025), (x + sx * 0.01, -0.02, 0.63), rot=(0.03, 0, 0), bevel=0.008)
+    a.box("oak", (0.56, 0.44, 0.03), (0, -0.01, 0.43), bevel=0.01)
+    a.box("oak", (0.56, 0.05, 0.07), (0, 0.265, 1.0), bevel=0.015)
+    for k in range(7):
+        x = -0.21 + k * 0.07
+        a.add(tube([(x, 0.205, 0.45), (x, 0.258, 0.97)], 0.008, 6), "oak")
+    a.add(cushion((0.5, 0.42, 0.06), (0, -0.02, 0.475), round_=0.025, crown=0.2), "flower_cream")
+    a.add(cushion((0.12, 0.5, 0.05), (0.27, -0.02, 0.665), round_=0.02, crown=0.2), "sage")
+    a.box("sage", (0.02, 0.4, 0.22), (0.32, -0.02, 0.55), rot=(0, 0.1, 0), bevel=0.008)
+
+
+def easel_01(a):
+    # Child's A-frame easel: drawing paper with a sun and a house, crayon tray and a paper roll on top.
+    for sx in (-1, 1):
+        a.add(tube([(sx * 0.3, -0.12, 0.0), (sx * 0.24, 0.0, 1.12)], 0.016, 8), "wood_light")
+        a.add(tube([(sx * 0.3, 0.32, 0.0), (sx * 0.24, 0.02, 1.08)], 0.014, 8), "wood_light")
+    a.box("white_paint", (0.5, 0.02, 0.5), (0, -0.04, 0.8), rot=(-0.11, 0, 0), bevel=0.004)
+    a.box("cream", (0.42, 0.004, 0.4), (0, -0.052, 0.8), rot=(-0.11, 0, 0))
+    a.add(cylinder(0.045, 0.004, (-0.1, -0.058, 0.9), segments=14, axis="Y", rot=(-0.11, 0, 0)), "flower_yellow")
+    a.box("rose", (0.12, 0.004, 0.1), (0.07, -0.056, 0.72), rot=(-0.11, 0, 0))
+    a.add(prism([(-0.075, 0.0), (0.075, 0.0), (0.0, 0.07)], 0.004, at=(0.07, -0.058, 0.77), axis="Y", rot=(-0.11, 0, 0)), "rust")
+    a.box("leaf", (0.4, 0.004, 0.03), (0, -0.055, 0.66), rot=(-0.11, 0, 0))
+    a.box("wood_light", (0.56, 0.08, 0.02), (0, -0.09, 0.54), bevel=0.003)
+    a.box("wood_light", (0.56, 0.01, 0.03), (0, -0.13, 0.555))
+    for k, mat in enumerate(("rose", "denim", "leaf", "flower_yellow", "flower_orange")):
+        a.add(cylinder(0.006, 0.08, (-0.15 + k * 0.05, -0.09, 0.556), segments=6, axis="X", rot=(0, 0, 0.3)), mat)
+    a.add(cylinder(0.04, 0.5, (0, 0.0, 1.13), segments=14, axis="X"), "cream")
+    for sx in (-1, 1):
+        a.add(cylinder(0.015, 0.02, (sx * 0.255, 0.0, 1.13), segments=8, axis="X"), "wood_light")
+    a.box("wood_light", (0.56, 0.02, 0.02), (0, 0.12, 0.4))
+
+
 FAMILIES = [
     {"family": "birthday_cake", "group": "party", "category": "decor", "room": "kitchen, dining table",
      "replaces": "(new: the birthday)", "priority": 2,
@@ -602,5 +750,35 @@ FAMILIES = [
      "target": (1.2, 0.45, 1.6), "tolerance": 0.12, "tri_budget": 3000, "collision": "box",
      "variants": [
          {"id": "clothes_rail_01", "name": "Brass clothes rail", "build": clothes_rail_01, "desc": "Brass rail on an oak shelf base with dresses, shirts and coats, folded knits, a basket and shoes."},
+     ]},
+    {"family": "teepee", "group": "kids", "category": "decor", "room": "kids room",
+     "replaces": "(new)", "priority": 4,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 3000, "collision": "cylinder",
+     "variants": [
+         {"id": "teepee_01", "name": "Play teepee", "build": teepee_01, "desc": "Linen play tent with five poles, tied-back flaps, bunting, a floor cushion and a teddy."},
+     ]},
+    {"family": "toy_chest", "group": "kids", "category": "furniture", "room": "kids room",
+     "replaces": "(new)", "priority": 4,
+     "target": (0.8, None, None), "tolerance": 0.12, "tri_budget": 3000, "collision": "box",
+     "variants": [
+         {"id": "toy_chest_01", "name": "Painted toy chest", "build": toy_chest_01, "desc": "Sage toy chest with the lid open, a teddy, a beach ball and blocks peeking out."},
+     ]},
+    {"family": "kids_table", "group": "kids", "category": "furniture", "room": "kids room",
+     "replaces": "(new)", "priority": 4,
+     "target": (None, 0.6, None), "tolerance": 0.12, "tri_budget": 3000, "collision": "box",
+     "variants": [
+         {"id": "kids_table_01", "name": "Little table and chairs", "build": kids_table_01, "desc": "Small round white table with a pink and a mint chair, paper and crayons."},
+     ]},
+    {"family": "rocking_chair", "group": "kids", "category": "furniture", "room": "nursery, living",
+     "replaces": "(new)", "priority": 4,
+     "target": (0.6, 0.95, 1.05), "tolerance": 0.15, "tri_budget": 3000, "collision": "box",
+     "variants": [
+         {"id": "rocking_chair_01", "name": "Oak rocking chair", "build": rocking_chair_01, "desc": "Oak spindle-back rocking chair with a cream cushion and a sage throw over the arm."},
+     ]},
+    {"family": "easel", "group": "kids", "category": "decor", "room": "kids room",
+     "replaces": "(new)", "priority": 4,
+     "target": (0.6, None, 1.15), "tolerance": 0.12, "tri_budget": 2000, "collision": "box",
+     "variants": [
+         {"id": "easel_01", "name": "Drawing easel", "build": easel_01, "desc": "Child's A-frame easel with a sun-and-house drawing, a crayon tray and a paper roll."},
      ]},
 ]

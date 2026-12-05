@@ -582,6 +582,51 @@
    }
   },
   {
+   "id": "easel_01",
+   "name": "Drawing easel",
+   "family": "easel",
+   "category": "decor",
+   "room": "kids room",
+   "replaces": "(new)",
+   "priority": 4,
+   "description": "Child's A-frame easel with a sun-and-house drawing, a crayon tray and a paper roll.",
+   "blend": "assets/blender/decor/easel.blend",
+   "glb": "assets/models/decor/easel_01.glb",
+   "res_path": "res://assets/models/decor/easel_01.glb",
+   "size_m": [
+    0.632,
+    0.469,
+    1.173
+   ],
+   "target_m": [
+    0.6,
+    null,
+    1.15
+   ],
+   "triangles": 656,
+   "materials": [
+    "wood_light",
+    "white_paint",
+    "cream",
+    "flower_yellow",
+    "rose",
+    "rust",
+    "leaf",
+    "denim",
+    "flower_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/easel.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "floor_lamp_01",
    "name": "Tripod drum lamp",
    "family": "floor_lamp",
@@ -2110,6 +2155,53 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/table_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "teepee_01",
+   "name": "Play teepee",
+   "family": "teepee",
+   "category": "decor",
+   "room": "kids room",
+   "replaces": "(new)",
+   "priority": 4,
+   "description": "Linen play tent with five poles, tied-back flaps, bunting, a floor cushion and a teddy.",
+   "blend": "assets/blender/decor/teepee.blend",
+   "glb": "assets/models/decor/teepee_01.glb",
+   "res_path": "res://assets/models/decor/teepee_01.glb",
+   "size_m": [
+    1.171,
+    1.115,
+    1.614
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1240,
+   "materials": [
+    "wood_light",
+    "linen",
+    "cream",
+    "rose",
+    "linen_shadow",
+    "flower_yellow",
+    "sage",
+    "denim",
+    "pink_fabric",
+    "pink_light",
+    "leather_tan"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/teepee.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -5924,6 +6016,51 @@
    }
   },
   {
+   "id": "kids_table_01",
+   "name": "Little table and chairs",
+   "family": "kids_table",
+   "category": "furniture",
+   "room": "kids room",
+   "replaces": "(new)",
+   "priority": 4,
+   "description": "Small round white table with a pink and a mint chair, paper and crayons.",
+   "blend": "assets/blender/furniture/kids_table.blend",
+   "glb": "assets/models/furniture/kids_table_01.glb",
+   "res_path": "res://assets/models/furniture/kids_table_01.glb",
+   "size_m": [
+    1.2,
+    0.6,
+    0.597
+   ],
+   "target_m": [
+    null,
+    0.6,
+    null
+   ],
+   "triangles": 1484,
+   "materials": [
+    "white_paint",
+    "wood_light",
+    "pink_light",
+    "appliance_mint",
+    "flower_yellow",
+    "rose",
+    "denim",
+    "leaf",
+    "flower_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/kids_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "nightstand_01",
    "name": "Oak drawer nightstand",
    "family": "nightstand",
@@ -6274,6 +6411,45 @@
    "notes": "",
    "anchors": {},
    "preview": "docs/asset_previews/pouf.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rocking_chair_01",
+   "name": "Oak rocking chair",
+   "family": "rocking_chair",
+   "category": "furniture",
+   "room": "nursery, living",
+   "replaces": "(new)",
+   "priority": 4,
+   "description": "Oak spindle-back rocking chair with a cream cushion and a sage throw over the arm.",
+   "blend": "assets/blender/furniture/rocking_chair.blend",
+   "glb": "assets/models/furniture/rocking_chair_01.glb",
+   "res_path": "res://assets/models/furniture/rocking_chair_01.glb",
+   "size_m": [
+    0.645,
+    0.978,
+    1.023
+   ],
+   "target_m": [
+    0.6,
+    0.95,
+    1.05
+   ],
+   "triangles": 1688,
+   "materials": [
+    "oak",
+    "flower_cream",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rocking_chair.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -6928,6 +7104,52 @@
    "notes": "Cistern or frame against the wall (+Y in Blender, -Z in Godot).",
    "anchors": {},
    "preview": "docs/asset_previews/toilet.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "toy_chest_01",
+   "name": "Painted toy chest",
+   "family": "toy_chest",
+   "category": "furniture",
+   "room": "kids room",
+   "replaces": "(new)",
+   "priority": 4,
+   "description": "Sage toy chest with the lid open, a teddy, a beach ball and blocks peeking out.",
+   "blend": "assets/blender/furniture/toy_chest.blend",
+   "glb": "assets/models/furniture/toy_chest_01.glb",
+   "res_path": "res://assets/models/furniture/toy_chest_01.glb",
+   "size_m": [
+    0.828,
+    0.557,
+    0.917
+   ],
+   "target_m": [
+    0.8,
+    null,
+    null
+   ],
+   "triangles": 2168,
+   "materials": [
+    "sage",
+    "linen_shadow",
+    "white_paint",
+    "rose",
+    "flower_yellow",
+    "denim",
+    "leather_tan",
+    "cream",
+    "charcoal",
+    "rust"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/toy_chest.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -10159,7 +10381,7 @@
    }
   }
  ],
- "generated": "2026-12-05 02:13",
+ "generated": "2026-12-05 02:15",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

@@ -3,7 +3,7 @@
 Generated from `assets/models/asset_library.json` by
 `assets/blender/scripts/write_catalog.py`; do not edit by hand.
 
-- Assets: **248** in **70** families (manifest written 2026-12-05 02:13).
+- Assets: **253** in **75** families (manifest written 2026-12-05 02:15).
 - Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
   collision inside (see the collision column). Sizes below are W × D × H in
   metres (Godot X × Z × Y).
@@ -35,14 +35,17 @@ Contents:
 - [dining_table](#dining-table) (5)
 - [dresser](#dresser) (4)
 - [dressing_table](#dressing-table) (2)
+- [kids_table](#kids-table) (1)
 - [nightstand](#nightstand) (4)
 - [piano](#piano) (2)
 - [pouf](#pouf) (3)
+- [rocking_chair](#rocking-chair) (1)
 - [shoe_bench](#shoe-bench) (2)
 - [side_table](#side-table) (3)
 - [sideboard](#sideboard) (3)
 - [sofa](#sofa) (6)
 - [toilet](#toilet) (2)
+- [toy_chest](#toy-chest) (1)
 - [tv_unit](#tv-unit) (4)
 - [vanity](#vanity) (4)
 - [wardrobe](#wardrobe) (4)
@@ -51,6 +54,7 @@ Contents:
 - [balloons](#balloons) (2)
 - [birthday_cake](#birthday-cake) (2)
 - [candles](#candles) (2)
+- [easel](#easel) (1)
 - [floor_lamp](#floor-lamp) (6)
 - [floor_mirror](#floor-mirror) (2)
 - [gift_box](#gift-box) (2)
@@ -62,6 +66,7 @@ Contents:
 - [record_player](#record-player) (3)
 - [rug](#rug) (6)
 - [table_lamp](#table-lamp) (6)
+- [teepee](#teepee) (1)
 - [towel_stand](#towel-stand) (2)
 - [toy](#toy) (6)
 - [vase](#vase) (5)
@@ -457,6 +462,19 @@ Contents:
 - `dressing_table_01` (`assets/models/furniture/dressing_table_01.glb`): Kidney dressing table in a pleated blush skirt with a round brass mirror, perfumes and flowers.
 - `dressing_table_02` (`assets/models/furniture/dressing_table_02.glb`): Oak dressing table with three drawers, a tri-fold mirror and a boucle stool.
 
+## kids_table
+
+- Category `furniture`, priority P4, room: kids room.
+- Replaces: (new).
+- Blender source: `assets/blender/furniture/kids_table.blend`.
+- Contact sheet: [kids_table.jpg](asset_previews/kids_table.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `kids_table_01` | Little table and chairs | 1.20 × 0.60 × 0.60 | 1484 | box | generated | ok | ok |
+
+- `kids_table_01` (`assets/models/furniture/kids_table_01.glb`): Small round white table with a pink and a mint chair, paper and crayons.
+
 ## nightstand
 
 - Category `furniture`, priority P2, room: bedrooms, study, upper hall.
@@ -508,6 +526,19 @@ Contents:
 - `pouf_01` (`assets/models/furniture/pouf_01.glb`): Chunky cream knitted round pouf with raised cable ribs.
 - `pouf_02` (`assets/models/furniture/pouf_02.glb`): Tan leather cube ottoman with dark piping and a pull tab.
 - `pouf_03` (`assets/models/furniture/pouf_03.glb`): Round velvet ottoman, deep-buttoned top, on brass feet with a brass band.
+
+## rocking_chair
+
+- Category `furniture`, priority P4, room: nursery, living.
+- Replaces: (new).
+- Blender source: `assets/blender/furniture/rocking_chair.blend`.
+- Contact sheet: [rocking_chair.jpg](asset_previews/rocking_chair.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `rocking_chair_01` | Oak rocking chair | 0.65 × 0.98 × 1.02 | 1688 | box | generated | ok | ok |
+
+- `rocking_chair_01` (`assets/models/furniture/rocking_chair_01.glb`): Oak spindle-back rocking chair with a cream cushion and a sage throw over the arm.
 
 ## shoe_bench
 
@@ -598,6 +629,19 @@ Contents:
 
 - `toilet_01` (`assets/models/furniture/toilet_01.glb`): White ceramic pedestal bowl with seat, closed lid and a rounded cistern with a chrome button.
 - `toilet_02` (`assets/models/furniture/toilet_02.glb`): Wall-hung bowl on a boxed-in frame with a brass flush plate, travertine ledge and a small plant.
+
+## toy_chest
+
+- Category `furniture`, priority P4, room: kids room.
+- Replaces: (new).
+- Blender source: `assets/blender/furniture/toy_chest.blend`.
+- Contact sheet: [toy_chest.jpg](asset_previews/toy_chest.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `toy_chest_01` | Painted toy chest | 0.83 × 0.56 × 0.92 | 2168 | box | generated | ok | ok |
+
+- `toy_chest_01` (`assets/models/furniture/toy_chest_01.glb`): Sage toy chest with the lid open, a teddy, a beach ball and blocks peeking out.
 
 ## tv_unit
 
@@ -740,6 +784,19 @@ Contents:
 
 - `candles_01` (`assets/models/decor/candles_01.glb`): Four lit pillar candles of different heights on an oak tray with pebbles and a leaf.
 - `candles_02` (`assets/models/decor/candles_02.glb`): A pair of turned brass candlesticks with cream and blush tapers, both lit.
+
+## easel
+
+- Category `decor`, priority P4, room: kids room.
+- Replaces: (new).
+- Blender source: `assets/blender/decor/easel.blend`.
+- Contact sheet: [easel.jpg](asset_previews/easel.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `easel_01` | Drawing easel | 0.63 × 0.47 × 1.17 | 656 | box | generated | ok | ok |
+
+- `easel_01` (`assets/models/decor/easel_01.glb`): Child's A-frame easel with a sun-and-house drawing, a crayon tray and a paper roll.
 
 ## floor_lamp
 
@@ -941,6 +998,19 @@ Contents:
 - `table_lamp_04` (`assets/models/decor/table_lamp_04.glb`): Cream house with a pink roof and glowing windows.
 - `table_lamp_05` (`assets/models/decor/table_lamp_05.glb`): Turned brass candlestick base with a pleated cream shade.
 - `table_lamp_06` (`assets/models/decor/table_lamp_06.glb`): Glowing cratered moon on a little walnut stand: a night light for the children's rooms.
+
+## teepee
+
+- Category `decor`, priority P4, room: kids room.
+- Replaces: (new).
+- Blender source: `assets/blender/decor/teepee.blend`.
+- Contact sheet: [teepee.jpg](asset_previews/teepee.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `teepee_01` | Play teepee | 1.17 × 1.11 × 1.61 | 1240 | cylinder | generated | ok | ok |
+
+- `teepee_01` (`assets/models/decor/teepee_01.glb`): Linen play tent with five poles, tied-back flaps, bunting, a floor cushion and a teddy.
 
 ## towel_stand
 

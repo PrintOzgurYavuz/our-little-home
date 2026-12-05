@@ -263,11 +263,11 @@ Priority, from the top:
 
 ## Batch 22 — children's rooms
 
-- [ ] `teepee_01` Linen play tent with poles, bunting and a floor cushion.
-- [ ] `toy_chest_01` Painted toy chest with a lid and toys peeking out.
-- [ ] `kids_table_01` Little table with two chairs.
-- [ ] `rocking_chair_01` Oak rocking chair with a cushion.
-- [ ] `easel_01` Children's drawing easel with paper and crayons.
+- [x] `teepee_01` Linen play tent with poles, bunting and a floor cushion.
+- [x] `toy_chest_01` Painted toy chest with a lid and toys peeking out.
+- [x] `kids_table_01` Little table with two chairs.
+- [x] `rocking_chair_01` Oak rocking chair with a cushion.
+- [x] `easel_01` Children's drawing easel with paper and crayons.
 
 ## Batch 23 — kitchen counter
 
@@ -311,3 +311,4 @@ Priority, from the top:
 | 2026-12-05 08:00 | birthday_cake ×2, balloons ×2, party_decor ×2 | Batch 19, new module `families/party_home.py`. Heart balloons rebuilt as stacked heart prisms so they read as hearts. |
 | 2026-12-05 08:35 | pouf ×3, bar_cart ×2, piano ×2, magazine_rack ×2 | Batch 20. Vase on piano_02 swapped for a framed photo to stay under the height. |
 | 2026-12-05 09:00 | dressing_table ×2, floor_mirror ×2, clothes_rail_01 | Batch 21. |
+| 2026-12-05 09:25 | teepee_01, toy_chest_01, kids_table_01, rocking_chair_01, easel_01 | Batch 22. |
