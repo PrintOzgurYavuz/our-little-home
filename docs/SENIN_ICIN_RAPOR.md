@@ -8,11 +8,68 @@ En yeni iş en üstte. Her başlıkta neyin bittiği, neyin denendiği ve neyin 
 
 ## Bekleyen kararların (acele yok)
 
-1. **Ses üretimi:** Ücretsiz yerel modeller (müzik için ACE-Step 1.5, efekt için Stable Audio Open Small) kurulsun mu? Senin cevabın olmadan kurmuyorum. Ayrıntısı aşağıda, "Ses ve sesli konuşma" başlığında.
-2. **Telefondan iş bırakma:** `docs/INBOX.md` dosyası açılsın mı? Ayrıntısı aşağıda, "Telefondan iş bırakmak" başlığında.
-3. **Yol haritası:** Eşya seçme sisteminin yol haritasını kendim belirledim (`docs/YOL_HARITASI.md`). Beğenmediğin bir karar olursa değiştiririz.
+1. **Supabase'e giriş (senin yapman gereken tek iş):** Eşya, dekor ve malzeme seçimlerinin partnere gitmesi için sunucuya yeni bir tablo eklenmesi gerekiyor. Uygulamadaki tarayıcıda Supabase oturumu kapanmış; girişi ben yapamıyorum.
+   - Sen Supabase'e giriş yapınca SQL'i ben çalıştırırım ve iki hesapla canlı deneme yaparım.
+   - İstersen kendin de yapabilirsin: `supabase/migrations/20261207000000_home_choices.sql` dosyasını SQL Editor'a yapıştırıp Run'a basman yeterli. Sadece ekleme yapıyor, mevcut hiçbir şeyi değiştirmiyor.
+2. **Ses üretimi:** Ücretsiz yerel modeller (müzik için ACE-Step 1.5, efekt için Stable Audio Open Small) kurulsun mu? Sen müsait olana kadar bekliyorum. Ayrıntısı aşağıda, "Ses ve sesli konuşma" başlığında.
+3. **Telefondan iş bırakma:** `docs/INBOX.md` dosyası açılsın mı? Ayrıntısı aşağıda, "Telefondan iş bırakmak" başlığında.
+4. **Karakter tasarımı:** Karakterlerin görünüşünü kendim seçtim. Saç, kıyafet ve ten rengini kolayca değiştirebilirim; beğenmediğin bir şey olursa söyle.
 
 ---
+
+## 5 Aralık, gece: Seçimlerin partnere gitmesi (4. madde) — kod bitti, sunucu adımı sende
+
+- **Ne yapıyor:** Ortak evde Furnish'te seçilen eşyalar, Decorate'teki duvar ve zemin seçimleri ve eşya malzemeleri artık anılar ve mektuplar gibi partnerin bilgisayarına gidiyor. Gelen değişiklik evde hemen görünüyor.
+- **Çakışma kuralı:** İkiniz farklı eşyaları değiştirirseniz ikisi de kalır. Aynı eşyayı aynı anda değiştirirseniz son eşitlenen kazanır. Bu, anılardaki kuralın aynısı.
+- **Denendi:** Sahte bir sunucuyla yaptığım testte gönderme, alma, çakışma, "orijinale dön", bozuk veri, sayfalama, sunucu hazır değilken ve internet kopukken davranış kontrol edildi. Hepsi geçti.
+- **Eksik:** Gerçek sunucuya yeni tablo eklenmedi, çünkü Supabase oturumun kapalı (yukarıdaki 1. karar). Tablo yokken oyun bozulmuyor: seçimler sadece o bilgisayarda kalıyor, anılar ve mektuplar eşitlenmeye devam ediyor.
+- **İki bilgisayarda canlı deneme:** Tablo eklenince yapacağım.
+
+## 5 Aralık, gece: Performans kontrolü (2. madde) — bitti
+
+- **Ölçtüm:** Evin yedi noktasında kare süresine ve ekran kartına giden çizim komutu sayısına baktım.
+  - Bu bilgisayarda oyun zaten akıcıydı: saniyede 100-330 kare.
+  - Ama çizim komutu sayısı yüksekti, bazı yerlerde 7.800. Daha zayıf bir bilgisayarda, örneğin dahili ekran kartlı bir Mac'te, bu takılmaya yol açabilir.
+- **Sebep:** Bunun %85'i güneşin gölgesinden geliyordu. Her küçük bardak ve kitap, gölge için 4 kez yeniden çiziliyordu.
+- **Düzelttim:**
+  - Güneş gölgesi 4 yerine 2 parça.
+  - Çok küçük eşyalar artık güneş gölgesi vermiyor.
+  - Uzaktaki küçük eşyalar çizilmiyor: 22 metreden sonra küçükler, 45 metreden sonra orta boylar.
+- **Sonuç:** Çizim komutları %22-63, kare süresi %7-39 azaldı. Örneğin salonda 7.799'dan 3.076'ya indi.
+- **Görüntü:** Önce/sonra ekran görüntülerini karşılaştırdım. Tek fark, pencerenin çok ötesindeki verandada biraz daha zayıf bir gölge.
+- **Ayrıntı:** `docs/PERFORMANCE.md`. Daha büyük işler (eşyaları birleştirme, "düşük grafik" ayarı) gerekirse sonra yapılabilir.
+
+## 5 Aralık, akşam: Görünen karakter — bitti
+
+İsteğin: görünmez karakter yerine iki cinsiyetli, basit animasyonlu, ev oluştururken seçilen bir karakter. Amaç, ileride ikinizin aynı anda evde olup birbirinizi görmesi.
+
+- **Tasarım (benim kararım):** Evin yumuşak, low-poly havasına uyan sade, sevimli iki figür.
+  - **Kadın:** uzun koyu kahve saç, gül kurusu kazak, krem etek.
+  - **Erkek:** kısa koyu saç, adaçayı yeşili kazak, bej pantolon.
+  - Yuvarlak baş, nokta gözler, pembe yanaklar.
+- **Animasyon:**
+  - Yürürken kollar ve bacaklar sallanıyor, gövde hafifçe iniyor ve kalkıyor.
+  - Dururken nefes alıyor, göz kırpıyor, başını yavaşça çeviriyor.
+  - Zıplarken kollar kalkıyor.
+- **Nasıl seçilir:**
+  - My Homes → Add a home ekranında "Who will you be in this home?" sorusu ve dönen iki önizleme var.
+  - Ayarlar'dan da değiştirilebiliyor; değişiklik hemen görünüyor.
+- **Kendini görmek:**
+  - Oyunda **V** tuşu kamerayı omzunun arkasına alıyor. Kamera duvarın içine girmiyor.
+  - Normal görünümde kendi gövden görünmüyor ama gölgen yerde.
+- **Çok oyunculu için hazırlık:**
+  - Karakterin konumu, yönü ve hızı küçük bir pakete dönüşebiliyor.
+  - Bu paket başka bir bilgisayarda yumuşak hareketle oynatılabiliyor. Testte doğruladım.
+- **Aynı anda evde olmak mümkün mü?** Bence evet: Supabase Realtime ile. Tahmini 2-3 günlük iş. Ayrıntısı `docs/YOL_HARITASI.md` içinde.
+- **Denendi:**
+  - Yeni karakter testi ve diğer bütün testler geçiyor.
+  - Ekran görüntülerine baktım: salon, sokak, yürüyüş, Ayarlar.
+  - Ayarlar paneli 720 piksel yükseklikte taşıyordu; küçülttüm.
+- **Yedek:** `backup-2026-12-05-pre-character`.
+- **Sınırlar:**
+  - Şimdilik sadece iki görünüş var.
+  - Kafa yukarı-aşağı bakışı takip etmiyor.
+  - Fotoğraf taşırken kamera kendiliğinden normal görünüme dönüyor.
 
 ## 5 Aralık, akşam: Furnish sonrası ekstralar (Faz 2) — bitti
 
