@@ -2399,3 +2399,8 @@ Owner's next wishes, sent while 0.1.6 was being finished.
   - New `tests/design_studio_test.tscn` passes. It covers rooms, cutaway, picking, hover, panel, preview, discard and apply, the restore on leave, and the seven lock scenarios with the local lease and with a fake server.
   - The other 21 tests pass. `material_customization_test` prints "passed" and then segfaults on quit (exit 139); it also did so with tonight's changes set aside, so the crash is not from the studio work.
   - Screenshots in the real game with `tools/design_studio_shot.tscn`.
+- Applied live:
+  - The migration ran in the Supabase SQL Editor (Chrome, the user's session) with "Success". The dashboard's destructive-operation warning came from replacing `put_home_choices` and from the `revoke` lines.
+  - `tools/live_lock_probe.tscn` with the two test accounts, each with its own token: 17 of 17 checks, covering all seven lock scenarios with a 15 s lease.
+  - `tools/live_sync_probe.tscn` still passes.
+  - Not tested: two machines running the full game at once.

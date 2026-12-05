@@ -95,7 +95,8 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Önizleme, Uygula, Vazgeç; kaydedilen her şey yeniden başlatınca da duruyor.
 - [x] Tek kişi düzenler: süreli kilit (sunucuda ve bu bilgisayarda), sunucu da yazmayı reddediyor.
 - [x] Senkronda "sunucuda onaylanan değişiklik kazanır" kuralı.
-- [ ] Sunucu kilidinin canlı kurulumu ve iki hesapla canlı deneme (aşağıdaki ilerleme notuna bak).
+- [x] Sunucu kilidi canlı kuruldu; iki test hesabıyla 7 senaryonun hepsi gerçek sunucuda geçti (17/17).
+- [ ] İki gerçek bilgisayarda, ikisi de oyundayken deneme (sen ve Naz).
 - [ ] Orijinal (kodla yapılmış) eşyalara malzeme seçimi; şimdilik önce kütüphaneden bir model seçmek gerekiyor.
 - [ ] Eski Furnish ve Decorate panellerini koddan tamamen kaldırmak (şimdilik menüde yoklar, kodda duruyorlar).
 

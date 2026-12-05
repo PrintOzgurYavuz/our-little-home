@@ -42,7 +42,7 @@ En yeni iş en üstte. Her başlıkta neyin bittiği, neyin denendiği ve neyin 
 - **Dürüst sınırlar:**
   - Evin orijinal (kodla yapılmış) eşyalarında malzeme seçimi yok. Önce kütüphaneden bir model seçince açılıyor.
   - Odadan taşan uzun duvarlar bütün görünüyor.
-  - İki ayrı bilgisayarla canlı kilit denemesi aşağıda ayrıca yazıyor.
+  - Kilidi iki gerçek bilgisayarda, ikisi de oyundayken henüz denemedim. Yaptığım canlı deneme şu: sunucu kilidini Chrome'daki SQL Editor'dan kurdum ("Success"). Sonra iki test hesabı, kendi ayrı oturum anahtarlarıyla, iki ayrı bilgisayar gibi gerçek sunucuya bağlandı. Senin 7 senaryonun 17 kontrolünün hepsi geçti; sunucunun B'nin doğrudan yazmasını reddetmesi de buna dahil. Eski canlı senkron denemesi de hâlâ geçiyor.
 - **Ayrıntı:** `docs/HOME_STUDIO.md`.
 
 ## 5 Aralık, gece: Karakterler Blender'da, koşu hızı, elde fotoğraf, gölgeler

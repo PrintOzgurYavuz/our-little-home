@@ -151,6 +151,10 @@ Nothing new is stored.
     6. A's lease expires.
     7. The expired lease cannot renew or save; B takes it, and A comes back read-only. Without a connection, editing is off.
 - **`tools/live_lock_probe.tscn`** runs the same seven steps against the real Supabase project with the two test accounts. Each account uses its own token, as two computers would. It includes the server refusing B's direct `put_home_choices`.
+  - Run on 5 Dec 2026 after the migration was applied: 17 of 17 checks passed.
+  - The lease expiry was tested with a 15 s lease.
+  - `tools/live_sync_probe.tscn` still passes, so choice sync works with the new `put_home_choices`.
+  - Not tested yet: two real computers running the full game at the same time. The probe uses two accounts in one process, each with its own token.
 - **`tools/design_studio_shot.tscn`** takes screenshots in the real game and saves nothing.
 
 ## Known limits
