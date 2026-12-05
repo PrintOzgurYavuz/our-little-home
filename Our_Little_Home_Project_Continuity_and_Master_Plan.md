@@ -2035,3 +2035,49 @@ Owner's next wishes, sent while 0.1.6 was being finished.
     was put back from the backup taken before the session, and the
     checksums matched again. The suite script now also counts
     "SCRIPT ERROR" lines per test.
+
+### 5 December 2026 --- Blender asset library (123 models, not placed yet)
+
+-   Owner's brief: a reusable Blender library of alternative models for the
+    villa and garden, for later home customization. No UI, no swapping,
+    no layout or system changes in this step.
+-   Plan first: `docs/BLENDER_ASSET_VARIATION_PLAN.md`. It holds:
+    -   the inventory of the 89 layout pieces plus the code-only garden
+        objects and the photo camera;
+    -   priorities, target sizes and conventions.
+-   Pipeline in `assets/blender/scripts/`:
+    -   `olh_kit.py` and `parts.py`: bmesh kit, shared palette taken from
+        `house_materials.gd`;
+    -   `families/*.py`: the designs;
+    -   `build_library.py`: GLB plus `.blend` plus a contact sheet per
+        family, and `assets/models/asset_library.json`;
+    -   `verify_exports.py` and `write_catalog.py`.
+-   Built with Blender 5.3 (headless): 123 models in 38 families.
+    -   Special: 5 cameras (retro SLR, cream compact, rangefinder, pink
+        instant, sage digital).
+    -   Furniture, appliances, decor, plants and outdoor: sofas, armchairs,
+        tables, chairs, stools, TV units, TVs, fridges, beds, nightstands,
+        wardrobes, dressers, bookshelves, desks, lamps, rugs, plants,
+        vases, consoles, mirrors, coat stands, vanities, toys, BBQs, garden
+        seating, loungers, planters, parasols and lanterns.
+-   Conventions:
+    -   front faces Godot +Z (the KayKit convention `_add_model()` already
+        expects);
+    -   origin at the bottom centre;
+    -   metres;
+    -   one mesh per GLB;
+    -   no collision inside.
+-   Godot only sees the GLBs: `assets/blender/.gdignore` stops it trying
+    to import the `.blend` sources, which failed headless without a
+    Blender path.
+-   Validation:
+    -   builder checks 123/123;
+    -   Blender re-import of every GLB 123/123;
+    -   Godot `--import` clean;
+    -   new `tests/asset_library_test` (loads, instances and measures every
+        GLB against the manifest) passes.
+-   Visual quality was checked only on the Blender contact sheets
+    (`docs/asset_previews/`), not in the game.
+-   Catalog: `docs/ASSET_CATALOG.md`. Log:
+    `docs/BLENDER_ASSET_GENERATION_LOG.md`.
+-   The villa is unchanged: nothing loads these models yet.

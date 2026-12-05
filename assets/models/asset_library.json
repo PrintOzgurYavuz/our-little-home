@@ -1,0 +1,5005 @@
+{
+ "version": 1,
+ "assets": [
+  {
+   "id": "refrigerator_01",
+   "name": "Stainless French-door fridge",
+   "family": "refrigerator",
+   "category": "appliances",
+   "room": "kitchen",
+   "replaces": "fridge",
+   "priority": 1,
+   "description": "Two upper doors over a wide freezer drawer, chrome bar handles and a small display.",
+   "blend": "assets/blender/appliances/refrigerator.blend",
+   "glb": "assets/models/appliances/refrigerator_01.glb",
+   "res_path": "res://assets/models/appliances/refrigerator_01.glb",
+   "size_m": [
+    1.26,
+    0.703,
+    2.05
+   ],
+   "target_m": [
+    1.26,
+    0.65,
+    2.05
+   ],
+   "triangles": 732,
+   "materials": [
+    "charcoal",
+    "stainless",
+    "chrome",
+    "screen_on"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "The live fridge carries PhotoPlacementSurface magnet doors (villa.fridge.door.left/right). A swap must keep those surfaces; the doors here sit at the same front plane (y = -0.325).",
+   "anchors": {},
+   "preview": "docs/asset_previews/refrigerator.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "refrigerator_02",
+   "name": "Mint retro fridge pair",
+   "family": "refrigerator",
+   "category": "appliances",
+   "room": "kitchen",
+   "replaces": "fridge",
+   "priority": 1,
+   "description": "Two rounded mint units with chrome lever handles, trim strips, badges and short legs.",
+   "blend": "assets/blender/appliances/refrigerator.blend",
+   "glb": "assets/models/appliances/refrigerator_02.glb",
+   "res_path": "res://assets/models/appliances/refrigerator_02.glb",
+   "size_m": [
+    1.25,
+    0.71,
+    2.0
+   ],
+   "target_m": [
+    1.26,
+    0.65,
+    2.05
+   ],
+   "triangles": 1584,
+   "materials": [
+    "appliance_mint",
+    "chrome"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "The live fridge carries PhotoPlacementSurface magnet doors (villa.fridge.door.left/right). A swap must keep those surfaces; the doors here sit at the same front plane (y = -0.325).",
+   "anchors": {},
+   "preview": "docs/asset_previews/refrigerator.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "refrigerator_03",
+   "name": "Warm white side-by-side",
+   "family": "refrigerator",
+   "category": "appliances",
+   "room": "kitchen",
+   "replaces": "fridge",
+   "priority": 1,
+   "description": "Tall full-height doors, long stainless bars and a water dispenser niche.",
+   "blend": "assets/blender/appliances/refrigerator.blend",
+   "glb": "assets/models/appliances/refrigerator_03.glb",
+   "res_path": "res://assets/models/appliances/refrigerator_03.glb",
+   "size_m": [
+    1.26,
+    0.701,
+    2.05
+   ],
+   "target_m": [
+    1.26,
+    0.65,
+    2.05
+   ],
+   "triangles": 780,
+   "materials": [
+    "appliance",
+    "stainless",
+    "charcoal",
+    "screen_on"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "The live fridge carries PhotoPlacementSurface magnet doors (villa.fridge.door.left/right). A swap must keep those surfaces; the doors here sit at the same front plane (y = -0.325).",
+   "anchors": {},
+   "preview": "docs/asset_previews/refrigerator.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "television_01",
+   "name": "Slim wall TV",
+   "family": "television",
+   "category": "appliances",
+   "room": "living",
+   "replaces": "A01_living_tv (villa_artworks 'tv' frame)",
+   "priority": 1,
+   "description": "Thin black bezel and a wall bracket at the back.",
+   "blend": "assets/blender/appliances/television.blend",
+   "glb": "assets/models/appliances/television_01.glb",
+   "res_path": "res://assets/models/appliances/television_01.glb",
+   "size_m": [
+    1.45,
+    0.074,
+    0.84
+   ],
+   "target_m": [
+    1.47,
+    null,
+    null
+   ],
+   "triangles": 240,
+   "materials": [
+    "metal_black",
+    "screen",
+    "chrome"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/television.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "television_02",
+   "name": "TV on pedestal",
+   "family": "television",
+   "category": "appliances",
+   "room": "living",
+   "replaces": "A01_living_tv (villa_artworks 'tv' frame)",
+   "priority": 1,
+   "description": "Charcoal set on a rounded pedestal foot for standing on a unit.",
+   "blend": "assets/blender/appliances/television.blend",
+   "glb": "assets/models/appliances/television_02.glb",
+   "res_path": "res://assets/models/appliances/television_02.glb",
+   "size_m": [
+    1.45,
+    0.3,
+    1.02
+   ],
+   "target_m": [
+    1.47,
+    null,
+    null
+   ],
+   "triangles": 316,
+   "materials": [
+    "charcoal",
+    "screen",
+    "metal_black",
+    "chrome"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/television.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "television_03",
+   "name": "Picture-frame TV",
+   "family": "television",
+   "category": "appliances",
+   "room": "living",
+   "replaces": "A01_living_tv (villa_artworks 'tv' frame)",
+   "priority": 1,
+   "description": "Oak frame and cream mat so it reads as a picture when off.",
+   "blend": "assets/blender/appliances/television.blend",
+   "glb": "assets/models/appliances/television_03.glb",
+   "res_path": "res://assets/models/appliances/television_03.glb",
+   "size_m": [
+    1.5,
+    0.071,
+    0.89
+   ],
+   "target_m": [
+    1.47,
+    null,
+    null
+   ],
+   "triangles": 240,
+   "materials": [
+    "oak",
+    "cream",
+    "screen",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/television.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_01",
+   "name": "Tripod drum lamp",
+   "family": "floor_lamp",
+   "category": "decor",
+   "room": "living, study, master, girl, upper hall",
+   "replaces": "floorlamp_living, floorlamp_study, floorlamp_master, floorlamp_girl, floorlamp_uphall",
+   "priority": 2,
+   "description": "Three oak legs and a linen drum shade.",
+   "blend": "assets/blender/decor/floor_lamp.blend",
+   "glb": "assets/models/decor/floor_lamp_01.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_01.glb",
+   "size_m": [
+    0.404,
+    0.416,
+    1.577
+   ],
+   "target_m": [
+    null,
+    null,
+    1.6
+   ],
+   "triangles": 568,
+   "materials": [
+    "oak",
+    "brass",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "cylinder r 0.15",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Shade insides use the emissive lamp_glow material; a real light still needs an OmniLight3D.",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_02",
+   "name": "Brass arc lamp",
+   "family": "floor_lamp",
+   "category": "decor",
+   "room": "living, study, master, girl, upper hall",
+   "replaces": "floorlamp_living, floorlamp_study, floorlamp_master, floorlamp_girl, floorlamp_uphall",
+   "priority": 2,
+   "description": "Stone base, brass arc and a brass dome over a reading spot.",
+   "blend": "assets/blender/decor/floor_lamp.blend",
+   "glb": "assets/models/decor/floor_lamp_02.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_02.glb",
+   "size_m": [
+    0.34,
+    0.833,
+    1.462
+   ],
+   "target_m": [
+    null,
+    null,
+    1.6
+   ],
+   "triangles": 866,
+   "materials": [
+    "stone",
+    "brass",
+    "lamp_glow"
+   ],
+   "collision": "cylinder r 0.15",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Shade insides use the emissive lamp_glow material; a real light still needs an OmniLight3D.",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_03",
+   "name": "Paper lantern lamp",
+   "family": "floor_lamp",
+   "category": "decor",
+   "room": "living, study, master, girl, upper hall",
+   "replaces": "floorlamp_living, floorlamp_study, floorlamp_master, floorlamp_girl, floorlamp_uphall",
+   "priority": 2,
+   "description": "Round ribbed paper lantern on a slim black stand.",
+   "blend": "assets/blender/decor/floor_lamp.blend",
+   "glb": "assets/models/decor/floor_lamp_03.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_03.glb",
+   "size_m": [
+    0.432,
+    0.432,
+    1.54
+   ],
+   "target_m": [
+    null,
+    null,
+    1.6
+   ],
+   "triangles": 1380,
+   "materials": [
+    "metal_black",
+    "lamp_glow",
+    "lampshade"
+   ],
+   "collision": "cylinder r 0.15",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Shade insides use the emissive lamp_glow material; a real light still needs an OmniLight3D.",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "floor_lamp_04",
+   "name": "Pleated column lamp",
+   "family": "floor_lamp",
+   "category": "decor",
+   "room": "living, study, master, girl, upper hall",
+   "replaces": "floorlamp_living, floorlamp_study, floorlamp_master, floorlamp_girl, floorlamp_uphall",
+   "priority": 2,
+   "description": "Turned wooden column and a blush pleated shade.",
+   "blend": "assets/blender/decor/floor_lamp.blend",
+   "glb": "assets/models/decor/floor_lamp_04.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_04.glb",
+   "size_m": [
+    0.483,
+    0.483,
+    1.544
+   ],
+   "target_m": [
+    null,
+    null,
+    1.6
+   ],
+   "triangles": 928,
+   "materials": [
+    "wood_mid",
+    "brass",
+    "pink_light",
+    "lamp_glow"
+   ],
+   "collision": "cylinder r 0.15",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Shade insides use the emissive lamp_glow material; a real light still needs an OmniLight3D.",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_01",
+   "name": "Striped flat-weave",
+   "family": "rug",
+   "category": "decor",
+   "room": "all rooms",
+   "replaces": "rug_living, rug_study, rug_master, rug_master_corner, rug_girl, rug_boy, rug_hall_*, rug_uphall",
+   "priority": 2,
+   "description": "Wool base with terracotta, ochre and sage stripes and fringed ends.",
+   "blend": "assets/blender/decor/rug.blend",
+   "glb": "assets/models/decor/rug_01.glb",
+   "res_path": "res://assets/models/decor/rug_01.glb",
+   "size_m": [
+    2.0,
+    3.14,
+    0.016
+   ],
+   "target_m": [
+    2.0,
+    3.0,
+    null
+   ],
+   "triangles": 744,
+   "materials": [
+    "rug_wool",
+    "terracotta",
+    "ochre",
+    "sage",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Built at 2 x 3 m; scale in X/Z to the room's rug rectangle (patterns stretch slightly).",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_02",
+   "name": "Braided oval",
+   "family": "rug",
+   "category": "decor",
+   "room": "all rooms",
+   "replaces": "rug_living, rug_study, rug_master, rug_master_corner, rug_girl, rug_boy, rug_hall_*, rug_uphall",
+   "priority": 2,
+   "description": "Concentric rose, cream, sage and terracotta rings.",
+   "blend": "assets/blender/decor/rug.blend",
+   "glb": "assets/models/decor/rug_02.glb",
+   "res_path": "res://assets/models/decor/rug_02.glb",
+   "size_m": [
+    2.0,
+    3.0,
+    0.019
+   ],
+   "target_m": [
+    2.0,
+    3.0,
+    null
+   ],
+   "triangles": 3432,
+   "materials": [
+    "rose",
+    "cream",
+    "sage",
+    "linen",
+    "terracotta"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Built at 2 x 3 m; scale in X/Z to the room's rug rectangle (patterns stretch slightly).",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_03",
+   "name": "Diamond border rug",
+   "family": "rug",
+   "category": "decor",
+   "room": "all rooms",
+   "replaces": "rug_living, rug_study, rug_master, rug_master_corner, rug_girl, rug_boy, rug_hall_*, rug_uphall",
+   "priority": 2,
+   "description": "Rounded cream rug with a denim border and ochre diamonds.",
+   "blend": "assets/blender/decor/rug.blend",
+   "glb": "assets/models/decor/rug_03.glb",
+   "res_path": "res://assets/models/decor/rug_03.glb",
+   "size_m": [
+    2.0,
+    3.0,
+    0.02
+   ],
+   "target_m": [
+    2.0,
+    3.0,
+    null
+   ],
+   "triangles": 384,
+   "materials": [
+    "cream",
+    "denim",
+    "ochre"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Built at 2 x 3 m; scale in X/Z to the room's rug rectangle (patterns stretch slightly).",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "rug_04",
+   "name": "Shaggy wool rug",
+   "family": "rug",
+   "category": "decor",
+   "room": "all rooms",
+   "replaces": "rug_living, rug_study, rug_master, rug_master_corner, rug_girl, rug_boy, rug_hall_*, rug_uphall",
+   "priority": 2,
+   "description": "Soft tufts over a rounded cream base.",
+   "blend": "assets/blender/decor/rug.blend",
+   "glb": "assets/models/decor/rug_04.glb",
+   "res_path": "res://assets/models/decor/rug_04.glb",
+   "size_m": [
+    2.0,
+    3.0,
+    0.039
+   ],
+   "target_m": [
+    2.0,
+    3.0,
+    null
+   ],
+   "triangles": 4332,
+   "materials": [
+    "rug_wool",
+    "linen",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Built at 2 x 3 m; scale in X/Z to the room's rug rectangle (patterns stretch slightly).",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_01",
+   "name": "Glazed gourd lamp",
+   "family": "table_lamp",
+   "category": "decor",
+   "room": "nightstands, desks",
+   "replaces": "lamp_girl, lamp_boy, _table_lamp() dressing",
+   "priority": 3,
+   "description": "Sage glazed ceramic gourd with a drum shade.",
+   "blend": "assets/blender/decor/table_lamp.blend",
+   "glb": "assets/models/decor/table_lamp_01.glb",
+   "res_path": "res://assets/models/decor/table_lamp_01.glb",
+   "size_m": [
+    0.305,
+    0.305,
+    0.444
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 770,
+   "materials": [
+    "ceramic_glaze",
+    "brass",
+    "lampshade",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_02",
+   "name": "Terracotta mushroom lamp",
+   "family": "table_lamp",
+   "category": "decor",
+   "room": "nightstands, desks",
+   "replaces": "lamp_girl, lamp_boy, _table_lamp() dressing",
+   "priority": 3,
+   "description": "Rounded mushroom cap on a slim stem.",
+   "blend": "assets/blender/decor/table_lamp.blend",
+   "glb": "assets/models/decor/table_lamp_02.glb",
+   "res_path": "res://assets/models/decor/table_lamp_02.glb",
+   "size_m": [
+    0.3,
+    0.3,
+    0.4
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 664,
+   "materials": [
+    "terracotta",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_03",
+   "name": "Brass task lamp",
+   "family": "table_lamp",
+   "category": "decor",
+   "room": "nightstands, desks",
+   "replaces": "lamp_girl, lamp_boy, _table_lamp() dressing",
+   "priority": 3,
+   "description": "Bent brass arm and a small sage dome.",
+   "blend": "assets/blender/decor/table_lamp.blend",
+   "glb": "assets/models/decor/table_lamp_03.glb",
+   "res_path": "res://assets/models/decor/table_lamp_03.glb",
+   "size_m": [
+    0.2,
+    0.207,
+    0.425
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 762,
+   "materials": [
+    "brass",
+    "sage",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "table_lamp_04",
+   "name": "Little house night light",
+   "family": "table_lamp",
+   "category": "decor",
+   "room": "nightstands, desks",
+   "replaces": "lamp_girl, lamp_boy, _table_lamp() dressing",
+   "priority": 3,
+   "description": "Cream house with a pink roof and glowing windows.",
+   "blend": "assets/blender/decor/table_lamp.blend",
+   "glb": "assets/models/decor/table_lamp_04.glb",
+   "res_path": "res://assets/models/decor/table_lamp_04.glb",
+   "size_m": [
+    0.24,
+    0.19,
+    0.3
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 260,
+   "materials": [
+    "white_paint",
+    "pink_fabric",
+    "lamp_glow",
+    "wood_mid"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "toy_01",
+   "name": "Teddy bear",
+   "family": "toy",
+   "category": "decor",
+   "room": "girl's and boy's rooms",
+   "replaces": "_teddy(), ball_boy",
+   "priority": 3,
+   "description": "Sitting plush bear with a pink ribbon.",
+   "blend": "assets/blender/decor/toy.blend",
+   "glb": "assets/models/decor/toy_01.glb",
+   "res_path": "res://assets/models/decor/toy_01.glb",
+   "size_m": [
+    0.308,
+    0.303,
+    0.421
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1804,
+   "materials": [
+    "plush",
+    "cream",
+    "charcoal",
+    "pink_fabric"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/toy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "toy_02",
+   "name": "Rocking horse",
+   "family": "toy",
+   "category": "decor",
+   "room": "girl's and boy's rooms",
+   "replaces": "_teddy(), ball_boy",
+   "priority": 3,
+   "description": "Small cream rocking horse on curved runners.",
+   "blend": "assets/blender/decor/toy.blend",
+   "glb": "assets/models/decor/toy_02.glb",
+   "res_path": "res://assets/models/decor/toy_02.glb",
+   "size_m": [
+    0.251,
+    0.824,
+    0.741
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1640,
+   "materials": [
+    "wood_mid",
+    "cream",
+    "terracotta",
+    "rose",
+    "wood_dark"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/toy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "toy_03",
+   "name": "Toy blocks",
+   "family": "toy",
+   "category": "decor",
+   "room": "girl's and boy's rooms",
+   "replaces": "_teddy(), ball_boy",
+   "priority": 3,
+   "description": "Pyramid of wooden blocks and a striped ball.",
+   "blend": "assets/blender/decor/toy.blend",
+   "glb": "assets/models/decor/toy_03.glb",
+   "res_path": "res://assets/models/decor/toy_03.glb",
+   "size_m": [
+    0.394,
+    0.161,
+    0.242
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1028,
+   "materials": [
+    "ochre",
+    "sage",
+    "rose",
+    "denim",
+    "cream",
+    "terracotta"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/toy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "vase_01",
+   "name": "Blue amphora vase",
+   "family": "vase",
+   "category": "decor",
+   "room": "shelves, consoles",
+   "replaces": "ceramic dressing",
+   "priority": 3,
+   "description": "Glazed blue belly vase.",
+   "blend": "assets/blender/decor/vase.blend",
+   "glb": "assets/models/decor/vase_01.glb",
+   "res_path": "res://assets/models/decor/vase_01.glb",
+   "size_m": [
+    0.22,
+    0.22,
+    0.3
+   ],
+   "target_m": [
+    null,
+    null,
+    0.27
+   ],
+   "triangles": 238,
+   "materials": [
+    "ceramic_blue"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "vase_02",
+   "name": "Bud vase trio",
+   "family": "vase",
+   "category": "decor",
+   "room": "shelves, consoles",
+   "replaces": "ceramic dressing",
+   "priority": 3,
+   "description": "Three small bottles on an oak tray.",
+   "blend": "assets/blender/decor/vase.blend",
+   "glb": "assets/models/decor/vase_02.glb",
+   "res_path": "res://assets/models/decor/vase_02.glb",
+   "size_m": [
+    0.3,
+    0.12,
+    0.255
+   ],
+   "target_m": [
+    null,
+    null,
+    0.27
+   ],
+   "triangles": 486,
+   "materials": [
+    "oak",
+    "terracotta",
+    "cream",
+    "sage"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "vase_03",
+   "name": "Ribbed ochre vase",
+   "family": "vase",
+   "category": "decor",
+   "room": "shelves, consoles",
+   "replaces": "ceramic dressing",
+   "priority": 3,
+   "description": "Round ribbed vase in warm ochre.",
+   "blend": "assets/blender/decor/vase.blend",
+   "glb": "assets/models/decor/vase_03.glb",
+   "res_path": "res://assets/models/decor/vase_03.glb",
+   "size_m": [
+    0.249,
+    0.249,
+    0.25
+   ],
+   "target_m": [
+    null,
+    null,
+    0.27
+   ],
+   "triangles": 830,
+   "materials": [
+    "ochre"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_mirror_01",
+   "name": "Arched oak mirror",
+   "family": "wall_mirror",
+   "category": "decor",
+   "room": "hall, bathrooms, bedrooms",
+   "replaces": "A09_hall_mirror, vanity mirror",
+   "priority": 2,
+   "description": "Tall arched mirror in an oak frame.",
+   "blend": "assets/blender/decor/wall_mirror.blend",
+   "glb": "assets/models/decor/wall_mirror_01.glb",
+   "res_path": "res://assets/models/decor/wall_mirror_01.glb",
+   "size_m": [
+    0.6,
+    0.038,
+    0.9
+   ],
+   "target_m": [
+    null,
+    null,
+    0.9
+   ],
+   "triangles": 144,
+   "materials": [
+    "oak",
+    "mirror"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall: its back faces +Y (Godot -Z) like every other asset; origin at the bottom centre.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_mirror.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_mirror_02",
+   "name": "Round brass mirror",
+   "family": "wall_mirror",
+   "category": "decor",
+   "room": "hall, bathrooms, bedrooms",
+   "replaces": "A09_hall_mirror, vanity mirror",
+   "priority": 2,
+   "description": "Round brass ring mirror on a leather strap.",
+   "blend": "assets/blender/decor/wall_mirror.blend",
+   "glb": "assets/models/decor/wall_mirror_02.glb",
+   "res_path": "res://assets/models/decor/wall_mirror_02.glb",
+   "size_m": [
+    0.64,
+    0.042,
+    0.86
+   ],
+   "target_m": [
+    null,
+    null,
+    0.9
+   ],
+   "triangles": 924,
+   "materials": [
+    "brass",
+    "mirror",
+    "leather_tan"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall: its back faces +Y (Godot -Z) like every other asset; origin at the bottom centre.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_mirror.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wall_mirror_03",
+   "name": "Rattan sunburst",
+   "family": "wall_mirror",
+   "category": "decor",
+   "room": "hall, bathrooms, bedrooms",
+   "replaces": "A09_hall_mirror, vanity mirror",
+   "priority": 2,
+   "description": "Small round mirror inside long and short rattan rays.",
+   "blend": "assets/blender/decor/wall_mirror.blend",
+   "glb": "assets/models/decor/wall_mirror_03.glb",
+   "res_path": "res://assets/models/decor/wall_mirror_03.glb",
+   "size_m": [
+    0.84,
+    0.031,
+    0.84
+   ],
+   "target_m": [
+    null,
+    null,
+    0.9
+   ],
+   "triangles": 892,
+   "materials": [
+    "mirror",
+    "rattan"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall: its back faces +Y (Godot -Z) like every other asset; origin at the bottom centre.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_mirror.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_01",
+   "name": "Sage wingback",
+   "family": "armchair",
+   "category": "furniture",
+   "room": "living, study, master, girl, upper hall",
+   "replaces": "armchair_w, armchair_e, reading_armchair, armchair_master, armchair_girl, armchair_uphall",
+   "priority": 1,
+   "description": "Tall back with wings, rolled arms and turned dark legs: the reading chair.",
+   "blend": "assets/blender/furniture/armchair.blend",
+   "glb": "assets/models/furniture/armchair_01.glb",
+   "res_path": "res://assets/models/furniture/armchair_01.glb",
+   "size_m": [
+    0.888,
+    0.89,
+    1.02
+   ],
+   "target_m": [
+    0.9,
+    0.9,
+    0.85
+   ],
+   "triangles": 2252,
+   "materials": [
+    "wood_dark",
+    "sofa"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_02",
+   "name": "Velvet tub chair",
+   "family": "armchair",
+   "category": "furniture",
+   "room": "living, study, master, girl, upper hall",
+   "replaces": "armchair_w, armchair_e, reading_armchair, armchair_master, armchair_girl, armchair_uphall",
+   "priority": 1,
+   "description": "Round curved shell, round seat cushion and a cream lumbar pillow on short tapered legs.",
+   "blend": "assets/blender/furniture/armchair.blend",
+   "glb": "assets/models/furniture/armchair_02.glb",
+   "res_path": "res://assets/models/furniture/armchair_02.glb",
+   "size_m": [
+    0.898,
+    0.87,
+    0.797
+   ],
+   "target_m": [
+    0.9,
+    0.9,
+    0.85
+   ],
+   "triangles": 1248,
+   "materials": [
+    "wood_mid",
+    "velvet",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_03",
+   "name": "Walnut lounge chair",
+   "family": "armchair",
+   "category": "furniture",
+   "room": "living, study, master, girl, upper hall",
+   "replaces": "armchair_w, armchair_e, reading_armchair, armchair_master, armchair_girl, armchair_uphall",
+   "priority": 1,
+   "description": "Open bent walnut frame with ochre loose cushions, reclined back.",
+   "blend": "assets/blender/furniture/armchair.blend",
+   "glb": "assets/models/furniture/armchair_03.glb",
+   "res_path": "res://assets/models/furniture/armchair_03.glb",
+   "size_m": [
+    0.83,
+    0.84,
+    0.905
+   ],
+   "target_m": [
+    0.9,
+    0.9,
+    0.85
+   ],
+   "triangles": 1012,
+   "materials": [
+    "wood_walnut",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "armchair_04",
+   "name": "Oak cane armchair",
+   "family": "armchair",
+   "category": "furniture",
+   "room": "living, study, master, girl, upper hall",
+   "replaces": "armchair_w, armchair_e, reading_armchair, armchair_master, armchair_girl, armchair_uphall",
+   "priority": 1,
+   "description": "Straight oak frame with woven cane panels and linen cushions.",
+   "blend": "assets/blender/furniture/armchair.blend",
+   "glb": "assets/models/furniture/armchair_04.glb",
+   "res_path": "res://assets/models/furniture/armchair_04.glb",
+   "size_m": [
+    0.82,
+    0.84,
+    0.875
+   ],
+   "target_m": [
+    0.9,
+    0.9,
+    0.85
+   ],
+   "triangles": 1816,
+   "materials": [
+    "oak",
+    "rattan",
+    "linen"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bar_stool_01",
+   "name": "Oak stool with brass ring",
+   "family": "bar_stool",
+   "category": "furniture",
+   "room": "kitchen island",
+   "replaces": "stool1-3",
+   "priority": 2,
+   "description": "Round oak seat on four splayed legs with a brass foot ring.",
+   "blend": "assets/blender/furniture/bar_stool.blend",
+   "glb": "assets/models/furniture/bar_stool_01.glb",
+   "res_path": "res://assets/models/furniture/bar_stool_01.glb",
+   "size_m": [
+    0.38,
+    0.38,
+    0.651
+   ],
+   "target_m": [
+    0.4,
+    0.4,
+    0.75
+   ],
+   "triangles": 636,
+   "materials": [
+    "oak",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.65
+   },
+   "preview": "docs/asset_previews/bar_stool.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bar_stool_02",
+   "name": "Leather counter stool",
+   "family": "bar_stool",
+   "category": "furniture",
+   "room": "kitchen island",
+   "replaces": "stool1-3",
+   "priority": 2,
+   "description": "Black metal frame, tan leather seat and a low back pad.",
+   "blend": "assets/blender/furniture/bar_stool.blend",
+   "glb": "assets/models/furniture/bar_stool_02.glb",
+   "res_path": "res://assets/models/furniture/bar_stool_02.glb",
+   "size_m": [
+    0.4,
+    0.4,
+    0.881
+   ],
+   "target_m": [
+    0.4,
+    0.4,
+    0.75
+   ],
+   "triangles": 520,
+   "materials": [
+    "leather_tan",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.65
+   },
+   "preview": "docs/asset_previews/bar_stool.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bar_stool_03",
+   "name": "Rattan drum stool",
+   "family": "bar_stool",
+   "category": "furniture",
+   "room": "kitchen island",
+   "replaces": "stool1-3",
+   "priority": 2,
+   "description": "Woven rattan drum body with a sage seat cushion.",
+   "blend": "assets/blender/furniture/bar_stool.blend",
+   "glb": "assets/models/furniture/bar_stool_03.glb",
+   "res_path": "res://assets/models/furniture/bar_stool_03.glb",
+   "size_m": [
+    0.38,
+    0.38,
+    0.676
+   ],
+   "target_m": [
+    0.4,
+    0.4,
+    0.75
+   ],
+   "triangles": 1224,
+   "materials": [
+    "rattan",
+    "wicker",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.65
+   },
+   "preview": "docs/asset_previews/bar_stool.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_01",
+   "name": "Linen channel bed",
+   "family": "bed_double",
+   "category": "furniture",
+   "room": "master bedroom",
+   "replaces": "bed_master",
+   "priority": 1,
+   "description": "Upholstered frame with a tall channel-tufted linen headboard, cream duvet, sage and pink cushions.",
+   "blend": "assets/blender/furniture/bed_double.blend",
+   "glb": "assets/models/furniture/bed_double_01.glb",
+   "res_path": "res://assets/models/furniture/bed_double_01.glb",
+   "size_m": [
+    1.965,
+    2.23,
+    0.991
+   ],
+   "target_m": [
+    2.0,
+    2.25,
+    null
+   ],
+   "triangles": 3316,
+   "materials": [
+    "wood_mid",
+    "linen",
+    "white_paint",
+    "cream",
+    "sage",
+    "pink_fabric",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Layout height of bed_master (0.5) is a fitted height; keep these at their own height (uniform scale) when swapping.",
+   "anchors": {
+    "mattress_top": 0.55
+   },
+   "preview": "docs/asset_previews/bed_double.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_02",
+   "name": "Oak slatted bed",
+   "family": "bed_double",
+   "category": "furniture",
+   "room": "master bedroom",
+   "replaces": "bed_master",
+   "priority": 1,
+   "description": "Solid oak posts, slatted headboard and a low footboard; sage duvet.",
+   "blend": "assets/blender/furniture/bed_double.blend",
+   "glb": "assets/models/furniture/bed_double_02.glb",
+   "res_path": "res://assets/models/furniture/bed_double_02.glb",
+   "size_m": [
+    2.03,
+    2.29,
+    1.05
+   ],
+   "target_m": [
+    2.0,
+    2.25,
+    null
+   ],
+   "triangles": 3100,
+   "materials": [
+    "oak",
+    "white_paint",
+    "sage",
+    "cream",
+    "ochre",
+    "linen"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Layout height of bed_master (0.5) is a fitted height; keep these at their own height (uniform scale) when swapping.",
+   "anchors": {
+    "mattress_top": 0.55
+   },
+   "preview": "docs/asset_previews/bed_double.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_03",
+   "name": "Arched cane bed",
+   "family": "bed_double",
+   "category": "furniture",
+   "room": "master bedroom",
+   "replaces": "bed_master",
+   "priority": 1,
+   "description": "Rattan frame with an arched woven cane headboard; linen bedding with terracotta accents.",
+   "blend": "assets/blender/furniture/bed_double.blend",
+   "glb": "assets/models/furniture/bed_double_03.glb",
+   "res_path": "res://assets/models/furniture/bed_double_03.glb",
+   "size_m": [
+    1.965,
+    2.225,
+    1.07
+   ],
+   "target_m": [
+    2.0,
+    2.25,
+    null
+   ],
+   "triangles": 2244,
+   "materials": [
+    "wood_mid",
+    "rattan",
+    "wicker",
+    "white_paint",
+    "linen",
+    "cream",
+    "terracotta",
+    "flower_cream",
+    "rust"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Layout height of bed_master (0.5) is a fitted height; keep these at their own height (uniform scale) when swapping.",
+   "anchors": {
+    "mattress_top": 0.55
+   },
+   "preview": "docs/asset_previews/bed_double.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_double_04",
+   "name": "Cream iron bed",
+   "family": "bed_double",
+   "category": "furniture",
+   "room": "master bedroom",
+   "replaces": "bed_master",
+   "priority": 1,
+   "description": "Painted tube head and foot rails with spindles and brass finials; blush duvet.",
+   "blend": "assets/blender/furniture/bed_double.blend",
+   "glb": "assets/models/furniture/bed_double_04.glb",
+   "res_path": "res://assets/models/furniture/bed_double_04.glb",
+   "size_m": [
+    2.03,
+    2.28,
+    1.205
+   ],
+   "target_m": [
+    2.0,
+    2.25,
+    null
+   ],
+   "triangles": 3296,
+   "materials": [
+    "white_paint",
+    "brass",
+    "pink_light",
+    "rose",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Layout height of bed_master (0.5) is a fitted height; keep these at their own height (uniform scale) when swapping.",
+   "anchors": {
+    "mattress_top": 0.55
+   },
+   "preview": "docs/asset_previews/bed_double.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_single_01",
+   "name": "Little house bed",
+   "family": "bed_single",
+   "category": "furniture",
+   "room": "girl's and boy's rooms",
+   "replaces": "bed_girl, bed_boy",
+   "priority": 1,
+   "description": "Low oak bed inside a house-shaped frame with pennants and a plush toy.",
+   "blend": "assets/blender/furniture/bed_single.blend",
+   "glb": "assets/models/furniture/bed_single_01.glb",
+   "res_path": "res://assets/models/furniture/bed_single_01.glb",
+   "size_m": [
+    1.13,
+    2.04,
+    1.375
+   ],
+   "target_m": [
+    null,
+    2.05,
+    null
+   ],
+   "triangles": 1780,
+   "materials": [
+    "oak",
+    "pink_fabric",
+    "ochre",
+    "sage",
+    "cream",
+    "white_paint",
+    "pink_light",
+    "plush"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "mattress_top": 0.38
+   },
+   "preview": "docs/asset_previews/bed_single.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_single_02",
+   "name": "Scalloped sage bed",
+   "family": "bed_single",
+   "category": "furniture",
+   "room": "girl's and boy's rooms",
+   "replaces": "bed_girl, bed_boy",
+   "priority": 1,
+   "description": "Upholstered sage frame with a scalloped headboard on oak legs.",
+   "blend": "assets/blender/furniture/bed_single.blend",
+   "glb": "assets/models/furniture/bed_single_02.glb",
+   "res_path": "res://assets/models/furniture/bed_single_02.glb",
+   "size_m": [
+    1.265,
+    2.105,
+    0.943
+   ],
+   "target_m": [
+    null,
+    2.05,
+    null
+   ],
+   "triangles": 2376,
+   "materials": [
+    "oak",
+    "sage",
+    "white_paint",
+    "cream",
+    "flower_pink",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "mattress_top": 0.5
+   },
+   "preview": "docs/asset_previews/bed_single.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bed_single_03",
+   "name": "Captain's bed",
+   "family": "bed_single",
+   "category": "furniture",
+   "room": "girl's and boy's rooms",
+   "replaces": "bed_girl, bed_boy",
+   "priority": 1,
+   "description": "Painted base with two denim drawers, panel headboard and navy bedding.",
+   "blend": "assets/blender/furniture/bed_single.blend",
+   "glb": "assets/models/furniture/bed_single_03.glb",
+   "res_path": "res://assets/models/furniture/bed_single_03.glb",
+   "size_m": [
+    1.205,
+    2.11,
+    0.954
+   ],
+   "target_m": [
+    null,
+    2.05,
+    null
+   ],
+   "triangles": 2032,
+   "materials": [
+    "white_paint",
+    "denim",
+    "wood_mid",
+    "navy",
+    "ochre",
+    "outdoor_stripe"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "mattress_top": 0.58
+   },
+   "preview": "docs/asset_previews/bed_single.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_01",
+   "name": "Oak bookcase",
+   "family": "bookshelf",
+   "category": "furniture",
+   "room": "study, boy's room, girl's room",
+   "replaces": "bookshelf, shelf_boy",
+   "priority": 2,
+   "description": "Four shelves of mixed books and a glazed jar, 1.9 m tall.",
+   "blend": "assets/blender/furniture/bookshelf.blend",
+   "glb": "assets/models/furniture/bookshelf_01.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_01.glb",
+   "size_m": [
+    1.02,
+    0.38,
+    1.9
+   ],
+   "target_m": [
+    1.0,
+    0.42,
+    null
+   ],
+   "triangles": 6862,
+   "materials": [
+    "oak",
+    "book_rust",
+    "book_blue",
+    "rose",
+    "book_sage",
+    "book_cream",
+    "ochre",
+    "ceramic_glaze"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_02",
+   "name": "Walnut ladder shelf",
+   "family": "bookshelf",
+   "category": "furniture",
+   "room": "study, boy's room, girl's room",
+   "replaces": "bookshelf, shelf_boy",
+   "priority": 2,
+   "description": "Leaning ladder rails with shelves narrowing upward, books on each.",
+   "blend": "assets/blender/furniture/bookshelf.blend",
+   "glb": "assets/models/furniture/bookshelf_02.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_02.glb",
+   "size_m": [
+    1.0,
+    0.478,
+    1.907
+   ],
+   "target_m": [
+    1.0,
+    0.42,
+    null
+   ],
+   "triangles": 4592,
+   "materials": [
+    "wood_walnut",
+    "book_cream",
+    "rose",
+    "book_blue",
+    "book_rust",
+    "book_sage",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bookshelf_03",
+   "name": "Cube storage",
+   "family": "bookshelf",
+   "category": "furniture",
+   "room": "study, boy's room, girl's room",
+   "replaces": "bookshelf, shelf_boy",
+   "priority": 2,
+   "description": "Cream 3x4 cube unit with fabric bins and books, 1.4 m tall (kids' rooms).",
+   "blend": "assets/blender/furniture/bookshelf.blend",
+   "glb": "assets/models/furniture/bookshelf_03.glb",
+   "res_path": "res://assets/models/furniture/bookshelf_03.glb",
+   "size_m": [
+    1.0,
+    0.38,
+    1.4
+   ],
+   "target_m": [
+    1.0,
+    0.42,
+    null
+   ],
+   "triangles": 6060,
+   "materials": [
+    "white_paint",
+    "pink_fabric",
+    "leather_tan",
+    "rose",
+    "book_cream",
+    "book_blue",
+    "book_rust",
+    "ochre",
+    "linen",
+    "book_sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bookshelf.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coat_stand_01",
+   "name": "Turned coat stand",
+   "family": "coat_stand",
+   "category": "furniture",
+   "room": "entrance hall",
+   "replaces": "coat_stand",
+   "priority": 3,
+   "description": "Turned wooden pole with six brass-tipped hooks and an ochre coat.",
+   "blend": "assets/blender/furniture/coat_stand.blend",
+   "glb": "assets/models/furniture/coat_stand_01.glb",
+   "res_path": "res://assets/models/furniture/coat_stand_01.glb",
+   "size_m": [
+    0.4,
+    0.4,
+    1.8
+   ],
+   "target_m": [
+    null,
+    null,
+    1.8
+   ],
+   "triangles": 810,
+   "materials": [
+    "wood_mid",
+    "brass",
+    "ochre"
+   ],
+   "collision": "cylinder r 0.2",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coat_stand.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coat_stand_02",
+   "name": "A-frame coat rack",
+   "family": "coat_stand",
+   "category": "furniture",
+   "room": "entrance hall",
+   "replaces": "coat_stand",
+   "priority": 3,
+   "description": "Oak A-frame with a hook rail, shoe shelf and a basket.",
+   "blend": "assets/blender/furniture/coat_stand.blend",
+   "glb": "assets/models/furniture/coat_stand_02.glb",
+   "res_path": "res://assets/models/furniture/coat_stand_02.glb",
+   "size_m": [
+    0.44,
+    0.4,
+    1.804
+   ],
+   "target_m": [
+    null,
+    null,
+    1.8
+   ],
+   "triangles": 532,
+   "materials": [
+    "oak",
+    "metal_black",
+    "wicker"
+   ],
+   "collision": "cylinder r 0.2",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coat_stand.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_01",
+   "name": "Oak shelf coffee table",
+   "family": "coffee_table",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "coffee_table",
+   "priority": 1,
+   "description": "Soft-cornered oak top, square legs, lower shelf with books and a no props on top (room decor adds those).",
+   "blend": "assets/blender/furniture/coffee_table.blend",
+   "glb": "assets/models/furniture/coffee_table_01.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_01.glb",
+   "size_m": [
+    1.2,
+    0.7,
+    0.4
+   ],
+   "target_m": [
+    1.2,
+    0.7,
+    0.4
+   ],
+   "triangles": 832,
+   "materials": [
+    "oak",
+    "book_sage",
+    "book_cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_02",
+   "name": "Oval walnut coffee table",
+   "family": "coffee_table",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "coffee_table",
+   "priority": 1,
+   "description": "Oval walnut top on four splayed round legs.",
+   "blend": "assets/blender/furniture/coffee_table.blend",
+   "glb": "assets/models/furniture/coffee_table_02.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_02.glb",
+   "size_m": [
+    1.2,
+    0.7,
+    0.403
+   ],
+   "target_m": [
+    1.2,
+    0.7,
+    0.4
+   ],
+   "triangles": 620,
+   "materials": [
+    "wood_walnut"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "coffee_table_03",
+   "name": "Basket trunk table",
+   "family": "coffee_table",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "coffee_table",
+   "priority": 1,
+   "description": "Chunky light-wood trunk with two woven basket drawers.",
+   "blend": "assets/blender/furniture/coffee_table.blend",
+   "glb": "assets/models/furniture/coffee_table_03.glb",
+   "res_path": "res://assets/models/furniture/coffee_table_03.glb",
+   "size_m": [
+    1.22,
+    0.77,
+    0.4
+   ],
+   "target_m": [
+    1.2,
+    0.7,
+    0.4
+   ],
+   "triangles": 688,
+   "materials": [
+    "wood_light",
+    "wood_dark",
+    "wicker",
+    "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/coffee_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "console_table_01",
+   "name": "Oak and iron console",
+   "family": "console_table",
+   "category": "furniture",
+   "room": "halls",
+   "replaces": "console_hall0, hall_console, shoe_bench",
+   "priority": 2,
+   "description": "Oak top and shelf on black legs with two baskets.",
+   "blend": "assets/blender/furniture/console_table.blend",
+   "glb": "assets/models/furniture/console_table_01.glb",
+   "res_path": "res://assets/models/furniture/console_table_01.glb",
+   "size_m": [
+    1.2,
+    0.38,
+    0.8
+   ],
+   "target_m": [
+    1.2,
+    0.4,
+    0.8
+   ],
+   "triangles": 480,
+   "materials": [
+    "oak",
+    "metal_black",
+    "wicker"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/console_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "console_table_02",
+   "name": "Half-moon console",
+   "family": "console_table",
+   "category": "furniture",
+   "room": "halls",
+   "replaces": "console_hall0, hall_console, shoe_bench",
+   "priority": 2,
+   "description": "Cream demilune with a drawer and a brass knob.",
+   "blend": "assets/blender/furniture/console_table.blend",
+   "glb": "assets/models/furniture/console_table_02.glb",
+   "res_path": "res://assets/models/furniture/console_table_02.glb",
+   "size_m": [
+    1.2,
+    0.426,
+    0.8
+   ],
+   "target_m": [
+    1.2,
+    0.4,
+    0.8
+   ],
+   "triangles": 436,
+   "materials": [
+    "wood_light",
+    "white_paint",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/console_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "console_table_03",
+   "name": "Walnut slat console",
+   "family": "console_table",
+   "category": "furniture",
+   "room": "halls",
+   "replaces": "console_hall0, hall_console, shoe_bench",
+   "priority": 2,
+   "description": "Two drawers over slatted doors on tapered legs.",
+   "blend": "assets/blender/furniture/console_table.blend",
+   "glb": "assets/models/furniture/console_table_03.glb",
+   "res_path": "res://assets/models/furniture/console_table_03.glb",
+   "size_m": [
+    1.22,
+    0.393,
+    0.8
+   ],
+   "target_m": [
+    1.2,
+    0.4,
+    0.8
+   ],
+   "triangles": 4296,
+   "materials": [
+    "wood_walnut",
+    "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/console_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_01",
+   "name": "Oak writing desk",
+   "family": "desk",
+   "category": "furniture",
+   "room": "study, bedrooms",
+   "replaces": "desk, desk_girl, desk_boy, desk_master",
+   "priority": 2,
+   "description": "Tapered legs, a drawer box with a brass knob and a modesty board.",
+   "blend": "assets/blender/furniture/desk.blend",
+   "glb": "assets/models/furniture/desk_01.glb",
+   "res_path": "res://assets/models/furniture/desk_01.glb",
+   "size_m": [
+    1.4,
+    0.7,
+    0.75
+   ],
+   "target_m": [
+    1.4,
+    0.7,
+    null
+   ],
+   "triangles": 580,
+   "materials": [
+    "oak",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.75
+   },
+   "preview": "docs/asset_previews/desk.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_02",
+   "name": "Cream hutch desk",
+   "family": "desk",
+   "category": "furniture",
+   "room": "study, bedrooms",
+   "replaces": "desk, desk_girl, desk_boy, desk_master",
+   "priority": 2,
+   "description": "Drawer pedestal, walnut top and a low open hutch shelf.",
+   "blend": "assets/blender/furniture/desk.blend",
+   "glb": "assets/models/furniture/desk_02.glb",
+   "res_path": "res://assets/models/furniture/desk_02.glb",
+   "size_m": [
+    1.4,
+    0.679,
+    1.09
+   ],
+   "target_m": [
+    1.4,
+    0.7,
+    null
+   ],
+   "triangles": 996,
+   "materials": [
+    "white_paint",
+    "ceramic_white",
+    "wood_walnut"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.75
+   },
+   "preview": "docs/asset_previews/desk.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_03",
+   "name": "Trestle desk",
+   "family": "desk",
+   "category": "furniture",
+   "room": "study, bedrooms",
+   "replaces": "desk, desk_girl, desk_boy, desk_master",
+   "priority": 2,
+   "description": "Light soft-cornered top on black metal A-frames.",
+   "blend": "assets/blender/furniture/desk.blend",
+   "glb": "assets/models/furniture/desk_03.glb",
+   "res_path": "res://assets/models/furniture/desk_03.glb",
+   "size_m": [
+    1.4,
+    0.7,
+    0.755
+   ],
+   "target_m": [
+    1.4,
+    0.7,
+    null
+   ],
+   "triangles": 200,
+   "materials": [
+    "wood_light",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.75
+   },
+   "preview": "docs/asset_previews/desk.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_01",
+   "name": "Ochre task chair",
+   "family": "desk_chair",
+   "category": "furniture",
+   "room": "study, bedrooms",
+   "replaces": "desk_chair, chair_master",
+   "priority": 2,
+   "description": "Five-star base with castors, upholstered ochre seat and back.",
+   "blend": "assets/blender/furniture/desk_chair.blend",
+   "glb": "assets/models/furniture/desk_chair_01.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_01.glb",
+   "size_m": [
+    0.571,
+    0.549,
+    0.969
+   ],
+   "target_m": [
+    0.5,
+    0.5,
+    null
+   ],
+   "triangles": 1064,
+   "materials": [
+    "metal_black",
+    "rubber",
+    "chrome",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.47
+   },
+   "preview": "docs/asset_previews/desk_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_02",
+   "name": "Captain's swivel chair",
+   "family": "desk_chair",
+   "category": "furniture",
+   "room": "study, bedrooms",
+   "replaces": "desk_chair, chair_master",
+   "priority": 2,
+   "description": "Round wooden seat on a swivel column with a curved spindle back.",
+   "blend": "assets/blender/furniture/desk_chair.blend",
+   "glb": "assets/models/furniture/desk_chair_02.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_02.glb",
+   "size_m": [
+    0.48,
+    0.495,
+    0.789
+   ],
+   "target_m": [
+    0.5,
+    0.5,
+    null
+   ],
+   "triangles": 776,
+   "materials": [
+    "wood_mid",
+    "metal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.47
+   },
+   "preview": "docs/asset_previews/desk_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "desk_chair_03",
+   "name": "Sage school chair",
+   "family": "desk_chair",
+   "category": "furniture",
+   "room": "study, bedrooms",
+   "replaces": "desk_chair, chair_master",
+   "priority": 2,
+   "description": "Rounded sage seat and curved back on oak legs with a pink pad.",
+   "blend": "assets/blender/furniture/desk_chair.blend",
+   "glb": "assets/models/furniture/desk_chair_03.glb",
+   "res_path": "res://assets/models/furniture/desk_chair_03.glb",
+   "size_m": [
+    0.44,
+    0.433,
+    0.842
+   ],
+   "target_m": [
+    0.5,
+    0.5,
+    null
+   ],
+   "triangles": 556,
+   "materials": [
+    "oak",
+    "sage",
+    "pink_fabric"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.47
+   },
+   "preview": "docs/asset_previews/desk_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_01",
+   "name": "Oak spindle chair",
+   "family": "dining_chair",
+   "category": "furniture",
+   "room": "kitchen, balcony, kids' rooms",
+   "replaces": "chair_d1-4, balcony_chair1-2, chair_girl, chair_boy",
+   "priority": 1,
+   "description": "Soft-square seat, splayed legs, curved top rail over five spindles.",
+   "blend": "assets/blender/furniture/dining_chair.blend",
+   "glb": "assets/models/furniture/dining_chair_01.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_01.glb",
+   "size_m": [
+    0.44,
+    0.487,
+    0.908
+   ],
+   "target_m": [
+    0.46,
+    0.46,
+    0.88
+   ],
+   "triangles": 452,
+   "materials": [
+    "oak"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.46
+   },
+   "preview": "docs/asset_previews/dining_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_02",
+   "name": "Linen parsons chair",
+   "family": "dining_chair",
+   "category": "furniture",
+   "room": "kitchen, balcony, kids' rooms",
+   "replaces": "chair_d1-4, balcony_chair1-2, chair_girl, chair_boy",
+   "priority": 1,
+   "description": "Fully upholstered linen seat and back on dark tapered legs.",
+   "blend": "assets/blender/furniture/dining_chair.blend",
+   "glb": "assets/models/furniture/dining_chair_02.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_02.glb",
+   "size_m": [
+    0.46,
+    0.477,
+    0.943
+   ],
+   "target_m": [
+    0.46,
+    0.46,
+    0.88
+   ],
+   "triangles": 576,
+   "materials": [
+    "wood_dark",
+    "linen"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.46
+   },
+   "preview": "docs/asset_previews/dining_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_03",
+   "name": "Bentwood cafe chair",
+   "family": "dining_chair",
+   "category": "furniture",
+   "room": "kitchen, balcony, kids' rooms",
+   "replaces": "chair_d1-4, balcony_chair1-2, chair_girl, chair_boy",
+   "priority": 1,
+   "description": "Round cane-topped seat, looped bentwood back and a leg ring.",
+   "blend": "assets/blender/furniture/dining_chair.blend",
+   "glb": "assets/models/furniture/dining_chair_03.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_03.glb",
+   "size_m": [
+    0.43,
+    0.43,
+    0.894
+   ],
+   "target_m": [
+    0.46,
+    0.46,
+    0.88
+   ],
+   "triangles": 1200,
+   "materials": [
+    "wood_dark",
+    "rattan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.46
+   },
+   "preview": "docs/asset_previews/dining_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_chair_04",
+   "name": "Walnut shell-back chair",
+   "family": "dining_chair",
+   "category": "furniture",
+   "room": "kitchen, balcony, kids' rooms",
+   "replaces": "chair_d1-4, balcony_chair1-2, chair_girl, chair_boy",
+   "priority": 1,
+   "description": "Curved walnut backrest on two posts, rose seat pad, splayed legs.",
+   "blend": "assets/blender/furniture/dining_chair.blend",
+   "glb": "assets/models/furniture/dining_chair_04.glb",
+   "res_path": "res://assets/models/furniture/dining_chair_04.glb",
+   "size_m": [
+    0.45,
+    0.445,
+    0.872
+   ],
+   "target_m": [
+    0.46,
+    0.46,
+    0.88
+   ],
+   "triangles": 580,
+   "materials": [
+    "wood_walnut",
+    "rose"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.46
+   },
+   "preview": "docs/asset_previews/dining_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_01",
+   "name": "Farmhouse oak table",
+   "family": "dining_table",
+   "category": "furniture",
+   "room": "kitchen / dining",
+   "replaces": "dining_table",
+   "priority": 1,
+   "description": "Thick oak top, apron and four turned legs.",
+   "blend": "assets/blender/furniture/dining_table.blend",
+   "glb": "assets/models/furniture/dining_table_01.glb",
+   "res_path": "res://assets/models/furniture/dining_table_01.glb",
+   "size_m": [
+    2.4,
+    1.0,
+    0.75
+   ],
+   "target_m": [
+    2.4,
+    1.0,
+    0.75
+   ],
+   "triangles": 1244,
+   "materials": [
+    "oak",
+    "wood_mid"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.75
+   },
+   "preview": "docs/asset_previews/dining_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_02",
+   "name": "Walnut trestle table",
+   "family": "dining_table",
+   "category": "furniture",
+   "room": "kitchen / dining",
+   "replaces": "dining_table",
+   "priority": 1,
+   "description": "Soft-cornered walnut top on two tapered trestles joined by a stretcher.",
+   "blend": "assets/blender/furniture/dining_table.blend",
+   "glb": "assets/models/furniture/dining_table_02.glb",
+   "res_path": "res://assets/models/furniture/dining_table_02.glb",
+   "size_m": [
+    2.4,
+    0.98,
+    0.75
+   ],
+   "target_m": [
+    2.4,
+    1.0,
+    0.75
+   ],
+   "triangles": 640,
+   "materials": [
+    "wood_walnut"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.75
+   },
+   "preview": "docs/asset_previews/dining_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dining_table_03",
+   "name": "Cream racetrack table",
+   "family": "dining_table",
+   "category": "furniture",
+   "room": "kitchen / dining",
+   "replaces": "dining_table",
+   "priority": 1,
+   "description": "Rounded racetrack top with an oak edge on two turned pedestal columns.",
+   "blend": "assets/blender/furniture/dining_table.blend",
+   "glb": "assets/models/furniture/dining_table_03.glb",
+   "res_path": "res://assets/models/furniture/dining_table_03.glb",
+   "size_m": [
+    2.4,
+    1.0,
+    0.75
+   ],
+   "target_m": [
+    2.4,
+    1.0,
+    0.75
+   ],
+   "triangles": 848,
+   "materials": [
+    "white_paint",
+    "oak"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.75
+   },
+   "preview": "docs/asset_previews/dining_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_01",
+   "name": "Six-drawer chest",
+   "family": "dresser",
+   "category": "furniture",
+   "room": "master, study, living",
+   "replaces": "dresser_master, dresser_study, sideboard, hall_console (low storage)",
+   "priority": 2,
+   "description": "Mid-wood chest with six drawers, brass knobs and tapered legs.",
+   "blend": "assets/blender/furniture/dresser.blend",
+   "glb": "assets/models/furniture/dresser_01.glb",
+   "res_path": "res://assets/models/furniture/dresser_01.glb",
+   "size_m": [
+    1.22,
+    0.533,
+    0.82
+   ],
+   "target_m": [
+    1.2,
+    0.48,
+    0.82
+   ],
+   "triangles": 1776,
+   "materials": [
+    "wood_mid",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_02",
+   "name": "Sage sideboard",
+   "family": "dresser",
+   "category": "furniture",
+   "room": "master, study, living",
+   "replaces": "dresser_master, dresser_study, sideboard, hall_console (low storage)",
+   "priority": 2,
+   "description": "Cream carcass with sage doors and drawers, oak top and plinth, brass bars.",
+   "blend": "assets/blender/furniture/dresser.blend",
+   "glb": "assets/models/furniture/dresser_02.glb",
+   "res_path": "res://assets/models/furniture/dresser_02.glb",
+   "size_m": [
+    1.22,
+    0.514,
+    0.8
+   ],
+   "target_m": [
+    1.2,
+    0.48,
+    0.82
+   ],
+   "triangles": 1076,
+   "materials": [
+    "oak",
+    "white_paint",
+    "sage",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "dresser_03",
+   "name": "Cane and walnut credenza",
+   "family": "dresser",
+   "category": "furniture",
+   "room": "master, study, living",
+   "replaces": "dresser_master, dresser_study, sideboard, hall_console (low storage)",
+   "priority": 2,
+   "description": "Walnut body, rattan fronts with glass doors, leather pulls, hairpin legs.",
+   "blend": "assets/blender/furniture/dresser.blend",
+   "glb": "assets/models/furniture/dresser_03.glb",
+   "res_path": "res://assets/models/furniture/dresser_03.glb",
+   "size_m": [
+    1.22,
+    0.498,
+    0.793
+   ],
+   "target_m": [
+    1.2,
+    0.48,
+    0.82
+   ],
+   "triangles": 1232,
+   "materials": [
+    "metal_black",
+    "wood_walnut",
+    "rattan",
+    "glass",
+    "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/dresser.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_01",
+   "name": "Oak drawer nightstand",
+   "family": "nightstand",
+   "category": "furniture",
+   "room": "bedrooms, study, upper hall",
+   "replaces": "nightstand_l/r, nightstand_girl, nightstand_boy_a/b, side_table_study, side_table_uphall",
+   "priority": 2,
+   "description": "Drawer with a cut-out pull over an open shelf on tapered legs.",
+   "blend": "assets/blender/furniture/nightstand.blend",
+   "glb": "assets/models/furniture/nightstand_01.glb",
+   "res_path": "res://assets/models/furniture/nightstand_01.glb",
+   "size_m": [
+    0.52,
+    0.45,
+    0.52
+   ],
+   "target_m": [
+    0.5,
+    0.45,
+    0.53
+   ],
+   "triangles": 504,
+   "materials": [
+    "oak",
+    "wood_dark"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_02",
+   "name": "Painted three-drawer stand",
+   "family": "nightstand",
+   "category": "furniture",
+   "room": "bedrooms, study, upper hall",
+   "replaces": "nightstand_l/r, nightstand_girl, nightstand_boy_a/b, side_table_study, side_table_uphall",
+   "priority": 2,
+   "description": "Cream chest with ceramic knobs on bun feet.",
+   "blend": "assets/blender/furniture/nightstand.blend",
+   "glb": "assets/models/furniture/nightstand_02.glb",
+   "res_path": "res://assets/models/furniture/nightstand_02.glb",
+   "size_m": [
+    0.5,
+    0.473,
+    0.55
+   ],
+   "target_m": [
+    0.5,
+    0.45,
+    0.53
+   ],
+   "triangles": 1596,
+   "materials": [
+    "wood_light",
+    "white_paint",
+    "ceramic_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "nightstand_03",
+   "name": "Round walnut side table",
+   "family": "nightstand",
+   "category": "furniture",
+   "room": "bedrooms, study, upper hall",
+   "replaces": "nightstand_l/r, nightstand_girl, nightstand_boy_a/b, side_table_study, side_table_uphall",
+   "priority": 2,
+   "description": "Round top and lower shelf on three splayed legs.",
+   "blend": "assets/blender/furniture/nightstand.blend",
+   "glb": "assets/models/furniture/nightstand_03.glb",
+   "res_path": "res://assets/models/furniture/nightstand_03.glb",
+   "size_m": [
+    0.48,
+    0.48,
+    0.551
+   ],
+   "target_m": [
+    0.5,
+    0.45,
+    0.53
+   ],
+   "triangles": 748,
+   "materials": [
+    "wood_walnut"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_01",
+   "name": "Linen track-arm sofa",
+   "family": "sofa",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "sofa",
+   "priority": 1,
+   "description": "Three seat and three back cushions, square track arms, tapered wooden legs, pink and ochre pillows.",
+   "blend": "assets/blender/furniture/sofa.blend",
+   "glb": "assets/models/furniture/sofa_01.glb",
+   "res_path": "res://assets/models/furniture/sofa_01.glb",
+   "size_m": [
+    2.4,
+    0.96,
+    0.876
+   ],
+   "target_m": [
+    2.4,
+    0.95,
+    0.85
+   ],
+   "triangles": 2320,
+   "materials": [
+    "wood_mid",
+    "linen",
+    "pink_fabric",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.44
+   },
+   "preview": "docs/asset_previews/sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_02",
+   "name": "Sage rolled-arm sofa",
+   "family": "sofa",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "sofa",
+   "priority": 1,
+   "description": "Tight rounded back, rolled arms, two long seat cushions on dark bun feet; cream and rose pillows.",
+   "blend": "assets/blender/furniture/sofa.blend",
+   "glb": "assets/models/furniture/sofa_02.glb",
+   "res_path": "res://assets/models/furniture/sofa_02.glb",
+   "size_m": [
+    2.44,
+    0.964,
+    0.876
+   ],
+   "target_m": [
+    2.4,
+    0.95,
+    0.85
+   ],
+   "triangles": 2312,
+   "materials": [
+    "wood_dark",
+    "sofa",
+    "cream",
+    "rose"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.44
+   },
+   "preview": "docs/asset_previews/sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_03",
+   "name": "Rose mid-century sofa",
+   "family": "sofa",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "sofa",
+   "priority": 1,
+   "description": "Open walnut armrests on posts, slim cushions, splayed legs; a lighter, airier silhouette.",
+   "blend": "assets/blender/furniture/sofa.blend",
+   "glb": "assets/models/furniture/sofa_03.glb",
+   "res_path": "res://assets/models/furniture/sofa_03.glb",
+   "size_m": [
+    2.4,
+    0.93,
+    0.881
+   ],
+   "target_m": [
+    2.4,
+    0.95,
+    0.85
+   ],
+   "triangles": 2028,
+   "materials": [
+    "wood_walnut",
+    "rose",
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.44
+   },
+   "preview": "docs/asset_previews/sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "sofa_04",
+   "name": "Cream cloud sofa",
+   "family": "sofa",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "sofa",
+   "priority": 1,
+   "description": "Low plinth base, deep sloped arms, channel-tufted back and one long bench cushion; three accent pillows.",
+   "blend": "assets/blender/furniture/sofa.blend",
+   "glb": "assets/models/furniture/sofa_04.glb",
+   "res_path": "res://assets/models/furniture/sofa_04.glb",
+   "size_m": [
+    2.4,
+    0.97,
+    0.876
+   ],
+   "target_m": [
+    2.4,
+    0.95,
+    0.85
+   ],
+   "triangles": 3684,
+   "materials": [
+    "wood_dark",
+    "cream",
+    "terracotta",
+    "sage",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.44
+   },
+   "preview": "docs/asset_previews/sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_01",
+   "name": "Slatted oak media unit",
+   "family": "tv_unit",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "tv_unit",
+   "priority": 1,
+   "description": "Three slatted oak doors on tapered legs.",
+   "blend": "assets/blender/furniture/tv_unit.blend",
+   "glb": "assets/models/furniture/tv_unit_01.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_01.glb",
+   "size_m": [
+    1.82,
+    0.483,
+    0.5
+   ],
+   "target_m": [
+    1.8,
+    0.45,
+    0.5
+   ],
+   "triangles": 5868,
+   "materials": [
+    "oak"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_02",
+   "name": "Painted media unit",
+   "family": "tv_unit",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "tv_unit",
+   "priority": 1,
+   "description": "Cream painted doors with brass knobs, oak top and an open middle with books.",
+   "blend": "assets/blender/furniture/tv_unit.blend",
+   "glb": "assets/models/furniture/tv_unit_02.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_02.glb",
+   "size_m": [
+    1.82,
+    0.503,
+    0.5
+   ],
+   "target_m": [
+    1.8,
+    0.45,
+    0.5
+   ],
+   "triangles": 1096,
+   "materials": [
+    "oak",
+    "white_paint",
+    "brass",
+    "wood_dark",
+    "book_rust",
+    "book_blue"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "tv_unit_03",
+   "name": "Walnut record bench",
+   "family": "tv_unit",
+   "category": "furniture",
+   "room": "living",
+   "replaces": "tv_unit",
+   "priority": 1,
+   "description": "Low walnut bench on black hairpin legs with cut-out drawers and a record rack.",
+   "blend": "assets/blender/furniture/tv_unit.blend",
+   "glb": "assets/models/furniture/tv_unit_03.glb",
+   "res_path": "res://assets/models/furniture/tv_unit_03.glb",
+   "size_m": [
+    1.82,
+    0.45,
+    0.453
+   ],
+   "target_m": [
+    1.8,
+    0.45,
+    0.5
+   ],
+   "triangles": 740,
+   "materials": [
+    "metal_black",
+    "wood_walnut",
+    "wood_dark",
+    "book_rust",
+    "book_cream",
+    "book_sage",
+    "book_blue",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/tv_unit.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "vanity_01",
+   "name": "Oak drawer vanity",
+   "family": "vanity",
+   "category": "furniture",
+   "room": "ensuite, WC",
+   "replaces": "vanity, sink_wc",
+   "priority": 2,
+   "description": "Four drawers, white top, round vessel basin and chrome tap.",
+   "blend": "assets/blender/furniture/vanity.blend",
+   "glb": "assets/models/furniture/vanity_01.glb",
+   "res_path": "res://assets/models/furniture/vanity_01.glb",
+   "size_m": [
+    1.22,
+    0.554,
+    1.122
+   ],
+   "target_m": [
+    1.2,
+    0.5,
+    null
+   ],
+   "triangles": 1246,
+   "materials": [
+    "oak",
+    "ceramic_white",
+    "brass",
+    "glass",
+    "chrome"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "counter_height": 0.85
+   },
+   "preview": "docs/asset_previews/vanity.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "vanity_02",
+   "name": "Sage door vanity",
+   "family": "vanity",
+   "category": "furniture",
+   "room": "ensuite, WC",
+   "replaces": "vanity, sink_wc",
+   "priority": 2,
+   "description": "Painted sage doors, stone top with a rectangular basin.",
+   "blend": "assets/blender/furniture/vanity.blend",
+   "glb": "assets/models/furniture/vanity_02.glb",
+   "res_path": "res://assets/models/furniture/vanity_02.glb",
+   "size_m": [
+    1.22,
+    0.553,
+    1.122
+   ],
+   "target_m": [
+    1.2,
+    0.5,
+    null
+   ],
+   "triangles": 960,
+   "materials": [
+    "wood_dark",
+    "sage",
+    "stone",
+    "brass",
+    "ceramic_white",
+    "glass",
+    "chrome"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "counter_height": 0.85
+   },
+   "preview": "docs/asset_previews/vanity.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "vanity_03",
+   "name": "Walnut washstand",
+   "family": "vanity",
+   "category": "furniture",
+   "room": "ensuite, WC",
+   "replaces": "vanity, sink_wc",
+   "priority": 2,
+   "description": "Open walnut stand with baskets, towel bar and a vessel basin.",
+   "blend": "assets/blender/furniture/vanity.blend",
+   "glb": "assets/models/furniture/vanity_03.glb",
+   "res_path": "res://assets/models/furniture/vanity_03.glb",
+   "size_m": [
+    1.265,
+    0.5,
+    1.122
+   ],
+   "target_m": [
+    1.2,
+    0.5,
+    null
+   ],
+   "triangles": 1294,
+   "materials": [
+    "wood_walnut",
+    "wicker",
+    "brass",
+    "cream",
+    "ceramic_white",
+    "glass",
+    "chrome"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "counter_height": 0.85
+   },
+   "preview": "docs/asset_previews/vanity.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_01",
+   "name": "Oak wardrobe",
+   "family": "wardrobe",
+   "category": "furniture",
+   "room": "bedrooms",
+   "replaces": "wardrobe_master (as two units), wardrobe_girl, wardrobe_boy",
+   "priority": 2,
+   "description": "Two doors over two drawers, leather pulls, recessed plinth.",
+   "blend": "assets/blender/furniture/wardrobe.blend",
+   "glb": "assets/models/furniture/wardrobe_01.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_01.glb",
+   "size_m": [
+    1.02,
+    0.638,
+    2.1
+   ],
+   "target_m": [
+    1.0,
+    0.6,
+    2.1
+   ],
+   "triangles": 1188,
+   "materials": [
+    "wood_dark",
+    "oak",
+    "leather_tan"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_02",
+   "name": "Painted armoire",
+   "family": "wardrobe",
+   "category": "furniture",
+   "room": "bedrooms",
+   "replaces": "wardrobe_master (as two units), wardrobe_girl, wardrobe_boy",
+   "priority": 2,
+   "description": "Cream doors with blush panels, brass knobs, arched cornice and bun feet.",
+   "blend": "assets/blender/furniture/wardrobe.blend",
+   "glb": "assets/models/furniture/wardrobe_02.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_02.glb",
+   "size_m": [
+    1.049,
+    0.647,
+    2.11
+   ],
+   "target_m": [
+    1.0,
+    0.6,
+    2.1
+   ],
+   "triangles": 1632,
+   "materials": [
+    "wood_light",
+    "white_paint",
+    "brass",
+    "pink_light"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_03",
+   "name": "Open walnut wardrobe",
+   "family": "wardrobe",
+   "category": "furniture",
+   "room": "bedrooms",
+   "replaces": "wardrobe_master (as two units), wardrobe_girl, wardrobe_boy",
+   "priority": 2,
+   "description": "Open front with a brass rail of hanging clothes, top shelf boxes and a drawer base.",
+   "blend": "assets/blender/furniture/wardrobe.blend",
+   "glb": "assets/models/furniture/wardrobe_03.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_03.glb",
+   "size_m": [
+    1.0,
+    0.59,
+    2.1
+   ],
+   "target_m": [
+    1.0,
+    0.6,
+    2.1
+   ],
+   "triangles": 1108,
+   "materials": [
+    "wood_walnut",
+    "wood_light",
+    "brass",
+    "linen",
+    "sage",
+    "cream",
+    "rose",
+    "denim",
+    "ochre",
+    "book_cream",
+    "book_sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bbq_01",
+   "name": "Gas grill cart",
+   "family": "bbq",
+   "category": "outdoor",
+   "room": "terrace",
+   "replaces": "_barbecue() in villa_garden_extras.gd",
+   "priority": 1,
+   "description": "Black cart with stainless doors, side shelves, knobs, rounded hood and wheels.",
+   "blend": "assets/blender/outdoor/bbq.blend",
+   "glb": "assets/models/outdoor/bbq_01.glb",
+   "res_path": "res://assets/models/outdoor/bbq_01.glb",
+   "size_m": [
+    1.4,
+    0.612,
+    1.225
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1232,
+   "materials": [
+    "metal_black",
+    "stainless",
+    "chrome",
+    "teak",
+    "rubber"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bbq.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bbq_02",
+   "name": "Terracotta kettle grill",
+   "family": "bbq",
+   "category": "outdoor",
+   "room": "terrace",
+   "replaces": "_barbecue() in villa_garden_extras.gd",
+   "priority": 1,
+   "description": "Round kettle and lid on three legs with an ash pan and a wooden handle.",
+   "blend": "assets/blender/outdoor/bbq.blend",
+   "glb": "assets/models/outdoor/bbq_02.glb",
+   "res_path": "res://assets/models/outdoor/bbq_02.glb",
+   "size_m": [
+    0.73,
+    0.642,
+    1.173
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1276,
+   "materials": [
+    "terracotta",
+    "chrome",
+    "wood_dark",
+    "metal_black",
+    "stainless",
+    "rubber"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bbq.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "bbq_03",
+   "name": "Brick and stone barbecue",
+   "family": "bbq",
+   "category": "outdoor",
+   "room": "terrace",
+   "replaces": "_barbecue() in villa_garden_extras.gd",
+   "priority": 1,
+   "description": "Built-in brick base with a wood store, glowing grill, stone chimney hood and teak shelf.",
+   "blend": "assets/blender/outdoor/bbq.blend",
+   "glb": "assets/models/outdoor/bbq_03.glb",
+   "res_path": "res://assets/models/outdoor/bbq_03.glb",
+   "size_m": [
+    1.46,
+    0.69,
+    1.9
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1004,
+   "materials": [
+    "terracotta",
+    "rust",
+    "stone",
+    "charcoal",
+    "wood_mid",
+    "metal_black",
+    "chrome",
+    "fire_glow",
+    "teak"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bbq.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_armchair_01",
+   "name": "Rattan bowl chair",
+   "family": "garden_armchair",
+   "category": "outdoor",
+   "room": "lounge corner, pool deck",
+   "replaces": "(new seat type)",
+   "priority": 2,
+   "description": "Rattan bowl on a pedestal with a cream cushion and a striped back pad.",
+   "blend": "assets/blender/outdoor/garden_armchair.blend",
+   "glb": "assets/models/outdoor/garden_armchair_01.glb",
+   "res_path": "res://assets/models/outdoor/garden_armchair_01.glb",
+   "size_m": [
+    0.8,
+    0.8,
+    0.879
+   ],
+   "target_m": [
+    0.8,
+    0.8,
+    null
+   ],
+   "triangles": 1194,
+   "materials": [
+    "charcoal",
+    "rattan",
+    "outdoor_fabric",
+    "outdoor_stripe"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_armchair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_armchair_02",
+   "name": "Sage Adirondack chair",
+   "family": "garden_armchair",
+   "category": "outdoor",
+   "room": "lounge corner, pool deck",
+   "replaces": "(new seat type)",
+   "priority": 2,
+   "description": "Painted slatted chair with a fan back and wide armrests.",
+   "blend": "assets/blender/outdoor/garden_armchair.blend",
+   "glb": "assets/models/outdoor/garden_armchair_02.glb",
+   "res_path": "res://assets/models/outdoor/garden_armchair_02.glb",
+   "size_m": [
+    0.83,
+    0.822,
+    0.971
+   ],
+   "target_m": [
+    0.8,
+    0.8,
+    null
+   ],
+   "triangles": 1768,
+   "materials": [
+    "sage"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_armchair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_chair_01",
+   "name": "Folding bistro chair",
+   "family": "garden_chair",
+   "category": "outdoor",
+   "room": "pergola, balcony",
+   "replaces": "picnic benches, balcony_chair1-2",
+   "priority": 2,
+   "description": "Black metal X frame with teak seat and back slats.",
+   "blend": "assets/blender/outdoor/garden_chair.blend",
+   "glb": "assets/models/outdoor/garden_chair_01.glb",
+   "res_path": "res://assets/models/outdoor/garden_chair_01.glb",
+   "size_m": [
+    0.44,
+    0.441,
+    0.892
+   ],
+   "target_m": [
+    0.5,
+    0.5,
+    null
+   ],
+   "triangles": 976,
+   "materials": [
+    "metal_black",
+    "teak"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.45
+   },
+   "preview": "docs/asset_previews/garden_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_chair_02",
+   "name": "Woven cord chair",
+   "family": "garden_chair",
+   "category": "outdoor",
+   "room": "pergola, balcony",
+   "replaces": "picnic benches, balcony_chair1-2",
+   "priority": 2,
+   "description": "Sage tube frame with cream cord seat and back and a terracotta pad.",
+   "blend": "assets/blender/outdoor/garden_chair.blend",
+   "glb": "assets/models/outdoor/garden_chair_02.glb",
+   "res_path": "res://assets/models/outdoor/garden_chair_02.glb",
+   "size_m": [
+    0.468,
+    0.498,
+    0.835
+   ],
+   "target_m": [
+    0.5,
+    0.5,
+    null
+   ],
+   "triangles": 680,
+   "materials": [
+    "sage",
+    "cream",
+    "terracotta"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.45
+   },
+   "preview": "docs/asset_previews/garden_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_chair_03",
+   "name": "Cream cafe chair",
+   "family": "garden_chair",
+   "category": "outdoor",
+   "room": "pergola, balcony",
+   "replaces": "picnic benches, balcony_chair1-2",
+   "priority": 2,
+   "description": "Rounded cream seat with a curved low back on tapered legs.",
+   "blend": "assets/blender/outdoor/garden_chair.blend",
+   "glb": "assets/models/outdoor/garden_chair_03.glb",
+   "res_path": "res://assets/models/outdoor/garden_chair_03.glb",
+   "size_m": [
+    0.507,
+    0.5,
+    0.772
+   ],
+   "target_m": [
+    0.5,
+    0.5,
+    null
+   ],
+   "triangles": 472,
+   "materials": [
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.45
+   },
+   "preview": "docs/asset_previews/garden_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_lantern_01",
+   "name": "Box candle lantern",
+   "family": "garden_lantern",
+   "category": "outdoor",
+   "room": "pergola, paths, terrace",
+   "replaces": "Lantern (pergola dressing)",
+   "priority": 3,
+   "description": "Black metal frame, glass sides and a lit candle.",
+   "blend": "assets/blender/outdoor/garden_lantern.blend",
+   "glb": "assets/models/outdoor/garden_lantern_01.glb",
+   "res_path": "res://assets/models/outdoor/garden_lantern_01.glb",
+   "size_m": [
+    0.24,
+    0.24,
+    0.552
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 508,
+   "materials": [
+    "metal_black",
+    "glass",
+    "cream",
+    "fire_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_lantern.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_lantern_02",
+   "name": "Woven rattan lantern",
+   "family": "garden_lantern",
+   "category": "outdoor",
+   "room": "pergola, paths, terrace",
+   "replaces": "Lantern (pergola dressing)",
+   "priority": 3,
+   "description": "Glowing rounded core inside rattan ribs with a leather loop.",
+   "blend": "assets/blender/outdoor/garden_lantern.blend",
+   "glb": "assets/models/outdoor/garden_lantern_02.glb",
+   "res_path": "res://assets/models/outdoor/garden_lantern_02.glb",
+   "size_m": [
+    0.298,
+    0.284,
+    0.486
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1240,
+   "materials": [
+    "lamp_glow",
+    "rattan",
+    "leather_tan"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_lantern.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_lantern_03",
+   "name": "Stone path light",
+   "family": "garden_lantern",
+   "category": "outdoor",
+   "room": "pergola, paths, terrace",
+   "replaces": "Lantern (pergola dressing)",
+   "priority": 3,
+   "description": "Small stone pagoda light with glowing windows.",
+   "blend": "assets/blender/outdoor/garden_lantern.blend",
+   "glb": "assets/models/outdoor/garden_lantern_03.glb",
+   "res_path": "res://assets/models/outdoor/garden_lantern_03.glb",
+   "size_m": [
+    0.32,
+    0.3,
+    0.55
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 276,
+   "materials": [
+    "stone",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_lantern.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_lounger_01",
+   "name": "Teak lounger",
+   "family": "garden_lounger",
+   "category": "outdoor",
+   "room": "pool deck",
+   "replaces": "_lounger() in villa_exterior.gd",
+   "priority": 1,
+   "description": "Slatted teak lounger with raised back, cream pad, striped head pillow and wheels.",
+   "blend": "assets/blender/outdoor/garden_lounger.blend",
+   "glb": "assets/models/outdoor/garden_lounger_01.glb",
+   "res_path": "res://assets/models/outdoor/garden_lounger_01.glb",
+   "size_m": [
+    0.66,
+    1.95,
+    0.968
+   ],
+   "target_m": [
+    0.68,
+    1.95,
+    null
+   ],
+   "triangles": 2396,
+   "materials": [
+    "teak",
+    "outdoor_fabric",
+    "outdoor_stripe",
+    "rubber"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Length runs along Y with the head at +Y; the live loungers lie along X with feet toward +X (rotate 90 degrees).",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_lounger.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_lounger_02",
+   "name": "Rattan daybed lounger",
+   "family": "garden_lounger",
+   "category": "outdoor",
+   "room": "pool deck",
+   "replaces": "_lounger() in villa_exterior.gd",
+   "priority": 1,
+   "description": "Woven rattan base with curved sides and a thick sage mattress.",
+   "blend": "assets/blender/outdoor/garden_lounger.blend",
+   "glb": "assets/models/outdoor/garden_lounger_02.glb",
+   "res_path": "res://assets/models/outdoor/garden_lounger_02.glb",
+   "size_m": [
+    0.7,
+    1.95,
+    0.782
+   ],
+   "target_m": [
+    0.68,
+    1.95,
+    null
+   ],
+   "triangles": 1128,
+   "materials": [
+    "rattan",
+    "charcoal",
+    "sage",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Length runs along Y with the head at +Y; the live loungers lie along X with feet toward +X (rotate 90 degrees).",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_lounger.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_lounger_03",
+   "name": "Sling deck lounger",
+   "family": "garden_lounger",
+   "category": "outdoor",
+   "room": "pool deck",
+   "replaces": "_lounger() in villa_exterior.gd",
+   "priority": 1,
+   "description": "White metal frame with a striped canvas sling and a head pillow.",
+   "blend": "assets/blender/outdoor/garden_lounger.blend",
+   "glb": "assets/models/outdoor/garden_lounger_03.glb",
+   "res_path": "res://assets/models/outdoor/garden_lounger_03.glb",
+   "size_m": [
+    0.612,
+    1.866,
+    0.873
+   ],
+   "target_m": [
+    0.68,
+    1.95,
+    null
+   ],
+   "triangles": 458,
+   "materials": [
+    "white_paint",
+    "outdoor_stripe",
+    "outdoor_fabric"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Length runs along Y with the head at +Y; the live loungers lie along X with feet toward +X (rotate 90 degrees).",
+   "anchors": {},
+   "preview": "docs/asset_previews/garden_lounger.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_sofa_01",
+   "name": "Rattan garden sofa",
+   "family": "garden_sofa",
+   "category": "outdoor",
+   "room": "lounge corner, pergola",
+   "replaces": "_sofa_block() lounge corner",
+   "priority": 1,
+   "description": "Woven rattan frame with cream seat and back cushions and a striped pillow.",
+   "blend": "assets/blender/outdoor/garden_sofa.blend",
+   "glb": "assets/models/outdoor/garden_sofa_01.glb",
+   "res_path": "res://assets/models/outdoor/garden_sofa_01.glb",
+   "size_m": [
+    2.0,
+    0.86,
+    0.885
+   ],
+   "target_m": [
+    2.0,
+    0.85,
+    null
+   ],
+   "triangles": 3172,
+   "materials": [
+    "teak",
+    "rattan",
+    "outdoor_fabric",
+    "outdoor_stripe"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.42
+   },
+   "preview": "docs/asset_previews/garden_sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_sofa_02",
+   "name": "Teak slatted sofa",
+   "family": "garden_sofa",
+   "category": "outdoor",
+   "room": "lounge corner, pergola",
+   "replaces": "_sofa_block() lounge corner",
+   "priority": 1,
+   "description": "Slatted teak bench-sofa with a striped seat pad and two pillows.",
+   "blend": "assets/blender/outdoor/garden_sofa.blend",
+   "glb": "assets/models/outdoor/garden_sofa_02.glb",
+   "res_path": "res://assets/models/outdoor/garden_sofa_02.glb",
+   "size_m": [
+    2.0,
+    0.8,
+    0.861
+   ],
+   "target_m": [
+    2.0,
+    0.85,
+    null
+   ],
+   "triangles": 2724,
+   "materials": [
+    "teak",
+    "outdoor_stripe",
+    "outdoor_fabric"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.42
+   },
+   "preview": "docs/asset_previews/garden_sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_sofa_03",
+   "name": "Low lounge sofa",
+   "family": "garden_sofa",
+   "category": "outdoor",
+   "room": "lounge corner, pergola",
+   "replaces": "_sofa_block() lounge corner",
+   "priority": 1,
+   "description": "Charcoal tube frame with deep sage cushions and an ochre pillow.",
+   "blend": "assets/blender/outdoor/garden_sofa.blend",
+   "glb": "assets/models/outdoor/garden_sofa_03.glb",
+   "res_path": "res://assets/models/outdoor/garden_sofa_03.glb",
+   "size_m": [
+    1.996,
+    0.896,
+    0.764
+   ],
+   "target_m": [
+    2.0,
+    0.85,
+    null
+   ],
+   "triangles": 1064,
+   "materials": [
+    "charcoal",
+    "sage",
+    "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "seat_height": 0.42
+   },
+   "preview": "docs/asset_previews/garden_sofa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_table_01",
+   "name": "Teak dining table",
+   "family": "garden_table",
+   "category": "outdoor",
+   "room": "pergola, balcony, terrace",
+   "replaces": "picnic_table, balcony_table, lounger side table",
+   "priority": 2,
+   "description": "1.6 m slatted teak table with a parasol collar.",
+   "blend": "assets/blender/outdoor/garden_table.blend",
+   "glb": "assets/models/outdoor/garden_table_01.glb",
+   "res_path": "res://assets/models/outdoor/garden_table_01.glb",
+   "size_m": [
+    1.6,
+    0.888,
+    0.78
+   ],
+   "target_m": [
+    null,
+    null,
+    0.75
+   ],
+   "triangles": 1656,
+   "materials": [
+    "teak",
+    "chrome"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.74
+   },
+   "preview": "docs/asset_previews/garden_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_table_02",
+   "name": "Mosaic bistro table",
+   "family": "garden_table",
+   "category": "outdoor",
+   "room": "pergola, balcony, terrace",
+   "replaces": "picnic_table, balcony_table, lounger side table",
+   "priority": 2,
+   "description": "Round tiled top in terracotta, blue, cream, ochre and sage on a tripod base.",
+   "blend": "assets/blender/outdoor/garden_table.blend",
+   "glb": "assets/models/outdoor/garden_table_02.glb",
+   "res_path": "res://assets/models/outdoor/garden_table_02.glb",
+   "size_m": [
+    0.9,
+    0.9,
+    0.758
+   ],
+   "target_m": [
+    null,
+    null,
+    0.75
+   ],
+   "triangles": 1260,
+   "materials": [
+    "metal_black",
+    "ceramic_blue",
+    "terracotta",
+    "sage",
+    "ochre",
+    "cream"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.74
+   },
+   "preview": "docs/asset_previews/garden_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "garden_table_03",
+   "name": "Picnic table",
+   "family": "garden_table",
+   "category": "outdoor",
+   "room": "pergola, balcony, terrace",
+   "replaces": "picnic_table, balcony_table, lounger side table",
+   "priority": 2,
+   "description": "Light wood picnic table with attached benches and A-frame legs.",
+   "blend": "assets/blender/outdoor/garden_table.blend",
+   "glb": "assets/models/outdoor/garden_table_03.glb",
+   "res_path": "res://assets/models/outdoor/garden_table_03.glb",
+   "size_m": [
+    1.8,
+    1.55,
+    0.758
+   ],
+   "target_m": [
+    null,
+    null,
+    0.75
+   ],
+   "triangles": 1268,
+   "materials": [
+    "wood_light",
+    "wood_mid"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {
+    "top_height": 0.74
+   },
+   "preview": "docs/asset_previews/garden_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "parasol_01",
+   "name": "Market parasol",
+   "family": "parasol",
+   "category": "outdoor",
+   "room": "pool deck, terrace",
+   "replaces": "lounger side table parasol",
+   "priority": 3,
+   "description": "Round cream canopy with a striped fringe on a teak pole.",
+   "blend": "assets/blender/outdoor/parasol.blend",
+   "glb": "assets/models/outdoor/parasol_01.glb",
+   "res_path": "res://assets/models/outdoor/parasol_01.glb",
+   "size_m": [
+    2.0,
+    2.0,
+    2.29
+   ],
+   "target_m": [
+    null,
+    null,
+    2.3
+   ],
+   "triangles": 756,
+   "materials": [
+    "stone",
+    "teak",
+    "outdoor_fabric",
+    "outdoor_stripe"
+   ],
+   "collision": "cylinder r 0.25 (base only)",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/parasol.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "parasol_02",
+   "name": "Cantilever parasol",
+   "family": "parasol",
+   "category": "outdoor",
+   "room": "pool deck, terrace",
+   "replaces": "lounger side table parasol",
+   "priority": 3,
+   "description": "Square striped canopy offset from a charcoal post on a cross base.",
+   "blend": "assets/blender/outdoor/parasol.blend",
+   "glb": "assets/models/outdoor/parasol_02.glb",
+   "res_path": "res://assets/models/outdoor/parasol_02.glb",
+   "size_m": [
+    1.8,
+    2.25,
+    2.322
+   ],
+   "target_m": [
+    null,
+    null,
+    2.3
+   ],
+   "triangles": 368,
+   "materials": [
+    "charcoal",
+    "outdoor_stripe"
+   ],
+   "collision": "cylinder r 0.25 (base only)",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/parasol.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "flower_vase_01",
+   "name": "Pink and cream posy",
+   "family": "flower_vase",
+   "category": "plants",
+   "room": "tables, consoles, nightstands",
+   "replaces": "_vase() dressing (villa_furniture)",
+   "priority": 3,
+   "description": "Round white vase with pink and cream flowers.",
+   "blend": "assets/blender/plants/flower_vase.blend",
+   "glb": "assets/models/plants/flower_vase_01.glb",
+   "res_path": "res://assets/models/plants/flower_vase_01.glb",
+   "size_m": [
+    0.227,
+    0.164,
+    0.446
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2894,
+   "materials": [
+    "ceramic_white",
+    "stem",
+    "flower_pink",
+    "flower_yellow",
+    "leaf",
+    "flower_cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/flower_vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "flower_vase_02",
+   "name": "Tulips in a jar",
+   "family": "flower_vase",
+   "category": "plants",
+   "room": "tables, consoles, nightstands",
+   "replaces": "_vase() dressing (villa_furniture)",
+   "priority": 3,
+   "description": "Orange and pink tulips with long leaves.",
+   "blend": "assets/blender/plants/flower_vase.blend",
+   "glb": "assets/models/plants/flower_vase_02.glb",
+   "res_path": "res://assets/models/plants/flower_vase_02.glb",
+   "size_m": [
+    0.175,
+    0.189,
+    0.453
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 670,
+   "materials": [
+    "ceramic_glaze",
+    "stem",
+    "flower_orange",
+    "leaf_light",
+    "flower_pink"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/flower_vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "flower_vase_03",
+   "name": "Meadow jug",
+   "family": "flower_vase",
+   "category": "plants",
+   "room": "tables, consoles, nightstands",
+   "replaces": "_vase() dressing (villa_furniture)",
+   "priority": 3,
+   "description": "Terracotta jug of small yellow, lilac and cream flowers.",
+   "blend": "assets/blender/plants/flower_vase.blend",
+   "glb": "assets/models/plants/flower_vase_03.glb",
+   "res_path": "res://assets/models/plants/flower_vase_03.glb",
+   "size_m": [
+    0.247,
+    0.244,
+    0.4
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3218,
+   "materials": [
+    "terracotta",
+    "stem",
+    "flower_yellow",
+    "leaf",
+    "flower_lilac",
+    "flower_cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/flower_vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "flower_vase_04",
+   "name": "Dried grasses bottle",
+   "family": "flower_vase",
+   "category": "plants",
+   "room": "tables, consoles, nightstands",
+   "replaces": "_vase() dressing (villa_furniture)",
+   "priority": 3,
+   "description": "Tall cream bottle with soft dried plumes.",
+   "blend": "assets/blender/plants/flower_vase.blend",
+   "glb": "assets/models/plants/flower_vase_04.glb",
+   "res_path": "res://assets/models/plants/flower_vase_04.glb",
+   "size_m": [
+    0.221,
+    0.22,
+    0.689
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 698,
+   "materials": [
+    "cream",
+    "ochre",
+    "flower_cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/flower_vase.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_01",
+   "name": "Fiddle-leaf tree",
+   "family": "plant",
+   "category": "plants",
+   "room": "all rooms",
+   "replaces": "plant_l1, plant_l2, plant_hall, plant_master, plant_uphall, plant_bath, plant_girl, plant_boy (cacti today)",
+   "priority": 2,
+   "description": "Broad leaves up a single stem in a terracotta pot.",
+   "blend": "assets/blender/plants/plant.blend",
+   "glb": "assets/models/plants/plant_01.glb",
+   "res_path": "res://assets/models/plants/plant_01.glb",
+   "size_m": [
+    0.384,
+    0.384,
+    0.878
+   ],
+   "target_m": [
+    null,
+    null,
+    0.9
+   ],
+   "triangles": 816,
+   "materials": [
+    "terracotta",
+    "soil",
+    "wood_dark",
+    "leaf",
+    "leaf_dark"
+   ],
+   "collision": "cylinder r 0.18",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_02",
+   "name": "Snake plant",
+   "family": "plant",
+   "category": "plants",
+   "room": "all rooms",
+   "replaces": "plant_l1, plant_l2, plant_hall, plant_master, plant_uphall, plant_bath, plant_girl, plant_boy (cacti today)",
+   "priority": 2,
+   "description": "Tall upright two-tone blades in a white cylinder pot.",
+   "blend": "assets/blender/plants/plant.blend",
+   "glb": "assets/models/plants/plant_02.glb",
+   "res_path": "res://assets/models/plants/plant_02.glb",
+   "size_m": [
+    0.509,
+    0.445,
+    0.834
+   ],
+   "target_m": [
+    null,
+    null,
+    0.9
+   ],
+   "triangles": 756,
+   "materials": [
+    "ceramic_white",
+    "soil",
+    "leaf_dark",
+    "leaf_light"
+   ],
+   "collision": "cylinder r 0.18",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_03",
+   "name": "Leafy basket plant",
+   "family": "plant",
+   "category": "plants",
+   "room": "all rooms",
+   "replaces": "plant_l1, plant_l2, plant_hall, plant_master, plant_uphall, plant_bath, plant_girl, plant_boy (cacti today)",
+   "priority": 2,
+   "description": "Wide arching leaves in a woven belly basket.",
+   "blend": "assets/blender/plants/plant.blend",
+   "glb": "assets/models/plants/plant_03.glb",
+   "res_path": "res://assets/models/plants/plant_03.glb",
+   "size_m": [
+    0.539,
+    0.695,
+    0.893
+   ],
+   "target_m": [
+    null,
+    null,
+    0.9
+   ],
+   "triangles": 964,
+   "materials": [
+    "wicker",
+    "soil",
+    "stem",
+    "leaf",
+    "leaf_dark"
+   ],
+   "collision": "cylinder r 0.18",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_04",
+   "name": "Little olive tree",
+   "family": "plant",
+   "category": "plants",
+   "room": "all rooms",
+   "replaces": "plant_l1, plant_l2, plant_hall, plant_master, plant_uphall, plant_bath, plant_girl, plant_boy (cacti today)",
+   "priority": 2,
+   "description": "Thin trunk and a round crown of small silvery leaves in a stone pot.",
+   "blend": "assets/blender/plants/plant.blend",
+   "glb": "assets/models/plants/plant_04.glb",
+   "res_path": "res://assets/models/plants/plant_04.glb",
+   "size_m": [
+    0.539,
+    0.514,
+    0.914
+   ],
+   "target_m": [
+    null,
+    null,
+    0.9
+   ],
+   "triangles": 2444,
+   "materials": [
+    "stone",
+    "soil",
+    "wood_dark",
+    "leaf_light",
+    "sage",
+    "leaf"
+   ],
+   "collision": "cylinder r 0.18",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "plant_05",
+   "name": "Pothos on a stand",
+   "family": "plant",
+   "category": "plants",
+   "room": "all rooms",
+   "replaces": "plant_l1, plant_l2, plant_hall, plant_master, plant_uphall, plant_bath, plant_girl, plant_boy (cacti today)",
+   "priority": 2,
+   "description": "Trailing vines from a glazed pot on a splayed wooden stand.",
+   "blend": "assets/blender/plants/plant.blend",
+   "glb": "assets/models/plants/plant_05.glb",
+   "res_path": "res://assets/models/plants/plant_05.glb",
+   "size_m": [
+    0.548,
+    0.543,
+    0.779
+   ],
+   "target_m": [
+    null,
+    null,
+    0.9
+   ],
+   "triangles": 1356,
+   "materials": [
+    "wood_mid",
+    "ceramic_glaze",
+    "soil",
+    "leaf_light",
+    "leaf",
+    "stem"
+   ],
+   "collision": "cylinder r 0.18",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/plant.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "planter_01",
+   "name": "Urn with ball shrub",
+   "family": "planter",
+   "category": "plants",
+   "room": "terrace, pergola, pool deck",
+   "replaces": "PergolaPot, PotPlant (villa_garden_extras.gd)",
+   "priority": 2,
+   "description": "Tall terracotta urn with a clipped round shrub.",
+   "blend": "assets/blender/plants/planter.blend",
+   "glb": "assets/models/plants/planter_01.glb",
+   "res_path": "res://assets/models/plants/planter_01.glb",
+   "size_m": [
+    0.595,
+    0.601,
+    0.991
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1640,
+   "materials": [
+    "terracotta",
+    "soil",
+    "leaf",
+    "leaf_dark"
+   ],
+   "collision": "cylinder r 0.25",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/planter.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "planter_02",
+   "name": "Lavender trough",
+   "family": "planter",
+   "category": "plants",
+   "room": "terrace, pergola, pool deck",
+   "replaces": "PergolaPot, PotPlant (villa_garden_extras.gd)",
+   "priority": 2,
+   "description": "Teak trough planter full of lavender spikes.",
+   "blend": "assets/blender/plants/planter.blend",
+   "glb": "assets/models/plants/planter_02.glb",
+   "res_path": "res://assets/models/plants/planter_02.glb",
+   "size_m": [
+    0.906,
+    0.366,
+    0.832
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2852,
+   "materials": [
+    "teak",
+    "soil",
+    "stem",
+    "flower_lilac",
+    "sage",
+    "leaf_light"
+   ],
+   "collision": "cylinder r 0.25",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/planter.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "planter_03",
+   "name": "Concrete palm pot",
+   "family": "planter",
+   "category": "plants",
+   "room": "terrace, pergola, pool deck",
+   "replaces": "PergolaPot, PotPlant (villa_garden_extras.gd)",
+   "priority": 2,
+   "description": "Plain concrete cylinder with a small palm.",
+   "blend": "assets/blender/plants/planter.blend",
+   "glb": "assets/models/plants/planter_03.glb",
+   "res_path": "res://assets/models/plants/planter_03.glb",
+   "size_m": [
+    1.142,
+    0.928,
+    1.005
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 436,
+   "materials": [
+    "concrete",
+    "soil",
+    "wood_dark",
+    "leaf",
+    "leaf_light"
+   ],
+   "collision": "cylinder r 0.25",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/planter.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "camera_compact_01",
+   "name": "Cream point-and-shoot",
+   "family": "camera",
+   "category": "special",
+   "room": "photo cameras (kitchen, study, hall, bedrooms, upper hall, balcony)",
+   "replaces": "PhotoCamera body in scenes/interaction/photo_camera.tscn",
+   "priority": 1,
+   "description": "Rounded cream shell, ochre grip, stepped zoom lens, flash window, viewfinder and a terracotta shutter button.",
+   "blend": "assets/blender/special/camera.blend",
+   "glb": "assets/models/special/camera_compact_01.glb",
+   "res_path": "res://assets/models/special/camera_compact_01.glb",
+   "size_m": [
+    0.327,
+    0.155,
+    0.179
+   ],
+   "target_m": [
+    0.33,
+    null,
+    0.2
+   ],
+   "triangles": 1798,
+   "materials": [
+    "appliance_cream",
+    "ochre",
+    "charcoal",
+    "lens_glass",
+    "chrome",
+    "flash_white",
+    "terracotta"
+   ],
+   "collision": "keep the scene's BoxShape3D 0.36 x 0.25 x 0.32",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Swap into photo_camera.tscn with rotation.y = PI and position.y = -0.09 (its lens points -Z and its body is centred).",
+   "anchors": {},
+   "preview": "docs/asset_previews/camera.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "camera_digital_01",
+   "name": "Sage digital compact",
+   "family": "camera",
+   "category": "special",
+   "room": "photo cameras (kitchen, study, hall, bedrooms, upper hall, balcony)",
+   "replaces": "PhotoCamera body in scenes/interaction/photo_camera.tscn",
+   "priority": 1,
+   "description": "Slim sage body with a tan grip, zoom lens, pop-up flash, mode dial and a lit rear screen.",
+   "blend": "assets/blender/special/camera.blend",
+   "glb": "assets/models/special/camera_digital_01.glb",
+   "res_path": "res://assets/models/special/camera_digital_01.glb",
+   "size_m": [
+    0.327,
+    0.154,
+    0.18
+   ],
+   "target_m": [
+    0.33,
+    null,
+    0.2
+   ],
+   "triangles": 2458,
+   "materials": [
+    "sage",
+    "leather_tan",
+    "metal_black",
+    "lens_glass",
+    "chrome",
+    "flash_white",
+    "cream",
+    "screen_on"
+   ],
+   "collision": "keep the scene's BoxShape3D 0.36 x 0.25 x 0.32",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Swap into photo_camera.tscn with rotation.y = PI and position.y = -0.09 (its lens points -Z and its body is centred).",
+   "anchors": {},
+   "preview": "docs/asset_previews/camera.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "camera_instant_01",
+   "name": "Pink instant camera",
+   "family": "camera",
+   "category": "special",
+   "room": "photo cameras (kitchen, study, hall, bedrooms, upper hall, balcony)",
+   "replaces": "PhotoCamera body in scenes/interaction/photo_camera.tscn",
+   "priority": 1,
+   "description": "Muted pink wedge body with a terracotta-ochre-sage stripe, big lens, flash bar, viewfinder and print slot.",
+   "blend": "assets/blender/special/camera.blend",
+   "glb": "assets/models/special/camera_instant_01.glb",
+   "res_path": "res://assets/models/special/camera_instant_01.glb",
+   "size_m": [
+    0.313,
+    0.27,
+    0.216
+   ],
+   "target_m": [
+    0.33,
+    null,
+    0.2
+   ],
+   "triangles": 1602,
+   "materials": [
+    "pink_light",
+    "charcoal",
+    "screen",
+    "terracotta",
+    "ochre",
+    "sage",
+    "lens_glass",
+    "cream",
+    "flash_white"
+   ],
+   "collision": "keep the scene's BoxShape3D 0.36 x 0.25 x 0.32",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Swap into photo_camera.tscn with rotation.y = PI and position.y = -0.09 (its lens points -Z and its body is centred).",
+   "anchors": {},
+   "preview": "docs/asset_previews/camera.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "camera_rangefinder_01",
+   "name": "Classic rangefinder",
+   "family": "camera",
+   "category": "special",
+   "room": "photo cameras (kitchen, study, hall, bedrooms, upper hall, balcony)",
+   "replaces": "PhotoCamera body in scenes/interaction/photo_camera.tscn",
+   "priority": 1,
+   "description": "Flat-topped black and chrome body, window strip, compact chrome lens with focus tab, shutter dial and shoe.",
+   "blend": "assets/blender/special/camera.blend",
+   "glb": "assets/models/special/camera_rangefinder_01.glb",
+   "res_path": "res://assets/models/special/camera_rangefinder_01.glb",
+   "size_m": [
+    0.333,
+    0.148,
+    0.162
+   ],
+   "target_m": [
+    0.33,
+    null,
+    0.2
+   ],
+   "triangles": 3394,
+   "materials": [
+    "leatherette",
+    "chrome",
+    "lens_glass",
+    "flash_white",
+    "metal_black"
+   ],
+   "collision": "keep the scene's BoxShape3D 0.36 x 0.25 x 0.32",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Swap into photo_camera.tscn with rotation.y = PI and position.y = -0.09 (its lens points -Z and its body is centred).",
+   "anchors": {},
+   "preview": "docs/asset_previews/camera.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "camera_retro_01",
+   "name": "Retro film SLR",
+   "family": "camera",
+   "category": "special",
+   "room": "photo cameras (kitchen, study, hall, bedrooms, upper hall, balcony)",
+   "replaces": "PhotoCamera body in scenes/interaction/photo_camera.tscn",
+   "priority": 1,
+   "description": "Chrome and black leatherette SLR with a prism hump, ridged focus ring, speed dial, advance lever and rewind knob.",
+   "blend": "assets/blender/special/camera.blend",
+   "glb": "assets/models/special/camera_retro_01.glb",
+   "res_path": "res://assets/models/special/camera_retro_01.glb",
+   "size_m": [
+    0.333,
+    0.225,
+    0.198
+   ],
+   "target_m": [
+    0.33,
+    null,
+    0.2
+   ],
+   "triangles": 3718,
+   "materials": [
+    "chrome",
+    "leatherette",
+    "metal_black",
+    "lens_glass"
+   ],
+   "collision": "keep the scene's BoxShape3D 0.36 x 0.25 x 0.32",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Swap into photo_camera.tscn with rotation.y = PI and position.y = -0.09 (its lens points -Z and its body is centred).",
+   "anchors": {},
+   "preview": "docs/asset_previews/camera.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  }
+ ],
+ "generated": "2026-12-05 01:32",
+ "conventions": {
+  "units": "metres",
+  "up": "+Y (glTF/Godot)",
+  "front": "+Z in Godot (-Y in Blender), the KayKit convention VillaFurniture._add_model expects",
+  "origin": "bottom centre of the footprint"
+ }
+}

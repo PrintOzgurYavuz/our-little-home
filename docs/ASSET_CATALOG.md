@@ -1,0 +1,739 @@
+# Asset catalog
+
+Generated from `assets/models/asset_library.json` by
+`assets/blender/scripts/write_catalog.py`; do not edit by hand.
+
+- Assets: **123** in **38** families (manifest written 2026-12-05 01:32).
+- Conventions: metres; Godot +Y up; front faces Godot +Z (Blender −Y); origin at the bottom centre of the footprint; one mesh per GLB, no
+  collision inside (see the collision column). Sizes below are W × D × H in
+  metres (Godot X × Z × Y).
+- Validation columns:
+  - *Blender*: `verify_exports.py` re-imported the GLB and compared size,
+    triangles, materials and origin.
+  - *Godot*: `tests/asset_library_test.tscn` imported, instanced and measured
+    every GLB (passed 2026-12-05, Godot 4.7.2).
+- Not one of these is placed in the villa yet; the game looks as before.
+
+Contents:
+
+- [camera](#camera) (5)
+- [armchair](#armchair) (4)
+- [bar_stool](#bar-stool) (3)
+- [bed_double](#bed-double) (4)
+- [bed_single](#bed-single) (3)
+- [bookshelf](#bookshelf) (3)
+- [coat_stand](#coat-stand) (2)
+- [coffee_table](#coffee-table) (3)
+- [console_table](#console-table) (3)
+- [desk](#desk) (3)
+- [desk_chair](#desk-chair) (3)
+- [dining_chair](#dining-chair) (4)
+- [dining_table](#dining-table) (3)
+- [dresser](#dresser) (3)
+- [nightstand](#nightstand) (3)
+- [sofa](#sofa) (4)
+- [tv_unit](#tv-unit) (3)
+- [vanity](#vanity) (3)
+- [wardrobe](#wardrobe) (3)
+- [refrigerator](#refrigerator) (3)
+- [television](#television) (3)
+- [floor_lamp](#floor-lamp) (4)
+- [rug](#rug) (4)
+- [table_lamp](#table-lamp) (4)
+- [toy](#toy) (3)
+- [vase](#vase) (3)
+- [wall_mirror](#wall-mirror) (3)
+- [flower_vase](#flower-vase) (4)
+- [plant](#plant) (5)
+- [planter](#planter) (3)
+- [bbq](#bbq) (3)
+- [garden_armchair](#garden-armchair) (2)
+- [garden_chair](#garden-chair) (3)
+- [garden_lantern](#garden-lantern) (3)
+- [garden_lounger](#garden-lounger) (3)
+- [garden_sofa](#garden-sofa) (3)
+- [garden_table](#garden-table) (3)
+- [parasol](#parasol) (2)
+
+## camera
+
+- Category `special`, priority P1, room: photo cameras (kitchen, study, hall, bedrooms, upper hall, balcony).
+- Replaces: PhotoCamera body in scenes/interaction/photo_camera.tscn.
+- Blender source: `assets/blender/special/camera.blend`.
+- Contact sheet: [camera.jpg](asset_previews/camera.jpg)
+- Note: Swap into photo_camera.tscn with rotation.y = PI and position.y = -0.09 (its lens points -Z and its body is centred).
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `camera_compact_01` | Cream point-and-shoot | 0.33 × 0.15 × 0.18 | 1798 | keep the scene's BoxShape3D 0.36 x 0.25 x 0.32 | generated | ok | ok |
+| `camera_digital_01` | Sage digital compact | 0.33 × 0.15 × 0.18 | 2458 | keep the scene's BoxShape3D 0.36 x 0.25 x 0.32 | generated | ok | ok |
+| `camera_instant_01` | Pink instant camera | 0.31 × 0.27 × 0.22 | 1602 | keep the scene's BoxShape3D 0.36 x 0.25 x 0.32 | generated | ok | ok |
+| `camera_rangefinder_01` | Classic rangefinder | 0.33 × 0.15 × 0.16 | 3394 | keep the scene's BoxShape3D 0.36 x 0.25 x 0.32 | generated | ok | ok |
+| `camera_retro_01` | Retro film SLR | 0.33 × 0.23 × 0.20 | 3718 | keep the scene's BoxShape3D 0.36 x 0.25 x 0.32 | generated | ok | ok |
+
+- `camera_compact_01` (`assets/models/special/camera_compact_01.glb`): Rounded cream shell, ochre grip, stepped zoom lens, flash window, viewfinder and a terracotta shutter button.
+- `camera_digital_01` (`assets/models/special/camera_digital_01.glb`): Slim sage body with a tan grip, zoom lens, pop-up flash, mode dial and a lit rear screen.
+- `camera_instant_01` (`assets/models/special/camera_instant_01.glb`): Muted pink wedge body with a terracotta-ochre-sage stripe, big lens, flash bar, viewfinder and print slot.
+- `camera_rangefinder_01` (`assets/models/special/camera_rangefinder_01.glb`): Flat-topped black and chrome body, window strip, compact chrome lens with focus tab, shutter dial and shoe.
+- `camera_retro_01` (`assets/models/special/camera_retro_01.glb`): Chrome and black leatherette SLR with a prism hump, ridged focus ring, speed dial, advance lever and rewind knob.
+
+## armchair
+
+- Category `furniture`, priority P1, room: living, study, master, girl, upper hall.
+- Replaces: armchair_w, armchair_e, reading_armchair, armchair_master, armchair_girl, armchair_uphall.
+- Blender source: `assets/blender/furniture/armchair.blend`.
+- Contact sheet: [armchair.jpg](asset_previews/armchair.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `armchair_01` | Sage wingback | 0.89 × 0.89 × 1.02 | 2252 | box | generated | ok | ok |
+| `armchair_02` | Velvet tub chair | 0.90 × 0.87 × 0.80 | 1248 | box | generated | ok | ok |
+| `armchair_03` | Walnut lounge chair | 0.83 × 0.84 × 0.91 | 1012 | box | generated | ok | ok |
+| `armchair_04` | Oak cane armchair | 0.82 × 0.84 × 0.88 | 1816 | box | generated | ok | ok |
+
+- `armchair_01` (`assets/models/furniture/armchair_01.glb`): Tall back with wings, rolled arms and turned dark legs: the reading chair.
+- `armchair_02` (`assets/models/furniture/armchair_02.glb`): Round curved shell, round seat cushion and a cream lumbar pillow on short tapered legs.
+- `armchair_03` (`assets/models/furniture/armchair_03.glb`): Open bent walnut frame with ochre loose cushions, reclined back.
+- `armchair_04` (`assets/models/furniture/armchair_04.glb`): Straight oak frame with woven cane panels and linen cushions.
+
+## bar_stool
+
+- Category `furniture`, priority P2, room: kitchen island.
+- Replaces: stool1-3.
+- Blender source: `assets/blender/furniture/bar_stool.blend`.
+- Contact sheet: [bar_stool.jpg](asset_previews/bar_stool.jpg)
+- Anchors: seat_height 0.65 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bar_stool_01` | Oak stool with brass ring | 0.38 × 0.38 × 0.65 | 636 | box | generated | ok | ok |
+| `bar_stool_02` | Leather counter stool | 0.40 × 0.40 × 0.88 | 520 | box | generated | ok | ok |
+| `bar_stool_03` | Rattan drum stool | 0.38 × 0.38 × 0.68 | 1224 | box | generated | ok | ok |
+
+- `bar_stool_01` (`assets/models/furniture/bar_stool_01.glb`): Round oak seat on four splayed legs with a brass foot ring.
+- `bar_stool_02` (`assets/models/furniture/bar_stool_02.glb`): Black metal frame, tan leather seat and a low back pad.
+- `bar_stool_03` (`assets/models/furniture/bar_stool_03.glb`): Woven rattan drum body with a sage seat cushion.
+
+## bed_double
+
+- Category `furniture`, priority P1, room: master bedroom.
+- Replaces: bed_master.
+- Blender source: `assets/blender/furniture/bed_double.blend`.
+- Contact sheet: [bed_double.jpg](asset_previews/bed_double.jpg)
+- Note: Layout height of bed_master (0.5) is a fitted height; keep these at their own height (uniform scale) when swapping.
+- Anchors: mattress_top 0.55 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bed_double_01` | Linen channel bed | 1.97 × 2.23 × 0.99 | 3316 | box | generated | ok | ok |
+| `bed_double_02` | Oak slatted bed | 2.03 × 2.29 × 1.05 | 3100 | box | generated | ok | ok |
+| `bed_double_03` | Arched cane bed | 1.97 × 2.23 × 1.07 | 2244 | box | generated | ok | ok |
+| `bed_double_04` | Cream iron bed | 2.03 × 2.28 × 1.21 | 3296 | box | generated | ok | ok |
+
+- `bed_double_01` (`assets/models/furniture/bed_double_01.glb`): Upholstered frame with a tall channel-tufted linen headboard, cream duvet, sage and pink cushions.
+- `bed_double_02` (`assets/models/furniture/bed_double_02.glb`): Solid oak posts, slatted headboard and a low footboard; sage duvet.
+- `bed_double_03` (`assets/models/furniture/bed_double_03.glb`): Rattan frame with an arched woven cane headboard; linen bedding with terracotta accents.
+- `bed_double_04` (`assets/models/furniture/bed_double_04.glb`): Painted tube head and foot rails with spindles and brass finials; blush duvet.
+
+## bed_single
+
+- Category `furniture`, priority P1, room: girl's and boy's rooms.
+- Replaces: bed_girl, bed_boy.
+- Blender source: `assets/blender/furniture/bed_single.blend`.
+- Contact sheet: [bed_single.jpg](asset_previews/bed_single.jpg)
+- Anchors: mattress_top 0.38 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bed_single_01` | Little house bed | 1.13 × 2.04 × 1.38 | 1780 | box | generated | ok | ok |
+| `bed_single_02` | Scalloped sage bed | 1.26 × 2.10 × 0.94 | 2376 | box | generated | ok | ok |
+| `bed_single_03` | Captain's bed | 1.21 × 2.11 × 0.95 | 2032 | box | generated | ok | ok |
+
+- `bed_single_01` (`assets/models/furniture/bed_single_01.glb`): Low oak bed inside a house-shaped frame with pennants and a plush toy.
+- `bed_single_02` (`assets/models/furniture/bed_single_02.glb`): Upholstered sage frame with a scalloped headboard on oak legs. Anchors: {'mattress_top': 0.5}.
+- `bed_single_03` (`assets/models/furniture/bed_single_03.glb`): Painted base with two denim drawers, panel headboard and navy bedding. Anchors: {'mattress_top': 0.58}.
+
+## bookshelf
+
+- Category `furniture`, priority P2, room: study, boy's room, girl's room.
+- Replaces: bookshelf, shelf_boy.
+- Blender source: `assets/blender/furniture/bookshelf.blend`.
+- Contact sheet: [bookshelf.jpg](asset_previews/bookshelf.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bookshelf_01` | Oak bookcase | 1.02 × 0.38 × 1.90 | 6862 | box | generated | ok | ok |
+| `bookshelf_02` | Walnut ladder shelf | 1.00 × 0.48 × 1.91 | 4592 | box | generated | ok | ok |
+| `bookshelf_03` | Cube storage | 1.00 × 0.38 × 1.40 | 6060 | box | generated | ok | ok |
+
+- `bookshelf_01` (`assets/models/furniture/bookshelf_01.glb`): Four shelves of mixed books and a glazed jar, 1.9 m tall.
+- `bookshelf_02` (`assets/models/furniture/bookshelf_02.glb`): Leaning ladder rails with shelves narrowing upward, books on each.
+- `bookshelf_03` (`assets/models/furniture/bookshelf_03.glb`): Cream 3x4 cube unit with fabric bins and books, 1.4 m tall (kids' rooms).
+
+## coat_stand
+
+- Category `furniture`, priority P3, room: entrance hall.
+- Replaces: coat_stand.
+- Blender source: `assets/blender/furniture/coat_stand.blend`.
+- Contact sheet: [coat_stand.jpg](asset_previews/coat_stand.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `coat_stand_01` | Turned coat stand | 0.40 × 0.40 × 1.80 | 810 | cylinder r 0.2 | generated | ok | ok |
+| `coat_stand_02` | A-frame coat rack | 0.44 × 0.40 × 1.80 | 532 | cylinder r 0.2 | generated | ok | ok |
+
+- `coat_stand_01` (`assets/models/furniture/coat_stand_01.glb`): Turned wooden pole with six brass-tipped hooks and an ochre coat.
+- `coat_stand_02` (`assets/models/furniture/coat_stand_02.glb`): Oak A-frame with a hook rail, shoe shelf and a basket.
+
+## coffee_table
+
+- Category `furniture`, priority P1, room: living.
+- Replaces: coffee_table.
+- Blender source: `assets/blender/furniture/coffee_table.blend`.
+- Contact sheet: [coffee_table.jpg](asset_previews/coffee_table.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `coffee_table_01` | Oak shelf coffee table | 1.20 × 0.70 × 0.40 | 832 | box | generated | ok | ok |
+| `coffee_table_02` | Oval walnut coffee table | 1.20 × 0.70 × 0.40 | 620 | box | generated | ok | ok |
+| `coffee_table_03` | Basket trunk table | 1.22 × 0.77 × 0.40 | 688 | box | generated | ok | ok |
+
+- `coffee_table_01` (`assets/models/furniture/coffee_table_01.glb`): Soft-cornered oak top, square legs, lower shelf with books and a no props on top (room decor adds those).
+- `coffee_table_02` (`assets/models/furniture/coffee_table_02.glb`): Oval walnut top on four splayed round legs.
+- `coffee_table_03` (`assets/models/furniture/coffee_table_03.glb`): Chunky light-wood trunk with two woven basket drawers.
+
+## console_table
+
+- Category `furniture`, priority P2, room: halls.
+- Replaces: console_hall0, hall_console, shoe_bench.
+- Blender source: `assets/blender/furniture/console_table.blend`.
+- Contact sheet: [console_table.jpg](asset_previews/console_table.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `console_table_01` | Oak and iron console | 1.20 × 0.38 × 0.80 | 480 | box | generated | ok | ok |
+| `console_table_02` | Half-moon console | 1.20 × 0.43 × 0.80 | 436 | box | generated | ok | ok |
+| `console_table_03` | Walnut slat console | 1.22 × 0.39 × 0.80 | 4296 | box | generated | ok | ok |
+
+- `console_table_01` (`assets/models/furniture/console_table_01.glb`): Oak top and shelf on black legs with two baskets.
+- `console_table_02` (`assets/models/furniture/console_table_02.glb`): Cream demilune with a drawer and a brass knob.
+- `console_table_03` (`assets/models/furniture/console_table_03.glb`): Two drawers over slatted doors on tapered legs.
+
+## desk
+
+- Category `furniture`, priority P2, room: study, bedrooms.
+- Replaces: desk, desk_girl, desk_boy, desk_master.
+- Blender source: `assets/blender/furniture/desk.blend`.
+- Contact sheet: [desk.jpg](asset_previews/desk.jpg)
+- Anchors: top_height 0.75 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_01` | Oak writing desk | 1.40 × 0.70 × 0.75 | 580 | box | generated | ok | ok |
+| `desk_02` | Cream hutch desk | 1.40 × 0.68 × 1.09 | 996 | box | generated | ok | ok |
+| `desk_03` | Trestle desk | 1.40 × 0.70 × 0.76 | 200 | box | generated | ok | ok |
+
+- `desk_01` (`assets/models/furniture/desk_01.glb`): Tapered legs, a drawer box with a brass knob and a modesty board.
+- `desk_02` (`assets/models/furniture/desk_02.glb`): Drawer pedestal, walnut top and a low open hutch shelf.
+- `desk_03` (`assets/models/furniture/desk_03.glb`): Light soft-cornered top on black metal A-frames.
+
+## desk_chair
+
+- Category `furniture`, priority P2, room: study, bedrooms.
+- Replaces: desk_chair, chair_master.
+- Blender source: `assets/blender/furniture/desk_chair.blend`.
+- Contact sheet: [desk_chair.jpg](asset_previews/desk_chair.jpg)
+- Anchors: seat_height 0.47 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `desk_chair_01` | Ochre task chair | 0.57 × 0.55 × 0.97 | 1064 | box | generated | ok | ok |
+| `desk_chair_02` | Captain's swivel chair | 0.48 × 0.49 × 0.79 | 776 | box | generated | ok | ok |
+| `desk_chair_03` | Sage school chair | 0.44 × 0.43 × 0.84 | 556 | box | generated | ok | ok |
+
+- `desk_chair_01` (`assets/models/furniture/desk_chair_01.glb`): Five-star base with castors, upholstered ochre seat and back.
+- `desk_chair_02` (`assets/models/furniture/desk_chair_02.glb`): Round wooden seat on a swivel column with a curved spindle back.
+- `desk_chair_03` (`assets/models/furniture/desk_chair_03.glb`): Rounded sage seat and curved back on oak legs with a pink pad.
+
+## dining_chair
+
+- Category `furniture`, priority P1, room: kitchen, balcony, kids' rooms.
+- Replaces: chair_d1-4, balcony_chair1-2, chair_girl, chair_boy.
+- Blender source: `assets/blender/furniture/dining_chair.blend`.
+- Contact sheet: [dining_chair.jpg](asset_previews/dining_chair.jpg)
+- Anchors: seat_height 0.46 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_chair_01` | Oak spindle chair | 0.44 × 0.49 × 0.91 | 452 | box | generated | ok | ok |
+| `dining_chair_02` | Linen parsons chair | 0.46 × 0.48 × 0.94 | 576 | box | generated | ok | ok |
+| `dining_chair_03` | Bentwood cafe chair | 0.43 × 0.43 × 0.89 | 1200 | box | generated | ok | ok |
+| `dining_chair_04` | Walnut shell-back chair | 0.45 × 0.45 × 0.87 | 580 | box | generated | ok | ok |
+
+- `dining_chair_01` (`assets/models/furniture/dining_chair_01.glb`): Soft-square seat, splayed legs, curved top rail over five spindles.
+- `dining_chair_02` (`assets/models/furniture/dining_chair_02.glb`): Fully upholstered linen seat and back on dark tapered legs.
+- `dining_chair_03` (`assets/models/furniture/dining_chair_03.glb`): Round cane-topped seat, looped bentwood back and a leg ring.
+- `dining_chair_04` (`assets/models/furniture/dining_chair_04.glb`): Curved walnut backrest on two posts, rose seat pad, splayed legs.
+
+## dining_table
+
+- Category `furniture`, priority P1, room: kitchen / dining.
+- Replaces: dining_table.
+- Blender source: `assets/blender/furniture/dining_table.blend`.
+- Contact sheet: [dining_table.jpg](asset_previews/dining_table.jpg)
+- Anchors: top_height 0.75 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dining_table_01` | Farmhouse oak table | 2.40 × 1.00 × 0.75 | 1244 | box | generated | ok | ok |
+| `dining_table_02` | Walnut trestle table | 2.40 × 0.98 × 0.75 | 640 | box | generated | ok | ok |
+| `dining_table_03` | Cream racetrack table | 2.40 × 1.00 × 0.75 | 848 | box | generated | ok | ok |
+
+- `dining_table_01` (`assets/models/furniture/dining_table_01.glb`): Thick oak top, apron and four turned legs.
+- `dining_table_02` (`assets/models/furniture/dining_table_02.glb`): Soft-cornered walnut top on two tapered trestles joined by a stretcher.
+- `dining_table_03` (`assets/models/furniture/dining_table_03.glb`): Rounded racetrack top with an oak edge on two turned pedestal columns.
+
+## dresser
+
+- Category `furniture`, priority P2, room: master, study, living.
+- Replaces: dresser_master, dresser_study, sideboard, hall_console (low storage).
+- Blender source: `assets/blender/furniture/dresser.blend`.
+- Contact sheet: [dresser.jpg](asset_previews/dresser.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `dresser_01` | Six-drawer chest | 1.22 × 0.53 × 0.82 | 1776 | box | generated | ok | ok |
+| `dresser_02` | Sage sideboard | 1.22 × 0.51 × 0.80 | 1076 | box | generated | ok | ok |
+| `dresser_03` | Cane and walnut credenza | 1.22 × 0.50 × 0.79 | 1232 | box | generated | ok | ok |
+
+- `dresser_01` (`assets/models/furniture/dresser_01.glb`): Mid-wood chest with six drawers, brass knobs and tapered legs.
+- `dresser_02` (`assets/models/furniture/dresser_02.glb`): Cream carcass with sage doors and drawers, oak top and plinth, brass bars.
+- `dresser_03` (`assets/models/furniture/dresser_03.glb`): Walnut body, rattan fronts with glass doors, leather pulls, hairpin legs.
+
+## nightstand
+
+- Category `furniture`, priority P2, room: bedrooms, study, upper hall.
+- Replaces: nightstand_l/r, nightstand_girl, nightstand_boy_a/b, side_table_study, side_table_uphall.
+- Blender source: `assets/blender/furniture/nightstand.blend`.
+- Contact sheet: [nightstand.jpg](asset_previews/nightstand.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `nightstand_01` | Oak drawer nightstand | 0.52 × 0.45 × 0.52 | 504 | box | generated | ok | ok |
+| `nightstand_02` | Painted three-drawer stand | 0.50 × 0.47 × 0.55 | 1596 | box | generated | ok | ok |
+| `nightstand_03` | Round walnut side table | 0.48 × 0.48 × 0.55 | 748 | box | generated | ok | ok |
+
+- `nightstand_01` (`assets/models/furniture/nightstand_01.glb`): Drawer with a cut-out pull over an open shelf on tapered legs.
+- `nightstand_02` (`assets/models/furniture/nightstand_02.glb`): Cream chest with ceramic knobs on bun feet.
+- `nightstand_03` (`assets/models/furniture/nightstand_03.glb`): Round top and lower shelf on three splayed legs.
+
+## sofa
+
+- Category `furniture`, priority P1, room: living.
+- Replaces: sofa.
+- Blender source: `assets/blender/furniture/sofa.blend`.
+- Contact sheet: [sofa.jpg](asset_previews/sofa.jpg)
+- Anchors: seat_height 0.44 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `sofa_01` | Linen track-arm sofa | 2.40 × 0.96 × 0.88 | 2320 | box | generated | ok | ok |
+| `sofa_02` | Sage rolled-arm sofa | 2.44 × 0.96 × 0.88 | 2312 | box | generated | ok | ok |
+| `sofa_03` | Rose mid-century sofa | 2.40 × 0.93 × 0.88 | 2028 | box | generated | ok | ok |
+| `sofa_04` | Cream cloud sofa | 2.40 × 0.97 × 0.88 | 3684 | box | generated | ok | ok |
+
+- `sofa_01` (`assets/models/furniture/sofa_01.glb`): Three seat and three back cushions, square track arms, tapered wooden legs, pink and ochre pillows.
+- `sofa_02` (`assets/models/furniture/sofa_02.glb`): Tight rounded back, rolled arms, two long seat cushions on dark bun feet; cream and rose pillows.
+- `sofa_03` (`assets/models/furniture/sofa_03.glb`): Open walnut armrests on posts, slim cushions, splayed legs; a lighter, airier silhouette.
+- `sofa_04` (`assets/models/furniture/sofa_04.glb`): Low plinth base, deep sloped arms, channel-tufted back and one long bench cushion; three accent pillows.
+
+## tv_unit
+
+- Category `furniture`, priority P1, room: living.
+- Replaces: tv_unit.
+- Blender source: `assets/blender/furniture/tv_unit.blend`.
+- Contact sheet: [tv_unit.jpg](asset_previews/tv_unit.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `tv_unit_01` | Slatted oak media unit | 1.82 × 0.48 × 0.50 | 5868 | box | generated | ok | ok |
+| `tv_unit_02` | Painted media unit | 1.82 × 0.50 × 0.50 | 1096 | box | generated | ok | ok |
+| `tv_unit_03` | Walnut record bench | 1.82 × 0.45 × 0.45 | 740 | box | generated | ok | ok |
+
+- `tv_unit_01` (`assets/models/furniture/tv_unit_01.glb`): Three slatted oak doors on tapered legs.
+- `tv_unit_02` (`assets/models/furniture/tv_unit_02.glb`): Cream painted doors with brass knobs, oak top and an open middle with books.
+- `tv_unit_03` (`assets/models/furniture/tv_unit_03.glb`): Low walnut bench on black hairpin legs with cut-out drawers and a record rack.
+
+## vanity
+
+- Category `furniture`, priority P2, room: ensuite, WC.
+- Replaces: vanity, sink_wc.
+- Blender source: `assets/blender/furniture/vanity.blend`.
+- Contact sheet: [vanity.jpg](asset_previews/vanity.jpg)
+- Anchors: counter_height 0.85 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `vanity_01` | Oak drawer vanity | 1.22 × 0.55 × 1.12 | 1246 | box | generated | ok | ok |
+| `vanity_02` | Sage door vanity | 1.22 × 0.55 × 1.12 | 960 | box | generated | ok | ok |
+| `vanity_03` | Walnut washstand | 1.26 × 0.50 × 1.12 | 1294 | box | generated | ok | ok |
+
+- `vanity_01` (`assets/models/furniture/vanity_01.glb`): Four drawers, white top, round vessel basin and chrome tap.
+- `vanity_02` (`assets/models/furniture/vanity_02.glb`): Painted sage doors, stone top with a rectangular basin.
+- `vanity_03` (`assets/models/furniture/vanity_03.glb`): Open walnut stand with baskets, towel bar and a vessel basin.
+
+## wardrobe
+
+- Category `furniture`, priority P2, room: bedrooms.
+- Replaces: wardrobe_master (as two units), wardrobe_girl, wardrobe_boy.
+- Blender source: `assets/blender/furniture/wardrobe.blend`.
+- Contact sheet: [wardrobe.jpg](asset_previews/wardrobe.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wardrobe_01` | Oak wardrobe | 1.02 × 0.64 × 2.10 | 1188 | box | generated | ok | ok |
+| `wardrobe_02` | Painted armoire | 1.05 × 0.65 × 2.11 | 1632 | box | generated | ok | ok |
+| `wardrobe_03` | Open walnut wardrobe | 1.00 × 0.59 × 2.10 | 1108 | box | generated | ok | ok |
+
+- `wardrobe_01` (`assets/models/furniture/wardrobe_01.glb`): Two doors over two drawers, leather pulls, recessed plinth.
+- `wardrobe_02` (`assets/models/furniture/wardrobe_02.glb`): Cream doors with blush panels, brass knobs, arched cornice and bun feet.
+- `wardrobe_03` (`assets/models/furniture/wardrobe_03.glb`): Open front with a brass rail of hanging clothes, top shelf boxes and a drawer base.
+
+## refrigerator
+
+- Category `appliances`, priority P1, room: kitchen.
+- Replaces: fridge.
+- Blender source: `assets/blender/appliances/refrigerator.blend`.
+- Contact sheet: [refrigerator.jpg](asset_previews/refrigerator.jpg)
+- Note: The live fridge carries PhotoPlacementSurface magnet doors (villa.fridge.door.left/right). A swap must keep those surfaces; the doors here sit at the same front plane (y = -0.325).
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `refrigerator_01` | Stainless French-door fridge | 1.26 × 0.70 × 2.05 | 732 | box | generated | ok | ok |
+| `refrigerator_02` | Mint retro fridge pair | 1.25 × 0.71 × 2.00 | 1584 | box | generated | ok | ok |
+| `refrigerator_03` | Warm white side-by-side | 1.26 × 0.70 × 2.05 | 780 | box | generated | ok | ok |
+
+- `refrigerator_01` (`assets/models/appliances/refrigerator_01.glb`): Two upper doors over a wide freezer drawer, chrome bar handles and a small display.
+- `refrigerator_02` (`assets/models/appliances/refrigerator_02.glb`): Two rounded mint units with chrome lever handles, trim strips, badges and short legs.
+- `refrigerator_03` (`assets/models/appliances/refrigerator_03.glb`): Tall full-height doors, long stainless bars and a water dispenser niche.
+
+## television
+
+- Category `appliances`, priority P1, room: living.
+- Replaces: A01_living_tv (villa_artworks 'tv' frame).
+- Blender source: `assets/blender/appliances/television.blend`.
+- Contact sheet: [television.jpg](asset_previews/television.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `television_01` | Slim wall TV | 1.45 × 0.07 × 0.84 | 240 | none | generated | ok | ok |
+| `television_02` | TV on pedestal | 1.45 × 0.30 × 1.02 | 316 | none | generated | ok | ok |
+| `television_03` | Picture-frame TV | 1.50 × 0.07 × 0.89 | 240 | none | generated | ok | ok |
+
+- `television_01` (`assets/models/appliances/television_01.glb`): Thin black bezel and a wall bracket at the back.
+- `television_02` (`assets/models/appliances/television_02.glb`): Charcoal set on a rounded pedestal foot for standing on a unit.
+- `television_03` (`assets/models/appliances/television_03.glb`): Oak frame and cream mat so it reads as a picture when off.
+
+## floor_lamp
+
+- Category `decor`, priority P2, room: living, study, master, girl, upper hall.
+- Replaces: floorlamp_living, floorlamp_study, floorlamp_master, floorlamp_girl, floorlamp_uphall.
+- Blender source: `assets/blender/decor/floor_lamp.blend`.
+- Contact sheet: [floor_lamp.jpg](asset_previews/floor_lamp.jpg)
+- Note: Shade insides use the emissive lamp_glow material; a real light still needs an OmniLight3D.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `floor_lamp_01` | Tripod drum lamp | 0.40 × 0.42 × 1.58 | 568 | cylinder r 0.15 | generated | ok | ok |
+| `floor_lamp_02` | Brass arc lamp | 0.34 × 0.83 × 1.46 | 866 | cylinder r 0.15 | generated | ok | ok |
+| `floor_lamp_03` | Paper lantern lamp | 0.43 × 0.43 × 1.54 | 1380 | cylinder r 0.15 | generated | ok | ok |
+| `floor_lamp_04` | Pleated column lamp | 0.48 × 0.48 × 1.54 | 928 | cylinder r 0.15 | generated | ok | ok |
+
+- `floor_lamp_01` (`assets/models/decor/floor_lamp_01.glb`): Three oak legs and a linen drum shade.
+- `floor_lamp_02` (`assets/models/decor/floor_lamp_02.glb`): Stone base, brass arc and a brass dome over a reading spot.
+- `floor_lamp_03` (`assets/models/decor/floor_lamp_03.glb`): Round ribbed paper lantern on a slim black stand.
+- `floor_lamp_04` (`assets/models/decor/floor_lamp_04.glb`): Turned wooden column and a blush pleated shade.
+
+## rug
+
+- Category `decor`, priority P2, room: all rooms.
+- Replaces: rug_living, rug_study, rug_master, rug_master_corner, rug_girl, rug_boy, rug_hall_*, rug_uphall.
+- Blender source: `assets/blender/decor/rug.blend`.
+- Contact sheet: [rug.jpg](asset_previews/rug.jpg)
+- Note: Built at 2 x 3 m; scale in X/Z to the room's rug rectangle (patterns stretch slightly).
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `rug_01` | Striped flat-weave | 2.00 × 3.14 × 0.02 | 744 | none | generated | ok | ok |
+| `rug_02` | Braided oval | 2.00 × 3.00 × 0.02 | 3432 | none | generated | ok | ok |
+| `rug_03` | Diamond border rug | 2.00 × 3.00 × 0.02 | 384 | none | generated | ok | ok |
+| `rug_04` | Shaggy wool rug | 2.00 × 3.00 × 0.04 | 4332 | none | generated | ok | ok |
+
+- `rug_01` (`assets/models/decor/rug_01.glb`): Wool base with terracotta, ochre and sage stripes and fringed ends.
+- `rug_02` (`assets/models/decor/rug_02.glb`): Concentric rose, cream, sage and terracotta rings.
+- `rug_03` (`assets/models/decor/rug_03.glb`): Rounded cream rug with a denim border and ochre diamonds.
+- `rug_04` (`assets/models/decor/rug_04.glb`): Soft tufts over a rounded cream base.
+
+## table_lamp
+
+- Category `decor`, priority P3, room: nightstands, desks.
+- Replaces: lamp_girl, lamp_boy, _table_lamp() dressing.
+- Blender source: `assets/blender/decor/table_lamp.blend`.
+- Contact sheet: [table_lamp.jpg](asset_previews/table_lamp.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `table_lamp_01` | Glazed gourd lamp | 0.30 × 0.30 × 0.44 | 770 | none | generated | ok | ok |
+| `table_lamp_02` | Terracotta mushroom lamp | 0.30 × 0.30 × 0.40 | 664 | none | generated | ok | ok |
+| `table_lamp_03` | Brass task lamp | 0.20 × 0.21 × 0.42 | 762 | none | generated | ok | ok |
+| `table_lamp_04` | Little house night light | 0.24 × 0.19 × 0.30 | 260 | none | generated | ok | ok |
+
+- `table_lamp_01` (`assets/models/decor/table_lamp_01.glb`): Sage glazed ceramic gourd with a drum shade.
+- `table_lamp_02` (`assets/models/decor/table_lamp_02.glb`): Rounded mushroom cap on a slim stem.
+- `table_lamp_03` (`assets/models/decor/table_lamp_03.glb`): Bent brass arm and a small sage dome.
+- `table_lamp_04` (`assets/models/decor/table_lamp_04.glb`): Cream house with a pink roof and glowing windows.
+
+## toy
+
+- Category `decor`, priority P3, room: girl's and boy's rooms.
+- Replaces: _teddy(), ball_boy.
+- Blender source: `assets/blender/decor/toy.blend`.
+- Contact sheet: [toy.jpg](asset_previews/toy.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `toy_01` | Teddy bear | 0.31 × 0.30 × 0.42 | 1804 | none | generated | ok | ok |
+| `toy_02` | Rocking horse | 0.25 × 0.82 × 0.74 | 1640 | none | generated | ok | ok |
+| `toy_03` | Toy blocks | 0.39 × 0.16 × 0.24 | 1028 | none | generated | ok | ok |
+
+- `toy_01` (`assets/models/decor/toy_01.glb`): Sitting plush bear with a pink ribbon.
+- `toy_02` (`assets/models/decor/toy_02.glb`): Small cream rocking horse on curved runners.
+- `toy_03` (`assets/models/decor/toy_03.glb`): Pyramid of wooden blocks and a striped ball.
+
+## vase
+
+- Category `decor`, priority P3, room: shelves, consoles.
+- Replaces: ceramic dressing.
+- Blender source: `assets/blender/decor/vase.blend`.
+- Contact sheet: [vase.jpg](asset_previews/vase.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `vase_01` | Blue amphora vase | 0.22 × 0.22 × 0.30 | 238 | none | generated | ok | ok |
+| `vase_02` | Bud vase trio | 0.30 × 0.12 × 0.26 | 486 | none | generated | ok | ok |
+| `vase_03` | Ribbed ochre vase | 0.25 × 0.25 × 0.25 | 830 | none | generated | ok | ok |
+
+- `vase_01` (`assets/models/decor/vase_01.glb`): Glazed blue belly vase.
+- `vase_02` (`assets/models/decor/vase_02.glb`): Three small bottles on an oak tray.
+- `vase_03` (`assets/models/decor/vase_03.glb`): Round ribbed vase in warm ochre.
+
+## wall_mirror
+
+- Category `decor`, priority P2, room: hall, bathrooms, bedrooms.
+- Replaces: A09_hall_mirror, vanity mirror.
+- Blender source: `assets/blender/decor/wall_mirror.blend`.
+- Contact sheet: [wall_mirror.jpg](asset_previews/wall_mirror.jpg)
+- Note: Hangs on a wall: its back faces +Y (Godot -Z) like every other asset; origin at the bottom centre.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `wall_mirror_01` | Arched oak mirror | 0.60 × 0.04 × 0.90 | 144 | none | generated | ok | ok |
+| `wall_mirror_02` | Round brass mirror | 0.64 × 0.04 × 0.86 | 924 | none | generated | ok | ok |
+| `wall_mirror_03` | Rattan sunburst | 0.84 × 0.03 × 0.84 | 892 | none | generated | ok | ok |
+
+- `wall_mirror_01` (`assets/models/decor/wall_mirror_01.glb`): Tall arched mirror in an oak frame.
+- `wall_mirror_02` (`assets/models/decor/wall_mirror_02.glb`): Round brass ring mirror on a leather strap.
+- `wall_mirror_03` (`assets/models/decor/wall_mirror_03.glb`): Small round mirror inside long and short rattan rays.
+
+## flower_vase
+
+- Category `plants`, priority P3, room: tables, consoles, nightstands.
+- Replaces: _vase() dressing (villa_furniture).
+- Blender source: `assets/blender/plants/flower_vase.blend`.
+- Contact sheet: [flower_vase.jpg](asset_previews/flower_vase.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `flower_vase_01` | Pink and cream posy | 0.23 × 0.16 × 0.45 | 2894 | none | generated | ok | ok |
+| `flower_vase_02` | Tulips in a jar | 0.17 × 0.19 × 0.45 | 670 | none | generated | ok | ok |
+| `flower_vase_03` | Meadow jug | 0.25 × 0.24 × 0.40 | 3218 | none | generated | ok | ok |
+| `flower_vase_04` | Dried grasses bottle | 0.22 × 0.22 × 0.69 | 698 | none | generated | ok | ok |
+
+- `flower_vase_01` (`assets/models/plants/flower_vase_01.glb`): Round white vase with pink and cream flowers.
+- `flower_vase_02` (`assets/models/plants/flower_vase_02.glb`): Orange and pink tulips with long leaves.
+- `flower_vase_03` (`assets/models/plants/flower_vase_03.glb`): Terracotta jug of small yellow, lilac and cream flowers.
+- `flower_vase_04` (`assets/models/plants/flower_vase_04.glb`): Tall cream bottle with soft dried plumes.
+
+## plant
+
+- Category `plants`, priority P2, room: all rooms.
+- Replaces: plant_l1, plant_l2, plant_hall, plant_master, plant_uphall, plant_bath, plant_girl, plant_boy (cacti today).
+- Blender source: `assets/blender/plants/plant.blend`.
+- Contact sheet: [plant.jpg](asset_previews/plant.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `plant_01` | Fiddle-leaf tree | 0.38 × 0.38 × 0.88 | 816 | cylinder r 0.18 | generated | ok | ok |
+| `plant_02` | Snake plant | 0.51 × 0.45 × 0.83 | 756 | cylinder r 0.18 | generated | ok | ok |
+| `plant_03` | Leafy basket plant | 0.54 × 0.69 × 0.89 | 964 | cylinder r 0.18 | generated | ok | ok |
+| `plant_04` | Little olive tree | 0.54 × 0.51 × 0.91 | 2444 | cylinder r 0.18 | generated | ok | ok |
+| `plant_05` | Pothos on a stand | 0.55 × 0.54 × 0.78 | 1356 | cylinder r 0.18 | generated | ok | ok |
+
+- `plant_01` (`assets/models/plants/plant_01.glb`): Broad leaves up a single stem in a terracotta pot.
+- `plant_02` (`assets/models/plants/plant_02.glb`): Tall upright two-tone blades in a white cylinder pot.
+- `plant_03` (`assets/models/plants/plant_03.glb`): Wide arching leaves in a woven belly basket.
+- `plant_04` (`assets/models/plants/plant_04.glb`): Thin trunk and a round crown of small silvery leaves in a stone pot.
+- `plant_05` (`assets/models/plants/plant_05.glb`): Trailing vines from a glazed pot on a splayed wooden stand.
+
+## planter
+
+- Category `plants`, priority P2, room: terrace, pergola, pool deck.
+- Replaces: PergolaPot, PotPlant (villa_garden_extras.gd).
+- Blender source: `assets/blender/plants/planter.blend`.
+- Contact sheet: [planter.jpg](asset_previews/planter.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `planter_01` | Urn with ball shrub | 0.59 × 0.60 × 0.99 | 1640 | cylinder r 0.25 | generated | ok | ok |
+| `planter_02` | Lavender trough | 0.91 × 0.37 × 0.83 | 2852 | cylinder r 0.25 | generated | ok | ok |
+| `planter_03` | Concrete palm pot | 1.14 × 0.93 × 1.00 | 436 | cylinder r 0.25 | generated | ok | ok |
+
+- `planter_01` (`assets/models/plants/planter_01.glb`): Tall terracotta urn with a clipped round shrub.
+- `planter_02` (`assets/models/plants/planter_02.glb`): Teak trough planter full of lavender spikes.
+- `planter_03` (`assets/models/plants/planter_03.glb`): Plain concrete cylinder with a small palm.
+
+## bbq
+
+- Category `outdoor`, priority P1, room: terrace.
+- Replaces: _barbecue() in villa_garden_extras.gd.
+- Blender source: `assets/blender/outdoor/bbq.blend`.
+- Contact sheet: [bbq.jpg](asset_previews/bbq.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `bbq_01` | Gas grill cart | 1.40 × 0.61 × 1.23 | 1232 | box | generated | ok | ok |
+| `bbq_02` | Terracotta kettle grill | 0.73 × 0.64 × 1.17 | 1276 | box | generated | ok | ok |
+| `bbq_03` | Brick and stone barbecue | 1.46 × 0.69 × 1.90 | 1004 | box | generated | ok | ok |
+
+- `bbq_01` (`assets/models/outdoor/bbq_01.glb`): Black cart with stainless doors, side shelves, knobs, rounded hood and wheels.
+- `bbq_02` (`assets/models/outdoor/bbq_02.glb`): Round kettle and lid on three legs with an ash pan and a wooden handle.
+- `bbq_03` (`assets/models/outdoor/bbq_03.glb`): Built-in brick base with a wood store, glowing grill, stone chimney hood and teak shelf.
+
+## garden_armchair
+
+- Category `outdoor`, priority P2, room: lounge corner, pool deck.
+- Replaces: (new seat type).
+- Blender source: `assets/blender/outdoor/garden_armchair.blend`.
+- Contact sheet: [garden_armchair.jpg](asset_previews/garden_armchair.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `garden_armchair_01` | Rattan bowl chair | 0.80 × 0.80 × 0.88 | 1194 | box | generated | ok | ok |
+| `garden_armchair_02` | Sage Adirondack chair | 0.83 × 0.82 × 0.97 | 1768 | box | generated | ok | ok |
+
+- `garden_armchair_01` (`assets/models/outdoor/garden_armchair_01.glb`): Rattan bowl on a pedestal with a cream cushion and a striped back pad.
+- `garden_armchair_02` (`assets/models/outdoor/garden_armchair_02.glb`): Painted slatted chair with a fan back and wide armrests.
+
+## garden_chair
+
+- Category `outdoor`, priority P2, room: pergola, balcony.
+- Replaces: picnic benches, balcony_chair1-2.
+- Blender source: `assets/blender/outdoor/garden_chair.blend`.
+- Contact sheet: [garden_chair.jpg](asset_previews/garden_chair.jpg)
+- Anchors: seat_height 0.45 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `garden_chair_01` | Folding bistro chair | 0.44 × 0.44 × 0.89 | 976 | box | generated | ok | ok |
+| `garden_chair_02` | Woven cord chair | 0.47 × 0.50 × 0.83 | 680 | box | generated | ok | ok |
+| `garden_chair_03` | Cream cafe chair | 0.51 × 0.50 × 0.77 | 472 | box | generated | ok | ok |
+
+- `garden_chair_01` (`assets/models/outdoor/garden_chair_01.glb`): Black metal X frame with teak seat and back slats.
+- `garden_chair_02` (`assets/models/outdoor/garden_chair_02.glb`): Sage tube frame with cream cord seat and back and a terracotta pad.
+- `garden_chair_03` (`assets/models/outdoor/garden_chair_03.glb`): Rounded cream seat with a curved low back on tapered legs.
+
+## garden_lantern
+
+- Category `outdoor`, priority P3, room: pergola, paths, terrace.
+- Replaces: Lantern (pergola dressing).
+- Blender source: `assets/blender/outdoor/garden_lantern.blend`.
+- Contact sheet: [garden_lantern.jpg](asset_previews/garden_lantern.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `garden_lantern_01` | Box candle lantern | 0.24 × 0.24 × 0.55 | 508 | none | generated | ok | ok |
+| `garden_lantern_02` | Woven rattan lantern | 0.30 × 0.28 × 0.49 | 1240 | none | generated | ok | ok |
+| `garden_lantern_03` | Stone path light | 0.32 × 0.30 × 0.55 | 276 | none | generated | ok | ok |
+
+- `garden_lantern_01` (`assets/models/outdoor/garden_lantern_01.glb`): Black metal frame, glass sides and a lit candle.
+- `garden_lantern_02` (`assets/models/outdoor/garden_lantern_02.glb`): Glowing rounded core inside rattan ribs with a leather loop.
+- `garden_lantern_03` (`assets/models/outdoor/garden_lantern_03.glb`): Small stone pagoda light with glowing windows.
+
+## garden_lounger
+
+- Category `outdoor`, priority P1, room: pool deck.
+- Replaces: _lounger() in villa_exterior.gd.
+- Blender source: `assets/blender/outdoor/garden_lounger.blend`.
+- Contact sheet: [garden_lounger.jpg](asset_previews/garden_lounger.jpg)
+- Note: Length runs along Y with the head at +Y; the live loungers lie along X with feet toward +X (rotate 90 degrees).
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `garden_lounger_01` | Teak lounger | 0.66 × 1.95 × 0.97 | 2396 | box | generated | ok | ok |
+| `garden_lounger_02` | Rattan daybed lounger | 0.70 × 1.95 × 0.78 | 1128 | box | generated | ok | ok |
+| `garden_lounger_03` | Sling deck lounger | 0.61 × 1.87 × 0.87 | 458 | box | generated | ok | ok |
+
+- `garden_lounger_01` (`assets/models/outdoor/garden_lounger_01.glb`): Slatted teak lounger with raised back, cream pad, striped head pillow and wheels.
+- `garden_lounger_02` (`assets/models/outdoor/garden_lounger_02.glb`): Woven rattan base with curved sides and a thick sage mattress.
+- `garden_lounger_03` (`assets/models/outdoor/garden_lounger_03.glb`): White metal frame with a striped canvas sling and a head pillow.
+
+## garden_sofa
+
+- Category `outdoor`, priority P1, room: lounge corner, pergola.
+- Replaces: _sofa_block() lounge corner.
+- Blender source: `assets/blender/outdoor/garden_sofa.blend`.
+- Contact sheet: [garden_sofa.jpg](asset_previews/garden_sofa.jpg)
+- Anchors: seat_height 0.42 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `garden_sofa_01` | Rattan garden sofa | 2.00 × 0.86 × 0.89 | 3172 | box | generated | ok | ok |
+| `garden_sofa_02` | Teak slatted sofa | 2.00 × 0.80 × 0.86 | 2724 | box | generated | ok | ok |
+| `garden_sofa_03` | Low lounge sofa | 2.00 × 0.90 × 0.76 | 1064 | box | generated | ok | ok |
+
+- `garden_sofa_01` (`assets/models/outdoor/garden_sofa_01.glb`): Woven rattan frame with cream seat and back cushions and a striped pillow.
+- `garden_sofa_02` (`assets/models/outdoor/garden_sofa_02.glb`): Slatted teak bench-sofa with a striped seat pad and two pillows.
+- `garden_sofa_03` (`assets/models/outdoor/garden_sofa_03.glb`): Charcoal tube frame with deep sage cushions and an ochre pillow.
+
+## garden_table
+
+- Category `outdoor`, priority P2, room: pergola, balcony, terrace.
+- Replaces: picnic_table, balcony_table, lounger side table.
+- Blender source: `assets/blender/outdoor/garden_table.blend`.
+- Contact sheet: [garden_table.jpg](asset_previews/garden_table.jpg)
+- Anchors: top_height 0.74 m.
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `garden_table_01` | Teak dining table | 1.60 × 0.89 × 0.78 | 1656 | box | generated | ok | ok |
+| `garden_table_02` | Mosaic bistro table | 0.90 × 0.90 × 0.76 | 1260 | box | generated | ok | ok |
+| `garden_table_03` | Picnic table | 1.80 × 1.55 × 0.76 | 1268 | box | generated | ok | ok |
+
+- `garden_table_01` (`assets/models/outdoor/garden_table_01.glb`): 1.6 m slatted teak table with a parasol collar.
+- `garden_table_02` (`assets/models/outdoor/garden_table_02.glb`): Round tiled top in terracotta, blue, cream, ochre and sage on a tripod base.
+- `garden_table_03` (`assets/models/outdoor/garden_table_03.glb`): Light wood picnic table with attached benches and A-frame legs.
+
+## parasol
+
+- Category `outdoor`, priority P3, room: pool deck, terrace.
+- Replaces: lounger side table parasol.
+- Blender source: `assets/blender/outdoor/parasol.blend`.
+- Contact sheet: [parasol.jpg](asset_previews/parasol.jpg)
+
+| Id | Name | Size W×D×H | Tris | Collision | Status | Blender | Godot |
+|---|---|---|---|---|---|---|---|
+| `parasol_01` | Market parasol | 2.00 × 2.00 × 2.29 | 756 | cylinder r 0.25 (base only) | generated | ok | ok |
+| `parasol_02` | Cantilever parasol | 1.80 × 2.25 × 2.32 | 368 | cylinder r 0.25 (base only) | generated | ok | ok |
+
+- `parasol_01` (`assets/models/outdoor/parasol_01.glb`): Round cream canopy with a striped fringe on a teak pole.
+- `parasol_02` (`assets/models/outdoor/parasol_02.glb`): Square striped canopy offset from a charcoal post on a cross base.

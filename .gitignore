@@ -20,6 +20,9 @@ content/thumbnails/*
 content/local_cache/*
 !content/**/.gitkeep
 
+# Blender autosave/backup copies of the asset sources
+*.blend1
+
 # Temporary test captures and OS files
 tests/_tmp_*
 *.tmp
