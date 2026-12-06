@@ -2464,3 +2464,11 @@ Owner's next wishes, sent while 0.1.6 was being finished.
 - Game: `SessionManager.MAX_HOME_MEMBERS = 5`; My Homes texts say "up to 5 people" and "a new code for each". Server refusals are shown as they come.
 - Checks: `live_home_test` now has four others at home at once (four characters, all named in the menu line, three leave again); `homes_menu_test`, `backend_foundation_test` pass.
 
+
+### 6 December 2026 --- Released as 0.2.0 on itch.io
+
+-   Owner asked for a release so two friends can test it. Exported
+    Windows and macOS from the current main (b051b6d) and pushed with
+    butler to `printozguryavuz/our-little-home` channels `windows` and
+    `mac` as 0.2.0 (previous itch.io version was 0.1.7). Both builds
+    processed successfully.
