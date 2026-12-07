@@ -159,3 +159,4 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
   - Üç sarışın karakter eklendi.
   - Stüdyoda orijinal parçaların gerçek resmi görünüyor; dokuz fotoğraf makinesi değiştirilebiliyor.
   - Bahçede önce bölge seçiliyor (havuz kenarı, pergola, oturma alanı, köpek kulübesi), tıklayınca yakınlaşıyor.
+- **7 Aralık: Noel.** Salonda ağaç (4 seçenek) ve hediyeler, ön kapıda çelenk (2 seçenek), ön bahçede kardan adam (3 seçenek); hepsi stüdyodan değişiyor.

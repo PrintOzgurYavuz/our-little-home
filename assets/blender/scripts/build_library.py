@@ -25,7 +25,7 @@ PREVIEW_DIR = os.path.join(PROJECT, "docs", "asset_previews")
 
 import olh_kit  # noqa: E402
 
-FAMILY_MODULES = ["cameras", "living", "kitchen", "bedroom", "decor", "outdoor", "home_extras", "bath_garden", "props", "party_home", "style_minimalist", "style_scandinavian", "style_midcentury", "style_industrial", "style_rustic", "style_bohemian", "style_luxury", "style_classic", "style_vintage", "style_retro", "decor_extras", "home_fixed"]
+FAMILY_MODULES = ["cameras", "living", "kitchen", "bedroom", "decor", "outdoor", "home_extras", "bath_garden", "props", "party_home", "style_minimalist", "style_scandinavian", "style_midcentury", "style_industrial", "style_rustic", "style_bohemian", "style_luxury", "style_classic", "style_vintage", "style_retro", "decor_extras", "home_fixed", "christmas"]
 
 
 def all_families():

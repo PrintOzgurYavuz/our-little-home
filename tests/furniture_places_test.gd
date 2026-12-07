@@ -232,6 +232,18 @@ func _check_outdoor() -> void:
 		_check(_places.has_place(place_id), "Outdoor place '%s' must exist." % place_id)
 		_check(_places.place_room(place_id) == "garden", "'%s' belongs to the garden." % place_id)
 		_check(not _places.candidates(place_id).is_empty(), "'%s' needs library models that fit." % place_id)
+	# Christmas: library models are the original pieces; the others can stand in.
+	for entry: Array in [["christmas_tree", "living", 3], ["christmas_gifts", "living", 2], ["snowman", "garden", 2], ["front_wreath", "garden", 1]]:
+		var christmas_id: String = str(entry[0])
+		_check(_places.has_place(christmas_id), "The Christmas place '%s' must exist." % christmas_id)
+		_check(_places.place_room(christmas_id) == str(entry[1]), "'%s' belongs to the %s." % [entry[0], entry[1]])
+		_check(_places.candidates(christmas_id).size() >= int(entry[2]), "'%s' should offer at least %d other models (%d)." % [christmas_id, entry[2], _places.candidates(christmas_id).size()])
+	_check(not "christmas_tree_02" in _places.candidates("christmas_tree"), "The tabletop fir is not a living-room tree.")
+	var wreath: Node3D = _places.place_node("front_wreath")
+	if wreath != null:
+		var door: HouseDoor = wreath.get_parent() as HouseDoor
+		_check(door != null and door.door_id == "0|0.00,12.50|7.000", "The wreath should hang on the front door and swing with it.")
+		_check(wreath.global_position.z > 12.45, "The wreath should be on the outside of the door (z %.2f)." % wreath.global_position.z)
 	var lounger: Node3D = _places.place_node("pool_lounger_1")
 	if lounger == null:
 		return

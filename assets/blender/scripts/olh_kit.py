@@ -131,6 +131,14 @@ PALETTE = {
     # See-through glass (decor_extras). The older "glass" stays opaque so the
     # models built with it keep their look.
     "clear_glass": ((0.82, 0.90, 0.92), 0.05, 0.0, 0.0),
+    # Christmas (families/christmas.py).
+    "snow": ((0.95, 0.97, 0.99), 0.85, 0.0, 0.0),
+    "christmas_red": ((0.72, 0.07, 0.10), 0.45, 0.0, 0.0),
+    "fir_green": ((0.10, 0.36, 0.22), 0.8, 0.0, 0.0),
+    "silver": ((0.82, 0.84, 0.88), 0.25, 0.9, 0.0),
+    "ice_blue": ((0.55, 0.76, 0.93), 0.35, 0.1, 0.0),
+    "carrot": ((0.95, 0.45, 0.10), 0.6, 0.0, 0.0),
+    "fairy_light": ((1.0, 0.82, 0.5), 0.8, 0.0, 3.0),
 }
 
 ## Palette materials that are partly see-through: name -> alpha.

@@ -1,6 +1,7 @@
 extends Node3D
 class_name VillaGroundFloor
 
+const VILLA_CHRISTMAS = preload("res://scripts/house/villa_christmas.gd")
 const LAYOUT_PATH: String = "res://content/architecture/villa_layout.json"
 const UP: Vector3 = Vector3.UP
 const FLOOR_THICKNESS: float = 0.22
@@ -56,6 +57,9 @@ func _ready() -> void:
 	furniture_places.name = "FurniturePlaces"
 	add_child(furniture_places)
 	furniture_places.setup_villa(layout_data, get_node_or_null("VillaFurniture"))
+	# Christmas: tree and gifts, the door wreath and the snowman (also places).
+	VILLA_CHRISTMAS.build(self)
+	furniture_places.collect_places()
 	ARTWORK_BUILDER.new().build(self, layout_data)
 	# Wall and floor finishes picked in Decorate (old saves: the original look).
 	add_to_group("villa_ground_floor")

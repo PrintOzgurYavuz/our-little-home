@@ -1686,6 +1686,9 @@
    "id": "candles_01",
    "name": "Candle tray",
    "family": "candles",
+   "group": "seasonal",
+   "type": "candles",
+   "style": "core",
    "category": "decor",
    "room": "tables, shelves",
    "replaces": "(new decor)",
@@ -1729,6 +1732,9 @@
    "id": "candles_02",
    "name": "Brass candlesticks",
    "family": "candles",
+   "group": "seasonal",
+   "type": "candles",
+   "style": "core",
    "category": "decor",
    "room": "tables, shelves",
    "replaces": "(new decor)",
@@ -1974,6 +1980,94 @@
    "notes": "Hangs from the ceiling: the top of the model is the ceiling plate.",
    "anchors": {},
    "preview": "docs/asset_previews/ceiling_lamp.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "christmas_wreath_01",
+   "name": "Fir wreath with a red bow",
+   "family": "christmas_wreath",
+   "group": "seasonal",
+   "type": "christmas_wreath",
+   "style": "core",
+   "category": "decor",
+   "room": "front door",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Round fir wreath with red berries, pine cones and a red bow at the bottom.",
+   "blend": "assets/blender/decor/christmas_wreath.blend",
+   "glb": "assets/models/decor/christmas_wreath_01.glb",
+   "res_path": "res://assets/models/decor/christmas_wreath_01.glb",
+   "size_m": [
+    0.608,
+    0.152,
+    0.717
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3192,
+   "materials": [
+    "leaf_dark",
+    "fir_green",
+    "leaf",
+    "christmas_red",
+    "wood_mid"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/christmas_wreath.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "christmas_wreath_02",
+   "name": "Sage and gold wreath",
+   "family": "christmas_wreath",
+   "group": "seasonal",
+   "type": "christmas_wreath",
+   "style": "core",
+   "category": "decor",
+   "room": "front door",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Pale sage wreath with gold baubles, white berries and a cream bow on top.",
+   "blend": "assets/blender/decor/christmas_wreath.blend",
+   "glb": "assets/models/decor/christmas_wreath_02.glb",
+   "res_path": "res://assets/models/decor/christmas_wreath_02.glb",
+   "size_m": [
+    0.562,
+    0.152,
+    0.588
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3432,
+   "materials": [
+    "sage",
+    "leaf_light",
+    "gold",
+    "snow",
+    "cream"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/christmas_wreath.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -5161,6 +5255,9 @@
    "id": "gift_box_01",
    "name": "Stack of gifts",
    "family": "gift_box",
+   "group": "seasonal",
+   "type": "gift_box",
+   "style": "core",
    "category": "decor",
    "room": "living, by the tree",
    "replaces": "(new seasonal)",
@@ -5203,6 +5300,9 @@
    "id": "gift_box_02",
    "name": "Round hat-box gift",
    "family": "gift_box",
+   "group": "seasonal",
+   "type": "gift_box",
+   "style": "core",
    "category": "decor",
    "room": "living, by the tree",
    "replaces": "(new seasonal)",
@@ -5228,6 +5328,49 @@
     "cream",
     "charcoal",
     "ochre"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/gift_box.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "gift_box_03",
+   "name": "Red and green gift pile",
+   "family": "gift_box",
+   "group": "seasonal",
+   "type": "gift_box",
+   "style": "core",
+   "category": "decor",
+   "room": "living, by the tree",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Four wrapped gifts in red, green, white and gold with ribbons, and a round red box.",
+   "blend": "assets/blender/decor/gift_box.blend",
+   "glb": "assets/models/decor/gift_box_03.glb",
+   "res_path": "res://assets/models/decor/gift_box_03.glb",
+   "size_m": [
+    1.098,
+    0.52,
+    0.398
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1772,
+   "materials": [
+    "christmas_red",
+    "gold",
+    "fir_green",
+    "snow"
    ],
    "collision": "box",
    "issues": [],
@@ -40857,6 +41000,144 @@
    }
   },
   {
+   "id": "snowman_01",
+   "name": "Top-hat snowman",
+   "family": "snowman",
+   "group": "seasonal",
+   "type": "snowman",
+   "style": "core",
+   "category": "outdoor",
+   "room": "front garden",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Three snowballs, black top hat with a red band, red scarf, coal eyes and buttons, carrot nose, stick arms.",
+   "blend": "assets/blender/outdoor/snowman.blend",
+   "glb": "assets/models/outdoor/snowman_01.glb",
+   "res_path": "res://assets/models/outdoor/snowman_01.glb",
+   "size_m": [
+    1.481,
+    0.76,
+    1.675
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2180,
+   "materials": [
+    "snow",
+    "charcoal",
+    "carrot",
+    "christmas_red",
+    "wood_dark"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/snowman.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "snowman_02",
+   "name": "Beanie snowman with a broom",
+   "family": "snowman",
+   "group": "seasonal",
+   "type": "snowman",
+   "style": "core",
+   "category": "outdoor",
+   "room": "front garden",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Two snowballs, green knitted beanie with a pompom, striped scarf, coal smile, holding a broom.",
+   "blend": "assets/blender/outdoor/snowman.blend",
+   "glb": "assets/models/outdoor/snowman_02.glb",
+   "res_path": "res://assets/models/outdoor/snowman_02.glb",
+   "size_m": [
+    1.484,
+    0.791,
+    1.256
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2210,
+   "materials": [
+    "snow",
+    "charcoal",
+    "carrot",
+    "fir_green",
+    "christmas_red",
+    "wood_dark",
+    "wood_mid",
+    "wicker"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/snowman.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "snowman_03",
+   "name": "Earmuff snowman",
+   "family": "snowman",
+   "group": "seasonal",
+   "type": "snowman",
+   "style": "core",
+   "category": "outdoor",
+   "room": "front garden",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Three snowballs, pink earmuffs, a blue striped scarf, red buttons and blue mittens on raised arms.",
+   "blend": "assets/blender/outdoor/snowman.blend",
+   "glb": "assets/models/outdoor/snowman_03.glb",
+   "res_path": "res://assets/models/outdoor/snowman_03.glb",
+   "size_m": [
+    1.377,
+    0.68,
+    1.398
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2580,
+   "materials": [
+    "snow",
+    "charcoal",
+    "carrot",
+    "memphis_pink",
+    "metal",
+    "ice_blue",
+    "christmas_red",
+    "wood_dark"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/snowman.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "watering_can_01",
    "name": "Zinc watering can",
    "family": "watering_can",
@@ -40947,6 +41228,9 @@
    "id": "christmas_tree_01",
    "name": "Fir tree in a basket",
    "family": "christmas_tree",
+   "group": "seasonal",
+   "type": "christmas_tree",
+   "style": "core",
    "category": "plants",
    "room": "living, hall",
    "replaces": "(new seasonal)",
@@ -40993,6 +41277,9 @@
    "id": "christmas_tree_02",
    "name": "Tabletop fir",
    "family": "christmas_tree",
+   "group": "seasonal",
+   "type": "christmas_tree",
+   "style": "core",
    "category": "plants",
    "room": "living, hall",
    "replaces": "(new seasonal)",
@@ -41020,6 +41307,144 @@
     "leaf_dark",
     "leaf",
     "white_paint",
+    "brass"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/christmas_tree.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "christmas_tree_03",
+   "name": "Snowy white-pot fir",
+   "family": "christmas_tree",
+   "group": "seasonal",
+   "type": "christmas_tree",
+   "style": "core",
+   "category": "plants",
+   "room": "living, hall",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Snow-dusted fir in a white ceramic pot with silver and ice-blue baubles, warm lights and a silver star.",
+   "blend": "assets/blender/plants/christmas_tree.blend",
+   "glb": "assets/models/plants/christmas_tree_03.glb",
+   "res_path": "res://assets/models/plants/christmas_tree_03.glb",
+   "size_m": [
+    1.225,
+    1.229,
+    2.09
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 5268,
+   "materials": [
+    "ceramic_white",
+    "snow",
+    "wood_dark",
+    "leaf_dark",
+    "silver",
+    "fairy_light",
+    "ice_blue"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/christmas_tree.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "christmas_tree_04",
+   "name": "Red and gold classic fir",
+   "family": "christmas_tree",
+   "group": "seasonal",
+   "type": "christmas_tree",
+   "style": "core",
+   "category": "plants",
+   "room": "living, hall",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Tall fir on a red skirt in a red bucket, a gold tinsel spiral, red and gold baubles and a gold star.",
+   "blend": "assets/blender/plants/christmas_tree.blend",
+   "glb": "assets/models/plants/christmas_tree_04.glb",
+   "res_path": "res://assets/models/plants/christmas_tree_04.glb",
+   "size_m": [
+    1.28,
+    1.28,
+    2.23
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 5362,
+   "materials": [
+    "christmas_red",
+    "snow",
+    "gold",
+    "wood_dark",
+    "leaf_dark",
+    "leaf",
+    "fairy_light"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/christmas_tree.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "christmas_tree_05",
+   "name": "Wooden plank tree",
+   "family": "christmas_tree",
+   "group": "seasonal",
+   "type": "christmas_tree",
+   "style": "core",
+   "category": "plants",
+   "room": "living, hall",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Scandinavian tree of stacked oak planks on a pole with fairy lights, a few baubles and a brass star.",
+   "blend": "assets/blender/plants/christmas_tree.blend",
+   "glb": "assets/models/plants/christmas_tree_05.glb",
+   "res_path": "res://assets/models/plants/christmas_tree_05.glb",
+   "size_m": [
+    1.215,
+    0.642,
+    1.87
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3492,
+   "materials": [
+    "oak",
+    "wood_dark",
+    "fairy_light",
+    "christmas_red",
+    "metal",
+    "snow",
     "brass"
    ],
    "collision": "cylinder",
@@ -43453,7 +43878,7 @@
    }
   }
  ],
- "generated": "2026-12-05 22:59",
+ "generated": "2026-12-07 10:05",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

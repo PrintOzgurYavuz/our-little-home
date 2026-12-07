@@ -135,7 +135,7 @@ func _garden_shots(studio: DesignStudio) -> void:
 	await _frames(10)
 	await _shot("18_garden_pool_lounger")
 	studio._select({})
-	for zone_id: String in ["dog", "pergola", "lounge"]:
+	for zone_id: String in ["dog", "pergola", "lounge", "front"]:
 		studio.show_whole_room()
 		await _frames(30)
 		studio.click_at(studio.zone_screen_point(zone_id))
@@ -155,10 +155,33 @@ func _garden_shots(studio: DesignStudio) -> void:
 	studio.choose_model("pergola_table", "garden_table_01")
 	await _frames(15)
 	await _shot("21_pergola_table_model")
+	studio.open_zone("front")
+	await _frames(40)
+	studio._select({"type": "place", "id": "snowman", "name": "Snowman"})
+	studio.choose_model("snowman", "snowman_02")
+	await _frames(15)
+	await _shot("22_front_snowman")
+	studio._select({"type": "place", "id": "front_wreath", "name": "Door wreath"})
+	studio.choose_model("front_wreath", "christmas_wreath_02")
+	await _frames(15)
+	await _shot("23_front_wreath")
 	studio.discard_changes()
 	studio._select({})
 	studio.show_whole_room()
 	await _frames(20)
+	await _shot("24_garden_with_front")
+	# The Christmas tree in the living room and its other trees.
+	studio.open_room(studio._room_by_id("living"))
+	await _frames(30)
+	studio._select({"type": "place", "id": "christmas_tree", "name": "Christmas tree"})
+	await _frames(10)
+	await _shot("25_christmas_tree_choices")
+	for tree: String in ["christmas_tree_03", "christmas_tree_04", "christmas_tree_05"]:
+		studio.choose_model("christmas_tree", tree)
+		await _frames(15)
+		await _shot("26_%s" % tree)
+	studio.discard_changes()
+	studio._select({})
 
 
 func _frames(count: int) -> void:

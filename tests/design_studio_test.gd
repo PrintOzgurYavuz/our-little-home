@@ -375,7 +375,7 @@ func _check_garden_zones(studio: DesignStudio) -> void:
 	for zone: Dictionary in garden.get("zones", []):
 		zone_places[str(zone["id"])] = zone["places"]
 	print("Garden areas: ", zone_places)
-	for wanted: Array in [["pool", "pool_lounger_1"], ["pool", "record_cabinet"], ["lounge", "lounge_sofa_north"], ["dog", "dog_house"], ["pergola", "pergola_table"], ["pergola", "barbecue"]]:
+	for wanted: Array in [["pool", "pool_lounger_1"], ["pool", "record_cabinet"], ["lounge", "lounge_sofa_north"], ["dog", "dog_house"], ["pergola", "pergola_table"], ["pergola", "barbecue"], ["front", "snowman"], ["front", "front_wreath"]]:
 		_check(str(wanted[1]) in (zone_places.get(str(wanted[0]), []) as Array), "The garden area '%s' should hold '%s'." % wanted)
 	var places: FurniturePlaces = studio.places
 	for place_id: String in ["dog_house", "pergola_table", "barbecue"]:
@@ -416,7 +416,7 @@ func _check_garden_zones(studio: DesignStudio) -> void:
 	studio.camera.snap()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	for zone_id: String in ["dog", "lounge", "pergola"]:
+	for zone_id: String in ["dog", "lounge", "pergola", "front"]:
 		var zone_point: Vector2 = studio.zone_screen_point(zone_id)
 		_check(studio.zone_at(zone_point) == zone_id, "The middle of the '%s' area should find it (found '%s')." % [zone_id, studio.zone_at(zone_point)])
 	# The kennel and the pergola table take library models; the table's

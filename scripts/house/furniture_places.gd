@@ -287,7 +287,9 @@ func places_in_room(room_id: String) -> Array[String]:
 	return result
 
 
-## The library models that suit a place (right kind, and they fit).
+## The library models that suit a place (right kind, and they fit). A place
+## whose original piece is itself a library model (meta original_asset, the
+## Christmas pieces) does not offer that model twice.
 func candidates(place_id: String) -> Array[String]:
 	var result: Array[String] = []
 	if not has_place(place_id):
@@ -297,7 +299,10 @@ func candidates(place_id: String) -> Array[String]:
 	var fit_mode: String = str(kind_rule(kind).get("fit", "fit"))
 	var footprint: Vector3 = node.get_meta("footprint", Vector3.ONE)
 	var smallest: float = min_fit()
+	var original_asset: String = str(node.get_meta("original_asset", ""))
 	for asset_id: String in models_of_kind(kind):
+		if asset_id == original_asset:
+			continue
 		if fit_scale(asset_id, footprint, facing_for(place_id, asset_id), fit_mode) >= smallest:
 			result.append(asset_id)
 	return result

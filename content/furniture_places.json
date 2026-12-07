@@ -591,6 +591,50 @@
    "types": [],
    "fit": "fit",
    "decor": "keep"
+  },
+  "christmas_tree": {
+   "name": "Christmas tree",
+   "families": [
+    "christmas_tree"
+   ],
+   "only": [
+    "christmas_tree_01",
+    "christmas_tree_03",
+    "christmas_tree_04",
+    "christmas_tree_05"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "gift_pile": {
+   "name": "Gifts",
+   "families": [
+    "gift_box"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "snowman": {
+   "name": "Snowman",
+   "families": [
+    "snowman"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "christmas_wreath": {
+   "name": "Wreath",
+   "families": [
+    "christmas_wreath"
+   ],
+   "types": [],
+   "fit": "face",
+   "decor": "keep",
+   "anchor": "center",
+   "wall": true
   }
  },
  "places": {

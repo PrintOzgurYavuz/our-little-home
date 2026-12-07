@@ -2572,3 +2572,41 @@ zoom in, and only then pieces are picked.
     every area found at its middle, kennel and pergola table swaps);
     `furniture_places_test` (the new places and kinds). Screenshots with
     `tools/design_studio_shot.tscn -- <folder> garden`.
+
+### 7 December 2026 --- Christmas: trees, gifts, a door wreath and a snowman
+
+Owner's wish (December, the gift is for 16 Dec): a snowman in the garden,
+several Christmas tree choices in the house and some Christmas decoration.
+
+-   New Blender models (`assets/blender/scripts/families/christmas.py`, built
+    with `build_library.py -- seasonal snowman christmas_wreath`, checked with
+    `verify_exports.py`): trees `christmas_tree_03` (snow-dusted, white pot,
+    silver and ice blue), `_04` (red and gold classic with a tinsel spiral and
+    a red skirt), `_05` (Scandinavian oak planks with fairy lights); snowmen
+    `snowman_01` (top hat), `_02` (beanie and broom), `_03` (earmuffs);
+    wreaths `christmas_wreath_01` (fir, red bow), `_02` (sage and gold);
+    `gift_box_03` (red and green pile). The trees and gifts join the existing
+    families in `props.py`. New palette colours: snow, christmas_red,
+    fir_green, silver, ice_blue, carrot, fairy_light (glowing).
+-   `scripts/house/villa_christmas.gd` (built by `villa_ground_floor.gd` after
+    the furniture places): the living-room tree (by the terrace wall, between
+    the floor lamp and the cactus) with gifts in front, the wreath on the
+    outside of the front door leaf (it swings with the door) and the snowman
+    on the lawn right of the driveway. Each is a furniture place whose
+    original piece is a library model (meta `original_asset`, not offered a
+    second time); kinds `christmas_tree` (floor trees only), `gift_pile`,
+    `snowman`, `christmas_wreath` (wall piece). Tree and snowman are solid.
+-   The front door and the snowman are a fifth garden area, "Front door".
+-   Tests: `furniture_places_test` (the four places, rooms, choices, the
+    wreath on the front door's outside), `design_studio_test` (the front
+    area). Screenshots of the studio choices with
+    `tools/design_studio_shot.tscn -- <folder> garden`.
+-   New colours got slot rules in `content/materials.json` (red, green, ice
+    blue as fabric, silver as metal; snow, carrot and the lights fixed).
+-   Headless suite: all pass their checks. `birthday_ending_test` and
+    `material_customization_test` sometimes crash while Godot quits (exit
+    139) after passing; `birthday_ending_test` does it with the Christmas
+    builder switched off too (5 of 5 runs), so it is the old teardown
+    problem, not this batch.
+-   Not done: a "none" choice to take the Christmas pieces away after the
+    holidays (each place shows a piece; another tree can be chosen).

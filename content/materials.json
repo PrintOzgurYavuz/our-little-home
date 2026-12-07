@@ -205,7 +205,14 @@
   "book_rust": null,
   "book_sage": null,
   "book_blue": null,
-  "book_cream": null
+  "book_cream": null,
+  "snow": null,
+  "christmas_red": "fabric",
+  "fir_green": "fabric",
+  "silver": "metal",
+  "ice_blue": "fabric",
+  "carrot": null,
+  "fairy_light": null
  },
  "materials": [
   {
