@@ -217,6 +217,10 @@ func update_cutaway(force: bool = false) -> void:
 				hide = true
 			elif box.end.y <= low - 0.35:
 				hide = true
+			elif low > 0.5 and box.position.y < low - 0.35:
+				# Upstairs, the floor below (its walls, curtains, lamps and
+				# the stairs) would hang under the room.
+				hide = true
 			elif not flat.intersects(area, true):
 				hide = true
 			elif (sides & 1) != 0 and centre.x < rect.position.x + WALL_CUT:
