@@ -57,6 +57,12 @@ var _delete_dialog: ConfirmationDialog
 var is_viewer_editing: bool = false
 var _viewer_hints: HBoxContainer
 var _edit_photo_button: Button
+var _manage_button: Button
+var _close_button: Button
+var _return_button: Button
+## True while a photo opened from the Memory Shelf gallery is shown: Esc and
+## the Return button go back to the gallery instead of closing.
+var _viewer_from_gallery: bool = false
 var _viewer_edit_box: VBoxContainer
 var _viewer_title_edit: LineEdit
 var _viewer_description_edit: TextEdit
@@ -77,6 +83,11 @@ func _exit_tree() -> void:
 func open_memory_library() -> void:
 	is_open = true
 	is_viewer_open = false
+	_viewer_from_gallery = false
+	_set_viewer_editing(false)
+	_backdrop.color = Color(0.02, 0.04, 0.03, 0.78)
+	if is_instance_valid(_viewer_card):
+		_viewer_card.rotation_degrees = 0.0
 	_selected_id = ""
 	_selected_image_path = ""
 	_status_label.text = ""
@@ -99,6 +110,8 @@ func open_photo_viewer(
 	_viewer_frame_id = frame_id
 	_viewer_surface_id = surface_id
 	_viewer_carry_controller = carry_controller
+	_viewer_from_gallery = false
+	_set_viewer_return(false)
 	_viewer_status.text = ""
 	_set_viewer_editing(false)
 	_edit_photo_button.visible = memory != null
@@ -400,9 +413,37 @@ func _build_photo_inspector() -> void:
 	_edit_photo_button = _add_key_hint(hints, "T", "Edit", _start_viewer_edit)
 	_edit_photo_button.name = "EditPhotoButton"
 	_edit_photo_button.hide()
-	var manage_button: Button = _add_key_hint(hints, "M", "Memories", open_memory_library)
-	manage_button.name = "ManageButton"
-	_add_key_hint(hints, "E", "Close", close_ui)
+	_manage_button = _add_key_hint(hints, "M", "Memories", open_memory_library)
+	_manage_button.name = "ManageButton"
+	_return_button = _add_key_hint(hints, "Esc", "Return to Memory Shelf", go_back)
+	_return_button.name = "ReturnToShelfButton"
+	_return_button.hide()
+	_close_button = _add_key_hint(hints, "E", "Close", close_ui)
+
+
+## Shows "Return to Memory Shelf" in place of Memories / Close when the photo
+## was opened from the gallery.
+func _set_viewer_return(from_gallery: bool) -> void:
+	if not is_instance_valid(_return_button):
+		return
+	_return_button.visible = from_gallery
+	_manage_button.visible = not from_gallery
+	_close_button.visible = not from_gallery
+
+
+func is_gallery_photo() -> bool:
+	return _viewer_from_gallery
+
+
+## Esc: leave the current step. A photo opened from the gallery goes back to
+## the gallery; anything else closes.
+func go_back() -> void:
+	if is_viewer_editing:
+		_set_viewer_editing(false)
+	elif is_viewer_open and _viewer_from_gallery:
+		open_memory_library()
+	else:
+		close_ui()
 
 
 func _add_key_hint(parent: HBoxContainer, key_text: String, action_text: String, action: Callable) -> Button:
@@ -536,7 +577,7 @@ func _fit_viewer_image() -> void:
 
 
 func _play_viewer_intro() -> void:
-	_backdrop.color = Color(0.0, 0.0, 0.0, 0.82)
+	_backdrop.color = Color(0.0, 0.0, 0.0, 0.93)
 	_viewer_card_rotation = VIEWER_REST_TILT
 	if _viewer_tween != null and _viewer_tween.is_valid():
 		_viewer_tween.kill()
@@ -669,7 +710,7 @@ func _show_screen(screen: Control) -> void:
 	_library_panel.hide()
 	_viewer_panel.hide()
 	_editor_panel.hide()
-	_backdrop.color = Color(0.0, 0.0, 0.0, 0.82) if screen == _viewer_panel else Color(0.02, 0.04, 0.03, 0.78)
+	_backdrop.color = Color(0.0, 0.0, 0.0, 0.93) if screen == _viewer_panel else Color(0.02, 0.04, 0.03, 0.78)
 	screen.show()
 
 
@@ -750,6 +791,8 @@ func _open_from_gallery(memory_id: String) -> void:
 	var memory: MemoryRecord = SaveManager.get_memory(memory_id)
 	if memory != null:
 		open_photo_viewer(memory)
+		_viewer_from_gallery = true
+		_set_viewer_return(true)
 
 
 func _refresh_frame_options(selected_frame_id: String) -> void:

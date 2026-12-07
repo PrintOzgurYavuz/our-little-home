@@ -47,12 +47,12 @@ func _run_tests() -> void:
 	var player: CharacterBody3D = game.get_node("Player")
 	var camera: Camera3D = player.get_node("Camera3D")
 	var controller: InteractionController = camera.get_node("InteractionController")
-	var trigger: BirthdayEndingTrigger = game.get_node("House/Balcony/BirthdayEndingTrigger")
+	var trigger: BirthdayEndingTrigger = game.get_node("House/Kitchen/BirthdayEndingTrigger")
 	var ending: BirthdayEndingUI = game.get_node("BirthdayEndingUI")
 
 	_check(not ending.is_open, "The birthday moment should not start automatically.")
-	# Stand on the balcony, south of the gift on the floor, looking down at it.
-	player.global_position = trigger.global_position + Vector3(0.0, 0.05, 1.0)
+	# Stand on the kitchen floor, south of the gift on the dining table.
+	player.global_position = Vector3(trigger.global_position.x, 0.05, trigger.global_position.z + 1.2)
 	player.velocity = Vector3.ZERO
 	player.rotation = Vector3.ZERO
 	var eye: Vector3 = camera.global_position
@@ -61,7 +61,7 @@ func _run_tests() -> void:
 	await _refresh_target(controller)
 	_check(
 		controller.current_target == trigger,
-		"The Balcony birthday gift should be reachable with the interaction ray."
+		"The kitchen birthday gift should be reachable with the interaction ray."
 	)
 	_check(
 		controller.interaction_hud.prompt_label.text == "Open your birthday gift",

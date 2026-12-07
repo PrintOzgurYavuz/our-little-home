@@ -17,6 +17,8 @@ const BOUNDARY_HEIGHT: float = 3.0
 ## The picnic table under the pergola is a furniture place; its top height.
 const PERGOLA_TABLE: String = "pergola_table"
 const PERGOLA_TABLE_TOP: float = 0.77
+## The chairs a library table at the pergola gets (the picnic table has benches).
+const PERGOLA_CHAIR: String = "garden_chair_01"
 
 var layout_data: Dictionary = {}
 var _origin: Vector2 = Vector2.ZERO
@@ -358,8 +360,12 @@ func _build_pergola(area: Rect2, table: Rect2) -> void:
 				Vector3(table.size.x, 0.05, 0.3), "wood_plank_light", "villa_exterior")
 		# Table and benches are one place: a library garden table can stand there
 		# (the table dressing, VillaGardenExtras, rides on its top).
-		FurniturePlaces.wrap_place(self, first_part, PERGOLA_TABLE, "garden_table", "Pergola table", "garden",
+		var place: Node3D = FurniturePlaces.wrap_place(self, first_part, PERGOLA_TABLE, "garden_table", "Pergola table", "garden",
 			Vector3(table_center.x, 0.0, table_center.y), Vector3(table.size.x, PERGOLA_TABLE_TOP, table.size.y * 1.1), Vector3(0, 0, -1))
+		# The picnic table has its own benches; any other table gets chairs.
+		for side: int in [-1, 1]:
+			for slot: int in [-1, 1]:
+				FurniturePlaces.add_extra_seat(place, PERGOLA_CHAIR, side, slot)
 	# Warm paper lanterns under the pergola: the only real light outside.
 	for lantern_index: int in range(3):
 		var x: float = lerpf(area.position.x + 1.2, area.end.x - 1.2, float(lantern_index) / 2.0)

@@ -750,6 +750,14 @@ func _test_gallery(memory_ui: MemoryUI) -> void:
 	if not cards.is_empty():
 		(cards[0] as Button).pressed.emit()
 		_check(memory_ui.is_viewer_open, "Clicking a photo should show it large.")
+		_check(memory_ui._edit_photo_button.visible, "A photo opened from the gallery can be edited.")
+		_check(memory_ui._return_button.visible and not memory_ui._close_button.visible, "The gallery photo offers Return to Memory Shelf.")
+		memory_ui.go_back()
+		_check(memory_ui.is_open and not memory_ui.is_viewer_open and memory_ui._library_panel.visible, "Esc / Return should go back to the gallery.")
+		(cards[0] as Button).pressed.emit()
+		memory_ui._start_viewer_edit()
+		memory_ui.go_back()
+		_check(memory_ui.is_viewer_open and not memory_ui.is_viewer_editing, "Esc while editing only stops editing.")
 	memory_ui.close_ui()
 
 

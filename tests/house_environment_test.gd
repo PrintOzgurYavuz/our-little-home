@@ -212,7 +212,7 @@ func _check_photo_surfaces(villa: VillaGroundFloor) -> void:
 
 
 func _check_staircase(villa: VillaGroundFloor) -> void:
-	var staircase: StaticBody3D = villa.get_node_or_null("VillaStaircase") as StaticBody3D
+	var staircase: StaticBody3D = villa.get_node_or_null("Place_staircase/VillaStaircase") as StaticBody3D
 	_check(staircase != null, "The JSON staircase room should generate a physical staircase.")
 	if staircase == null:
 		return
@@ -224,6 +224,10 @@ func _check_staircase(villa: VillaGroundFloor) -> void:
 	_check(steps.size() == int(staircase.get_meta("step_count", 0)), "The staircase should show each individual tread.")
 	var ramp: CollisionShape3D = staircase.get_node_or_null("WalkableStairRamp") as CollisionShape3D
 	_check(ramp != null and ramp.shape is BoxShape3D, "The stairs need continuous walkable collision between floors.")
+	_check(staircase.global_position.is_zero_approx(), "Wrapping the stairs as a studio piece must not move them.")
+	_check(get_tree().get_nodes_in_group("villa_stair_soffit").size() == 1, "The open space under the stairs needs a painted underside.")
+	_check(villa.get_node_or_null("UnderStairHeadroomBlock") != null, "Too-low headroom under the stairs must be blocked.")
+	_check(villa.get_node_or_null("UnderStairSideWall") == null, "The wall under the stairs was removed on request.")
 
 
 func _check_furniture(villa: VillaGroundFloor) -> void:

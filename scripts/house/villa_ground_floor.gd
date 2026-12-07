@@ -1157,49 +1157,88 @@ func _build_staircase() -> void:
 	# Owner's wish (6 Dec 2026): no hand rails on the staircase itself; the
 	# upper-floor guardrail around the stairwell stays. _add_stair_rails is
 	# kept in case they are wanted back.
-	_add_under_stair_enclosure(start_x, end_x, low_z, high_z, rise - RAMP_THICKNESS / cos(ramp_angle) - 0.02)
-
-
-## Closes the space under the stairs (as in a real house): a sloped side wall
-## along the hall and an end wall under the top step. Without it a player can
-## walk under the high end and get wedged against the slanted underside.
-func _add_under_stair_enclosure(start_x: float, end_x: float, low_z: float, high_z: float, top_y: float) -> void:
-	const PANEL: float = 0.06
-	var material: StandardMaterial3D = HOUSE_MATERIALS.get_material("wall_living")
-	var run: float = start_x - end_x
-	var side: StaticBody3D = StaticBody3D.new()
-	side.name = "UnderStairSideWall"
-	side.add_to_group("villa_under_stair")
-	# Set back slightly so its face is not in the same plane as the step sides.
-	side.position = Vector3((start_x + end_x) / 2.0, top_y / 2.0, low_z + PANEL / 2.0 + 0.012)
-	add_child(side)
-	var prism: PrismMesh = PrismMesh.new()
-	prism.left_to_right = 0.0
-	prism.size = Vector3(run, top_y, PANEL)
-	var mesh_node: MeshInstance3D = MeshInstance3D.new()
-	mesh_node.name = "MeshInstance3D"
-	mesh_node.mesh = prism
-	mesh_node.material_override = material
-	side.add_child(mesh_node)
-	var hull: ConvexPolygonShape3D = ConvexPolygonShape3D.new()
-	var half: Vector3 = prism.size / 2.0
-	hull.points = PackedVector3Array([
-		Vector3(-half.x, -half.y, -half.z), Vector3(half.x, -half.y, -half.z), Vector3(-half.x, half.y, -half.z),
-		Vector3(-half.x, -half.y, half.z), Vector3(half.x, -half.y, half.z), Vector3(-half.x, half.y, half.z),
-	])
-	var side_collision: CollisionShape3D = CollisionShape3D.new()
-	side_collision.name = "CollisionShape3D"
-	side_collision.shape = hull
-	side.add_child(side_collision)
-	var inner_high_z: float = high_z - float(layout_data["ext_wall_thickness"]) / 2.0
-	_add_box_body(
-		"UnderStairEndWall",
-		Vector3(end_x + PANEL / 2.0, top_y / 2.0, (low_z + inner_high_z) / 2.0),
-		Basis.IDENTITY,
-		Vector3(PANEL, top_y, inner_high_z - low_z),
-		material,
-		"villa_under_stair"
+	# Owner's wish (7 Dec 2026): no wall under the stairs; the space under
+	# them is open, with a painted sloped underside.
+	# The staircase is a piece of the Staircase room in the Home Studio: its
+	# risers, treads, runner and rods take other materials there.
+	FurniturePlaces.wrap_place(
+		self, stair_body.get_index(), "staircase", "staircase", "Staircase", "stair",
+		Vector3((start_x + end_x) / 2.0, 0.0, z_center), Vector3(run, rise, width), Vector3(0.0, 0.0, 1.0)
 	)
+	_add_stair_underside(stair_body, start_x, end_x, low_z, high_z, rise, ramp_basis, ramp_length, stair_material)
+	_add_stairwell_header_paint(high_z)
+
+
+const STAIR_SOFFIT: float = 0.2
+## Lowest headroom a player may walk into under the stairs.
+const UNDER_STAIR_HEADROOM: float = 1.95
+
+
+## The open space under the stairs: a painted sloped underside (it hides the
+## stepped undersides of the steps) and, where the headroom is too low to
+## stand, an invisible block so the player cannot get wedged under the slope.
+func _add_stair_underside(
+	stair_body: StaticBody3D, start_x: float, end_x: float, low_z: float, high_z: float,
+	rise: float, ramp_basis: Basis, ramp_length: float, material: Material
+) -> void:
+	var run: float = start_x - end_x
+	var inner_high_z: float = high_z - float(layout_data["ext_wall_thickness"]) / 2.0
+	var soffit: MeshInstance3D = MeshInstance3D.new()
+	soffit.name = "StairSoffit"
+	soffit.add_to_group("villa_stair_soffit")
+	var soffit_mesh: BoxMesh = BoxMesh.new()
+	# A little narrower than the steps so its sides never share their plane.
+	soffit_mesh.size = Vector3(ramp_length, STAIR_SOFFIT, (high_z - low_z) - 0.012)
+	soffit.mesh = soffit_mesh
+	soffit.material_override = material
+	soffit.transform = Transform3D(
+		ramp_basis,
+		Vector3((start_x + end_x) / 2.0, rise / 2.0, (low_z + high_z) / 2.0) - ramp_basis.y * (STAIR_SOFFIT / 2.0)
+	)
+	stair_body.add_child(soffit)
+
+	var cos_angle: float = run / ramp_length
+	var low_run: float = (UNDER_STAIR_HEADROOM + STAIR_SOFFIT / cos_angle) * run / rise
+	low_run = minf(low_run, run)
+	var block: StaticBody3D = StaticBody3D.new()
+	block.name = "UnderStairHeadroomBlock"
+	block.add_to_group("villa_under_stair")
+	add_child(block)
+	var hull: ConvexPolygonShape3D = ConvexPolygonShape3D.new()
+	var points: PackedVector3Array = PackedVector3Array()
+	for z: float in [low_z, inner_high_z]:
+		points.append(Vector3(start_x, 0.0, z))
+		points.append(Vector3(start_x - low_run, 0.0, z))
+		points.append(Vector3(start_x - low_run, UNDER_STAIR_HEADROOM, z))
+	hull.points = points
+	var shape: CollisionShape3D = CollisionShape3D.new()
+	shape.name = "CollisionShape3D"
+	shape.shape = hull
+	block.add_child(shape)
+
+
+## Over the stairs the upper floor is cut away, so the band between the top of
+## the ground-floor wall and the upper wall (the wall header) shows. Paint it
+## like the staircase walls so no sandy strip or sky line is seen there.
+func _add_stairwell_header_paint(high_z: float) -> void:
+	var opening: Rect2 = _stair_headroom_block()
+	if opening.size.x <= 0.0:
+		return
+	var wall_height: float = float(layout_data["wall_height"])
+	var bottom: float = wall_height - 0.005
+	var top: float = float(layout_data["floor_height"]) + 0.005
+	var paint: MeshInstance3D = MeshInstance3D.new()
+	paint.name = "RoomPaint_stair_header"
+	paint.add_to_group("villa_room_paint")
+	paint.set_meta("room_id", "stair")
+	var mesh: BoxMesh = BoxMesh.new()
+	mesh.size = Vector3(opening.size.x, top - bottom, 0.003)
+	paint.mesh = mesh
+	paint.material_override = HOUSE_MATERIALS.get_material(str(ROOM_PAINT["stair"]))
+	paint.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(paint)
+	var inner_face: float = high_z - float(layout_data["ext_wall_thickness"]) / 2.0
+	paint.position = Vector3(opening.get_center().x, (bottom + top) / 2.0, inner_face - 0.006)
 
 
 const FOOT_RAIL_SETBACK: float = 0.6

@@ -72,10 +72,8 @@ script = ExtResource("8")
 spot_id = "bedroom"
 display_label = "Goodnight notes"
 
-[node name="Balcony" type="Node3D" parent="."]
-
-[node name="BirthdayEndingTrigger" parent="Balcony" instance=ExtResource("5")]
-position = Vector3(6.6, 3, -1.5)
+[node name="BirthdayEndingTrigger" parent="Kitchen" instance=ExtResource("5")]
+position = Vector3(13, 0.75, 5.375)
 
 [node name="PhotoCameras" type="Node3D" parent="."]
 

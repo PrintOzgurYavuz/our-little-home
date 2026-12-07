@@ -152,9 +152,9 @@ func close_topmost_overlay() -> bool:
 	elif is_settings_open():
 		close_settings()
 	elif is_memory_ui_open():
-		close_memory_ui()
+		_memory_ui.go_back()
 	elif is_letter_ui_open():
-		close_letter_ui()
+		_letter_ui.go_back()
 	elif is_instance_valid(_interaction_hud) and _interaction_hud.is_panel_open:
 		_interaction_hud.close_panel()
 	else:
@@ -206,6 +206,11 @@ func open_photo_viewer(
 ) -> void:
 	if is_instance_valid(_memory_ui):
 		_memory_ui.open_photo_viewer(memory, frame_id, carry_controller, surface_id)
+
+
+## A photo opened from the Memory Shelf gallery (not from a wall).
+func is_gallery_photo_open() -> bool:
+	return is_instance_valid(_memory_ui) and _memory_ui.is_viewer_open and _memory_ui.is_gallery_photo()
 
 
 func close_memory_ui() -> void:

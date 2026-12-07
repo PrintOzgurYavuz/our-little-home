@@ -653,13 +653,17 @@ func _add_room_decor(node: Node3D, item_id: String, size: Vector3) -> void:
 			_teddy(node, Vector3(0.0, 0.815, -size.z * 0.2), 0.6)
 		"shelf_boy":
 			# Low black cube shelf with books, boxes and a trophy.
-			_box(node, "ShelfFrame", Vector3(0.0, size.y / 2.0, 0.0), Vector3(size.x, size.y, size.z), "charcoal")
-			for column: int in range(3):
-				var z_center: float = -size.z * 0.0
-				var x_center: float = -size.x / 2.0 + (float(column) + 0.5) * size.x / 3.0
-				for row: int in range(2):
-					_box(node, "Cubby", Vector3(x_center, 0.07 + float(row) * size.y * 0.48 + size.y * 0.2, z_center - 0.02),
-						Vector3(size.x / 3.0 - 0.05, size.y * 0.4, size.z - 0.04), "wood_plank_dark")
+			# Open cubbies facing the room (+Z): a frame of panels, not a
+			# solid block, so the books and the box inside show.
+			const PANEL: float = 0.025
+			_box(node, "ShelfTop", Vector3(0.0, size.y - PANEL / 2.0, 0.0), Vector3(size.x, PANEL, size.z), "charcoal")
+			_box(node, "ShelfBottom", Vector3(0.0, 0.05, 0.0), Vector3(size.x, PANEL, size.z), "charcoal")
+			_box(node, "ShelfPlinth", Vector3(0.0, 0.02, -0.02), Vector3(size.x - 0.04, 0.04, size.z - 0.06), "charcoal")
+			_box(node, "ShelfMiddle", Vector3(0.0, 0.07 + size.y * 0.44, 0.0), Vector3(size.x - PANEL, PANEL, size.z), "charcoal")
+			_box(node, "ShelfBack", Vector3(0.0, size.y / 2.0, -size.z / 2.0 + 0.01), Vector3(size.x, size.y, 0.02), "wood_plank_dark")
+			for side: float in [-1.0, 1.0]:
+				_box(node, "ShelfSide", Vector3(side * (size.x / 2.0 - PANEL / 2.0), size.y / 2.0, 0.0), Vector3(PANEL, size.y, size.z), "charcoal")
+				_box(node, "ShelfDivider", Vector3(side * size.x / 6.0, size.y / 2.0, 0.0), Vector3(PANEL, size.y - PANEL, size.z), "charcoal")
 			_books(node, Vector3(-size.x / 3.0, 0.07 + size.y * 0.02, -0.02), size.x * 0.22, ["book_blue", "book_cream", "charcoal", "book_rust"], true)
 			_box(node, "StorageBox", Vector3(size.x / 3.0, 0.07 + size.y * 0.2, -0.02), Vector3(size.x / 3.0 - 0.1, size.y * 0.34, size.z - 0.1), "navy_fabric")
 			_cylinder(node, "TrophyBase", Vector3(size.x * 0.3, size.y + 0.03, 0.0), 0.05, 0.06, "charcoal")

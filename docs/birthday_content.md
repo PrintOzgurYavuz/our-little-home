@@ -25,7 +25,7 @@ existing local memory ID to show the photo stored by the memory system. Leave
 both image fields empty for a text-only ending. The values are content only;
 they do not require authentication or a backend.
 
-The Balcony birthday lantern is an explicit E-key interactable. It can be
+The birthday gift on the kitchen dining table is an explicit E-key interactable. It can be
 activated again after the ending closes; duplicate opens while the ending is
 already active are ignored. Pressing Escape dismisses the ending, and the
 ending also provides buttons to return to the house or main menu.

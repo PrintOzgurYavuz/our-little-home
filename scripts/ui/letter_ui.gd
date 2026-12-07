@@ -153,8 +153,10 @@ func _read_from_titles(letter_id: String) -> void:
 ## putting away there.
 func _apply_titles_mode() -> void:
 	_viewer_edit_button.visible = not _return_to_titles
+	# From the list there is one way out: back to the list.
+	_viewer_close_button.visible = not _return_to_titles
 	if _return_to_titles:
-		_viewer_back_button.text = "Back to letters"
+		_viewer_back_button.text = "Esc   Return to letters"
 		_viewer_take_button.hide()
 		_viewer_drawer_button.hide()
 
@@ -322,6 +324,17 @@ func close_ui() -> void:
 		_viewer_tween.kill()
 	hide()
 	closed.emit()
+
+
+## Esc: a letter opened from the Letters list goes back to the list;
+## anything else closes.
+func go_back() -> void:
+	if is_viewer_open and _return_to_titles and not _open_confirm.visible:
+		_back_from_viewer()
+	elif is_viewer_open and _open_confirm.visible:
+		_cancel_open()
+	else:
+		close_ui()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -1097,6 +1110,8 @@ func _preview_letter() -> void:
 	_previewing_editor = true
 	_return_to_mailbox = false
 	_viewer_edit_button.text = "F   Keep writing"
+	_viewer_edit_button.visible = true
+	_viewer_close_button.visible = true
 	_viewer_take_button.visible = false
 	_viewer_drawer_button.visible = false
 	_viewer_back_button.visible = false

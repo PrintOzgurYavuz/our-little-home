@@ -13,10 +13,24 @@ func _ready() -> void:
 	AppManager.set_paused(true)
 	game.get_node("PauseMenu/CenterContainer/PausePanel/PauseContents/MemoriesButton").pressed.emit()
 	await _shot(out_dir, "memory_gallery")
+	var memory_ui: MemoryUI = game.get_node("MemoryUI") as MemoryUI
+	var cards: Array[Node] = memory_ui._gallery.find_children("Photo_*", "Button", false, false)
+	if not cards.is_empty():
+		(cards[0] as Button).pressed.emit()
+		for i: int in 20:
+			await get_tree().process_frame
+		await _shot(out_dir, "memory_photo")
 	UIManager.close_memory_ui()
 	await get_tree().process_frame
 	game.get_node("PauseMenu/CenterContainer/PausePanel/PauseContents/LettersButton").pressed.emit()
 	await _shot(out_dir, "letters_titles")
+	var letter_ui: LetterUI = game.get_node("LetterUI") as LetterUI
+	var titles: Array[Node] = letter_ui._titles_list.find_children("Title_*", "Button", false, false)
+	if not titles.is_empty():
+		(titles[0] as Button).pressed.emit()
+		for i: int in 120:
+			await get_tree().process_frame
+		await _shot(out_dir, "letter_read")
 	get_tree().quit()
 
 

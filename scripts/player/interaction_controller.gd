@@ -46,7 +46,9 @@ func _process(_delta: float) -> void:
 	if AppManager.is_paused:
 		if is_instance_valid(carry_controller):
 			carry_controller.clear_placement_preview()
-		if UIManager.is_photo_viewer_open():
+		# A photo looked at on a wall closes on pause; one opened from the
+		# Memory Shelf (in the pause menu) stays.
+		if UIManager.is_photo_viewer_open() and not UIManager.is_gallery_photo_open():
 			UIManager.close_memory_ui()
 		if UIManager.is_letter_ui_open() and not UIManager.is_letter_ui_opened_from_pause_menu():
 			UIManager.close_letter_ui()

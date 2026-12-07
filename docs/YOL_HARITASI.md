@@ -107,8 +107,13 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] "Önce / sonra" düğmesi: basılı tutunca kayıtlı hali gösteriyor.
 - [x] Değiştirilemeyen sabit şeyler (mutfak tezgâhı, duş) tıklamayı tutuyor.
 - [x] Eski Furnish ve Decorate panelleri koddan da kaldırıldı (5 Aralık).
-- [x] Neredeyse her şey değiştirilebilir: mutfak tezgâhı, ada, buzdolabı, duş, lavabo, raflar, top, halılar, tavan lambaları, duvar resimleri, TV, bahçe ağaçları, şemsiye, plak dolabı, hoparlör. Blender'da 51 yeni model. Sabit kalanlar: ipler ve ışık zincirleri, fotoğraflar, mektuplar ve panoları, fotoğraf makineleri, kapılar, merdiven, doğum günü hediyesi.
+- [x] Neredeyse her şey değiştirilebilir: mutfak tezgâhı, ada, buzdolabı, duş, lavabo, raflar, top, halılar, tavan lambaları, duvar resimleri, TV, bahçe ağaçları, şemsiye, plak dolabı, hoparlör. Blender'da 51 yeni model. Sabit kalanlar: ipler ve ışık zincirleri, fotoğraflar, mektuplar ve panoları, kapılar. Merdivenin malzemeleri (basamak, rıht, halı, çubuklar) Staircase odasında değişiyor (7 Aralık).
 - [x] Odadan taşan uzun duvarlar stüdyoda oda sınırında kırpılıyor.
+- [x] Merdiven altındaki duvar kaldırıldı; altı açık, eğimli boyalı alt yüzey var. Merdiven boşluğundaki duvar şeridi ve ince aralık kapatıldı (7 Aralık).
+- [x] Pergola masası başka bir masayla değişince etrafına sandalyeler geliyor; uzun masa örtüsü sığmazsa sadece örtü kalkıyor, vazo ve mumlar kalıyor (7 Aralık).
+- [x] Doğum günü hediyesi mutfaktaki yemek masasının üstünde; masa değişince onunla gidiyor (7 Aralık).
+- [x] Memory Shelf'te fotoğrafa tıklayınca büyük açılıyor, T ile düzenleniyor, Esc ya da "Return to Memory Shelf" galeriye dönüyor. Letters'ta sadece "Return to letters" var, Esc de listeye dönüyor (7 Aralık).
+- [x] Erkek odasındaki alçak raf ters görünüyordu (kapalı kutu); artık önü açık bölmeli (7 Aralık).
 
 ## Sonraki fikirler (şimdi yapılmayacak)
 
@@ -120,7 +125,13 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
     - her stile bir dükkan, örneğin İskandinav dükkanı;
     - satın alma ya da kilit açma kuralı, örneğin oyun içi para.
   - **Dikkat:** Naz'ın doğum günü sürümünde gerekmez. Doğum gününden sonra satış planıyla birlikte ele alınmalı.
-- Serbest yerleştirme: yeni bir yere eşya ekleme, taşıma, döndürme. Bu çok daha büyük bir iş.
+- **İstediğin kadar eşya ekleme, yerini değiştirme, çıkarma (senin fikrin, 7 Aralık):** Bugün her eşyanın sabit bir "yeri" var ve sadece modeli değişiyor. Bu fikirde odaya yeni eşya eklenir, sürüklenip taşınır, döndürülür ve istenirse odadan çıkarılır.
+  - **Gerekenler:**
+    - kayıtta sabit yer listesi yerine "eklenen eşyalar" listesi (model, konum, yön);
+    - stüdyoda sürükleme ve döndürme, duvara ve zemine yapışma;
+    - çakışma kontrolü (eşya duvarın ya da başka eşyanın içine girmesin), oyuncunun yolu kapanmasın;
+    - arkadaşlarla senkron (ekleme ve silme de sunucu kilidiyle).
+  - **Dikkat:** Bu çok daha büyük bir iş. Doğum günü sürümünden sonra ele alınmalı.
 - Ses üretimi (ACE-Step ve Stable Audio Open Small); senin kararını bekliyor.
 - Telefondan iş bırakma (`docs/INBOX.md`); senin kararını bekliyor.
 - Mobil sürüm için performans hafifletme. İlk adım atıldı: `docs/PERFORMANCE.md`.

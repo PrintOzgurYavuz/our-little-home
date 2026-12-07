@@ -80,11 +80,16 @@ func _check_places() -> void:
 	_check(ids.size() >= FurniturePlaces.layout_place_ids().size(), "Every rule place must be found in the villa (%d)." % ids.size())
 	var empty: Array[String] = []
 	for place_id: String in ids:
-		if _places.candidates(place_id).is_empty():
+		var materials_only: bool = bool(FurniturePlaces.kind_rule(_places.place_kind(place_id)).get("materials_only", false))
+		if _places.candidates(place_id).is_empty() and not materials_only:
 			empty.append(place_id)
 		_check(_places.place_room(place_id) != "", "Place '%s' must be in a room." % place_id)
 		_check(_places.shown_choice(place_id) == "", "Place '%s' must start with its original piece." % place_id)
 	_check(empty.is_empty(), "Places without any model that fits: %s" % ", ".join(empty))
+	# The staircase is a piece of the Staircase room whose surfaces change.
+	_check("staircase" in _places.places_in_room("stair"), "The stairs should be a piece of the Staircase room.")
+	var stair_materials: CustomizableObject = _places.materials_object("staircase")
+	_check(stair_materials != null and stair_materials.slot_ids().size() >= 2, "The stairs should offer materials (got %s)." % (str(stair_materials.slot_ids()) if stair_materials != null else "none"))
 	_check(_places.place_room("sofa") == "living", "The sofa is in the living room.")
 	_check(_places.place_room("bed_master") == "master", "The big bed is in the main bedroom.")
 	_check(_places.place_room("balcony_table") == "balcony", "The balcony table is on the balcony.")
@@ -261,6 +266,17 @@ func _check_outdoor() -> void:
 	_check(bounds.size.x > bounds.size.z, "A library lounger lies along the deck like the original (%s)." % bounds.size)
 	_places.discard_preview()
 	_check(frame.visible, "The original lounger comes back.")
+	await get_tree().process_frame
+	# The pergola's own table has built-in benches; another table gets chairs.
+	var pergola: Node3D = _places.place_node("pergola_table")
+	var seats: Array[Node] = pergola.find_children("ExtraSeat_*", "", false, false) if pergola != null else []
+	_check(seats.size() == 4, "The pergola table should carry four extra chairs (%d)." % seats.size())
+	_check(seats.all(func(seat: Node) -> bool: return not (seat as Node3D).visible), "Extra chairs stay away under the original table.")
+	_places.preview("pergola_table", "garden_table_02")
+	var shown: int = seats.filter(func(seat: Node) -> bool: return (seat as Node3D).visible).size()
+	_check(shown >= 2, "A chosen table should get chairs around it (%d shown)." % shown)
+	_places.discard_preview()
+	_check(seats.all(func(seat: Node) -> bool: return not (seat as Node3D).visible), "The extra chairs go away with the original table.")
 	await get_tree().process_frame
 
 

@@ -2657,3 +2657,32 @@ several Christmas tree choices in the house and some Christmas decoration.
 -   Tests: furniture places (study desks, riders, dressing, hutch desk),
     design studio (no glow on the chosen piece, every finish has a sample),
     letters (titles-only list), photo placement (gallery).
+
+### 7 December 2026 --- Chairs for a new pergola table, open stairs, the gift in the kitchen
+
+-   Pergola: its own table has built-in benches; when another table is chosen,
+    garden chairs (`garden_chair_01`, `extra_seat` parts) stand around it, two
+    per side on a long table, one on a small one.
+-   Dressing on a chosen top: thin cloths (table runners) now count; a group
+    wider than the top first loses only its cloths, and what stood on them
+    (vase, candles) is placed again on its own.
+-   Stairs: the wall under the stairs was removed (owner's wish). The steps
+    have a painted sloped underside, and an invisible block keeps the player
+    out where the headroom is under 1.95 m. Over the stairs the wall header
+    showed as a sandy strip with a 1 cm sky line on top; it is now painted
+    like the staircase walls (`RoomPaint_stair_header`).
+-   The staircase is a piece of the Staircase room in the Home Studio
+    (`staircase` place, materials only: risers, treads, runner, rods).
+-   The birthday gift stands on the kitchen dining table (was on the balcony)
+    and follows the table when it is changed.
+-   Memory Shelf: a photo opened from the gallery stays open in the pause menu
+    (the pause closed it at once before), can be edited (T), and Esc or
+    "Return to Memory Shelf" goes back to the gallery. Letters: a letter
+    opened from the list shows only "Esc  Return to letters" (no Close), and
+    Esc goes back to the list.
+-   Boy's room low shelf (original): it was a solid block hiding its cubbies,
+    so it looked turned to the wall; it is now an open cube shelf facing the
+    room with books and a storage box inside.
+-   Tests: furniture places (stair piece, extra chairs), house environment
+    (open stairs), birthday ending (kitchen gift), letters and photo placement
+    (Esc back).

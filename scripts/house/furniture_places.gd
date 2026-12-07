@@ -589,6 +589,8 @@ func _show(place_id: String, asset_id: String) -> void:
 		var child_3d: Node3D = child
 		if part == "base":
 			child_3d.visible = asset_id == ORIGINAL
+		elif part == "extra_seat":
+			child_3d.visible = asset_id != ORIGINAL
 		elif part == "decor":
 			if not child_3d.has_meta("furnish_home_y"):
 				child_3d.set_meta("furnish_home_y", child_3d.position.y)
@@ -600,16 +602,18 @@ func _show(place_id: String, asset_id: String) -> void:
 			if home_y < footprint.y * 0.5:
 				child_3d.set_meta("furnish_on_floor", true)
 				lift = 0.0
-			elif home_y >= footprint.y * 0.9 and lift != 0.0:
+			elif home_y >= footprint.y * 0.9:
 				child_3d.set_meta("furnish_on_top", true)
-				lift = surface_top - footprint.y
+				if lift != 0.0:
+					lift = surface_top - footprint.y
 			child_3d.visible = asset_id == ORIGINAL or (decor_rule != "hide" and absf(lift) <= DECOR_MOVE_LIMIT)
 			child_3d.position = child_3d.get_meta("furnish_home") as Vector3
 			child_3d.position.y = home_y + lift
-	if asset_id != ORIGINAL and decor_rule == "move":
-		_keep_decor_on_top(node)
 	_fit_collision(place_id)
+	if asset_id != ORIGINAL:
+		_place_extra_seats(node)
 	_place_riders(place_id)
+	_settle_top(place_id, asset_id != ORIGINAL and decor_rule == "move")
 
 
 ## The chosen model's main flat top in the place's own space: the height with
@@ -645,9 +649,15 @@ func _top_surface(node: Node3D) -> AABB:
 			var flat: PackedVector2Array = triangles.get(height, PackedVector2Array())
 			flat.append_array([Vector2(a.x, a.z), Vector2(b.x, b.z), Vector2(c.x, c.z)])
 			triangles[height] = flat
+	var most: float = 0.0
+	for height: int in areas:
+		if height > 5:
+			most = maxf(most, float(areas[height]))
+	# A slab's top and underside have the same area: take the highest flat
+	# level that is about as big as the biggest one.
 	var best: int = -1
 	for height: int in areas:
-		if height > 5 and (best < 0 or float(areas[height]) > float(areas[best])):
+		if height > 5 and float(areas[height]) >= most * 0.6 and height > best:
 			best = height
 	if best < 0:
 		return _bounds_of(holder, holder.transform)
@@ -658,26 +668,165 @@ func _top_surface(node: Node3D) -> AABB:
 	return top
 
 
-## A smaller model than the original: dressing that would hang over its edge
-## slides back onto it, and dressing wider than the new top is hidden.
-func _keep_decor_on_top(node: Node3D) -> void:
-	var top: AABB = _top_surface(node)
-	if top.size == Vector3.ZERO:
+## Things on a piece's top. With a chosen model (fit_to_model) the dressing
+## slides back onto its top if it would hang over, is pulled in on round tops
+## and hides if wider than the top. With any piece, nothing overlaps: the
+## loose things standing there (riders: a photo camera, the computer) keep
+## their spots and the dressing moves aside along the top, or hides if there
+## is no room. Dressing that touches (a laptop's screen and base, a pot and
+## its pens) moves as one.
+## Dressing thinner than this is a cloth (a table runner).
+const CLOTH_HEIGHT: float = 0.02
+
+
+func _settle_top(place_id: String, fit_to_model: bool) -> void:
+	if not has_place(place_id):
 		return
+	var node: Node3D = place_node(place_id)
+	var footprint: Vector3 = node.get_meta("footprint", Vector3.ONE)
+	var top: AABB = _top_surface(node) if fit_to_model else AABB(Vector3(-footprint.x / 2.0, footprint.y, -footprint.z / 2.0), Vector3(footprint.x, 0.0, footprint.z))
+	if fit_to_model and top.size == Vector3.ZERO:
+		return
+	if not fit_to_model:
+		_last_top_fill = 1.0
+	var to_local: Transform3D = node.global_transform.affine_inverse()
+	var taken: Array[AABB] = []
+	for rider_variant: Variant in _riders.get(place_id, []):
+		if is_instance_valid(rider_variant):
+			var rider_box: AABB = _box_above(rider_variant as Node3D, to_local, top.position.y)
+			if rider_box.size != Vector3.ZERO:
+				taken.append(rider_box)
+	var queue: Array = _top_clusters(node, to_local, top.position.y)
+	while not queue.is_empty():
+		var cluster: Array = queue.pop_front()
+		var box: AABB = cluster[0]
+		var shift: Vector2 = Vector2.ZERO
+		if fit_to_model:
+			shift = _shift_into(top, box)
+			if shift.x == INF:
+				# A runner longer than the new top: put away only the flat
+				# cloths, and keep the vase that stood on them if it fits.
+				var rest: Array = _without_cloths(cluster, to_local, top.position.y)
+				if (rest[1] as Array).size() < (cluster[1] as Array).size():
+					# Without the cloth the things on it may stand apart.
+					queue.append_array(_group_touching(rest[1], to_local, top.position.y))
+					continue
+			if shift.x == INF:
+				_hide_cluster(cluster)
+				continue
+			shift += _round_top_pull(top, box, shift)
+		var moved: AABB = AABB(box.position + Vector3(shift.x, 0.0, shift.y), box.size)
+		var free: Variant = _free_spot(top, moved, taken)
+		if free == null:
+			_hide_cluster(cluster)
+			continue
+		shift += free as Vector2
+		moved.position += Vector3((free as Vector2).x, 0.0, (free as Vector2).y)
+		taken.append(moved)
+		for member: Node3D in cluster[1]:
+			member.position.x += shift.x
+			member.position.z += shift.y
+
+
+## A cluster without its flat cloths (hidden): [box of the rest, the rest].
+func _without_cloths(cluster: Array, to_local: Transform3D, top_y: float) -> Array:
+	var box: AABB = AABB()
+	var rest: Array[Node3D] = []
+	for member: Node3D in cluster[1]:
+		var member_box: AABB = _box_above(member, to_local, top_y)
+		if member_box.size.y < CLOTH_HEIGHT:
+			member.visible = false
+			continue
+		rest.append(member)
+		box = member_box if box.size == Vector3.ZERO else box.merge(member_box)
+	return [box, rest]
+
+
+func _hide_cluster(cluster: Array) -> void:
+	for member: Node3D in cluster[1]:
+		member.visible = false
+
+
+## The visible dressing on a place's top in touching groups: [box, members].
+func _top_clusters(node: Node3D, to_local: Transform3D, top_y: float) -> Array:
+	var dressing: Array[Node3D] = []
 	for child: Node in node.get_children():
 		if not child is Node3D or str(child.get_meta("furniture_part", "")) != "decor" or not (child as Node3D).visible or not child.has_meta("furnish_on_top"):
 			continue
-		var child_3d: Node3D = child
-		var box: AABB = _bounds_of(child_3d, child_3d.transform)
+		dressing.append(child as Node3D)
+	return _group_touching(dressing, to_local, top_y)
+
+
+## Groups things into touching clusters: [box, members].
+func _group_touching(things: Array, to_local: Transform3D, top_y: float) -> Array:
+	var clusters: Array = []
+	for thing: Node3D in things:
+		var box: AABB = _box_above(thing, to_local, top_y)
 		if box.size == Vector3.ZERO:
 			continue
-		var shift: Vector2 = _shift_into(top, box)
-		if shift.x == INF:
-			child_3d.visible = false
+		var members: Array[Node3D] = [thing]
+		var index: int = 0
+		while index < clusters.size():
+			var other: AABB = clusters[index][0]
+			if _flat_overlap(box.grow(0.02), other):
+				box = box.merge(other)
+				members.append_array(clusters[index][1])
+				clusters.remove_at(index)
+				index = 0
+				continue
+			index += 1
+		clusters.append([box, members])
+	return clusters
+
+
+## The outline (place space) of a node's meshes that lie on or above top_y
+## (thin cloths count; a
+## computer's tower under the desk does not count).
+func _box_above(target: Node3D, to_local: Transform3D, top_y: float) -> AABB:
+	var result: AABB = AABB()
+	var meshes: Array[Node] = target.find_children("*", "MeshInstance3D", true, false)
+	if target is MeshInstance3D:
+		meshes.append(target)
+	for found: Node in meshes:
+		var mesh_instance: MeshInstance3D = found
+		if mesh_instance.mesh == null or not mesh_instance.is_visible_in_tree():
 			continue
-		shift += _round_top_pull(top, box, shift)
-		child_3d.position.x += shift.x
-		child_3d.position.z += shift.y
+		var box: AABB = (to_local * mesh_instance.global_transform) * mesh_instance.get_aabb()
+		if box.end.y < top_y - 0.005 or box.position.y < top_y - 0.1:
+			continue
+		result = box if result.size == Vector3.ZERO else result.merge(box)
+	return result
+
+
+static func _flat_overlap(a: AABB, b: AABB) -> bool:
+	return a.position.x < b.end.x and b.position.x < a.end.x and a.position.z < b.end.z and b.position.z < a.end.z
+
+
+## The smallest move (x, z) along the top's long side that frees a box from
+## the taken spots while keeping it on the top; Vector2.ZERO if it is free,
+## null if there is no room.
+func _free_spot(top: AABB, box: AABB, taken: Array[AABB]) -> Variant:
+	var clear: Callable = func(candidate: AABB) -> bool:
+		for other: AABB in taken:
+			if _flat_overlap(candidate.grow(-0.005), other):
+				return false
+		return true
+	if clear.call(box):
+		return Vector2.ZERO
+	var axis: int = 0 if top.size.x >= top.size.z else 2
+	var options: Array[float] = []
+	for other: AABB in taken:
+		options.append(other.position[axis] - 0.02 - box.end[axis])
+		options.append(other.end[axis] + 0.02 - box.position[axis])
+	options.sort_custom(func(a: float, b: float) -> bool: return absf(a) < absf(b))
+	for move: float in options:
+		var candidate: AABB = box
+		candidate.position[axis] += move
+		if candidate.position[axis] < top.position[axis] - 0.02 or candidate.end[axis] > top.end[axis] + 0.02:
+			continue
+		if clear.call(candidate):
+			return Vector2(move, 0.0) if axis == 0 else Vector2(0.0, move)
+	return null
 
 
 ## How far (x, z) a box must move to lie within top's outline; INF when it
@@ -735,6 +884,47 @@ func _round_top_pull(top: AABB, box: AABB, shift: Vector2) -> Vector2:
 	return offset / reach - offset
 
 
+## A chair that stands at a place only while a library model is chosen there
+## (the original piece has its own seats, like the picnic table's benches).
+## side: -1 behind the table, 1 in front; slot: -1 left, 1 right.
+static func add_extra_seat(place: Node3D, asset_id: String, side: int, slot: int) -> void:
+	var scene: PackedScene = load(ASSET_CATALOG.scene_path(asset_id)) as PackedScene if ASSET_CATALOG.scene_path(asset_id) != "" else null
+	if scene == null:
+		push_warning("Extra seat model %s is missing." % asset_id)
+		return
+	var seat: Node3D = scene.instantiate() as Node3D
+	seat.name = "ExtraSeat_%d_%d" % [side + 1, slot + 1]
+	seat.set_meta("furniture_part", "extra_seat")
+	seat.set_meta("seat_side", side)
+	seat.set_meta("seat_slot", slot)
+	seat.visible = false
+	place.add_child(seat)
+
+
+## Sets the extra chairs around the chosen model's top: two a side on a long
+## table, one a side on a small one, each facing the table.
+func _place_extra_seats(node: Node3D) -> void:
+	var top: AABB = _top_surface(node)
+	if top.size == Vector3.ZERO:
+		return
+	var centre: Vector3 = top.get_center()
+	var two_a_side: bool = top.size.x >= 1.1
+	for child: Node in node.get_children():
+		if str(child.get_meta("furniture_part", "")) != "extra_seat":
+			continue
+		var seat: Node3D = child
+		var side: int = int(seat.get_meta("seat_side", 1))
+		var slot: int = int(seat.get_meta("seat_slot", 0))
+		if not two_a_side and slot > 0:
+			seat.visible = false
+			continue
+		var x: float = centre.x + (float(slot) * top.size.x * 0.25 if two_a_side else 0.0)
+		var z: float = (top.end.z + 0.18) if side > 0 else (top.position.z - 0.18)
+		seat.position = Vector3(x, 0.0, z)
+		# Library models face +Z: the chair in front turns round to face the table.
+		seat.rotation.y = PI if side > 0 else 0.0
+
+
 ## Marks a loose thing that stands on furniture (its origin's height minus
 ## bottom is where it touches): it follows the piece chosen under it.
 static func add_rider(node: Node3D, bottom: float) -> void:
@@ -762,6 +952,7 @@ func _attach_riders() -> void:
 				_riders[place_id] = list
 				_fit_collision(place_id)
 				_place_riders(place_id)
+				_settle_top(place_id, str(_shown.get(place_id, ORIGINAL)) != ORIGINAL and str(kind_rule(place_kind(place_id)).get("decor", "move")) == "move")
 				break
 
 

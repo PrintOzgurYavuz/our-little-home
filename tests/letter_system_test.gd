@@ -248,8 +248,12 @@ func _run_tests() -> void:
 	if not title_buttons.is_empty():
 		(title_buttons[0] as Button).pressed.emit()
 		_check(letter_ui.is_viewer_open and not letter_ui._viewer_edit_button.visible and not letter_ui._viewer_take_button.visible, "A letter from the list should only be read.")
+		_check(letter_ui._viewer_back_button.visible and not letter_ui._viewer_close_button.visible, "A letter from the list offers only Return to letters.")
 		letter_ui._back_from_viewer()
 		_check(letter_ui._titles_panel.visible and not letter_ui.is_viewer_open, "Back should return to the titles.")
+		(title_buttons[0] as Button).pressed.emit()
+		UIManager.close_topmost_overlay()
+		_check(letter_ui.is_open and letter_ui._titles_panel.visible and not letter_ui.is_viewer_open, "Esc on a letter from the list should return to the titles.")
 	letter_ui.close_ui()
 	letter_ui.close_ui()
 	AppManager.set_paused(true)
