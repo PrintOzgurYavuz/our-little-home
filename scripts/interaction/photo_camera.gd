@@ -6,12 +6,38 @@ class_name PhotoCamera
 const FOOTPRINT: Vector3 = Vector3(0.36, 0.28, 0.26)
 ## The model's bottom, under the body's centre.
 const BOTTOM: Vector3 = Vector3(0.0, -0.09, 0.0)
+const MODEL_DIR: String = "res://assets/models/special/%s.glb"
+const SCENE_MODEL: String = "camera_retro_01"
+
+## The camera model this one shows (each room has its own, see house.tscn).
+@export var model_id: String = SCENE_MODEL
 
 
 func _ready() -> void:
 	display_name = "Camera"
 	interaction_prompt = "Choose a photo"
+	_use_model()
 	_become_furniture_place()
+
+
+## Swaps the scene's retro camera for this camera's own model, keeping its
+## transform (every camera model shares the lens -Z, centred-body convention).
+func _use_model() -> void:
+	if model_id == SCENE_MODEL or model_id == "":
+		return
+	var old: Node3D = get_node_or_null("CameraModel") as Node3D
+	var scene: PackedScene = load(MODEL_DIR % model_id) as PackedScene
+	if old == null or scene == null:
+		push_error("Photo camera model %s could not be loaded." % model_id)
+		return
+	var model: Node3D = scene.instantiate() as Node3D
+	model.transform = old.transform
+	var index: int = old.get_index()
+	remove_child(old)
+	old.free()
+	model.name = "CameraModel"
+	add_child(model)
+	move_child(model, index)
 
 
 ## In the house, the camera's look is a furniture place ("photo_camera_<room>")
@@ -29,7 +55,9 @@ func _become_furniture_place() -> void:
 	if places.has_place(place_id):
 		return
 	# The lens points -Z, so the back is +Z.
-	FurniturePlaces.wrap_place(self, model.get_index(), place_id, "photo_camera", "Photo camera", room, BOTTOM, FOOTPRINT, Vector3(0.0, 0.0, 1.0))
+	var place: Node3D = FurniturePlaces.wrap_place(self, model.get_index(), place_id, "photo_camera", "Photo camera", room, BOTTOM, FOOTPRINT, Vector3(0.0, 0.0, 1.0))
+	# The original is itself a library model, so it is not offered twice.
+	place.set_meta("original_asset", model_id)
 	places.collect_places.call_deferred()
 
 

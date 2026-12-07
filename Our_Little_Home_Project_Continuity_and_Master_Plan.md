@@ -2610,3 +2610,17 @@ several Christmas tree choices in the house and some Christmas decoration.
     problem, not this batch.
 -   Not done: a "none" choice to take the Christmas pieces away after the
     holidays (each place shows a piece; another tree can be chosen).
+
+### 7 December 2026 --- Every room shows its own photo camera model
+
+-   The five Blender cameras were in the library but all nine photo cameras
+    still showed the retro SLR; the others appeared only after a swap in the
+    Home Studio.
+-   `PhotoCamera` has `model_id`; it swaps the scene's retro model for that
+    model before becoming a furniture place, and marks it `original_asset`
+    so the studio does not offer it twice. `house.tscn` sets: kitchen and
+    upper hall cream compact, study and boy rangefinder, hall and master
+    sage digital, girl and balcony pink instant, living room retro SLR.
+-   Studio "Original" thumbnails of the cameras redrawn.
+-   Test: `design_studio_test` checks all five models appear and no camera
+    offers its own model.

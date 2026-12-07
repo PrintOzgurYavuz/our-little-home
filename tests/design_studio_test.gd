@@ -335,6 +335,7 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 ## Blender cameras); the body that is clicked for photos stays.
 func _check_photo_cameras(studio: DesignStudio) -> void:
 	var places: FurniturePlaces = get_tree().get_first_node_in_group(FurniturePlaces.GROUP) as FurniturePlaces
+	var models: Dictionary = {}
 	for room: String in ["living", "kitchen", "study", "hall", "master", "girl", "boy", "uphall", "balcony"]:
 		var place_id: String = "photo_camera_" + room
 		_check(places.has_place(place_id), "The %s camera should be a furniture place." % room)
@@ -342,6 +343,9 @@ func _check_photo_cameras(studio: DesignStudio) -> void:
 			continue
 		_check(places.candidates(place_id).size() >= 4, "The %s camera should offer the camera models (%d)." % [room, places.candidates(place_id).size()])
 		_check(places.place_node(place_id).get_parent() is PhotoCamera, "The %s camera place should sit inside the clickable camera." % room)
+		models[str(places.place_node(place_id).get_meta("original_asset", ""))] = true
+		_check(not str(places.place_node(place_id).get_meta("original_asset", "")) in places.candidates(place_id), "The %s camera should not offer its own model twice." % room)
+	_check(models.size() == 5, "The rooms should show all five camera models (%d)." % models.size())
 	var kitchen: String = "photo_camera_kitchen"
 	if not places.has_place(kitchen):
 		return
