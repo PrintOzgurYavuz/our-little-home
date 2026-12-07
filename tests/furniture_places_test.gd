@@ -86,8 +86,9 @@ func _check_places() -> void:
 		_check(_places.place_room(place_id) != "", "Place '%s' must be in a room." % place_id)
 		_check(_places.shown_choice(place_id) == "", "Place '%s' must start with its original piece." % place_id)
 	_check(empty.is_empty(), "Places without any model that fits: %s" % ", ".join(empty))
-	# The staircase is a piece of the Staircase room whose surfaces change.
-	_check("staircase" in _places.places_in_room("stair"), "The stairs should be a piece of the Staircase room.")
+	# The staircase is a piece of the entrance hall whose surfaces change.
+	_check("staircase" in _places.places_in_room("hall"), "The stairs should be a piece of the entrance hall.")
+	_check(not "stair" in (load("res://scripts/house/villa_decor.gd") as GDScript).call("room_ids"), "The staircase has no room card of its own.")
 	var stair_materials: CustomizableObject = _places.materials_object("staircase")
 	_check(stair_materials != null and stair_materials.slot_ids().size() >= 2, "The stairs should offer materials (got %s)." % (str(stair_materials.slot_ids()) if stair_materials != null else "none"))
 	_check(_places.place_room("sofa") == "living", "The sofa is in the living room.")

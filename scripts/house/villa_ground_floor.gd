@@ -1159,10 +1159,10 @@ func _build_staircase() -> void:
 	# kept in case they are wanted back.
 	# Owner's wish (7 Dec 2026): no wall under the stairs; the space under
 	# them is open, with a painted sloped underside.
-	# The staircase is a piece of the Staircase room in the Home Studio: its
+	# The staircase is a piece of the entrance hall in the Home Studio: its
 	# risers, treads, runner and rods take other materials there.
 	FurniturePlaces.wrap_place(
-		self, stair_body.get_index(), "staircase", "staircase", "Staircase", "stair",
+		self, stair_body.get_index(), "staircase", "staircase", "Staircase", "hall",
 		Vector3((start_x + end_x) / 2.0, 0.0, z_center), Vector3(run, rise, width), Vector3(0.0, 0.0, 1.0)
 	)
 	_add_stair_underside(stair_body, start_x, end_x, low_z, high_z, rise, ramp_basis, ramp_length, stair_material)

@@ -118,6 +118,12 @@ func _check_villa() -> void:
 	_check(_paint_nodes("master")[0].material_override == FINISH_LIBRARY.get_material("wall_damask"), "A saved choice must repaint the villa at once.")
 	_check(_floor_meshes("master")[0].material_override == FINISH_LIBRARY.get_material("floor_carpet_navy"), "A saved floor choice must show at once.")
 	SaveManager.set_room_finish("master", "", "")
+	# The staircase is painted with the entrance hall.
+	var stair_paint: Array[MeshInstance3D] = _paint_nodes("stair")
+	_check(not stair_paint.is_empty(), "The staircase walls should have paint layers.")
+	VILLA_DECOR.apply_room(get_tree(), "hall", "wall_damask", "")
+	_check(not stair_paint.is_empty() and stair_paint[0].material_override == FINISH_LIBRARY.get_material("wall_damask"), "The hall's wall finish should reach the staircase walls.")
+	VILLA_DECOR.apply_saved(get_tree())
 	_check(_paint_nodes("master")[0].material_override == HOUSE_MATERIALS.get_material("paint_master"), "Clearing a choice brings the original back.")
 	var layout: Dictionary = villa.get("layout_data") if villa != null else {}
 	var living_room: Dictionary = (layout["rooms"]["0"] as Array).filter(func(r: Dictionary) -> bool: return r["id"] == "living")[0]

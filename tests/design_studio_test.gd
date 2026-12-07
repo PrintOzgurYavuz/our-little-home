@@ -71,6 +71,8 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	_check(SaveManager.design_write_guard.is_valid(), "The studio should guard choice writes.")
 	await studio.open_studio()
 	_check(studio.is_open and studio.screen == "rooms", "The studio should open on the room cards.")
+	var town: Node3D = get_tree().get_first_node_in_group("villa_neighbourhood") as Node3D
+	_check(town == null or not town.visible, "The town around the plot should be hidden in the Home Studio.")
 	_check(studio.lock.state == "editing", "The first person at the computer should get the lock (got %s)." % studio.lock.state)
 	var ids: Array[String] = []
 	for room: Dictionary in studio.rooms:
@@ -115,6 +117,9 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	_check(DesignRoomView.key_of(picked) == "place:sofa", "Pointing at the sofa should find it (found %s)." % DesignRoomView.key_of(picked))
 	studio.hover_at(point)
 	_check(view.get_hovered() == "place:sofa" and view.has_overlay("place:sofa"), "Hovering should highlight the sofa.")
+	studio._view_input.mouse_exited.emit()
+	_check(view.get_hovered() == "" and not view.has_overlay("place:sofa"), "Moving onto a panel should clear the glow.")
+	studio.hover_at(point)
 	studio.click_at(point)
 	_check(studio.selected.get("id", "") == "sofa" and studio.find_child("ObjectPanel", true, false).visible, "Clicking should open the sofa's panel.")
 	_check(not view.has_overlay("place:sofa"), "The chosen sofa should show its own colours, not the glow.")
@@ -325,6 +330,8 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 
 	# Leaving: everything cut away comes back; the player's camera returns.
 	await studio._close_now()
+	var town_after: Node3D = get_tree().get_first_node_in_group("villa_neighbourhood") as Node3D
+	_check(town_after != null and town_after.visible, "The town should come back when the studio closes.")
 	_check(not studio.is_open and player_camera.current, "Leaving should give the player's camera back.")
 	var leftover: int = 0
 	for node: Node in find_children("*", "GeometryInstance3D", true, false):

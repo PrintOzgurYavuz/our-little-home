@@ -47,6 +47,7 @@ func _ready() -> void:
 	_build_boundary(plot, _rect(site.get("driveway")))
 	var neighbourhood: Node3D = NEIGHBOURHOOD.new()
 	neighbourhood.name = "Neighbourhood"
+	neighbourhood.add_to_group("villa_neighbourhood")
 	add_child(neighbourhood)
 	neighbourhood.build(Rect2(-_origin, plot))
 	_build_neighbour_collision(neighbourhood, NEIGHBOURHOOD.walk_limits(Rect2(-_origin, plot)))

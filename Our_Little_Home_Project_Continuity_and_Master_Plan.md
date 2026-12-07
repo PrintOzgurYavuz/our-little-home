@@ -2671,8 +2671,13 @@ several Christmas tree choices in the house and some Christmas decoration.
     out where the headroom is under 1.95 m. Over the stairs the wall header
     showed as a sandy strip with a 1 cm sky line on top; it is now painted
     like the staircase walls (`RoomPaint_stair_header`).
--   The staircase is a piece of the Staircase room in the Home Studio
-    (`staircase` place, materials only: risers, treads, runner, rods).
+-   The staircase is a piece of the entrance hall in the Home Studio
+    (`staircase` place, materials only: risers, treads, runner, rods). The
+    separate Staircase room card is gone; the stair walls and floor take the
+    hall's finishes (`VillaDecor.MERGED_INTO`).
+-   Home Studio: the town around the plot is hidden while the studio is open
+    (group `villa_neighbourhood`), and the glow under the mouse goes away when
+    the mouse moves onto a panel.
 -   The birthday gift stands on the kitchen dining table (was on the balcony)
     and follows the table when it is changed.
 -   Memory Shelf: a photo opened from the gallery stays open in the pause menu

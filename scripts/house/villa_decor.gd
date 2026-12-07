@@ -14,13 +14,15 @@ const ROOMS: Array = [
 	["study", "Study", 0],
 	["hall", "Entrance hall", 0],
 	["wc", "Guest WC", 0],
-	["stair", "Staircase", 0],
 	["master", "Main bedroom", 1],
 	["girl", "Girl's room", 1],
 	["boy", "Boy's room", 1],
 	["ensuite", "En-suite", 1],
 	["uphall", "Landing", 1],
 ]
+## Parts of the plan painted together with another room: the staircase is
+## part of the entrance hall in the Home Studio (one card, one finish).
+const MERGED_INTO: Dictionary = {"stair": "hall"}
 ## The look every room had before Decorate existed.
 const ORIGINAL_WALL: Dictionary = {
 	"living": "paint_living", "kitchen": "paint_kitchen", "study": "paint_study",
@@ -68,18 +70,22 @@ static func apply_room(tree: SceneTree, room_id: String, wall_id: String, floor_
 	var wall_mat: Material = wall_material(room_id, wall_id)
 	if wall_mat != null:
 		for node: Node in tree.get_nodes_in_group("villa_room_paint"):
-			if node is MeshInstance3D and str(node.get_meta("room_id", "")) == room_id:
+			if node is MeshInstance3D and _paints_as(str(node.get_meta("room_id", ""))) == room_id:
 				(node as MeshInstance3D).material_override = wall_mat
 				changed += 1
 	var floor_mat: Material = floor_material(room_id, floor_id)
 	for node: Node in tree.get_nodes_in_group("villa_floors"):
-		if str(node.get_meta("room_id", "")) != room_id:
+		if _paints_as(str(node.get_meta("room_id", ""))) != room_id:
 			continue
 		var mesh: MeshInstance3D = node.get_node_or_null("MeshInstance3D") as MeshInstance3D
 		if mesh != null:
 			mesh.material_override = floor_mat
 			changed += 1
 	return changed
+
+
+static func _paints_as(node_room: String) -> String:
+	return str(MERGED_INTO.get(node_room, node_room))
 
 
 ## Paints every room the way SaveManager remembers it (or the original look).

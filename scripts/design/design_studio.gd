@@ -143,6 +143,9 @@ func _exit_tree() -> void:
 # --- Opening and closing ----------------------------------------------------------
 
 ## Opens the studio on the room cards, or straight on a piece (place id).
+const TOWN_GROUP: String = "villa_neighbourhood"
+
+
 func open_studio(focus_place: String = "") -> void:
 	if is_open:
 		return
@@ -154,6 +157,7 @@ func open_studio(focus_place: String = "") -> void:
 	_player_camera = get_viewport().get_camera_3d()
 	rooms = DesignRooms.collect(places)
 	is_open = true
+	_set_town_hidden(true)
 	show()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	_touched_objects = []
@@ -210,6 +214,7 @@ func _close_now() -> void:
 	if is_instance_valid(_picture_view):
 		_picture_view.leave()
 	_leave_room()
+	_set_town_hidden(false)
 	camera.current = false
 	if is_instance_valid(_player_camera):
 		_player_camera.current = true
@@ -579,6 +584,24 @@ func _on_view_input(event: InputEvent) -> void:
 		else:
 			hover_at(motion.position)
 		_view_input.accept_event()
+
+
+## Nothing under the mouse any more (it went onto a panel).
+func clear_hover() -> void:
+	if _drag_button != 0:
+		return
+	room_view.set_hovered("")
+	if in_zone_overview():
+		_set_hovered_zone("")
+	_hover_tip.hide()
+
+
+## The town around the plot is not part of the house: it is hidden while
+## the Home Studio is open so only the house and garden show.
+func _set_town_hidden(hidden: bool) -> void:
+	for node: Node in get_tree().get_nodes_in_group(TOWN_GROUP):
+		if node is Node3D:
+			(node as Node3D).visible = not hidden
 
 
 func hover_at(screen_point: Vector2) -> void:
@@ -1300,6 +1323,8 @@ func _build_interface() -> void:
 	_view_input.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_view_input.mouse_filter = Control.MOUSE_FILTER_STOP
 	_view_input.gui_input.connect(_on_view_input)
+	# Moving onto a panel (the piece's options) leaves the room: no glow stays.
+	_view_input.mouse_exited.connect(clear_hover)
 	_room_screen.add_child(_view_input)
 	var top: PanelContainer = PanelContainer.new()
 	top.name = "TopBar"
