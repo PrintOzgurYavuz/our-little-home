@@ -117,6 +117,14 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	_check(view.get_hovered() == "place:sofa" and view.has_overlay("place:sofa"), "Hovering should highlight the sofa.")
 	studio.click_at(point)
 	_check(studio.selected.get("id", "") == "sofa" and studio.find_child("ObjectPanel", true, false).visible, "Clicking should open the sofa's panel.")
+	_check(not view.has_overlay("place:sofa"), "The chosen sofa should show its own colours, not the glow.")
+	var finishes: Array[Dictionary] = DesignStudio.FINISH_LIBRARY.walls()
+	finishes.append_array(DesignStudio.FINISH_LIBRARY.floors())
+	var missing: Array[String] = []
+	for entry: Dictionary in finishes:
+		if not studio._finish_icon(str(entry["id"])).resource_path.ends_with("finishes/%s.png" % entry["id"]):
+			missing.append(str(entry["id"]))
+	_check(missing.is_empty(), "Every wall and floor finish should show a piece of itself (missing %s)." % ", ".join(missing))
 	# The original piece shows its own picture, not a placeholder.
 	var original_tile: Button = studio.find_child("Model_original", true, false) as Button
 	_check(original_tile != null and original_tile.icon != null and original_tile.icon.resource_path.ends_with("originals/sofa.png"), "The sofa's Original tile should show the original sofa (got %s)." % (original_tile.icon.resource_path if original_tile != null and original_tile.icon != null else "nothing"))

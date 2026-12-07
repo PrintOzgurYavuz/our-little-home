@@ -262,6 +262,12 @@ func open_letter_mailbox() -> void:
 		_letter_ui.open_mailbox()
 
 
+## The pause menu's Letters: only the titles; a click reads one.
+func open_letter_titles() -> void:
+	if is_instance_valid(_letter_ui):
+		_letter_ui.open_letter_titles()
+
+
 func open_letter_viewer(letter_id: String) -> void:
 	if is_instance_valid(_letter_ui):
 		_letter_ui.open_letter_viewer(letter_id)

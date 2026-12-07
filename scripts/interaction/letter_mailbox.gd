@@ -8,6 +8,7 @@ class_name LetterMailbox
 func _ready() -> void:
 	display_name = "Writing paper"
 	interaction_prompt = "Write a letter"
+	FurniturePlaces.add_rider(self, 0.0)
 
 
 func interact(interactor: Node) -> void:

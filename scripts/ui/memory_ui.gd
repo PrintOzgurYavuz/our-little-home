@@ -11,6 +11,9 @@ const INK_COLOR: Color = Color(0.20, 0.17, 0.15, 1.0)
 const VIEWER_IMAGE_MAX: Vector2 = Vector2(620, 440)
 const VIEWER_REST_TILT: float = -2.2
 const VIEWER_ROTATE_SPEED: float = 55.0
+const GALLERY_COLUMNS: int = 4
+const GALLERY_CARD: Vector2 = Vector2(205, 185)
+const GALLERY_PICTURE_WIDTH: int = 360
 
 var is_open: bool = false
 var is_viewer_open: bool = false
@@ -30,6 +33,9 @@ var _library_panel: PanelContainer
 var _viewer_panel: PanelContainer
 var _editor_panel: PanelContainer
 var _memory_list: VBoxContainer
+var _gallery: GridContainer
+## "id|image_ref" -> small photo texture for the gallery.
+var _gallery_cache: Dictionary = {}
 var _status_label: Label
 var _title_edit: LineEdit
 var _description_edit: TextEdit
@@ -213,26 +219,34 @@ func _build_interface() -> void:
 
 	_library_panel = _make_panel("MemoryLibrary", Vector2(940, 560))
 	var library_contents: VBoxContainer = _make_column(_library_panel, 16)
-	_add_heading(library_contents, "The Memory Shelf", "Your photos and stories are stored on this device.")
+	_add_heading(library_contents, "The Memory Shelf", "Your photos. Click one to see it large.")
 	var library_body: HBoxContainer = HBoxContainer.new()
 	library_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	library_body.add_theme_constant_override("separation", 20)
 	library_contents.add_child(library_body)
 
-	var list_panel: PanelContainer = PanelContainer.new()
-	list_panel.custom_minimum_size.x = 340
-	list_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	library_body.add_child(list_panel)
-	var list_scroll: ScrollContainer = ScrollContainer.new()
-	list_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	list_panel.add_child(list_scroll)
-	_memory_list = VBoxContainer.new()
-	_memory_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_memory_list.add_theme_constant_override("separation", 8)
-	list_scroll.add_child(_memory_list)
+	# A gallery: every photo as a small picture with its title under it.
+	var gallery_scroll: ScrollContainer = ScrollContainer.new()
+	gallery_scroll.name = "GalleryScroll"
+	gallery_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gallery_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gallery_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	library_body.add_child(gallery_scroll)
+	_gallery = GridContainer.new()
+	_gallery.name = "Gallery"
+	_gallery.columns = GALLERY_COLUMNS
+	_gallery.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_gallery.add_theme_constant_override("h_separation", 14)
+	_gallery.add_theme_constant_override("v_separation", 14)
+	gallery_scroll.add_child(_gallery)
 
+	# The old form stays built (the camera import reports through it) but is
+	# not shown: titles and stories are edited on the large photo (T).
 	var editor_side: VBoxContainer = VBoxContainer.new()
+	editor_side.name = "HiddenEditor"
+	editor_side.hide()
+	_memory_list = VBoxContainer.new()
+	editor_side.add_child(_memory_list)
 	editor_side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	editor_side.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	editor_side.add_theme_constant_override("separation", 10)
@@ -264,7 +278,6 @@ func _build_interface() -> void:
 	_add_button(form_buttons, "Choose photo…", _choose_image)
 	_add_button(form_buttons, "Save memory", _save_editor)
 	_add_button(form_buttons, "Delete…", _request_delete)
-	_add_button(library_contents, "New memory", _new_memory)
 	_library_close_button = _add_button(library_contents, "Close", close_ui)
 
 	_build_photo_inspector()
@@ -661,6 +674,7 @@ func _show_screen(screen: Control) -> void:
 
 
 func _refresh_library() -> void:
+	_refresh_gallery()
 	if _memory_list == null:
 		return
 	for child: Node in _memory_list.get_children():
@@ -685,6 +699,57 @@ func _refresh_library() -> void:
 			)
 			row.add_child(_make_label(placement_label, 12, MUTED_COLOR))
 	_refresh_frame_options(_current_frame_id())
+
+
+func _refresh_gallery() -> void:
+	if _gallery == null:
+		return
+	for child: Node in _gallery.get_children():
+		_gallery.remove_child(child)
+		child.queue_free()
+	var memories: Array[MemoryRecord] = SaveManager.get_all_memories()
+	if memories.is_empty():
+		var empty: Label = _make_label("No photos yet.
+Use a photo camera in the house to add one.", 16, MUTED_COLOR)
+		empty.name = "GalleryEmpty"
+		_gallery.add_child(empty)
+		return
+	for memory: MemoryRecord in memories:
+		var card: Button = Button.new()
+		card.name = "Photo_%s" % memory.id.validate_node_name()
+		card.custom_minimum_size = GALLERY_CARD
+		card.text = memory.title
+		card.clip_text = true
+		card.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		card.icon = _gallery_picture(memory)
+		card.expand_icon = true
+		card.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		card.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		card.tooltip_text = memory.title
+		card.pressed.connect(_open_from_gallery.bind(memory.id))
+		_gallery.add_child(card)
+
+
+## A small copy of a memory's photo for the gallery (cached by id).
+func _gallery_picture(memory: MemoryRecord) -> Texture2D:
+	var key: String = "%s|%s" % [memory.id, memory.image_ref]
+	if _gallery_cache.has(key):
+		return _gallery_cache[key]
+	var texture: ImageTexture = SaveManager.load_memory_image(memory)
+	if texture == null:
+		return null
+	var image: Image = texture.get_image()
+	if image != null and image.get_width() > GALLERY_PICTURE_WIDTH:
+		image.resize(GALLERY_PICTURE_WIDTH, maxi(1, roundi(float(image.get_height()) * GALLERY_PICTURE_WIDTH / float(image.get_width()))), Image.INTERPOLATE_BILINEAR)
+		texture = ImageTexture.create_from_image(image)
+	_gallery_cache[key] = texture
+	return texture
+
+
+func _open_from_gallery(memory_id: String) -> void:
+	var memory: MemoryRecord = SaveManager.get_memory(memory_id)
+	if memory != null:
+		open_photo_viewer(memory)
 
 
 func _refresh_frame_options(selected_frame_id: String) -> void:

@@ -603,9 +603,7 @@ func _on_place_changed(place_id: String) -> void:
 			return
 		_build_place(place_id)
 		_refresh_pick_layers()
-		if was_selected:
-			_apply_overlay(key, _select_material)
-		elif was_hovered:
+		if was_hovered and not was_selected:
 			_apply_overlay(key, _hover_material)
 
 
@@ -676,8 +674,10 @@ func set_selected(key: String) -> void:
 		if _selected == _hovered:
 			_apply_overlay(_selected, _hover_material)
 	_selected = key
+	# The chosen piece shows its real colours while it is edited; only the
+	# pieces under the mouse glow.
 	if _selected != "":
-		_apply_overlay(_selected, _select_material)
+		_clear_overlay(_selected)
 
 
 ## Lights several targets at once (an area's pieces); [] clears them.

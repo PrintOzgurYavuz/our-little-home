@@ -114,7 +114,8 @@ func _build_piece(root: Node3D, entry: Dictionary, floor_height: float, thicknes
 			child.set_meta("furniture_part", "base")
 	var piece_id: String = str(entry["id"])
 	var parts: PackedStringArray = piece_id.split("_")
-	body.set_meta("place_id", piece_id)
+	# Save keys are lower case; the layout ids start with a capital (A01_...).
+	body.set_meta("place_id", piece_id.to_lower())
 	body.set_meta("place_kind", "tv_screen" if art == "tv" else "wall_art")
 	body.set_meta("place_name", "Television" if art == "tv" else ("Mirror" if art == "mirror" else "Picture (%s)" % art.replace("_", " ")))
 	body.set_meta("place_room", parts[1] if parts.size() > 2 else "")

@@ -9,10 +9,17 @@ extends Node3D
 ## renders the house's own original pieces (built in code) into
 ## res://assets/thumbnails/originals/<place id>.png, with their original
 ## materials (the player's choices are not loaded). Never saves game data.
+##   godot --path . --scene res://tools/thumbnails.tscn -- finishes
+## renders a square sample of every wall and floor finish (1.4 m of it, seen
+## straight on) into res://assets/thumbnails/finishes/<finish id>.png.
 
 const ASSET_CATALOG = preload("res://scripts/customization/asset_catalog.gd")
 const OUT_DIR: String = "res://assets/thumbnails/models/"
 const ORIGINALS_DIR: String = "res://assets/thumbnails/originals/"
+const FINISHES_DIR: String = "res://assets/thumbnails/finishes/"
+const FINISH_LIBRARY = preload("res://scripts/house/finish_library.gd")
+## How much of a finish a sample shows (metres).
+const FINISH_SPAN: float = 1.4
 const HOUSE_SCENE: String = "res://scenes/house/house.tscn"
 const EMPTY_SAVE_DIR: String = "user://cache/thumbnail_originals"
 const SIZE: int = 160
@@ -29,6 +36,10 @@ func _ready() -> void:
 	var redo_all: bool = args.size() > 0 and args[0] == "all"
 	var prefix: String = args[1] if args.size() > 1 else ""
 	_build_studio()
+	if args.size() > 0 and args[0] == "finishes":
+		await _render_finishes()
+		get_tree().quit()
+		return
 	if args.size() > 0 and args[0] == "originals":
 		await _render_originals()
 		get_tree().quit()
@@ -141,6 +152,51 @@ func _render_originals() -> void:
 			done += 1
 	print("thumbnails: %d originals rendered of %d places" % [done, ids.size()])
 	house.queue_free()
+
+
+## A flat square of each finish, straight on, in soft even light.
+func _render_finishes() -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(FINISHES_DIR))
+	_viewport.transparent_bg = false
+	# Even, neutral light only, so a sample shows the finish's own colours.
+	for light: Node in _viewport.find_children("*", "DirectionalLight3D", false, false):
+		(light as DirectionalLight3D).visible = false
+	var world: WorldEnvironment = _viewport.find_children("*", "WorldEnvironment", false, false)[0] as WorldEnvironment
+	world.environment.ambient_light_color = Color.WHITE
+	world.environment.ambient_light_energy = 1.0
+	world.environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	_camera.size = FINISH_SPAN
+	_camera.position = Vector3(0.0, 0.0, 3.0)
+	_camera.rotation = Vector3.ZERO
+	_camera.near = 0.1
+	_camera.far = 10.0
+	var done: int = 0
+	var finishes: Array[Dictionary] = FINISH_LIBRARY.walls()
+	finishes.append_array(FINISH_LIBRARY.floors())
+	for entry: Dictionary in finishes:
+		var finish_id: String = str(entry["id"])
+		var plane: MeshInstance3D = MeshInstance3D.new()
+		var quad: QuadMesh = QuadMesh.new()
+		quad.size = Vector2(FINISH_SPAN * 1.2, FINISH_SPAN * 1.2)
+		plane.mesh = quad
+		plane.material_override = FINISH_LIBRARY.get_material(finish_id)
+		plane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# Away from the world origin so world-mapped patterns are not cut at a seam.
+		var holder: Node3D = Node3D.new()
+		holder.position = Vector3(0.37, 1.13, 0.0)
+		holder.add_child(plane)
+		_stage.add_child(holder)
+		_camera.position = holder.position + Vector3(0.0, 0.0, 3.0)
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		var image: Image = _viewport.get_texture().get_image()
+		image.resize(SIZE, SIZE, Image.INTERPOLATE_LANCZOS)
+		if image.save_png(ProjectSettings.globalize_path(FINISHES_DIR + finish_id + ".png")) == OK:
+			done += 1
+		_stage.remove_child(holder)
+		holder.queue_free()
+	print("thumbnails: %d finishes rendered of %d" % [done, finishes.size()])
 
 
 func _render(asset_id: String, path: String) -> bool:

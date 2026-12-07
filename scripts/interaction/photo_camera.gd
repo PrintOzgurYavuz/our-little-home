@@ -18,6 +18,7 @@ func _ready() -> void:
 	interaction_prompt = "Choose a photo"
 	_use_model()
 	_become_furniture_place()
+	FurniturePlaces.add_rider(self, BOTTOM.y)
 
 
 ## Swaps the scene's retro camera for this camera's own model, keeping its

@@ -161,3 +161,4 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
   - Bahçede önce bölge seçiliyor (havuz kenarı, pergola, oturma alanı, köpek kulübesi), tıklayınca yakınlaşıyor.
 - **7 Aralık: Noel.** Salonda ağaç (4 seçenek) ve hediyeler, ön kapıda çelenk (2 seçenek), ön bahçede kardan adam (3 seçenek); hepsi stüdyodan değişiyor.
 - **7 Aralık:** Her odadaki fotoğraf makinesi artık farklı bir model (5 model odalara dağıtıldı).
+- **7 Aralık:** Stüdyoda Apply hep görünüyor, tablolar kaydediliyor, seçili eşya parlamıyor; masalar duvara sırtını veriyor, masa üstündekiler yeni masanın üstünde kalıyor; çalışma odasına mektup masası; duvar ve zemin seçeneklerinde desen örneği; Memory Shelf galeri oldu; Letters yalnızca başlıkları gösteriyor.

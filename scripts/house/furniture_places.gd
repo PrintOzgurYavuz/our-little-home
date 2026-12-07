@@ -44,6 +44,11 @@ const OVERHANG: float = 1.15
 ## piece (a desk with a hutch) has no free top where the old one was, so its
 ## dressing is hidden instead of floating.
 const DECOR_MOVE_LIMIT: float = 0.15
+## Loose things standing on a place (a photo camera, letter paper): they ride
+## on whatever piece is chosen there (see add_rider).
+const RIDER_GROUP: String = "place_rider"
+## How far a rider's bottom may be from a place's top to count as on it.
+const RIDER_REACH: float = 0.2
 const STYLE_ORDER: Array[String] = ["core", "minimalist", "scandinavian", "mid_century", "industrial", "rustic", "bohemian", "modern_luxury", "classic", "vintage", "retro"]
 ## Rooms outside the house, after the Decorate rooms.
 const EXTRA_ROOMS: Array = [["balcony", "Balcony"], ["garden", "Garden and pool"]]
@@ -66,6 +71,10 @@ var _places: Dictionary = {}
 var _shown: Dictionary = {}
 ## place_id -> asset id previewed but not kept
 var _preview: Dictionary = {}
+## place_id -> riders (Node3D) standing on it.
+var _riders: Dictionary = {}
+## How much of its outline the last found top fills (about 0.79 for a round top).
+var _last_top_fill: float = 1.0
 
 
 # --- Rules (static) ------------------------------------------------------------
@@ -234,6 +243,7 @@ func collect_places() -> void:
 		_shown[place_id] = ORIGINAL
 		_add_original_materials(place_id)
 		_show(place_id, _saved_or_original(place_id))
+	_attach_riders()
 
 
 # --- Queries ----------------------------------------------------------------------
@@ -569,6 +579,9 @@ func _show(place_id: String, asset_id: String) -> void:
 	_shown[place_id] = asset_id
 	var decor_rule: String = str(kind_rule(place_kind(place_id)).get("decor", "move"))
 	var footprint: Vector3 = node.get_meta("footprint", Vector3.ONE)
+	# Dressing on the top stands on the model's main flat top (not on a lamp
+	# modelled on it); dressing lower down follows the model's height.
+	var surface_top: float = _top_surface(node).position.y if asset_id != ORIGINAL else -1.0
 	for child: Node in node.get_children():
 		var part: String = str(child.get_meta("furniture_part", ""))
 		if not child is Node3D or part == "":
@@ -580,9 +593,234 @@ func _show(place_id: String, asset_id: String) -> void:
 			if not child_3d.has_meta("furnish_home_y"):
 				child_3d.set_meta("furnish_home_y", child_3d.position.y)
 			var home_y: float = float(child_3d.get_meta("furnish_home_y"))
+			if not child_3d.has_meta("furnish_home"):
+				child_3d.set_meta("furnish_home", child_3d.position)
 			var lift: float = model_top - footprint.y if asset_id != ORIGINAL and decor_rule == "move" else 0.0
+			# Dressing on the floor beside the piece (a waste-paper basket) stays down.
+			if home_y < footprint.y * 0.5:
+				child_3d.set_meta("furnish_on_floor", true)
+				lift = 0.0
+			elif home_y >= footprint.y * 0.9 and lift != 0.0:
+				child_3d.set_meta("furnish_on_top", true)
+				lift = surface_top - footprint.y
 			child_3d.visible = asset_id == ORIGINAL or (decor_rule != "hide" and absf(lift) <= DECOR_MOVE_LIMIT)
+			child_3d.position = child_3d.get_meta("furnish_home") as Vector3
 			child_3d.position.y = home_y + lift
+	if asset_id != ORIGINAL and decor_rule == "move":
+		_keep_decor_on_top(node)
+	_fit_collision(place_id)
+	_place_riders(place_id)
+
+
+## The chosen model's main flat top in the place's own space: the height with
+## the most upward-facing area (a desk's top, not the lamp modelled on it),
+## and that area's outline. No size if no model is chosen.
+func _top_surface(node: Node3D) -> AABB:
+	var holder: Node3D = node.get_node_or_null(CHOICE_NODE) as Node3D
+	if holder == null:
+		return AABB()
+	var to_place: Transform3D = node.global_transform.affine_inverse()
+	var areas: Dictionary = {}
+	var outlines: Dictionary = {}
+	var triangles: Dictionary = {}
+	for found: Node in holder.find_children("*", "MeshInstance3D", true, false):
+		var mesh_instance: MeshInstance3D = found
+		if mesh_instance.mesh == null:
+			continue
+		var transform: Transform3D = to_place * mesh_instance.global_transform
+		var faces: PackedVector3Array = mesh_instance.mesh.get_faces()
+		for index: int in range(0, faces.size() - 2, 3):
+			var a: Vector3 = transform * faces[index]
+			var b: Vector3 = transform * faces[index + 1]
+			var c: Vector3 = transform * faces[index + 2]
+			var normal: Vector3 = (b - a).cross(c - a)
+			var area: float = normal.length() / 2.0
+			if area < 0.00001 or absf(normal.normalized().y) < 0.9:
+				continue
+			var height: int = roundi((a.y + b.y + c.y) / 3.0 * 100.0)
+			areas[height] = float(areas.get(height, 0.0)) + area
+			var outline: AABB = AABB(a, Vector3.ZERO).expand(b).expand(c)
+			outlines[height] = outline if not outlines.has(height) else (outlines[height] as AABB).merge(outline)
+			# Packed arrays are values: change a copy and store it back.
+			var flat: PackedVector2Array = triangles.get(height, PackedVector2Array())
+			flat.append_array([Vector2(a.x, a.z), Vector2(b.x, b.z), Vector2(c.x, c.z)])
+			triangles[height] = flat
+	var best: int = -1
+	for height: int in areas:
+		if height > 5 and (best < 0 or float(areas[height]) > float(areas[best])):
+			best = height
+	if best < 0:
+		return _bounds_of(holder, holder.transform)
+	var top: AABB = outlines[best]
+	_last_top_fill = _coverage(top, triangles[best])
+	top.position.y = float(best) / 100.0
+	top.size.y = 0.0
+	return top
+
+
+## A smaller model than the original: dressing that would hang over its edge
+## slides back onto it, and dressing wider than the new top is hidden.
+func _keep_decor_on_top(node: Node3D) -> void:
+	var top: AABB = _top_surface(node)
+	if top.size == Vector3.ZERO:
+		return
+	for child: Node in node.get_children():
+		if not child is Node3D or str(child.get_meta("furniture_part", "")) != "decor" or not (child as Node3D).visible or not child.has_meta("furnish_on_top"):
+			continue
+		var child_3d: Node3D = child
+		var box: AABB = _bounds_of(child_3d, child_3d.transform)
+		if box.size == Vector3.ZERO:
+			continue
+		var shift: Vector2 = _shift_into(top, box)
+		if shift.x == INF:
+			child_3d.visible = false
+			continue
+		shift += _round_top_pull(top, box, shift)
+		child_3d.position.x += shift.x
+		child_3d.position.z += shift.y
+
+
+## How far (x, z) a box must move to lie within top's outline; INF when it
+## is wider than the top (a small margin may hang over).
+static func _shift_into(top: AABB, box: AABB) -> Vector2:
+	var result: Vector2 = Vector2.ZERO
+	for axis: int in [0, 2]:
+		var low: float = top.position[axis]
+		var high: float = top.end[axis]
+		if box.size[axis] > (high - low) * OVERHANG + 0.02:
+			return Vector2(INF, INF)
+		var move: float = 0.0
+		if box.position[axis] < low:
+			move = low - box.position[axis]
+		elif box.end[axis] > high:
+			move = high - box.end[axis]
+		if axis == 0:
+			result.x = move
+		else:
+			result.y = move
+	return result
+
+
+## How much of an outline a set of flat triangles covers (sampled on a grid;
+## layered faces count once).
+static func _coverage(outline: AABB, triangles: PackedVector2Array) -> float:
+	const STEPS: int = 14
+	var inside: int = 0
+	for i: int in STEPS:
+		for j: int in STEPS:
+			var point: Vector2 = Vector2(
+				outline.position.x + (float(i) + 0.5) / STEPS * outline.size.x,
+				outline.position.z + (float(j) + 0.5) / STEPS * outline.size.z)
+			for t: int in range(0, triangles.size() - 2, 3):
+				if Geometry2D.point_is_inside_triangle(point, triangles[t], triangles[t + 1], triangles[t + 2]):
+					inside += 1
+					break
+	return float(inside) / float(STEPS * STEPS)
+
+
+## On a round or oval top (it fills clearly less than its outline) a thing
+## near a corner of the outline is pulled in towards the middle until it is
+## within the oval.
+func _round_top_pull(top: AABB, box: AABB, shift: Vector2) -> Vector2:
+	if _last_top_fill > 0.9:
+		return Vector2.ZERO
+	var centre: Vector2 = Vector2(top.get_center().x, top.get_center().z)
+	var spot: Vector2 = Vector2(box.get_center().x, box.get_center().z) + shift
+	# A little in from the rim, so nothing stands right on the edge.
+	var radii: Vector2 = Vector2(maxf(0.01, top.size.x * 0.42 - box.size.x / 2.0), maxf(0.01, top.size.z * 0.42 - box.size.z / 2.0))
+	var offset: Vector2 = spot - centre
+	var reach: float = Vector2(offset.x / radii.x, offset.y / radii.y).length()
+	if reach <= 1.0:
+		return Vector2.ZERO
+	return offset / reach - offset
+
+
+## Marks a loose thing that stands on furniture (its origin's height minus
+## bottom is where it touches): it follows the piece chosen under it.
+static func add_rider(node: Node3D, bottom: float) -> void:
+	node.set_meta("rider_bottom", bottom)
+	node.add_to_group(RIDER_GROUP)
+
+
+func _attach_riders() -> void:
+	for rider_node: Node in get_tree().get_nodes_in_group(RIDER_GROUP):
+		if not rider_node is Node3D or rider_node.has_meta("rides_on"):
+			continue
+		var rider: Node3D = rider_node
+		var feet: Vector3 = rider.global_position + Vector3(0.0, float(rider.get_meta("rider_bottom", 0.0)), 0.0)
+		for place_id: String in place_ids():
+			var node: Node3D = place_node(place_id)
+			if node == rider or rider.is_ancestor_of(node) or str(kind_rule(place_kind(place_id)).get("decor", "move")) != "move":
+				continue
+			var footprint: Vector3 = node.get_meta("footprint", Vector3.ONE)
+			var local: Vector3 = node.global_transform.affine_inverse() * feet
+			if absf(local.x) <= footprint.x / 2.0 and absf(local.z) <= footprint.z / 2.0 and absf(local.y - footprint.y) <= RIDER_REACH:
+				rider.set_meta("rides_on", place_id)
+				rider.set_meta("rider_home", rider.global_position)
+				var list: Array = _riders.get(place_id, [])
+				list.append(rider)
+				_riders[place_id] = list
+				_fit_collision(place_id)
+				_place_riders(place_id)
+				break
+
+
+## Puts the riders of a place on its shown piece: lifted to its top and kept
+## within its outline.
+func _place_riders(place_id: String) -> void:
+	if not _riders.has(place_id) or not has_place(place_id):
+		return
+	var node: Node3D = place_node(place_id)
+	var footprint: Vector3 = node.get_meta("footprint", Vector3.ONE)
+	var top: AABB = _top_surface(node) if str(_shown.get(place_id, ORIGINAL)) != ORIGINAL else AABB()
+	var to_local: Transform3D = node.global_transform.affine_inverse()
+	for rider_variant: Variant in _riders[place_id]:
+		if not is_instance_valid(rider_variant):
+			continue
+		var rider: Node3D = rider_variant
+		var home: Vector3 = rider.get_meta("rider_home") as Vector3
+		if top.size == Vector3.ZERO:
+			rider.global_position = home
+			continue
+		var local: Vector3 = to_local * home
+		var size: AABB = _bounds_of(rider, Transform3D())
+		var half: Vector3 = size.size / 2.0
+		var box: AABB = AABB(local - Vector3(half.x, 0.0, half.z), Vector3(size.size.x, 0.0, size.size.z))
+		var shift: Vector2 = _shift_into(top, box)
+		if shift.x == INF:
+			shift = Vector2(top.get_center().x - local.x, top.get_center().z - local.z)
+		local += Vector3(shift.x, top.position.y - footprint.y, shift.y)
+		rider.global_position = node.global_transform * local
+
+
+## A place with things standing on it: its block ("Collision", the original
+## piece's box) ends at the shown piece's top, so a lower table does not hide
+## the camera on it inside the old box.
+func _fit_collision(place_id: String) -> void:
+	if not _riders.has(place_id):
+		return
+	var node: Node3D = place_node(place_id)
+	var body: StaticBody3D = node.get_node_or_null("Collision") as StaticBody3D
+	if body == null:
+		return
+	var holder: CollisionShape3D = body.get_child(0) as CollisionShape3D if body.get_child_count() > 0 else null
+	if holder == null or not holder.shape is BoxShape3D:
+		return
+	if not body.has_meta("furnish_home_size"):
+		holder.shape = holder.shape.duplicate()
+		body.set_meta("furnish_home_size", (holder.shape as BoxShape3D).size)
+		body.set_meta("furnish_home_y", body.position.y)
+	var size: Vector3 = body.get_meta("furnish_home_size")
+	var height: float = size.y
+	if str(_shown.get(place_id, ORIGINAL)) != ORIGINAL:
+		height = maxf(0.05, _top_surface(node).position.y)
+	(holder.shape as BoxShape3D).size = Vector3(size.x, height, size.z)
+	body.position.y = float(body.get_meta("furnish_home_y")) - size.y / 2.0 + height / 2.0
+
+
+## The place a rider stands on ("" if none).
+func rider_place(rider: Node3D) -> String:
+	return str(rider.get_meta("rides_on", "")) if is_instance_valid(rider) else ""
 
 
 ## Builds the model at the place. Returns the height of its top, or -1.

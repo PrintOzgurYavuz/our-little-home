@@ -37,6 +37,10 @@ var opened_from_pause_menu: bool = false
 var _selected_id: String = ""
 var _pending_delete_id: String = ""
 var _return_to_mailbox: bool = false
+## Opened from the Letters list (pause menu): reading only, back to the list.
+var _return_to_titles: bool = false
+var _titles_panel: PanelContainer
+var _titles_list: VBoxContainer
 var _previewing_editor: bool = false
 
 var _backdrop: ColorRect
@@ -93,6 +97,7 @@ func _exit_tree() -> void:
 func open_mailbox() -> void:
 	is_open = true
 	is_viewer_open = false
+	_return_to_titles = false
 	opened_from_pause_menu = AppManager.is_paused
 	_previewing_editor = false
 	_selected_id = ""
@@ -103,8 +108,61 @@ func open_mailbox() -> void:
 	AudioManager.play_effect(ProceduralAudio.paper(), AudioManager.SFX_BUS, "paper", 0.2, 1.1, -4.0)
 
 
+## The Letters list from the pause menu: only the titles of the letters;
+## clicking one reads it. Writing stays at the writing paper in the study.
+func open_letter_titles() -> void:
+	is_open = true
+	is_viewer_open = false
+	_return_to_titles = false
+	opened_from_pause_menu = AppManager.is_paused
+	_previewing_editor = false
+	_show_screen(_titles_panel)
+	_refresh_titles()
+	AudioManager.play_effect(ProceduralAudio.paper(), AudioManager.SFX_BUS, "paper", 0.2, 1.1, -4.0)
+
+
+func _refresh_titles() -> void:
+	if _titles_list == null:
+		return
+	for child: Node in _titles_list.get_children():
+		_titles_list.remove_child(child)
+		child.queue_free()
+	var any_letters: bool = false
+	for category: Dictionary in SaveManager.get_letter_categories():
+		for letter: LetterRecord in SaveManager.get_letters_for_category(str(category["id"])):
+			any_letters = true
+			var button: Button = Button.new()
+			button.name = "Title_%s" % letter.id.validate_node_name()
+			button.text = letter.title
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			button.custom_minimum_size.y = 44
+			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			button.pressed.connect(_read_from_titles.bind(letter.id))
+			_titles_list.add_child(button)
+	if not any_letters:
+		_titles_list.add_child(_make_label("No letters yet.", 15, MUTED_COLOR))
+
+
+func _read_from_titles(letter_id: String) -> void:
+	_return_to_titles = true
+	open_letter_viewer(letter_id, true)
+
+
+## From the Letters list the letter is only read: no editing, taking or
+## putting away there.
+func _apply_titles_mode() -> void:
+	_viewer_edit_button.visible = not _return_to_titles
+	if _return_to_titles:
+		_viewer_back_button.text = "Back to letters"
+		_viewer_take_button.hide()
+		_viewer_drawer_button.hide()
+
+
 func open_letter_viewer(letter_id: String, from_mailbox: bool = false) -> void:
 	var result: Dictionary = {}
+	if not from_mailbox:
+		_return_to_titles = false
 	var letter: LetterRecord = SaveManager.get_letter(letter_id)
 	if letter == null:
 		push_error("The selected letter is no longer available.")
@@ -128,6 +186,7 @@ func open_letter_viewer(letter_id: String, from_mailbox: bool = false) -> void:
 	_viewer_back_button.text = "Back to the desk"
 	_viewer_back_button.visible = from_mailbox
 	_update_place_buttons(letter)
+	_apply_titles_mode()
 	_lock_label.hide()
 	is_locked_view = false
 	_set_seal_cover(false, letter)
@@ -149,6 +208,7 @@ func _show_sealed_letter(letter: LetterRecord, from_mailbox: bool) -> void:
 	_viewer_back_button.text = "Back to the desk"
 	_viewer_back_button.visible = from_mailbox
 	_update_place_buttons(letter)
+	_apply_titles_mode()
 	_lock_label.hide()
 	is_locked_view = false
 	_set_seal_cover(true, letter)
@@ -236,6 +296,7 @@ func _show_locked_letter(letter: LetterRecord, from_mailbox: bool) -> void:
 	_viewer_back_button.text = "Back to the desk"
 	_viewer_back_button.visible = from_mailbox
 	_update_place_buttons(letter)
+	_apply_titles_mode()
 	is_locked_view = true
 	_set_seal_cover(false, letter)
 	_show_screen(_viewer_panel)
@@ -269,7 +330,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var key: InputEventKey = event as InputEventKey
 	if not key.pressed or key.echo:
 		return
-	if key.physical_keycode == KEY_F:
+	if key.physical_keycode == KEY_F and not _return_to_titles:
 		_edit_viewed_letter()
 		get_viewport().set_input_as_handled()
 	elif key.physical_keycode == KEY_O and is_sealed_view and not _open_confirm.visible:
@@ -285,6 +346,7 @@ func _build_interface() -> void:
 	_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_backdrop)
 	_build_desk()
+	_build_titles()
 	_build_viewer()
 
 	_delete_dialog = ConfirmationDialog.new()
@@ -295,6 +357,7 @@ func _build_interface() -> void:
 
 	_mailbox_panel.hide()
 	_viewer_panel.hide()
+	_titles_panel.hide()
 	_backdrop.hide()
 	_populate_categories()
 
@@ -404,6 +467,27 @@ func _build_desk() -> void:
 	_add_button(buttons, "Read it folded", _preview_letter)
 	_add_button(buttons, "Delete…", _request_delete)
 	_add_button(buttons, "Save", _save_letter)
+	_add_button(buttons, "Close", close_ui)
+
+
+func _build_titles() -> void:
+	_titles_panel = _make_panel("LetterTitles", Vector2(560, 560), DESK_COLOR)
+	var contents: VBoxContainer = _make_column(_titles_panel, 12)
+	var heading: Label = _make_label("Letters", 28, LIGHT_TEXT_COLOR)
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	contents.add_child(heading)
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	contents.add_child(scroll)
+	_titles_list = VBoxContainer.new()
+	_titles_list.name = "TitleList"
+	_titles_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_titles_list.add_theme_constant_override("separation", 6)
+	scroll.add_child(_titles_list)
+	var buttons: HBoxContainer = HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_END
+	contents.add_child(buttons)
 	_add_button(buttons, "Close", close_ui)
 
 
@@ -733,6 +817,7 @@ func _show_screen(screen: Control) -> void:
 	_backdrop.show()
 	_mailbox_panel.hide()
 	_viewer_panel.hide()
+	_titles_panel.hide()
 	if screen != _viewer_panel:
 		is_sealed_view = false
 		_open_confirm.hide()
@@ -1061,7 +1146,12 @@ func _edit_viewed_letter() -> void:
 
 
 func _back_from_viewer() -> void:
-	if _previewing_editor:
+	if _return_to_titles:
+		_return_to_titles = false
+		is_viewer_open = false
+		_show_screen(_titles_panel)
+		_refresh_titles()
+	elif _previewing_editor:
 		_previewing_editor = false
 		is_viewer_open = false
 		_show_screen(_mailbox_panel)

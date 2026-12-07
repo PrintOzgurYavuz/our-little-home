@@ -714,6 +714,10 @@
    "kind": "desk",
    "name": "Desk"
   },
+  "desk_letters": {
+   "kind": "desk",
+   "name": "Letters desk"
+  },
   "desk_chair": {
    "kind": "desk_chair",
    "name": "Desk chair"

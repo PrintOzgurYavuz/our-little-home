@@ -43,6 +43,7 @@ func _run_tests() -> void:
 		await _check_saving()
 		_check_store_safety()
 		await _check_outdoor()
+		await _check_study()
 	house.queue_free()
 	await get_tree().process_frame
 	_finish()
@@ -132,12 +133,15 @@ func _check_swap() -> void:
 	_check(not lamp_parts.is_empty(), "The study desk must have dressing on it.")
 	var desk_choice: String = "desk_03" if "desk_03" in _places.candidates("desk") else _places.candidates("desk")[0]
 	_places.preview("desk", desk_choice)
-	var top: float = _world_bounds(_places.customizable_at("desk")).end.y - desk.global_position.y
+	var top: float = _places._top_surface(desk).position.y
 	var first: Node3D = lamp_parts[0]
 	_check(absf(first.position.y - float(first.get_meta("furnish_home_y")) - (top - float(desk.get_meta("footprint").y))) < 0.01, "Desk dressing must follow the new desk top.")
 	_check(first.visible, "Dressing stays visible on a desk of about the same height.")
+	# A desk with a hutch: the dressing stands on its work top, below the hutch.
 	_places.preview("desk", "desk_04")
-	_check(not first.visible, "Dressing hides on a desk with a tall hutch (no free top).")
+	var work_top: float = _places._top_surface(desk).position.y
+	_check(work_top > 0.6 and work_top < 0.85, "A hutch desk's work top should be found (%.2f m)." % work_top)
+	_check(first.visible and absf(first.position.y - float(first.get_meta("furnish_home_y")) - (work_top - float(desk.get_meta("footprint").y))) < 0.01, "Dressing should stand on a hutch desk's work top.")
 	var curtain: Node3D = desk.get_node_or_null("Curtain")
 	_check(curtain != null and curtain.visible, "The window curtains above the desk stay.")
 	_places.preview("bed_girl", _places.candidates("bed_girl")[0])
@@ -258,6 +262,50 @@ func _check_outdoor() -> void:
 	_places.discard_preview()
 	_check(frame.visible, "The original lounger comes back.")
 	await get_tree().process_frame
+
+
+## Desks turn their back to the wall; a smaller desk keeps its dressing and
+## the loose things on it (photo camera, letter paper) on its top; the letters
+## have their own desk.
+func _check_study() -> void:
+	_check(_places.has_place("desk_letters") and _places.place_room("desk_letters") == "study", "The study should have a letters desk.")
+	var candidates: Array[String] = _places.candidates("desk")
+	_check(not candidates.is_empty(), "The study desk should offer library desks.")
+	if candidates.is_empty():
+		return
+	_check(_places.facing_for("desk", candidates[0]).z > 0.5, "The study desk's back should face the south wall (%s)." % str(_places.facing_for("desk", candidates[0])))
+	var camera: Node3D = get_tree().root.find_child("StudyCamera", true, false) as Node3D
+	var paper: Node3D = get_tree().root.find_child("LetterMailbox", true, false) as Node3D
+	_check(camera != null and _places.rider_place(camera) == "desk", "The study camera should ride on the desk (%s)." % (_places.rider_place(camera) if camera != null else "none"))
+	_check(paper != null and _places.rider_place(paper) == "desk_letters", "The letter paper should stand on the letters desk.")
+	if camera == null:
+		return
+	var home: Vector3 = camera.global_position
+	var desk: Node3D = _places.place_node("desk")
+	var checked: int = 0
+	for asset_id: String in candidates:
+		_check(_places.preview("desk", asset_id) == "", "The desk should take %s." % asset_id)
+		await get_tree().process_frame
+		var top: AABB = _places._top_surface(desk)
+		top.position += desk.global_position
+		var feet: Vector3 = camera.global_position + Vector3(0.0, -0.09, 0.0)
+		_check(absf(feet.y - top.position.y) < 0.03, "The camera should stand on %s (feet %.3f, top %.3f)." % [asset_id, feet.y, top.position.y])
+		_check(feet.x >= top.position.x - 0.01 and feet.x <= top.end.x + 0.01 and feet.z >= top.position.z - 0.01 and feet.z <= top.end.z + 0.01, "The camera should stay over %s." % asset_id)
+		for child: Node in desk.get_children():
+			if str(child.get_meta("furniture_part", "")) != "decor" or not (child as Node3D).visible or child.has_meta("furnish_on_floor"):
+				continue
+			var box: AABB = _world_bounds(child)
+			if child is MeshInstance3D:
+				box = (child as MeshInstance3D).global_transform * (child as MeshInstance3D).get_aabb()
+			if box.size == Vector3.ZERO:
+				continue
+			checked += 1
+			var centre: Vector3 = box.get_center()
+			_check(centre.x >= top.position.x - 0.02 and centre.x <= top.end.x + 0.02 and centre.z >= top.position.z - 0.02 and centre.z <= top.end.z + 0.02, "%s should stay on %s." % [child.name, asset_id])
+	_check(checked > 0, "The desk's dressing should be checked.")
+	_places.discard_preview()
+	await get_tree().process_frame
+	_check(camera.global_position.distance_to(home) < 0.001, "The camera should go back when the original desk returns.")
 
 
 func _world_bounds(node: Node) -> AABB:

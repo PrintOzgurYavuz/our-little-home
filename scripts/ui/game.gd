@@ -58,3 +58,6 @@ func _place_design_computer() -> void:
 	add_child(computer)
 	# Left of the laptop, a little back from the front edge.
 	computer.global_position = desk.global_position + Vector3(-0.15, footprint.y, 0.08)
+	# It stands on whatever desk is chosen there.
+	FurniturePlaces.add_rider(computer, 0.0)
+	places.collect_places()

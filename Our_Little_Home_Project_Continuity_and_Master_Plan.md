@@ -2624,3 +2624,36 @@ several Christmas tree choices in the house and some Christmas decoration.
 -   Studio "Original" thumbnails of the cameras redrawn.
 -   Test: `design_studio_test` checks all five models appear and no camera
     offers its own model.
+
+### 7 December 2026 --- Studio fixes, study desks, finish samples, gallery and letters list
+
+-   Home Studio top bar: the room title shrinks (cut with "...") so Apply never
+    leaves the bar; in a garden area the title is the area's name.
+-   "Furniture place 'A01_living_tv' is not valid": artwork place ids are now
+    lower case (save keys must be), so pictures, mirrors and the TV can be saved.
+-   The chosen piece no longer glows while it is edited; only pieces under the
+    mouse glow.
+-   Desks turn their back to the nearest wall (library desks faced the wall).
+-   FurniturePlaces: dressing on a piece's top stands on the chosen model's main
+    flat top (found from its upward faces, so a lamp modelled on a desk does
+    not count), slides back onto it if it would hang over, is pulled in on round
+    tops, and is hidden if wider than the top (the pergola table runner).
+    Dressing on the floor (waste basket) stays down. Window curtains were
+    mistaken for desk dressing (engine-renamed nodes) and are now marked.
+-   Riders: loose things on furniture (photo cameras, the Home Studio computer,
+    the letter paper and envelope) follow the piece chosen under them, and the
+    piece's collision box ends at the new top so they stay clickable.
+-   Study: a second desk ("Letters desk", north wall, swappable) carries the
+    letter paper and envelope, away from the Home Studio computer.
+-   Wall and floor finishes show a sample of the finish itself
+    (`tools/thumbnails.tscn -- finishes`, assets/thumbnails/finishes).
+-   Memory Shelf is a gallery of the photos (picture and title); a click shows
+    the photo large, where it can be edited (T). The old form is not shown.
+-   Letters (pause menu) shows only the letter titles; a click reads the letter
+    (no editing, taking or putting away there). Writing stays at the paper on
+    the letters desk.
+-   New tools: `tools/place_preview_shot.tscn` (a place previewing a model,
+    first person) and `tools/menus_shot.tscn` (gallery and letters list).
+-   Tests: furniture places (study desks, riders, dressing, hutch desk),
+    design studio (no glow on the chosen piece, every finish has a sample),
+    letters (titles-only list), photo placement (gallery).

@@ -312,7 +312,9 @@ func _enter_view(room: Dictionary, glide: bool) -> void:
 	hovered_zone = ""
 	_rooms_screen.hide()
 	_room_screen.show()
-	_room_title.text = str(room["name"])
+	# In an area the back button already names the garden.
+	_room_title.text = str(room["name"]) if current_zone.is_empty() else str(current_zone.get("name", room["name"]))
+	_room_title.tooltip_text = str(room["name"])
 	_zone_back_button.visible = not current_zone.is_empty()
 	_zone_back_button.text = "‹  %s" % zone_room.get("name", "")
 	camera.current = true
@@ -988,7 +990,7 @@ func _fill_finishes(surface: String) -> void:
 		_tab_content.add_child(flow)
 		for entry: Dictionary in by_group[group]:
 			var finish_id: String = str(entry["id"])
-			flow.add_child(_swatch(str(entry.get("name", finish_id)), _colour_icon(FINISH_LIBRARY.swatch_color(finish_id), FINISH_LIBRARY.swatch_accent(finish_id)), current == finish_id, choose_finish.bind(room_id, surface, finish_id)))
+			flow.add_child(_swatch(str(entry.get("name", finish_id)), _finish_icon(finish_id), current == finish_id, choose_finish.bind(room_id, surface, finish_id)))
 
 
 func _finish_choice(room_id: String) -> Dictionary:
@@ -1316,6 +1318,12 @@ func _build_interface() -> void:
 	_zone_back_button.hide()
 	bar.add_child(_zone_back_button)
 	_room_title = _label("", 22, TEXT)
+	# The title gives way (cut with "...") so Apply never leaves the bar.
+	_room_title.clip_text = true
+	_room_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_room_title.custom_minimum_size.x = 90
+	_room_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_room_title.size_flags_stretch_ratio = 3.0
 	bar.add_child(_room_title)
 	_room_style_button = _button("Style the whole room", "RoomStyleButton")
 	_room_style_button.pressed.connect(func() -> void:
@@ -1488,6 +1496,15 @@ func _swatch(title: String, icon: Texture2D, chosen: bool, action: Callable) -> 
 	button.disabled = not lock.is_editing()
 	button.pressed.connect(func() -> void: action.call())
 	return button
+
+
+## A small piece of the finish itself (tools/thumbnails.tscn -- finishes), or
+## its colours when there is no picture yet.
+func _finish_icon(finish_id: String) -> Texture2D:
+	var path: String = "res://assets/thumbnails/finishes/%s.png" % finish_id
+	if ResourceLoader.exists(path):
+		return load(path) as Texture2D
+	return _colour_icon(FINISH_LIBRARY.swatch_color(finish_id), FINISH_LIBRARY.swatch_accent(finish_id))
 
 
 func _colour_icon(color: Color, accent: Color = Color(0, 0, 0, 0)) -> Texture2D:

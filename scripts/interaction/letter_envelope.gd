@@ -5,6 +5,7 @@ class_name LetterEnvelope
 
 
 func _ready() -> void:
+	FurniturePlaces.add_rider(self, 0.0)
 	_refresh_label()
 	SaveManager.letters_changed.connect(_refresh_label)
 

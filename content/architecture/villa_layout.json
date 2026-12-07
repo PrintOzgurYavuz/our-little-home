@@ -629,6 +629,7 @@
    "y1": 12.3,
    "height": 2.0
   },
+  {"floor": 0, "id": "desk_letters", "x0": 2.55, "y0": 7.65, "x1": 3.95, "y1": 8.25, "height": 0.75},
   {"floor": 0, "id": "rug_study", "x0": 1.0, "y0": 9.9, "x1": 4.0, "y1": 12.3, "height": 0.02},
   {"floor": 0, "id": "floorlamp_study", "x0": 1.4, "y0": 7.75, "x1": 1.75, "y1": 8.1, "height": 1.6},
   {"floor": 0, "id": "side_table_study", "x0": 0.35, "y0": 9.0, "x1": 0.8, "y1": 9.45, "height": 0.5},

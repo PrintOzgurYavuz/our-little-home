@@ -441,6 +441,9 @@ func _run_tests() -> void:
 		UIManager.is_photo_viewer_open() and memory_ui._pickup_photo_button.visible,
 		"Interacting with a mounted Polaroid should open the existing viewer and offer pickup."
 	)
+	# The gallery closes the viewer; open the wall photo's viewer again after it.
+	_test_gallery(memory_ui)
+	free_photo.interact(interactor)
 	_test_viewer_edit(memory_ui, first_memory, free_placement)
 	var carried_photo_visual: PolaroidPhoto = carry._polaroid
 	carry._polaroid = null
@@ -732,6 +735,22 @@ func _test_frame_behind_wall() -> void:
 	_check(back_error.contains("prepared photo frame"), "A frame should still block its own wall face.")
 	frame.queue_free()
 	await get_tree().process_frame
+
+
+## The Memory Shelf is a gallery of the photos; a click shows one large.
+func _test_gallery(memory_ui: MemoryUI) -> void:
+	memory_ui.open_memory_library()
+	var cards: Array[Node] = memory_ui._gallery.find_children("Photo_*", "Button", false, false)
+	_check(cards.size() == SaveManager.get_all_memories().size(), "The gallery should show every photo (%d of %d)." % [cards.size(), SaveManager.get_all_memories().size()])
+	var pictured: int = 0
+	for node: Node in cards:
+		if (node as Button).icon != null:
+			pictured += 1
+	_check(pictured > 0, "Gallery cards should show the photos themselves.")
+	if not cards.is_empty():
+		(cards[0] as Button).pressed.emit()
+		_check(memory_ui.is_viewer_open, "Clicking a photo should show it large.")
+	memory_ui.close_ui()
 
 
 ## Editing a wall photo from its viewer changes title/description only.

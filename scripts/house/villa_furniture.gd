@@ -54,7 +54,7 @@ const CHAIR_MODEL_HEIGHT: float = 0.9
 const BED_MATTRESS_RATIO: float = 0.73
 static var _model_cache: Dictionary = {}
 ## Kinds whose back is turned to the nearest wall of their room automatically.
-const _WALL_KINDS: Array[String] = ["nightstand", "cabinet", "wardrobe", "bookshelf", "toilet", "vanity", "media", "console", "bathtub", "shower", "decor"]
+const _WALL_KINDS: Array[String] = ["nightstand", "cabinet", "wardrobe", "bookshelf", "toilet", "vanity", "media", "console", "bathtub", "shower", "decor", "desk"]
 ## floor index -> Array of room Rect2 (plan x/y), filled by build().
 var _rooms: Dictionary = {}
 ## furniture id -> {"floor": int, "rect": Rect2}
@@ -153,7 +153,7 @@ func _build_item(root: Node3D, item: Dictionary, floor_height: float) -> void:
 	# Window curtains belong to the wall, not to the desk under them; the
 	# fridge doors' photo surfaces stay where they are whatever fridge stands there.
 	for child: Node in node.get_children():
-		if str(child.name).begins_with("Curtain") or child is PhotoPlacementSurface:
+		if str(child.name).begins_with("Curtain") or child.has_meta("window_curtain") or child is PhotoPlacementSurface:
 			child.set_meta("furniture_part", "fixture")
 	if bool(item.get("collision", true)) and not item_id.begins_with("rug") and not _OPEN_IDS.has(item_id):
 		var collision_height: float = size.y * (0.42 if _kind(item_id) == "plant" else 1.0)
@@ -1097,6 +1097,7 @@ func _toilet(node: Node3D, size: Vector3, back: Vector3) -> void:
 func _add_window_curtains(node: Node3D, center: Vector3, width: float) -> void:
 	const TOP: float = 2.3
 	const BOTTOM: float = 0.86
+	var first: int = node.get_child_count()
 	_cylinder_x(node, "CurtainRod", center + Vector3(0.0, TOP + 0.04, -0.06), 0.014, width + 0.7, "brass")
 	for side: float in [-1.0, 1.0]:
 		# A few vertical folds per curtain.
@@ -1104,6 +1105,9 @@ func _add_window_curtains(node: Node3D, center: Vector3, width: float) -> void:
 			var x: float = side * (width / 2.0 + 0.02 + float(fold) * 0.075)
 			var depth: float = 0.03 if fold % 2 == 0 else 0.0
 			_box(node, "Curtain", center + Vector3(x, (TOP + BOTTOM) / 2.0, -0.08 - depth), Vector3(0.08, TOP - BOTTOM, 0.025), "curtain")
+	# Repeated names get engine names, so the curtains are marked, not named.
+	for index: int in range(first, node.get_child_count()):
+		node.get_child(index).set_meta("window_curtain", true)
 
 
 func _cylinder_x(parent: Node3D, part_name: String, center: Vector3, radius: float, length: float, material_name: String) -> void:

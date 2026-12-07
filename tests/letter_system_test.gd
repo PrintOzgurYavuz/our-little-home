@@ -122,13 +122,14 @@ func _run_tests() -> void:
 	var camera: Camera3D = game_player.get_node("Camera3D")
 	var controller: InteractionController = camera.get_node("InteractionController")
 	game_player.set_physics_process(false)
-	# Stand in the study, north of the writing paper on the desk, looking down at it.
+	# Stand in the study, south of the writing paper on the letters desk
+	# (north wall), looking down at it.
 	var study_mailbox: Node3D = game.get_node("House/Study/LetterMailbox")
 	var paper_top: Vector3 = study_mailbox.global_position + Vector3(0.0, 0.03, 0.0)
-	game_player.global_position = Vector3(paper_top.x, 0.05, paper_top.z - 0.82)
-	game_player.rotation = Vector3(0.0, PI, 0.0)
+	game_player.global_position = Vector3(paper_top.x, 0.05, paper_top.z + 0.82)
+	game_player.rotation = Vector3(0.0, 0.0, 0.0)
 	var eye: Vector3 = game_player.global_position + Vector3(0.0, 1.6, 0.0)
-	camera.rotation = Vector3(-atan2(eye.y - paper_top.y, paper_top.z - eye.z), 0.0, 0.0)
+	camera.rotation = Vector3(-atan2(eye.y - paper_top.y, eye.z - paper_top.z), 0.0, 0.0)
 	await _refresh_target(controller)
 	_check(
 		controller.current_target is LetterMailbox,
@@ -229,6 +230,27 @@ func _run_tests() -> void:
 	_check(SaveManager.get_letter(created.id) == null, "Confirming deletion should remove the letter.")
 	_created_ids.erase(created.id)
 
+	# The pause menu's Letters: titles only, reading only.
+	letter_ui.close_ui()
+	var letters_button: Button = game.get_node("PauseMenu/CenterContainer/PausePanel/PauseContents/LettersButton")
+	letters_button.pressed.emit()
+	_check(letter_ui.is_open and letter_ui._titles_panel.visible and not letter_ui._mailbox_panel.visible, "Letters in the pause menu should open the list of titles, not the writing desk.")
+	var title_buttons: Array[Node] = letter_ui._titles_list.find_children("Title_*", "Button", false, false)
+	_check(not title_buttons.is_empty(), "The Letters list should show the letters' titles.")
+	var only_titles: bool = true
+	for node: Node in title_buttons:
+		var title_button: Button = node
+		var letter_for: LetterRecord = SaveManager.get_letter(str(title_button.name).trim_prefix("Title_"))
+		if letter_for == null or title_button.text != letter_for.title:
+			only_titles = false
+	_check(only_titles, "Each line should be just the letter's title.")
+	_check(letter_ui._titles_panel.find_children("*", "LineEdit", true, false).is_empty() and letter_ui._titles_panel.find_children("*", "TextEdit", true, false).is_empty(), "The Letters list should have nothing to write in.")
+	if not title_buttons.is_empty():
+		(title_buttons[0] as Button).pressed.emit()
+		_check(letter_ui.is_viewer_open and not letter_ui._viewer_edit_button.visible and not letter_ui._viewer_take_button.visible, "A letter from the list should only be read.")
+		letter_ui._back_from_viewer()
+		_check(letter_ui._titles_panel.visible and not letter_ui.is_viewer_open, "Back should return to the titles.")
+	letter_ui.close_ui()
 	letter_ui.close_ui()
 	AppManager.set_paused(true)
 	letter_ui.open_mailbox()

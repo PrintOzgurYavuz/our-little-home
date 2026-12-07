@@ -28,7 +28,7 @@ generate_furnishings = false
 [node name="Study" type="Node3D" parent="."]
 
 [node name="LetterMailbox" parent="Study" instance=ExtResource("3")]
-position = Vector3(1.95, 0.75, 11.92)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.0, 0.75, 7.92)
 
 [node name="LetterCorkboard" type="Node3D" parent="Study"]
 position = Vector3(4.925, 1.45, 8.125)
@@ -53,8 +53,8 @@ draw_corkboard = false
 fastener = "magnet"
 
 [node name="LetterEnvelope" parent="Study" instance=ExtResource("4")]
-position = Vector3(2.55, 0.757, 11.9)
-rotation = Vector3(1.5708, 0, 0.35)
+position = Vector3(3.55, 0.757, 7.95)
+rotation = Vector3(1.5708, 0, 2.8)
 
 [node name="HallwayLetters" type="Node3D" parent="."]
 position = Vector3(5.938, 1.45, 12.37)
