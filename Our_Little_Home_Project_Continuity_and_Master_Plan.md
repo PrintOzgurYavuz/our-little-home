@@ -2692,3 +2692,21 @@ several Christmas tree choices in the house and some Christmas decoration.
 -   Tests: furniture places (stair piece, extra chairs), house environment
     (open stairs), birthday ending (kitchen gift), letters and photo placement
     (Esc back).
+
+### 7 December 2026 --- Recorded sounds (CC0), upstairs studio view
+
+-   Home Studio: an upstairs room no longer shows the floor below (walls,
+    curtains, lamps, stairs) hanging under it.
+-   Sound: the first recorded sounds, all CC0 from OpenGameArt (Kenney,
+    rubberduck, isaiah658; `assets/CREDITS.md`), in `assets/audio/`, used
+    through `SoundLibrary` (`scripts/audio/sound_library.gd`):
+    -   house doors: a real door opening and closing (random of 2 / 4);
+    -   car doors: a metal latch;
+    -   every button in every menu clicks softly (AudioManager connects new
+        buttons; a button with the meta `silent` stays quiet);
+    -   birdsong in the garden, faint indoors, fading as the player walks in
+        or out (`AmbienceDirector`, Ambience bus, follows the music volume);
+    -   water lapping near the pool (3D, heard within about 14 m).
+-   The music box, footsteps, paper and chime stay procedural.
+-   Test: `tests/sound_test.tscn`.
+

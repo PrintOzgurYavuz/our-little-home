@@ -159,6 +159,17 @@ func _build_pool(deck: Rect2, pool: Rect2) -> void:
 		_box_body("PoolWall", side[0], side[1], "pool_tile", "villa_exterior")
 	_visual_box("PoolWater", Vector3(center.x, -0.18, center.y),
 		Vector3(pool.size.x - 0.02, 0.02, pool.size.y - 0.02), "pool_water")
+	# A soft lapping of water, heard only near the pool.
+	var water_sound: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
+	water_sound.name = "PoolWaterSound"
+	water_sound.stream = SoundLibrary.loop(SoundLibrary.POOL_WATER)
+	water_sound.bus = AudioManager.AMBIENCE_BUS
+	water_sound.volume_db = -14.0
+	water_sound.unit_size = 2.5
+	water_sound.max_distance = 14.0
+	water_sound.autoplay = true
+	water_sound.position = Vector3(center.x, 0.0, center.y)
+	add_child(water_sound)
 	# Stone coping around the edge. The pool can be entered; steps at the
 	# east end lead back out.
 	var coping: float = 0.22

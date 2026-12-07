@@ -15,6 +15,19 @@ var _music_task_id: int = -1
 func _ready() -> void:
 	_ensure_buses()
 	apply_settings(SaveManager.get_user_settings())
+	# Every button in every menu clicks softly when pressed.
+	get_tree().node_added.connect(_on_node_added)
+
+
+func _on_node_added(node: Node) -> void:
+	if node is BaseButton and not node.has_meta("silent"):
+		var button: BaseButton = node
+		if not button.pressed.is_connected(_play_button_click):
+			button.pressed.connect(_play_button_click)
+
+
+func _play_button_click() -> void:
+	play_effect(SoundLibrary.ui_click(), SFX_BUS, "ui_click", 0.05, randf_range(0.97, 1.03), -10.0)
 
 
 func apply_settings(settings: Dictionary) -> void:

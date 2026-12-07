@@ -50,7 +50,7 @@ func set_open(open: bool, animate: bool = true) -> void:
 	if not animate or not is_inside_tree():
 		_apply_angle(target)
 		return
-	AudioManager.play_effect(ProceduralAudio.photo_place(), AudioManager.SFX_BUS, "door", 0.05, 0.6, -10.0)
+	AudioManager.play_effect(SoundLibrary.door(open), AudioManager.SFX_BUS, "door", 0.05, randf_range(0.95, 1.05), -8.0)
 	_tween = create_tween()
 	_tween.tween_method(_apply_angle, _current_angle(), target, SWING_SECONDS).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 

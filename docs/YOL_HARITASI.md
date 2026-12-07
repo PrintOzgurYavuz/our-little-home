@@ -110,6 +110,8 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Neredeyse her şey değiştirilebilir: mutfak tezgâhı, ada, buzdolabı, duş, lavabo, raflar, top, halılar, tavan lambaları, duvar resimleri, TV, bahçe ağaçları, şemsiye, plak dolabı, hoparlör. Blender'da 51 yeni model. Sabit kalanlar: ipler ve ışık zincirleri, fotoğraflar, mektuplar ve panoları, kapılar. Merdivenin malzemeleri (basamak, rıht, halı, çubuklar) Entrance hall içinde değişiyor; ayrı Staircase kartı kalktı (7 Aralık).
 - [x] Odadan taşan uzun duvarlar stüdyoda oda sınırında kırpılıyor.
 - [x] Studio'da şehir sadece bahçe düzenlenirken görünüyor, odalarda gizli; fare yan panele geçince parlama kalkıyor (7 Aralık).
+- [x] Studio'da üst kat odasında alt kat duvarları görünmüyor (7 Aralık).
+- [x] İlk gerçek sesler (CC0, OpenGameArt): kapılar, araba kapısı, menü tıkları, bahçede kuşlar (içeride kısık), havuzda su (7 Aralık).
 - [x] Merdiven altındaki duvar kaldırıldı; altı açık, eğimli boyalı alt yüzey var. Merdiven boşluğundaki duvar şeridi ve ince aralık kapatıldı (7 Aralık).
 - [x] Pergola masası başka bir masayla değişince etrafına sandalyeler geliyor; uzun masa örtüsü sığmazsa sadece örtü kalkıyor, vazo ve mumlar kalıyor (7 Aralık).
 - [x] Doğum günü hediyesi mutfaktaki yemek masasının üstünde; masa değişince onunla gidiyor (7 Aralık).
@@ -133,7 +135,7 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
     - çakışma kontrolü (eşya duvarın ya da başka eşyanın içine girmesin), oyuncunun yolu kapanmasın;
     - arkadaşlarla senkron (ekleme ve silme de sunucu kilidiyle).
   - **Dikkat:** Bu çok daha büyük bir iş. Doğum günü sürümünden sonra ele alınmalı.
-- Ses üretimi (ACE-Step ve Stable Audio Open Small); senin kararını bekliyor.
+- Ses üretimi (ACE-Step ve Stable Audio Open Small); senin kararını bekliyor. Bu bilgisayarın ekran kartı RTX 3050 Ti Laptop, 4 GB: ACE-Step için az, Stable Audio Open Small çalışabilir.
 - Telefondan iş bırakma (`docs/INBOX.md`); senin kararını bekliyor.
 - Mobil sürüm için performans hafifletme. İlk adım atıldı: `docs/PERFORMANCE.md`.
 

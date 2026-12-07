@@ -52,7 +52,7 @@ func set_open(open: bool, animate: bool = true) -> void:
 	if not animate or not is_inside_tree():
 		hinge.rotation.y = target
 		return
-	AudioManager.play_effect(ProceduralAudio.photo_place(), AudioManager.SFX_BUS, "car_door", 0.1, 0.5, -6.0)
+	AudioManager.play_effect(SoundLibrary.car_door(open), AudioManager.SFX_BUS, "car_door", 0.1, 1.0, -8.0)
 	_tween = create_tween()
 	_tween.tween_property(hinge, "rotation:y", target, SECONDS).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 

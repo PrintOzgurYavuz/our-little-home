@@ -30,6 +30,10 @@ func _ready() -> void:
 	_place_design_computer.call_deferred()
 	# Fewer draw calls for small things (shadows, far away); see RenderBudget.
 	add_child(RenderBudget.new())
+	# Birdsong outside, faint indoors.
+	var ambience: AmbienceDirector = AmbienceDirector.new()
+	ambience.name = "AmbienceDirector"
+	add_child(ambience)
 	AppManager.set_paused(false)
 	AudioManager.start_background_music()
 
