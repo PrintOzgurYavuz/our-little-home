@@ -144,6 +144,8 @@ func _exit_tree() -> void:
 
 ## Opens the studio on the room cards, or straight on a piece (place id).
 const TOWN_GROUP: String = "villa_neighbourhood"
+## The only studio room that shows the town around it.
+const TOWN_ROOM: String = "garden"
 
 
 func open_studio(focus_place: String = "") -> void:
@@ -329,6 +331,8 @@ func _enter_view(room: Dictionary, glide: bool) -> void:
 		camera.bounds = (room["rect"] as Rect2).grow(1.0)
 		camera.max_distance = maxf(camera.max_distance, maxf((room["rect"] as Rect2).size.x, (room["rect"] as Rect2).size.y) * 1.6)
 	_hover_tip.hide()
+	# The town shows only around the garden; indoors it looked absurd.
+	_set_town_hidden(str(room.get("id", "")) != TOWN_ROOM)
 	room_view.enter(room, camera)
 	_refresh_pending()
 	_refresh_lock()
@@ -336,6 +340,7 @@ func _enter_view(room: Dictionary, glide: bool) -> void:
 
 func _leave_room() -> void:
 	room_view.leave()
+	_set_town_hidden(true)
 	_clear_zone_marks()
 	current_room = {}
 	zone_room = {}
@@ -524,6 +529,7 @@ func _make_room_pictures() -> void:
 			break
 		picture_camera.frame_room(room["rect"], float(room["floor_y"]), float(room["height"]), bool(room["outdoor"]), float(room.get("view_yaw", deg_to_rad(35.0))))
 		picture_view.room = room
+		_set_town_hidden(room_id != TOWN_ROOM)
 		picture_view._camera = picture_camera
 		picture_camera.cull_mask = 0xFFFFF & ~DesignRoomView.HIDDEN_LAYER
 		picture_view._collect_meshes()
@@ -542,6 +548,7 @@ func _make_room_pictures() -> void:
 		if _card_pictures.has(room_id) and is_instance_valid(_card_pictures[room_id]):
 			(_card_pictures[room_id] as TextureRect).texture = texture
 	picture_view.leave()
+	_set_town_hidden(true)
 	_picture_view = null
 	viewport.queue_free()
 	_picture_job_running = false
@@ -596,8 +603,8 @@ func clear_hover() -> void:
 	_hover_tip.hide()
 
 
-## The town around the plot is not part of the house: it is hidden while
-## the Home Studio is open so only the house and garden show.
+## The town around the plot is not part of the house: hidden in the Home
+## Studio except while the garden is edited.
 func _set_town_hidden(hidden: bool) -> void:
 	for node: Node in get_tree().get_nodes_in_group(TOWN_GROUP):
 		if node is Node3D:

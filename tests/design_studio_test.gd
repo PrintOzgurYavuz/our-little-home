@@ -72,7 +72,7 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	await studio.open_studio()
 	_check(studio.is_open and studio.screen == "rooms", "The studio should open on the room cards.")
 	var town: Node3D = get_tree().get_first_node_in_group("villa_neighbourhood") as Node3D
-	_check(town == null or not town.visible, "The town around the plot should be hidden in the Home Studio.")
+	_check(town == null or not town.visible, "The town should be hidden on the room cards.")
 	_check(studio.lock.state == "editing", "The first person at the computer should get the lock (got %s)." % studio.lock.state)
 	var ids: Array[String] = []
 	for room: Dictionary in studio.rooms:
@@ -117,6 +117,8 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	_check(DesignRoomView.key_of(picked) == "place:sofa", "Pointing at the sofa should find it (found %s)." % DesignRoomView.key_of(picked))
 	studio.hover_at(point)
 	_check(view.get_hovered() == "place:sofa" and view.has_overlay("place:sofa"), "Hovering should highlight the sofa.")
+	var town_indoor: Node3D = get_tree().get_first_node_in_group("villa_neighbourhood") as Node3D
+	_check(town_indoor == null or not town_indoor.visible, "The town should be hidden while a room inside is edited.")
 	studio._view_input.mouse_exited.emit()
 	_check(view.get_hovered() == "" and not view.has_overlay("place:sofa"), "Moving onto a panel should clear the glow.")
 	studio.hover_at(point)
@@ -400,6 +402,8 @@ func _check_garden_zones(studio: DesignStudio) -> void:
 	for place_id: String in ["dog_house", "pergola_table", "barbecue"]:
 		_check(places.candidates(place_id).size() >= 2, "'%s' should offer library models (%d)." % [place_id, places.candidates(place_id).size()])
 	studio.open_room(garden)
+	var town: Node3D = get_tree().get_first_node_in_group("villa_neighbourhood") as Node3D
+	_check(town != null and town.visible, "The town should show around the garden in the studio.")
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	var view: DesignRoomView = studio.room_view

@@ -2675,9 +2675,10 @@ several Christmas tree choices in the house and some Christmas decoration.
     (`staircase` place, materials only: risers, treads, runner, rods). The
     separate Staircase room card is gone; the stair walls and floor take the
     hall's finishes (`VillaDecor.MERGED_INTO`).
--   Home Studio: the town around the plot is hidden while the studio is open
-    (group `villa_neighbourhood`), and the glow under the mouse goes away when
-    the mouse moves onto a panel.
+-   Home Studio: the town around the plot (group `villa_neighbourhood`)
+    shows only while the garden is edited; in the rooms and on the room cards
+    it is hidden (owner: the garden looked absurd without it). The glow under
+    the mouse goes away when the mouse moves onto a panel.
 -   The birthday gift stands on the kitchen dining table (was on the balcony)
     and follows the table when it is changed.
 -   Memory Shelf: a photo opened from the gallery stays open in the pause menu

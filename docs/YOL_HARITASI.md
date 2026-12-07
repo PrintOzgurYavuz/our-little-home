@@ -109,7 +109,7 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Eski Furnish ve Decorate panelleri koddan da kaldırıldı (5 Aralık).
 - [x] Neredeyse her şey değiştirilebilir: mutfak tezgâhı, ada, buzdolabı, duş, lavabo, raflar, top, halılar, tavan lambaları, duvar resimleri, TV, bahçe ağaçları, şemsiye, plak dolabı, hoparlör. Blender'da 51 yeni model. Sabit kalanlar: ipler ve ışık zincirleri, fotoğraflar, mektuplar ve panoları, kapılar. Merdivenin malzemeleri (basamak, rıht, halı, çubuklar) Entrance hall içinde değişiyor; ayrı Staircase kartı kalktı (7 Aralık).
 - [x] Odadan taşan uzun duvarlar stüdyoda oda sınırında kırpılıyor.
-- [x] Studio açıkken arkadaki şehir gizleniyor; fare yan panele geçince parlama kalkıyor (7 Aralık).
+- [x] Studio'da şehir sadece bahçe düzenlenirken görünüyor, odalarda gizli; fare yan panele geçince parlama kalkıyor (7 Aralık).
 - [x] Merdiven altındaki duvar kaldırıldı; altı açık, eğimli boyalı alt yüzey var. Merdiven boşluğundaki duvar şeridi ve ince aralık kapatıldı (7 Aralık).
 - [x] Pergola masası başka bir masayla değişince etrafına sandalyeler geliyor; uzun masa örtüsü sığmazsa sadece örtü kalkıyor, vazo ve mumlar kalıyor (7 Aralık).
 - [x] Doğum günü hediyesi mutfaktaki yemek masasının üstünde; masa değişince onunla gidiyor (7 Aralık).
