@@ -35,8 +35,9 @@ func _init() -> void:
 	far = 300.0
 
 
-## Frames a room: the whole room in view from a three-quarter angle.
-func frame_room(rect: Rect2, floor_y: float, height: float, outdoor: bool, view_yaw: float = deg_to_rad(35.0)) -> void:
+## Frames a room: the whole room in view from a three-quarter angle. With
+## glide the camera flies there (a garden area zooming in) instead of jumping.
+func frame_room(rect: Rect2, floor_y: float, height: float, outdoor: bool, view_yaw: float = deg_to_rad(35.0), glide: bool = false) -> void:
 	bounds = rect.grow(1.0)
 	target_low = floor_y
 	target_high = floor_y + height
@@ -49,7 +50,8 @@ func frame_room(rect: Rect2, floor_y: float, height: float, outdoor: bool, view_
 	# Far enough that the room's diagonal fits the view.
 	var diagonal: float = rect.size.length()
 	distance = clampf(diagonal * 0.5 / tan(deg_to_rad(fov) * 0.5) * 1.05, min_distance, max_distance)
-	snap()
+	if not glide:
+		snap()
 
 
 func snap() -> void:

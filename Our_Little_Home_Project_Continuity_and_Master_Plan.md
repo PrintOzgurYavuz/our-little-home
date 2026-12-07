@@ -2531,3 +2531,44 @@ no character had blonde hair.
     checks but sometimes crashes while Godot quits (exit 139). The same
     happens with the scripts from before this batch (1 of 2 runs), so it is
     an old teardown problem, not from these changes.
+
+### 7 December 2026 --- Studio: real originals, swappable cameras, garden areas
+
+Owner's wishes: in the Home Studio the code-built original pieces (sofa and
+the rest) showed only a placeholder, so nobody knew what "Original" looks
+like; the many camera models could not be chosen; the garden was nearly
+impossible to edit (the lounge pieces in particular) --- the mouse should
+first pick an area (poolside, pergola, lounge, dog house), a click should
+zoom in, and only then pieces are picked.
+
+-   Originals: `tools/thumbnails.tscn -- originals` renders every place's
+    own original piece into `assets/thumbnails/originals/<place id>.png`
+    (149 now). The Original model tile and the room style card show them;
+    Original colour swatches show the real colour (or the texture's average
+    colour, or the piece's picture) instead of stripes.
+    `CustomizableObject.original_material`.
+-   Photo cameras: the box placeholder in `photo_camera.tscn` is the retro
+    camera model; each of the nine cameras is a furniture place
+    (`photo_camera_<room>`, kind `photo_camera`, five camera models) and
+    stays clickable for photos. `FurniturePlaces.room_for` (from
+    `setup_villa`) gives its room.
+-   New garden places: the dog house (`dog_house`, two library kennels), the
+    pergola's picnic table with its benches (`pergola_table`, garden tables;
+    the table dressing rides on the new top, the bench cushions go with the
+    old benches) and the barbecue (`barbecue`, four grills). Their originals
+    and the kennel and grill thumbnails are rendered.
+-   Garden areas: builders mark areas with `FurniturePlaces.mark_zone`
+    (group `design_zone`); `zones_in_room` gives each area's outline and
+    places. `DesignRooms` adds `zones` to the garden. The studio opens the
+    garden on the areas (names floating above, a light ground tint; hover
+    lights the area and all its pieces, the tip says how many); a click
+    glides the camera in (`DesignCamera.frame_room(..., glide)`) and only
+    that area's pieces are pickable; "‹ Garden and pool" or Esc goes back.
+    Trees around an open area are cut away so they do not fill the view;
+    the dog house is seen from its door. Trees (not in an area) stay
+    pickable in the overview.
+-   Tests: `design_studio_test` (original tile and swatches, the nine
+    cameras, areas and their places, hover/click/zoom, pieces inside, Esc,
+    every area found at its middle, kennel and pergola table swaps);
+    `furniture_places_test` (the new places and kinds). Screenshots with
+    `tools/design_studio_shot.tscn -- <folder> garden`.

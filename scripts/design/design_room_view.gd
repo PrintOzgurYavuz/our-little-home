@@ -35,6 +35,9 @@ const WALL_CUT: float = 0.14
 const ROOM_MARGIN: float = 0.3
 ## Outdoors, anything that starts this high above the ground is cut away.
 const OUTDOOR_CUT_HEIGHT: float = 2.6
+## In a garden area, trees this close around it are cut away (their crowns
+## would fill the close view); trees inside the area stay.
+const ZONE_TREE_CUT: float = 7.0
 ## A mesh reaching this far past the room's margin is drawn clipped.
 const CLIP_OVERHANG: float = 0.05
 ## Meshes with more triangles than this are left whole (clipping is done on the CPU).
@@ -67,6 +70,8 @@ var _clipped: Dictionary = {}
 var _clip_layers: Dictionary = {}
 var _hovered: String = ""
 var _selected: String = ""
+## Keys lit together (every piece of a garden area under the mouse).
+var _group_hovered: Array[String] = []
 var _hover_material: ShaderMaterial
 var _select_material: ShaderMaterial
 
@@ -101,6 +106,7 @@ func enter(next_room: Dictionary, camera: Camera3D) -> void:
 
 
 func leave() -> void:
+	set_hovered_group([])
 	set_hovered("")
 	set_selected("")
 	for node: Variant in _clip_layers.keys():
@@ -201,6 +207,9 @@ func update_cutaway(force: bool = false) -> void:
 		if outdoor and str(room.get("id", "")) != "balcony" and box.position.y > low + OUTDOOR_CUT_HEIGHT:
 			# Roofs, the upper floor and the balcony would hide the garden.
 			hide = true
+		elif outdoor and room.has("zone") and _in_group_above(geometry, "villa_trees"):
+			var tree_flat: Rect2 = Rect2(box.position.x, box.position.z, box.size.x, box.size.z)
+			hide = tree_flat.intersects(rect.grow(ZONE_TREE_CUT)) and not rect.grow(0.3).has_point(tree_flat.get_center())
 		elif not outdoor:
 			var centre: Vector3 = box.get_center()
 			var flat: Rect2 = Rect2(box.position.x, box.position.z, box.size.x, box.size.z)
@@ -669,6 +678,23 @@ func set_selected(key: String) -> void:
 	_selected = key
 	if _selected != "":
 		_apply_overlay(_selected, _select_material)
+
+
+## Lights several targets at once (an area's pieces); [] clears them.
+func set_hovered_group(keys: Array[String]) -> void:
+	if keys == _group_hovered:
+		return
+	for key: String in _group_hovered:
+		if key != _selected and key != _hovered:
+			_clear_overlay(key)
+	_group_hovered = keys.duplicate()
+	for key: String in _group_hovered:
+		if key != _selected:
+			_apply_overlay(key, _hover_material)
+
+
+func get_hovered_group() -> Array[String]:
+	return _group_hovered.duplicate()
 
 
 func get_hovered() -> String:

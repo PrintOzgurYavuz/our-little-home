@@ -42,6 +42,7 @@ func _run_tests() -> void:
 	for i: int in 3:
 		await get_tree().process_frame
 
+	await _check_photo_cameras(studio)
 	await _check_studio(studio, player_camera)
 	await _check_local_lock()
 	await _check_remote_lock()
@@ -116,6 +117,18 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	_check(view.get_hovered() == "place:sofa" and view.has_overlay("place:sofa"), "Hovering should highlight the sofa.")
 	studio.click_at(point)
 	_check(studio.selected.get("id", "") == "sofa" and studio.find_child("ObjectPanel", true, false).visible, "Clicking should open the sofa's panel.")
+	# The original piece shows its own picture, not a placeholder.
+	var original_tile: Button = studio.find_child("Model_original", true, false) as Button
+	_check(original_tile != null and original_tile.icon != null and original_tile.icon.resource_path.ends_with("originals/sofa.png"), "The sofa's Original tile should show the original sofa (got %s)." % (original_tile.icon.resource_path if original_tile != null and original_tile.icon != null else "nothing"))
+	studio._on_tab("materials")
+	var original_swatches: Array[Node] = studio.find_children("Swatch_Original", "Button", true, false)
+	var stripes: Texture2D = studio._stripes()
+	var striped: int = 0
+	for swatch: Node in original_swatches:
+		if (swatch as Button).icon == stripes:
+			striped += 1
+	_check(not original_swatches.is_empty() and striped == 0, "Original colour swatches should show the real look (%d of %d striped)." % [striped, original_swatches.size()])
+	studio._on_tab("models")
 	var caps: Array[String] = studio.capabilities(studio.selected)
 	_check(caps == ["models", "materials"], "A sofa should offer models and materials (got %s)." % str(caps))
 	_check(studio.capabilities({"type": "wall", "id": "living"}) == ["wall"], "Walls should offer only wall finishes.")
@@ -266,6 +279,7 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	print("Blockers: ", "; ".join(report))
 	_check(blocked_rooms >= 2, "Fixed things in some rooms should block clicks (%d rooms)." % blocked_rooms)
 	_check(reachable * 10 >= total_places * 8, "Most pieces should still be pickable at their middle (%d of %d)." % [reachable, total_places])
+	await _check_garden_zones(studio)
 	studio.open_room(studio._room_by_id("living"))
 
 	# Long walls are drawn clipped to the room.
@@ -315,6 +329,110 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	_check(studio.room_view.find_children("Clipped_*", "MeshInstance3D", false, false).is_empty(), "Clipped copies should be gone after leaving.")
 	_check(studio.lock.state == "idle", "Leaving should release the lock.")
 	_check(SaveManager.set_furniture_choice("sofa", "") == "", "With nobody editing, the local home may still be changed by tools.")
+
+
+## Every room's photo camera is a place whose model can change (five
+## Blender cameras); the body that is clicked for photos stays.
+func _check_photo_cameras(studio: DesignStudio) -> void:
+	var places: FurniturePlaces = get_tree().get_first_node_in_group(FurniturePlaces.GROUP) as FurniturePlaces
+	for room: String in ["living", "kitchen", "study", "hall", "master", "girl", "boy", "uphall", "balcony"]:
+		var place_id: String = "photo_camera_" + room
+		_check(places.has_place(place_id), "The %s camera should be a furniture place." % room)
+		if not places.has_place(place_id):
+			continue
+		_check(places.candidates(place_id).size() >= 4, "The %s camera should offer the camera models (%d)." % [room, places.candidates(place_id).size()])
+		_check(places.place_node(place_id).get_parent() is PhotoCamera, "The %s camera place should sit inside the clickable camera." % room)
+	var kitchen: String = "photo_camera_kitchen"
+	if not places.has_place(kitchen):
+		return
+	var node: Node3D = places.place_node(kitchen)
+	var body: PhotoCamera = node.get_parent() as PhotoCamera
+	_check(places.preview(kitchen, "camera_instant_01") == "", "The kitchen camera should take the instant camera.")
+	await get_tree().process_frame
+	var original: Node3D = node.get_node("CameraModel") as Node3D
+	_check(not original.visible, "The original camera should hide when another is chosen.")
+	var shown: AABB = AABB()
+	var first: bool = true
+	for mesh: Node in node.find_children("*", "MeshInstance3D", true, false):
+		if not (mesh as MeshInstance3D).is_visible_in_tree():
+			continue
+		var box: AABB = (mesh as MeshInstance3D).global_transform * (mesh as MeshInstance3D).get_aabb()
+		shown = box if first else shown.merge(box)
+		first = false
+	_check(not first and absf(shown.position.y - node.global_position.y) < 0.02, "The new camera should stand where the old one stood (bottom %.3f, place %.3f)." % [shown.position.y, node.global_position.y])
+	_check(shown.size.x > 0.2 and shown.size.x < 0.4, "The new camera should be camera-sized (%.2f m wide)." % shown.size.x)
+	_check(body.can_interact and body.get_node("CollisionShape3D") != null, "The camera should still be clickable for photos.")
+	places.discard_preview()
+	await get_tree().process_frame
+	_check(original.visible, "Discarding should bring the original camera back.")
+
+
+## The garden first offers its areas (pool, pergola, lounge, dog house): the
+## mouse finds an area, a click zooms in, then its pieces are picked as usual.
+func _check_garden_zones(studio: DesignStudio) -> void:
+	var garden: Dictionary = studio._room_by_id("garden")
+	var zone_places: Dictionary = {}
+	for zone: Dictionary in garden.get("zones", []):
+		zone_places[str(zone["id"])] = zone["places"]
+	print("Garden areas: ", zone_places)
+	for wanted: Array in [["pool", "pool_lounger_1"], ["pool", "record_cabinet"], ["lounge", "lounge_sofa_north"], ["dog", "dog_house"], ["pergola", "pergola_table"], ["pergola", "barbecue"]]:
+		_check(str(wanted[1]) in (zone_places.get(str(wanted[0]), []) as Array), "The garden area '%s' should hold '%s'." % wanted)
+	var places: FurniturePlaces = studio.places
+	for place_id: String in ["dog_house", "pergola_table", "barbecue"]:
+		_check(places.candidates(place_id).size() >= 2, "'%s' should offer library models (%d)." % [place_id, places.candidates(place_id).size()])
+	studio.open_room(garden)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var view: DesignRoomView = studio.room_view
+	_check(studio.in_zone_overview(), "The garden should open on its areas.")
+	_check(studio.find_child("ZoneLabel_pool", true, false) != null and studio.find_child("ZoneLabel_dog", true, false) != null, "Every area should show its name.")
+	_check(not studio.find_child("ZoneBackButton", true, false).visible, "The whole garden needs no way back to itself.")
+	# Pointing at a lounger finds the pool area, not the lounger.
+	var lounger: Dictionary = {"type": "place", "id": "pool_lounger_1"}
+	var point: Vector2 = view.screen_point_of(lounger)
+	studio.hover_at(point)
+	_check(studio.hovered_zone == "pool" and view.get_hovered() == "", "Hovering a lounger in the garden should light the pool area (area '%s', piece '%s')." % [studio.hovered_zone, view.get_hovered()])
+	_check("place:pool_lounger_1" in view.get_hovered_group() and view.has_overlay("place:record_cabinet"), "The whole pool area should light up.")
+	var far: float = studio.camera.distance
+	studio.click_at(point)
+	_check(studio.selected.is_empty() and str(studio.current_zone.get("id", "")) == "pool", "Clicking the pool area should open it, not a piece.")
+	_check(studio.camera.distance < far * 0.7, "Opening an area should zoom in (%.1f -> %.1f m)." % [far, studio.camera.distance])
+	_check(studio.find_child("ZoneBackButton", true, false).visible and studio.find_child("ZoneLabel_pool", true, false) == null, "An open area should offer the way back and hide the area names.")
+	studio.camera.snap()
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var keys: Array[String] = []
+	for target: Dictionary in view.pickable_targets():
+		keys.append(DesignRoomView.key_of(target))
+	_check("place:pool_lounger_1" in keys and not "place:lounge_sofa_north" in keys, "Only the pool area's pieces should be pickable there (%s)." % ", ".join(keys))
+	point = view.screen_point_of(lounger)
+	studio.hover_at(point)
+	_check(view.get_hovered() == "place:pool_lounger_1", "Inside the area the lounger itself should light up (got '%s')." % view.get_hovered())
+	studio.click_at(point)
+	_check(studio.selected.get("id", "") == "pool_lounger_1", "Inside the area a click should open the lounger.")
+	studio.go_back()
+	studio.go_back()
+	_check(studio.in_zone_overview() and studio.selected.is_empty(), "Esc should close the panel, then go back to the whole garden.")
+	studio.camera.snap()
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	for zone_id: String in ["dog", "lounge", "pergola"]:
+		var zone_point: Vector2 = studio.zone_screen_point(zone_id)
+		_check(studio.zone_at(zone_point) == zone_id, "The middle of the '%s' area should find it (found '%s')." % [zone_id, studio.zone_at(zone_point)])
+	# The kennel and the pergola table take library models; the table's
+	# dressing goes with the new top, the bench cushions with the old benches.
+	_check(places.preview("dog_house", places.candidates("dog_house")[0]) == "", "The dog house should take a library kennel.")
+	var table_model: String = "garden_table_01"
+	_check(places.preview("pergola_table", table_model) == "", "The pergola table should take a garden table.")
+	await get_tree().process_frame
+	var table_place: Node3D = places.place_node("pergola_table")
+	var runner: Node3D = table_place.find_child("TableRunner", true, false) as Node3D
+	var cushion: Node3D = table_place.find_child("BenchCushion", true, false) as Node3D
+	_check(runner != null and runner.get_meta("furniture_part", "") == "decor", "The table dressing should ride on the pergola table.")
+	_check(cushion != null and not cushion.is_visible_in_tree(), "The bench cushions should go with the original benches.")
+	places.discard_preview()
+	await get_tree().process_frame
+	_check(cushion != null and cushion.is_visible_in_tree(), "Discarding should bring the benches and cushions back.")
 
 
 ## A shared-home change can rebuild a model while the room view is open, so

@@ -12,7 +12,8 @@ const OUTDOOR_MARGIN: float = 2.5
 
 
 ## [{id, name, floor, rect (Rect2 in world X/Z), floor_y, height, outdoor,
-##   finishes (bool), places (Array[String])}] in house order. Rooms with
+##   finishes (bool), places (Array[String]), zones (outdoor rooms with areas:
+##   FurniturePlaces.zones_in_room plus view_yaw)}] in house order. Rooms with
 ## nothing to change are left out.
 static func collect(places: FurniturePlaces) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
@@ -74,6 +75,21 @@ static func collect(places: FurniturePlaces) -> Array[Dictionary]:
 			var away: Vector2 = (info["rect"] as Rect2).get_center() - house.get_center()
 			if away.length() > 0.5:
 				info["view_yaw"] = atan2(away.x, away.y)
+		# A big outdoor room offers its areas first (the pool, the pergola).
+		var zones: Array[Dictionary] = []
+		if bool(info["outdoor"]):
+			zones = places.zones_in_room(room_id)
+		if zones.size() >= 2:
+			for zone: Dictionary in zones:
+				zone["view_yaw"] = info.get("view_yaw", deg_to_rad(35.0))
+				var view_from: Vector3 = zone.get("view_from", Vector3.ZERO)
+				if Vector2(view_from.x, view_from.z).length() > 0.01:
+					zone["view_yaw"] = atan2(view_from.x, view_from.z)
+				elif house_found:
+					var zone_away: Vector2 = (zone["rect"] as Rect2).get_center() - house.get_center()
+					if zone_away.length() > 0.5:
+						zone["view_yaw"] = atan2(zone_away.x, zone_away.y)
+			info["zones"] = zones
 		result.append(info)
 	return result
 

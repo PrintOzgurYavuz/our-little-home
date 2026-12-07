@@ -8,7 +8,9 @@ class_name DesignStudio
 ##   rooms  - a card for every room (DesignRooms) with a live picture of it.
 ##   room   - the real room seen by an orbit camera (DesignCamera) with the
 ##            walls on the camera's side cut away (DesignRoomView). Hover
-##            highlights a piece, a click opens its panel.
+##            highlights a piece, a click opens its panel. A room with areas
+##            (the garden: pool, pergola, lounge, dog house) first offers the
+##            areas; a click on one zooms in and its pieces become pickable.
 ##   panel  - what that piece offers: other models (FurniturePlaces), its
 ##            materials (CustomizableObject), or wall and floor finishes.
 ##
@@ -24,6 +26,10 @@ const VILLA_DECOR = preload("res://scripts/house/villa_decor.gd")
 const MATERIAL_LIBRARY = preload("res://scripts/customization/material_library.gd")
 const ASSET_CATALOG = preload("res://scripts/customization/asset_catalog.gd")
 const THUMBNAIL_DIR: String = "res://assets/thumbnails/models/"
+## Pictures of the house's own original pieces, per place
+## (tools/thumbnails.tscn -- originals).
+const ORIGINALS_DIR: String = "res://assets/thumbnails/originals/"
+const ORIGINAL_PREFIX: String = "original:"
 
 const BACKGROUND: Color = Color(0.075, 0.09, 0.085, 1.0)
 const PANEL: Color = Color(0.11, 0.135, 0.125, 0.97)
@@ -35,6 +41,10 @@ const MUTED: Color = Color(0.7, 0.68, 0.6, 1.0)
 const WARNING: Color = Color(0.95, 0.62, 0.42, 1.0)
 const ROOM_PICTURE_SIZE: Vector2i = Vector2i(400, 225)
 const DRAG_THRESHOLD: float = 5.0
+## Garden areas: how far above the ground their names float, and their tint.
+const ZONE_LABEL_HEIGHT: float = 2.3
+const ZONE_FILL: Color = Color(1.0, 0.86, 0.55, 0.16)
+const ZONE_FILL_HOVER: Color = Color(1.0, 0.86, 0.55, 0.5)
 
 var is_open: bool = false
 ## "rooms" or "room".
@@ -47,6 +57,11 @@ var rooms: Array[Dictionary] = []
 var current_room: Dictionary = {}
 ## The open panel's target ({} when none): {"type", "id", "name"}.
 var selected: Dictionary = {}
+## The room whose areas are offered (the garden), {} in other rooms; while an
+## area is open current_room is that area and current_zone says which.
+var zone_room: Dictionary = {}
+var current_zone: Dictionary = {}
+var hovered_zone: String = ""
 
 var _world: Node3D
 var _player_camera: Camera3D
@@ -94,6 +109,10 @@ var _picture_view: DesignRoomView
 ## "room/style" -> how many times that style was tried (next variant each time).
 var _room_style_round: Dictionary = {}
 var _room_style_button: Button
+var _zone_back_button: Button
+var _zone_marks: Node3D
+## zone id -> the StandardMaterial3D of its ground tint.
+var _zone_fills: Dictionary = {}
 
 
 func _ready() -> void:
@@ -150,6 +169,9 @@ func open_studio(focus_place: String = "") -> void:
 		var room: Dictionary = _room_by_id(places.place_room(focus_place))
 		if not room.is_empty():
 			open_room(room)
+			for zone: Dictionary in room.get("zones", []):
+				if focus_place in (zone["places"] as Array):
+					open_zone(str(zone["id"]))
 			_select({"type": "place", "id": focus_place, "name": places.place_name(focus_place)})
 			return
 	_make_room_pictures()
@@ -164,6 +186,8 @@ func go_back() -> void:
 		return
 	if not selected.is_empty():
 		_select({})
+	elif screen == "room" and not current_zone.is_empty():
+		show_whole_room()
 	elif screen == "room":
 		_show_rooms_screen()
 	else:
@@ -220,19 +244,83 @@ func _show_rooms_screen() -> void:
 	_make_room_pictures()
 
 
-## Enters a room's 3D view.
-func open_room(room: Dictionary) -> void:
+## Enters a room's 3D view. A room with areas (the garden) shows them first.
+func open_room(room: Dictionary, glide: bool = false) -> void:
 	# A room picture may be half taken: give its meshes back first, so the
 	# two views never hold the same meshes' layers.
 	if is_instance_valid(_picture_view):
 		_picture_view.leave()
+	_select({})
+	zone_room = room if room.has("zones") else {}
+	current_zone = {}
+	_enter_view(room, glide)
+	_show_zone_marks()
+
+
+## Zooms into one area of the garden; only its pieces can be picked there.
+func open_zone(zone_id: String) -> void:
+	var zone: Dictionary = _zone_by_id(zone_id)
+	if zone.is_empty():
+		return
+	_select({})
+	_clear_zone_marks()
+	current_zone = zone
+	var area: Dictionary = zone_room.duplicate()
+	area.erase("zones")
+	area["name"] = "%s · %s" % [zone_room["name"], zone["name"]]
+	area["rect"] = zone["rect"]
+	area["places"] = zone["places"]
+	area["view_yaw"] = zone["view_yaw"]
+	area["zone"] = zone_id
+	_enter_view(area, true)
+
+
+## Back from an area to the whole garden.
+func show_whole_room() -> void:
+	if not zone_room.is_empty():
+		open_room(zone_room, true)
+
+
+func in_zone_overview() -> bool:
+	return screen == "room" and not zone_room.is_empty() and current_zone.is_empty()
+
+
+## What the camera frames: a room with areas frames the areas (not the far
+## corners where only trees stand).
+func _frame_rect(room: Dictionary) -> Rect2:
+	var rect: Rect2 = room["rect"]
+	if not room.has("zones"):
+		return rect
+	var areas: Rect2 = Rect2()
+	var first: bool = true
+	for zone: Dictionary in room["zones"]:
+		areas = zone["rect"] if first else areas.merge(zone["rect"])
+		first = false
+	return rect if first else areas.grow(1.0)
+
+
+func _zone_by_id(zone_id: String) -> Dictionary:
+	for zone: Dictionary in zone_room.get("zones", []):
+		if str(zone["id"]) == zone_id:
+			return zone
+	return {}
+
+
+func _enter_view(room: Dictionary, glide: bool) -> void:
 	current_room = room
 	screen = "room"
+	hovered_zone = ""
 	_rooms_screen.hide()
 	_room_screen.show()
 	_room_title.text = str(room["name"])
+	_zone_back_button.visible = not current_zone.is_empty()
+	_zone_back_button.text = "‹  %s" % zone_room.get("name", "")
 	camera.current = true
-	camera.frame_room(room["rect"], float(room["floor_y"]), float(room["height"]), bool(room["outdoor"]), float(room.get("view_yaw", deg_to_rad(35.0))))
+	camera.frame_room(_frame_rect(room), float(room["floor_y"]), float(room["height"]), bool(room["outdoor"]), float(room.get("view_yaw", deg_to_rad(35.0))), glide)
+	if room.has("zones"):
+		# The view frames the areas; the camera may still move over the whole garden.
+		camera.bounds = (room["rect"] as Rect2).grow(1.0)
+		camera.max_distance = maxf(camera.max_distance, maxf((room["rect"] as Rect2).size.x, (room["rect"] as Rect2).size.y) * 1.6)
 	_hover_tip.hide()
 	room_view.enter(room, camera)
 	_refresh_pending()
@@ -241,8 +329,109 @@ func open_room(room: Dictionary) -> void:
 
 func _leave_room() -> void:
 	room_view.leave()
+	_clear_zone_marks()
 	current_room = {}
+	zone_room = {}
+	current_zone = {}
+	hovered_zone = ""
 	_hover_tip.hide()
+
+
+# --- Garden areas -----------------------------------------------------------------
+
+## A faint tint on the ground and a floating name for every area.
+func _show_zone_marks() -> void:
+	_clear_zone_marks()
+	if zone_room.is_empty():
+		return
+	_zone_marks = Node3D.new()
+	_zone_marks.name = "ZoneMarks"
+	_world.add_child(_zone_marks)
+	var ground: float = float(zone_room["floor_y"])
+	for zone: Dictionary in zone_room["zones"]:
+		var rect: Rect2 = zone["rect"]
+		var fill: StandardMaterial3D = StandardMaterial3D.new()
+		fill.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		fill.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		fill.albedo_color = ZONE_FILL
+		fill.cull_mode = BaseMaterial3D.CULL_DISABLED
+		fill.render_priority = 1
+		var plane: PlaneMesh = PlaneMesh.new()
+		plane.size = rect.size
+		var tint: MeshInstance3D = MeshInstance3D.new()
+		tint.name = "ZoneTint_%s" % zone["id"]
+		tint.mesh = plane
+		tint.material_override = fill
+		tint.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		tint.position = Vector3(rect.get_center().x, ground + 0.1, rect.get_center().y)
+		_zone_marks.add_child(tint)
+		_zone_fills[str(zone["id"])] = fill
+		var label: Label3D = Label3D.new()
+		label.name = "ZoneLabel_%s" % zone["id"]
+		label.text = str(zone["name"])
+		label.font_size = 30
+		label.pixel_size = 0.0011
+		label.outline_size = 10
+		label.fixed_size = true
+		label.modulate = TEXT
+		label.outline_modulate = Color(0.08, 0.07, 0.06, 0.9)
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.no_depth_test = true
+		label.position = Vector3(rect.get_center().x, ground + ZONE_LABEL_HEIGHT, rect.get_center().y)
+		_zone_marks.add_child(label)
+
+
+func _clear_zone_marks() -> void:
+	if is_instance_valid(_zone_marks):
+		_world.remove_child(_zone_marks)
+		_zone_marks.queue_free()
+	_zone_marks = null
+	_zone_fills = {}
+	room_view.set_hovered_group([])
+
+
+## The area under a screen point in the garden overview: the area of the piece
+## under it, else the area of the ground under it. "" for none (a piece that
+## belongs to no area, such as a tree, stays pickable on its own).
+func zone_at(screen_point: Vector2) -> String:
+	if not in_zone_overview():
+		return ""
+	var target: Dictionary = room_view.pick(screen_point)
+	if str(target.get("type", "")) == "place":
+		for zone: Dictionary in zone_room["zones"]:
+			if str(target["id"]) in (zone["places"] as Array):
+				return str(zone["id"])
+		return ""
+	var from: Vector3 = camera.project_ray_origin(screen_point)
+	var direction: Vector3 = camera.project_ray_normal(screen_point)
+	if direction.y > -0.001:
+		return ""
+	var ground: Vector3 = from + direction * ((float(zone_room["floor_y"]) - from.y) / direction.y)
+	for zone: Dictionary in zone_room["zones"]:
+		if (zone["rect"] as Rect2).grow(0.3).has_point(Vector2(ground.x, ground.z)):
+			return str(zone["id"])
+	return ""
+
+
+func _set_hovered_zone(zone_id: String) -> void:
+	if zone_id == hovered_zone:
+		return
+	hovered_zone = zone_id
+	for id: String in _zone_fills:
+		(_zone_fills[id] as StandardMaterial3D).albedo_color = ZONE_FILL_HOVER if id == zone_id else ZONE_FILL
+	var keys: Array[String] = []
+	for place_id: Variant in _zone_by_id(zone_id).get("places", []):
+		keys.append(DesignRoomView.key_of({"type": "place", "id": str(place_id)}))
+	room_view.set_hovered_group(keys)
+
+
+## Screen point of an area's middle (for tests and tools).
+func zone_screen_point(zone_id: String) -> Vector2:
+	var zone: Dictionary = _zone_by_id(zone_id)
+	if zone.is_empty():
+		return Vector2(-1.0, -1.0)
+	var centre: Vector2 = (zone["rect"] as Rect2).get_center()
+	return camera.unproject_position(Vector3(centre.x, float(zone_room["floor_y"]), centre.y))
 
 
 # --- Room cards ---------------------------------------------------------------
@@ -391,12 +580,24 @@ func _on_view_input(event: InputEvent) -> void:
 
 
 func hover_at(screen_point: Vector2) -> void:
+	if in_zone_overview():
+		var zone_id: String = zone_at(screen_point)
+		_set_hovered_zone(zone_id)
+		if zone_id != "":
+			room_view.set_hovered("")
+			var count: int = (_zone_by_id(zone_id)["places"] as Array).size()
+			_show_hover_tip("%s\n%d piece%s · click to look closer" % [_zone_by_id(zone_id)["name"], count, "" if count == 1 else "s"], screen_point)
+			return
 	var target: Dictionary = room_view.pick(screen_point)
 	room_view.set_hovered(DesignRoomView.key_of(target))
 	if target.is_empty():
 		_hover_tip.hide()
 		return
-	_hover_label.text = "%s\n%s" % [target["name"], "Click to change it" if lock.is_editing() else "Click to look at the options"]
+	_show_hover_tip("%s\n%s" % [target["name"], "Click to change it" if lock.is_editing() else "Click to look at the options"], screen_point)
+
+
+func _show_hover_tip(text: String, screen_point: Vector2) -> void:
+	_hover_label.text = text
 	_hover_tip.show()
 	_hover_tip.reset_size()
 	var place_at: Vector2 = screen_point + Vector2(18, 14)
@@ -406,6 +607,11 @@ func hover_at(screen_point: Vector2) -> void:
 
 func click_at(screen_point: Vector2) -> void:
 	_hover_tip.hide()
+	if in_zone_overview():
+		var zone_id: String = zone_at(screen_point)
+		if zone_id != "":
+			open_zone(zone_id)
+			return
 	var target: Dictionary = room_view.pick(screen_point)
 	_select(target)
 
@@ -554,7 +760,7 @@ func _model_tile(place_id: String, asset_id: String, title: String, chosen: bool
 	tile.toggle_mode = true
 	tile.button_pressed = chosen
 	tile.custom_minimum_size = Vector2(112, 128)
-	tile.icon = _thumbnail(asset_id)
+	tile.icon = _thumbnail(asset_id) if asset_id != "" else _original_thumbnail(place_id)
 	tile.expand_icon = true
 	tile.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tile.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
@@ -604,7 +810,7 @@ func _fill_materials() -> void:
 		flow.add_theme_constant_override("v_separation", 6)
 		_tab_content.add_child(flow)
 		var current: String = object.current_choice(slot_id)
-		flow.add_child(_swatch("Original", _stripes(), current == "", choose_material.bind(place_id, slot_id, "")))
+		flow.add_child(_swatch("Original", _original_swatch_icon(place_id, object, slot_id), current == "", choose_material.bind(place_id, slot_id, "")))
 		for entry: Dictionary in object.compatible_materials(slot_id):
 			var material_id: String = str(entry.get("id", ""))
 			flow.add_child(_swatch(str(entry.get("name", material_id)), _colour_icon(MATERIAL_LIBRARY.swatch_color(material_id)), current == material_id, choose_material.bind(place_id, slot_id, material_id)))
@@ -657,7 +863,13 @@ func _fill_room_styles() -> void:
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	_tab_content.add_child(grid)
-	grid.add_child(_style_card("original", "Original pieces", [""]))
+	var originals: Array[String] = []
+	for place_id: String in current_room.get("places", []):
+		if ResourceLoader.exists(ORIGINALS_DIR + place_id + ".png"):
+			originals.append(ORIGINAL_PREFIX + place_id)
+		if originals.size() >= 3:
+			break
+	grid.add_child(_style_card("original", "Original pieces", originals if not originals.is_empty() else [""]))
 	for style: String in room_styles():
 		var examples: Array[String] = []
 		for place_id: String in current_room.get("places", []):
@@ -1099,6 +1311,10 @@ func _build_interface() -> void:
 	var back: Button = _button("‹  All rooms", "BackButton")
 	back.pressed.connect(_show_rooms_screen)
 	bar.add_child(back)
+	_zone_back_button = _button("‹  Whole garden", "ZoneBackButton")
+	_zone_back_button.pressed.connect(show_whole_room)
+	_zone_back_button.hide()
+	bar.add_child(_zone_back_button)
 	_room_title = _label("", 22, TEXT)
 	bar.add_child(_room_title)
 	_room_style_button = _button("Style the whole room", "RoomStyleButton")
@@ -1299,9 +1515,48 @@ func _stripes() -> Texture2D:
 	return texture
 
 
+## What "Original" looks like on one surface: its own colour, a textured
+## surface's average colour, or (for models coloured from a palette picture)
+## the piece itself.
+func _original_swatch_icon(place_id: String, object: CustomizableObject, slot_id: String) -> Texture2D:
+	var material: BaseMaterial3D = object.original_material(slot_id) as BaseMaterial3D
+	if material != null:
+		if material.albedo_texture == null:
+			return _colour_icon(material.albedo_color)
+		if material.uv1_triplanar:
+			return _colour_icon(material.albedo_color * _average_colour(material.albedo_texture))
+	var shown: String = places.shown_choice(place_id) if places != null else ""
+	return _thumbnail(shown) if shown != "" else _original_thumbnail(place_id)
+
+
+func _average_colour(texture: Texture2D) -> Color:
+	var key: String = "avg_%d" % texture.get_instance_id()
+	if _icons.has(key):
+		return _icons[key]
+	var colour: Color = Color(0.8, 0.8, 0.8)
+	var image: Image = texture.get_image()
+	if image != null:
+		if image.is_compressed():
+			image.decompress()
+		image.resize(1, 1, Image.INTERPOLATE_BILINEAR)
+		colour = image.get_pixel(0, 0)
+	_icons[key] = colour
+	return colour
+
+
+## The original piece at a place, as the house builds it.
+func _original_thumbnail(place_id: String) -> Texture2D:
+	return _thumbnail(ORIGINAL_PREFIX + place_id)
+
+
 func _thumbnail(asset_id: String) -> Texture2D:
 	if _icons.has("m_" + asset_id):
 		return _icons["m_" + asset_id]
+	if asset_id.begins_with(ORIGINAL_PREFIX):
+		var original_path: String = ORIGINALS_DIR + asset_id.trim_prefix(ORIGINAL_PREFIX) + ".png"
+		var original: Texture2D = load(original_path) as Texture2D if ResourceLoader.exists(original_path) else _stripes()
+		_icons["m_" + asset_id] = original
+		return original
 	var texture: Texture2D = null
 	var path: String = THUMBNAIL_DIR + asset_id + ".png"
 	if asset_id != "" and ResourceLoader.exists(path):

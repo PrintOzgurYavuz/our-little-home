@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "notes": "Home Studio: which library models each furniture place accepts. kinds: families (exact asset family), types (style-library 'type'), optional only (just these asset ids); fit 'fit' keeps the model's proportions and shrinks it into the place, 'stretch' spreads a rug over it, 'face' fits a wall piece by width and height; anchor 'bottom' (default), 'center' or 'top' says which height of the model sits at the place's origin; wall true puts the model's back flat on the wall. min_fit drops models that would have to shrink more than that. Places are villa_layout.json furniture ids; ceiling lamps, wall art and outdoor places are made in code by their builders (FurniturePlaces.wrap_place). decor: what happens to the dressing built on the original piece (lamps, books, bedding) when a model is chosen: 'move' lifts it to the new top, 'hide' hides it (the model has its own), 'keep' leaves it where it is. Only the photo strings, string lights, photos, letters and their boards, the photo cameras, doors, stairs and the birthday gift stay fixed.",
+ "notes": "Home Studio: which library models each furniture place accepts. kinds: families (exact asset family), types (style-library 'type'), optional only (just these asset ids); fit 'fit' keeps the model's proportions and shrinks it into the place, 'stretch' spreads a rug over it, 'face' fits a wall piece by width and height; anchor 'bottom' (default), 'center' or 'top' says which height of the model sits at the place's origin; wall true puts the model's back flat on the wall. min_fit drops models that would have to shrink more than that. Places are villa_layout.json furniture ids; ceiling lamps, wall art and outdoor places are made in code by their builders (FurniturePlaces.wrap_place). decor: what happens to the dressing built on the original piece (lamps, books, bedding) when a model is chosen: 'move' lifts it to the new top, 'hide' hides it (the model has its own), 'keep' leaves it where it is. Only the photo strings, string lights, photos, letters and their boards, doors, stairs and the birthday gift stay fixed.",
  "styles": {
   "core": "House collection",
   "minimalist": "Minimalist",
@@ -560,6 +560,33 @@
    "name": "Speaker",
    "families": [
     "speaker"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "photo_camera": {
+   "name": "Photo camera",
+   "families": [
+    "camera"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "dog_house": {
+   "name": "Dog house",
+   "families": [
+    "dog_house"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
+  "bbq": {
+   "name": "Barbecue",
+   "families": [
+    "bbq"
    ],
    "types": [],
    "fit": "fit",

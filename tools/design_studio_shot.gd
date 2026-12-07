@@ -3,7 +3,7 @@ extends Node
 ## the room cards, room views with the cutaway, hover, the object panel
 ## (models, materials), the wall panel and outdoor views. Only previews;
 ## everything is discarded, nothing is saved. Run windowed:
-##   godot --path . --scene res://tools/design_studio_shot.tscn -- <output folder>
+##   godot --path . --scene res://tools/design_studio_shot.tscn -- <output folder> [room ids...]
 
 var _out: String
 
@@ -31,7 +31,10 @@ func _ready() -> void:
 	UIManager.open_design_studio()
 	await _frames(90)
 	await _shot("02_room_cards")
-	for room_id: String in ["living", "master", "kitchen", "study", "garden", "balcony", "boy"]:
+	var room_ids: Array[String] = ["living", "master", "kitchen", "study", "garden", "balcony", "boy"]
+	if args.size() > 1:
+		room_ids.assign(args.slice(1))
+	for room_id: String in room_ids:
 		var room: Dictionary = studio._room_by_id(room_id)
 		if room.is_empty():
 			continue
@@ -89,6 +92,8 @@ func _ready() -> void:
 			await _shot("13_compare_after")
 			studio.discard_changes()
 			studio._select({})
+		if room_id == "garden" and studio.in_zone_overview():
+			await _garden_shots(studio)
 		if room_id == "living":
 			var sofa_original: CustomizableObject = studio.places.materials_object("sofa")
 			if sofa_original != null and not sofa_original.slot_ids().is_empty():
@@ -108,6 +113,52 @@ func _ready() -> void:
 	await _frames(10)
 	await _shot("10_back_in_study")
 	get_tree().quit()
+
+
+## The garden's areas: hover one, zoom in, pick a piece inside, then the
+## dog house and the pergola with their new library models.
+func _garden_shots(studio: DesignStudio) -> void:
+	var view: DesignRoomView = studio.room_view
+	var point: Vector2 = view.screen_point_of({"type": "place", "id": "pool_lounger_1"})
+	studio.hover_at(point)
+	await _frames(6)
+	await _shot("15_garden_hover_pool")
+	studio.hover_at(studio.zone_screen_point("lounge"))
+	await _frames(6)
+	await _shot("16_garden_hover_lounge")
+	studio.click_at(point)
+	await _frames(60)
+	await _shot("17_garden_pool_zoomed")
+	point = view.screen_point_of({"type": "place", "id": "pool_lounger_1"})
+	studio.hover_at(point)
+	studio.click_at(point)
+	await _frames(10)
+	await _shot("18_garden_pool_lounger")
+	studio._select({})
+	for zone_id: String in ["dog", "pergola", "lounge"]:
+		studio.show_whole_room()
+		await _frames(30)
+		studio.click_at(studio.zone_screen_point(zone_id))
+		await _frames(60)
+		await _shot("19_garden_%s" % zone_id)
+	studio.open_zone("dog")
+	await _frames(40)
+	studio._select({"type": "place", "id": "dog_house", "name": "Dog house"})
+	var kennels: Array[String] = studio.places.candidates("dog_house")
+	if not kennels.is_empty():
+		studio.choose_model("dog_house", kennels[0])
+	await _frames(15)
+	await _shot("20_dog_house_model")
+	studio.open_zone("pergola")
+	await _frames(40)
+	studio._select({"type": "place", "id": "pergola_table", "name": "Pergola table"})
+	studio.choose_model("pergola_table", "garden_table_01")
+	await _frames(15)
+	await _shot("21_pergola_table_model")
+	studio.discard_changes()
+	studio._select({})
+	studio.show_whole_room()
+	await _frames(20)
 
 
 func _frames(count: int) -> void:

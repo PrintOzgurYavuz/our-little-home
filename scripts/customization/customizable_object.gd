@@ -283,6 +283,20 @@ func apply_saved() -> void:
 
 
 ## The material a surface shows now (for tests and tools).
+## The material the slot had before any choice (for showing "Original").
+func original_material(slot_id: String) -> Material:
+	var targets: Array = _slots.get(slot_id, {}).get("targets", [])
+	if targets.is_empty():
+		return null
+	var target: Array = targets[0]
+	if target[2] != null:
+		return target[2]
+	var mesh_instance: MeshInstance3D = target[0]
+	if not is_instance_valid(mesh_instance) or int(target[1]) < 0 or mesh_instance.mesh == null:
+		return null
+	return mesh_instance.mesh.surface_get_material(int(target[1]))
+
+
 func shown_material(slot_id: String, index: int = 0) -> Material:
 	var targets: Array = _slots.get(slot_id, {}).get("targets", [])
 	if index >= targets.size():

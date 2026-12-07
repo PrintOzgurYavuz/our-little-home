@@ -4,10 +4,17 @@ extends Node3D
 ## background, front three-quarter view, soft studio light). Run windowed,
 ## the renderer is needed:
 ##   godot --path . --scene res://tools/thumbnails.tscn -- [all|missing] [id prefix]
-## "missing" (default) only renders models without a picture. Never saves game data.
+## "missing" (default) only renders models without a picture.
+##   godot --path . --scene res://tools/thumbnails.tscn -- originals
+## renders the house's own original pieces (built in code) into
+## res://assets/thumbnails/originals/<place id>.png, with their original
+## materials (the player's choices are not loaded). Never saves game data.
 
 const ASSET_CATALOG = preload("res://scripts/customization/asset_catalog.gd")
 const OUT_DIR: String = "res://assets/thumbnails/models/"
+const ORIGINALS_DIR: String = "res://assets/thumbnails/originals/"
+const HOUSE_SCENE: String = "res://scenes/house/house.tscn"
+const EMPTY_SAVE_DIR: String = "user://cache/thumbnail_originals"
 const SIZE: int = 160
 const RENDER_SIZE: int = 320
 
@@ -21,8 +28,12 @@ func _ready() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var redo_all: bool = args.size() > 0 and args[0] == "all"
 	var prefix: String = args[1] if args.size() > 1 else ""
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
 	_build_studio()
+	if args.size() > 0 and args[0] == "originals":
+		await _render_originals()
+		get_tree().quit()
+		return
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT_DIR))
 	var wanted: Array[String] = _wanted_assets(prefix)
 	var done: int = 0
 	for asset_id: String in wanted:
@@ -84,6 +95,54 @@ func _build_studio() -> void:
 	_viewport.add_child(_stage)
 
 
+## Every furniture place's original piece, as the house builds it.
+func _render_originals() -> void:
+	# Read no choices: empty files in a cache folder, so originals keep their
+	# own materials and nothing of the player's is touched.
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(EMPTY_SAVE_DIR))
+	SaveManager._furniture_file = EMPTY_SAVE_DIR.path_join("furniture_choices.json")
+	SaveManager._object_materials_file = EMPTY_SAVE_DIR.path_join("object_materials.json")
+	SaveManager._decor_file = EMPTY_SAVE_DIR.path_join("decor.json")
+	SaveManager._load_furniture_choices()
+	SaveManager._load_object_materials()
+	SaveManager._load_room_finishes()
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(ORIGINALS_DIR))
+	var house: Node3D = (load(HOUSE_SCENE) as PackedScene).instantiate() as Node3D
+	house.visible = false
+	add_child(house)
+	for i: int in 4:
+		await get_tree().process_frame
+	var places: FurniturePlaces = get_tree().get_first_node_in_group(FurniturePlaces.GROUP) as FurniturePlaces
+	var done: int = 0
+	var ids: Array[String] = places.place_ids()
+	ids.sort()
+	for place_id: String in ids:
+		var place: Node3D = places.place_node(place_id)
+		var holder: Node3D = Node3D.new()
+		var parts: int = 0
+		for child: Node in place.get_children():
+			if str(child.get_meta("furniture_part", "")) != "base" or not child is Node3D:
+				continue
+			var copy: Node3D = (child as Node3D).duplicate() as Node3D
+			copy.visible = true
+			for light: Node in copy.find_children("*", "Light3D", true, false):
+				light.queue_free()
+			holder.add_child(copy)
+			parts += 1
+		if parts == 0:
+			holder.free()
+			continue
+		# Turn the piece so its back is away from the camera.
+		var back: Vector3 = place.get_meta("back_direction", Vector3(0.0, 0.0, -1.0))
+		back.y = 0.0
+		if back.length_squared() > 0.0001:
+			holder.basis = Basis.looking_at(back.normalized()).inverse()
+		if await _render_node(holder, ORIGINALS_DIR + place_id + ".png"):
+			done += 1
+	print("thumbnails: %d originals rendered of %d places" % [done, ids.size()])
+	house.queue_free()
+
+
 func _render(asset_id: String, path: String) -> bool:
 	var scene_path: String = ASSET_CATALOG.scene_path(asset_id)
 	if scene_path == "" or not ResourceLoader.exists(scene_path):
@@ -91,9 +150,12 @@ func _render(asset_id: String, path: String) -> bool:
 	var scene: PackedScene = load(scene_path) as PackedScene
 	if scene == null:
 		return false
-	var model: Node3D = scene.instantiate() as Node3D
+	return await _render_node(scene.instantiate() as Node3D, path)
+
+
+func _render_node(model: Node3D, path: String) -> bool:
 	_stage.add_child(model)
-	var bounds: AABB = _bounds(model, Transform3D(), true)
+	var bounds: AABB = _bounds(model, Transform3D(), false)
 	if bounds.size == Vector3.ZERO:
 		model.queue_free()
 		return false

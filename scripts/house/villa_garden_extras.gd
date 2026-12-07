@@ -383,8 +383,10 @@ func _pergola_decor(area: Rect2) -> void:
 		var pot: Vector3 = Vector3(corner.x + signf(area.get_center().x - corner.x) * 0.45, 0.0, corner.y + signf(area.get_center().y - corner.y) * 0.45)
 		_cylinder_body("PergolaPot", pot + Vector3(0.0, 0.25, 0.0), 0.22, 0.5, "terracotta")
 		_visual_sphere("PotPlant", pot + Vector3(0.0, 0.7, 0.0), 0.32, "foliage_light")
-	# Table dressing: runner, candle lanterns and a jug of flowers.
+	# Table dressing: runner, candle lanterns and a jug of flowers. It rides on
+	# the pergola table's place, so it follows a library table's top.
 	var center: Vector2 = area.get_center()
+	var dressing_first: int = get_child_count()
 	_visual_box("TableRunner", Vector3(center.x, 0.775, center.y), Vector3(1.9, 0.006, 0.3), "linen")
 	for offset: float in [-0.6, 0.6]:
 		_visual_box("Lantern", Vector3(center.x + offset, 0.86, center.y), Vector3(0.12, 0.16, 0.12), "glass")
@@ -393,10 +395,14 @@ func _pergola_decor(area: Rect2) -> void:
 	for bloom: int in range(5):
 		var angle: float = TAU * float(bloom) / 5.0
 		_visual_sphere("Bloom", Vector3(center.x + cos(angle) * 0.07, 1.02, center.y + sin(angle) * 0.07), 0.04, "flower_pink")
-	# Seat cushions on both benches and an outdoor rug under the table.
+	_onto_place(VillaExterior.PERGOLA_TABLE, dressing_first, "decor")
+	# Seat cushions on both benches (part of the original benches, so they go
+	# with them) and an outdoor rug under the table.
+	var cushions_first: int = get_child_count()
 	for side: float in [-1.0, 1.0]:
 		for cushion: int in range(3):
 			_visual_box("BenchCushion", Vector3(center.x - 0.7 + float(cushion) * 0.7, 0.49, center.y + side * 0.72), Vector3(0.6, 0.05, 0.28), "sage")
+	_onto_place(VillaExterior.PERGOLA_TABLE, cushions_first, "base")
 	_visual_box("OutdoorRug", Vector3(center.x, 0.045, center.y), Vector3(3.6, 0.01, 2.8), "rug_accent")
 	var bulb_light: OmniLight3D = OmniLight3D.new()
 	bulb_light.name = "FestoonLight"
@@ -405,6 +411,23 @@ func _pergola_decor(area: Rect2) -> void:
 	bulb_light.omni_range = 7.0
 	bulb_light.position = Vector3(center.x, POST_HEIGHT - 0.3, center.y)
 	add_child(bulb_light)
+
+
+## Moves the nodes made since first_child onto a place the house built (the
+## pergola table), tagged as its "base" or "decor" parts.
+func _onto_place(place_id: String, first_child: int, part: String) -> void:
+	var place: Node3D = get_parent().get_node_or_null("Place_%s" % place_id) as Node3D if get_parent() != null else null
+	if place == null:
+		return
+	var nodes: Array[Node] = []
+	for index: int in range(first_child, get_child_count()):
+		nodes.append(get_child(index))
+	for node: Node in nodes:
+		remove_child(node)
+		if node is Node3D:
+			(node as Node3D).position += position - place.position
+		place.add_child(node)
+		node.set_meta("furniture_part", part)
 
 
 ## A sagging cable with warm bulbs hanging from it.
@@ -432,6 +455,7 @@ func _cable(from: Vector3, to: Vector3) -> void:
 # --- Lounge corner and barbecue ------------------------------------------------
 
 func _lounge_corner(center: Vector2) -> void:
+	FurniturePlaces.mark_zone(self, "lounge", "Lounge", "garden", Rect2(center - Vector2(2.3, 2.1), Vector2(4.6, 4.2)))
 	_visual_box("LoungePad", Vector3(center.x, 0.0, center.y), Vector3(4.4, 0.05, 4.0), "stone")
 	var rug_first: int = get_child_count()
 	_visual_box("LoungeRug", Vector3(center.x, 0.03, center.y), Vector3(2.8, 0.01, 2.16), "rug_accent")
@@ -494,7 +518,9 @@ func _sofa_block(base: Vector3, size: Vector3, back_dir: Vector3) -> void:
 
 
 func _barbecue(base: Vector3) -> void:
+	FurniturePlaces.mark_zone(self, "pergola", "Pergola", "garden", Rect2(Vector2(base.x, base.z) - Vector2(1.1, 1.1), Vector2(2.2, 2.2)))
 	_visual_box("BBQPad", base + Vector3(0.0, 0.0, 0.0), Vector3(2.0, 0.05, 2.0), "stone")
+	var first_part: int = get_child_count()
 	# Gas grill on a cart: cabinet, side shelves, hood, knobs, wheels.
 	_box_body("BBQCart", base + Vector3(0.0, 0.42, 0.0), Vector3(1.0, 0.8, 0.55), "metal_dark", "villa_exterior", true)
 	_visual_box("BBQDoor", base + Vector3(0.0, 0.42, 0.28), Vector3(0.9, 0.62, 0.02), "stainless")
@@ -513,6 +539,8 @@ func _barbecue(base: Vector3) -> void:
 	_visual_box("CuttingBoard", base + Vector3(-0.72, 0.925, 0.0), Vector3(0.35, 0.02, 0.25), "wood_trim")
 	_cylinder_visual("SpicePot", base + Vector3(0.7, 0.96, -0.1), 0.03, 0.09, "terracotta")
 	_cylinder_visual("SpicePot", base + Vector3(0.78, 0.96, -0.12), 0.03, 0.09, "ceramic_white")
+	FurniturePlaces.wrap_place(self, first_part, "barbecue", "bbq", "Barbecue", "garden",
+		base, Vector3(1.95, 1.25, 0.6), Vector3(0, 0, -1))
 
 
 # --- Record player by the pool ------------------------------------------------
@@ -547,6 +575,8 @@ func _record_player_corner(base: Vector3) -> void:
 
 func _dog_house(base: Vector3) -> void:
 	# Kennel with its door facing the house (+X).
+	FurniturePlaces.mark_zone(self, "dog", "Dog house", "garden", Rect2(Vector2(base.x, base.z) - Vector2(1.0, 1.0), Vector2(2.8, 2.3)), Vector3(1.0, 0.0, 0.7))
+	var first_part: int = get_child_count()
 	var root: StaticBody3D = StaticBody3D.new()
 	root.name = "DogHouse"
 	root.position = base
@@ -582,6 +612,8 @@ func _dog_house(base: Vector3) -> void:
 		roof.rotation.x = side * 0.6
 	_part(root, "KennelCushion", Vector3(0.0, 0.12, 0.0), Vector3(0.8, 0.06, 0.9), "navy_fabric")
 	_part(root, "NamePlate", Vector3(0.505, 0.86, 0.0), Vector3(0.015, 0.09, 0.3), "brass")
+	FurniturePlaces.wrap_place(self, first_part, "dog_house", "dog_house", "Dog house", "garden",
+		base, Vector3(1.05, 1.2, 1.25), Vector3(-1, 0, 0))
 	# Food and water bowls on a little mat, a ball and a bone.
 	var bowls: Vector3 = base + Vector3(1.0, 0.0, -0.45)
 	_visual_box("BowlMat", bowls + Vector3(0.0, 0.005, 0.0), Vector3(0.45, 0.01, 0.75), "rug_accent")

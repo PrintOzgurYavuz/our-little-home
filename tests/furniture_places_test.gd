@@ -62,7 +62,7 @@ func _check_rules() -> void:
 	# shower, runners, kids' shelves and ball were fixed before 5 Dec 2026).
 	for item_id: Variant in ids:
 		_check(not FurniturePlaces.layout_place_rule(str(item_id)).is_empty(), "'%s' should be a place." % item_id)
-	for kind: String in ["kitchen_run", "kitchen_island", "shower", "basin", "low_shelf", "ball", "runner", "bath_mat", "ceiling_lamp", "wall_art", "garden_tree", "record_cabinet", "speaker", "fridge", "wall_shelf", "tv_screen", "parasol", "outdoor_rug"]:
+	for kind: String in ["kitchen_run", "kitchen_island", "shower", "basin", "low_shelf", "ball", "runner", "bath_mat", "ceiling_lamp", "wall_art", "garden_tree", "record_cabinet", "speaker", "fridge", "wall_shelf", "tv_screen", "parasol", "outdoor_rug", "dog_house", "bbq", "garden_table"]:
 		_check(FurniturePlaces.models_of_kind(kind).size() >= 2, "Kind '%s' should offer models (%d)." % [kind, FurniturePlaces.models_of_kind(kind).size()])
 	_check(FurniturePlaces.models_of_kind("tv_screen") == ["television_01", "television_03"], "Only wall TVs should hang on the wall.")
 	var sofas: Array[String] = FurniturePlaces.models_of_kind("sofa")
@@ -228,7 +228,7 @@ func _check_store_safety() -> void:
 
 func _check_outdoor() -> void:
 	_places.collect_places()
-	for place_id: String in ["pool_lounger_1", "pool_lounger_2", "lounge_sofa_west", "lounge_sofa_north", "lounge_armchair_1", "lounge_armchair_2", "lounge_fire_table"]:
+	for place_id: String in ["pool_lounger_1", "pool_lounger_2", "lounge_sofa_west", "lounge_sofa_north", "lounge_armchair_1", "lounge_armchair_2", "lounge_fire_table", "dog_house", "barbecue", "pergola_table"]:
 		_check(_places.has_place(place_id), "Outdoor place '%s' must exist." % place_id)
 		_check(_places.place_room(place_id) == "garden", "'%s' belongs to the garden." % place_id)
 		_check(not _places.candidates(place_id).is_empty(), "'%s' needs library models that fit." % place_id)

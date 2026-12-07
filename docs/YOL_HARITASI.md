@@ -154,3 +154,8 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
   - Ev Stüdyosu'nda oda değiştirirken çökme: ortak evde arkadaşın bir şeyi değiştirince silinen parçalar yüzündenmiş. Düzeltildi, testle doğrulandı.
   - Arkadan görünümde zıplayınca kameranın üst kata geçmesi düzeltildi.
   - Dokuz karaktere de gerçek zıplama animasyonu eklendi (fotoğraf taşırken de).
+- **7 Aralık: Ev ekleme sırası, sarışın karakterler, stüdyoda orijinaller, kameralar ve bahçe bölgeleri.**
+  - Ev eklerken önce "yeni ev / ortak ev / davet kodum var" seçiliyor; karakter seçimi oradan kalktı.
+  - Üç sarışın karakter eklendi.
+  - Stüdyoda orijinal parçaların gerçek resmi görünüyor; dokuz fotoğraf makinesi değiştirilebiliyor.
+  - Bahçede önce bölge seçiliyor (havuz kenarı, pergola, oturma alanı, köpek kulübesi), tıklayınca yakınlaşıyor.

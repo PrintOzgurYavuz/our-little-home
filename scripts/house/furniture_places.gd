@@ -47,6 +47,11 @@ const DECOR_MOVE_LIMIT: float = 0.15
 const STYLE_ORDER: Array[String] = ["core", "minimalist", "scandinavian", "mid_century", "industrial", "rustic", "bohemian", "modern_luxury", "classic", "vintage", "retro"]
 ## Rooms outside the house, after the Decorate rooms.
 const EXTRA_ROOMS: Array = [["balcony", "Balcony"], ["garden", "Garden and pool"]]
+## Areas of a big outdoor room (the pool, the pergola) that the Home Studio
+## offers first, before single pieces: Node3D markers made by mark_zone.
+const ZONE_GROUP: String = "design_zone"
+## A place belongs to the first zone whose outline (this much larger) holds it.
+const ZONE_MARGIN: float = 0.4
 
 signal place_changed(place_id: String)
 
@@ -197,15 +202,22 @@ func setup_villa(villa_layout: Dictionary, furniture_root: Node) -> void:
 			continue
 		var place: Node3D = node
 		var where: Vector3 = place.global_position if place.is_inside_tree() else place.position
-		var room: String = VILLA_DECOR.room_at(villa_layout, where + Vector3(0.0, 0.1, 0.0))
-		if room == "" and where.z < 0.0 and where.y >= floor_height - 0.3:
-			room = "balcony"
+		var room: String = room_for(where)
 		place.set_meta("place_id", place_id)
 		place.set_meta("place_kind", str(rule["kind"]))
 		place.set_meta("place_name", str(rule.get("name", place_id.capitalize())))
 		place.set_meta("place_room", room)
 		place.add_to_group(PLACE_GROUP)
 	collect_places()
+
+
+## The villa room a point is in ("balcony" for the balcony, "" outside).
+func room_for(where: Vector3) -> String:
+	var floor_height: float = float(layout_data.get("floor_height", 3.0))
+	var room: String = VILLA_DECOR.room_at(layout_data, where + Vector3(0.0, 0.1, 0.0))
+	if room == "" and where.z < 0.0 and where.y >= floor_height - 0.3:
+		room = "balcony"
+	return room
 
 
 ## Picks up every node in the place group (safe to call again).
@@ -419,6 +431,62 @@ static func wrap_place(builder: Node3D, first_child: int, place_id: String, kind
 	place.set_meta("back_direction", back)
 	place.add_to_group(PLACE_GROUP)
 	return place
+
+
+## Marks an area of an outdoor room as a zone: rect is in the builder's X/Z.
+## Several marks with the same id make one zone (their outlines merged).
+## view_from: the side the Home Studio camera looks from (a kennel's door);
+## zero lets the studio choose (away from the house).
+static func mark_zone(builder: Node3D, zone_id: String, display_name: String, room: String, rect: Rect2, view_from: Vector3 = Vector3.ZERO) -> Node3D:
+	var marker: Node3D = Node3D.new()
+	marker.name = "Zone_%s_%d" % [zone_id, builder.get_child_count()]
+	marker.position = Vector3(rect.get_center().x, 0.0, rect.get_center().y)
+	marker.set_meta("zone_id", zone_id)
+	marker.set_meta("zone_name", display_name)
+	marker.set_meta("zone_room", room)
+	marker.set_meta("zone_size", rect.size)
+	marker.set_meta("zone_view_from", view_from)
+	marker.add_to_group(ZONE_GROUP)
+	builder.add_child(marker)
+	return marker
+
+
+## The zones of a room in marking order: [{id, name, rect (world X/Z),
+## places (Array[String]), view_from (world, may be zero)}]. Zones without a
+## place are left out.
+func zones_in_room(room_id: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if not is_inside_tree():
+		return result
+	var by_id: Dictionary = {}
+	for node: Node in get_tree().get_nodes_in_group(ZONE_GROUP):
+		if not node is Node3D or str(node.get_meta("zone_room", "")) != room_id:
+			continue
+		var marker: Node3D = node
+		var size: Vector2 = marker.get_meta("zone_size", Vector2.ZERO)
+		var centre: Vector3 = marker.global_position
+		var rect: Rect2 = Rect2(Vector2(centre.x, centre.z) - size * 0.5, size)
+		var zone_id: String = str(marker.get_meta("zone_id", ""))
+		if by_id.has(zone_id):
+			var zone: Dictionary = by_id[zone_id]
+			zone["rect"] = (zone["rect"] as Rect2).merge(rect)
+			continue
+		var places_list: Array[String] = []
+		var zone: Dictionary = {"id": zone_id, "name": str(marker.get_meta("zone_name", zone_id)), "rect": rect, "places": places_list,
+			"view_from": marker.global_basis * (marker.get_meta("zone_view_from", Vector3.ZERO) as Vector3)}
+		by_id[zone_id] = zone
+		result.append(zone)
+	for place_id: String in places_in_room(room_id):
+		var point: Vector3 = place_node(place_id).global_position
+		for zone: Dictionary in result:
+			if (zone["rect"] as Rect2).grow(ZONE_MARGIN).has_point(Vector2(point.x, point.z)):
+				(zone["places"] as Array[String]).append(place_id)
+				break
+	var filled: Array[Dictionary] = []
+	for zone: Dictionary in result:
+		if not (zone["places"] as Array).is_empty():
+			filled.append(zone)
+	return filled
 
 
 static func object_id_for(place_id: String, asset_id: String) -> String:

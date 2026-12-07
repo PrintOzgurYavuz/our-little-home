@@ -14,6 +14,9 @@ const PAVING_HEIGHT: float = 0.06
 const ROOF_OVERHANG: float = 0.45
 const ROOF_RISE: float = 2.1
 const BOUNDARY_HEIGHT: float = 3.0
+## The picnic table under the pergola is a furniture place; its top height.
+const PERGOLA_TABLE: String = "pergola_table"
+const PERGOLA_TABLE_TOP: float = 0.77
 
 var layout_data: Dictionary = {}
 var _origin: Vector2 = Vector2.ZERO
@@ -129,6 +132,7 @@ func _build_paving(name_prefix: String, area: Rect2, material_name: String) -> v
 func _build_pool(deck: Rect2, pool: Rect2) -> void:
 	if deck.size.x <= 0.0 or pool.size.x <= 0.0:
 		return
+	FurniturePlaces.mark_zone(self, "pool", "Poolside", "garden", deck)
 	# Deck as four strips around the pool opening.
 	var strips: Array[Rect2] = [
 		Rect2(deck.position, Vector2(deck.size.x, pool.position.y - deck.position.y)),
@@ -320,6 +324,7 @@ func _build_pergola(area: Rect2, table: Rect2) -> void:
 	if area.size.x <= 0.0:
 		return
 	var center: Vector2 = area.get_center()
+	FurniturePlaces.mark_zone(self, "pergola", "Pergola", "garden", area)
 	_box_body("PergolaDeck", Vector3(center.x, 0.0, center.y), Vector3(area.size.x, 0.08, area.size.y),
 		"wood_plank_light", "villa_exterior")
 	var post_height: float = 2.6
@@ -342,6 +347,7 @@ func _build_pergola(area: Rect2, table: Rect2) -> void:
 			Vector3(0.07, 0.1, area.size.y + 0.3), "wood_plank_light")
 	if table.size.x > 0.0:
 		var table_center: Vector2 = table.get_center()
+		var first_part: int = get_child_count()
 		_box_body("PicnicTable", Vector3(table_center.x, 0.74, table_center.y),
 			Vector3(table.size.x, 0.06, table.size.y * 0.55), "wood_plank_light", "villa_exterior")
 		for leg_x: float in [table.position.x + 0.2, table.end.x - 0.2]:
@@ -350,6 +356,10 @@ func _build_pergola(area: Rect2, table: Rect2) -> void:
 			var z: float = table_center.y + bench_side * table.size.y * 0.45
 			_box_body("PicnicBench", Vector3(table_center.x, 0.44, z),
 				Vector3(table.size.x, 0.05, 0.3), "wood_plank_light", "villa_exterior")
+		# Table and benches are one place: a library garden table can stand there
+		# (the table dressing, VillaGardenExtras, rides on its top).
+		FurniturePlaces.wrap_place(self, first_part, PERGOLA_TABLE, "garden_table", "Pergola table", "garden",
+			Vector3(table_center.x, 0.0, table_center.y), Vector3(table.size.x, PERGOLA_TABLE_TOP, table.size.y * 1.1), Vector3(0, 0, -1))
 	# Warm paper lanterns under the pergola: the only real light outside.
 	for lantern_index: int in range(3):
 		var x: float = lerpf(area.position.x + 1.2, area.end.x - 1.2, float(lantern_index) / 2.0)
