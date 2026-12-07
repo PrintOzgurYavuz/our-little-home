@@ -299,6 +299,7 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	_check(clipped_rooms >= 3, "Long walls should be clipped in several rooms (%d)." % clipped_rooms)
 	_check(outside == 0, "No clipped copy should reach past its room (%d)." % outside)
 	studio.open_room(studio._room_by_id("living"))
+	await _check_freed_meshes(studio)
 
 	# Leaving: everything cut away comes back; the player's camera returns.
 	await studio._close_now()
@@ -314,6 +315,44 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	_check(studio.room_view.find_children("Clipped_*", "MeshInstance3D", false, false).is_empty(), "Clipped copies should be gone after leaving.")
 	_check(studio.lock.state == "idle", "Leaving should release the lock.")
 	_check(SaveManager.set_furniture_choice("sofa", "") == "", "With nobody editing, the local home may still be changed by tools.")
+
+
+## A shared-home change can rebuild a model while the room view is open, so
+## meshes it knows about are freed under it. Seen live: "Trying to assign
+## invalid previously freed instance" in update_cutaway, every frame.
+func _check_freed_meshes(studio: DesignStudio) -> void:
+	var view: DesignRoomView = studio.room_view
+	await get_tree().process_frame
+	var with_copy: MeshInstance3D = null
+	var plain: GeometryInstance3D = null
+	for entry: Array in view._meshes:
+		if not is_instance_valid(entry[0]):
+			continue
+		var geometry: GeometryInstance3D = entry[0]
+		if with_copy == null and view.clipped_copy_of(geometry as MeshInstance3D) != null if geometry is MeshInstance3D else false:
+			with_copy = geometry as MeshInstance3D
+		elif plain == null and not view.is_cut(geometry):
+			plain = geometry
+	_check(with_copy != null and plain != null, "The living room should have a clipped wall and a plain mesh to free.")
+	if with_copy == null or plain == null:
+		return
+	var copy: MeshInstance3D = view.clipped_copy_of(with_copy)
+	var count_before: int = view._meshes.size()
+	with_copy.free()
+	plain.free()
+	# Move the camera to every side so the cutaway is recomputed.
+	var rect: Rect2 = view.room["rect"]
+	for corner: Vector2 in [rect.position, rect.end, Vector2(rect.position.x, rect.end.y), Vector2(rect.end.x, rect.position.y)]:
+		studio.camera.global_position = Vector3(corner.x, float(view.room["floor_y"]) + 3.0, corner.y)
+		view.update_cutaway(true)
+		await get_tree().process_frame
+	var freed_left: int = 0
+	for entry: Array in view._meshes:
+		if not is_instance_valid(entry[0]):
+			freed_left += 1
+	_check(freed_left == 0 and view._meshes.size() == count_before - 2, "Freed meshes should be dropped from the room view (%d left)." % freed_left)
+	_check(not is_instance_valid(copy) or copy.is_queued_for_deletion(), "A freed wall's clipped copy should go too.")
+	_check(view.pick(view.screen_point_of({"type": "place", "id": "sofa"})).get("id", "") == "sofa", "Picking should still work after meshes were freed.")
 
 
 func _check_local_lock() -> void:

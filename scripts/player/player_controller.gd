@@ -14,6 +14,9 @@ const EYE_HEIGHT: float = 1.6
 const THIRD_PERSON_DISTANCE: float = 2.9
 const THIRD_PERSON_SHOULDER: Vector3 = Vector3(0.45, 0.32, 0.0)
 const CAMERA_WALL_MARGIN: float = 0.22
+## Height on the body from which the camera looks for a ceiling (always
+## inside the room the player stands in).
+const CAMERA_BODY_ANCHOR: float = 0.9
 const INTERACTION_DISTANCE: float = 3.0
 
 var avatar: Avatar
@@ -71,19 +74,32 @@ func _update_camera() -> void:
 			_interaction_ray.target_position = Vector3(0.0, 0.0, -INTERACTION_DISTANCE)
 		return
 	# Behind and a little over the right shoulder, pulled in before walls.
+	# The arm turns around a pivot over the head; while jumping that pivot
+	# can rise into the slab above, and a ray starting inside the ceiling
+	# misses it, so the camera ended up on the upper floor. The pivot is
+	# first kept under whatever is above the body.
 	var back: Vector3 = Basis(Vector3.RIGHT, _look_pitch) * Vector3(0.0, 0.0, THIRD_PERSON_DISTANCE)
-	var wanted: Vector3 = eye + THIRD_PERSON_SHOULDER + back
-	var from_world: Vector3 = to_global(eye + Vector3(0.0, THIRD_PERSON_SHOULDER.y, 0.0))
-	var to_world: Vector3 = to_global(wanted)
+	var pivot: Vector3 = eye + Vector3(0.0, THIRD_PERSON_SHOULDER.y, 0.0)
+	var arm: Vector3 = THIRD_PERSON_SHOULDER * Vector3(1.0, 0.0, 1.0) + back
 	var distance: float = THIRD_PERSON_DISTANCE
 	if is_inside_tree():
-		var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from_world, to_world, 1, [get_rid()])
-		var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+		var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+		var body_point: Vector3 = to_global(Vector3(0.0, CAMERA_BODY_ANCHOR, 0.0))
+		var pivot_world: Vector3 = to_global(pivot)
+		var up_query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(body_point, pivot_world + Vector3.UP * CAMERA_WALL_MARGIN, 1, [get_rid()])
+		var up_hit: Dictionary = space.intersect_ray(up_query)
+		if not up_hit.is_empty():
+			var room_above: float = (up_hit["position"] as Vector3).y - CAMERA_WALL_MARGIN - global_position.y
+			pivot.y = clampf(room_above, CAMERA_BODY_ANCHOR, pivot.y)
+			pivot_world = to_global(pivot)
+		var to_world: Vector3 = to_global(pivot + arm)
+		var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(pivot_world, to_world, 1, [get_rid()])
+		var hit: Dictionary = space.intersect_ray(query)
 		if not hit.is_empty():
-			var free_length: float = from_world.distance_to(hit["position"]) - CAMERA_WALL_MARGIN
-			distance = clampf(free_length / from_world.distance_to(to_world), 0.0, 1.0) * THIRD_PERSON_DISTANCE
+			var free_length: float = pivot_world.distance_to(hit["position"]) - CAMERA_WALL_MARGIN
+			distance = clampf(free_length / pivot_world.distance_to(to_world), 0.0, 1.0) * THIRD_PERSON_DISTANCE
 	var fraction: float = distance / THIRD_PERSON_DISTANCE
-	camera.position = eye + Vector3(0.0, THIRD_PERSON_SHOULDER.y, 0.0) + (THIRD_PERSON_SHOULDER * Vector3(1.0, 0.0, 1.0) + back) * fraction
+	camera.position = pivot + arm * fraction
 	if _interaction_ray != null:
 		# Reach is still measured from the eyes.
 		_interaction_ray.target_position = Vector3(0.0, 0.0, -(INTERACTION_DISTANCE + distance))
@@ -119,6 +135,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= _gravity * delta
 	elif Input.is_action_just_pressed("jump") and not input_blocked:
 		velocity.y = jump_velocity
+		if is_instance_valid(avatar):
+			avatar.jumped()
 
 	var input_direction: Vector2 = Vector2.ZERO
 	if not input_blocked:

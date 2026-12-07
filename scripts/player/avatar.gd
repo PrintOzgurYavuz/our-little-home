@@ -1,8 +1,8 @@
 extends Node3D
 class_name Avatar
 ## The player's character, made in Blender (assets/blender/scripts/build_characters.py)
-## with a skeleton and six animations: Idle, Walk, Run, HoldIdle, HoldWalk,
-## HoldRun. Nine kinds (KINDS): "female" (assets/characters/woman.glb),
+## with a skeleton and eight animations: Idle, Walk, Run, HoldIdle, HoldWalk,
+## HoldRun, and Jump / HoldJump (played once while in the air). Twelve kinds (KINDS): "female" (assets/characters/woman.glb),
 ## "male" (man.glb) and seven more with different skin tones, hair and
 ## faces (amara.glb, kwame.glb ...). The same node is meant for the partner seen in a shared home
 ## later: the owner calls set_motion() every frame (or apply_network_state()
@@ -12,7 +12,7 @@ class_name Avatar
 ## the direction of movement (set_motion's direction), and the animation
 ## plays at a speed that matches how fast it moves, so feet do not slide.
 
-const KINDS: PackedStringArray = ["female", "male", "amara", "kwame", "mei", "kenji", "priya", "omar", "mateo"]
+const KINDS: PackedStringArray = ["female", "male", "amara", "kwame", "mei", "kenji", "priya", "omar", "mateo", "freya", "sofie", "lukas"]
 const DEFAULT_KIND: String = "female"
 const SCENES: Dictionary = {
 	"female": "res://assets/characters/woman.glb",
@@ -24,11 +24,15 @@ const SCENES: Dictionary = {
 	"priya": "res://assets/characters/priya.glb",
 	"omar": "res://assets/characters/omar.glb",
 	"mateo": "res://assets/characters/mateo.glb",
+	"freya": "res://assets/characters/freya.glb",
+	"sofie": "res://assets/characters/sofie.glb",
+	"lukas": "res://assets/characters/lukas.glb",
 }
 ## What the chooser shows under each character.
 const LABELS: Dictionary = {
 	"female": "Woman", "male": "Man", "amara": "Amara", "kwame": "Kwame", "mei": "Mei",
 	"kenji": "Kenji", "priya": "Priya", "omar": "Omar", "mateo": "Mateo",
+	"freya": "Freya", "sofie": "Sofie", "lukas": "Lukas",
 }
 ## Metres covered by one cycle of each animation at speed_scale 1
 ## (see build_characters.py).
@@ -39,6 +43,13 @@ const RUN_CYCLE: float = 19.0 / 24.0
 ## Below this speed the character walks, above it runs.
 const RUN_FROM_SPEED: float = 2.6
 const BLEND_TIME: float = 0.22
+## Animations played once (the rest loop).
+const ONE_SHOT: PackedStringArray = ["Jump", "HoldJump"]
+## Off the floor this long counts as a jump or a fall (shorter gaps, such
+## as a step down a stair, keep walking).
+const AIR_DELAY: float = 0.12
+const JUMP_BLEND_TIME: float = 0.08
+const LAND_BLEND_TIME: float = 0.14
 const TURN_SPEED: float = 10.0
 
 var kind: String = DEFAULT_KIND
@@ -56,6 +67,8 @@ var _on_floor: bool = true
 var _facing: float = 0.0
 var _target_facing: float = 0.0
 var _current_animation: String = ""
+var _air_time: float = 0.0
+var _jumping: bool = false
 
 # Remote smoothing (partner avatar).
 var _remote_target_position: Vector3 = Vector3.INF
@@ -103,6 +116,14 @@ func set_motion(horizontal_speed: float, on_floor: bool, direction: Vector3 = Ve
 		_target_facing = 0.0
 	elif direction.length_squared() > 0.0001 and _speed > 0.1:
 		_target_facing = atan2(-direction.x, -direction.z)
+
+
+## The owner took off: the jump animation starts at once instead of after
+## AIR_DELAY.
+func jumped() -> void:
+	_on_floor = false
+	_jumping = true
+	_air_time = AIR_DELAY
 
 
 ## Shows the "holding a photo" arms.
@@ -205,7 +226,7 @@ func build() -> void:
 	if not players.is_empty():
 		_player = players.front() as AnimationPlayer
 		for animation_name: StringName in _player.get_animation_list():
-			_player.get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR
+			_player.get_animation(animation_name).loop_mode = Animation.LOOP_NONE if ONE_SHOT.has(String(animation_name)) else Animation.LOOP_LINEAR
 		_update_animation(true)
 	set_shadow_only(shadow_only)
 
@@ -226,6 +247,11 @@ func _process(delta: float) -> void:
 		global_rotation.y = lerp_angle(global_rotation.y, _remote_target_yaw, clampf(delta * 10.0, 0.0, 1.0))
 	_facing = lerp_angle(_facing, _target_facing, clampf(delta * TURN_SPEED, 0.0, 1.0))
 	_model.rotation.y = _facing
+	if _on_floor:
+		_air_time = 0.0
+		_jumping = false
+	else:
+		_air_time += delta
 	_update_animation(false)
 
 
@@ -235,7 +261,14 @@ func _update_animation(immediate: bool) -> void:
 	var prefix: String = "Hold" if holding else ""
 	var wanted: String = prefix + "Idle"
 	var speed_scale: float = 1.0
-	if _on_floor and _speed > 0.15:
+	var airborne: bool = not _on_floor and (_jumping or _air_time >= AIR_DELAY)
+	if airborne:
+		wanted = prefix + "Jump"
+	elif not _on_floor and _current_animation != "" and not ONE_SHOT.has(_current_animation) and _current_animation.begins_with("Hold") == holding:
+		# A moment off the floor (a stair, a kerb): keep what was playing.
+		wanted = _current_animation
+		speed_scale = _player.speed_scale
+	elif _on_floor and _speed > 0.15:
 		if _speed < RUN_FROM_SPEED:
 			wanted = prefix + "Walk"
 			speed_scale = clampf(_speed / (WALK_STRIDE / WALK_CYCLE), 0.35, 1.6)
@@ -245,6 +278,11 @@ func _update_animation(immediate: bool) -> void:
 	if not _player.has_animation(wanted):
 		return
 	if wanted != _current_animation:
-		_player.play(wanted, 0.0 if immediate else BLEND_TIME)
+		var blend: float = BLEND_TIME
+		if airborne:
+			blend = JUMP_BLEND_TIME
+		elif ONE_SHOT.has(_current_animation):
+			blend = LAND_BLEND_TIME
+		_player.play(wanted, 0.0 if immediate else blend)
 		_current_animation = wanted
 	_player.speed_scale = speed_scale

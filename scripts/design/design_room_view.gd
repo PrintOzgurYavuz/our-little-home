@@ -120,8 +120,9 @@ func leave() -> void:
 		_free_pickable(key)
 	_pickables = {}
 	_body_keys = {}
-	for body: StaticBody3D in _blockers:
-		if is_instance_valid(body):
+	for body_variant: Variant in _blockers:
+		if is_instance_valid(body_variant):
+			var body: StaticBody3D = body_variant
 			body.queue_free()
 	_blockers = []
 	if places != null and places.place_changed.is_connected(_on_place_changed):
@@ -185,10 +186,16 @@ func update_cutaway(force: bool = false) -> void:
 	var low: float = float(room["floor_y"])
 	var high: float = low + float(room["height"])
 	var area: Rect2 = rect.grow(ROOM_MARGIN)
+	# A mesh can be freed under us (a shared-home change rebuilds a model),
+	# so check it before giving it a type; typed assignment of a freed
+	# instance is a script error.
+	var any_freed: bool = false
 	for entry: Array in _meshes:
-		var geometry: GeometryInstance3D = entry[0]
-		if not is_instance_valid(geometry):
+		var geometry_variant: Variant = entry[0]
+		if not is_instance_valid(geometry_variant):
+			any_freed = true
 			continue
+		var geometry: GeometryInstance3D = geometry_variant
 		var box: AABB = entry[1]
 		var hide: bool = false
 		if outdoor and str(room.get("id", "")) != "balcony" and box.position.y > low + OUTDOOR_CUT_HEIGHT:
@@ -214,6 +221,8 @@ func update_cutaway(force: bool = false) -> void:
 		_set_hidden(geometry, hide, int(entry[2]))
 		if not outdoor:
 			_update_clip(geometry, box, hide, int(entry[2]), area)
+	if any_freed:
+		_forget_freed()
 	_refresh_pick_layers()
 
 
@@ -223,7 +232,8 @@ func _update_clip(geometry: GeometryInstance3D, box: AABB, hide: bool, original_
 		return
 	var copy: MeshInstance3D = null
 	if _clipped.has(geometry):
-		copy = _clipped[geometry] as MeshInstance3D
+		var known: Variant = _clipped[geometry]
+		copy = known if known != null and is_instance_valid(known) else null
 	elif not hide:
 		var overhang: bool = box.position.x < area.position.x - CLIP_OVERHANG or box.end.x > area.end.x + CLIP_OVERHANG \
 			or box.position.z < area.position.y - CLIP_OVERHANG or box.end.z > area.end.y + CLIP_OVERHANG
@@ -338,6 +348,25 @@ static func _clip_polygon(polygon: Array, axis: int, value: float, side: float) 
 	return result
 
 
+## Drops meshes that were freed (and their clipped copies) from the lists.
+func _forget_freed() -> void:
+	var kept: Array = []
+	for entry: Array in _meshes:
+		if is_instance_valid(entry[0]):
+			kept.append(entry)
+	_meshes = kept
+	for source: Variant in _clipped.keys():
+		if not is_instance_valid(source):
+			var copy: Variant = _clipped[source]
+			if copy != null and is_instance_valid(copy):
+				(copy as Node).queue_free()
+			_clipped.erase(source)
+	for table: Dictionary in [_hidden, _clip_layers]:
+		for node: Variant in table.keys():
+			if not is_instance_valid(node):
+				table.erase(node)
+
+
 func _set_hidden(geometry: GeometryInstance3D, hide: bool, original: int) -> void:
 	if hide:
 		if not _hidden.has(geometry):
@@ -361,10 +390,11 @@ func _process(_delta: float) -> void:
 ## Copies follow their originals' look (a wall finish being previewed, a highlight).
 func _sync_clipped() -> void:
 	for source: Variant in _clipped:
-		var copy: MeshInstance3D = _clipped[source] as MeshInstance3D
-		if copy == null or not is_instance_valid(copy) or not is_instance_valid(source):
+		var copy_variant: Variant = _clipped[source]
+		if copy_variant == null or not is_instance_valid(copy_variant) or not is_instance_valid(source):
 			continue
-		var original: MeshInstance3D = source as MeshInstance3D
+		var copy: MeshInstance3D = copy_variant
+		var original: MeshInstance3D = source
 		copy.material_overlay = original.material_overlay
 		var surface_map: Array = copy.get_meta("surface_map", [])
 		for surface: int in surface_map.size():
@@ -430,10 +460,10 @@ func _build_blockers() -> void:
 	var low: float = float(room["floor_y"])
 	var high: float = low + float(room["height"])
 	for entry: Array in _meshes:
-		var geometry: GeometryInstance3D = entry[0]
-		if not is_instance_valid(geometry) or not geometry is MeshInstance3D or picked.has(geometry):
+		var geometry_variant: Variant = entry[0]
+		if not is_instance_valid(geometry_variant) or not geometry_variant is MeshInstance3D or picked.has(geometry_variant):
 			continue
-		var mesh_instance: MeshInstance3D = geometry
+		var mesh_instance: MeshInstance3D = geometry_variant
 		if mesh_instance.mesh == null or not mesh_instance.is_visible_in_tree():
 			continue
 		var box: AABB = entry[1]
@@ -537,14 +567,16 @@ func _free_pickable(key: String) -> void:
 ## Cut-away walls must not be picked through.
 func _refresh_pick_layers() -> void:
 	for key: String in _pickables:
-		for body: StaticBody3D in _pickables[key]["bodies"]:
-			if not is_instance_valid(body):
+		for body_variant: Variant in _pickables[key]["bodies"]:
+			if not is_instance_valid(body_variant):
 				continue
+			var body: StaticBody3D = body_variant
 			var mesh_instance: Variant = body.get_meta("design_mesh", null)
 			var cut: bool = is_instance_valid(mesh_instance) and _hidden.has(mesh_instance)
 			body.collision_layer = 0 if cut else PICK_LAYER
-	for body: StaticBody3D in _blockers:
-		if is_instance_valid(body):
+	for body_variant: Variant in _blockers:
+		if is_instance_valid(body_variant):
+			var body: StaticBody3D = body_variant
 			var blocker_mesh: Variant = body.get_meta("design_mesh", null)
 			var hidden: bool = not is_instance_valid(blocker_mesh) or _hidden.has(blocker_mesh) or not (blocker_mesh as Node3D).is_visible_in_tree()
 			body.collision_layer = 0 if hidden else PICK_LAYER

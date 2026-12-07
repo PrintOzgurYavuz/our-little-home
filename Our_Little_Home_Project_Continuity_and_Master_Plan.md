@@ -2472,3 +2472,62 @@ Owner's next wishes, sent while 0.1.6 was being finished.
     butler to `printozguryavuz/our-little-home` channels `windows` and
     `mac` as 0.2.0 (previous itch.io version was 0.1.7). Both builds
     processed successfully.
+
+### 7 December 2026 --- Studio crash with friends, camera through the ceiling on a jump, a real jump
+
+Owner's report after playing 0.2.0 with two friends: the game stopped
+twice in the Home Studio while changing rooms (`DesignRoomView.update_cutaway:
+Trying to assign invalid previously freed instance`, design_room_view.gd:189);
+the friends were not thrown out. In the view from behind, jumping put the
+camera into the upper floor. The jump itself had no animation ("like a stick").
+
+-   Studio crash: in a shared home a friend's change rebuilds a piece's
+    model, so meshes the room view had collected are freed under it.
+    `update_cutaway` gave such a freed mesh a type before checking it,
+    which is a script error every frame. All loops over collected meshes
+    and pick bodies now check `is_instance_valid` on a Variant first;
+    freed meshes (and their clipped wall copies) are dropped
+    (`_forget_freed`). `design_studio_test` frees a clipped wall and a
+    plain mesh while the living room is open and moves the camera round
+    the room: the old code printed the same script error, the new code
+    passes and picking still works.
+-   Camera on a jump: the arm turns around a pivot about 1.9 m up; at the
+    top of a jump (about 1 m) that pivot was inside the slab above, and a
+    ray starting inside the ceiling does not hit it. The pivot is now first
+    kept under whatever is above the body (a ray up from 0.9 m,
+    `CAMERA_BODY_ANCHOR`). `avatar_test` lifts the player 0, 0.6 and
+    1.05 m in the living room and looks four ways: before, the camera went
+    to 5.69 m (ceiling 2.78 m); now it stays under the ceiling.
+-   Jump animation: `build_characters.py` has `Jump` and `HoldJump`
+    (22 frames, played once): push off with arms low, knees tucked and
+    arms out at the top, legs reaching down for the landing. All nine
+    characters re-exported. `Avatar` plays it at once when the player
+    jumps (`jumped()`), after 0.12 s off the floor for a fall (a partner
+    seen in a shared home), and keeps walking on a short gap such as a
+    stair (before, those gaps flashed Idle). Screenshots:
+    `tools/jump_shot.tscn` (side, front, holding a photo).
+
+### 7 December 2026 --- Add a home: create or join first; pause hint gone; blonde characters
+
+Owner's wishes after the friends' test: they searched ten minutes for where
+to enter the invitation code (it sat under the name field and a character
+chooser); the character is already chosen on the main menu; the line left in
+the pause menu where the old Furnish / Decorate buttons were is pointless;
+no character had blonde hair.
+
+-   Add a home now offers three cards at once: "Just for me", "A new shared
+    home" and "I have an invitation code". Joining has its own screen with
+    only the code field (focused). No character chooser in any add-a-home
+    screen (Settings and the main menu still have it). Sign-in / online
+    service checks are shared (`_shared_homes_ready`). `homes_menu_test`
+    checks the join card, no chooser, and the join screen without the
+    online service; `avatar_test` checks the chooser is gone there.
+-   Pause menu: the "Change furniture, colours, walls and floors at the
+    computer in the Study." line is removed.
+-   Three blonde characters from `build_characters.py`: Freya (long golden
+    hair, skirt), Sofie (light blonde braid) and Lukas (ash blonde, short
+    beard), all with blue eyes. Women side has six, Men side six.
+-   Headless suite: all pass; `material_customization_test` passes its
+    checks but sometimes crashes while Godot quits (exit 139). The same
+    happens with the scripts from before this batch (1 of 2 runs), so it is
+    an old teardown problem, not from these changes.

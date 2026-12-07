@@ -9,7 +9,6 @@ func _ready() -> void:
 	$CenterContainer/PausePanel/PauseContents/MemoriesButton.pressed.connect(UIManager.open_memory_library)
 	$CenterContainer/PausePanel/PauseContents/LettersButton.pressed.connect(UIManager.open_letter_mailbox)
 	$CenterContainer/PausePanel/PauseContents/SettingsButton.pressed.connect(UIManager.open_settings)
-	_build_studio_hint()
 	_build_sync_row()
 	SyncManager.sync_status_changed.connect(_refresh_sync)
 	LiveHome.partners_changed.connect(_refresh_sync)
@@ -24,21 +23,6 @@ func _exit_tree() -> void:
 		LiveHome.partners_changed.disconnect(_refresh_sync)
 	if LiveHome.channel.connection_changed.is_connected(_refresh_sync):
 		LiveHome.channel.connection_changed.disconnect(_refresh_sync)
-
-
-## Furniture, colours, walls and floors are changed in the Home Studio (the
-## computer in the Study).
-func _build_studio_hint() -> void:
-	var contents: VBoxContainer = $CenterContainer/PausePanel/PauseContents
-	var hint: Label = Label.new()
-	hint.name = "StudioHint"
-	hint.text = "Change furniture, colours, walls and floors
-at the computer in the Study."
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_font_size_override("font_size", 13)
-	hint.add_theme_color_override("font_color", Color(0.76, 0.69, 0.53, 1.0))
-	contents.add_child(hint)
-	contents.move_child(hint, $CenterContainer/PausePanel/PauseContents/LettersButton.get_index() + 1)
 
 
 func _resume() -> void:

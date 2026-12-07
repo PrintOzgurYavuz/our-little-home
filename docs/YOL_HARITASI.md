@@ -149,3 +149,8 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - **5 Aralık, gece: Eşitleme (4) kodu bitti.**
   - Furnish, Decorate ve malzeme seçimleri ortak evde partnere gidiyor; sahte sunucu testiyle doğrulandı.
   - Sunucuya tablo eklendi; iki test hesabıyla canlı deneme geçti (33/33).
+- **6 Aralık, gece: 0.2.0 itch.io'da** (arkadaş testi için, Windows ve Mac).
+- **7 Aralık: Arkadaş testinden gelen üç hata düzeltildi.**
+  - Ev Stüdyosu'nda oda değiştirirken çökme: ortak evde arkadaşın bir şeyi değiştirince silinen parçalar yüzündenmiş. Düzeltildi, testle doğrulandı.
+  - Arkadan görünümde zıplayınca kameranın üst kata geçmesi düzeltildi.
+  - Dokuz karaktere de gerçek zıplama animasyonu eklendi (fotoğraf taşırken de).

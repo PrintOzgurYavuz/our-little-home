@@ -28,7 +28,6 @@ var _status_label: Label
 var _back_button: Button
 var _name_edit: LineEdit
 var _join_code_edit: LineEdit
-var _avatar_chooser: AvatarChooser
 var _invitation_code: String = ""
 var _invitation_home_id: String = ""
 var _busy: bool = false
@@ -137,6 +136,8 @@ func _refresh() -> void:
 			_build_add_offline()
 		"add_shared":
 			_build_add_shared()
+		"add_join":
+			_build_add_join()
 		"manage":
 			_build_manage()
 		_:
@@ -377,12 +378,20 @@ func _build_add_kind() -> void:
 	offline.pressed.connect(show_view.bind("add_offline"))
 	var shared: Button = _add_home_card(
 		"AddSharedCard",
-		"Shared with someone",
-		"A home up to %d people walk into from their own computers. Needs an account." % SessionManager.MAX_HOME_MEMBERS,
+		"A new shared home",
+		"Start a home up to %d people walk into from their own computers, then invite them. Needs an account." % SessionManager.MAX_HOME_MEMBERS,
 		"Choose"
 	)
 	shared.name = "AddSharedButton"
 	shared.pressed.connect(show_view.bind("add_shared"))
+	var join: Button = _add_home_card(
+		"AddJoinCard",
+		"I have an invitation code",
+		"Someone shared their home with you. Enter the code they sent to walk into it.",
+		"Enter code"
+	)
+	join.name = "AddJoinButton"
+	join.pressed.connect(show_view.bind("add_join"))
 	_back_button.text = "Cancel"
 
 
@@ -392,7 +401,6 @@ func _build_add_offline() -> void:
 	_name_edit = _line_edit("Name of the home", 80)
 	_name_edit.name = "OfflineHomeNameField"
 	_cards.add_child(_name_edit)
-	_add_avatar_chooser()
 	var create: Button = _button("Create home", _on_create_offline_pressed)
 	create.name = "CreateOfflineHomeButton"
 	_cards.add_child(create)
@@ -400,25 +408,11 @@ func _build_add_offline() -> void:
 
 
 func _build_add_shared() -> void:
-	_title.text = "A shared home"
+	_title.text = "A new shared home"
 	_back_button.text = "Back"
-	if not BackendClient.is_configured:
-		_subtitle.text = ""
-		_add_note("Shared homes need the online service, which is not set up in this build.")
+	if not _shared_homes_ready():
 		return
-	if not SessionManager.is_authenticated():
-		_subtitle.text = "Shared homes belong to an account, so everyone in them can open them."
-		var sign_in: Button = _add_home_card(
-			"SignInCard",
-			"Sign in first",
-			"Sign in or create an account, then come back here.",
-			"Sign in"
-		)
-		sign_in.name = "SignInButton"
-		sign_in.pressed.connect(UIManager.open_account_panel)
-		return
-	_subtitle.text = "Start a new home and invite up to %d people, or join a home someone invited you to." % (SessionManager.MAX_HOME_MEMBERS - 1)
-	_add_section_title("Create a new shared home")
+	_subtitle.text = "Give it a name. Afterwards, \"Invite someone\" on its card gives a code for each person (up to %d)." % (SessionManager.MAX_HOME_MEMBERS - 1)
 	var create_row: HBoxContainer = HBoxContainer.new()
 	create_row.add_theme_constant_override("separation", 8)
 	_cards.add_child(create_row)
@@ -429,9 +423,14 @@ func _build_add_shared() -> void:
 	var create: Button = _button("Create", _on_create_shared_pressed)
 	create.name = "CreateHomeButton"
 	create_row.add_child(create)
-	_add_avatar_chooser()
 
-	_add_section_title("Join with an invitation code")
+
+func _build_add_join() -> void:
+	_title.text = "Join a home"
+	_back_button.text = "Back"
+	if not _shared_homes_ready():
+		return
+	_subtitle.text = "Paste the invitation code someone sent you."
 	var join_row: HBoxContainer = HBoxContainer.new()
 	join_row.add_theme_constant_override("separation", 8)
 	_cards.add_child(join_row)
@@ -442,6 +441,28 @@ func _build_add_shared() -> void:
 	var join: Button = _button("Join", _on_join_pressed)
 	join.name = "JoinHomeButton"
 	join_row.add_child(join)
+	_join_code_edit.call_deferred("grab_focus")
+
+
+## Shared homes need the online service and an account; otherwise this
+## explains why and offers to sign in. Returns true when ready.
+func _shared_homes_ready() -> bool:
+	if not BackendClient.is_configured:
+		_subtitle.text = ""
+		_add_note("Shared homes need the online service, which is not set up in this build.")
+		return false
+	if not SessionManager.is_authenticated():
+		_subtitle.text = "Shared homes belong to an account, so everyone in them can open them."
+		var sign_in: Button = _add_home_card(
+			"SignInCard",
+			"Sign in first",
+			"Sign in or create an account, then come back here.",
+			"Sign in"
+		)
+		sign_in.name = "SignInButton"
+		sign_in.pressed.connect(UIManager.open_account_panel)
+		return false
+	return true
 
 
 # --- Actions ------------------------------------------------------------------
@@ -467,28 +488,11 @@ func _enter_shared_home(home_id: String) -> void:
 	AppManager.start_game()
 
 
-## "Who will you be?" with the two characters; the choice is saved when the
-## home is created.
-func _add_avatar_chooser() -> void:
-	_add_section_title("Who will you be in this home?")
-	_avatar_chooser = AvatarChooser.new(SaveManager.get_avatar_kind(), Vector2(96, 124))
-	_cards.add_child(_avatar_chooser)
-	_add_note("You can change this later in Settings. Press V in the house to see yourself.")
-
-
-func _save_avatar_choice() -> void:
-	if is_instance_valid(_avatar_chooser):
-		var error: String = SaveManager.set_avatar_kind(_avatar_chooser.selected_kind)
-		if error != "":
-			push_warning(error)
-
-
 func _on_create_offline_pressed() -> void:
 	var result: Dictionary = SaveManager.create_offline_home(_name_edit.text)
 	if result.has("error"):
 		_status_label.text = str(result["error"])
 		return
-	_save_avatar_choice()
 	view = "list"
 	_refresh()
 	_status_label.text = "\"%s\" was added. Press Enter to walk in." % str(result["name"])
@@ -504,7 +508,6 @@ func _on_create_shared_pressed() -> void:
 	if not bool(result.get("ok", false)):
 		_status_label.text = "Not created: %s" % str(result.get("error", "the server refused it."))
 		return
-	_save_avatar_choice()
 	view = "list"
 	_refresh()
 	_status_label.text = "Shared home created. Use \"Invite someone\" to get a code for the other person."
@@ -549,7 +552,7 @@ func _on_copy_code_pressed() -> void:
 
 
 func _on_back_pressed() -> void:
-	if view == "add_offline" or view == "add_shared":
+	if view == "add_offline" or view == "add_shared" or view == "add_join":
 		show_view("add_kind")
 		return
 	if view == "add_kind" or view == "manage":

@@ -19,6 +19,9 @@ How the body is made:
 
 Animations (24 fps, looping): Idle, Walk, Run, HoldIdle, HoldWalk, HoldRun.
 Hold* keep both hands in front of the chest, as if holding a photo.
+Jump and HoldJump (24 fps, played once, about one jump long): push off with
+the arms swinging up, knees tucked at the top, legs reaching down for the
+landing with the arms out for balance.
 Walk covers 1.4 m per cycle at 1 s; Run covers 3.6 m per cycle at 0.8 s
 (4.5 m/s, the player's speed). Godot scales playback by the real speed.
 
@@ -118,6 +121,25 @@ CHARACTERS = {
                  "top_dark": (0.22, 0.22, 0.24), "bottom": (0.76, 0.70, 0.58), "shoes": (0.90, 0.88, 0.84),
                  "cheek": (0.95, 0.64, 0.58), "lips": (0.74, 0.44, 0.42), "eyes": (0.08, 0.06, 0.05)},
         "eye_height": 0.9,
+    },
+    # Blonde: golden, light and ash, with blue eyes.
+    "freya": {
+        "frame": "woman", "hair": "long", "outfit": "skirt",
+        "look": {"skin": (0.98, 0.86, 0.78), "hair": (0.86, 0.70, 0.40), "top": (0.55, 0.70, 0.62),
+                 "top_dark": (0.45, 0.60, 0.52), "bottom": (0.30, 0.33, 0.45), "shoes": (0.40, 0.28, 0.20),
+                 "cheek": (0.98, 0.68, 0.64), "lips": (0.84, 0.50, 0.50), "eyes": (0.22, 0.40, 0.58)},
+    },
+    "sofie": {
+        "frame": "woman", "hair": "braid", "outfit": "trousers",
+        "look": {"skin": (0.99, 0.88, 0.81), "hair": (0.93, 0.82, 0.58), "top": (0.88, 0.56, 0.58),
+                 "top_dark": (0.76, 0.45, 0.48), "bottom": (0.88, 0.85, 0.78), "shoes": (0.55, 0.40, 0.30),
+                 "cheek": (0.99, 0.70, 0.66), "lips": (0.86, 0.52, 0.52), "eyes": (0.30, 0.48, 0.62)},
+    },
+    "lukas": {
+        "frame": "man", "hair": "side", "outfit": "trousers", "beard": "short",
+        "look": {"skin": (0.96, 0.83, 0.73), "hair": (0.78, 0.66, 0.44), "top": (0.25, 0.33, 0.45),
+                 "top_dark": (0.19, 0.26, 0.37), "bottom": (0.70, 0.64, 0.52), "shoes": (0.30, 0.22, 0.16),
+                 "cheek": (0.95, 0.66, 0.60), "lips": (0.78, 0.48, 0.46), "eyes": (0.24, 0.42, 0.56)},
     },
 }
 
@@ -859,6 +881,53 @@ def cycle_pose(t, mode, holding):
     return rot, hips
 
 
+def _ease(a, b, k):
+    k = k * k * (3.0 - 2.0 * k)
+    return a + (b - a) * k
+
+
+# Jump keys: (t, thigh, knee, foot, arm swing, elbow, arm out, lean, head)
+# thigh / arm swing negative = forward, knee positive = bent.
+JUMP_KEYS = [
+    (0.00, 8.0, 6.0, -22.0, 18.0, -12.0, 12.0, -6.0, -2.0),
+    (0.18, -12.0, 32.0, -12.0, -45.0, -38.0, 30.0, -4.0, 2.0),
+    (0.45, -48.0, 82.0, 12.0, -28.0, -32.0, 62.0, -8.0, 6.0),
+    (0.75, -30.0, 40.0, 4.0, -18.0, -26.0, 50.0, -5.0, 4.0),
+    (1.00, -18.0, 22.0, -4.0, -12.0, -20.0, 34.0, -3.0, 0.0),
+]
+
+
+def jump_pose(t, holding):
+    """t in [0, 1]: from push-off to just before landing."""
+    for i in range(len(JUMP_KEYS) - 1):
+        a, b = JUMP_KEYS[i], JUMP_KEYS[i + 1]
+        if t <= b[0] or i == len(JUMP_KEYS) - 2:
+            k = min(max((t - a[0]) / (b[0] - a[0]), 0.0), 1.0)
+            v = [_ease(a[j], b[j], k) for j in range(1, len(a))]
+            break
+    thigh, knee, foot, swing, elbow, out, lean, head = v
+    rot = {}
+    for side, sign, offset in (("L", 1, -6.0), ("R", -1, 6.0)):
+        # One leg a little ahead of the other, so the body is not a stick.
+        rot["UpperLeg." + side] = axis_rot("X", thigh + offset) @ axis_rot("Y", 3.0 * sign)
+        rot["LowerLeg." + side] = axis_rot("X", knee - offset * 0.5)
+        rot["Foot." + side] = axis_rot("X", foot)
+        if holding:
+            merge_side(rot, side, hold_arms(sign, 3.0 * math.sin(math.pi * t)))
+        else:
+            arms = arms_down(sign, swing + offset * 0.5, elbow)
+            # Negative Y (times the side) lifts the arm away from the body.
+            arms["UpperArm"] = axis_rot("Y", -out * sign) @ arms["UpperArm"]
+            merge_side(rot, side, arms)
+    rot["Spine"] = axis_rot("X", lean * 0.5)
+    rot["Chest"] = axis_rot("X", lean * 0.5)
+    rot["Head"] = axis_rot("X", head)
+    # The body folds up at the top: hips drop a little inside the frame so
+    # the tucked feet rise towards them.
+    hips = Vector((0, 0, -0.06 * math.sin(math.pi * min(t / 0.9, 1.0))))
+    return rot, hips
+
+
 ANIMATIONS = [
     ("Idle", "idle", False, 72),
     ("Walk", "walk", False, 24),
@@ -866,6 +935,8 @@ ANIMATIONS = [
     ("HoldIdle", "idle", True, 72),
     ("HoldWalk", "walk", True, 24),
     ("HoldRun", "run", True, 19),
+    ("Jump", "jump", False, 22),
+    ("HoldJump", "jump", True, 22),
 ]
 
 
@@ -878,8 +949,10 @@ def build_animations(rig):
         rig.animation_data.action = action
         step = 2 if frames > 30 else 1
         for frame in list(range(0, frames, step)) + [frames]:
-            t = (frame % frames) / frames
-            rotations, hips = cycle_pose(t, mode, holding)
+            if mode == "jump":
+                rotations, hips = jump_pose(frame / frames, holding)
+            else:
+                rotations, hips = cycle_pose((frame % frames) / frames, mode, holding)
             set_pose(rig, rotations, hips)
             key_pose(rig, frame)
         actions.append(action)

@@ -42,8 +42,10 @@ func _run_tests() -> void:
 	await get_tree().process_frame
 	_check(panel.view == "add_kind", "Add a home should ask who the home is for.")
 	_check(panel.find_child("AddSharedButton", true, false) != null, "Add a home should offer a shared home.")
+	_check(panel.find_child("AddJoinButton", true, false) != null, "Add a home should offer joining with an invitation code right away.")
 	(panel.find_child("AddOfflineButton", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
+	_check(panel.find_children("*", "", true, false).all(func(node: Node) -> bool: return not node is AvatarChooser), "Adding a home should not ask for a character (the main menu does).")
 	(panel.find_child("CreateOfflineHomeButton", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
 	var status: Label = panel.find_child("HomesStatus", true, false)
@@ -122,6 +124,9 @@ func _run_tests() -> void:
 	panel.show_view("add_shared")
 	await get_tree().process_frame
 	_check(panel.find_child("OfflineNote", true, false) != null, "Shared without the online service should explain it is unavailable.")
+	panel.show_view("add_join")
+	await get_tree().process_frame
+	_check(panel.find_child("OfflineNote", true, false) != null, "Joining without the online service should explain it is unavailable.")
 	(panel.find_child("BackButton", true, false) as Button).pressed.emit()
 	(panel.find_child("BackButton", true, false) as Button).pressed.emit()
 	await get_tree().process_frame

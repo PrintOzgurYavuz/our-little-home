@@ -30,8 +30,12 @@ func _run_tests() -> void:
 		var players: Array[Node] = avatar.find_children("*", "AnimationPlayer", true, false)
 		_check(players.size() == 1, "%s avatar should have an AnimationPlayer." % kind)
 		if players.size() == 1:
-			for animation_name: String in ["Idle", "Walk", "Run", "HoldIdle", "HoldWalk", "HoldRun"]:
+			for animation_name: String in ["Idle", "Walk", "Run", "HoldIdle", "HoldWalk", "HoldRun", "Jump", "HoldJump"]:
 				_check((players[0] as AnimationPlayer).has_animation(animation_name), "%s avatar should have the %s animation." % [kind, animation_name])
+			if (players[0] as AnimationPlayer).has_animation("Jump"):
+				var jump: Animation = (players[0] as AnimationPlayer).get_animation("Jump")
+				_check(jump.loop_mode == Animation.LOOP_NONE, "%s's jump should play once." % kind)
+				_check(jump.length > 0.8 and jump.length < 1.0, "%s's jump should last about one jump (%.2f s)." % [kind, jump.length])
 		var top: float = _top_of(avatar)
 		# Big hair (Amara's afro) may add up to about 20 cm on top.
 		_check(top > 1.6 and top < 1.95, "%s avatar should be about 1.7 m tall, hair included (got %.2f)." % [kind, top])
@@ -57,9 +61,35 @@ func _run_tests() -> void:
 	var run_rate: float = walker.get_animation_speed() * Avatar.RUN_STRIDE / Avatar.RUN_CYCLE
 	_check(absf(run_rate - 4.5) < 0.3, "Run should cover the ground it moves over (%.2f m/s)." % run_rate)
 	_check(absf(angle_difference(walker.get_facing(), -PI / 2.0)) < 0.1, "Moving right should turn the body right (facing %.2f)." % walker.get_facing())
-	walker.set_motion(4.5, false, Vector3(1.0, 0.0, 0.0))
+	# Jumping: at once when the owner says so, after a short delay for a fall,
+	# and not at all for a step down a stair.
+	walker.set_motion(1.4, true, Vector3(0.0, 0.0, -1.0))
 	await get_tree().process_frame
-	_check(walker.get_animation_name() == "Idle", "In the air the run should stop.")
+	walker.set_motion(1.4, false, Vector3(0.0, 0.0, -1.0))
+	await get_tree().process_frame
+	_check(walker.get_animation_name() == "Walk", "A moment off the floor (a stair) should keep walking (got %s)." % walker.get_animation_name())
+	walker.set_motion(1.4, true, Vector3(0.0, 0.0, -1.0))
+	await get_tree().process_frame
+	walker.jumped()
+	walker.set_motion(1.4, false, Vector3(0.0, 0.0, -1.0))
+	await get_tree().process_frame
+	_check(walker.get_animation_name() == "Jump", "Jumping should play Jump at once (got %s)." % walker.get_animation_name())
+	var bent: float = _knee_bend(walker)
+	await get_tree().create_timer(0.4).timeout
+	_check(_knee_bend(walker) > bent + 0.3, "The knees should tuck up during the jump (%.2f -> %.2f rad)." % [bent, _knee_bend(walker)])
+	walker.set_motion(0.0, true)
+	for i: int in 2:
+		await get_tree().process_frame
+	_check(walker.get_animation_name() == "Idle", "Landing should go back to Idle (got %s)." % walker.get_animation_name())
+	walker.set_holding(true)
+	walker.set_motion(0.0, false)
+	await get_tree().create_timer(0.25).timeout
+	_check(walker.get_animation_name() == "HoldJump", "Falling with a photo should play HoldJump (got %s)." % walker.get_animation_name())
+	walker.set_holding(false)
+	walker.set_motion(4.5, false, Vector3(1.0, 0.0, 0.0))
+	for i: int in 2:
+		await get_tree().process_frame
+	_check(walker.get_animation_name() == "Jump", "In the air the run should give way to the jump (got %s)." % walker.get_animation_name())
 	walker.set_holding(true)
 	walker.set_motion(1.4, true, Vector3(1.0, 0.0, 0.0))
 	for i: int in 60:
@@ -147,6 +177,7 @@ func _run_tests() -> void:
 		else:
 			print("No memory to carry in this save; the photo-in-hands check was skipped.")
 		_check(player.camera.position.z > 0.3, "In third person the camera should sit behind the player.")
+		await _check_jump_ceiling(player)
 		var ray: RayCast3D = player.get_node("Camera3D/InteractionController/RayCast3D")
 		_check(ray.target_position.length() > PlayerController.INTERACTION_DISTANCE, "The reach should grow by the camera distance in third person.")
 		player.set_third_person(false)
@@ -173,9 +204,9 @@ func _run_tests() -> void:
 	var women: Node = chooser.get_node("WomenSide")
 	var men: Node = chooser.get_node("MenSide")
 	_check(women.get_index() < men.get_index(), "Women should be on the left, men on the right.")
-	for kind: String in ["female", "amara", "mei", "priya"]:
+	for kind: String in ["female", "amara", "mei", "priya", "freya", "sofie"]:
 		_check(women.find_child("Choose_" + kind, true, false) != null, "%s should be on the Women side." % kind)
-	for kind: String in ["male", "kwame", "kenji", "omar", "mateo"]:
+	for kind: String in ["male", "kwame", "kenji", "omar", "mateo", "lukas"]:
 		_check(men.find_child("Choose_" + kind, true, false) != null, "%s should be on the Men side." % kind)
 	var name_labels: int = 0
 	for card: Node in cards:
@@ -214,7 +245,9 @@ func _run_tests() -> void:
 	homes.open_panel()
 	homes.show_view("add_offline")
 	await get_tree().process_frame
-	_check(homes.find_child("AvatarChooser", true, false) != null, "Creating a home should offer the character choice.")
+	# The character is chosen on the main menu (and in Settings), not again
+	# for every new home (owner's wish, 7 Dec 2026).
+	_check(homes.find_child("AvatarChooser", true, false) == null, "Creating a home should not ask for the character again.")
 	menu.queue_free()
 	await get_tree().process_frame
 
@@ -231,6 +264,55 @@ func _run_tests() -> void:
 			push_error(failure)
 		print("Avatar tests failed: %d" % _failures.size())
 	get_tree().quit(0 if _failures.is_empty() else 1)
+
+
+## Seen live: in the view from behind, a jump under a ceiling put the camera
+## into the upper floor. At the top of a jump (about 1 m up) the camera must
+## stay under the ceiling whichever way the player looks.
+func _check_jump_ceiling(player: PlayerController) -> void:
+	var living: StaticBody3D = null
+	for node: Node in get_tree().root.find_children("*", "StaticBody3D", true, false):
+		if int(node.get_meta("floor_index", -1)) == 0 and str(node.get_meta("room_id", "")) == "living":
+			living = node as StaticBody3D
+			break
+	_check(living != null, "The living room's floor should be found for the jump check.")
+	if living == null:
+		return
+	var piece: Rect2 = living.get_meta("floor_bounds")
+	var centre: Vector2 = piece.get_center()
+	var space: PhysicsDirectSpaceState3D = player.get_world_3d().direct_space_state
+	var up: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(centre.x, 1.0, centre.y), Vector3(centre.x, 8.0, centre.y), 1, [player.get_rid()]))
+	_check(not up.is_empty(), "The living room should have a ceiling over its centre.")
+	if up.is_empty():
+		return
+	var ceiling_y: float = (up["position"] as Vector3).y
+	var start: Transform3D = player.global_transform
+	var worst: float = -INF
+	for lift: float in [0.0, 0.6, 1.05]:
+		for pitch: float in [-1.2, -0.6, 0.0, 0.5]:
+			player.global_position = Vector3(centre.x, lift + 0.02, centre.y)
+			player._look_pitch = pitch
+			player.camera.rotation.x = pitch
+			player._update_camera()
+			worst = maxf(worst, player.camera.global_position.y)
+	player.global_transform = start
+	player._look_pitch = 0.0
+	player.camera.rotation.x = 0.0
+	player._update_camera()
+	_check(worst < ceiling_y - 0.1, "Jumping in the view from behind should keep the camera under the ceiling (camera %.2f, ceiling %.2f)." % [worst, ceiling_y])
+	await get_tree().physics_frame
+
+
+## Angle between the left thigh and shin, from the posed skeleton.
+func _knee_bend(avatar: Avatar) -> float:
+	var skeleton: Skeleton3D = avatar.find_children("*", "Skeleton3D", true, false).front() as Skeleton3D
+	var upper: int = skeleton.find_bone("UpperLeg.L")
+	var lower: int = skeleton.find_bone("LowerLeg.L")
+	var foot: int = skeleton.find_bone("Foot.L")
+	var hip: Vector3 = skeleton.get_bone_global_pose(upper).origin
+	var knee: Vector3 = skeleton.get_bone_global_pose(lower).origin
+	var ankle: Vector3 = skeleton.get_bone_global_pose(foot).origin
+	return (knee - hip).angle_to(ankle - knee)
 
 
 func _top_of(avatar: Avatar) -> float:

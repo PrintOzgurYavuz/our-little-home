@@ -11,8 +11,8 @@ const CARD_SIZE: Vector2 = Vector2(124, 160)
 ## Cards per row on each side.
 const COLUMNS_PER_SIDE: int = 3
 const SIDES: Array[Dictionary] = [
-	{"name": "WomenSide", "title": "Women", "kinds": ["female", "amara", "mei", "priya"]},
-	{"name": "MenSide", "title": "Men", "kinds": ["male", "kwame", "kenji", "omar", "mateo"]},
+	{"name": "WomenSide", "title": "Women", "kinds": ["female", "amara", "mei", "priya", "freya", "sofie"]},
+	{"name": "MenSide", "title": "Men", "kinds": ["male", "kwame", "kenji", "omar", "mateo", "lukas"]},
 ]
 
 var selected_kind: String = Avatar.DEFAULT_KIND
