@@ -32,6 +32,15 @@ var _interaction_ray: RayCast3D
 ## Crouching to pet the dog: seconds left and how far down the eyes are now.
 var _pet_left: float = 0.0
 var _crouch: float = 0.0
+## Sitting or lying on a piece of furniture (Seat): the seat, the spot and
+## the way the body faces there, and where the player stood before.
+var _seat: Seat
+var _seat_feet: Vector3 = Vector3.ZERO
+var _seat_forward: Vector3 = Vector3.FORWARD
+var _seat_return: Vector3 = Vector3.ZERO
+var _seat_pose: String = ""
+## Seconds since sitting down: the key that sat down does not stand up again.
+var _seated_time: float = 0.0
 
 
 func _ready() -> void:
@@ -102,6 +111,74 @@ func is_petting() -> bool:
 	return _pet_left > 0.0
 
 
+## Sits or lies down on a seat, at its free spot nearest the player.
+## Refused while carrying a photo. Returns true when seated.
+func sit_on(target: Seat) -> bool:
+	if not is_instance_valid(target) or (is_instance_valid(photo_carry_controller) and photo_carry_controller.is_carrying()):
+		return false
+	var slot: Dictionary = target.nearest_slot(global_position)
+	if slot.is_empty():
+		return false
+	stop_petting()
+	if not is_seated():
+		_seat_return = global_position
+	_seat = target
+	_seat_pose = target.pose
+	_seat_feet = slot["feet"]
+	_seat_forward = slot["forward"]
+	_seated_time = 0.0
+	velocity = Vector3.ZERO
+	global_position = _seat_feet
+	if is_instance_valid(avatar):
+		avatar.set_action(target.pose)
+		avatar.face_now(global_basis.inverse() * _seat_forward)
+	return true
+
+
+## Gets up: in front of the piece when there is room, else back where the
+## player stood before sitting down.
+func stand_up() -> void:
+	if not is_seated():
+		return
+	var seat_was: Seat = _seat
+	var seat_was_pose: String = _seat_pose
+	_seat = null
+	if is_instance_valid(avatar) and avatar.action == seat_was_pose:
+		avatar.set_action("")
+	var front: Vector3 = _seat_feet + _seat_forward * (0.55 if seat_was_pose != "Lie" and seat_was_pose != "Recline" else 0.0)
+	if seat_was_pose == "Lie" or seat_was_pose == "Recline":
+		# Beside the bed, on the side nearer where the player came from.
+		var side: Vector3 = Vector3(-_seat_forward.z, 0.0, _seat_forward.x)
+		front = _seat_feet + side * (signf(side.dot(_seat_return - _seat_feet)) if side.dot(_seat_return - _seat_feet) != 0.0 else 1.0) * 0.9
+	front.y = _seat_return.y
+	global_position = front if _room_for_body(front) else _seat_return
+	velocity = Vector3.ZERO
+
+
+func is_seated() -> bool:
+	return _seat != null
+
+
+func current_seat() -> Seat:
+	return _seat if is_instance_valid(_seat) else null
+
+
+## True when the player's body would stand at a point without touching
+## anything solid.
+func _room_for_body(point: Vector3) -> bool:
+	if not is_inside_tree():
+		return false
+	var shape_node: CollisionShape3D = get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if shape_node == null or shape_node.shape == null:
+		return false
+	var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
+	query.shape = shape_node.shape
+	query.transform = Transform3D(Basis.IDENTITY, point + shape_node.position + Vector3.UP * 0.05)
+	query.collision_mask = collision_mask
+	query.exclude = [get_rid()]
+	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
 func _process(delta: float) -> void:
 	var carrying: bool = is_instance_valid(photo_carry_controller) and photo_carry_controller.is_carrying()
 	if is_instance_valid(avatar) and avatar.holding != carrying:
@@ -123,6 +200,14 @@ func _update_camera() -> void:
 	# Crouching lowers the eyes; the view from behind stays up so the body
 	# does not hide the dog.
 	var eye: Vector3 = Vector3(0.0, EYE_HEIGHT - (0.0 if third_person else _crouch), 0.0)
+	if is_seated() and is_instance_valid(avatar):
+		# The eyes are where the head is now (low on a chair, lying on a bed).
+		var head: Vector3 = avatar.bone_position("Head")
+		if head.is_finite():
+			eye = to_local(head) + Vector3(0.0, 0.1, 0.0)
+			if third_person:
+				eye.x = 0.0
+				eye.z = 0.0
 	if not third_person:
 		camera.position = eye
 		if _interaction_ray != null:
@@ -186,6 +271,22 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var input_blocked: bool = UIManager.blocks_player_movement()
+	if is_seated():
+		_seated_time += delta
+		var wants_up: bool = not input_blocked and _seated_time > 0.3 and (
+			Input.is_action_just_pressed("jump") or Input.get_vector("move_left", "move_right", "move_forward", "move_backward") != Vector2.ZERO)
+		if not is_instance_valid(_seat) or wants_up:
+			stand_up()
+		else:
+			velocity = Vector3.ZERO
+			global_position = _seat_feet
+			if is_instance_valid(avatar):
+				if avatar.action != _seat.pose:
+					avatar.set_action(_seat.pose)
+				avatar.face(global_basis.inverse() * _seat_forward)
+				avatar.set_motion(0.0, true)
+			return
+
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
 	elif Input.is_action_just_pressed("jump") and not input_blocked:

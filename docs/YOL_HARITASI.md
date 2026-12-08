@@ -129,8 +129,10 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Karakter yaratıcıda kıyafet sekmesi yok (kıyafet gardıroptan); "Surprise me" yine kıyafeti de rastgele seçiyor. Bahçedeki el sallayan Noel Baba kaldırıldı (bacadaki duruyor). Doğum günü hediyesi mutfak adasına taşındı (8 Aralık).
 - [x] Hatalar: köpeğin adı kaydedilince çökme, gardırop açılırken Esc'in duraklatma menüsü açması; köpek artık her an zemine oturuyor, zıplanan noktalardan havaya kalkmıyor (8 Aralık).
 - [x] Gerçek adım sesleri (çimde ve zeminde ayrı, sol/sağ), animasyondaki ayak basışıyla aynı anda (8 Aralık).
-- [x] Komşular boş durmuyor: çim biçen (makineyi itiyor), çit sulayan, yol süpüren, kapıda telefonla konuşan, kapıda sohbet eden iki komşu; parkta göletin çevresinde yürüyenler, koşan, bankta kitap okuyanlar; bazıları serbest dolaşan köpekleriyle; oyuncu yaklaşınca el sallıyorlar; kimse bizim bahçeye girmiyor (8 Aralık).
-- [ ] Oturma/yatma animasyonlarını oyunda kullanmak (koltuk, sandalye, yatak, yere oturma).
+- [x] Komşular boş durmuyor: çim biçen (makineyi itiyor), çit sulayan, yol süpüren, kapıda telefonla konuşan, kapıda sohbet eden iki komşu; parkta göletin çevresinde yürüyenler, koşan, bankta kitap okuyanlar; bazıları serbest dolaşan köpekleriyle; kimse bizim bahçeye girmiyor (8 Aralık).
+- [x] Oturma ve yatma: koltuk, sandalye, tabure, bank, bahçe koltukları (E ile otur), yataklar (E ile uzan), şezlonglar (sırtı kalkık uzanma). Oturma yeri eşyaya ait, konuma değil: eşya değişince ya da yeri değişince oturma yeri onunla gidiyor, yükseklik eşyanın kendi modelinden okunuyor. Hareket tuşu, zıplama ya da E ile kalkılıyor. Parktaki banklarda da oturulabiliyor (8 Aralık).
+- [x] Etek ve palto etekleri oturunca bacakların üstüne yatıyor, oturağın içinden geçmiyor; parktaki okuyucular bankın içine gömülmüyor. Komşular artık el sallamıyor (8 Aralık).
+- [ ] Yere oturma (SitGround) için yer seçimi (halı, çim).
 - [x] Test fotoğrafları ve iki test mektubu silindi, yedek masaüstünde (8 Aralık).
 - [x] Merdiven altındaki duvar kaldırıldı; altı açık, eğimli boyalı alt yüzey var. Merdiven boşluğundaki duvar şeridi ve ince aralık kapatıldı (7 Aralık).
 - [x] Pergola masası başka bir masayla değişince etrafına sandalyeler geliyor; uzun masa örtüsü sığmazsa sadece örtü kalkıyor, vazo ve mumlar kalıyor (7 Aralık).

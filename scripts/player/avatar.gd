@@ -47,7 +47,7 @@ const FRAMES: Dictionary = {
 ## strokes the dog in front; Sit, SitGround and Lie are in the set as well.
 ## The neighbours' chores loop the same way: Water, Sweep, Talk, Wave,
 ## Phone and SitRead (see build_characters.py, chore_pose).
-const ACTIONS: PackedStringArray = ["Pet", "Sit", "SitGround", "Lie", "Water", "Sweep", "Talk", "Wave", "Phone", "SitRead"]
+const ACTIONS: PackedStringArray = ["Pet", "Sit", "SitGround", "Lie", "Recline", "Water", "Sweep", "Talk", "Wave", "Phone", "SitRead"]
 ## Ways of walking other than the plain walk (set walk_style): Push walks
 ## behind a lawn mower, with the same stride as Walk.
 const WALK_STYLES: PackedStringArray = ["Push"]
@@ -201,6 +201,15 @@ func set_motion(horizontal_speed: float, on_floor: bool, direction: Vector3 = Ve
 func face(direction: Vector3) -> void:
 	if direction.length_squared() > 0.0001 and not holding:
 		_target_facing = atan2(-direction.x, -direction.z)
+
+
+## Turns the body at once (sitting down on a seat).
+func face_now(direction: Vector3) -> void:
+	if direction.length_squared() > 0.0001:
+		_target_facing = atan2(-direction.x, -direction.z)
+		_facing = _target_facing
+		if _model != null:
+			_model.rotation.y = _facing
 
 
 ## Starts or stops an action (one of ACTIONS, or "" to stop). Moving or

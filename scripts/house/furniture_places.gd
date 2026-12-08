@@ -15,6 +15,8 @@ class_name FurniturePlaces
 ## from the rules file; outdoor builders tag their own nodes.
 ##
 ## Kind rules may also say:
+##   seat {pose, spacing, height}: people can sit ("Sit") or lie ("Lie") on
+##     the piece; a Seat child follows whatever piece is shown (seat.gd).
 ##   fit "face": things on a wall (pictures, mirrors); the model is fitted by
 ##     the place's width and height, its depth does not count.
 ##   anchor "bottom" (default), "center" or "top": which height of the model
@@ -243,7 +245,16 @@ func collect_places() -> void:
 		_shown[place_id] = ORIGINAL
 		_add_original_materials(place_id)
 		_show(place_id, _saved_or_original(place_id))
+		_add_seat(place_id)
 	_attach_riders()
+
+
+## Pieces people sit or lie on (a kind rule's "seat") get a Seat, which
+## belongs to the piece and follows it when it moves or changes.
+func _add_seat(place_id: String) -> void:
+	var spec: Variant = kind_rule(place_kind(place_id)).get("seat")
+	if spec is Dictionary:
+		Seat.attach(place_node(place_id), spec as Dictionary)
 
 
 # --- Queries ----------------------------------------------------------------------
@@ -614,6 +625,9 @@ func _show(place_id: String, asset_id: String) -> void:
 		_place_extra_seats(node)
 	_place_riders(place_id)
 	_settle_top(place_id, asset_id != ORIGINAL and decor_rule == "move")
+	var seat: Seat = node.get_node_or_null(Seat.NODE_NAME) as Seat
+	if seat != null:
+		seat.refresh()
 
 
 ## The chosen model's main flat top in the place's own space: the height with

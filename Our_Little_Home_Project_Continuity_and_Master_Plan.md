@@ -3002,8 +3002,8 @@ several Christmas tree choices in the house and some Christmas decoration.
     the front path, on the phone at the door, two neighbours chatting at
     a gate (taking turns). In the park: four walkers round the pond (three
     with dogs, one jogging) and two readers on benches. On the sidewalks:
-    five walkers (three with dogs, one jogging). Anyone the player comes
-    within 7 m of waves once.
+    five walkers (three with dogs, one jogging). (Waving at the player was
+    added and then removed the same day at the user's request.)
 -   New animations for both body frames (build_characters.py): Push (walk
     behind a mower), Water, Sweep, Talk, Wave, Phone, SitRead. Sweep and
     Phone use a small two-bone reach (arm_reach) so the hands meet the
@@ -3022,4 +3022,45 @@ several Christmas tree choices in the house and some Christmas decoration.
     steps a second, left and right in turn), character_creator_test (no
     clothes rows, Surprise me changes clothes), furniture_places_test (no
     garden Santa). Screenshot tool `tools/neighbour_shot.tscn`.
+
+### 8 December 2026 --- Sitting and lying on furniture, skirts that sit, character report
+
+-   Sitting and lying (`scripts/interaction/seat.gd`, class Seat): a seat
+    belongs to a piece of furniture, never to a spot in the house. Kinds in
+    `content/furniture_places.json` say `"seat": {"pose", "spacing",
+    "height"}`: Sit for sofas, armchairs, chairs, stools, benches and garden
+    seats; Lie for beds; Recline (new animation: lying with the back raised
+    about 40 degrees) for loungers. FurniturePlaces gives every place of
+    such a kind a Seat child and refreshes it whenever the shown piece
+    changes. The Seat reads the piece's footprint and back_direction and
+    its meshes at the moment of use: the box the player looks at fits the
+    piece shown now, and the seat's height is the highest flat face under
+    the sitter (cushion, mattress, chair seat). So a library sofa, a moved
+    piece or a piece added later gets a working seat with no positions
+    written anywhere. Several people fit on a sofa or a double bed
+    (spacing); the player takes the spot nearest to them.
+-   Player (PlayerController.sit_on, stand_up, is_seated): E on a piece
+    sits or lies down ("Sit down" / "Lie down"), the body faces away from
+    the back (head to the bed head when lying), the eyes go where the head
+    is. E with nothing in view, a move key or jump stands up: in front of
+    the seat (beside a bed) when there is room, else where the player
+    stood. Not while carrying a photo. The partner sees it through the
+    avatar's action. Seat boxes are on layer 7 (FamilyDog.PET_LAYER): seen
+    by the interaction ray, never bumped into.
+-   Measured on the animations: sitting, the thighs' underside is 0.37 m
+    over the feet (Seat.SIT_DROP); lying, the back is 0.03 m over them.
+    Park benches have seats (seat top 0.49 m), and the park readers now
+    sit on the seat instead of 0.12 m inside it.
+-   Skirts and coat tails (build_characters.skirt_weights, used by the
+    creator's skirts, long skirt, coat and blazer): below the hips they
+    follow both thighs (left and right shares by side) and below the knee
+    the shins, so sitting lays them over the lap instead of pushing them
+    through the seat. All characters and the creator rebuilt.
+-   Neighbours no longer wave at the player.
+-   `docs/CHARACTER_SYSTEM_REPORT.md`: how characters, clothes, animations
+    and the creator work, for the user's own prompt writing.
+-   Tests: seat_test (seats from the kind rules, sitting height and facing
+    on the sofa, an armchair and a chair, lying on the big bed, reclining
+    on a lounger, standing up, the ray finding the sofa's seat, a library
+    sofa keeping its seat, a moved sofa taking it along, park benches).
 

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "notes": "Home Studio: which library models each furniture place accepts. kinds: families (exact asset family), types (style-library 'type'), optional only (just these asset ids); fit 'fit' keeps the model's proportions and shrinks it into the place, 'stretch' spreads a rug over it, 'face' fits a wall piece by width and height; anchor 'bottom' (default), 'center' or 'top' says which height of the model sits at the place's origin; wall true puts the model's back flat on the wall. min_fit drops models that would have to shrink more than that. Places are villa_layout.json furniture ids; ceiling lamps, wall art and outdoor places are made in code by their builders (FurniturePlaces.wrap_place). decor: what happens to the dressing built on the original piece (lamps, books, bedding) when a model is chosen: 'move' lifts it to the new top, 'hide' hides it (the model has its own), 'keep' leaves it where it is. Only the photo strings, string lights, photos, letters and their boards, doors and the birthday gift stay fixed; the stairs take materials only (no models).",
+ "notes": "Home Studio: which library models each furniture place accepts. kinds: families (exact asset family), types (style-library 'type'), optional only (just these asset ids); fit 'fit' keeps the model's proportions and shrinks it into the place, 'stretch' spreads a rug over it, 'face' fits a wall piece by width and height; anchor 'bottom' (default), 'center' or 'top' says which height of the model sits at the place's origin; wall true puts the model's back flat on the wall. min_fit drops models that would have to shrink more than that. Places are villa_layout.json furniture ids; ceiling lamps, wall art and outdoor places are made in code by their builders (FurniturePlaces.wrap_place). decor: what happens to the dressing built on the original piece (lamps, books, bedding) when a model is chosen: 'move' lifts it to the new top, 'hide' hides it (the model has its own), 'keep' leaves it where it is. seat: people can sit or lie on the piece (Seat): pose 'Sit', 'Lie' or 'Recline' (back raised, loungers), spacing (width per person), optional height (the seat's top; else found on the model). Only the photo strings, string lights, photos, letters and their boards, doors and the birthday gift stay fixed; the stairs take materials only (no models).",
  "styles": {
   "core": "House collection",
   "minimalist": "Minimalist",
@@ -25,7 +25,8 @@
     "sofa"
    ],
    "fit": "fit",
-   "decor": "move"
+   "decor": "move",
+   "seat": {"pose": "Sit", "spacing": 0.65}
   },
   "armchair": {
    "name": "Armchair",
@@ -37,7 +38,8 @@
     "armchair"
    ],
    "fit": "fit",
-   "decor": "move"
+   "decor": "move",
+   "seat": {"pose": "Sit"}
   },
   "coffee_table": {
    "name": "Coffee table",
@@ -70,7 +72,8 @@
     "dining_chair"
    ],
    "fit": "fit",
-   "decor": "move"
+   "decor": "move",
+   "seat": {"pose": "Sit"}
   },
   "desk_chair": {
    "name": "Desk chair",
@@ -81,7 +84,8 @@
     "desk_chair"
    ],
    "fit": "fit",
-   "decor": "move"
+   "decor": "move",
+   "seat": {"pose": "Sit"}
   },
   "bar_stool": {
    "name": "Bar stool",
@@ -90,7 +94,8 @@
    ],
    "types": [],
    "fit": "fit",
-   "decor": "move"
+   "decor": "move",
+   "seat": {"pose": "Sit"}
   },
   "bed_double": {
    "name": "Double bed",
@@ -101,7 +106,8 @@
     "bed_double"
    ],
    "fit": "fit",
-   "decor": "hide"
+   "decor": "hide",
+   "seat": {"pose": "Lie", "spacing": 0.8}
   },
   "bed_single": {
    "name": "Single bed",
@@ -110,7 +116,8 @@
    ],
    "types": [],
    "fit": "fit",
-   "decor": "hide"
+   "decor": "hide",
+   "seat": {"pose": "Lie"}
   },
   "nightstand": {
    "name": "Nightstand",
@@ -279,7 +286,8 @@
    ],
    "types": [],
    "fit": "fit",
-   "decor": "move"
+   "decor": "move",
+   "seat": {"pose": "Sit", "spacing": 0.55}
   },
   "coat_stand": {
    "name": "Coat stand",
@@ -351,7 +359,8 @@
    ],
    "types": [],
    "fit": "fit",
-   "decor": "move"
+   "decor": "move",
+   "seat": {"pose": "Sit"}
   },
   "garden_lounger": {
    "name": "Lounger",
@@ -360,7 +369,8 @@
    ],
    "types": [],
    "fit": "fit",
-   "decor": "move"
+   "decor": "move",
+   "seat": {"pose": "Recline"}
   },
   "garden_sofa": {
    "name": "Garden sofa",
@@ -369,7 +379,8 @@
    ],
    "types": [],
    "fit": "fit",
-   "decor": "move"
+   "decor": "move",
+   "seat": {"pose": "Sit", "spacing": 0.65}
   },
   "garden_armchair": {
    "name": "Garden armchair",
@@ -378,7 +389,8 @@
    ],
    "types": [],
    "fit": "fit",
-   "decor": "move"
+   "decor": "move",
+   "seat": {"pose": "Sit"}
   },
   "fire_table": {
    "name": "Fire table",

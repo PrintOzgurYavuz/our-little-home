@@ -47,6 +47,8 @@ var door_spots: Array[Dictionary] = []
 ## benches: {"position": Vector3 (feet), "facing": Vector3}.
 var park_loop: Rect2 = Rect2()
 var park_benches: Array[Dictionary] = []
+## The top of a park bench's seat.
+const PARK_BENCH_SEAT: float = 0.49
 
 
 ## Z of the four east-west streets, north to south.
@@ -360,7 +362,17 @@ func _build_park(park: Rect2) -> void:
 		var x: float = loop.position.x + loop.size.x * (0.25 + 0.5 * float(bench_index % 2))
 		var z: float = loop.position.y + 1.4 if bench_index < 2 else loop.end.y - 1.4
 		var facing: float = 1.0 if bench_index < 2 else -1.0
-		park_benches.append({"position": Vector3(x, 0.02, z + facing * 0.08), "facing": Vector3(0.0, 0.0, facing)})
+		# A sitter's feet: under the seat's top by the sit drop, a little in
+		# front of the backrest (the same spot the player's Seat gives).
+		park_benches.append({"position": Vector3(x, PARK_BENCH_SEAT - Seat.SIT_DROP, z - facing * 0.05), "facing": Vector3(0.0, 0.0, facing)})
+		var bench: Node3D = Node3D.new()
+		bench.name = "ParkBench_%d" % bench_index
+		bench.position = Vector3(x, 0.0, z)
+		bench.set_meta("place_name", "Park bench")
+		bench.set_meta("footprint", Vector3(1.7, 0.98, 0.5))
+		bench.set_meta("back_direction", Vector3(0.0, 0.0, -facing))
+		add_child(bench)
+		Seat.attach(bench, {"pose": "Sit", "spacing": 0.55, "height": PARK_BENCH_SEAT})
 		_part("box", "wood_plank_light", Vector3(x, 0.45, z), Vector3(1.7, 0.08, 0.5))
 		_part("box", "wood_plank_light", Vector3(x, 0.75, z - facing * 0.25), Vector3(1.7, 0.45, 0.06))
 		for leg: float in [-0.7, 0.7]:

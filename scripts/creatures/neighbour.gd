@@ -4,9 +4,8 @@ class_name Neighbour
 ## sometimes with a dog, sometimes jogging) or does a chore at home (a
 ## plan of steps, see set_chore): mowing the front lawn, watering the
 ## hedge, sweeping the front path, reading on a park bench, talking on the
-## phone, or chatting with another neighbour. Waves at the player who comes
-## near, stops and turns to them up close, and says a short friendly line
-## when greeted (E).
+## phone, or chatting with another neighbour. Stops and turns to the
+## player up close, and says a short friendly line when greeted (E).
 ##
 ## Uses the same characters as the player (Avatar). Far from the player the
 ## body is hidden and not animated, but walkers keep moving along the route.
@@ -33,9 +32,6 @@ const DOG_LINES: PackedStringArray = [
 	"Your dog is adorable.",
 ]
 
-## Starts a wave when the player comes this close (once per visit).
-const WAVE_DISTANCE: float = 7.0
-const WAVE_SECONDS: float = 2.4
 const CHORES: PackedStringArray = ["mow", "water", "sweep", "read", "phone", "chat"]
 ## The prop each chore holds (NeighbourProps).
 const CHORE_PROPS: Dictionary = {"mow": "mower", "water": "can", "sweep": "broom", "read": "book", "phone": "phone"}
@@ -71,8 +67,6 @@ var _plan: Array[Dictionary] = []
 var _step: int = 0
 var _step_left: float = -1.0
 var _dog_breed: String = ""
-var _wave_left: float = 0.0
-var _waved: bool = false
 ## For "chat": start talking after this many seconds, then take turns.
 var _chat_offset: float = 0.0
 
@@ -192,22 +186,6 @@ func _process(delta: float) -> void:
 		if _talk_left <= 0.0:
 			is_talking = false
 			speech.visible = false
-
-	# A wave for the player coming by (not from the bench: they look up).
-	if player_distance > WAVE_DISTANCE * 1.8:
-		_waved = false
-	elif player_distance < WAVE_DISTANCE and not _waved and not is_talking:
-		_waved = true
-		_wave_left = WAVE_SECONDS if chore != "read" else 0.0
-	if _wave_left > 0.0:
-		_wave_left -= delta
-		is_stopped = true
-		avatar.walk_style = ""
-		avatar.set_motion(0.0, true)
-		avatar.face(to_player)
-		avatar.set_action("Wave")
-		_update_prop(false)
-		return
 
 	var near: bool = player_distance < NOTICE_DISTANCE or (is_talking and player_distance < 6.0)
 	is_stopped = near

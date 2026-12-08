@@ -716,6 +716,26 @@ def build_beard(builder, style, hc, mat):
     builder.add_bmesh(moustache, mat, head_bone)
 
 
+def skirt_weights(co):
+    """Weights for anything hanging from the waist (skirts, coat tails):
+    below the hips it follows the thighs, the left share growing to the
+    left side (x > 0) and the right share to the right, so sitting lays it
+    over the lap instead of pushing it straight down through the seat.
+    Below the knee it follows the shins (a long skirt falls with the legs)."""
+    clamp = lambda v: max(0.0, min(1.0, v))
+    leg = clamp((0.98 - co.z) / 0.2) * 0.92
+    below = clamp((0.5 - co.z) / 0.15)
+    left = clamp(0.5 + co.x / 0.24)
+    result = {"Hips": 1.0 - leg}
+    for side, share in (("L", left), ("R", 1.0 - left)):
+        if share * leg > 0.001:
+            if 1.0 - below > 0.001:
+                result["UpperLeg." + side] = leg * share * (1.0 - below)
+            if below > 0.001:
+                result["LowerLeg." + side] = leg * share * below
+    return result
+
+
 def build_skirt(builder, mat, band_mat):
     bm, rings = cone((0, 0, 0.55), 0.255, 0.142, 0.46, 0.78, 28, 6)
     # Let the hem flare a little more and wave softly.
@@ -724,14 +744,7 @@ def build_skirt(builder, mat, band_mat):
             if ring_index == 0:
                 v.co.z += math.sin(k * 2 * math.pi / len(ring) * 6) * 0.006
 
-    def weights(co):
-        t = max(0.0, min(1.0, (1.0 - co.z) / 0.45))
-        side = "L" if co.x > 0 else "R"
-        lean = min(abs(co.x) / 0.12, 1.0)
-        leg = t * 0.55 * lean
-        return {"Hips": 1.0 - leg, "UpperLeg." + side: leg}
-
-    builder.add_bmesh(bm, mat, weights)
+    builder.add_bmesh(bm, mat, skirt_weights)
     band, _ = cone((0, 0, 0.975), 0.15, 0.142, 0.06, 0.76, 28, 2)
     builder.add_bmesh(band, band_mat, {"Hips": 1.0})
 
@@ -939,9 +952,15 @@ def jump_pose(t, holding):
     return rot, hips
 
 
+RECLINE_SPINE = 31.0
+RECLINE_CHEST = 22.0
+
+
 def rest_pose(t, mode):
-    """Sit (on a chair, seat about 0.48 m high), SitGround (on the floor,
-    legs out, leaning back on the hands) and Lie (on the back)."""
+    """Sit (on a chair: the thighs' underside 0.37 m over the feet),
+    SitGround (on the floor, legs out, leaning back on the hands), Lie (on
+    the back) and Recline (lying with the back raised about 40 degrees, on a
+    lounger)."""
     breath = math.sin(2 * math.pi * t)
     rot = {}
     if mode == "sit":
@@ -968,7 +987,19 @@ def rest_pose(t, mode):
         rot["Head"] = axis_rot("X", -10) @ axis_rot("Z", 6 * math.sin(2 * math.pi * t))
         return rot, Vector((0, 0.04, -0.76 + 0.002 * breath))
     # lie: on the back, the body turned about the pelvis to lie along +Y.
+    # recline: the same, the back raised against a lounger's backrest.
     rot["Hips"] = axis_rot("X", -90)
+    if mode == "recline":
+        for side, sign in (("L", 1), ("R", -1)):
+            rot["UpperLeg." + side] = axis_rot("Y", 4 * sign) @ axis_rot("X", -6)
+            rot["LowerLeg." + side] = axis_rot("X", 8)
+            rot["Foot." + side] = axis_rot("X", 30)
+            merge_side(rot, side, arms_down(sign, 4 + 1.0 * breath, -30))
+        rot["Spine"] = axis_rot("X", RECLINE_SPINE)
+        rot["Chest"] = axis_rot("X", RECLINE_CHEST - 1.5 * breath)
+        rot["Neck"] = axis_rot("X", 4)
+        rot["Head"] = axis_rot("X", 6) @ axis_rot("Z", 4 * math.sin(2 * math.pi * t))
+        return rot, Vector((0, 0, -0.80))
     for side, sign in (("L", 1), ("R", -1)):
         rot["UpperLeg." + side] = axis_rot("Y", 4 * sign) @ axis_rot("X", -4)
         rot["LowerLeg." + side] = axis_rot("X", 6)
@@ -1153,6 +1184,7 @@ ANIMATIONS = [
     ("Sit", "sit", False, 96),
     ("SitGround", "sitground", False, 96),
     ("Lie", "lie", False, 96),
+    ("Recline", "recline", False, 96),
     ("Pet", "pet", False, 48),
     ("Push", "push", False, 24),
     ("Water", "water", False, 72),
@@ -1184,7 +1216,7 @@ def build_animations(rig):
                 rotations, hips = push_pose((frame % frames) / frames)
             elif mode in CHORES:
                 rotations, hips = chore_pose((frame % frames) / frames, mode)
-            elif mode in ("sit", "sitground", "lie"):
+            elif mode in ("sit", "sitground", "lie", "recline"):
                 rotations, hips = rest_pose((frame % frames) / frames, mode)
             else:
                 rotations, hips = cycle_pose((frame % frames) / frames, mode, holding)

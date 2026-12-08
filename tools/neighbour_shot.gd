@@ -23,7 +23,7 @@ func _ready() -> void:
 	for node: Node in get_tree().get_nodes_in_group("neighbours"):
 		var person: Neighbour = node as Neighbour
 		var key: String = person.chore if person.chore != "" else ("dogwalk" if person.dog != null else "")
-		if key == "" or done.get(key, 0) >= (2 if key == "dogwalk" or key == "mow" else 1):
+		if key == "" or done.get(key, 0) >= (2 if key in ["dogwalk", "mow", "read"] else 1):
 			continue
 		done[key] = int(done.get(key, 0)) + 1
 		# The player stays a little away (no wave), so they are shown.

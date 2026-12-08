@@ -354,6 +354,8 @@ func _check_neighbourhood(site: Dictionary) -> void:
 	for child: Node in neighbourhood.get_children():
 		if child is NeighbourhoodPeople:
 			continue  # the neighbours themselves (creatures_test)
+		if child.get_node_or_null(Seat.NODE_NAME) is Seat:
+			continue  # a park bench's seat marker (seat_test)
 		_check(child is MultiMeshInstance3D, "Neighbourhood node '%s' should be a MultiMesh batch." % child.name)
 		_check(child.find_children("*", "CollisionObject3D").is_empty(), "The neighbourhood must not add collision.")
 	var exterior: Node = neighbourhood.get_parent()

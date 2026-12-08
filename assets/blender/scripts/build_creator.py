@@ -488,13 +488,8 @@ def coat(kind, m):
                       lambda c: m["jacket"])
     lower, rings = bc.cone((0, 0, 0.47), 0.29, 0.168, 0.56, 0.8, 32, 6)
 
-    def weights(co):
-        t = max(0.0, min(1.0, (1.0 - co.z) / 0.5))
-        side = "L" if co.x > 0 else "R"
-        leg = t * 0.55 * min(abs(co.x) / 0.12, 1.0)
-        return {"Hips": 1.0 - leg, "UpperLeg." + side: leg}
     builder.tag = "skirt"
-    builder.add_bmesh(lower, m["jacket"], weights)
+    builder.add_bmesh(lower, m["jacket"], bc.skirt_weights)
     builder.tag = "jacket"
     torso = Torso(kind)
     builder.add_bmesh(surface_band(torso, 1.045, 1.075, 0.028), m["jacket_dark"])
@@ -553,12 +548,9 @@ def long_skirt(builder, m):
 
 
 def _skirt_weights(length):
-    def weights(co):
-        t = max(0.0, min(1.0, (1.0 - co.z) / length))
-        side = "L" if co.x > 0 else "R"
-        leg = t * 0.55 * min(abs(co.x) / 0.12, 1.0)
-        return {"Hips": 1.0 - leg, "UpperLeg." + side: leg}
-    return weights
+    """Skirts and coat tails follow the legs (build_characters.skirt_weights);
+    length is kept for the callers but the weights depend on height only."""
+    return bc.skirt_weights
 
 
 def santa_hat(m):

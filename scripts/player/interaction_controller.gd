@@ -10,6 +10,8 @@ const INTERACTION_COLLISION_MASK: int = 3 | FamilyDog.PET_LAYER
 
 var current_target: Interactable
 var _surface_hit_position: Vector3 = Vector3.ZERO
+## Whether the prompt shown now was made while the player sat or lay.
+var _prompt_seated: bool = false
 
 
 func _ready() -> void:
@@ -164,6 +166,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		interaction_hud.close_panel()
 	elif UIManager.is_memory_ui_open():
 		return
+	elif _seated_player() != null and (not is_instance_valid(current_target) or current_target == _seated_player().current_seat()):
+		_seated_player().stand_up()
 	elif is_instance_valid(current_target) and not current_target.is_queued_for_deletion():
 		if current_target is PhotoPlacementSurface:
 			(current_target as PhotoPlacementSurface).interact_at(self, _surface_hit_position)
@@ -183,13 +187,25 @@ func show_test_panel(title: String, message: String) -> void:
 
 
 func _update_target(target: Interactable) -> void:
-	if is_instance_valid(current_target) and current_target == target:
+	var seated: bool = _seated_player() != null and not _is_gameplay_input_blocked()
+	if is_instance_valid(current_target) and current_target == target and seated == _prompt_seated:
+		return
+	if target == null and current_target == null and seated == _prompt_seated:
 		return
 	current_target = target
+	_prompt_seated = seated
 	if is_instance_valid(target):
 		interaction_hud.set_prompt(target.get_prompt_text())
 	else:
-		interaction_hud.set_prompt("")
+		interaction_hud.set_prompt("Stand up" if seated else "")
+
+
+## The player while sitting or lying on a seat, else null.
+func _seated_player() -> PlayerController:
+	var player_node: Node = get_tree().get_first_node_in_group("player")
+	if player_node is PlayerController and (player_node as PlayerController).is_seated():
+		return player_node as PlayerController
+	return null
 
 
 func _get_carry_controller() -> PhotoCarryController:
