@@ -59,7 +59,7 @@ func _ready() -> void:
 
 func open_creator(start_look: Dictionary = {}) -> void:
 	_open(start_look)
-	_status.text = "Start from someone below, or change anything you like."
+	_status.text = "Start from someone below, or change anything you like. Clothes are changed at the wardrobes at home."
 
 
 func _open(start_look: Dictionary) -> void:
@@ -255,7 +255,6 @@ func _build_tabs() -> Control:
 	tabs.add_child(_tab("Body", _build_body_tab))
 	tabs.add_child(_tab("Face", _build_face_tab))
 	tabs.add_child(_tab("Hair", _build_hair_tab))
-	tabs.add_child(_tab("Clothes", _build_clothes_tab))
 	_tabs = tabs
 	return tabs
 
@@ -314,37 +313,6 @@ func _build_hair_tab(box: VBoxContainer) -> void:
 	box.add_child(_heading("Beard"))
 	box.add_child(_choice_row("beard", CharacterLook.BEARDS, CharacterLook.BEARD_LABELS))
 	box.add_child(_toggle("glasses", "Glasses"))
-	box.add_child(_toggle("sunglasses", "Sunglasses"))
-
-
-## Every garment with free colours (the wardrobes in the house offer the
-## same clothes as a catalogue).
-func _build_clothes_tab(box: VBoxContainer) -> void:
-	box.add_child(_heading("Top"))
-	box.add_child(_choice_row("top", CharacterLook.TOPS, CharacterLook.TOP_LABELS, 4))
-	box.add_child(_swatches("top", CharacterLook.CLOTH_COLOURS))
-	box.add_child(_heading("Stripes, checks, corset, tie"))
-	box.add_child(_swatches("accent", CharacterLook.CLOTH_COLOURS))
-	box.add_child(_heading("Below (a dress takes the top's colour)"))
-	box.add_child(_choice_row("outfit", CharacterLook.OUTFITS, CharacterLook.OUTFIT_LABELS, 4))
-	box.add_child(_swatches("bottom", CharacterLook.CLOTH_COLOURS))
-	box.add_child(_heading("Over the top"))
-	box.add_child(_choice_row("outer", CharacterLook.OUTERS, CharacterLook.OUTER_LABELS, 4))
-	box.add_child(_swatches("jacket", CharacterLook.CLOTH_COLOURS))
-	box.add_child(_heading("Hat"))
-	box.add_child(_choice_row("hat", CharacterLook.HATS, CharacterLook.HAT_LABELS, 4))
-	box.add_child(_swatches("hat", CharacterLook.CLOTH_COLOURS))
-	box.add_child(_toggle("scarf", "Scarf"))
-	box.add_child(_toggle("scarf_stripes", "Striped scarf"))
-	box.add_child(_heading("Necklace or bandana (instead of a scarf)"))
-	box.add_child(_choice_row("neckwear", CharacterLook.NECKWEAR, CharacterLook.NECKWEAR_LABELS, 4))
-	box.add_child(_swatches("scarf", CharacterLook.CLOTH_COLOURS))
-	box.add_child(_heading("Shoes"))
-	box.add_child(_toggle("boots", "Boots"))
-	box.add_child(_choice_row("soles", CharacterLook.SOLES, CharacterLook.SOLE_LABELS, 4))
-	box.add_child(_swatches("shoes", CharacterLook.CLOTH_COLOURS))
-	box.add_child(_toggle("mittens", "Mittens"))
-	box.add_child(_swatches("gloves", CharacterLook.CLOTH_COLOURS))
 
 
 func _toggle(key: String, text: String) -> CheckButton:

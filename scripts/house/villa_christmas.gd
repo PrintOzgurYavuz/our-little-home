@@ -1,11 +1,12 @@
 extends RefCounted
 ## Christmas in the villa: a tree with gifts in the living room, a wreath on
-## the front door, a snowman and a waving Santa in the front garden, and
+## the front door, a snowman in the front garden, and
 ## Santa stuck in a chimney on the front slope of the roof. Each is a furniture place
 ## whose original piece is a library model (assets/blender/scripts/families/
 ## christmas.py and props.py), so the Home Studio offers the other trees,
-## gift piles, wreaths and snowmen. The front door, the snowman and Santa
-## form the garden area "Front door". The chimney Santa is plain decoration:
+## gift piles, wreaths and snowmen. The front door and the snowman
+## form the garden area "Front door". (A waving Santa stood on the lawn
+## until 8 Dec 2026.) The chimney Santa is plain decoration:
 ## nobody can reach the roof to change it.
 
 const ASSET_CATALOG = preload("res://scripts/customization/asset_catalog.gd")
@@ -17,9 +18,6 @@ const GIFTS_AT: Vector3 = Vector3(7.3, 0.0, 1.65)
 const GIFTS_FOOTPRINT: Vector3 = Vector3(1.1, 0.45, 0.55)
 const SNOWMAN_AT: Vector3 = Vector3(11.7, 0.0, 14.0)
 const SNOWMAN_FOOTPRINT: Vector3 = Vector3(1.5, 1.7, 0.8)
-## Santa on the lawn left of the front path, across from the snowman.
-const SANTA_AT: Vector3 = Vector3(3.6, 0.0, 14.1)
-const SANTA_FOOTPRINT: Vector3 = Vector3(1.3, 1.7, 0.75)
 ## The chimney stands on the front (south) roof slope near the east end,
 ## close to the eave so it shows from the garden and the street.
 const CHIMNEY_X: float = 14.3
@@ -45,9 +43,6 @@ static func build(villa: Node3D) -> void:
 	_model_place(villa, "snowman", "snowman", "Snowman", "garden",
 		SNOWMAN_AT, SNOWMAN_FOOTPRINT, Vector3(0, 0, -1), "snowman_01")
 	_solid(villa, "SnowmanBody", SNOWMAN_AT, 0.36, 1.6)
-	_model_place(villa, "garden_santa", "santa", "Santa", "garden",
-		SANTA_AT, SANTA_FOOTPRINT, Vector3(0, 0, -1), "santa_01")
-	_solid(villa, "SantaBody", SANTA_AT, 0.34, 1.6)
 	_chimney_santa(villa)
 	FurniturePlaces.mark_zone(villa, "front", "Front door", "garden", FRONT_AREA, Vector3(0.4, 0.0, 1.0))
 	var door: HouseDoor = _front_door(villa)

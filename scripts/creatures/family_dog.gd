@@ -51,6 +51,10 @@ const PET_DISTANCE: float = 0.85
 const BARK_AT_NEIGHBOUR_DISTANCE: float = 9.0
 const BARK_COOLDOWN: float = 18.0
 const TURN_SPEED: float = 8.0
+## The floor is looked for this far above and below the dog's feet (a stair
+## step up, a kerb down).
+const GROUND_PROBE_UP: float = 0.25
+const GROUND_PROBE_DOWN: float = 1.2
 
 enum State { WAITING, FOLLOWING }
 
@@ -262,6 +266,30 @@ func _on_petted(_interactable: Interactable, interactor: Node) -> void:
 func _process(delta: float) -> void:
 	if AppManager.is_paused:
 		return
+	_process_dog(delta)
+	_stand_on_ground()
+
+
+## Keeps the paws on the floor under the dog, whatever its trail said.
+func _stand_on_ground() -> void:
+	if not is_inside_tree() or get_world_3d() == null:
+		return
+	var from: Vector3 = global_position + Vector3.UP * GROUND_PROBE_UP
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, global_position + Vector3.DOWN * GROUND_PROBE_DOWN, 1)
+	query.collide_with_areas = false
+	if _player is CollisionObject3D:
+		query.exclude = [(_player as CollisionObject3D).get_rid()]
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	# Only a floor: not a neighbour, not a wall's top edge.
+	if hit.is_empty() or (hit["normal"] as Vector3).y < 0.7:
+		return
+	var collider: Node = hit["collider"] as Node
+	if collider != null and (collider.get_parent() is Neighbour or collider.is_in_group("player")):
+		return
+	global_position.y = (hit["position"] as Vector3).y
+
+
+func _process_dog(delta: float) -> void:
 	# The design studio takes its own pictures of the rooms: no dog in them.
 	visible = not UIManager.is_design_studio_open()
 	if not is_instance_valid(_player):
@@ -333,6 +361,9 @@ func _start_following() -> void:
 
 ## Adds the player's position to the trail every TRAIL_STEP metres.
 func _record_trail(player_position: Vector3) -> void:
+	# Points in the air (a jump) would lift the dog off the ground.
+	if _player is CharacterBody3D and not (_player as CharacterBody3D).is_on_floor():
+		return
 	if trail.is_empty() or trail[trail.size() - 1].distance_to(player_position) >= TRAIL_STEP:
 		if not trail.is_empty() and trail[trail.size() - 1].distance_to(player_position) > 6.0:
 			# The player jumped far at once (a car, a menu): start a new trail,

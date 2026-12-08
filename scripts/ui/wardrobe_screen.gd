@@ -56,6 +56,8 @@ var _stand: Vector3 = Vector3.ZERO
 var _front: Vector3 = Vector3.BACK
 var _previous_mouse_mode: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
 var _busy: bool = false
+## Esc came while the doors were still opening: close once they are open.
+var _close_when_open: bool = false
 var _dragging: bool = false
 
 var _fade: ColorRect
@@ -91,6 +93,7 @@ func open(wardrobe: Node3D = null) -> void:
 		return
 	is_open = true
 	_busy = true
+	_close_when_open = false
 	_wardrobe = wardrobe
 	var kind: String = SaveManager.get_avatar_kind()
 	var start: Dictionary = SaveManager.get_custom_look() if kind == Avatar.CUSTOM_KIND else CharacterLook.preset(kind)
@@ -115,6 +118,9 @@ func open(wardrobe: Node3D = null) -> void:
 	await _swing_doors(true)
 	_busy = false
 	opened.emit()
+	if _close_when_open:
+		_close_when_open = false
+		close(false)
 
 
 func close(saved: bool = false) -> void:
@@ -185,11 +191,16 @@ func camera() -> Camera3D:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_open or _busy:
+	if not is_open:
 		return
+	# Esc always belongs to the wardrobe while it is on screen (also while
+	# the doors swing), so the pause menu never opens over it.
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
-		close(false)
+		if not _busy:
+			close(false)
+		elif _panel.visible:
+			_close_when_open = true
 
 
 func _process(delta: float) -> void:

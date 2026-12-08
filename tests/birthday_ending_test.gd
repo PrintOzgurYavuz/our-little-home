@@ -51,7 +51,7 @@ func _run_tests() -> void:
 	var ending: BirthdayEndingUI = game.get_node("BirthdayEndingUI")
 
 	_check(not ending.is_open, "The birthday moment should not start automatically.")
-	# Stand on the kitchen floor, south of the gift on the dining table.
+	# Stand on the kitchen floor, south of the gift on the island.
 	player.global_position = Vector3(trigger.global_position.x, 0.05, trigger.global_position.z + 1.2)
 	player.velocity = Vector3.ZERO
 	player.rotation = Vector3.ZERO

@@ -38,8 +38,15 @@ var house_count: int = 0
 ## VillaExterior can make them solid (this node itself stays visual only).
 var solid_boxes: Array = []
 ## In front of each neighbour's door: {"position": Vector3, "facing": Vector3}
-## (facing points at the street), for neighbours standing at home.
+## (facing points at the street), for neighbours standing at home. Also, in
+## world space: "path_from"/"path_to" (the front path, door to gate),
+## "lawn_center", "lawn_axis" (along the street) and "lawn_size" (Vector2:
+## along, across) for the biggest clear patch of front lawn, if any.
 var door_spots: Array[Dictionary] = []
+## The paved loop around the park's pond, and where people sit on its
+## benches: {"position": Vector3 (feet), "facing": Vector3}.
+var park_loop: Rect2 = Rect2()
+var park_benches: Array[Dictionary] = []
 
 
 ## Z of the four east-west streets, north to south.
@@ -273,9 +280,35 @@ func _build_house(origin: Vector3, yaw: float, width: float, depth: float, setba
 
 	# A garden tree in front and one or two behind.
 	var front_tree_x: float = (-LOT_FRONTAGE / 2.0 + 2.5) if door_x > shift or garage else (LOT_FRONTAGE / 2.0 - 2.5)
+	_note_front_yard(door_x, drive_x if garage else INF, front_tree_x, front_z, lot_front)
 	_tree(_house * Vector3(front_tree_x, 0.0, front_z + setback * 0.5), _rng.randf_range(0.75, 1.05))
 	for tree_index: int in range(_rng.randi_range(1, 2)):
 		_tree(_house * Vector3(_rng.randf_range(-8.0, 8.0), 0.0, -half_depth - _rng.randf_range(3.5, 6.5)), _rng.randf_range(0.8, 1.2))
+
+
+## Adds the front path and the clear lawn to the house's door spot (for the
+## neighbours' chores: sweeping the path, mowing and watering the lawn).
+func _note_front_yard(door_x: float, drive_x: float, tree_x: float, front_z: float, lot_front: float) -> void:
+	var spot: Dictionary = door_spots[door_spots.size() - 1]
+	spot["path_from"] = _house * Vector3(door_x, 0.04, front_z + 1.3)
+	spot["path_to"] = _house * Vector3(door_x, 0.04, lot_front - 1.0)
+	var blocked: Array[Vector2] = [Vector2(door_x - 1.0, door_x + 1.0), Vector2(tree_x - 1.7, tree_x + 1.7)]
+	if drive_x != INF:
+		blocked.append(Vector2(drive_x - 2.0, drive_x + 2.0))
+	blocked.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.x < b.x)
+	var best: Vector2 = Vector2.ZERO
+	var start: float = -LOT_FRONTAGE / 2.0 + 1.0
+	for gap: Vector2 in blocked + [Vector2(LOT_FRONTAGE / 2.0 - 1.0, INF)]:
+		if gap.x - start > best.y - best.x:
+			best = Vector2(start, gap.x)
+		start = maxf(start, gap.y)
+	var z0: float = front_z + 1.4
+	var z1: float = lot_front - 1.2
+	if best.y - best.x < 3.0 or z1 - z0 < 2.0:
+		return
+	spot["lawn_center"] = _house * Vector3((best.x + best.y) / 2.0, 0.04, (z0 + z1) / 2.0)
+	spot["lawn_axis"] = _house.basis * Vector3.RIGHT
+	spot["lawn_size"] = Vector2(best.y - best.x, z1 - z0)
 
 
 func _gable_roof(shift: float, width: float, depth: float, height: float, wall: String, roof: String) -> void:
@@ -322,10 +355,12 @@ func _build_park(park: Rect2) -> void:
 	for x: float in [loop.position.x, loop.end.x]:
 		_flat("box", "paving", Vector3(x, 0.0, loop.get_center().y), Vector3(1.6, 0.04, loop.size.y))
 	_flat("box", "paving", Vector3(loop.get_center().x, 0.0, (park.position.y + loop.position.y) / 2.0), Vector3(1.6, 0.04, loop.position.y - park.position.y))
+	park_loop = loop
 	for bench_index: int in range(4):
 		var x: float = loop.position.x + loop.size.x * (0.25 + 0.5 * float(bench_index % 2))
 		var z: float = loop.position.y + 1.4 if bench_index < 2 else loop.end.y - 1.4
 		var facing: float = 1.0 if bench_index < 2 else -1.0
+		park_benches.append({"position": Vector3(x, 0.02, z + facing * 0.08), "facing": Vector3(0.0, 0.0, facing)})
 		_part("box", "wood_plank_light", Vector3(x, 0.45, z), Vector3(1.7, 0.08, 0.5))
 		_part("box", "wood_plank_light", Vector3(x, 0.75, z - facing * 0.25), Vector3(1.7, 0.45, 0.06))
 		for leg: float in [-0.7, 0.7]:

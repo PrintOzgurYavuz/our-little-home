@@ -311,14 +311,13 @@ func _run_tests() -> void:
 	full.open_creator()
 	var full_tabs: TabContainer = full.find_child("Tabs", true, false) as TabContainer
 	_check(not full_tabs.is_tab_hidden(0) and full_tabs.current_tab == 0, "The full creator should show every tab.")
-	(full.find_child("Choice_outer_coat", true, false) as Button).pressed.emit()
-	(full.find_child("Choice_top_festive", true, false) as Button).pressed.emit()
-	_check(full.look["top"] == "festive" and not CharacterLook.DRESSES.has(str(full.look["outfit"])), "Choosing a top over a dress swaps the dress for a skirt or trousers.")
-	_check(full.look["outer"] == "coat" and full.preview.look["outer"] == "coat", "The creator should offer the new clothes too.")
-	(full.find_child("Choice_neckwear_chain", true, false) as Button).pressed.emit()
-	(full.find_child("Choice_soles_sneaker", true, false) as Button).pressed.emit()
-	(full.find_child("Choice_outer_blazer", true, false) as Button).pressed.emit()
-	_check(full.look["neckwear"] == "chain" and full.look["soles"] == "sneaker" and full.look["outer"] == "blazer", "The creator should offer the styles' pieces.")
+	_check(full_tabs.get_tab_count() == 3 and full.find_child("Choice_outer_coat", true, false) == null and full.find_child("Choice_top_jumper", true, false) == null, "The creator should leave clothes to the wardrobes.")
+	_check(full.find_child("Choice_hair_afro", true, false) != null and full.find_child("Choice_frame_man", true, false) != null, "The creator should keep body, face and hair.")
+	var dressed: Dictionary = {}
+	for attempt: int in range(12):
+		(full.find_child("RandomButton", true, false) as Button).pressed.emit()
+		dressed[str(full.look["top"]) + "/" + str(full.look["outfit"]) + "/" + str(full.look["outer"]) + "/" + str((full.look["colours"] as Dictionary)["top"])] = true
+	_check(dressed.size() > 3 and full.preview.look == full.look, "Surprise me should still pick the clothes at random.")
 	full.close_creator(false)
 	full.queue_free()
 

@@ -46,6 +46,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if UIManager.close_topmost_overlay():
 		get_viewport().set_input_as_handled()
 		return
+	# The wardrobe handles its own Esc (also while its doors swing).
+	if UIManager.is_wardrobe_open() and not is_paused:
+		get_viewport().set_input_as_handled()
+		return
 
 	var current_scene: Node = get_tree().current_scene
 	if not is_paused and (

@@ -14,6 +14,10 @@ class_name Avatar
 
 ## "custom" is the player's own character from the character creator
 ## (CharacterLook): one of two base models with the saved look applied.
+## A foot touched the ground in a walk or run cycle ("L" or "R"); the
+## owner plays the footstep sound on it, so sound and step match.
+signal footstep(foot: String)
+
 const KINDS: PackedStringArray = ["female", "male", "amara", "kwame", "mei", "kenji", "priya", "omar", "mateo", "freya", "sofie", "lukas", "custom"]
 const CUSTOM_KIND: String = "custom"
 const DEFAULT_KIND: String = "female"
@@ -41,7 +45,12 @@ const FRAMES: Dictionary = {
 }
 ## Actions that play while standing still (set_action): Pet crouches and
 ## strokes the dog in front; Sit, SitGround and Lie are in the set as well.
-const ACTIONS: PackedStringArray = ["Pet", "Sit", "SitGround", "Lie"]
+## The neighbours' chores loop the same way: Water, Sweep, Talk, Wave,
+## Phone and SitRead (see build_characters.py, chore_pose).
+const ACTIONS: PackedStringArray = ["Pet", "Sit", "SitGround", "Lie", "Water", "Sweep", "Talk", "Wave", "Phone", "SitRead"]
+## Ways of walking other than the plain walk (set walk_style): Push walks
+## behind a lawn mower, with the same stride as Walk.
+const WALK_STYLES: PackedStringArray = ["Push"]
 ## What the chooser shows under each character.
 const LABELS: Dictionary = {
 	"female": "Woman", "male": "Man", "amara": "Amara", "kwame": "Kwame", "mei": "Mei",
@@ -65,6 +74,11 @@ const AIR_DELAY: float = 0.12
 const JUMP_BLEND_TIME: float = 0.08
 const LAND_BLEND_TIME: float = 0.14
 const TURN_SPEED: float = 10.0
+## Animations whose cycle has a left footfall at its start and a right one
+## halfway (build_characters.py: the left leg is fully forward at t = 0).
+const STEP_ANIMATIONS: PackedStringArray = ["Walk", "Run", "HoldWalk", "HoldRun", "Push"]
+## The heel lands a moment after the leg is fully forward.
+const STEP_PHASE_OFFSET: float = 0.03
 
 var kind: String = DEFAULT_KIND
 ## When true the meshes only cast shadows: the first-person body is not seen
@@ -78,6 +92,8 @@ var look: Dictionary = {}
 var use_saved_look: bool = true
 ## The action playing while standing still ("" for none). Walking ends it.
 var action: String = ""
+## "" for the plain walk, or one of WALK_STYLES while walking slowly.
+var walk_style: String = ""
 
 var _model: Node3D
 var _player: AnimationPlayer
@@ -90,6 +106,7 @@ var _target_facing: float = 0.0
 var _current_animation: String = ""
 var _air_time: float = 0.0
 var _jumping: bool = false
+var _last_step_phase: float = -1.0
 
 # Remote smoothing (partner avatar).
 var _remote_target_position: Vector3 = Vector3.INF
@@ -206,6 +223,22 @@ func set_holding(value: bool) -> void:
 	holding = value
 	if holding:
 		_target_facing = 0.0
+
+
+## Where a bone of the skeleton is now, in world space (Vector3.INF when
+## the model has no such bone). Used to put things in the hands.
+func bone_position(bone_name: String) -> Vector3:
+	if _skeleton == null:
+		return Vector3.INF
+	var bone: int = _skeleton.find_bone(bone_name)
+	if bone < 0:
+		return Vector3.INF
+	return _skeleton.global_transform * _skeleton.get_bone_global_pose(bone).origin
+
+
+## The turning body (faces -Z): things carried in front go under it.
+func get_body() -> Node3D:
+	return _model
 
 
 func get_facing() -> float:
@@ -338,6 +371,23 @@ func _process(delta: float) -> void:
 	else:
 		_air_time += delta
 	_update_animation(false)
+	_emit_footsteps()
+
+
+func _emit_footsteps() -> void:
+	if _player == null or not _on_floor or not STEP_ANIMATIONS.has(_current_animation):
+		_last_step_phase = -1.0
+		return
+	var length: float = _player.current_animation_length
+	if length <= 0.0:
+		return
+	var phase: float = fposmod(_player.current_animation_position / length - STEP_PHASE_OFFSET, 1.0)
+	if _last_step_phase >= 0.0:
+		if phase < _last_step_phase:
+			footstep.emit("L")
+		elif _last_step_phase < 0.5 and phase >= 0.5:
+			footstep.emit("R")
+	_last_step_phase = phase
 
 
 func _update_animation(immediate: bool) -> void:
@@ -356,7 +406,10 @@ func _update_animation(immediate: bool) -> void:
 		speed_scale = _player.speed_scale
 	elif _on_floor and _speed > 0.15:
 		action = ""
-		if _speed < RUN_FROM_SPEED:
+		if _speed < RUN_FROM_SPEED and walk_style != "" and not holding:
+			wanted = walk_style
+			speed_scale = clampf(_speed / (WALK_STRIDE / WALK_CYCLE), 0.35, 1.6)
+		elif _speed < RUN_FROM_SPEED:
 			wanted = prefix + "Walk"
 			speed_scale = clampf(_speed / (WALK_STRIDE / WALK_CYCLE), 0.35, 1.6)
 		else:

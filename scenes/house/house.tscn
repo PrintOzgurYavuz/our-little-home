@@ -73,7 +73,7 @@ spot_id = "bedroom"
 display_label = "Goodnight notes"
 
 [node name="BirthdayEndingTrigger" parent="Kitchen" instance=ExtResource("5")]
-position = Vector3(13, 0.75, 5.375)
+position = Vector3(12.6, 0.9, 2.3)
 
 [node name="PhotoCameras" type="Node3D" parent="."]
 

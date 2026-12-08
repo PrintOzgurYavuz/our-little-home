@@ -686,13 +686,20 @@ func _kennel_sign(base: Vector3) -> void:
 	plate.width = 260.0
 	plate.autowrap_mode = TextServer.AUTOWRAP_OFF
 	sign.add_child(plate)
+	# SaveManager outlives the garden (the villa is rebuilt, the game is
+	# left): the sign may be gone when the name changes.
 	var refresh: Callable = func(_value: String = "") -> void:
+		if not is_instance_valid(plate) or not is_instance_valid(sign):
+			return
 		var dog_name: String = SaveManager.get_dog_name()
 		plate.text = dog_name
 		sign.display_name = "%s's house" % dog_name if dog_name != "" else "Dog house"
 		sign.interaction_prompt = "Name and breed"
 	refresh.call()
 	SaveManager.dog_name_changed.connect(refresh)
+	sign.tree_exiting.connect(func() -> void:
+		if SaveManager.dog_name_changed.is_connected(refresh):
+			SaveManager.dog_name_changed.disconnect(refresh))
 	sign.interacted.connect(func(_interactable: Interactable, _interactor: Node) -> void:
 		var dog: FamilyDog = get_tree().get_first_node_in_group("family_dog") as FamilyDog
 		if dog != null:

@@ -30,7 +30,9 @@ Jump and HoldJump (24 fps, played once, about one jump long): push off with
 the arms swinging up, knees tucked at the top, legs reaching down for the
 landing with the arms out for balance.
 Sit (on a chair), SitGround, Lie (on the back) and Pet (crouching, the
-right hand stroking a dog in front) loop.
+right hand stroking a dog in front) loop. The neighbours' chores loop too:
+Push (walking behind a mower, same stride as Walk), Water, Sweep, Talk,
+Wave, Phone and SitRead (on a bench, reading); see chore_pose.
 Walk covers 1.4 m per cycle at 1 s; Run covers 3.6 m per cycle at 0.8 s
 (4.5 m/s, the player's speed). Godot scales playback by the real speed.
 
@@ -1001,6 +1003,134 @@ def pet_pose(t):
     return rot, Vector((0, PET_BACK, -PET_DROP + 0.004 * breath))
 
 
+def push_pose(t):
+    """Walking behind a lawn mower: the walk's legs, both hands forward on
+    the handle at hip height, the body leaning in a little."""
+    rot, hips = cycle_pose(t, "walk", False)
+    s = math.sin(2 * math.pi * t)
+    for side, sign in (("L", 1), ("R", -1)):
+        arms = arms_down(sign, -44 + 1.5 * s * sign, -34)
+        arms["UpperArm"] = axis_rot("Z", -10 * sign) @ arms["UpperArm"]
+        arms["Hand"] = axis_rot("X", -10) @ arms["Hand"]
+        merge_side(rot, side, arms)
+    rot["Spine"] = axis_rot("Z", 2 * s) @ axis_rot("X", -7)
+    rot["Chest"] = axis_rot("X", -2)
+    rot["Head"] = axis_rot("X", 6)
+    return rot, hips
+
+
+# The body frame being animated ("woman" or "man"), set by build_animations:
+# arm_reach needs its bone lengths.
+ANIM_KIND = "woman"
+
+
+def arm_reach(side, wrist, pole, hand_dir):
+    """Rotations that put the wrist of one arm at a point (armature space,
+    the body unposed): a two-bone reach with the elbow towards pole, and the
+    hand pointing along hand_dir. Small spine and chest motion is ignored."""
+    plan = bone_plan(ANIM_KIND)
+    s0, elbow0, _, _ = plan["UpperArm." + side]
+    _, wrist0, _, _ = plan["LowerArm." + side]
+    _, tip0, _, _ = plan["Hand." + side]
+    l1 = (elbow0 - s0).length
+    l2 = (wrist0 - elbow0).length
+    to = wrist - s0
+    d = min(max(to.length, abs(l1 - l2) + 0.01), l1 + l2 - 0.005)
+    u = to.normalized()
+    a = (l1 * l1 - l2 * l2 + d * d) / (2.0 * d)
+    h = math.sqrt(max(l1 * l1 - a * a, 0.0))
+    p = (pole - u * pole.dot(u)).normalized()
+    elbow = s0 + u * a + p * h
+    target = s0 + u * d
+    upper = (elbow0 - s0).normalized().rotation_difference((elbow - s0).normalized()).to_matrix()
+    lower_want = upper.inverted() @ (target - elbow).normalized()
+    lower = (wrist0 - elbow0).normalized().rotation_difference(lower_want).to_matrix()
+    hand_want = (upper @ lower).inverted() @ hand_dir.normalized()
+    hand = (tip0 - wrist0).normalized().rotation_difference(hand_want).to_matrix()
+    return {"UpperArm": upper, "LowerArm": lower, "Hand": hand}
+
+
+def chore_pose(t, mode):
+    """Standing chores and gestures, all looping:
+    water - the right hand holds a watering can out in front, tipping it;
+    sweep - both hands on a broom at the right, the body turning with it;
+    talk - chatting, the right hand gesturing, the head nodding;
+    wave - the right arm up, the hand waving side to side;
+    phone - the right hand holds a phone to the ear, weight shifting;
+    sitread - sitting on a bench, a book held in both hands, head down."""
+    rot, hips = cycle_pose(t, "idle", False)
+    s = math.sin(2 * math.pi * t)
+    c = math.cos(2 * math.pi * t)
+    if mode == "water":
+        right = arms_down(-1, -52 + 4 * s, -12)
+        right["UpperArm"] = axis_rot("Z", 8) @ right["UpperArm"]
+        right["Hand"] = axis_rot("X", 8 + 10 * max(0.0, s)) @ right["Hand"]
+        merge_side(rot, "R", right)
+        merge_side(rot, "L", arms_down(1, -6, -18))
+        rot["Head"] = axis_rot("X", -16) @ axis_rot("Z", 4 * s)
+        rot["Spine"] = axis_rot("X", -5)
+    elif mode == "sweep":
+        # Both hands on one broom line: the head on the floor in front to
+        # the right, swinging side to side; the top near the chest.
+        twist = 8 * s
+        floor = Vector((-0.28 + 0.2 * s, -0.62, 0.0))
+        top = Vector((0.02, -0.2, 1.22))
+        line = top - floor
+        low_hand = floor + line * 0.6
+        top_hand = floor + line * 0.88
+        grip = Vector((0.0, -1.0, 0.0))
+        merge_side(rot, "R", arm_reach("R", low_hand, Vector((-1.0, 0.3, -0.6)), grip))
+        merge_side(rot, "L", arm_reach("L", top_hand, Vector((1.0, 0.4, -0.5)), grip))
+        rot["Spine"] = axis_rot("Z", -twist) @ axis_rot("X", -6)
+        rot["Chest"] = axis_rot("Z", -twist * 0.4)
+        rot["Head"] = axis_rot("X", -16) @ axis_rot("Z", twist * 0.6)
+        for side, sign in (("L", 1), ("R", -1)):
+            rot["UpperLeg." + side] = axis_rot("Y", 5 * sign) @ axis_rot("X", -4)
+            rot["LowerLeg." + side] = axis_rot("X", 8)
+        hips = Vector((0, 0, -0.012))
+    elif mode == "talk":
+        g = math.sin(4 * math.pi * t)
+        right = arms_down(-1, -26 + 10 * g, -64 + 18 * math.sin(6 * math.pi * t))
+        right["UpperArm"] = axis_rot("Z", 6) @ right["UpperArm"]
+        right["Hand"] = axis_rot("Z", 20 * g) @ axis_rot("X", -10) @ right["Hand"]
+        merge_side(rot, "R", right)
+        left = arms_down(1, -8 + 4 * c, -30 + 10 * s)
+        merge_side(rot, "L", left)
+        rot["Head"] = axis_rot("X", 4 * math.sin(6 * math.pi * t)) @ axis_rot("Z", 7 * s)
+        rot["Chest"] = axis_rot("Z", 3 * s)
+    elif mode == "wave":
+        w = math.sin(4 * math.pi * t)
+        right = {
+            "Shoulder": axis_rot("Y", -8),
+            "UpperArm": axis_rot("X", -18) @ axis_rot("Y", -98),
+            "LowerArm": axis_rot("Y", 62 + 22 * w),
+            "Hand": axis_rot("Y", 10 * w),
+        }
+        merge_side(rot, "R", right)
+        rot["Head"] = axis_rot("Z", -6) @ axis_rot("X", 4)
+        rot["Chest"] = axis_rot("Y", 3)
+    elif mode == "phone":
+        # Elbow up and out at chest height, the forearm folded up so the
+        # hand is at the ear.
+        head = bone_plan(ANIM_KIND)["Head"][0]
+        wrist = head + Vector((-0.135, -0.05, 0.02 + 0.004 * s))
+        merge_side(rot, "R", arm_reach("R", wrist, Vector((-0.5, 0.1, -1.0)), Vector((0.15, 0.05, 1.0))))
+        left = arms_down(1, -4 + 2 * s, -20)
+        merge_side(rot, "L", left)
+        rot["Head"] = axis_rot("Y", -8) @ axis_rot("Z", 12 * math.sin(math.pi * t * 2)) @ axis_rot("X", -4)
+        rot["Hips"] = axis_rot("Y", 3 * s)
+        hips = Vector((0.012 * s, 0, -0.004))
+    elif mode == "sitread":
+        rot, hips = rest_pose(t, "sit")
+        for side, sign in (("L", 1), ("R", -1)):
+            arms = hold_arms(sign, 16 + 1.0 * s)
+            arms["LowerArm"] = axis_rot("Z", -10 * sign) @ axis_rot("X", -70)
+            merge_side(rot, side, arms)
+        rot["Head"] = axis_rot("X", -22) @ axis_rot("Z", 3 * math.sin(2 * math.pi * t))
+        rot["Neck"] = axis_rot("X", -6)
+    return rot, hips
+
+
 # Crouch for Pet: thigh forward from straight down, knee bend, and where
 # the hips go (back and down) so the feet stay flat under the body.
 PET_THIGH = 96.0
@@ -1024,10 +1154,20 @@ ANIMATIONS = [
     ("SitGround", "sitground", False, 96),
     ("Lie", "lie", False, 96),
     ("Pet", "pet", False, 48),
+    ("Push", "push", False, 24),
+    ("Water", "water", False, 72),
+    ("Sweep", "sweep", False, 40),
+    ("Talk", "talk", False, 96),
+    ("Wave", "wave", False, 24),
+    ("Phone", "phone", False, 120),
+    ("SitRead", "sitread", False, 96),
 ]
+CHORES = ("water", "sweep", "talk", "wave", "phone", "sitread")
 
 
 def build_animations(rig):
+    global ANIM_KIND
+    ANIM_KIND = "man" if rig.name.lower().startswith("man") else "woman"
     rig.animation_data_create()
     actions = []
     for name, mode, holding, frames in ANIMATIONS:
@@ -1040,6 +1180,10 @@ def build_animations(rig):
                 rotations, hips = jump_pose(frame / frames, holding)
             elif mode == "pet":
                 rotations, hips = pet_pose((frame % frames) / frames)
+            elif mode == "push":
+                rotations, hips = push_pose((frame % frames) / frames)
+            elif mode in CHORES:
+                rotations, hips = chore_pose((frame % frames) / frames, mode)
             elif mode in ("sit", "sitground", "lie"):
                 rotations, hips = rest_pose((frame % frames) / frames, mode)
             else:

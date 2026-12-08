@@ -55,7 +55,7 @@ func _ready() -> void:
 	var people: NeighbourhoodPeople = NeighbourhoodPeople.new()
 	people.name = "People"
 	neighbourhood.add_child(people)
-	people.build(Rect2(-_origin, plot), neighbourhood.get("door_spots"))
+	people.build(Rect2(-_origin, plot), neighbourhood.get("door_spots"), neighbourhood.get("park_loop"), neighbourhood.get("park_benches"))
 	var dog: FamilyDog = FamilyDog.new()
 	dog.name = "FamilyDog"
 	dog.setup(extras.dog_spot(), extras.dog_facing())

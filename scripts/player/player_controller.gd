@@ -44,6 +44,7 @@ func _ready() -> void:
 	avatar.name = "Avatar"
 	add_child(avatar)
 	avatar.set_shadow_only(true)
+	avatar.footstep.connect(_on_footstep)
 	SaveManager.avatar_changed.connect(_on_avatar_changed)
 	_interaction_ray = get_node_or_null("Camera3D/InteractionController/RayCast3D") as RayCast3D
 	if _interaction_ray != null:
@@ -215,26 +216,16 @@ func _physics_process(delta: float) -> void:
 		# The body turns towards where it walks, in the player's own space.
 		var local_direction: Vector3 = Vector3(input_direction.x, 0.0, input_direction.y)
 		avatar.set_motion(Vector2(velocity.x, velocity.z).length(), is_on_floor(), local_direction)
-	_update_footsteps()
 
 
-const FOOTSTEP_DISTANCE: float = 0.62
-var _step_distance: float = 0.0
-var _last_step_position: Vector3 = Vector3.INF
 
-
-func _update_footsteps() -> void:
-	if _last_step_position == Vector3.INF:
-		_last_step_position = global_position
-	var moved: Vector3 = global_position - _last_step_position
-	_last_step_position = global_position
+## The character's foot touched the ground (Avatar.footstep, from the walk
+## and run animations): a recorded step for the surface underfoot.
+func _on_footstep(foot: String) -> void:
 	if not is_on_floor():
 		return
-	_step_distance += Vector2(moved.x, moved.z).length()
-	if _step_distance >= FOOTSTEP_DISTANCE:
-		_step_distance = 0.0
-		var surface: String = _floor_surface()
-		AudioManager.play_effect(ProceduralAudio.footstep(-1, surface), AudioManager.SFX_BUS, "footstep", 0.2, randf_range(0.94, 1.06), -15.0 if surface == "floor" else -17.0)
+	var surface: String = _floor_surface()
+	AudioManager.play_effect(SoundLibrary.footstep(surface, foot), AudioManager.SFX_BUS, "footstep", 0.12, randf_range(0.95, 1.05), SoundLibrary.footstep_volume(surface))
 
 
 ## "grass" on the lawn and the land around the house, "floor" elsewhere.

@@ -2969,3 +2969,57 @@ several Christmas tree choices in the house and some Christmas decoration.
     last one's extras, the creator's new rows). Screenshot tool
     `tools/wardrobe_shot.tscn` now tries the styles on a masculine and a
     feminine character (saves nothing).
+
+### 8 December 2026 --- Busy neighbours, park walkers with dogs, real footsteps, fixes
+
+-   Character creator: the Clothes tab and the Sunglasses toggle are gone;
+    clothes are changed at the wardrobes. "Surprise me" still picks the
+    clothes at random with everything else (CharacterLook.random_look).
+-   The waving Santa on the front lawn (place "garden_santa") is removed;
+    the chimney Santa stays.
+-   The birthday gift (BirthdayEndingTrigger) stands on the kitchen island
+    beside the fruit bowl, (12.6, 0.9, 2.3), instead of the dining table.
+-   Fixes: saving the dog's name crashed when the kennel sign had been
+    rebuilt (its refresh callable stayed connected to SaveManager; now
+    guarded and disconnected when the sign leaves the tree). Esc while the
+    wardrobe's doors were still swinging opened the pause menu over it
+    (the wardrobe now always takes Esc and closes once open; AppManager
+    leaves Esc to it). The family dog follows trail points recorded only
+    while the player is on the floor and is put on the floor under it
+    every frame (ray down, layer 1), so a jump or petting can no longer
+    lift it into the air. The exact way the user saw it fly was not
+    reproduced.
+-   Footsteps: recorded steps (Fantozzi's footsteps, CC0, OpenGameArt;
+    `assets/audio/footsteps/`, sand for grass, stone for floors, left and
+    right), played on Avatar.footstep, which fires when a foot lands in the
+    Walk/Run cycle (t = 0.03 left, 0.53 right), so steps match the legs.
+    Volume -15 dB on grass, -17 dB indoors. The procedural steps are no
+    longer used.
+-   Neighbours (`neighbour.gd`, `neighbourhood_people.gd`): chores at the
+    six nearest houses, from VillaNeighbourhood's door spots (which now
+    note the front path and the biggest clear patch of front lawn):
+    mowing in rows behind a mower (twice), watering the hedge, sweeping
+    the front path, on the phone at the door, two neighbours chatting at
+    a gate (taking turns). In the park: four walkers round the pond (three
+    with dogs, one jogging) and two readers on benches. On the sidewalks:
+    five walkers (three with dogs, one jogging). Anyone the player comes
+    within 7 m of waves once.
+-   New animations for both body frames (build_characters.py): Push (walk
+    behind a mower), Water, Sweep, Talk, Wave, Phone, SitRead. Sweep and
+    Phone use a small two-bone reach (arm_reach) so the hands meet the
+    broom line and the ear. Avatar: the new actions, walk_style ("Push"),
+    bone_position() and get_body().
+-   Props (`neighbour_props.gd`): mower, watering can (with a stream while
+    watering), broom, book and phone from simple shapes, placed every frame
+    from the hands.
+-   Neighbours' dogs (`neighbour_dog.gd`): the family dog's models without
+    a lead: they trot ahead, stop to sniff, wander off to a side and run
+    back, sit when the owner stops; they never enter our garden.
+-   18 people and 6 dogs in all; with 12 characters some people appear
+    twice. Hidden and still beyond 95 m (people) and 80 m (dogs).
+-   Tests: creatures_test (every chore, props, park walkers, dogs, nobody
+    in the garden, the mower pushing), sound_test (footstep files, two
+    steps a second, left and right in turn), character_creator_test (no
+    clothes rows, Surprise me changes clothes), furniture_places_test (no
+    garden Santa). Screenshot tool `tools/neighbour_shot.tscn`.
+

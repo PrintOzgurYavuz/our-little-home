@@ -65,6 +65,39 @@ func _run() -> void:
 		else:
 			standing.append(person)
 	_check(walkers.size() >= 5 and standing.size() >= 3, "Neighbours should walk and stand at home (%d, %d)." % [walkers.size(), standing.size()])
+	# Chores at home and in the park, dogs on walks, nobody in our garden.
+	var chores: Dictionary = {}
+	var props: int = 0
+	for node: Node in people:
+		var person: Neighbour = node as Neighbour
+		if person.chore != "":
+			chores[person.chore] = true
+		if person.prop != null:
+			props += 1
+	for chore: String in Neighbour.CHORES:
+		_check(chores.has(chore), "Some neighbour should be doing '%s'." % chore)
+	_check(props >= 5, "Chores come with something in the hands (%d)." % props)
+	var park_loop: Rect2 = exterior.get("park_loop") if exterior != null else Rect2()
+	var park_walkers: int = 0
+	for walker_person: Neighbour in walkers:
+		if park_loop.grow(2.0).has_point(Vector2(walker_person.route[0].x, walker_person.route[0].z)):
+			park_walkers += 1
+	_check(park_walkers >= 3, "People should walk round the park's pond (%d)." % park_walkers)
+	await get_tree().process_frame
+	var dogs: Array[Node] = get_tree().get_nodes_in_group("neighbour_dogs")
+	_check(dogs.size() >= 4, "Some neighbours should walk a dog (%d)." % dogs.size())
+	await get_tree().create_timer(3.0).timeout
+	for node: Node in people + dogs:
+		var thing: Node3D = node as Node3D
+		_check(not area.has_point(Vector2(thing.global_position.x, thing.global_position.z)), "%s should stay out of our garden." % thing.name)
+	var mower: Neighbour = null
+	for node: Node in people:
+		if (node as Neighbour).chore == "mow":
+			mower = node as Neighbour
+	if mower != null:
+		var mow_from: Vector3 = mower.global_position
+		await get_tree().create_timer(1.0).timeout
+		_check(mower.global_position.distance_to(mow_from) > 0.3 and mower.avatar.get_animation_name() == "Push", "The mower should push it across the lawn (%s)." % mower.avatar.get_animation_name())
 
 	# A walker moves along its route when nobody is near.
 	player.global_position = Vector3(3.9, 0.1, 3.75)
@@ -90,7 +123,7 @@ func _run() -> void:
 	_check(dog != null, "The garden should have the family dog.")
 	if dog != null:
 		_check(not dog.is_following(), "The dog waits by its kennel at first.")
-		_check(dog.global_position.distance_to(dog.home_position) < 0.01, "The dog starts by the kennel.")
+		_check(Vector2(dog.global_position.x - dog.home_position.x, dog.global_position.z - dog.home_position.z).length() < 0.01 and absf(dog.global_position.y - dog.home_position.y) < 0.05, "The dog starts by the kennel (standing on the ground there).")
 		_check(dog.current_animation == "Sit", "The waiting dog sits, got %s." % dog.current_animation)
 		var controller: Node = game.find_child("InteractionController", true, false)
 		_check(int(controller.get("INTERACTION_COLLISION_MASK")) & FamilyDog.PET_LAYER != 0, "The interaction ray should see the dog.")

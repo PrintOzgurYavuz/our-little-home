@@ -126,6 +126,10 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Köpeği birinci şahısta severken kendi kolun ve elin görünüyor, el köpeğin başını okşuyor; isim verilmemiş köpeğin adı "Doggy" (8 Aralık).
 - [x] Gardırop ekranı: E ile karakter gardırobun önüne geliyor, kapaklar açılıyor, içi dolu; sağda 8 kategoride 131 parçalık katalog, parçalar tek başına resimli, tıklayınca deneniyor, çakışanlar "Takes off" diye uyarıyor; karakter döndürülüyor (8 Aralık).
 - [x] Kıyafet tarzları: oduncu gömleği, takım elbise ve papyon, gotik korse/choker/platform bot, eşofman, kapüşonlu, zincir, tulum, deri ceket, şişme mont, hırka, kot ceket, fötr, kovboy, balıkçı şapkası, kasket, saç bandı, spor ayakkabı; gardıropta tek tıkla giyilen 18 hazır stil; katalog 236 parça (8 Aralık).
+- [x] Karakter yaratıcıda kıyafet sekmesi yok (kıyafet gardıroptan); "Surprise me" yine kıyafeti de rastgele seçiyor. Bahçedeki el sallayan Noel Baba kaldırıldı (bacadaki duruyor). Doğum günü hediyesi mutfak adasına taşındı (8 Aralık).
+- [x] Hatalar: köpeğin adı kaydedilince çökme, gardırop açılırken Esc'in duraklatma menüsü açması; köpek artık her an zemine oturuyor, zıplanan noktalardan havaya kalkmıyor (8 Aralık).
+- [x] Gerçek adım sesleri (çimde ve zeminde ayrı, sol/sağ), animasyondaki ayak basışıyla aynı anda (8 Aralık).
+- [x] Komşular boş durmuyor: çim biçen (makineyi itiyor), çit sulayan, yol süpüren, kapıda telefonla konuşan, kapıda sohbet eden iki komşu; parkta göletin çevresinde yürüyenler, koşan, bankta kitap okuyanlar; bazıları serbest dolaşan köpekleriyle; oyuncu yaklaşınca el sallıyorlar; kimse bizim bahçeye girmiyor (8 Aralık).
 - [ ] Oturma/yatma animasyonlarını oyunda kullanmak (koltuk, sandalye, yatak, yere oturma).
 - [x] Test fotoğrafları ve iki test mektubu silindi, yedek masaüstünde (8 Aralık).
 - [x] Merdiven altındaki duvar kaldırıldı; altı açık, eğimli boyalı alt yüzey var. Merdiven boşluğundaki duvar şeridi ve ince aralık kapatıldı (7 Aralık).
