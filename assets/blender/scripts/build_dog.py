@@ -24,7 +24,7 @@ How it is made (same approach as build_characters.py):
   - an armature with 23 bones; body weights come from distance to each
     bone, head, jaw, tail and collar parts are fixed to their bones.
 
-Animations (24 fps, looping): Idle, Wag, Walk, Run, Bark, Sit, Lie.
+Animations (24 fps, looping): Idle, Wag, Walk, Run, Bark, Sit, Lie, Petted.
 Walk covers about 0.8 m per second at speed 1 and Run about 3.8 m (dog.gd
 scales playback by speed). Bark is two quick barks with the jaw opening.
 
@@ -710,6 +710,20 @@ def bark_pose(t):
     return rot, Vector((0, 0, -0.012 * pulse * BREED["size"]))
 
 
+def petted_pose(t):
+    """Being petted: the head pushes up into the hand and leans side to
+    side, the mouth relaxes open, the tail wags fast and wide."""
+    lean = math.sin(2 * math.pi * t)
+    rot, hips = stand_pose(t, True)
+    rot["Neck"] = axis_rot("X", -10 + 2 * lean)
+    rot["Head"] = axis_rot("X", -14) @ axis_rot("Y", 10 * lean) @ axis_rot("Z", 4 * lean)
+    rot["Jaw"] = axis_rot("X", 10 + 2 * math.sin(2 * math.pi * t * 6))
+    rot["Spine"] = axis_rot("Y", -3 * lean)
+    rot["Hips"] = axis_rot("Y", 2 * lean)
+    rot.update(wag(t, 40, 10))
+    return rot, hips
+
+
 def _rotate_about(point, pivot, degrees):
     return axis_rot("X", degrees) @ (point - pivot) + pivot
 
@@ -793,6 +807,7 @@ ANIMATIONS = [
     ("Bark", "bark", 24),
     ("Sit", "sit", 48),
     ("Lie", "lie", 72),
+    ("Petted", "petted", 48),
 ]
 
 
@@ -805,6 +820,7 @@ def pose_for(mode, t):
         "bark": lambda: bark_pose(t),
         "sit": lambda: sit_pose(t),
         "lie": lambda: lie_pose(t),
+        "petted": lambda: petted_pose(t),
     }[mode]()
 
 
@@ -831,6 +847,7 @@ def build_animations(rig):
 SHEET = [
     ("idle", 0.0, "side"), ("idle", 0.0, "front"), ("walk", 0.25, "side"), ("run", 0.0, "side"),
     ("bark", 0.16, "front"), ("sit", 0.0, "side"), ("sit", 0.0, "front"), ("lie", 0.0, "side"),
+    ("petted", 0.25, "front"), ("petted", 0.25, "side"),
 ]
 
 

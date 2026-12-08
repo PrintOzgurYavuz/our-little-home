@@ -5,8 +5,15 @@ Run headless:
   blender -b -P assets/blender/scripts/build_characters.py -- <project root>
 
 Output:
-  assets/characters/woman.glb, assets/characters/man.glb
-  assets/blender/characters/woman.blend, man.blend (to open and adjust by hand)
+  assets/characters/<id>.glb for every character in CHARACTERS (body and
+  skeleton only)
+  assets/characters/animations/human_woman.glb, human_man.glb: every
+  animation, once per body frame. All characters on a frame (the creator's
+  too) share them in Godot (scripts/player/human_animations.gd), so a new
+  animation is added here once and every character has it.
+  assets/blender/characters/<id>.blend (to open and adjust by hand)
+  Pass ids after the root to build only some; "animations" builds the
+  shared sets.
 
 How the body is made:
   - one smooth body from a Skin modifier on a stick figure, subdivided;
@@ -22,6 +29,8 @@ Hold* keep both hands in front of the chest, as if holding a photo.
 Jump and HoldJump (24 fps, played once, about one jump long): push off with
 the arms swinging up, knees tucked at the top, legs reaching down for the
 landing with the arms out for balance.
+Sit (on a chair), SitGround, Lie (on the back) and Pet (crouching, the
+right hand stroking a dog in front) loop.
 Walk covers 1.4 m per cycle at 1 s; Run covers 3.6 m per cycle at 0.8 s
 (4.5 m/s, the player's speed). Godot scales playback by the real speed.
 
@@ -968,6 +977,40 @@ def rest_pose(t, mode):
     return rot, Vector((0, 0, -0.80))
 
 
+def pet_pose(t):
+    """Crouching to pet a dog in front: the right hand strokes its back
+    twice per cycle, the left hand rests on the knee."""
+    stroke = math.sin(4 * math.pi * t)
+    breath = math.sin(2 * math.pi * t)
+    rot = {}
+    for side, sign in (("L", 1), ("R", -1)):
+        rot["UpperLeg." + side] = axis_rot("Y", 10 * sign) @ axis_rot("X", -PET_THIGH)
+        rot["LowerLeg." + side] = axis_rot("X", PET_KNEE)
+        rot["Foot." + side] = axis_rot("X", PET_THIGH - PET_KNEE)
+    rot["Spine"] = axis_rot("X", PET_LEAN + 0.6 * breath)
+    rot["Chest"] = axis_rot("X", 10 + 1.5 * stroke)
+    rot["Neck"] = axis_rot("X", -6)
+    rot["Head"] = axis_rot("X", -10) @ axis_rot("Z", 3 * stroke)
+    right = arms_down(-1, -72 + 9 * stroke, -14 - 10 * stroke)
+    right["UpperArm"] = axis_rot("Z", PET_IN) @ right["UpperArm"]
+    right["Hand"] = axis_rot("X", 18) @ right["Hand"]
+    merge_side(rot, "R", right)
+    left = arms_down(1, -38, -58)
+    left["UpperArm"] = axis_rot("Y", -10) @ left["UpperArm"]
+    merge_side(rot, "L", left)
+    return rot, Vector((0, PET_BACK, -PET_DROP + 0.004 * breath))
+
+
+# Crouch for Pet: thigh forward from straight down, knee bend, and where
+# the hips go (back and down) so the feet stay flat under the body.
+PET_THIGH = 96.0
+PET_KNEE = 128.0
+PET_BACK = 0.16
+PET_DROP = 0.492
+PET_LEAN = 22.0
+PET_IN = 22.0
+
+
 ANIMATIONS = [
     ("Idle", "idle", False, 72),
     ("Walk", "walk", False, 24),
@@ -980,6 +1023,7 @@ ANIMATIONS = [
     ("Sit", "sit", False, 96),
     ("SitGround", "sitground", False, 96),
     ("Lie", "lie", False, 96),
+    ("Pet", "pet", False, 48),
 ]
 
 
@@ -994,6 +1038,8 @@ def build_animations(rig):
         for frame in list(range(0, frames, step)) + [frames]:
             if mode == "jump":
                 rotations, hips = jump_pose(frame / frames, holding)
+            elif mode == "pet":
+                rotations, hips = pet_pose((frame % frames) / frames)
             elif mode in ("sit", "sitground", "lie"):
                 rotations, hips = rest_pose((frame % frames) / frames, mode)
             else:
@@ -1020,7 +1066,9 @@ def clear_scene():
             block.remove(item)
 
 
-def export(kind, rig, body, out_dir):
+def export(kind, rig, body, out_dir, animations=False):
+    """The character: body and skeleton only. The animations live once per
+    body frame in animations/human_<frame>.glb (export_animation_set)."""
     for obj in bpy.context.scene.objects:
         obj.select_set(False)
     rig.select_set(True)
@@ -1029,12 +1077,33 @@ def export(kind, rig, body, out_dir):
     path = os.path.join(out_dir, kind + ".glb")
     bpy.ops.export_scene.gltf(
         filepath=path, export_format="GLB", use_selection=True, export_yup=True,
-        export_apply=False, export_animations=True, export_animation_mode="ACTIONS",
+        export_apply=False, export_animations=animations, export_animation_mode="ACTIONS",
         export_skins=True, export_morph=False, export_materials="EXPORT",
         export_cameras=False, export_lights=False, export_extras=False,
         export_force_sampling=True, export_frame_step=1,
     )
     return path
+
+
+def export_animation_set(frame, out_dir):
+    """Every animation for one body frame ("woman" or "man"), shared by all
+    characters on that frame, the creator's included. A tiny triangle bound
+    to the hips keeps the skeleton a skeleton in Godot (bones without a
+    skinned mesh would import as plain nodes)."""
+    clear_scene()
+    rig = build_armature(frame)
+    hips = rig.data.bones["Hips"].head_local
+    mesh = bpy.data.meshes.new("Anchor")
+    mesh.from_pydata([hips + Vector((0, 0, 0)), hips + Vector((0.001, 0, 0)), hips + Vector((0, 0.001, 0))], [], [(0, 1, 2)])
+    anchor = bpy.data.objects.new("Anchor", mesh)
+    bpy.context.scene.collection.objects.link(anchor)
+    group = anchor.vertex_groups.new(name="Hips")
+    group.add([0, 1, 2], 1.0, "REPLACE")
+    anchor.parent = rig
+    anchor.modifiers.new("Armature", "ARMATURE").object = rig
+    build_animations(rig)
+    os.makedirs(out_dir, exist_ok=True)
+    return export("human_" + frame, rig, anchor, out_dir, animations=True)
 
 
 def main():
@@ -1046,6 +1115,9 @@ def main():
     results = []
     # One character per file, so each export carries only its own actions.
     only = [a for a in sys.argv[sys.argv.index("--") + 2:]] if "--" in sys.argv else []
+    if not only or "animations" in only:
+        for frame in ("woman", "man"):
+            results.append(export_animation_set(frame, os.path.join(out_dir, "animations")))
     for char_id in CHARACTERS:
         if only and char_id not in only:
             continue
@@ -1054,7 +1126,6 @@ def main():
         body, fixed = build_character(char_id)
         rig = build_armature(frame)
         assign_weights(body, rig, frame, fixed)
-        build_animations(rig)
         results.append(export(char_id, rig, body, out_dir))
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(blend_dir, char_id + ".blend"))
     print("CHARACTERS_EXPORTED", results)

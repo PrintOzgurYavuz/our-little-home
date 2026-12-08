@@ -10,8 +10,9 @@ Output:
   assets/characters/creator/creator_woman.glb, creator_man.glb
   assets/blender/characters/creator_woman.blend, creator_man.blend
 
-Each file has the same skeleton and animations as the ready-made
-characters (build_characters.py) and these meshes:
+Each file has the same skeleton as the ready-made characters
+(build_characters.py); the animations come from the shared
+assets/characters/animations/human_<frame>.glb. Meshes:
   Body            body, head and face; the legs have their own material
                   ("legs") so they can be skin (skirt) or trousers
   TrousersHem     jumper hem and belt, shown with trousers
@@ -320,7 +321,6 @@ def build_set(kind):
     for style in ("short", "full"):
         objects.append(make_object("Beard_" + style, build_part(lambda b, s=style: bc.build_beard(b, s, HC, m["hair"]), "beard"), rig, kind))
     objects.append(make_object("Glasses", build_part(lambda b: glasses(b, m), "glasses"), rig, kind))
-    bc.build_animations(rig)
     return rig, objects
 
 
@@ -334,7 +334,7 @@ def export(kind, rig, objects, out_dir):
     path = os.path.join(out_dir, "creator_%s.glb" % kind)
     bpy.ops.export_scene.gltf(
         filepath=path, export_format="GLB", use_selection=True, export_yup=True,
-        export_apply=False, export_animations=True, export_animation_mode="ACTIONS",
+        export_apply=False, export_animations=False, export_animation_mode="ACTIONS",
         export_skins=True, export_morph=True, export_morph_normal=True, export_materials="EXPORT",
         export_cameras=False, export_lights=False, export_extras=False,
         export_force_sampling=True, export_frame_step=1,

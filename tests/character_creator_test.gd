@@ -64,8 +64,9 @@ func _run_tests() -> void:
 		var body: MeshInstance3D = model.find_child("Body", true, false) as MeshInstance3D
 		for key: String in CharacterLook.SLIDERS:
 			_check(body.find_blend_shape_by_name(key + "_up") >= 0 and body.find_blend_shape_by_name(key + "_down") >= 0, "%s body should have the %s shape keys." % [frame, key])
-		var player: AnimationPlayer = model.find_children("*", "AnimationPlayer", true, false).front() as AnimationPlayer
-		for animation: String in ["Idle", "Walk", "Run", "Jump", "HoldIdle", "Sit", "SitGround", "Lie"]:
+		_check(model.find_children("*", "AnimationPlayer", true, false).is_empty(), "creator_%s.glb should carry no animations of its own." % frame)
+		var player: AnimationPlayer = HumanAnimations.attach(model, frame)
+		for animation: String in ["Idle", "Walk", "Run", "Jump", "HoldIdle", "Sit", "SitGround", "Lie", "Pet"]:
 			_check(player.has_animation(animation), "%s should have the %s animation." % [frame, animation])
 		var look: Dictionary = CharacterLook.clean({
 			"frame": frame, "hair": "none", "beard": "full", "outfit": "trousers", "glasses": true,

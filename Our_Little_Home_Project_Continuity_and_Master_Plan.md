@@ -2798,3 +2798,32 @@ several Christmas tree choices in the house and some Christmas decoration.
     button. Picking it before one is made opens the creator.
 -   Test: `tests/character_creator_test.tscn`. Screenshot tool:
     `tools/character_creator_shot.tscn` (saves nothing).
+
+### 8 December 2026 --- Shared animations for every character, petting the dog, naming at the kennel
+
+-   People's animations are made once per body frame and shared:
+    `build_characters.py` now writes `assets/characters/animations/
+    human_woman.glb` and `human_man.glb` with every animation; the twelve
+    character files and the creator's two base models hold only the body
+    and skeleton. `scripts/player/human_animations.gd` (HumanAnimations)
+    gives each model an AnimationPlayer with its frame's library, loaded
+    once and shared. A new animation is added in one place and every
+    character, ready-made or created, has it. Two sets, not one, because
+    the two frames' bones lie a little differently, and Godot animations
+    store bone rotations relative to each skeleton's own rest. Dogs keep one
+    file per breed: their skeletons are reshaped per breed (a dachshund's
+    legs are not a husky's), so the same keys would not fit.
+-   New animation Pet (crouching, the right hand stroking a dog in front)
+    for all people; Avatar.set_action() plays Pet, Sit, SitGround or Lie
+    while standing still (moving or jumping ends it), and the action goes
+    with the network state, so the partner sees it.
+-   The dog has a new animation, Petted: head up into the hand, leaning side
+    to side, tail wagging fast.
+-   E on the dog pets it: the player's character turns to it and crouches
+    (the first-person view goes down with it; the view from behind stays
+    up), the dog walks up to the hand and plays Petted for about three
+    seconds. Walking or jumping ends it.
+-   Name and breed moved from the dog (N, removed) to the kennel: E on the
+    kennel opens "Your dog". The kennel's name plate shows the dog's name.
+-   Tests: avatar, creator and creatures tests cover the shared library, the
+    actions, petting and the kennel. Screenshot tool: `tools/pet_shot.tscn`.

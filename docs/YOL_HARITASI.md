@@ -118,6 +118,9 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Altı köpek türü (golden, husky, dachshund, dalmaçyalı, corgi, beagle), havlama ve yatma animasyonları; N ile köpeğe isim ve tür seçimi (8 Aralık). Partnerle paylaşımı için sunucu değişikliği gerekiyor.
 - [x] Hazır karakterlere oturma (sandalye), yere oturma ve yatma animasyonları eklendi; oyunda henüz kullanılmıyor (8 Aralık).
 - [x] Karakter yaratıcı: kadınsı/erkeksi gövde, boy, yapı, ten, 12 yüz kaydırıcısı, göz ve dudak rengi, 9 saç, sakal, gözlük, pantolon/etek ve renkler; hazır karakterlerden başlama, rastgele; partner aynı karakteri görüyor (8 Aralık).
+- [x] İnsan animasyonları her gövde tipi için tek dosyada, bütün karakterler (hazır ve yaratılan) aynı seti kullanıyor (8 Aralık).
+- [x] E ile köpeği sevme: karakter çömelip okşuyor, köpek ele doğru başını kaldırıyor; partner de görüyor (8 Aralık).
+- [x] Köpeğin adı ve türü kulübede seçiliyor (E), kulübenin isim levhasında ad yazıyor; köpekteki N kaldırıldı (8 Aralık).
 - [ ] Oturma/yatma animasyonlarını oyunda kullanmak (koltuk, sandalye, yatak, yere oturma).
 - [x] Test fotoğrafları ve iki test mektubu silindi, yedek masaüstünde (8 Aralık).
 - [x] Merdiven altındaki duvar kaldırıldı; altı açık, eğimli boyalı alt yüzey var. Merdiven boşluğundaki duvar şeridi ve ince aralık kapatıldı (7 Aralık).

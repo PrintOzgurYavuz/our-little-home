@@ -32,6 +32,16 @@ const SCENES: Dictionary = {
 	"lukas": "res://assets/characters/lukas.glb",
 	"custom": "res://assets/characters/creator/creator_woman.glb",
 }
+## The body frame of each ready-made character: the animations come from
+## the frame's shared set (HumanAnimations). "custom" uses its look's frame.
+const FRAMES: Dictionary = {
+	"female": "woman", "male": "man", "amara": "woman", "kwame": "man", "mei": "woman",
+	"kenji": "man", "priya": "woman", "omar": "man", "mateo": "man", "freya": "woman",
+	"sofie": "woman", "lukas": "man", "custom": "woman",
+}
+## Actions that play while standing still (set_action): Pet crouches and
+## strokes the dog in front; Sit, SitGround and Lie are in the set as well.
+const ACTIONS: PackedStringArray = ["Pet", "Sit", "SitGround", "Lie"]
 ## What the chooser shows under each character.
 const LABELS: Dictionary = {
 	"female": "Woman", "male": "Man", "amara": "Amara", "kwame": "Kwame", "mei": "Mei",
@@ -66,6 +76,8 @@ var holding: bool = false
 ## partner's avatar gets its look from set_look().
 var look: Dictionary = {}
 var use_saved_look: bool = true
+## The action playing while standing still ("" for none). Walking ends it.
+var action: String = ""
 
 var _model: Node3D
 var _player: AnimationPlayer
@@ -156,6 +168,13 @@ func face(direction: Vector3) -> void:
 		_target_facing = atan2(-direction.x, -direction.z)
 
 
+## Starts or stops an action (one of ACTIONS, or "" to stop). Moving or
+## jumping stops it too.
+func set_action(next_action: String) -> void:
+	action = next_action if ACTIONS.has(next_action) else ""
+	_update_animation(false)
+
+
 ## The owner took off: the jump animation starts at once instead of after
 ## AIR_DELAY.
 func jumped() -> void:
@@ -202,6 +221,7 @@ func get_network_state() -> Dictionary:
 		"speed": snappedf(_speed, 0.01),
 		"on_floor": _on_floor,
 		"holding": holding,
+		"action": action,
 	}
 
 
@@ -229,6 +249,8 @@ func apply_network_state(state: Dictionary) -> void:
 		_target_facing = float(facing)
 	if state.get("holding") is bool:
 		set_holding(bool(state["holding"]))
+	if state.has("action"):
+		action = str(state["action"]) if ACTIONS.has(str(state["action"])) else ""
 	var speed: Variant = state.get("speed", 0.0)
 	_speed = maxf(float(speed), 0.0) if (speed is float or speed is int) and is_finite(float(speed)) else 0.0
 	_on_floor = bool(state["on_floor"]) if state.get("on_floor") is bool else true
@@ -247,11 +269,13 @@ func build() -> void:
 	add_child(_model)
 	_model.rotation.y = _facing
 	var path: String = SCENES[kind]
+	var frame: String = str(FRAMES.get(kind, "woman"))
 	if kind == CUSTOM_KIND:
 		if use_saved_look:
 			look = SaveManager.get_custom_look()
 		look = CharacterLook.clean(look)
-		path = CharacterLook.scene_path(str(look["frame"]))
+		frame = str(look["frame"])
+		path = CharacterLook.scene_path(frame)
 	var scene: PackedScene = load(path) as PackedScene
 	if scene == null:
 		push_error("Character model '%s' is missing." % path)
@@ -268,11 +292,8 @@ func build() -> void:
 	var skeletons: Array[Node] = instance.find_children("*", "Skeleton3D", true, false)
 	if not skeletons.is_empty():
 		_skeleton = skeletons.front() as Skeleton3D
-	var players: Array[Node] = instance.find_children("*", "AnimationPlayer", true, false)
-	if not players.is_empty():
-		_player = players.front() as AnimationPlayer
-		for animation_name: StringName in _player.get_animation_list():
-			_player.get_animation(animation_name).loop_mode = Animation.LOOP_NONE if ONE_SHOT.has(String(animation_name)) else Animation.LOOP_LINEAR
+	_player = HumanAnimations.attach(instance, frame)
+	if _player != null:
 		_update_animation(true)
 	set_shadow_only(shadow_only)
 
@@ -309,18 +330,22 @@ func _update_animation(immediate: bool) -> void:
 	var speed_scale: float = 1.0
 	var airborne: bool = not _on_floor and (_jumping or _air_time >= AIR_DELAY)
 	if airborne:
+		action = ""
 		wanted = prefix + "Jump"
 	elif not _on_floor and _current_animation != "" and not ONE_SHOT.has(_current_animation) and _current_animation.begins_with("Hold") == holding:
 		# A moment off the floor (a stair, a kerb): keep what was playing.
 		wanted = _current_animation
 		speed_scale = _player.speed_scale
 	elif _on_floor and _speed > 0.15:
+		action = ""
 		if _speed < RUN_FROM_SPEED:
 			wanted = prefix + "Walk"
 			speed_scale = clampf(_speed / (WALK_STRIDE / WALK_CYCLE), 0.35, 1.6)
 		else:
 			wanted = prefix + "Run"
 			speed_scale = clampf(_speed / (RUN_STRIDE / RUN_CYCLE), 0.6, 1.5)
+	if wanted == prefix + "Idle" and action != "" and not holding:
+		wanted = action
 	if not _player.has_animation(wanted):
 		return
 	if wanted != _current_animation:

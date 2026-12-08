@@ -30,7 +30,7 @@ func _run() -> void:
 			var players: Array[Node] = model.find_children("*", "AnimationPlayer", true, false)
 			_check(not players.is_empty(), "The %s should have animations." % breed)
 			if not players.is_empty():
-				for animation_name: String in ["Idle", "Wag", "Walk", "Run", "Bark", "Sit", "Lie"]:
+				for animation_name: String in ["Idle", "Wag", "Walk", "Run", "Bark", "Sit", "Lie", "Petted"]:
 					_check((players.front() as AnimationPlayer).has_animation(animation_name), "The %s needs a %s animation." % [breed, animation_name])
 			model.free()
 	for path: String in SoundLibrary.DOG_BARKS + [SoundLibrary.CRICKETS]:
@@ -116,6 +116,35 @@ func _run() -> void:
 		await get_tree().process_frame
 		await get_tree().process_frame
 		_check(dog.current_animation == "Wag" or dog.current_animation == "Bark", "Petting makes the dog wag (or bark), got %s." % dog.current_animation)
+		# The player pets it (E): the character crouches and strokes, the
+		# view goes down, the dog comes to the hand and leans into it.
+		_check(not dog._pet_body.interaction_prompt.contains("N "), "The dog's prompt should only offer petting, got %s." % dog._pet_body.interaction_prompt)
+		var pc: PlayerController = player as PlayerController
+		var eye_before: float = pc.camera.position.y
+		dog._pet_body.interact(player)
+		await get_tree().process_frame
+		_check(pc.is_petting() and pc.avatar.action == "Pet", "Petting should crouch the player's character.")
+		await get_tree().create_timer(1.4).timeout
+		_check(pc.avatar.get_animation_name() == "Pet", "The character should play Pet, got %s." % pc.avatar.get_animation_name())
+		_check(pc.camera.position.y < eye_before - 0.4, "The view should go down while petting (%.2f -> %.2f)." % [eye_before, pc.camera.position.y])
+		var pet_gap: float = Vector2(dog.global_position.x - player.global_position.x, dog.global_position.z - player.global_position.z).length()
+		_check(dog.current_animation == "Petted" and pet_gap < FamilyDog.PET_DISTANCE + 0.15, "The dog should come to the hand and play Petted (%s, %.2f)." % [dog.current_animation, pet_gap])
+		_check(pc.avatar.get_network_state()["action"] == "Pet", "The partner should see the petting too.")
+		await get_tree().create_timer(FamilyDog.PET_SECONDS).timeout
+		_check(not pc.is_petting() and pc.avatar.action == "" and dog.current_animation != "Petted", "Petting should end by itself.")
+		await get_tree().create_timer(0.6).timeout
+		_check(absf(pc.camera.position.y - eye_before) < 0.02, "The view should come back up.")
+		# Walking away ends it at once.
+		dog._pet_body.interact(player)
+		await get_tree().process_frame
+		Input.action_press("move_forward")
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		Input.action_release("move_forward")
+		await get_tree().process_frame
+		_check(pc.avatar.action == "" and not pc.is_petting(), "Moving should stop the petting.")
+		await get_tree().process_frame
+		_check(dog.current_animation != "Petted", "The dog should stop leaning when the player walks off, got %s." % dog.current_animation)
 		# A neighbour walking past makes it bark (once per pass).
 		dog._bark_cooldown = 0.0
 		dog._barked_at.clear()
@@ -145,15 +174,35 @@ func _run() -> void:
 		var old_name: String = SaveManager.get_dog_name()
 		_check(SaveManager.clean_pet_name("  Biscuit  ") == "Biscuit", "Names are trimmed.")
 		_check(SaveManager.clean_pet_name("A".repeat(40)).length() == SaveManager.MAX_PET_NAME_LENGTH, "Names are kept short.")
-		var dialog: DogNameDialog = dog.open_name_dialog()
+		var kennel: Interactable = get_tree().root.find_child("KennelSign", true, false) as Interactable
+		_check(kennel != null and kennel.interaction_prompt == "Name and breed", "The kennel should offer the name and breed.")
+		if kennel != null:
+			# Standing in front of the kennel and looking at it finds the sign.
+			var ray: RayCast3D = game.find_child("RayCast3D", true, false) as RayCast3D
+			var dog_was: Vector3 = dog.global_position
+			dog.global_position += Vector3(0.0, -20.0, 0.0)
+			player.global_position = kennel.global_position + Vector3(2.0, 0.05, -1.2)
+			var look_from: Vector3 = player.global_position + Vector3(0.0, PlayerController.EYE_HEIGHT, 0.0)
+			player.rotation.y = atan2(-(kennel.global_position.x - look_from.x), -(kennel.global_position.z - look_from.z))
+			(player as PlayerController).camera.rotation.x = -atan2(look_from.y - (kennel.global_position.y + 0.8), Vector2(kennel.global_position.x - look_from.x, kennel.global_position.z - look_from.z).length())
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			ray.force_raycast_update()
+			_check(ray.get_collider() == kennel, "Looking at the kennel should find its sign, got %s." % ray.get_collider())
+			(player as PlayerController).camera.rotation.x = 0.0
+			dog.global_position = dog_was
+			kennel.interact(player)
 		await get_tree().process_frame
-		_check(dialog != null and dialog.name_field.has_focus(), "N opens the name box with the text field focused.")
+		var dialog: DogNameDialog = get_tree().root.get_node_or_null("DogNameDialog") as DogNameDialog
+		_check(dialog != null and dialog.name_field.has_focus(), "The kennel opens the name box with the text field focused.")
 		_check(UIManager.blocks_player_movement(), "The player stands still while typing the name.")
 		if dialog != null:
 			dialog.name_field.text = "Biscuit"
 			dialog.save()
 		await get_tree().process_frame
 		_check(SaveManager.get_dog_name() == "Biscuit", "The name should be saved.")
+		var plate: Label3D = kennel.get_node_or_null("NamePlateText") as Label3D if kennel != null else null
+		_check(plate != null and plate.text == "Biscuit" and kennel.display_name == "Biscuit's house", "The kennel's name plate should show the name.")
 		var old_breed: String = SaveManager.get_dog_breed()
 		var dialog2: DogNameDialog = dog.open_name_dialog()
 		await get_tree().process_frame

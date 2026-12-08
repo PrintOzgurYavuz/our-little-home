@@ -4,10 +4,12 @@ class_name FamilyDog
 ## assets/blender/scripts/build_dog.py). Waits by its kennel until the player
 ## comes near, then follows the player everywhere along the player's own
 ## footsteps (so it never walks through walls), sits when the player stands
-## still, wags when petted (E) and barks at neighbours walking past outside.
+## still, barks at neighbours walking past outside. E pets it: the player
+## crouches and strokes it (Avatar action "Pet") while it leans into the
+## hand (Petted). Its name and breed are chosen at the kennel.
 
 ## One model per breed (SaveManager.DOG_BREEDS), all with the same
-## skeleton and animations: Idle, Wag, Walk, Run, Bark, Sit, Lie.
+## skeleton and animations: Idle, Wag, Walk, Run, Bark, Sit, Lie, Petted.
 const SCENE_FOLDER: String = "res://assets/characters/dogs"
 ## Leg length times size of each breed (build_dog.py): shorter legs take
 ## more steps for the same speed.
@@ -38,6 +40,14 @@ const SIT_AFTER: float = 2.5
 const LIE_AFTER: float = 20.0
 const BARK_SECONDS: float = 0.9
 const HAPPY_SECONDS: float = 2.6
+## How long one pet lasts (the player's crouch and the dog's Petted).
+const PET_SECONDS: float = 2.8
+## The player pets from up to this far; closer than PET_REACH the dog does
+## not need to come over.
+const PET_REACH: float = 0.75
+## Where the dog stands while petted: its middle this far from the person,
+## so its head is under the crouching hand.
+const PET_DISTANCE: float = 0.85
 const BARK_AT_NEIGHBOUR_DISTANCE: float = 9.0
 const BARK_COOLDOWN: float = 18.0
 const TURN_SPEED: float = 8.0
@@ -64,6 +74,8 @@ var _away_time: float = 0.0
 var _yaw: float = 0.0
 var breed: String = SaveManager.DEFAULT_DOG_BREED
 var _bark_left: float = 0.0
+var _petted_left: float = 0.0
+var _petter: Node3D
 ## The player jumped far at once: the dog appears behind them next frame.
 var _needs_catch_up: bool = false
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -145,13 +157,13 @@ func _build_model() -> void:
 			_animation_player.get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR
 
 
-## "Pet Biscuit  ·  N  Name and breed" (or "Pet the dog" before it has a name).
+## "Pet Biscuit" (or "Pet the dog" before it has a name).
 func _update_prompt() -> void:
 	if _pet_body == null:
 		return
 	var dog_name: String = SaveManager.get_dog_name()
 	_pet_body.display_name = dog_name if dog_name != "" else "Dog"
-	_pet_body.interaction_prompt = ("Pet %s  ·  N  Name and breed" % dog_name) if dog_name != "" else "Pet the dog  ·  N  Name and breed"
+	_pet_body.interaction_prompt = ("Pet %s" % dog_name) if dog_name != "" else "Pet the dog"
 
 
 ## The name box; returns it (null when one is already open).
@@ -177,6 +189,39 @@ func pet() -> void:
 		bark()
 
 
+func is_being_petted() -> bool:
+	return _petted_left > 0.0
+
+
+## Petted by someone (the player): the dog stops, turns to them and leans
+## into the hand; their character crouches and strokes it.
+func petted_by(person: Node3D) -> void:
+	_petted_left = PET_SECONDS
+	_petter = person
+	_happy_left = maxf(_happy_left, PET_SECONDS)
+	speed = 0.0
+	_still_time = 0.0
+	if _rng.randf() < 0.35:
+		bark()
+	var avatar: Avatar = _avatar_of(person)
+	if avatar != null and person != null:
+		avatar.face(person.global_transform.basis.inverse() * (global_position - person.global_position))
+		avatar.set_action("Pet")
+	if person is PlayerController:
+		(person as PlayerController).start_petting(self, PET_SECONDS)
+
+
+static func _avatar_of(person: Node) -> Avatar:
+	if person == null:
+		return null
+	if person is Avatar:
+		return person as Avatar
+	for child: Node in person.get_children():
+		if child is Avatar:
+			return child as Avatar
+	return null
+
+
 func bark() -> bool:
 	if _bark_player == null:
 		return false
@@ -191,10 +236,13 @@ func bark() -> bool:
 	return true
 
 
-func _on_petted(_interactable: Interactable, _interactor: Node) -> void:
+func _on_petted(_interactable: Interactable, interactor: Node) -> void:
 	if state == State.WAITING:
 		_start_following()
-	pet()
+	var person: Node3D = interactor as Node3D
+	if person == null or not (person is PlayerController):
+		person = get_tree().get_first_node_in_group("player") as Node3D
+	petted_by(person)
 
 
 func _process(delta: float) -> void:
@@ -210,6 +258,26 @@ func _process(delta: float) -> void:
 	_bark_cooldown = maxf(0.0, _bark_cooldown - delta)
 	_happy_left = maxf(0.0, _happy_left - delta)
 	_bark_left = maxf(0.0, _bark_left - delta)
+	if _petted_left > 0.0:
+		_petted_left = maxf(0.0, _petted_left - delta)
+		if is_instance_valid(_petter):
+			var to_petter: Vector3 = _petter.global_position - global_position
+			if _flat(to_petter) > 2.6 or (_petter is PlayerController and not (_petter as PlayerController).is_petting()):
+				# They walked off: the petting is over.
+				_petted_left = 0.0
+			else:
+				# Comes up to the hand, then leans into it.
+				var gap: float = _flat(to_petter) - PET_DISTANCE
+				var flat_dir: Vector3 = Vector3(to_petter.x, 0.0, to_petter.z).normalized()
+				if gap > 0.05:
+					speed = 1.4
+					global_position += flat_dir * minf(speed * delta, gap)
+				else:
+					speed = 0.0
+				_turn_towards(to_petter, delta)
+				_record_trail(_player.global_position)
+				_animate(delta)
+				return
 	var player_position: Vector3 = _player.global_position
 	_record_trail(player_position)
 	var to_player: Vector3 = player_position - global_position
@@ -366,6 +434,8 @@ func _animate(_delta: float) -> void:
 		else:
 			wanted = "Run"
 			scale = clampf(speed / (RUN_SPEED_AT_SCALE_1 * stride), 0.6, 3.0)
+	elif _petted_left > 0.0:
+		wanted = "Petted"
 	elif _bark_left > 0.0:
 		wanted = "Bark"
 	elif _happy_left > 0.0:

@@ -18,6 +18,8 @@ const CAMERA_WALL_MARGIN: float = 0.22
 ## inside the room the player stands in).
 const CAMERA_BODY_ANCHOR: float = 0.9
 const INTERACTION_DISTANCE: float = 3.0
+## How far the eyes come down while crouching to pet the dog.
+const PET_CROUCH: float = 0.62
 
 var avatar: Avatar
 var third_person: bool = false
@@ -25,6 +27,9 @@ var third_person: bool = false
 var _gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 var _look_pitch: float = 0.0
 var _interaction_ray: RayCast3D
+## Crouching to pet the dog: seconds left and how far down the eyes are now.
+var _pet_left: float = 0.0
+var _crouch: float = 0.0
 
 
 func _ready() -> void:
@@ -59,15 +64,43 @@ func set_third_person(enabled: bool) -> void:
 	_update_camera()
 
 
-func _process(_delta: float) -> void:
+## The dog asked to be petted (FamilyDog.petted_by): the character crouches
+## (Avatar action "Pet") and the view goes down with it, until the time is
+## up or the player moves.
+func start_petting(_dog: Node3D, seconds: float) -> void:
+	_pet_left = seconds
+	if is_instance_valid(avatar):
+		avatar.set_action("Pet")
+
+
+func stop_petting() -> void:
+	_pet_left = 0.0
+	if is_instance_valid(avatar) and avatar.action == "Pet":
+		avatar.set_action("")
+
+
+func is_petting() -> bool:
+	return _pet_left > 0.0
+
+
+func _process(delta: float) -> void:
 	var carrying: bool = is_instance_valid(photo_carry_controller) and photo_carry_controller.is_carrying()
 	if is_instance_valid(avatar) and avatar.holding != carrying:
 		avatar.set_holding(carrying)
+	if _pet_left > 0.0:
+		_pet_left = maxf(0.0, _pet_left - delta)
+		if not is_instance_valid(avatar) or avatar.action != "Pet":
+			_pet_left = 0.0
+		elif _pet_left == 0.0:
+			avatar.set_action("")
+	_crouch = move_toward(_crouch, PET_CROUCH if _pet_left > 0.0 else 0.0, delta * 1.6)
 	_update_camera()
 
 
 func _update_camera() -> void:
-	var eye: Vector3 = Vector3(0.0, EYE_HEIGHT, 0.0)
+	# Crouching lowers the eyes; the view from behind stays up so the body
+	# does not hide the dog.
+	var eye: Vector3 = Vector3(0.0, EYE_HEIGHT - (0.0 if third_person else _crouch), 0.0)
 	if not third_person:
 		camera.position = eye
 		if _interaction_ray != null:
@@ -147,6 +180,8 @@ func _physics_process(delta: float) -> void:
 			"move_backward"
 		)
 	var movement_direction: Vector3 = (transform.basis * Vector3(input_direction.x, 0.0, input_direction.y)).normalized()
+	if _pet_left > 0.0 and (movement_direction != Vector3.ZERO or not is_on_floor()):
+		stop_petting()
 	if movement_direction != Vector3.ZERO:
 		velocity.x = movement_direction.x * move_speed
 		velocity.z = movement_direction.z * move_speed

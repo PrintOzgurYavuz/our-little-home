@@ -21,6 +21,30 @@ func _run_tests() -> void:
 	var settings_backup_before: Dictionary = _snapshot_file(SaveManager.SETTINGS_FILE + ".bak")
 	var kind_before: String = SaveManager.get_avatar_kind()
 
+	# The animations live once per body frame and are shared.
+	for kind: String in Avatar.KINDS:
+		if kind == Avatar.CUSTOM_KIND:
+			continue
+		var raw: Node = (load(Avatar.SCENES[kind]) as PackedScene).instantiate()
+		_check(raw.find_children("*", "AnimationPlayer", true, false).is_empty(), "%s.glb should carry no animations of its own." % kind)
+		raw.free()
+	var first: Avatar = Avatar.new("female")
+	var second: Avatar = Avatar.new("mei")
+	add_child(first)
+	add_child(second)
+	await get_tree().process_frame
+	var library_a: AnimationLibrary = (first.find_children("*", "AnimationPlayer", true, false).front() as AnimationPlayer).get_animation_library("")
+	var library_b: AnimationLibrary = (second.find_children("*", "AnimationPlayer", true, false).front() as AnimationPlayer).get_animation_library("")
+	_check(library_a == library_b and library_a == HumanAnimations.library("woman"), "Characters on the same frame should share one animation library.")
+	_check(HumanAnimations.library("woman") != HumanAnimations.library("man"), "Each frame should have its own set.")
+	first.set_action("Pet")
+	await get_tree().process_frame
+	_check(first.get_animation_name() == "Pet", "An action should play while standing, got %s." % first.get_animation_name())
+	first.set_action("Dance")
+	_check(first.action == "", "Unknown actions should be ignored.")
+	first.queue_free()
+	second.queue_free()
+
 	# Both kinds load the Blender model with a skeleton and six animations.
 	for kind: String in Avatar.KINDS:
 		var avatar: Avatar = Avatar.new(kind)

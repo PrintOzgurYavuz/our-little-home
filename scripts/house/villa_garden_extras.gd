@@ -646,6 +646,7 @@ func _dog_house(base: Vector3) -> void:
 	_part(root, "NamePlate", Vector3(0.505, 0.86, 0.0), Vector3(0.015, 0.09, 0.3), "brass")
 	FurniturePlaces.wrap_place(self, first_part, "dog_house", "dog_house", "Dog house", "garden",
 		base, Vector3(1.05, 1.2, 1.25), Vector3(-1, 0, 0))
+	_kennel_sign(base)
 	# Food and water bowls on a little mat, a ball and a bone.
 	var bowls: Vector3 = base + Vector3(1.0, 0.0, -0.45)
 	_visual_box("BowlMat", bowls + Vector3(0.0, 0.005, 0.0), Vector3(0.45, 0.01, 0.75), "rug_accent")
@@ -655,6 +656,49 @@ func _dog_house(base: Vector3) -> void:
 		_cylinder_visual("BowlInside", bowls + Vector3(0.0, 0.079, z), 0.085, 0.01, "kibble" if bowl_index == 0 else "pool_water")
 	_visual_sphere("DogBall", base + Vector3(1.4, 0.07, 0.5), 0.07, "pin_red")
 	_visual_box("DogBone", base + Vector3(1.25, 0.03, 0.85), Vector3(0.22, 0.04, 0.05), "ceramic_white")
+
+
+## The kennel is where the dog is named and its breed chosen (E), and its
+## name plate shows the name. A box a little larger than the kennel, so the
+## look ray finds it before the kennel itself.
+func _kennel_sign(base: Vector3) -> void:
+	var sign: Interactable = Interactable.new()
+	sign.name = "KennelSign"
+	sign.position = base
+	sign.collision_layer = 1
+	sign.collision_mask = 0
+	sign.add_to_group("villa_exterior")
+	var shape: CollisionShape3D = CollisionShape3D.new()
+	var box: BoxShape3D = BoxShape3D.new()
+	box.size = Vector3(1.12, 1.08, 1.32)
+	shape.shape = box
+	shape.position.y = 0.54
+	sign.add_child(shape)
+	add_child(sign)
+	var plate: Label3D = Label3D.new()
+	plate.name = "NamePlateText"
+	plate.position = Vector3(0.516, 0.86, 0.0)
+	plate.rotation.y = PI / 2.0
+	plate.pixel_size = 0.0011
+	plate.font_size = 48
+	plate.outline_size = 0
+	plate.modulate = Color(0.2, 0.13, 0.06)
+	plate.width = 260.0
+	plate.autowrap_mode = TextServer.AUTOWRAP_OFF
+	sign.add_child(plate)
+	var refresh: Callable = func(_value: String = "") -> void:
+		var dog_name: String = SaveManager.get_dog_name()
+		plate.text = dog_name
+		sign.display_name = "%s's house" % dog_name if dog_name != "" else "Dog house"
+		sign.interaction_prompt = "Name and breed"
+	refresh.call()
+	SaveManager.dog_name_changed.connect(refresh)
+	sign.interacted.connect(func(_interactable: Interactable, _interactor: Node) -> void:
+		var dog: FamilyDog = get_tree().get_first_node_in_group("family_dog") as FamilyDog
+		if dog != null:
+			dog.open_name_dialog()
+		elif not get_tree().root.has_node("DogNameDialog"):
+			get_tree().root.add_child(DogNameDialog.new()))
 
 
 # --- Garage and car -----------------------------------------------------------
