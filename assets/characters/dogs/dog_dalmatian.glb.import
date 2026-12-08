@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://x8qeoxu1osna"
-path="res://.godot/imported/dog.glb-c9e574b532fbd124edb973fbb2c506c6.scn"
+uid="uid://b1l5ljgskwqcf"
+path="res://.godot/imported/dog_dalmatian.glb-dcdfea9074909d9d255a3aa7e975ddcc.scn"
 
 [deps]
 
-source_file="res://assets/characters/dog.glb"
-dest_files=["res://.godot/imported/dog.glb-c9e574b532fbd124edb973fbb2c506c6.scn"]
+source_file="res://assets/characters/dogs/dog_dalmatian.glb"
+dest_files=["res://.godot/imported/dog_dalmatian.glb-dcdfea9074909d9d255a3aa7e975ddcc.scn"]
 
 [params]
 

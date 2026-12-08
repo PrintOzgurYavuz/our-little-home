@@ -145,7 +145,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if UIManager.is_camera_import_open():
 		get_viewport().set_input_as_handled()
 		return
-	if AppManager.is_paused or not event.is_action_pressed("interact"):
+	if AppManager.is_paused:
+		return
+	if _is_rename_key(event) and is_instance_valid(current_target) and current_target.get_parent() is FamilyDog and not _is_gameplay_input_blocked():
+		(current_target.get_parent() as FamilyDog).open_name_dialog()
+		_update_target(null)
+		get_viewport().set_input_as_handled()
+		return
+	if not event.is_action_pressed("interact"):
 		return
 	if event is InputEventKey and (event as InputEventKey).echo:
 		return
@@ -168,6 +175,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			current_target.interact(self)
 	get_viewport().set_input_as_handled()
+
+
+## N names the dog it looks at.
+static func _is_rename_key(event: InputEvent) -> bool:
+	var key: InputEventKey = event as InputEventKey
+	return key != null and key.pressed and not key.echo and key.physical_keycode == KEY_N
 
 
 func show_info_panel(title: String, message: String) -> void:

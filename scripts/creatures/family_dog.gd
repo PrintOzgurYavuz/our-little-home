@@ -6,7 +6,16 @@ class_name FamilyDog
 ## footsteps (so it never walks through walls), sits when the player stands
 ## still, wags when petted (E) and barks at neighbours walking past outside.
 
-const SCENE_PATH: String = "res://assets/characters/dog.glb"
+## One model per breed (SaveManager.DOG_BREEDS), all with the same
+## skeleton and animations: Idle, Wag, Walk, Run, Bark, Sit, Lie.
+const SCENE_FOLDER: String = "res://assets/characters/dogs"
+## Leg length times size of each breed (build_dog.py): shorter legs take
+## more steps for the same speed.
+const STRIDE: Dictionary = {"golden": 1.0, "husky": 1.08, "dachshund": 0.42, "dalmatian": 1.12, "corgi": 0.45, "beagle": 0.7}
+const BREED_LABELS: Dictionary = {
+	"golden": "Golden retriever", "husky": "Husky", "dachshund": "Dachshund",
+	"dalmatian": "Dalmatian", "corgi": "Corgi", "beagle": "Beagle",
+}
 ## Physics layer of the dog's interaction body: the interaction ray sees it,
 ## the player walks through it (a dog at your heels never blocks a door).
 const PET_LAYER: int = 1 << 6
@@ -25,6 +34,9 @@ const TRAIL_MAX: int = 160
 ## by appearing a little behind the player.
 const CATCH_UP_DISTANCE: float = 30.0
 const SIT_AFTER: float = 2.5
+## Standing still this long, the dog lies down.
+const LIE_AFTER: float = 20.0
+const BARK_SECONDS: float = 0.9
 const HAPPY_SECONDS: float = 2.6
 const BARK_AT_NEIGHBOUR_DISTANCE: float = 9.0
 const BARK_COOLDOWN: float = 18.0
@@ -50,6 +62,8 @@ var _bark_cooldown: float = 0.0
 var _barked_at: Dictionary = {}
 var _away_time: float = 0.0
 var _yaw: float = 0.0
+var breed: String = SaveManager.DEFAULT_DOG_BREED
+var _bark_left: float = 0.0
 ## The player jumped far at once: the dog appears behind them next frame.
 var _needs_catch_up: bool = false
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -65,11 +79,12 @@ func setup(at: Vector3, facing: Vector3) -> void:
 func _ready() -> void:
 	add_to_group("family_dog")
 	_rng.randomize()
+	breed = SaveManager.get_dog_breed()
 	_build_model()
+	SaveManager.dog_breed_changed.connect(set_breed)
 	_pet_body = Interactable.new()
 	_pet_body.name = "PetBody"
-	_pet_body.display_name = "Dog"
-	_pet_body.interaction_prompt = "Pet the dog"
+	SaveManager.dog_name_changed.connect(func(_name: String) -> void: _update_prompt())
 	_pet_body.collision_layer = PET_LAYER
 	_pet_body.collision_mask = 0
 	var shape: CollisionShape3D = CollisionShape3D.new()
@@ -80,6 +95,7 @@ func _ready() -> void:
 	_pet_body.add_child(shape)
 	add_child(_pet_body)
 	_pet_body.interacted.connect(_on_petted)
+	_update_prompt()
 	_bark_player = AudioStreamPlayer3D.new()
 	_bark_player.name = "Bark"
 	_bark_player.bus = AudioManager.SFX_BUS
@@ -92,10 +108,32 @@ func _ready() -> void:
 	_play("Sit", true)
 
 
+static func scene_path(dog_breed: String) -> String:
+	return SCENE_FOLDER.path_join("dog_%s.glb" % dog_breed)
+
+
+## Swaps the model for another breed; position and state stay.
+func set_breed(next_breed: String) -> void:
+	if not SaveManager.DOG_BREEDS.has(next_breed) or (next_breed == breed and _model != null):
+		return
+	breed = next_breed
+	if _model != null:
+		remove_child(_model)
+		_model.queue_free()
+		_model = null
+		_animation_player = null
+	_build_model()
+	_apply_yaw()
+	var was: String = current_animation
+	current_animation = ""
+	_play(was if was != "" else "Sit", true)
+
+
 func _build_model() -> void:
-	var scene: PackedScene = load(SCENE_PATH) as PackedScene
+	var path: String = scene_path(breed)
+	var scene: PackedScene = load(path) as PackedScene
 	if scene == null:
-		push_error("Dog model '%s' is missing." % SCENE_PATH)
+		push_error("Dog model '%s' is missing." % path)
 		return
 	_model = scene.instantiate() as Node3D
 	_model.name = "Model"
@@ -105,6 +143,27 @@ func _build_model() -> void:
 		_animation_player = players.front() as AnimationPlayer
 		for animation_name: StringName in _animation_player.get_animation_list():
 			_animation_player.get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR
+
+
+## "Pet Biscuit  ·  N  Name and breed" (or "Pet the dog" before it has a name).
+func _update_prompt() -> void:
+	if _pet_body == null:
+		return
+	var dog_name: String = SaveManager.get_dog_name()
+	_pet_body.display_name = dog_name if dog_name != "" else "Dog"
+	_pet_body.interaction_prompt = ("Pet %s  ·  N  Name and breed" % dog_name) if dog_name != "" else "Pet the dog  ·  N  Name and breed"
+
+
+## The name box; returns it (null when one is already open).
+func open_name_dialog() -> DogNameDialog:
+	if get_tree().root.has_node("DogNameDialog"):
+		return null
+	var dialog: DogNameDialog = DogNameDialog.new()
+	get_tree().root.add_child(dialog)
+	dialog.closed.connect(func(saved: bool) -> void:
+		if saved:
+			pet())
+	return dialog
 
 
 func is_following() -> bool:
@@ -128,6 +187,7 @@ func bark() -> bool:
 	_bark_player.pitch_scale = _rng.randf_range(0.95, 1.08)
 	_bark_player.play()
 	_bark_cooldown = BARK_COOLDOWN
+	_bark_left = BARK_SECONDS
 	return true
 
 
@@ -149,6 +209,7 @@ func _process(delta: float) -> void:
 		return
 	_bark_cooldown = maxf(0.0, _bark_cooldown - delta)
 	_happy_left = maxf(0.0, _happy_left - delta)
+	_bark_left = maxf(0.0, _bark_left - delta)
 	var player_position: Vector3 = _player.global_position
 	_record_trail(player_position)
 	var to_player: Vector3 = player_position - global_position
@@ -297,15 +358,20 @@ func get_yaw() -> float:
 func _animate(_delta: float) -> void:
 	var wanted: String = "Idle"
 	var scale: float = 1.0
+	var stride: float = float(STRIDE.get(breed, 1.0))
 	if speed > 0.15:
 		if speed < RUN_FROM_SPEED:
 			wanted = "Walk"
-			scale = clampf(speed / WALK_SPEED_AT_SCALE_1, 0.6, 2.4)
+			scale = clampf(speed / (WALK_SPEED_AT_SCALE_1 * stride), 0.6, 3.6)
 		else:
 			wanted = "Run"
-			scale = clampf(speed / RUN_SPEED_AT_SCALE_1, 0.6, 1.7)
+			scale = clampf(speed / (RUN_SPEED_AT_SCALE_1 * stride), 0.6, 3.0)
+	elif _bark_left > 0.0:
+		wanted = "Bark"
 	elif _happy_left > 0.0:
 		wanted = "Wag"
+	elif state == State.FOLLOWING and _still_time > LIE_AFTER:
+		wanted = "Lie"
 	elif state == State.WAITING or _still_time > SIT_AFTER:
 		wanted = "Sit"
 	_play(wanted, false)

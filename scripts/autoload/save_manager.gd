@@ -36,6 +36,10 @@ const MAX_FURNITURE_PLACES: int = 256
 ## Shared homes keep their own memories, media and letters here, one folder
 ## per home id. The device home keeps using the folders above.
 const HOMES_DIRECTORY: String = "user://homes"
+## The dog's name per home. Kept on this computer only for now (the shared
+## home sync has no store for it yet).
+const PETS_FILE: String = "user://pets.json"
+const MAX_PET_NAME_LENGTH: int = 24
 const SUPPORTED_IMAGE_EXTENSIONS: PackedStringArray = ["png", "jpg", "jpeg", "webp", "bmp"]
 const MAX_CACHED_MEMORY_IMAGES: int = 8
 const MAX_OPEN_WHEN_LENGTH: int = 120
@@ -82,6 +86,9 @@ var _furniture_file: String = FURNITURE_CHOICES_FILE
 ## place_id -> {"asset_id": String, "updated_at": String}
 var _furniture_choices: Dictionary = {}
 var _furniture_writable: bool = true
+## The home's pets (for now the dog's name), one small file per home.
+var _pets_file: String = PETS_FILE
+var _pets: Dictionary = {}
 
 
 func _ready() -> void:
@@ -133,6 +140,7 @@ func _open_home_stores() -> void:
 		_decor_file = DECOR_FILE
 		_object_materials_file = OBJECT_MATERIALS_FILE
 		_furniture_file = FURNITURE_CHOICES_FILE
+		_pets_file = PETS_FILE
 	else:
 		var home_directory: String = get_home_directory(active_home_id)
 		_memory_file = home_directory.path_join("memories.json")
@@ -141,6 +149,7 @@ func _open_home_stores() -> void:
 		_decor_file = home_directory.path_join("decor.json")
 		_object_materials_file = home_directory.path_join("object_materials.json")
 		_furniture_file = home_directory.path_join("furniture_choices.json")
+		_pets_file = home_directory.path_join("pets.json")
 	for directory: String in [_media_directory, _letter_file.get_base_dir()]:
 		var directory_error: Error = DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(directory))
 		if directory_error != OK:
@@ -150,6 +159,80 @@ func _open_home_stores() -> void:
 	_load_room_finishes()
 	_load_object_materials()
 	_load_furniture_choices()
+	_load_pets()
+
+
+# --- Pets -----------------------------------------------------------------------
+
+signal dog_name_changed(dog_name: String)
+signal dog_breed_changed(breed: String)
+
+const DOG_BREEDS: PackedStringArray = ["golden", "husky", "dachshund", "dalmatian", "corgi", "beagle"]
+const DEFAULT_DOG_BREED: String = "golden"
+
+
+## The dog's breed in this home, one of DOG_BREEDS.
+func get_dog_breed() -> String:
+	var breed: String = str(_pets.get("dog_breed", DEFAULT_DOG_BREED))
+	return breed if DOG_BREEDS.has(breed) else DEFAULT_DOG_BREED
+
+
+func set_dog_breed(breed: String) -> String:
+	if not DOG_BREEDS.has(breed):
+		return "Unknown breed."
+	var next: Dictionary = _pets.duplicate()
+	next["dog_breed"] = breed
+	var error: String = _write_document_store(_pets_file, {"schema_version": 1, "pets": next}, "pet")
+	if error != "":
+		return error
+	_pets = next
+	dog_breed_changed.emit(breed)
+	return ""
+
+
+## The dog's name in this home, "" when it has none yet.
+func get_dog_name() -> String:
+	return str(_pets.get("dog_name", ""))
+
+
+## Saves the dog's name (trimmed, at most MAX_PET_NAME_LENGTH letters; ""
+## forgets it). Returns "" or an error.
+func set_dog_name(dog_name: String) -> String:
+	var clean: String = clean_pet_name(dog_name)
+	if dog_name.strip_edges() != "" and clean == "":
+		return "That name cannot be used."
+	var next: Dictionary = _pets.duplicate()
+	next["dog_name"] = clean
+	var error: String = _write_document_store(_pets_file, {"schema_version": 1, "pets": next}, "pet")
+	if error != "":
+		return error
+	_pets = next
+	dog_name_changed.emit(clean)
+	return ""
+
+
+static func clean_pet_name(value: String) -> String:
+	var text: String = ""
+	for character: String in value.strip_edges():
+		# Letters, digits, spaces and a few marks; no control characters.
+		if character.unicode_at(0) >= 32 and character != "":
+			text += character
+	text = text.strip_edges()
+	return text.substr(0, MAX_PET_NAME_LENGTH).strip_edges()
+
+
+func _load_pets() -> void:
+	_pets = {}
+	for path: String in [_pets_file, _pets_file + ".bak"]:
+		if not FileAccess.file_exists(path):
+			continue
+		var document: Dictionary = _read_json_document(path, "pet")
+		if bool(document.get("ok", false)) and (document["data"] as Dictionary).get("pets") is Dictionary:
+			var pets: Dictionary = document["data"]["pets"]
+			_pets = {"dog_name": clean_pet_name(str(pets.get("dog_name", "")))}
+			if DOG_BREEDS.has(str(pets.get("dog_breed", ""))):
+				_pets["dog_breed"] = str(pets["dog_breed"])
+			return
 
 
 # --- Homes kept only on this computer ----------------------------------------

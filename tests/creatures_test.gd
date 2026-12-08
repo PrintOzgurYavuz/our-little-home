@@ -21,16 +21,18 @@ func _check(condition: bool, message: String) -> void:
 
 
 func _run() -> void:
-	var dog_scene: PackedScene = load(FamilyDog.SCENE_PATH) as PackedScene
-	_check(dog_scene != null, "The dog model should load.")
-	if dog_scene != null:
-		var model: Node = dog_scene.instantiate()
-		var players: Array[Node] = model.find_children("*", "AnimationPlayer", true, false)
-		_check(not players.is_empty(), "The dog should have animations.")
-		if not players.is_empty():
-			for animation_name: String in ["Idle", "Walk", "Run", "Sit", "Wag"]:
-				_check((players.front() as AnimationPlayer).has_animation(animation_name), "The dog needs a %s animation." % animation_name)
-		model.free()
+	for breed: String in SaveManager.DOG_BREEDS:
+		var dog_scene: PackedScene = load(FamilyDog.scene_path(breed)) as PackedScene
+		_check(dog_scene != null, "The %s model should load." % breed)
+		_check(FamilyDog.STRIDE.has(breed) and FamilyDog.BREED_LABELS.has(breed), "The %s needs a stride and a label." % breed)
+		if dog_scene != null:
+			var model: Node = dog_scene.instantiate()
+			var players: Array[Node] = model.find_children("*", "AnimationPlayer", true, false)
+			_check(not players.is_empty(), "The %s should have animations." % breed)
+			if not players.is_empty():
+				for animation_name: String in ["Idle", "Wag", "Walk", "Run", "Bark", "Sit", "Lie"]:
+					_check((players.front() as AnimationPlayer).has_animation(animation_name), "The %s needs a %s animation." % [breed, animation_name])
+			model.free()
 	for path: String in SoundLibrary.DOG_BARKS + [SoundLibrary.CRICKETS]:
 		var stream: AudioStream = load(path) as AudioStream
 		_check(stream != null and stream.get_length() > 0.0, "Sound %s should load." % path)
@@ -113,7 +115,7 @@ func _run() -> void:
 		dog.pet()
 		await get_tree().process_frame
 		await get_tree().process_frame
-		_check(dog.current_animation == "Wag", "Petting makes the dog wag, got %s." % dog.current_animation)
+		_check(dog.current_animation == "Wag" or dog.current_animation == "Bark", "Petting makes the dog wag (or bark), got %s." % dog.current_animation)
 		# A neighbour walking past makes it bark (once per pass).
 		dog._bark_cooldown = 0.0
 		dog._barked_at.clear()
@@ -124,6 +126,9 @@ func _run() -> void:
 		await get_tree().process_frame
 		await get_tree().process_frame
 		_check(dog._bark_cooldown > 0.0, "The dog should bark at a neighbour walking past.")
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_check(dog.current_animation == "Bark" or dog.speed > 0.15, "Barking plays the bark animation, got %s." % dog.current_animation)
 		passer.route = passer_route
 		passer.position = passer_route[0]
 		# The player far away: the dog appears just behind them.
@@ -133,6 +138,38 @@ func _run() -> void:
 		await get_tree().create_timer(0.25).timeout
 		var far_gap: float = dog.global_position.distance_to(player.global_position)
 		_check(far_gap < 6.0, "The dog should catch up with a player far away, gap %.2f." % far_gap)
+
+	# --- The dog's name -------------------------------------------------------
+	if dog != null:
+		var had_file: bool = FileAccess.file_exists(SaveManager._pets_file)
+		var old_name: String = SaveManager.get_dog_name()
+		_check(SaveManager.clean_pet_name("  Biscuit  ") == "Biscuit", "Names are trimmed.")
+		_check(SaveManager.clean_pet_name("A".repeat(40)).length() == SaveManager.MAX_PET_NAME_LENGTH, "Names are kept short.")
+		var dialog: DogNameDialog = dog.open_name_dialog()
+		await get_tree().process_frame
+		_check(dialog != null and dialog.name_field.has_focus(), "N opens the name box with the text field focused.")
+		_check(UIManager.blocks_player_movement(), "The player stands still while typing the name.")
+		if dialog != null:
+			dialog.name_field.text = "Biscuit"
+			dialog.save()
+		await get_tree().process_frame
+		_check(SaveManager.get_dog_name() == "Biscuit", "The name should be saved.")
+		var old_breed: String = SaveManager.get_dog_breed()
+		var dialog2: DogNameDialog = dog.open_name_dialog()
+		await get_tree().process_frame
+		if dialog2 != null:
+			_check(dialog2.breed_buttons.size() == SaveManager.DOG_BREEDS.size(), "The dog box offers every breed.")
+			dialog2.choose_breed("corgi")
+			dialog2.close(false)
+		await get_tree().process_frame
+		_check(dog.breed == "corgi" and dog._animation_player != null, "Choosing a breed swaps the dog's model.")
+		SaveManager.set_dog_breed(old_breed)
+		_check(dog._pet_body.interaction_prompt.begins_with("Pet Biscuit"), "The prompt uses the name, got %s." % dog._pet_body.interaction_prompt)
+		SaveManager.set_dog_name(old_name)
+		if not had_file:
+			for path: String in [SaveManager._pets_file, SaveManager._pets_file + ".bak"]:
+				if FileAccess.file_exists(path):
+					DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 	# --- Crickets ------------------------------------------------------------
 	var crickets: Array[Node] = get_tree().get_nodes_in_group("villa_crickets")
