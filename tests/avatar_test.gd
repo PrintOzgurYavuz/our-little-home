@@ -343,6 +343,8 @@ func _top_of(avatar: Avatar) -> float:
 	var top: float = 0.0
 	for node: Node in avatar.find_children("*", "MeshInstance3D", true, false):
 		var mesh_instance: MeshInstance3D = node as MeshInstance3D
+		if not mesh_instance.is_visible_in_tree():
+			continue
 		var box: AABB = mesh_instance.global_transform * mesh_instance.get_aabb()
 		top = maxf(top, box.end.y - avatar.global_position.y)
 	return top

@@ -1,14 +1,16 @@
 extends RefCounted
 class_name CharacterLook
 ## A character made in the character creator: body frame, hair, beard,
-## clothes (trousers, shorts, skirt or dress, a jacket, a hat, a scarf),
-## glasses, colours and the face and body sliders. Stored as a plain
+## clothes (a top style, trousers, shorts, skirts or a dress, a jacket, coat
+## or vest, a hat, a scarf, boots, mittens), glasses, colours and the face
+## and body sliders. The wardrobe (WardrobeCatalogue) dresses it from a
+## catalogue; clean() also takes off garments that cannot be worn together. Stored as a plain
 ## Dictionary (saved in the settings and sent to the partner), always passed
 ## through clean() first.
 ##
 ## The two base models come from assets/blender/scripts/build_creator.py:
 ## assets/characters/creator/creator_<frame>.glb. Each has every hair style,
-## beard, skirt and the glasses as separate meshes; apply() shows the chosen
+## beard, garment and the glasses as separate meshes; apply() shows the chosen
 ## ones, recolours the materials by name and sets the shape keys
 ## (<slider>_up / <slider>_down) from the slider values (-1 .. 1).
 
@@ -21,10 +23,38 @@ const HAIR_LABELS: Dictionary = {
 }
 const BEARDS: PackedStringArray = ["none", "short", "full"]
 const BEARD_LABELS: Dictionary = {"none": "None", "short": "Short", "full": "Full"}
-const OUTFITS: PackedStringArray = ["trousers", "shorts", "skirt", "dress"]
-const OUTFIT_LABELS: Dictionary = {"trousers": "Trousers", "shorts": "Shorts", "skirt": "Skirt", "dress": "Dress"}
-const HATS: PackedStringArray = ["none", "beanie", "cap"]
-const HAT_LABELS: Dictionary = {"none": "None", "beanie": "Beanie", "cap": "Cap"}
+## What is worn below: trousers and shorts colour the legs, the skirts are
+## their own meshes, a dress is a skirt in the top's colour.
+const OUTFITS: PackedStringArray = ["trousers", "shorts", "skirt", "pleated", "long_skirt", "dress", "long_dress"]
+const OUTFIT_LABELS: Dictionary = {
+	"trousers": "Trousers", "shorts": "Shorts", "skirt": "Skirt", "pleated": "Pleated skirt",
+	"long_skirt": "Long skirt", "dress": "Dress", "long_dress": "Long dress",
+}
+const DRESSES: PackedStringArray = ["dress", "long_dress"]
+## The top: the jumper is the body itself; the others add a mesh over it.
+const TOPS: PackedStringArray = ["jumper", "stripes", "festive", "turtleneck", "sweatshirt", "shirt", "shirt_tie"]
+const TOP_LABELS: Dictionary = {
+	"jumper": "Jumper", "stripes": "Striped jumper", "festive": "Christmas jumper", "turtleneck": "Turtleneck",
+	"sweatshirt": "Sweatshirt", "shirt": "Shirt", "shirt_tie": "Shirt and tie",
+}
+## Worn over the top, one at a time.
+const OUTERS: PackedStringArray = ["none", "jacket", "coat", "vest"]
+const OUTER_LABELS: Dictionary = {"none": "None", "jacket": "Jacket", "coat": "Coat", "vest": "Vest"}
+const HATS: PackedStringArray = ["none", "beanie", "cap", "santa", "beret", "sunhat", "earmuffs"]
+const HAT_LABELS: Dictionary = {
+	"none": "None", "beanie": "Beanie", "cap": "Cap", "santa": "Santa hat", "beret": "Beret",
+	"sunhat": "Sun hat", "earmuffs": "Earmuffs",
+}
+## The meshes each top style shows (besides the body's own jumper).
+const TOP_MESHES: Dictionary = {
+	"stripes": ["Stripes"], "festive": ["Festive"], "turtleneck": ["Turtleneck"],
+	"sweatshirt": ["Sweatshirt"], "shirt": ["Collar"], "shirt_tie": ["Collar", "Tie"],
+}
+const SKIRT_MESHES: Dictionary = {
+	"skirt": "Skirt", "dress": "Skirt", "pleated": "SkirtPleated", "long_skirt": "SkirtLong", "long_dress": "SkirtLong",
+}
+const SUNGLASS_LENS: Color = Color(0.13, 0.12, 0.14)
+const CLEAR_LENS: Color = Color(0.80, 0.88, 0.95)
 ## Sliders, in the order the creator shows them. "build" is on the Body tab.
 const FACE_SLIDERS: PackedStringArray = [
 	"head_size", "face_width", "jaw", "eye_size", "eye_spacing", "eye_height",
@@ -40,9 +70,11 @@ const SLIDER_LABELS: Dictionary = {
 	"nose_width": "Nose width", "nose_size": "Nose length", "lips": "Lips", "smile": "Smile",
 	"ears": "Ears", "build": "Build",
 }
-const COLOUR_KEYS: PackedStringArray = ["skin", "hair", "eyes", "lips", "top", "bottom", "shoes", "jacket", "hat", "scarf"]
+const COLOUR_KEYS: PackedStringArray = ["skin", "hair", "eyes", "lips", "top", "bottom", "shoes", "jacket", "hat", "scarf", "accent", "gloves"]
 ## Colours of the extra clothes when a look does not say (older looks, presets).
-const EXTRA_COLOURS: Dictionary = {"jacket": "#4c5c3d", "hat": "#b23a3a", "scarf": "#c24a45"}
+## "jacket" colours whatever is worn over the top; "accent" the stripes, the
+## Christmas band and the tie.
+const EXTRA_COLOURS: Dictionary = {"jacket": "#4c5c3d", "hat": "#b23a3a", "scarf": "#c24a45", "accent": "#f2efe8", "gloves": "#b23a3a"}
 ## The knitted band and pompom of the beanie, the cap's button and the
 ## scarf's stripes.
 const TRIM: Color = Color(0.93, 0.91, 0.87)
@@ -109,10 +141,17 @@ static func clean(raw: Variant) -> Dictionary:
 	look["hair"] = _pick(source.get("hair"), HAIR_STYLES, str(base["hair"]))
 	look["beard"] = _pick(source.get("beard"), BEARDS, "none")
 	look["outfit"] = _pick(source.get("outfit"), OUTFITS, str(base["outfit"]))
-	look["glasses"] = source.get("glasses") is bool and bool(source["glasses"])
-	look["jacket"] = source.get("jacket") is bool and bool(source["jacket"])
+	look["glasses"] = _flag(source, "glasses")
+	look["sunglasses"] = look["glasses"] and _flag(source, "sunglasses")
+	look["top"] = _pick(source.get("top"), TOPS, "jumper")
+	# Older looks had "jacket": true before there were coats and vests.
+	look["outer"] = _pick(source.get("outer"), OUTERS, "jacket" if _flag(source, "jacket") else "none")
 	look["hat"] = _pick(source.get("hat"), HATS, "none")
-	look["scarf"] = source.get("scarf") is bool and bool(source["scarf"])
+	look["scarf"] = _flag(source, "scarf")
+	look["scarf_stripes"] = not (source.get("scarf_stripes") is bool) or bool(source["scarf_stripes"])
+	look["boots"] = _flag(source, "boots")
+	look["mittens"] = _flag(source, "mittens")
+	_resolve(look)
 	var colours: Dictionary = {}
 	var raw_colours: Dictionary = source.get("colours") if source.get("colours") is Dictionary else {}
 	var base_colours: Dictionary = base["colours"]
@@ -127,6 +166,22 @@ static func clean(raw: Variant) -> Dictionary:
 	look["shapes"] = shapes
 	look["height"] = _slider(source.get("height"))
 	return look
+
+
+## Takes off what cannot be worn with the rest (see WardrobeCatalogue):
+## a dress has a plain top, a scarf does not go over a turtleneck, and a tie
+## would vanish under a closed jacket or coat.
+static func _resolve(look: Dictionary) -> void:
+	if DRESSES.has(str(look["outfit"])):
+		look["top"] = "jumper"
+	if look["scarf"] and str(look["top"]) == "turtleneck":
+		look["scarf"] = false
+	if str(look["top"]) == "shirt_tie" and (str(look["outer"]) == "jacket" or str(look["outer"]) == "coat"):
+		look["top"] = "shirt"
+
+
+static func _flag(source: Dictionary, key: String) -> bool:
+	return source.get(key) is bool and bool(source[key])
 
 
 static func random_look(rng: RandomNumberGenerator = null) -> Dictionary:
@@ -154,7 +209,9 @@ static func random_look(rng: RandomNumberGenerator = null) -> Dictionary:
 		"outfit": (["skirt", "dress", "shorts"][rng.randi() % 3] if frame == "woman" and rng.randf() < 0.5
 			else ("shorts" if rng.randf() < 0.15 else "trousers")),
 		"glasses": rng.randf() < 0.2,
-		"jacket": rng.randf() < 0.3,
+		"top": TOPS[rng.randi() % TOPS.size()] if rng.randf() < 0.4 else "jumper",
+		"outer": OUTERS[rng.randi() % OUTERS.size()] if rng.randf() < 0.35 else "none",
+		"boots": rng.randf() < 0.2,
 		"hat": HATS[rng.randi() % HATS.size()] if rng.randf() < 0.25 else "none",
 		"scarf": rng.randf() < 0.2,
 		"colours": {
@@ -168,6 +225,8 @@ static func random_look(rng: RandomNumberGenerator = null) -> Dictionary:
 			"jacket": CLOTH_COLOURS[rng.randi() % CLOTH_COLOURS.size()],
 			"hat": CLOTH_COLOURS[rng.randi() % CLOTH_COLOURS.size()],
 			"scarf": CLOTH_COLOURS[rng.randi() % CLOTH_COLOURS.size()],
+			"accent": CLOTH_COLOURS[rng.randi() % CLOTH_COLOURS.size()],
+			"gloves": CLOTH_COLOURS[rng.randi() % CLOTH_COLOURS.size()],
 		},
 		"shapes": shapes,
 		"height": snappedf(clampf(rng.randfn(0.0, 0.4), -1.0, 1.0), 0.01),
@@ -185,18 +244,23 @@ static func material_colours(look: Dictionary) -> Dictionary:
 	var top: Color = Color.html(str(colours["top"]))
 	var outfit: String = str(look["outfit"])
 	# A dress is the skirt in the top's colour.
-	var bottom: Color = top if outfit == "dress" else Color.html(str(colours["bottom"]))
+	var bottom: Color = top if DRESSES.has(outfit) else Color.html(str(colours["bottom"]))
 	var jacket: Color = Color.html(str(colours["jacket"]))
+	var scarf: Color = Color.html(str(colours["scarf"]))
 	return {
 		"skin": skin,
+		"accent": Color.html(str(colours["accent"])),
+		"trim": TRIM,
+		"gloves": Color.html(str(colours["gloves"])),
+		"lens": SUNGLASS_LENS if look["sunglasses"] else CLEAR_LENS,
 		"legs": bottom if outfit == "trousers" or outfit == "shorts" else skin,
 		"shins": bottom if outfit == "trousers" else skin,
 		"jacket": jacket,
 		"jacket_dark": jacket.darkened(0.35),
 		"hat": Color.html(str(colours["hat"])),
 		"hat_band": TRIM,
-		"scarf": Color.html(str(colours["scarf"])),
-		"scarf_stripe": TRIM,
+		"scarf": scarf,
+		"scarf_stripe": TRIM if look["scarf_stripes"] else scarf,
 		"hair": Color.html(str(colours["hair"])),
 		"eyes": Color.html(str(colours["eyes"])),
 		"eye_white": EYE_WHITE,
@@ -252,17 +316,24 @@ static func _mesh_shown(mesh_name: String, look: Dictionary) -> bool:
 		return mesh_name == "Beard_" + str(look["beard"])
 	if mesh_name.begins_with("Hat_"):
 		return mesh_name == "Hat_" + str(look["hat"])
+	var outfit: String = str(look["outfit"])
 	match mesh_name:
-		"Skirt":
-			return str(look["outfit"]) == "skirt" or str(look["outfit"]) == "dress"
+		"Skirt", "SkirtPleated", "SkirtLong":
+			return SKIRT_MESHES.get(outfit, "") == mesh_name
 		"TrousersHem":
-			return str(look["outfit"]) == "trousers" or str(look["outfit"]) == "shorts"
+			return outfit == "trousers" or outfit == "shorts"
 		"Glasses":
 			return bool(look["glasses"])
-		"Jacket":
-			return bool(look["jacket"])
+		"Jacket", "Coat", "Vest":
+			return str(look["outer"]) == mesh_name.to_lower()
 		"Scarf":
 			return bool(look["scarf"])
+		"Boots":
+			return bool(look["boots"])
+		"Mittens":
+			return bool(look["mittens"])
+		"Stripes", "Festive", "Turtleneck", "Sweatshirt", "Collar", "Tie":
+			return (TOP_MESHES.get(str(look["top"]), []) as Array).has(mesh_name)
 	return true
 
 

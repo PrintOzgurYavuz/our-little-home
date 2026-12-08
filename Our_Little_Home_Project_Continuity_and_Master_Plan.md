@@ -2880,3 +2880,47 @@ several Christmas tree choices in the house and some Christmas decoration.
 -   Tests: creatures_test (hand on the head, gone after petting; Doggy),
     furniture_places_test (garden Santa place, chimney on the roof).
     Screenshot tool: `tools/santa_shot.tscn`.
+
+### 8 December 2026 --- The wardrobe screen and many more clothes
+
+-   E on a wardrobe opens `WardrobeScreen` (scripts/ui/wardrobe_screen.gd,
+    UIManager.open_wardrobe(node)). The screen fades, the player's character
+    appears 0.72 m in front of the wardrobe facing the room, and the doors
+    swing open on hinges (villa_furniture.gd now builds each door under a
+    "DoorHinge" node with meta "swing"). The first time, the inside is built:
+    back and side panels, a shelf, a rail with hanging clothes, folded piles,
+    shoes and a small light. A camera in the room keeps the character and
+    the wardrobe on the left; the right 44 % of the screen is the catalogue
+    window. The character turns (A / D, arrow buttons, dragging), the
+    camera stays. "Wear these" saves; Esc or Cancel closes without saving;
+    the doors close and the screen fades back.
+-   The catalogue (scripts/player/wardrobe_catalogue.gd) has about 150
+    items in eight categories (tops, bottoms, dresses, outerwear, hats,
+    scarves, shoes, extras), each a garment in a named colour. Each card shows
+    the garment on its own (scripts/ui/wardrobe_thumbnails.gd: an
+    offscreen SubViewport draws the creator model with every other surface
+    discarded, cached per body frame). Cards say "Wearing", "Takes off: X"
+    when the item would replace something, or a note.
+-   Rules that keep garments from clashing (CharacterLook._resolve and
+    WardrobeCatalogue.wear): a dress has its own top, so a top over a dress
+    switches it to a skirt or trousers; a turtleneck takes the scarf off; a
+    shirt with a tie under a jacket or coat loses the tie; one hat, one
+    outer layer, sunglasses only with glasses.
+-   New garments in build_creator.py: Stripes, Festive (jumper prints),
+    Turtleneck, Sweatshirt, Collar, Tie, Coat, Vest, SkirtPleated,
+    SkirtLong (long dress and long skirt), Hat_santa, Hat_beret,
+    Hat_sunhat, Hat_earmuffs, Boots, Mittens; new materials accent, trim,
+    gloves. Garments that hug the torso are placed with ray casts from the
+    body's centre line at fixed offsets per layer (prints 3-9 mm, collar
+    and tie 11 mm, jacket 16 mm, coat 20 mm, vest 24 mm), so no two layers
+    share a surface (no z-fighting).
+-   The character creator's Clothes tab offers the same tops, bottoms,
+    outer layers and hats, plus boots and mittens; its wardrobe mode was
+    removed. Sunglasses are on the Hair tab.
+-   The first-person hand (petting) is a local node of the player
+    controller; it is never sent, so the partner sees one pair of arms.
+-   Tests: character_creator_test (meshes on both bodies, every catalogue
+    item wears and shows, the rules, the screen opening, trying on, a clash
+    label, turning, saving, undo), creatures_test (E opens and Esc closes
+    the wardrobe), avatar_test counts only shown meshes for height.
+    Screenshot tool: `tools/wardrobe_shot.tscn` (saves nothing).

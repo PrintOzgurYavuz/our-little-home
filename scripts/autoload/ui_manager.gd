@@ -4,7 +4,7 @@ signal memory_ui_closed
 signal letter_ui_closed
 signal birthday_ending_closed
 
-var _wardrobe: CharacterCreator
+var _wardrobe: WardrobeScreen
 var _pause_menu: CanvasLayer
 var _memory_ui: MemoryUI
 var _letter_ui: LetterUI
@@ -46,14 +46,15 @@ func open_settings() -> void:
 		_settings_panel.open_panel()
 
 
-## The wardrobe screen (CharacterCreator in wardrobe mode), made on first use.
-func open_wardrobe() -> CharacterCreator:
+## The wardrobe screen (WardrobeScreen) at `wardrobe` (a wardrobe in the
+## house; null opens it where the player stands), made on first use.
+func open_wardrobe(wardrobe: Node3D = null) -> WardrobeScreen:
 	if not is_instance_valid(_wardrobe):
-		_wardrobe = CharacterCreator.new()
+		_wardrobe = WardrobeScreen.new()
 		_wardrobe.name = "Wardrobe"
 		add_child(_wardrobe)
 	if not _wardrobe.is_open:
-		_wardrobe.open_wardrobe()
+		_wardrobe.open(wardrobe)
 	return _wardrobe
 
 

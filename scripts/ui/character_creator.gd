@@ -6,9 +6,9 @@ class_name CharacterCreator
 ## face, hair and clothes. Saving stores the look (SaveManager.set_custom_look)
 ## and plays as it; the partner sees the same character.
 ##
-## Opened from the character screen (main menu) and from Settings. A
-## wardrobe in the house opens it as "Wardrobe" (open_wardrobe): only the
-## Clothes tab, starting from the character the player is now.
+## Opened from the character screen (main menu) and from Settings. The
+## wardrobes in the house have their own screen (WardrobeScreen) with the
+## whole clothes catalogue.
 
 signal closed(saved: bool)
 
@@ -37,7 +37,6 @@ var _toggles: Dictionary = {}
 var _title: Label
 var _tabs: TabContainer
 var _save_button: Button
-var wardrobe_mode: bool = false
 var _previous_mouse_mode: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
 var _height: HSlider
 var _status: Label
@@ -59,20 +58,8 @@ func _ready() -> void:
 
 
 func open_creator(start_look: Dictionary = {}) -> void:
-	_set_wardrobe_mode(false)
 	_open(start_look)
 	_status.text = "Start from someone below, or change anything you like."
-
-
-## The wardrobe: clothes only, starting from the character played now. A
-## ready-made character becomes the player's own one when the new clothes
-## are saved (its face and hair are kept as close as the creator can).
-func open_wardrobe() -> void:
-	_set_wardrobe_mode(true)
-	var kind: String = SaveManager.get_avatar_kind()
-	var start: Dictionary = SaveManager.get_custom_look() if kind == Avatar.CUSTOM_KIND else CharacterLook.preset(kind)
-	_open(start)
-	_status.text = "Pick what to wear." if kind == Avatar.CUSTOM_KIND else "Pick what to wear. Saving makes this your own character (same look, new clothes)."
 
 
 func _open(start_look: Dictionary) -> void:
@@ -85,20 +72,6 @@ func _open(start_look: Dictionary) -> void:
 	_previous_mouse_mode = Input.get_mouse_mode()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	_apply()
-
-
-func _set_wardrobe_mode(enabled: bool) -> void:
-	wardrobe_mode = enabled
-	if _tabs == null:
-		return
-	for index: int in _tabs.get_tab_count():
-		_tabs.set_tab_hidden(index, enabled and _tabs.get_tab_title(index) != "Clothes")
-	_tabs.current_tab = 3 if enabled else 0
-	_title.text = "Wardrobe" if enabled else "Make your own character"
-	_save_button.text = "Wear this" if enabled else "Save and play as this"
-	var random_button: Button = find_child("RandomButton", true, false) as Button
-	if random_button != null:
-		random_button.visible = not enabled
 
 
 func close_creator(saved: bool = false) -> void:
@@ -334,24 +307,34 @@ func _build_hair_tab(box: VBoxContainer) -> void:
 	box.add_child(_heading("Beard"))
 	box.add_child(_choice_row("beard", CharacterLook.BEARDS, CharacterLook.BEARD_LABELS))
 	box.add_child(_toggle("glasses", "Glasses"))
+	box.add_child(_toggle("sunglasses", "Sunglasses"))
 
 
+## Every garment with free colours (the wardrobes in the house offer the
+## same clothes as a catalogue).
 func _build_clothes_tab(box: VBoxContainer) -> void:
-	box.add_child(_heading("Outfit"))
-	box.add_child(_choice_row("outfit", CharacterLook.OUTFITS, CharacterLook.OUTFIT_LABELS))
-	box.add_child(_heading("Top (and dress)"))
+	box.add_child(_heading("Top"))
+	box.add_child(_choice_row("top", CharacterLook.TOPS, CharacterLook.TOP_LABELS, 4))
 	box.add_child(_swatches("top", CharacterLook.CLOTH_COLOURS))
-	box.add_child(_heading("Trousers, shorts or skirt"))
+	box.add_child(_heading("Stripes, Christmas band, tie"))
+	box.add_child(_swatches("accent", CharacterLook.CLOTH_COLOURS))
+	box.add_child(_heading("Below (a dress takes the top's colour)"))
+	box.add_child(_choice_row("outfit", CharacterLook.OUTFITS, CharacterLook.OUTFIT_LABELS, 4))
 	box.add_child(_swatches("bottom", CharacterLook.CLOTH_COLOURS))
-	box.add_child(_heading("Shoes"))
-	box.add_child(_swatches("shoes", CharacterLook.CLOTH_COLOURS))
-	box.add_child(_toggle("jacket", "Jacket"))
+	box.add_child(_heading("Over the top"))
+	box.add_child(_choice_row("outer", CharacterLook.OUTERS, CharacterLook.OUTER_LABELS, 4))
 	box.add_child(_swatches("jacket", CharacterLook.CLOTH_COLOURS))
 	box.add_child(_heading("Hat"))
-	box.add_child(_choice_row("hat", CharacterLook.HATS, CharacterLook.HAT_LABELS))
+	box.add_child(_choice_row("hat", CharacterLook.HATS, CharacterLook.HAT_LABELS, 4))
 	box.add_child(_swatches("hat", CharacterLook.CLOTH_COLOURS))
 	box.add_child(_toggle("scarf", "Scarf"))
+	box.add_child(_toggle("scarf_stripes", "Striped scarf"))
 	box.add_child(_swatches("scarf", CharacterLook.CLOTH_COLOURS))
+	box.add_child(_heading("Shoes"))
+	box.add_child(_toggle("boots", "Boots"))
+	box.add_child(_swatches("shoes", CharacterLook.CLOTH_COLOURS))
+	box.add_child(_toggle("mittens", "Mittens"))
+	box.add_child(_swatches("gloves", CharacterLook.CLOTH_COLOURS))
 
 
 func _toggle(key: String, text: String) -> CheckButton:

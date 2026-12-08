@@ -59,8 +59,15 @@ func _run_tests() -> void:
 			names.append(String(node.name))
 		for style: String in CharacterLook.HAIR_STYLES:
 			_check(style == "none" or names.has("Hair_" + style), "%s should have hair %s." % [frame, style])
-		for needed: String in ["Body", "Skirt", "TrousersHem", "Beard_short", "Beard_full", "Glasses", "Jacket", "Hat_beanie", "Hat_cap", "Scarf"]:
+		for needed: String in ["Body", "Skirt", "SkirtPleated", "SkirtLong", "TrousersHem", "Beard_short", "Beard_full", "Glasses",
+				"Jacket", "Coat", "Vest", "Scarf", "Stripes", "Festive", "Turtleneck", "Sweatshirt", "Collar", "Tie", "Boots", "Mittens"]:
 			_check(names.has(needed), "%s should have %s." % [frame, needed])
+		for hat: String in CharacterLook.HATS:
+			_check(hat == "none" or names.has("Hat_" + hat), "%s should have the %s hat." % [frame, hat])
+		# Every catalogue item's parts are on the model.
+		for item: Dictionary in WardrobeCatalogue.items():
+			for part: String in (WardrobeCatalogue.parts(item)["meshes"] as Array):
+				_check(names.has(part), "%s needs %s for %s." % [frame, part, item["id"]])
 		var body: MeshInstance3D = model.find_child("Body", true, false) as MeshInstance3D
 		for key: String in CharacterLook.SLIDERS:
 			_check(body.find_blend_shape_by_name(key + "_up") >= 0 and body.find_blend_shape_by_name(key + "_down") >= 0, "%s body should have the %s shape keys." % [frame, key])
@@ -98,7 +105,7 @@ func _run_tests() -> void:
 			if body.mesh.surface_get_material(surface).resource_name == "legs":
 				_check((body.get_surface_override_material(surface) as BaseMaterial3D).albedo_color.is_equal_approx(Color.html("#6b4530")), "With a skirt the legs should be skin.")
 		# The wardrobe's clothes.
-		look = CharacterLook.clean({"frame": frame, "outfit": "dress", "jacket": true, "hat": "beanie", "scarf": true,
+		look = CharacterLook.clean({"frame": frame, "outfit": "dress", "outer": "jacket", "hat": "beanie", "scarf": true,
 			"colours": {"top": "#338f8f", "bottom": "#2b2b30", "skin": "#f5c7a8", "jacket": "#405473", "hat": "#c76b4c", "scarf": "#edb240"}})
 		CharacterLook.apply(model, look)
 		for part: String in ["Skirt", "Jacket", "Hat_beanie", "Scarf"]:
@@ -113,10 +120,54 @@ func _run_tests() -> void:
 		CharacterLook.apply(model, look)
 		_check(_surface_colour(body, "legs").is_equal_approx(Color.html("#2b2b30")) and _surface_colour(body, "shins").is_equal_approx(Color.html("#f5c7a8")), "Shorts should cover the thighs and leave the shins bare.")
 		_check((model.find_child("TrousersHem", true, false) as MeshInstance3D).visible, "Shorts should show the belt.")
+		# The newer garments.
+		look = CharacterLook.clean({"frame": frame, "top": "festive", "outfit": "long_skirt", "outer": "coat", "hat": "santa",
+			"boots": true, "mittens": true, "glasses": true, "sunglasses": true,
+			"colours": {"top": "#b23a3a", "accent": "#2f6b45", "jacket": "#c9a878", "gloves": "#f2efe8", "bottom": "#6e3f7e"}})
+		CharacterLook.apply(model, look)
+		for part: String in ["Festive", "SkirtLong", "Coat", "Hat_santa", "Boots", "Mittens", "Glasses"]:
+			_check((model.find_child(part, true, false) as MeshInstance3D).visible, "%s should show %s." % [frame, part])
+		for part: String in ["Skirt", "Jacket", "Vest", "Stripes", "Tie", "Hat_beanie", "TrousersHem"]:
+			_check(not (model.find_child(part, true, false) as MeshInstance3D).visible, "%s should hide %s." % [frame, part])
+		_check(_surface_colour(model.find_child("Festive", true, false) as MeshInstance3D, "accent").is_equal_approx(Color.html("#2f6b45")), "The Christmas band should take the accent colour.")
+		_check(_surface_colour(model.find_child("Coat", true, false) as MeshInstance3D, "jacket").is_equal_approx(Color.html("#c9a878")), "The coat should take the coat colour.")
+		_check(_surface_colour(model.find_child("Mittens", true, false) as MeshInstance3D, "gloves").is_equal_approx(Color.html("#f2efe8")), "Mittens should take their colour.")
+		_check(_surface_colour(model.find_child("Glasses", true, false) as MeshInstance3D, "lens").is_equal_approx(CharacterLook.SUNGLASS_LENS), "Sunglasses should have dark lenses.")
 		model.free()
 	var old_look: Dictionary = CharacterLook.clean({"frame": "man", "outfit": "trousers", "colours": {"top": "#ffffff"}})
-	_check(old_look["jacket"] == false and old_look["hat"] == "none" and old_look["scarf"] == false and (old_look["colours"] as Dictionary)["jacket"] == CharacterLook.EXTRA_COLOURS["jacket"], "A look saved before the wardrobe should get no extra clothes and default colours.")
-	_check(CharacterLook.clean({"hat": "crown", "jacket": "yes"})["hat"] == "none" and CharacterLook.clean({"jacket": "yes"})["jacket"] == false, "Unknown hats and broken toggles should be refused.")
+	_check(old_look["outer"] == "none" and old_look["top"] == "jumper" and old_look["hat"] == "none" and old_look["scarf"] == false and not old_look["boots"] and (old_look["colours"] as Dictionary)["jacket"] == CharacterLook.EXTRA_COLOURS["jacket"], "A look saved before the wardrobe should get no extra clothes and default colours.")
+	_check(CharacterLook.clean({"hat": "crown", "jacket": "yes"})["hat"] == "none" and CharacterLook.clean({"jacket": "yes"})["outer"] == "none", "Unknown hats and broken toggles should be refused.")
+	_check(CharacterLook.clean({"jacket": true})["outer"] == "jacket" and not CharacterLook.clean({"outer": "jacket"}).has("jacket"), "An older look's jacket should become the jacket over the top.")
+	# What cannot be worn together is taken off.
+	_check(CharacterLook.clean({"top": "turtleneck", "scarf": true})["scarf"] == false, "No scarf over a turtleneck.")
+	_check(CharacterLook.clean({"top": "stripes", "outfit": "dress"})["top"] == "jumper", "A dress has a plain top.")
+	_check(CharacterLook.clean({"top": "shirt_tie", "outer": "coat"})["top"] == "shirt", "A tie does not go under a closed coat.")
+	_check(CharacterLook.clean({"sunglasses": true})["sunglasses"] == false, "Sunglasses need glasses.")
+
+	# The catalogue.
+	var catalogue: Array[Dictionary] = WardrobeCatalogue.items()
+	_check(catalogue.size() >= 120, "The wardrobe should hold plenty of clothes (%d)." % catalogue.size())
+	var ids: Dictionary = {}
+	for item: Dictionary in catalogue:
+		_check(not ids.has(item["id"]), "Catalogue ids should be unique (%s)." % item["id"])
+		ids[item["id"]] = true
+		for frame: String in CharacterLook.FRAMES:
+			var dressed: Dictionary = WardrobeCatalogue.wear(CharacterLook.preset("female" if frame == "woman" else "male"), item)
+			_check(dressed == CharacterLook.clean(dressed) and WardrobeCatalogue.is_worn(dressed, item), "Wearing %s should give a clean look that wears it." % item["id"])
+	for category: String in WardrobeCatalogue.CATEGORIES:
+		_check(not WardrobeCatalogue.items_in(category).is_empty(), "Category %s should not be empty." % category)
+	var dress_look: Dictionary = WardrobeCatalogue.wear(CharacterLook.preset("female"), WardrobeCatalogue.find("dress_dress_red"))
+	_check(dress_look["outfit"] == "dress" and (dress_look["colours"] as Dictionary)["top"] == WardrobeCatalogue.COLOURS["red"], "A dress should be worn in its colour.")
+	_check(WardrobeCatalogue.takes_off(dress_look, WardrobeCatalogue.find("top_stripes_navy_cream")) == PackedStringArray(["Dress"]), "A top should say it takes the dress off.")
+	var striped: Dictionary = WardrobeCatalogue.wear(dress_look, WardrobeCatalogue.find("top_stripes_navy_cream"))
+	_check(striped["top"] == "stripes" and striped["outfit"] == "skirt", "Wearing a top over a dress should change the dress for a skirt.")
+	var scarfed: Dictionary = WardrobeCatalogue.wear(striped, WardrobeCatalogue.find("scarf_striped_red"))
+	_check(WardrobeCatalogue.takes_off(scarfed, WardrobeCatalogue.find("top_turtleneck_black")) == PackedStringArray(["Scarf"]), "A turtleneck should say it takes the scarf off.")
+	_check(not WardrobeCatalogue.wear(scarfed, WardrobeCatalogue.find("top_turtleneck_black"))["scarf"], "Wearing a turtleneck should take the scarf off.")
+	var tied: Dictionary = WardrobeCatalogue.wear(scarfed, WardrobeCatalogue.find("top_shirt_tie_white_navy"))
+	_check(WardrobeCatalogue.takes_off(tied, WardrobeCatalogue.find("outer_coat_camel")) == PackedStringArray(["Tie"]), "A coat should say it hides the tie.")
+	_check(WardrobeCatalogue.takes_off(tied, WardrobeCatalogue.find("outer_vest_red")).is_empty(), "An open vest goes with a tie.")
+	_check(WardrobeCatalogue.takes_off(tied, WardrobeCatalogue.find("hat_beret_red")).is_empty(), "A hat goes with everything.")
 
 	# The saved look and the custom avatar.
 	_check(SaveManager.set_custom_look(CharacterLook.preset("omar")) == "", "Saving a look should work.")
@@ -185,29 +236,55 @@ func _run_tests() -> void:
 	_check(saved_signal == [true, false] and SaveManager.get_custom_look() == random_look, "Cancel should not save.")
 	creator.queue_free()
 
-	# The wardrobe: clothes only, starting from the character played now.
+	# The wardrobe screen: the catalogue, trying on, conflicts, turning, saving.
 	SaveManager.set_avatar_kind("mei")
-	var wardrobe: CharacterCreator = UIManager.open_wardrobe()
-	await get_tree().process_frame
-	_check(wardrobe.is_open and wardrobe.wardrobe_mode and wardrobe.look == CharacterLook.preset("mei"), "The wardrobe should start from the character played now.")
-	var wardrobe_tabs: TabContainer = wardrobe.find_child("Tabs", true, false) as TabContainer
-	_check(wardrobe_tabs.get_tab_title(wardrobe_tabs.current_tab) == "Clothes" and wardrobe_tabs.is_tab_hidden(0) and wardrobe_tabs.is_tab_hidden(1) and wardrobe_tabs.is_tab_hidden(2), "The wardrobe should show only the clothes.")
-	_check(UIManager.blocks_player_movement(), "The player should stand still in the wardrobe.")
-	(wardrobe.find_child("Toggle_jacket", true, false) as CheckButton).button_pressed = true
-	(wardrobe.find_child("Choice_hat_cap", true, false) as Button).pressed.emit()
-	_check(wardrobe.look["jacket"] and wardrobe.look["hat"] == "cap" and wardrobe.preview.look["hat"] == "cap", "Wardrobe choices should change the look and the preview.")
-	_check(wardrobe.save() == "" and not UIManager.is_wardrobe_open(), "Wearing should close the wardrobe.")
+	var wardrobe: WardrobeScreen = UIManager.open_wardrobe()
+	await wardrobe.opened
+	_check(wardrobe.is_open and wardrobe.look == CharacterLook.preset("mei"), "The wardrobe should start from the character played now.")
+	_check(UIManager.blocks_player_movement() and UIManager.is_wardrobe_open(), "The player should stand still in the wardrobe.")
+	_check(is_instance_valid(wardrobe.preview) and wardrobe.camera() != null and wardrobe.camera().current, "The wardrobe should show the character through its own camera.")
+	_check(wardrobe.category == "tops" and wardrobe.find_child("Item_top_jumper_cream", true, false) != null, "The wardrobe should open on the tops.")
+	(wardrobe.find_child("Category_hats", true, false) as Button).pressed.emit()
+	var santa: Button = wardrobe.find_child("Item_hat_santa_red", true, false) as Button
+	_check(santa != null and wardrobe.find_child("Item_top_jumper_cream", true, false) == null, "A category should list only its items.")
+	if santa != null:
+		santa.pressed.emit()
+	_check(wardrobe.look["hat"] == "santa" and wardrobe.preview.look["hat"] == "santa" and santa != null and santa.button_pressed, "Clicking an item should wear it on the character.")
+	_check((santa.find_child("State", true, false) as Label).text == "Wearing", "The worn item should say so.")
+	(wardrobe.find_child("Category_dresses", true, false) as Button).pressed.emit()
+	(wardrobe.find_child("Item_dress_long_dress_forest", true, false) as Button).pressed.emit()
+	(wardrobe.find_child("Category_tops", true, false) as Button).pressed.emit()
+	var top_state: Label = wardrobe.find_child("Item_top_stripes_navy_cream", true, false).find_child("State", true, false) as Label
+	_check(top_state.text == "Takes off: Long dress", "A top should warn that it takes the dress off (%s)." % top_state.text)
+	var turned_from: float = wardrobe.preview.rotation.y
+	wardrobe.turn(0.6)
+	_check(is_equal_approx(wardrobe.preview.rotation.y, turned_from + 0.6), "The character should turn on the spot.")
+	var closed_with: Array = []
+	wardrobe.closed.connect(func(saved: bool) -> void: closed_with.append(saved), CONNECT_ONE_SHOT)
+	_check(wardrobe.save() == "", "Wearing should save.")
+	await wardrobe.closed
+	_check(closed_with == [true] and not UIManager.is_wardrobe_open() and not is_instance_valid(wardrobe.preview), "Wearing should close the wardrobe and clear the stage.")
 	var worn: Dictionary = SaveManager.get_custom_look()
-	_check(SaveManager.get_avatar_kind() == Avatar.CUSTOM_KIND and worn["jacket"] and worn["hat"] == "cap" and worn["hair"] == "bob", "The new clothes should be worn, keeping Mei's hair.")
+	_check(SaveManager.get_avatar_kind() == Avatar.CUSTOM_KIND and worn["hat"] == "santa" and worn["outfit"] == "long_dress" and worn["hair"] == "bob", "The new clothes should be worn, keeping Mei's hair.")
 	UIManager.open_wardrobe()
-	_check(UIManager.open_wardrobe().look["hat"] == "cap", "The wardrobe should then start from the worn clothes.")
-	wardrobe.close_creator(false)
+	await wardrobe.opened
+	_check(wardrobe.look["hat"] == "santa", "The wardrobe should then start from the worn clothes.")
+	wardrobe.undo()
+	wardrobe.close(false)
+	await wardrobe.closed
+	_check(SaveManager.get_custom_look() == worn, "Closing without wearing should not save.")
 	var full: CharacterCreator = CharacterCreator.new()
 	add_child(full)
 	await get_tree().process_frame
 	full.open_creator()
 	var full_tabs: TabContainer = full.find_child("Tabs", true, false) as TabContainer
-	_check(not full.wardrobe_mode and not full_tabs.is_tab_hidden(0) and full_tabs.current_tab == 0, "The full creator should show every tab.")
+	_check(not full_tabs.is_tab_hidden(0) and full_tabs.current_tab == 0, "The full creator should show every tab.")
+	(full.find_child("Choice_outer_coat", true, false) as Button).pressed.emit()
+	(full.find_child("Choice_top_festive", true, false) as Button).pressed.emit()
+	_check(full.look["top"] == "jumper", "Over the saved long dress the top stays plain.")
+	(full.find_child("Choice_outfit_trousers", true, false) as Button).pressed.emit()
+	(full.find_child("Choice_top_festive", true, false) as Button).pressed.emit()
+	_check(full.look["outer"] == "coat" and full.look["top"] == "festive" and full.preview.look["outer"] == "coat", "The creator should offer the new clothes too.")
 	full.close_creator(false)
 	full.queue_free()
 

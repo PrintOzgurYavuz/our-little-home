@@ -241,13 +241,17 @@ func _run() -> void:
 		_check(wardrobe_body.interaction_prompt == "Change clothes" and wardrobe_body.collision_layer & 1 != 0, "A wardrobe should offer to change clothes.")
 		wardrobe_body.interact(player)
 		await get_tree().process_frame
+		var screen: WardrobeScreen = UIManager._wardrobe
+		if screen != null and screen.is_busy():
+			await screen.opened
 		_check(UIManager.is_wardrobe_open() and Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE, "E on a wardrobe should open it with the mouse free.")
 		var ev: InputEventAction = InputEventAction.new()
 		ev.action = "ui_cancel"
 		ev.pressed = true
 		Input.parse_input_event(ev)
 		await get_tree().process_frame
-		await get_tree().process_frame
+		if screen != null and screen.is_busy():
+			await screen.closed
 		_check(not UIManager.is_wardrobe_open(), "Esc should close the wardrobe without saving.")
 
 	# --- Crickets ------------------------------------------------------------

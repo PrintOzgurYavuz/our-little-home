@@ -21,9 +21,18 @@ assets/characters/animations/human_<frame>.glb. Meshes:
   Beard_short, Beard_full, Glasses
   Jacket          an open jacket over the jumper
   Hat_beanie, Hat_cap, Scarf
+  Stripes, Festive          prints on the jumper
+  Turtleneck, Sweatshirt, Collar, Tie
+  Coat, Vest                outer layers (the jacket is one too)
+  SkirtPleated, SkirtLong   pleated skirt; long skirt and long dress
+  Hat_santa, Hat_beret, Hat_sunhat, Hat_earmuffs
+  Boots, Mittens
+Garments that hug the torso sit at fixed offsets from the body (prints
+3-9 mm, collar/tie 11 mm, jacket 16 mm, coat 20 mm, vest 24 mm) so no two
+layers fight over the same surface.
 Materials are named by what they colour: skin, legs (thighs), shins,
 hair, eyes, eye_white, lips, cheek, top, top_dark, bottom, shoes,
-glasses, lens, jacket, jacket_dark, hat, hat_band, scarf, scarf_stripe. The
+glasses, lens, jacket, jacket_dark, hat, hat_band, scarf, scarf_stripe, accent, trim, gloves. The
 game recolours them (scripts/player/character_look.gd).
 
 Shape keys, two per slider (<name>_up, <name>_down), on every mesh they
@@ -39,6 +48,7 @@ import sys
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ROOT = ARGS[0] if ARGS else os.getcwd()
@@ -55,6 +65,7 @@ GREY = {
     "lens": (0.80, 0.88, 0.95), "shins": (0.92, 0.76, 0.64), "jacket": (0.36, 0.42, 0.30),
     "jacket_dark": (0.20, 0.22, 0.18), "hat": (0.75, 0.25, 0.25), "hat_band": (0.92, 0.90, 0.86),
     "scarf": (0.80, 0.30, 0.28), "scarf_stripe": (0.95, 0.93, 0.88),
+    "accent": (0.85, 0.85, 0.82), "trim": (0.95, 0.94, 0.90), "gloves": (0.55, 0.20, 0.22),
 }
 # Thigh above this height ("legs"), knee and shin below ("shins"): shorts
 # colour only the thighs.
@@ -237,6 +248,431 @@ def scarf(m):
     builder.add_bmesh(end, m["scarf"], {"Chest": 1.0})
     for z in (1.16, 1.13):
         builder.add_bmesh(bc.tube([(Vector((0.038, -0.142, z)), 0.006), (Vector((0.098, -0.142, z)), 0.006)], 6), m["scarf_stripe"], {"Chest": 1.0})
+    return builder
+
+
+
+# --- Wardrobe garments ----------------------------------------------------------------
+# Everything worn over the body sits a little further out than what it can be
+# worn over, so two layers never share a surface (no flicker, no poking
+# through): body 0, prints and pockets +0.005..0.009, tie and collar +0.01,
+# jacket 0.016, coat 0.02, vest 0.024.
+
+FRONT = 0.0
+
+
+class Torso:
+    """Rays from the body's middle line to its surface (rest pose)."""
+
+    def __init__(self, kind):
+        self.bm = bc.skin_body(kind)
+        self.bm.normal_update()
+        self.tree = BVHTree.FromBMesh(self.bm)
+
+    def hit(self, z, angle, y=0.0):
+        """Surface point and outward normal at height z, angle 0 = front (-Y),
+        positive towards +X."""
+        direction = Vector((math.sin(angle), -math.cos(angle), 0.0))
+        location, normal, _, _ = self.tree.ray_cast(Vector((0.0, y, z)), direction)
+        if location is None:
+            return Vector((0.0, y, z)) + direction * 0.1, direction
+        if normal.dot(direction) < 0:
+            normal = -normal
+        return location, normal
+
+    def free(self):
+        self.bm.free()
+
+
+def surface_band(torso, z0, z1, offset, a0=-math.pi, a1=math.pi, segments=40, rows=2):
+    """A strip lying on the torso between heights z0 and z1, from angle a0
+    to a1 (a full ring when the span is 2 pi), `offset` out from the skin."""
+    bm = bmesh.new()
+    closed = abs((a1 - a0) - 2 * math.pi) < 1e-6
+    count = segments if closed else segments + 1
+    grid = []
+    for r in range(rows + 1):
+        z = z0 + (z1 - z0) * r / rows
+        row = []
+        for k in range(count):
+            a = a0 + (a1 - a0) * k / segments
+            p, n = torso.hit(z, a)
+            row.append(bm.verts.new(p + n * offset))
+        grid.append(row)
+    for r in range(rows):
+        for k in range(segments):
+            k1 = (k + 1) % count if closed else k + 1
+            bm.faces.new((grid[r][k], grid[r][k1], grid[r + 1][k1], grid[r + 1][k]))
+    # Edges facing out: the strip is seen from outside.
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for f in bm.faces:
+        c = f.calc_center_median()
+        if f.normal.dot(Vector((c.x, c.y, 0.0))) < 0:
+            f.normal_flip()
+    return bm
+
+
+def overlay(kind, m, offset, keep, material):
+    """The body's faces that `keep(centre, region_key)` accepts, pushed out
+    along their normals: jackets, coats, vests."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    body = bc.skin_body(kind)
+    chosen = set()
+    for f in body.faces:
+        c = f.calc_center_median()
+        a, b = bc.nearest_region(c, kind)
+        if keep(c, a.split(".")[0] + "-" + b.split(".")[0], creator_body_material(c, kind, m)):
+            chosen.add(f)
+    bmesh.ops.delete(body, geom=[f for f in body.faces if f not in chosen], context="FACES_ONLY")
+    bmesh.ops.delete(body, geom=[v for v in body.verts if not v.link_faces], context="VERTS")
+    body.normal_update()
+    for v in body.verts:
+        v.co += v.normal * offset
+    vmap = {}
+    for v in body.verts:
+        vmap[v] = builder.bm.verts.new(v.co)
+        builder.tags.append("jacket")
+    for f in body.faces:
+        nf = builder.bm.faces.new([vmap[v] for v in f.verts])
+        nf.material_index = builder.mat_index(material(f.calc_center_median()))
+        nf.smooth = True
+    body.free()
+    return builder
+
+
+ARMS = ("shoulder-elbow", "elbow-wrist", "wrist-handmid", "handmid-handtip")
+
+
+def _knobs(builder, torso, points, offset, radius, mat):
+    for z, a in points:
+        p, n = torso.hit(z, a)
+        builder.add_bmesh(bc.uv_sphere(p + n * offset, radius, (1, 1, 1), 8, 6), mat)
+
+
+def stripes(kind, m):
+    """Knitted stripes round the jumper's body."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    torso = Torso(kind)
+    for z in (1.04, 1.12, 1.20, 1.28):
+        builder.add_bmesh(surface_band(torso, z - 0.017, z + 0.017, 0.005), m["accent"])
+    torso.free()
+    return builder
+
+
+def festive(kind, m):
+    """A Christmas jumper: a wide coloured band across the chest with a row
+    of white snow dots and thin white lines above and below."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    torso = Torso(kind)
+    builder.add_bmesh(surface_band(torso, 1.165, 1.285, 0.005, rows=3), m["accent"])
+    for z in (1.15, 1.30):
+        builder.add_bmesh(surface_band(torso, z - 0.006, z + 0.006, 0.0062, rows=1), m["trim"])
+    # Small enough to stay under a jacket (0.016 out).
+    _knobs(builder, torso, [(1.225, 2 * math.pi * k / 18) for k in range(18)], 0.006, 0.008, m["trim"])
+    _knobs(builder, torso, [(1.09, 2 * math.pi * (k + 0.5) / 12) for k in range(12)], 0.003, 0.008, m["accent"])
+    torso.free()
+    return builder
+
+
+def turtleneck(m):
+    """A rolled collar up the neck."""
+    builder = TagBuilder()
+    builder.tag = "scarf"
+    neck = {"Neck": 0.6, "Chest": 0.4}
+    for z, r, t in ((1.415, 0.07, 0.024), (1.448, 0.064, 0.022), (1.478, 0.06, 0.02)):
+        ring = []
+        for k in range(24):
+            a = 2 * math.pi * k / 24
+            ring.append((Vector((math.sin(a) * r, math.cos(a) * r * 0.95 + 0.004, z - 0.006 * math.cos(a))), t))
+        builder.add_bmesh(_ring(ring), m["top"], neck)
+    return builder
+
+
+def sweatshirt(kind, m):
+    """A sweatshirt's front pocket, ribbed hem, round neck and drawstrings."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    torso = Torso(kind)
+    builder.add_bmesh(surface_band(torso, 1.02, 1.13, 0.008, -0.62, 0.62, 16, 2), m["top_dark"])
+    builder.add_bmesh(surface_band(torso, 0.985, 1.02, 0.006), m["top_dark"])
+    ring = []
+    for k in range(20):
+        a = 2 * math.pi * k / 20
+        ring.append((Vector((math.sin(a) * 0.075, math.cos(a) * 0.066 + 0.004, 1.415 - 0.01 * math.cos(a))), 0.013))
+    builder.add_bmesh(_ring(ring), m["top_dark"], {"Neck": 0.3, "Chest": 0.7})
+    for sx in (-1, 1):
+        top, n = torso.hit(1.385, sx * 0.25)
+        bottom, n2 = torso.hit(1.27, sx * 0.22)
+        builder.add_bmesh(bc.tube([(top + n * 0.012, 0.0045), (bottom + n2 * 0.012, 0.0045)], 6), m["trim"], {"Chest": 1.0})
+    torso.free()
+    return builder
+
+
+def shirt_collar(kind, m):
+    """A shirt's pointed collar and a row of small buttons."""
+    builder = TagBuilder()
+    builder.tag = "scarf"
+    torso = Torso(kind)
+    neck = {"Neck": 0.4, "Chest": 0.6}
+    ring = []
+    for k in range(20):
+        a = 2 * math.pi * k / 20
+        ring.append((Vector((math.sin(a) * 0.066, math.cos(a) * 0.06 + 0.006, 1.432 - 0.012 * math.cos(a))), 0.011))
+    builder.add_bmesh(_ring(ring), m["top"], neck)
+    for sx in (-1, 1):
+        flap = bc.uv_sphere(Vector((sx * 0.034, -0.072, 1.402)), 1.0, (0.034, 0.01, 0.026), 10, 6)
+        bmesh.ops.rotate(flap, cent=Vector((sx * 0.034, -0.072, 1.402)),
+                         matrix=Matrix.Rotation(math.radians(-sx * 30), 3, "Y") @ Matrix.Rotation(math.radians(-18), 3, "X"), verts=flap.verts)
+        builder.add_bmesh(flap, m["top"], neck)
+    _knobs(builder, torso, [(z, 0.0) for z in (1.33, 1.25, 1.17, 1.09)], 0.006, 0.007, m["trim"])
+    torso.free()
+    return builder
+
+
+def tie(kind, m):
+    """A tie down the front, from a knot under the collar."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    torso = Torso(kind)
+    bm = bmesh.new()
+    rows = []
+    steps = 10
+    for i in range(steps + 1):
+        z = 1.385 - (1.385 - 1.04) * i / steps
+        width = 0.03 + 0.04 * i / steps
+        p, n = torso.hit(z, 0.0)
+        side = Vector((1, 0, 0))
+        tip = 0.02 if i == steps else 0.0
+        rows.append([bm.verts.new(p + n * 0.011 - side * width / 2), bm.verts.new(p + n * 0.011 + Vector((0, 0, -tip))),
+                     bm.verts.new(p + n * 0.011 + side * width / 2)])
+    for i in range(steps):
+        for k in range(2):
+            bm.faces.new((rows[i][k], rows[i][k + 1], rows[i + 1][k + 1], rows[i + 1][k]))
+    for f in bm.faces:
+        if f.normal.y > 0:
+            f.normal_flip()
+    builder.add_bmesh(bm, m["accent"], {"Chest": 1.0})
+    knot_p, knot_n = torso.hit(1.392, 0.0)
+    builder.add_bmesh(bc.uv_sphere(knot_p + knot_n * 0.016, 0.018, (1.0, 0.7, 1.0), 10, 6), m["accent"], {"Chest": 1.0})
+    torso.free()
+    return builder
+
+
+def coat(kind, m):
+    """A long buttoned coat: the jumper area grown out, closed skirt to the
+    knee, a belt and big buttons."""
+    builder = overlay(kind, m, 0.02,
+                      lambda c, key, mat: mat in (m["top"], m["top_dark"]) and c.z < 1.445,
+                      lambda c: m["jacket"])
+    lower, rings = bc.cone((0, 0, 0.47), 0.29, 0.168, 0.56, 0.8, 32, 6)
+
+    def weights(co):
+        t = max(0.0, min(1.0, (1.0 - co.z) / 0.5))
+        side = "L" if co.x > 0 else "R"
+        leg = t * 0.55 * min(abs(co.x) / 0.12, 1.0)
+        return {"Hips": 1.0 - leg, "UpperLeg." + side: leg}
+    builder.tag = "skirt"
+    builder.add_bmesh(lower, m["jacket"], weights)
+    builder.tag = "jacket"
+    torso = Torso(kind)
+    builder.add_bmesh(surface_band(torso, 1.045, 1.075, 0.028), m["jacket_dark"])
+    _knobs(builder, torso, [(z, 0.0) for z in (1.32, 1.22, 1.13)], 0.028, 0.011, m["jacket_dark"])
+    for z in (0.92, 0.8):
+        r = 0.168 + (0.29 - 0.168) * (1.03 - z) / 0.56
+        builder.add_bmesh(bc.uv_sphere(Vector((0, -r * 0.8 - 0.006, z)), 0.011, (1, 1, 1), 8, 6), m["jacket_dark"], {"Hips": 1.0})
+    collar = []
+    for k in range(17):
+        a = 2 * math.pi * k / 16
+        collar.append((Vector((math.sin(a) * 0.086, math.cos(a) * 0.074 + 0.005, 1.4 - 0.012 * math.cos(a))), 0.018))
+    builder.add_bmesh(_ring(collar[:-1]), m["jacket"], {"Chest": 0.7, "Neck": 0.3})
+    torso.free()
+    return builder
+
+
+def vest(kind, m):
+    """A padded sleeveless vest with quilted lines, open down the front."""
+    shoulder = 0.12 if kind == "woman" else 0.14
+
+    def keep(c, key, mat):
+        if mat not in (m["top"], m["top_dark"]) or c.z > 1.43 or key in ARMS:
+            return False
+        if abs(c.x) > shoulder and c.z > 1.3:
+            return False
+        return not (abs(c.x) < 0.035 and c.y < 0)
+    builder = overlay(kind, m, 0.024, keep, lambda c: m["jacket"])
+    torso = Torso(kind)
+    for z in (1.1, 1.2, 1.3):
+        # Back and sides only, the front stays open.
+        builder.add_bmesh(surface_band(torso, z - 0.005, z + 0.005, 0.03, 0.42, 2 * math.pi - 0.42, 30, 1), m["jacket_dark"])
+    torso.free()
+    return builder
+
+
+def pleated_skirt(builder, m):
+    bm, rings = bc.cone((0, 0, 0.55), 0.262, 0.142, 0.46, 0.78, 32, 6)
+    for ring_index, ring in enumerate(rings[:-1]):
+        for k, v in enumerate(ring):
+            if k % 2:
+                f = 1.0 + 0.05 * (1.0 - ring_index / 6)
+                v.co.x *= f
+                v.co.y *= f
+    builder.add_bmesh(bm, m["bottom"], _skirt_weights(0.45))
+    band, _ = bc.cone((0, 0, 0.975), 0.15, 0.142, 0.06, 0.76, 28, 2)
+    builder.add_bmesh(band, m["top_dark"], {"Hips": 1.0})
+
+
+def long_skirt(builder, m):
+    bm, rings = bc.cone((0, 0, 0.13), 0.29, 0.142, 0.87, 0.78, 32, 10)
+    for k, v in enumerate(rings[0]):
+        v.co.z += math.sin(k * 2 * math.pi / len(rings[0]) * 6) * 0.008
+    builder.add_bmesh(bm, m["bottom"], _skirt_weights(0.87))
+    band, _ = bc.cone((0, 0, 0.975), 0.15, 0.142, 0.06, 0.76, 28, 2)
+    builder.add_bmesh(band, m["top_dark"], {"Hips": 1.0})
+
+
+def _skirt_weights(length):
+    def weights(co):
+        t = max(0.0, min(1.0, (1.0 - co.z) / length))
+        side = "L" if co.x > 0 else "R"
+        leg = t * 0.55 * min(abs(co.x) / 0.12, 1.0)
+        return {"Hips": 1.0 - leg, "UpperLeg." + side: leg}
+    return weights
+
+
+def santa_hat(m):
+    """A red Santa hat: the beanie's cap, a cone flopping to one side, a fur
+    band and a pompom."""
+    head_bone = {"Head": 1.0}
+    builder = TagBuilder()
+    builder.tag = "hat"
+    cap = bc.uv_sphere(HC + Vector((0, 0.008, 0.02)), 0.15, (1.06, 1.06, 1.08), 32, 18)
+    bc.cut_below_plane(cap, HC + Vector((0, -0.1, 0.05)), Vector((0, 0.42, 1)).normalized())
+    builder.add_bmesh(cap, m["hat"], head_bone)
+    builder.add_bmesh(bc.tube([(HC + Vector((0, 0.02, 0.12)), 0.115), (HC + Vector((0.04, 0.04, 0.21)), 0.08),
+                               (HC + Vector((0.11, 0.07, 0.26)), 0.045), (HC + Vector((0.19, 0.09, 0.22)), 0.018)], 14),
+                      m["hat"], head_bone)
+    builder.add_bmesh(_beanie_band(0.026), m["hat_band"], head_bone)
+    builder.add_bmesh(bc.uv_sphere(HC + Vector((0.205, 0.095, 0.2)), 0.035, (1, 1, 1), 12, 8), m["hat_band"], head_bone)
+    return builder
+
+
+def _beanie_band(thickness):
+    band = []
+    for k in range(32):
+        a = 2 * math.pi * k / 32
+        y = math.cos(a) * 0.15 + 0.008
+        z = 0.05 - 0.42 * (y + 0.1) + 0.01
+        f = math.sqrt(max(0.0, 1.0 - ((z - 0.02) / (0.15 * 1.08)) ** 2))
+        band.append((HC + Vector((math.sin(a) * 0.159 * f + math.sin(a) * 0.006, math.cos(a) * 0.159 * f + 0.008, z)), thickness))
+    return _ring(band)
+
+
+def beret(m):
+    """A soft beret tilted to one side, with a little stalk."""
+    head_bone = {"Head": 1.0}
+    builder = TagBuilder()
+    builder.tag = "hat"
+    centre = HC + Vector((0.022, 0.012, 0.105))
+    top = bc.uv_sphere(centre, 0.17, (1.05, 1.0, 0.45), 32, 14)
+    bmesh.ops.rotate(top, cent=centre, matrix=Matrix.Rotation(math.radians(-9), 3, "Y"), verts=top.verts)
+    builder.add_bmesh(top, m["hat"], head_bone)
+    builder.add_bmesh(bc.tube([(centre + Vector((-0.012, 0, 0.07)), 0.007), (centre + Vector((-0.012, 0, 0.095)), 0.005)], 6),
+                      m["hat"], head_bone)
+    return builder
+
+
+def annulus(centre, r_in, r_out, thickness, segments=40):
+    bm = bmesh.new()
+    rings = []
+    for r, dz in ((r_in, thickness / 2), (r_out, thickness / 2), (r_out, -thickness / 2), (r_in, -thickness / 2)):
+        rings.append([bm.verts.new(centre + Vector((math.cos(2 * math.pi * k / segments) * r,
+                                                    math.sin(2 * math.pi * k / segments) * r, dz)))
+                      for k in range(segments)])
+    for i in range(4):
+        r0, r1 = rings[i], rings[(i + 1) % 4]
+        for k in range(segments):
+            bm.faces.new((r0[k], r0[(k + 1) % segments], r1[(k + 1) % segments], r1[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def sun_hat(m):
+    """A straw-coloured sun hat: round crown, wide soft brim, ribbon."""
+    head_bone = {"Head": 1.0}
+    builder = TagBuilder()
+    builder.tag = "hat"
+    crown = bc.uv_sphere(HC + Vector((0, 0.008, 0.03)), 0.16, (1.04, 1.06, 0.95), 32, 18)
+    bc.cut_below_plane(crown, HC + Vector((0, 0, 0.026)), Vector((0, 0, 1)))
+    builder.add_bmesh(crown, m["hat"], head_bone)
+    # The brim starts inside the crown, so no gap shows between them.
+    brim = annulus(HC + Vector((0, 0.008, 0.032)), 0.14, 0.29, 0.008)
+    for v in brim.verts:
+        r = math.hypot(v.co.x, v.co.y - 0.008)
+        v.co.z -= max(0.0, r - 0.2) * 0.25
+    builder.add_bmesh(brim, m["hat"], head_bone)
+    ribbon = []
+    for k in range(32):
+        a = 2 * math.pi * k / 32
+        ribbon.append((HC + Vector((math.sin(a) * 0.164, math.cos(a) * 0.168 + 0.008, 0.052)), 0.013))
+    builder.add_bmesh(_ring(ribbon), m["hat_band"], head_bone)
+    return builder
+
+
+def earmuffs(m):
+    """Fluffy earmuffs on a band over the head."""
+    head_bone = {"Head": 1.0}
+    builder = TagBuilder()
+    builder.tag = "hat"
+    arc = []
+    for k in range(17):
+        a = math.pi * k / 16
+        arc.append((HAT_CENTRE + Vector((math.cos(a) * 0.158, 0.0, math.sin(a) * 0.158 - 0.01)), 0.011))
+    builder.add_bmesh(bc.tube(arc, 8), m["hat_band"], head_bone)
+    for sx in (1, -1):
+        builder.add_bmesh(bc.uv_sphere(HC + Vector((sx * 0.158, 0.008, -0.005)), 0.05, (0.6, 1.0, 1.05), 14, 10), m["hat"], head_bone)
+    return builder
+
+
+def boots(kind, m):
+    """Boot shafts up the shins, with a turned-down cuff."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    nodes, _ = bc.body_plan(kind)
+    for side in ("L", "R"):
+        ankle, ra = Vector(nodes["ankle." + side][0]), nodes["ankle." + side][1][0]
+        knee, rk = Vector(nodes["knee." + side][0]), nodes["knee." + side][1][0]
+
+        def at(z):
+            t = (z - ankle.z) / (knee.z - ankle.z)
+            return ankle.lerp(knee, t), ra + (rk - ra) * t
+        points = []
+        for z in (0.07, 0.12, 0.2, 0.28, 0.33):
+            c, r = at(z)
+            points.append((Vector((c.x, c.y + 0.004, z)), r + 0.016))
+        builder.add_bmesh(bc.tube(points, 16), m["shoes"])
+        c, r = at(0.335)
+        builder.add_bmesh(bc.tube([(Vector((c.x, c.y + 0.004, 0.315)), r + 0.024), (Vector((c.x, c.y + 0.004, 0.355)), r + 0.024)], 16),
+                          m["trim"])
+    return builder
+
+
+def mittens(kind, m):
+    """Knitted mittens over the hands, with cuffs."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    nodes, _ = bc.body_plan(kind)
+    for side in ("L", "R"):
+        wrist = Vector(nodes["wrist." + side][0])
+        mid = Vector(nodes["handmid." + side][0])
+        tip = Vector(nodes["handtip." + side][0])
+        r = nodes["handmid." + side][1][0]
+        builder.add_bmesh(bc.tube([(wrist.lerp(mid, -0.3), r * 0.95), (mid, r * 1.3), (tip, r * 1.05)], 12),
+                          m["gloves"], {"Hand." + side: 1.0})
+        builder.add_bmesh(bc.tube([(wrist.lerp(mid, -0.55), r * 1.15), (wrist.lerp(mid, -0.2), r * 1.15)], 12),
+                          m["trim"], {"Hand." + side: 0.5, "LowerArm." + side: 0.5})
     return builder
 
 
@@ -446,6 +882,23 @@ def build_set(kind):
     objects.append(make_object("Hat_beanie", beanie(m), rig, kind))
     objects.append(make_object("Hat_cap", cap(m), rig, kind))
     objects.append(make_object("Scarf", scarf(m), rig, kind))
+    # Wardrobe garments (scripts/player/character_look.gd shows them).
+    objects.append(make_object("Stripes", stripes(kind, m), rig, kind))
+    objects.append(make_object("Festive", festive(kind, m), rig, kind))
+    objects.append(make_object("Turtleneck", turtleneck(m), rig, kind))
+    objects.append(make_object("Sweatshirt", sweatshirt(kind, m), rig, kind))
+    objects.append(make_object("Collar", shirt_collar(kind, m), rig, kind))
+    objects.append(make_object("Tie", tie(kind, m), rig, kind))
+    objects.append(make_object("Coat", coat(kind, m), rig, kind))
+    objects.append(make_object("Vest", vest(kind, m), rig, kind))
+    objects.append(make_object("SkirtPleated", build_part(lambda b: pleated_skirt(b, m), "skirt"), rig, kind))
+    objects.append(make_object("SkirtLong", build_part(lambda b: long_skirt(b, m), "skirt"), rig, kind))
+    objects.append(make_object("Hat_santa", santa_hat(m), rig, kind))
+    objects.append(make_object("Hat_beret", beret(m), rig, kind))
+    objects.append(make_object("Hat_sunhat", sun_hat(m), rig, kind))
+    objects.append(make_object("Hat_earmuffs", earmuffs(m), rig, kind))
+    objects.append(make_object("Boots", boots(kind, m), rig, kind))
+    objects.append(make_object("Mittens", mittens(kind, m), rig, kind))
     return rig, objects
 
 

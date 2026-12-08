@@ -210,6 +210,7 @@ func _is_gameplay_input_blocked() -> bool:
 		or UIManager.is_account_panel_open()
 		or UIManager.is_material_panel_open()
 		or UIManager.is_design_studio_open()
+		or UIManager.is_wardrobe_open()
 		or interaction_hud.is_panel_open
 	)
 

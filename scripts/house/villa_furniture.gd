@@ -864,9 +864,6 @@ func _wardrobe(node: Node3D, size: Vector3, back: Vector3) -> void:
 	var door_width: float = local.x / float(doors)
 	for index: int in range(doors):
 		var x: float = -local.x / 2.0 + (float(index) + 0.5) * door_width
-		_box(body, "Door", Vector3(x, local.y / 2.0 + 0.03, front + 0.005), Vector3(door_width - 0.012, local.y - 0.16, 0.02), str(style[1]))
-		if str(node.name) == "wardrobe_master" and index == doors / 2:
-			_box(body, "DoorMirror", Vector3(x, local.y / 2.0 + 0.1, front + 0.017), Vector3(door_width - 0.12, local.y - 0.5, 0.006), "mirror")
 		# Doors pair up with their handles side by side; with an odd count the
 		# middle door stands alone, and the pairs either side stay matched.
 		var pair_index: int = index
@@ -877,8 +874,21 @@ func _wardrobe(node: Node3D, size: Vector3, back: Vector3) -> void:
 			if index > middle:
 				pair_index = index - middle - 1
 		var handle_side: float = 1.0 if (single or pair_index % 2 == 0) else -1.0
-		var handle_x: float = x + (door_width / 2.0 - 0.06) * handle_side
-		_box(body, "Handle", Vector3(handle_x, local.y * 0.52, front + 0.035), Vector3(0.015, 0.26, 0.02), "metal")
+		# Each door turns on a hinge at the edge away from its handle; the
+		# wardrobe screen (WardrobeStage) swings it open by "swing" radians'
+		# sign.
+		var hinge: Node3D = Node3D.new()
+		hinge.name = "DoorHinge%d" % index
+		hinge.position = Vector3(x - handle_side * door_width / 2.0, 0.0, front + 0.005)
+		hinge.set_meta("swing", -handle_side)
+		body.add_child(hinge)
+		var offset: Vector3 = Vector3(handle_side * door_width / 2.0, 0.0, 0.0)
+		_box(hinge, "Door", offset + Vector3(0.0, local.y / 2.0 + 0.03, 0.0), Vector3(door_width - 0.012, local.y - 0.16, 0.02), str(style[1]))
+		if str(node.name) == "wardrobe_master" and index == doors / 2:
+			_box(hinge, "DoorMirror", offset + Vector3(0.0, local.y / 2.0 + 0.1, 0.012), Vector3(door_width - 0.12, local.y - 0.5, 0.006), "mirror")
+		_box(hinge, "Handle", offset + Vector3((door_width / 2.0 - 0.06) * handle_side, local.y * 0.52, 0.03), Vector3(0.015, 0.26, 0.02), "metal")
+	body.set_meta("wardrobe_size", local)
+	body.set_meta("wardrobe_style", style)
 
 
 ## Open bookshelf: sides, back, shelves and rows of books with gaps and a few objects.
@@ -1197,7 +1207,7 @@ func _add_collision(node: Node3D, size: Vector3) -> void:
 		wardrobe.display_name = "Wardrobe"
 		wardrobe.interaction_prompt = "Change clothes"
 		wardrobe.add_to_group("wardrobes")
-		wardrobe.interacted.connect(func(_item: Interactable, _who: Node) -> void: UIManager.open_wardrobe())
+		wardrobe.interacted.connect(func(_item: Interactable, _who: Node) -> void: UIManager.open_wardrobe(node))
 		body = wardrobe
 	else:
 		body = StaticBody3D.new()

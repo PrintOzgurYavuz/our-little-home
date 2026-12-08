@@ -1,7 +1,16 @@
 extends Node
-## Screenshots of the wardrobe in the real house and of a character in the
-## new clothes, from behind and from the front. Never saves a look. Run windowed:
+## Screenshots of the wardrobe screen in the real house: the doors swinging
+## open, the catalogue in every category, a few outfits tried on and the
+## character turned around, and a second bedroom's wardrobe. Never saves a
+## look (closes with "cancel"). Run windowed:
 ##   godot --path . --scene res://tools/wardrobe_shot.tscn -- <output folder>
+
+const OUTFITS: Array = [
+	["winter", ["top_jumper_cream", "outer_coat_camel", "hat_beret_red", "scarf_striped_red"]],
+	["santa", ["bottom_long_skirt_plum", "top_festive_red_forest", "hat_santa_red", "shoes_boots_brown"]],
+	["office", ["top_shirt_tie_white_navy", "outer_vest_red"]],
+	["summer", ["top_stripes_navy_cream", "hat_sunhat_straw"]],
+]
 
 var _out: String
 
@@ -16,40 +25,59 @@ func _ready() -> void:
 	await _frames(10)
 	var player: PlayerController = get_tree().get_first_node_in_group("player") as PlayerController
 	player.set_physics_process(false)
-	var wardrobe: CharacterCreator = UIManager.open_wardrobe()
-	await _frames(30)
-	await _shot("wardrobe_open")
-	wardrobe.set_value("jacket", true)
-	wardrobe.set_value("hat", "beanie")
-	wardrobe.set_value("scarf", true)
-	wardrobe.set_value("colours/scarf", "#c95b8a")
-	await _frames(30)
-	await _shot("wardrobe_winter")
-	var tabs: TabContainer = wardrobe.find_child("Tabs", true, false) as TabContainer
-	(tabs.get_child(3) as ScrollContainer).scroll_vertical = 400
-	await _shot("wardrobe_scrolled")
-	var winter: Dictionary = wardrobe.look.duplicate(true)
-	wardrobe.close_creator(false)
-	var dress: Dictionary = CharacterLook.preset("freya")
-	dress["outfit"] = "dress"
-	dress["hat"] = "cap"
-	dress["colours"]["top"] = "#8a5a9e"
-	for item: Array in [["winter", winter], ["dress", dress]]:
-		player.avatar.set_look(item[1])
-		player.avatar.set_kind(Avatar.CUSTOM_KIND)
-		player.global_position = Vector3(8.0, 0.05, 20.0)
-		player.rotation.y = deg_to_rad(180.0)
-		player.set_third_person(true)
-		await _frames(30)
-		await _shot("worn_%s_behind" % item[0])
-		var front: Camera3D = Camera3D.new()
-		add_child(front)
-		var at: Vector3 = player.global_position
-		front.look_at_from_position(at + player.global_transform.basis.z * -2.6 + Vector3(0.0, 1.2, 0.0), at + Vector3(0.0, 0.95, 0.0), Vector3.UP)
-		front.make_current()
-		await _shot("worn_%s_front" % item[0])
-		front.queue_free()
-		player.camera.make_current()
+	var wardrobes: Array[Node] = get_tree().get_nodes_in_group("wardrobes")
+	print("WARDROBES ", wardrobes.size())
+	for index: int in mini(wardrobes.size(), 2):
+		var body: Interactable = wardrobes[index] as Interactable
+		player.global_position = body.global_position + Vector3(0.0, 0.05, 0.0)
+		await _frames(20)
+		body.interact(player)
+		await _frames(1)
+		var screen: WardrobeScreen = UIManager._wardrobe
+		# Halfway through the doors swinging.
+		var waited: int = 0
+		while screen.is_busy() and (screen.door_angles().is_empty() or absf(screen.door_angles()[0]) < 0.7) and waited < 240:
+			await _frames(1)
+			waited += 1
+		await _shot("w%d_doors_swinging" % index)
+		if screen.is_busy():
+			await screen.opened
+		await _frames(90)
+		await _shot("w%d_open_tops" % index)
+		if index == 0:
+			for key: String in WardrobeCatalogue.CATEGORIES:
+				if key == "tops":
+					continue
+				screen._show_category(key)
+				await _frames(90)
+				await _shot("w0_cat_%s" % key)
+			for outfit: Array in OUTFITS:
+				screen.undo()
+				for id: String in outfit[1]:
+					var item: Dictionary = WardrobeCatalogue.find(id)
+					if item.is_empty():
+						print("MISSING ITEM ", id)
+						continue
+					screen.wear(item)
+				await _frames(20)
+				await _shot("w0_outfit_%s_front" % outfit[0])
+				screen.turn(PI * 0.5)
+				await _frames(5)
+				await _shot("w0_outfit_%s_side" % outfit[0])
+				screen.turn(PI * 0.5)
+				await _frames(5)
+				await _shot("w0_outfit_%s_back" % outfit[0])
+				screen.turn(PI)
+			# A clash: a top over the long dress says what it takes off.
+			screen.undo()
+			screen.wear(WardrobeCatalogue.find("dress_long_dress_forest"))
+			screen._show_category("tops")
+			await _frames(60)
+			await _shot("w0_clash_labels")
+		screen.close(false)
+		await screen.closed
+		await _frames(10)
+		await _shot("w%d_closed" % index)
 	get_tree().quit()
 
 
