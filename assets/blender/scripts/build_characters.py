@@ -928,6 +928,46 @@ def jump_pose(t, holding):
     return rot, hips
 
 
+def rest_pose(t, mode):
+    """Sit (on a chair, seat about 0.48 m high), SitGround (on the floor,
+    legs out, leaning back on the hands) and Lie (on the back)."""
+    breath = math.sin(2 * math.pi * t)
+    rot = {}
+    if mode == "sit":
+        for side, sign in (("L", 1), ("R", -1)):
+            rot["UpperLeg." + side] = axis_rot("Y", 3 * sign) @ axis_rot("X", -88)
+            rot["LowerLeg." + side] = axis_rot("X", 94)
+            rot["Foot." + side] = axis_rot("X", -4)
+            # Hands resting on the thighs.
+            merge_side(rot, side, arms_down(sign, -14 + 1.2 * breath, -42))
+        rot["Spine"] = axis_rot("X", -2 + 0.8 * breath)
+        rot["Chest"] = axis_rot("X", -1.2 * breath)
+        rot["Head"] = axis_rot("Z", 5 * math.sin(2 * math.pi * t)) @ axis_rot("X", 2)
+        return rot, Vector((0, 0.06, -0.45 + 0.002 * breath))
+    if mode == "sitground":
+        for side, sign in (("L", 1), ("R", -1)):
+            rot["UpperLeg." + side] = axis_rot("Y", 6 * sign) @ axis_rot("X", -84)
+            rot["LowerLeg." + side] = axis_rot("X", 14)
+            rot["Foot." + side] = axis_rot("X", 8)
+            arms = arms_down(sign, 38, -4)
+            arms["UpperArm"] = axis_rot("Y", -8 * sign) @ arms["UpperArm"]
+            merge_side(rot, side, arms)
+        rot["Spine"] = axis_rot("X", 10 + 0.8 * breath)
+        rot["Chest"] = axis_rot("X", 4 - 1.2 * breath)
+        rot["Head"] = axis_rot("X", -10) @ axis_rot("Z", 6 * math.sin(2 * math.pi * t))
+        return rot, Vector((0, 0.04, -0.76 + 0.002 * breath))
+    # lie: on the back, the body turned about the pelvis to lie along +Y.
+    rot["Hips"] = axis_rot("X", -90)
+    for side, sign in (("L", 1), ("R", -1)):
+        rot["UpperLeg." + side] = axis_rot("Y", 4 * sign) @ axis_rot("X", -4)
+        rot["LowerLeg." + side] = axis_rot("X", 6)
+        rot["Foot." + side] = axis_rot("X", 30)
+        merge_side(rot, side, arms_down(sign, 1.0 * breath, -14))
+    rot["Chest"] = axis_rot("X", -1.5 * breath)
+    rot["Head"] = axis_rot("X", -12) @ axis_rot("Z", 4 * math.sin(2 * math.pi * t))
+    return rot, Vector((0, 0, -0.80))
+
+
 ANIMATIONS = [
     ("Idle", "idle", False, 72),
     ("Walk", "walk", False, 24),
@@ -937,6 +977,9 @@ ANIMATIONS = [
     ("HoldRun", "run", True, 19),
     ("Jump", "jump", False, 22),
     ("HoldJump", "jump", True, 22),
+    ("Sit", "sit", False, 96),
+    ("SitGround", "sitground", False, 96),
+    ("Lie", "lie", False, 96),
 ]
 
 
@@ -951,6 +994,8 @@ def build_animations(rig):
         for frame in list(range(0, frames, step)) + [frames]:
             if mode == "jump":
                 rotations, hips = jump_pose(frame / frames, holding)
+            elif mode in ("sit", "sitground", "lie"):
+                rotations, hips = rest_pose((frame % frames) / frames, mode)
             else:
                 rotations, hips = cycle_pose((frame % frames) / frames, mode, holding)
             set_pose(rig, rotations, hips)
@@ -1015,4 +1060,5 @@ def main():
     print("CHARACTERS_EXPORTED", results)
 
 
-main()
+if __name__ == "__main__":
+    main()
