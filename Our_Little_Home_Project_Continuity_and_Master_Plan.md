@@ -2710,3 +2710,37 @@ several Christmas tree choices in the house and some Christmas decoration.
 -   The music box, footsteps, paper and chime stay procedural.
 -   Test: `tests/sound_test.tscn`.
 
+### 8 December 2026 --- Neighbours, the family dog, crickets; test photos and letters removed
+
+-   Test data removed from this computer's own home (backup first:
+    `Desktop/OurLittleHome_save_backup_20261208`): all 17 test photos and
+    their files, and the test letters "Editor-created note" and "Birthday
+    note". The letter "bisiler" and the shared home's photos (also on the
+    server) were left as they are.
+-   Neighbours (`scripts/creatures/neighbour.gd`, `neighbourhood_people.gd`):
+    eight people within two blocks, using the player characters. Five walk
+    sidewalk loops (the home block both ways, the block across the main
+    street, the blocks east and west), now and then stopping to look around;
+    three stand in front of the nearest houses' doors. Close to the player
+    they stop and turn to them; E "Say hello" shows a short line above their
+    head (a few are about the dog when it is near). Far away (95 m) their
+    bodies are hidden and not animated. They are part of the town, so the
+    Home Studio hides them with it.
+-   The family dog (`scripts/creatures/family_dog.gd`, model
+    `assets/characters/dog.glb` from `assets/blender/scripts/build_dog.py`:
+    a golden dog with a red collar, animations Idle, Walk, Run, Sit, Wag).
+    It waits sitting by its kennel; when the player comes within 7 m it
+    follows them everywhere along their own footsteps (so never through a
+    wall), walks or runs depending on the distance, keeps about 1.7 m
+    behind, sits when the player stands still. E "Pet the dog": it wags and
+    often barks. It barks once at a neighbour walking by (within 9 m), gives
+    a happy welcome when the player comes back after a while, and if the
+    player is suddenly far away (more than 6 m in one step, or 30 m) it
+    appears just behind them. The player walks through it (its own physics
+    layer, seen by the interaction ray). Hidden while the Home Studio is
+    open.
+-   Crickets (CC0) in the garden shrubs: heard only close to a shrub
+    (within about 7 m), each shrub at a different point of the loop.
+-   Barks: rubberduck's creature pack, crickets: Wolfgang_ (both CC0,
+    `assets/CREDITS.md`).
+-   Test: `tests/creatures_test.tscn`.

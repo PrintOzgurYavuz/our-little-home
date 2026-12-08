@@ -118,6 +118,12 @@ func set_motion(horizontal_speed: float, on_floor: bool, direction: Vector3 = Ve
 		_target_facing = atan2(-direction.x, -direction.z)
 
 
+## Turns the body towards a direction (this node's own space) while standing.
+func face(direction: Vector3) -> void:
+	if direction.length_squared() > 0.0001 and not holding:
+		_target_facing = atan2(-direction.x, -direction.z)
+
+
 ## The owner took off: the jump animation starts at once instead of after
 ## AIR_DELAY.
 func jumped() -> void:

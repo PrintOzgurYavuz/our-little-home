@@ -1,0 +1,326 @@
+extends Node3D
+class_name FamilyDog
+## The family dog (assets/characters/dog.glb, built by
+## assets/blender/scripts/build_dog.py). Waits by its kennel until the player
+## comes near, then follows the player everywhere along the player's own
+## footsteps (so it never walks through walls), sits when the player stands
+## still, wags when petted (E) and barks at neighbours walking past outside.
+
+const SCENE_PATH: String = "res://assets/characters/dog.glb"
+## Physics layer of the dog's interaction body: the interaction ray sees it,
+## the player walks through it (a dog at your heels never blocks a door).
+const PET_LAYER: int = 1 << 6
+## Metres per cycle of the Walk / Run animations at speed 1 (build_dog.py).
+const WALK_SPEED_AT_SCALE_1: float = 0.8
+const RUN_SPEED_AT_SCALE_1: float = 3.8
+const RUN_FROM_SPEED: float = 2.0
+const BLEND_TIME: float = 0.2
+## The dog joins the player who comes this close.
+const JOIN_DISTANCE: float = 7.0
+## Keeps about this far behind the player.
+const HEEL_DISTANCE: float = 1.7
+const TRAIL_STEP: float = 0.5
+const TRAIL_MAX: int = 160
+## Farther than this (the player drove off, or was moved) the dog catches up
+## by appearing a little behind the player.
+const CATCH_UP_DISTANCE: float = 30.0
+const SIT_AFTER: float = 2.5
+const HAPPY_SECONDS: float = 2.6
+const BARK_AT_NEIGHBOUR_DISTANCE: float = 9.0
+const BARK_COOLDOWN: float = 18.0
+const TURN_SPEED: float = 8.0
+
+enum State { WAITING, FOLLOWING }
+
+var state: State = State.WAITING
+var home_position: Vector3 = Vector3.ZERO
+var home_facing: Vector3 = Vector3(1.0, 0.0, 0.0)
+var speed: float = 0.0
+var trail: PackedVector3Array = PackedVector3Array()
+var current_animation: String = ""
+
+var _model: Node3D
+var _animation_player: AnimationPlayer
+var _bark_player: AudioStreamPlayer3D
+var _pet_body: Interactable
+var _player: Node3D
+var _still_time: float = 0.0
+var _happy_left: float = 0.0
+var _bark_cooldown: float = 0.0
+var _barked_at: Dictionary = {}
+var _away_time: float = 0.0
+var _yaw: float = 0.0
+## The player jumped far at once: the dog appears behind them next frame.
+var _needs_catch_up: bool = false
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
+
+func setup(at: Vector3, facing: Vector3) -> void:
+	home_position = at
+	home_facing = facing.normalized() if facing.length_squared() > 0.0 else Vector3(1.0, 0.0, 0.0)
+	position = at
+	_yaw = atan2(home_facing.x, home_facing.z)
+
+
+func _ready() -> void:
+	add_to_group("family_dog")
+	_rng.randomize()
+	_build_model()
+	_pet_body = Interactable.new()
+	_pet_body.name = "PetBody"
+	_pet_body.display_name = "Dog"
+	_pet_body.interaction_prompt = "Pet the dog"
+	_pet_body.collision_layer = PET_LAYER
+	_pet_body.collision_mask = 0
+	var shape: CollisionShape3D = CollisionShape3D.new()
+	var box: BoxShape3D = BoxShape3D.new()
+	box.size = Vector3(0.42, 0.75, 1.0)
+	shape.shape = box
+	shape.position = Vector3(0.0, 0.42, 0.05)
+	_pet_body.add_child(shape)
+	add_child(_pet_body)
+	_pet_body.interacted.connect(_on_petted)
+	_bark_player = AudioStreamPlayer3D.new()
+	_bark_player.name = "Bark"
+	_bark_player.bus = AudioManager.SFX_BUS
+	_bark_player.unit_size = 5.0
+	_bark_player.max_distance = 60.0
+	_bark_player.volume_db = -6.0
+	_bark_player.position.y = 0.6
+	add_child(_bark_player)
+	_apply_yaw()
+	_play("Sit", true)
+
+
+func _build_model() -> void:
+	var scene: PackedScene = load(SCENE_PATH) as PackedScene
+	if scene == null:
+		push_error("Dog model '%s' is missing." % SCENE_PATH)
+		return
+	_model = scene.instantiate() as Node3D
+	_model.name = "Model"
+	add_child(_model)
+	var players: Array[Node] = _model.find_children("*", "AnimationPlayer", true, false)
+	if not players.is_empty():
+		_animation_player = players.front() as AnimationPlayer
+		for animation_name: StringName in _animation_player.get_animation_list():
+			_animation_player.get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR
+
+
+func is_following() -> bool:
+	return state == State.FOLLOWING
+
+
+## Wag and, now and then, a happy bark.
+func pet() -> void:
+	_happy_left = HAPPY_SECONDS
+	if _rng.randf() < 0.6:
+		bark()
+
+
+func bark() -> bool:
+	if _bark_player == null:
+		return false
+	var stream: AudioStream = SoundLibrary.dog_bark()
+	if stream == null:
+		return false
+	_bark_player.stream = stream
+	_bark_player.pitch_scale = _rng.randf_range(0.95, 1.08)
+	_bark_player.play()
+	_bark_cooldown = BARK_COOLDOWN
+	return true
+
+
+func _on_petted(_interactable: Interactable, _interactor: Node) -> void:
+	if state == State.WAITING:
+		_start_following()
+	pet()
+
+
+func _process(delta: float) -> void:
+	if AppManager.is_paused:
+		return
+	# The design studio takes its own pictures of the rooms: no dog in them.
+	visible = not UIManager.is_design_studio_open()
+	if not is_instance_valid(_player):
+		_player = get_tree().get_first_node_in_group("player") as Node3D
+	if _player == null:
+		_animate(0.0)
+		return
+	_bark_cooldown = maxf(0.0, _bark_cooldown - delta)
+	_happy_left = maxf(0.0, _happy_left - delta)
+	var player_position: Vector3 = _player.global_position
+	_record_trail(player_position)
+	var to_player: Vector3 = player_position - global_position
+	var flat_distance: float = Vector2(to_player.x, to_player.z).length()
+
+	if state == State.WAITING:
+		speed = 0.0
+		if flat_distance < JOIN_DISTANCE and absf(to_player.y) < 1.5:
+			_start_following()
+		else:
+			_turn_towards(home_facing, delta)
+			_animate(delta)
+			return
+
+	# Coming home after a while away: a happy welcome.
+	if flat_distance > 25.0:
+		_away_time += delta
+	elif _away_time > 20.0 and flat_distance < 8.0:
+		_away_time = 0.0
+		_happy_left = HAPPY_SECONDS
+		if _bark_cooldown <= 0.0:
+			bark()
+	elif flat_distance < 8.0:
+		_away_time = 0.0
+
+	if flat_distance > CATCH_UP_DISTANCE or _needs_catch_up:
+		_catch_up(player_position)
+		flat_distance = HEEL_DISTANCE
+	_follow(delta, player_position, flat_distance)
+	_bark_at_neighbours()
+	_animate(delta)
+
+
+func _start_following() -> void:
+	state = State.FOLLOWING
+	trail.clear()
+	_still_time = 0.0
+
+
+## Adds the player's position to the trail every TRAIL_STEP metres.
+func _record_trail(player_position: Vector3) -> void:
+	if trail.is_empty() or trail[trail.size() - 1].distance_to(player_position) >= TRAIL_STEP:
+		if not trail.is_empty() and trail[trail.size() - 1].distance_to(player_position) > 6.0:
+			# The player jumped far at once (a car, a menu): start a new trail,
+			# and the dog follows by appearing behind them, not through walls.
+			trail.clear()
+			_needs_catch_up = state == State.FOLLOWING
+		trail.append(player_position)
+		if trail.size() > TRAIL_MAX:
+			trail.remove_at(0)
+
+
+func _follow(delta: float, player_position: Vector3, flat_distance: float) -> void:
+	# Drop the points already reached, and any the dog is closer to the
+	# player than (it cut a corner the player also walked).
+	while trail.size() > 1 and _flat(trail[0] - global_position) < 0.35:
+		trail.remove_at(0)
+	if flat_distance <= HEEL_DISTANCE or trail.is_empty():
+		speed = move_toward(speed, 0.0, 8.0 * delta)
+		_still_time += delta
+		var look: Vector3 = player_position - global_position
+		if flat_distance < 3.0:
+			_turn_towards(look, delta)
+		return
+	_still_time = 0.0
+	var wanted_speed: float = clampf((flat_distance - HEEL_DISTANCE) * 1.7, 1.2, 6.2)
+	speed = move_toward(speed, wanted_speed, 9.0 * delta)
+	var step: float = speed * delta
+	var direction: Vector3 = Vector3.ZERO
+	while step > 0.0 and not trail.is_empty():
+		var target: Vector3 = trail[0]
+		var offset: Vector3 = target - global_position
+		var distance: float = offset.length()
+		if distance <= step:
+			global_position = target
+			step -= distance
+			if trail.size() > 1:
+				trail.remove_at(0)
+			else:
+				break
+			continue
+		direction = offset / distance
+		global_position += direction * step
+		step = 0.0
+		# Stop at heel distance even in the middle of a trail segment.
+		if _flat(player_position - global_position) <= HEEL_DISTANCE:
+			break
+	if direction != Vector3.ZERO:
+		_turn_towards(direction, delta)
+
+
+## Appears on the trail a little behind the player (out of view, usually).
+func _catch_up(player_position: Vector3) -> void:
+	var behind: Vector3 = player_position
+	if _player is Node3D:
+		behind = player_position + _player.global_transform.basis.z.normalized() * 2.0
+	# Prefer a recent trail point about two metres back: it is walkable.
+	for index: int in range(trail.size() - 1, -1, -1):
+		if trail[index].distance_to(player_position) >= 2.0:
+			behind = trail[index]
+			break
+	global_position = behind
+	trail.clear()
+	trail.append(player_position)
+	speed = 0.0
+	_needs_catch_up = false
+
+
+func _bark_at_neighbours() -> void:
+	if _bark_cooldown > 0.0:
+		return
+	for node: Node in get_tree().get_nodes_in_group("neighbours"):
+		var person: Node3D = node as Node3D
+		if person == null:
+			continue
+		var distance: float = _flat(person.global_position - global_position)
+		var key: int = person.get_instance_id()
+		if distance < BARK_AT_NEIGHBOUR_DISTANCE:
+			# Once per pass: the neighbour has to walk away before the next bark.
+			if not _barked_at.get(key, false):
+				_barked_at[key] = true
+				_happy_left = maxf(_happy_left, 1.0)
+				bark()
+				return
+		elif distance > BARK_AT_NEIGHBOUR_DISTANCE * 2.0:
+			_barked_at[key] = false
+
+
+func _turn_towards(direction: Vector3, delta: float) -> void:
+	if Vector2(direction.x, direction.z).length_squared() < 0.0001:
+		return
+	_yaw = lerp_angle(_yaw, atan2(direction.x, direction.z), clampf(delta * TURN_SPEED, 0.0, 1.0))
+	_apply_yaw()
+
+
+func _apply_yaw() -> void:
+	# The model faces +Z in Godot (Blender -Y), so yaw 0 looks along +Z.
+	if _model != null:
+		_model.rotation.y = _yaw
+
+
+func get_yaw() -> float:
+	return _yaw
+
+
+func _animate(_delta: float) -> void:
+	var wanted: String = "Idle"
+	var scale: float = 1.0
+	if speed > 0.15:
+		if speed < RUN_FROM_SPEED:
+			wanted = "Walk"
+			scale = clampf(speed / WALK_SPEED_AT_SCALE_1, 0.6, 2.4)
+		else:
+			wanted = "Run"
+			scale = clampf(speed / RUN_SPEED_AT_SCALE_1, 0.6, 1.7)
+	elif _happy_left > 0.0:
+		wanted = "Wag"
+	elif state == State.WAITING or _still_time > SIT_AFTER:
+		wanted = "Sit"
+	_play(wanted, false)
+	if _animation_player != null:
+		_animation_player.speed_scale = scale
+
+
+func _play(animation: String, immediate: bool) -> void:
+	if _animation_player == null or animation == current_animation:
+		return
+	if not _animation_player.has_animation(animation):
+		return
+	_animation_player.play(animation, 0.0 if immediate else BLEND_TIME)
+	current_animation = animation
+
+
+static func _flat(vector: Vector3) -> float:
+	return Vector2(vector.x, vector.z).length()

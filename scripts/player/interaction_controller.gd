@@ -2,7 +2,8 @@ extends Node3D
 class_name InteractionController
 
 const INTERACTION_DISTANCE: float = 3.0
-const INTERACTION_COLLISION_MASK: int = 3
+## Layers 1 and 2, plus the dog (which the player walks through).
+const INTERACTION_COLLISION_MASK: int = 3 | FamilyDog.PET_LAYER
 
 @onready var ray_cast: RayCast3D = $RayCast3D
 @onready var interaction_hud: InteractionHUD = $InteractionHUD

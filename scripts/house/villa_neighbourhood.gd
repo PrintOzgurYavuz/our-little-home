@@ -37,6 +37,9 @@ var house_count: int = 0
 ## Bodies of the neighbours' houses and garages as [Transform3D, size], so
 ## VillaExterior can make them solid (this node itself stays visual only).
 var solid_boxes: Array = []
+## In front of each neighbour's door: {"position": Vector3, "facing": Vector3}
+## (facing points at the street), for neighbours standing at home.
+var door_spots: Array[Dictionary] = []
 
 
 ## Z of the four east-west streets, north to south.
@@ -220,6 +223,7 @@ func _build_house(origin: Vector3, yaw: float, width: float, depth: float, setba
 
 	# Front door with a step and a small canopy.
 	var door_x: float = shift + _rng.randf_range(-width * 0.25, width * 0.25)
+	door_spots.append({"position": _house * Vector3(door_x, 0.04, front_z + 1.7), "facing": _house.basis * Vector3(0.0, 0.0, 1.0)})
 	_local("box", "wood_trim", Vector3(door_x, 1.25, front_z + 0.04), Vector3(1.05, 2.2, 0.1))
 	_local("box", "concrete", Vector3(door_x, 0.1, front_z + 0.45), Vector3(1.6, 0.2, 0.9))
 	_local("box", "white_paint", Vector3(door_x, 2.6, front_z + 0.45), Vector3(1.7, 0.1, 0.9))

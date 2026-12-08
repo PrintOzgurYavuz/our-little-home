@@ -112,6 +112,10 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Studio'da şehir sadece bahçe düzenlenirken görünüyor, odalarda gizli; fare yan panele geçince parlama kalkıyor (7 Aralık).
 - [x] Studio'da üst kat odasında alt kat duvarları görünmüyor (7 Aralık).
 - [x] İlk gerçek sesler (CC0, OpenGameArt): kapılar, araba kapısı, menü tıkları, bahçede kuşlar (içeride kısık), havuzda su (7 Aralık).
+- [x] Komşular: iki blok içinde 8 kişi (5 yürüyor, 3 kapı önünde), yakına gelince durup bakıyor, E ile selamlaşma (8 Aralık).
+- [x] Köpek: kulübenin önünde bekliyor, oyuncuyu her yerde takip ediyor, oturuyor, E ile sevilince kuyruk sallıyor, komşulara havlıyor (8 Aralık).
+- [x] Çalılarda cırcır böcekleri, sadece yakında duyuluyor (8 Aralık).
+- [x] Test fotoğrafları ve iki test mektubu silindi, yedek masaüstünde (8 Aralık).
 - [x] Merdiven altındaki duvar kaldırıldı; altı açık, eğimli boyalı alt yüzey var. Merdiven boşluğundaki duvar şeridi ve ince aralık kapatıldı (7 Aralık).
 - [x] Pergola masası başka bir masayla değişince etrafına sandalyeler geliyor; uzun masa örtüsü sığmazsa sadece örtü kalkıyor, vazo ve mumlar kalıyor (7 Aralık).
 - [x] Doğum günü hediyesi mutfaktaki yemek masasının üstünde; masa değişince onunla gidiyor (7 Aralık).

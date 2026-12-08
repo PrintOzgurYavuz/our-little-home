@@ -352,6 +352,8 @@ func _check_neighbourhood(site: Dictionary) -> void:
 	_check(neighbourhood.get_child_count() <= 120, "Neighbourhood parts should stay batched (got %d nodes)." % neighbourhood.get_child_count())
 	var plot_rect: Rect2 = neighbourhood.get("plot_area")
 	for child: Node in neighbourhood.get_children():
+		if child is NeighbourhoodPeople:
+			continue  # the neighbours themselves (creatures_test)
 		_check(child is MultiMeshInstance3D, "Neighbourhood node '%s' should be a MultiMesh batch." % child.name)
 		_check(child.find_children("*", "CollisionObject3D").is_empty(), "The neighbourhood must not add collision.")
 	var exterior: Node = neighbourhood.get_parent()

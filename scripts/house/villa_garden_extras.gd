@@ -28,6 +28,20 @@ var park: Rect2 = Rect2()
 
 
 ## plot_area: the garden in world X/Z; pergola: the pergola deck rect.
+const CRICKETS_DB: float = -10.0
+## Kennel position; its door faces +X (towards the house).
+const DOG_HOUSE_BASE: Vector3 = Vector3(-4.2, 0.0, 4.2)
+
+
+## Where the dog waits: in front of the kennel door, beside the bowls.
+func dog_spot() -> Vector3:
+	return to_global(DOG_HOUSE_BASE + Vector3(1.05, 0.0, 0.5))
+
+
+func dog_facing() -> Vector3:
+	return global_transform.basis * Vector3(1.0, 0.0, 0.0)
+
+
 func build(plot_area: Rect2, pergola: Rect2, driveway: Rect2) -> void:
 	plot = plot_area
 	park = _park_rect(plot_area)
@@ -35,7 +49,7 @@ func build(plot_area: Rect2, pergola: Rect2, driveway: Rect2) -> void:
 	_lounge_corner(Vector2(-3.25, -7.5))
 	_barbecue(Vector3(17.6, 0.0, -13.6))
 	_record_player_corner(Vector3(2.0, 0.0, -9.35))
-	_dog_house(Vector3(-4.2, 0.0, 4.2))
+	_dog_house(DOG_HOUSE_BASE)
 	_fence(driveway)
 	_park_access()
 	_garage()
@@ -317,6 +331,24 @@ func _fence(driveway: Rect2) -> void:
 		var radius: float = 0.55 + 0.15 * absf(sin(float(index) * 1.9))
 		var shrub: MeshInstance3D = _visual_sphere("Shrub", Vector3(spot.x, radius * 0.55, spot.y), radius, "foliage" if index % 3 else "foliage_light")
 		shrub.scale = Vector3(1.3, 0.8, 1.1)
+		_add_crickets(shrub, index)
+
+
+## Crickets chirping in a shrub, heard only close to it.
+func _add_crickets(shrub: Node3D, index: int) -> void:
+	var crickets: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
+	crickets.name = "Crickets"
+	crickets.add_to_group("villa_crickets")
+	crickets.stream = SoundLibrary.loop(SoundLibrary.CRICKETS)
+	crickets.bus = AudioManager.AMBIENCE_BUS
+	crickets.volume_db = CRICKETS_DB
+	crickets.unit_size = 1.2
+	crickets.max_distance = 7.0
+	crickets.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
+	shrub.add_child(crickets)
+	# Each shrub starts at a different place in the loop, so they never chirp in step.
+	if crickets.stream != null:
+		crickets.play(fmod(float(index) * 3.7, maxf(crickets.stream.get_length() - 0.5, 0.1)))
 
 
 func _fence_run(start: Vector2, end: Vector2) -> void:

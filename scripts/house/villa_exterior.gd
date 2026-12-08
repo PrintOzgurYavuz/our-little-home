@@ -51,6 +51,15 @@ func _ready() -> void:
 	add_child(neighbourhood)
 	neighbourhood.build(Rect2(-_origin, plot))
 	_build_neighbour_collision(neighbourhood, NEIGHBOURHOOD.walk_limits(Rect2(-_origin, plot)))
+	# Neighbours in the streets (hidden with the town in the design studio).
+	var people: NeighbourhoodPeople = NeighbourhoodPeople.new()
+	people.name = "People"
+	neighbourhood.add_child(people)
+	people.build(Rect2(-_origin, plot), neighbourhood.get("door_spots"))
+	var dog: FamilyDog = FamilyDog.new()
+	dog.name = "FamilyDog"
+	dog.setup(extras.dog_spot(), extras.dog_facing())
+	add_child(dog)
 
 
 func _load_layout() -> bool:

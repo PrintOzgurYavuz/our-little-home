@@ -1,0 +1,151 @@
+extends Node
+## Neighbours and the family dog: neighbours stand on sidewalks or at their
+## doors within two blocks, walk their loops, stop and greet the player; the
+## dog waits by its kennel, follows the player along their footsteps, sits,
+## wags when petted, barks at a neighbour passing by and catches up when
+## the player is far away. Crickets live in the garden shrubs.
+
+const NEIGHBOURHOOD = preload("res://scripts/house/villa_neighbourhood.gd")
+
+var _failures: int = 0
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _check(condition: bool, message: String) -> void:
+	if not condition:
+		_failures += 1
+		push_error(message)
+
+
+func _run() -> void:
+	var dog_scene: PackedScene = load(FamilyDog.SCENE_PATH) as PackedScene
+	_check(dog_scene != null, "The dog model should load.")
+	if dog_scene != null:
+		var model: Node = dog_scene.instantiate()
+		var players: Array[Node] = model.find_children("*", "AnimationPlayer", true, false)
+		_check(not players.is_empty(), "The dog should have animations.")
+		if not players.is_empty():
+			for animation_name: String in ["Idle", "Walk", "Run", "Sit", "Wag"]:
+				_check((players.front() as AnimationPlayer).has_animation(animation_name), "The dog needs a %s animation." % animation_name)
+		model.free()
+	for path: String in SoundLibrary.DOG_BARKS + [SoundLibrary.CRICKETS]:
+		var stream: AudioStream = load(path) as AudioStream
+		_check(stream != null and stream.get_length() > 0.0, "Sound %s should load." % path)
+	var crickets_loop: AudioStream = SoundLibrary.loop(SoundLibrary.CRICKETS)
+	_check(crickets_loop is AudioStreamMP3 and (crickets_loop as AudioStreamMP3).loop, "Crickets should loop.")
+
+	var game: Node = (load("res://scenes/main/game.tscn") as PackedScene).instantiate()
+	get_tree().root.add_child(game)
+	for i: int in 3:
+		await get_tree().physics_frame
+	var player: CharacterBody3D = game.get_node("Player") as CharacterBody3D
+
+	# --- Neighbours ---------------------------------------------------------
+	var people: Array[Node] = get_tree().get_nodes_in_group("neighbours")
+	_check(people.size() >= 8, "There should be at least eight neighbours, got %d." % people.size())
+	var exterior: Node = get_tree().get_first_node_in_group("villa_neighbourhood")
+	var area: Rect2 = exterior.get("plot_area") if exterior != null else Rect2()
+	var limits: Rect2 = NEIGHBOURHOOD.walk_limits(area)
+	var walkers: Array[Neighbour] = []
+	var standing: Array[Neighbour] = []
+	for node: Node in people:
+		var person: Neighbour = node as Neighbour
+		_check(limits.has_point(Vector2(person.global_position.x, person.global_position.z)), "%s should be within two blocks." % person.name)
+		_check(person.avatar != null and person.avatar.get_animation_name() != "", "%s should have an animated body." % person.name)
+		if person.is_walker():
+			walkers.append(person)
+			for point: Vector3 in person.route:
+				_check(limits.has_point(Vector2(point.x, point.z)), "%s's walk should stay within two blocks." % person.name)
+				_check(not area.has_point(Vector2(point.x, point.z)), "%s should not walk through the garden." % person.name)
+		else:
+			standing.append(person)
+	_check(walkers.size() >= 5 and standing.size() >= 3, "Neighbours should walk and stand at home (%d, %d)." % [walkers.size(), standing.size()])
+
+	# A walker moves along its route when nobody is near.
+	player.global_position = Vector3(3.9, 0.1, 3.75)
+	var walker: Neighbour = walkers[0]
+	var before: Vector3 = walker.global_position
+	await get_tree().create_timer(0.6).timeout
+	_check(walker.global_position.distance_to(before) > 0.3, "A walker should walk.")
+	_check(walker.avatar.get_animation_name() == "Walk", "A walker should play the walk animation, got %s." % walker.avatar.get_animation_name())
+	# Standing in its way stops it; greeting it makes it talk.
+	var ahead: Vector3 = walker.global_position + (walker.route[walker._target_index] - walker.global_position).normalized() * 1.5
+	player.global_position = ahead + Vector3(0.0, 0.05, 0.0)
+	await get_tree().physics_frame
+	await get_tree().process_frame
+	var stopped_at: Vector3 = walker.global_position
+	await get_tree().create_timer(0.4).timeout
+	_check(walker.is_stopped and walker.global_position.distance_to(stopped_at) < 0.05, "A walker should stop beside the player.")
+	walker.body.interact(player)
+	_check(walker.is_talking and walker.speech.visible and walker.speech.text != "", "Greeting a neighbour should make them say something.")
+	_check(walker.body.collision_layer & 1 != 0, "Neighbours should be solid and seen by the interaction ray.")
+
+	# --- The dog -------------------------------------------------------------
+	var dog: FamilyDog = get_tree().get_first_node_in_group("family_dog") as FamilyDog
+	_check(dog != null, "The garden should have the family dog.")
+	if dog != null:
+		_check(not dog.is_following(), "The dog waits by its kennel at first.")
+		_check(dog.global_position.distance_to(dog.home_position) < 0.01, "The dog starts by the kennel.")
+		_check(dog.current_animation == "Sit", "The waiting dog sits, got %s." % dog.current_animation)
+		var controller: Node = game.find_child("InteractionController", true, false)
+		_check(int(controller.get("INTERACTION_COLLISION_MASK")) & FamilyDog.PET_LAYER != 0, "The interaction ray should see the dog.")
+		_check(int(player.collision_mask) & FamilyDog.PET_LAYER == 0, "The player should walk through the dog.")
+		# The player comes near: the dog joins and follows along the footsteps.
+		var home: Vector3 = dog.home_position
+		player.global_position = home + Vector3(3.0, 0.05, 0.0)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_check(dog.is_following(), "The dog should join the player who comes near.")
+		var path: Array[Vector3] = [home + Vector3(5.0, 0.05, 0.0), home + Vector3(7.0, 0.05, 0.0), home + Vector3(9.0, 0.05, 0.0), home + Vector3(9.0, 0.05, 3.0)]
+		for point: Vector3 in path:
+			player.global_position = point
+			await get_tree().create_timer(0.3).timeout
+		_check(dog.speed > 0.5 and (dog.current_animation == "Walk" or dog.current_animation == "Run"), "The dog should move after the player (%s, %.2f)." % [dog.current_animation, dog.speed])
+		await get_tree().create_timer(6.0).timeout
+		var gap: float = Vector2(dog.global_position.x - player.global_position.x, dog.global_position.z - player.global_position.z).length()
+		_check(gap < 2.3 and gap > 0.8, "The dog should catch up and stay at heel, gap %.2f." % gap)
+		_check(dog.current_animation == "Sit", "The dog sits when the player stands still, got %s." % dog.current_animation)
+		# Off the trail: the dog walks the corner the player walked, not across it.
+		# (The last points were along +X then +Z: the dog came along +Z.)
+		dog.pet()
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_check(dog.current_animation == "Wag", "Petting makes the dog wag, got %s." % dog.current_animation)
+		# A neighbour walking past makes it bark (once per pass).
+		dog._bark_cooldown = 0.0
+		dog._barked_at.clear()
+		var passer: Neighbour = walkers[1]
+		var passer_route: PackedVector3Array = passer.route
+		passer.route = PackedVector3Array([dog.global_position + Vector3(3.0, 0.0, 0.0), dog.global_position + Vector3(3.0, 0.0, 0.5)])
+		passer.position = passer.route[0]
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_check(dog._bark_cooldown > 0.0, "The dog should bark at a neighbour walking past.")
+		passer.route = passer_route
+		passer.position = passer_route[0]
+		# The player far away: the dog appears just behind them.
+		player.global_position = Vector3(23.6, 0.1, -11.8)
+		await get_tree().create_timer(0.25).timeout
+		player.global_position = Vector3(23.6, 0.1, -13.0)
+		await get_tree().create_timer(0.25).timeout
+		var far_gap: float = dog.global_position.distance_to(player.global_position)
+		_check(far_gap < 6.0, "The dog should catch up with a player far away, gap %.2f." % far_gap)
+
+	# --- Crickets ------------------------------------------------------------
+	var crickets: Array[Node] = get_tree().get_nodes_in_group("villa_crickets")
+	_check(crickets.size() >= 8, "Garden shrubs should have crickets, got %d." % crickets.size())
+	for node: Node in crickets:
+		var sound: AudioStreamPlayer3D = node as AudioStreamPlayer3D
+		_check(sound.playing and sound.max_distance <= 8.0, "Crickets should play and only be heard near the shrub.")
+		break
+
+	game.queue_free()
+	await get_tree().process_frame
+	if _failures == 0:
+		print("Creature tests passed.")
+	else:
+		print("Creature tests failed with %d error(s)." % _failures)
+	get_tree().quit(1 if _failures > 0 else 0)

@@ -23,6 +23,11 @@ const UI_CLICKS: Array[String] = [
 const UI_SELECT: String = "res://assets/audio/ui/select_002.ogg"
 const BIRDS: String = "res://assets/audio/ambience/birds.ogg"
 const POOL_WATER: String = "res://assets/audio/ambience/pool_water.ogg"
+const CRICKETS: String = "res://assets/audio/ambience/crickets.mp3"
+const DOG_BARKS: Array[String] = [
+	"res://assets/audio/animals/barking_01.ogg",
+	"res://assets/audio/animals/barking_02.ogg",
+]
 
 
 static func door(opening: bool) -> AudioStream:
@@ -31,6 +36,10 @@ static func door(opening: bool) -> AudioStream:
 
 static func car_door(opening: bool) -> AudioStream:
 	return _load(CAR_OPEN if opening else CAR_CLOSE)
+
+
+static func dog_bark() -> AudioStream:
+	return _pick(DOG_BARKS)
 
 
 static func ui_click() -> AudioStream:
@@ -46,6 +55,8 @@ static func loop(path: String) -> AudioStream:
 	var stream: AudioStream = _load(path)
 	if stream is AudioStreamOggVorbis:
 		(stream as AudioStreamOggVorbis).loop = true
+	elif stream is AudioStreamMP3:
+		(stream as AudioStreamMP3).loop = true
 	return stream
 
 
