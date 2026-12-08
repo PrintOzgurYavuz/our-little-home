@@ -346,9 +346,45 @@ def cut_below_plane(bm, point, normal):
 
 # --- Body ----------------------------------------------------------------------------
 
+_SKIN_CACHE = {}
+
+# Material borders of the painted-on clothes (the jumper's cuffs and neck,
+# trouser waist, shorts, shoes): the body is cut along them so every border
+# is a clean line instead of a staircase of faces.
+CUFF_SKIN = 0.035    # bare wrist below the sleeve, along the forearm
+CUFF_BAND = 0.06     # the darker cuff band ends here
+NECK_LINE = 1.43
+WAIST_LINE = 1.0
+SHOE_LINE = 0.125
+SHORTS_LINE = 0.6
+
+
+def _forearm(kind, side):
+    nodes, _ = body_plan(kind)
+    wrist = Vector(nodes["wrist." + side][0])
+    elbow = Vector(nodes["elbow." + side][0])
+    return wrist, (elbow - wrist).normalized()
+
+
 def skin_body(kind):
+    """The smooth body (rest pose) as a new bmesh: a Skin modifier on the
+    stick figure, subdivided, shaped (bust, glutes, calves, shoulders),
+    without hands (build_hand adds modelled ones) and cut along the
+    clothes' borders. Built once per frame, copied after that."""
+    if kind not in _SKIN_CACHE:
+        _SKIN_CACHE[kind] = _make_skin_body(kind)
+    return _SKIN_CACHE[kind].copy()
+
+
+def _make_skin_body(kind):
     nodes, edges = body_plan(kind)
-    names = list(nodes)
+    # The modelled hand (build_hand) replaces the skin's hand: the skin goes
+    # on past the wrist only as a thin stub that tapers into the palm, so
+    # forearm and palm meet without a seam.
+    names = [n for n in nodes if not n.startswith("handtip")]
+    for side in ("L", "R"):
+        nodes["handmid." + side] = (nodes["handmid." + side][0], (0.011, 0.008))
+    edges = [(a, b) for a, b in edges if a in names and b in names]
     mesh = bpy.data.meshes.new(kind + "_skin_src")
     mesh.from_pydata([nodes[n][0] for n in names], [(names.index(a), names.index(b)) for a, b in edges], [])
     obj = bpy.data.objects.new(kind + "_skin_src", mesh)
@@ -371,7 +407,331 @@ def skin_body(kind):
     bpy.data.objects.remove(obj)
     bpy.data.meshes.remove(mesh)
     bpy.data.meshes.remove(result)
+    sculpt_body(bm, kind)
+    cut_clothes_lines(bm, kind)
     return bm
+
+
+def _bump(p, centre, radius):
+    return math.exp(-((p - centre).length / radius) ** 2)
+
+
+def sculpt_body(bm, kind):
+    """Soft anatomy on the tube body: bust or chest, glutes, calves, knees,
+    shoulder caps and a narrower waist; small, smooth pushes only."""
+    w = kind == "woman"
+    nodes, _ = body_plan(kind)
+    for v in bm.verts:
+        co = v.co.copy()
+        a, b = nearest_region(co, kind)
+        key = a.split(".")[0] + "-" + b.split(".")[0]
+        push = Vector((0, 0, 0))
+        torso = key in ("pelvis-waist", "waist-chest", "chest-upper", "upper-neck", "pelvis-hip")
+        if torso and abs(co.x) < 0.16:
+            if co.y < 0:
+                # Bust (or chest) in front.
+                for sx in (1, -1):
+                    if w:
+                        k = _bump(Vector((co.x, 0, co.z)), Vector((sx * 0.068, 0, 1.245)), 0.058)
+                        push.y -= 0.03 * k
+                        push.z -= 0.006 * k
+                    else:
+                        push.y -= 0.009 * _bump(Vector((co.x, 0, co.z)), Vector((sx * 0.075, 0, 1.29)), 0.07)
+                # A little belly roundness below the navel.
+                push.y -= 0.006 * _bump(Vector((co.x, 0, co.z)), Vector((0, 0, 0.98)), 0.07)
+            else:
+                # Glutes and the small of the back.
+                for sx in (1, -1):
+                    push.y += (0.026 if w else 0.018) * _bump(Vector((co.x, 0, co.z)), Vector((sx * 0.062, 0, 0.86)), 0.075)
+                push.y -= 0.008 * _bump(Vector((co.x, 0, co.z)), Vector((0, 0, 1.06)), 0.06)
+                # Shoulder blades.
+                for sx in (1, -1):
+                    push.y += 0.006 * _bump(Vector((co.x, 0, co.z)), Vector((sx * 0.085, 0, 1.33)), 0.06)
+            if w and 1.0 < co.z < 1.16:
+                # Waist.
+                push.x -= co.x * 0.08 * math.sin((co.z - 1.0) / 0.16 * math.pi)
+        side = "L" if co.x >= 0 else "R"
+        sx = 1 if side == "L" else -1
+        if key in ("hip-knee", "knee-ankle"):
+            knee = Vector(nodes["knee." + side][0])
+            # Calf at the back, below the knee.
+            if co.y > 0:
+                push.y += (0.016 if w else 0.02) * math.exp(-((co.z - 0.34) / 0.09) ** 2) * min(1.0, co.y / 0.03)
+            # Knee cap.
+            push.y -= 0.007 * _bump(co, knee + Vector((0, -0.05, 0.0)), 0.045)
+            # Thighs a little fuller at the top, outer side.
+            if co.z > 0.62:
+                push.x += sx * 0.008 * math.exp(-((co.z - 0.78) / 0.12) ** 2) * max(0.0, (co.x * sx - abs(knee.x) + 0.04) / 0.08)
+        if key in ("upper-shoulder", "shoulder-elbow"):
+            sh = Vector(nodes["shoulder." + side][0])
+            outward = Vector((sx, 0, 0.35)).normalized()
+            rel = co - sh
+            if rel.dot(outward) > 0:
+                push += outward * (0.01 if w else 0.014) * _bump(co, sh + outward * 0.02, 0.07)
+        v.co = co + push
+    bm.normal_update()
+
+
+def cut_clothes_lines(bm, kind):
+    geom = lambda: bm.verts[:] + bm.edges[:] + bm.faces[:]
+    for z in (NECK_LINE, WAIST_LINE, SHOE_LINE, SHORTS_LINE):
+        bmesh.ops.bisect_plane(bm, geom=geom(), plane_co=Vector((0, 0, z)), plane_no=Vector((0, 0, 1)))
+    for side in ("L", "R"):
+        wrist, up = _forearm(kind, side)
+        for d in (CUFF_SKIN, CUFF_BAND):
+            point = wrist + up * d
+            bmesh.ops.bisect_plane(bm, geom=geom(), plane_co=point, plane_no=up)
+    bm.normal_update()
+
+
+# --- Hands ----------------------------------------------------------------------------
+
+def _frame_mesh(bm, origin, x_axis, y_axis, z_axis):
+    """Moves a bmesh built around the origin in its own axes into place."""
+    m = Matrix((
+        (x_axis.x, y_axis.x, z_axis.x, origin.x),
+        (x_axis.y, y_axis.y, z_axis.y, origin.y),
+        (x_axis.z, y_axis.z, z_axis.z, origin.z),
+        (0, 0, 0, 1)))
+    bmesh.ops.transform(bm, matrix=m, verts=bm.verts)
+    return bm
+
+
+def hand_axes(kind, side):
+    """The hand's frame in the rest pose: wrist point, along (towards the
+    finger tips), palm (out of the palm, towards the thigh) and front (the
+    thumb's side)."""
+    nodes, _ = body_plan(kind)
+    wrist = Vector(nodes["wrist." + side][0])
+    tip = Vector(nodes["handtip." + side][0])
+    along = (tip - wrist).normalized()
+    front = Vector((0, -1, 0))
+    palm = front.cross(along).normalized()
+    sx = 1 if side == "L" else -1
+    if palm.x * sx > 0:
+        palm = -palm
+    return wrist, along, palm, front
+
+
+def build_hand(kind, side):
+    """A modelled hand: a soft palm, four slightly curled fingers with
+    knuckles and nails' rounded tips, and a thumb with its pad. Relaxed,
+    palm towards the thigh, thumb forward. One bone (Hand) moves it."""
+    w = kind == "woman"
+    k = 0.9 if w else 1.0
+    wrist, along, palm, front = hand_axes(kind, side)
+    back = -palm
+
+    parts = []
+    # Palm: flattened, a little wider at the knuckles, its heel inside the
+    # wrist so a bent wrist shows no gap.
+    palm_c = wrist + along * 0.042 * k + palm * 0.002
+    parts.append(_frame_mesh(uv_sphere(Vector((0, 0, 0)), 1.0, (0.037 * k, 0.017 * k, 0.056 * k), 18, 14), palm_c, front, palm, along))
+    parts.append(_frame_mesh(uv_sphere(Vector((0, 0, 0)), 1.0, (0.036 * k, 0.0148 * k, 0.027 * k), 16, 10), wrist + along * 0.071 * k, front, palm, along))
+    # Thumb pad.
+    parts.append(_frame_mesh(uv_sphere(Vector((0, 0, 0)), 1.0, (0.017 * k, 0.014 * k, 0.03 * k), 12, 8),
+                             wrist + along * 0.035 * k - front * 0.022 * k + palm * 0.009 * k, front, palm, along))
+    curl = math.radians(14)
+    fingers = (  # offset across (front -), length, radius
+        (-0.025, 0.056, 0.0086),
+        (-0.0085, 0.063, 0.009),
+        (0.008, 0.06, 0.0086),
+        (0.0235, 0.047, 0.0076),
+    )
+    for across, length, radius in fingers:
+        length *= k
+        radius *= k
+        spread = Vector(front * (across * 0.25))
+        base = wrist + along * 0.078 * k + front * across * k + back * 0.001
+        points = [(base, radius * 1.05)]
+        direction = (along + spread).normalized()
+        p = base
+        for i, share in enumerate((0.42, 0.33, 0.25)):
+            bend = curl * (i + 1)
+            d = (direction * math.cos(bend) + palm * math.sin(bend)).normalized()
+            p = p + d * length * share
+            points.append((p, radius * (1.0 - 0.09 * (i + 1))))
+        parts.append(tube(points, 8, cap=False))
+        # Round tip and knuckle.
+        parts.append(uv_sphere(p, radius * 0.88, (1, 1, 1), 10, 8))
+        parts.append(uv_sphere(base + back * radius * 0.25, radius * 1.02, (1, 1, 1), 8, 6))
+    # Thumb: out from the palm's front edge, forward and across the palm.
+    t_base = wrist + along * 0.03 * k - front * 0.03 * k + palm * 0.006 * k
+    t_dir = (along * 0.55 - front * 0.5 + palm * 0.45).normalized()
+    t_mid = t_base + t_dir * 0.032 * k
+    t_dir2 = (along * 0.75 - front * 0.15 + palm * 0.62).normalized()
+    t_tip = t_mid + t_dir2 * 0.028 * k
+    parts.append(tube([(t_base, 0.0125 * k), (t_mid, 0.0105 * k), (t_tip, 0.0092 * k)], 8, cap=False))
+    parts.append(uv_sphere(t_tip, 0.0088 * k, (1, 1, 1), 8, 6))
+    return parts
+
+
+# --- Head and face -----------------------------------------------------------------------
+
+def _tag(builder, tag):
+    if hasattr(builder, "tags"):
+        builder.tag = tag
+
+
+def head_shape(hc):
+    """The head: an egg a little wider at the cheeks, a soft jaw and chin,
+    a flatter back and a slight brow; fine enough to shade smoothly."""
+    head = uv_sphere(hc, 0.125, (1.0, 0.96, 1.06), 48, 28)
+    for v in head.verts:
+        rel = v.co - hc
+        if rel.z < 0:
+            down = min(-rel.z / 0.13, 1.0)
+            k = 1.0 - down * 0.24
+            v.co.x = hc.x + rel.x * k
+            v.co.y = hc.y + rel.y * (1.0 - down * 0.08)
+            # Chin a little forward and rounder at the front.
+            if rel.y < 0:
+                v.co.y -= 0.006 * math.exp(-((rel.z + 0.1) / 0.035) ** 2) * math.exp(-(rel.x / 0.04) ** 2)
+        # Cheek fullness under the eyes.
+        for sx in (1, -1):
+            c = Vector((sx * 0.065, -0.09, -0.035))
+            d = (rel - c).length
+            if rel.y < 0:
+                v.co += Vector((sx * 0.3, -1.0, 0)).normalized() * 0.006 * math.exp(-(d / 0.04) ** 2)
+        # Eye sockets: a soft dip where the eyes sit, a brow above them.
+        if rel.y < -0.06:
+            for sx in (1, -1):
+                d = (Vector((rel.x, 0, rel.z)) - Vector((sx * 0.046, 0, 0.004))).length
+                v.co.y += 0.006 * math.exp(-(d / 0.024) ** 2)
+                d_brow = (Vector((rel.x, 0, rel.z)) - Vector((sx * 0.045, 0, 0.045))).length
+                v.co.y -= 0.004 * math.exp(-(d_brow / 0.03) ** 2)
+        # The nose bridge, a soft ridge down to the tip.
+        if rel.y < -0.08 and abs(rel.x) < 0.03:
+            along_nose = math.exp(-((rel.z + 0.012) / 0.018) ** 2)
+            v.co.y -= 0.0075 * along_nose * math.exp(-(rel.x / 0.009) ** 2)
+        # Back of the head a little flatter.
+        if rel.y > 0.06:
+            v.co.y = hc.y + 0.06 + (rel.y - 0.06) * 0.85
+    return head
+
+
+def eye_lid(c, rx, ry, rz, sx, tilt=0.0, columns=14, rows=5):
+    """The upper lid in front of an eye (an ellipsoid rx, ry, rz at c): a
+    patch of the ellipsoid's front from the lid's edge up to near its top,
+    and the lash line along the edge, thicker and lifted at the outer
+    corner."""
+    def edge_z(u):
+        return rz * (0.3 + 0.26 * (1.0 - u * u)) - rz * 0.08 * u * sx * (1.0 + tilt)
+
+    def front(x, z):
+        q = max(1e-4, 1.0 - (x / rx) ** 2 - (z / rz) ** 2)
+        return c + Vector((x, -ry * math.sqrt(q), z))
+
+    bm = bmesh.new()
+    grid = []
+    for i in range(columns + 1):
+        u = -1.0 + 2.0 * i / columns
+        x = u * rx * 0.97
+        top = rz * math.sqrt(max(0.0, 1.0 - (x / rx) ** 2)) * 0.97
+        z0 = min(edge_z(u), top - 0.001)
+        grid.append([bm.verts.new(front(x, z0 + (top - z0) * j / rows)) for j in range(rows + 1)])
+    for i in range(columns):
+        for j in range(rows):
+            f = bm.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
+            if f.normal.y > 0:
+                f.normal_flip()
+    lash_points = []
+    for i in range(columns + 1):
+        u = -1.0 + 2.0 * i / columns
+        outer = (u * sx + 1.0) / 2.0
+        p = grid[i][0].co + Vector((0, -0.0012, 0))
+        p.z += outer ** 3 * 0.0025
+        lash_points.append((p, 0.0008 + 0.0016 * outer))
+    return bm, tube(lash_points, 6)
+
+
+BLUSH = (1.0, 0.8, 0.77)
+
+
+def add_blush(obj, hc, skin_names=("skin",)):
+    """Vertex colours: white everywhere, a soft warm blush on the cheeks of
+    the skin (multiplied with the skin colour in the game), instead of
+    stuck-on cheek discs."""
+    mesh = obj.data
+    skin_slots = {i for i, m in enumerate(mesh.materials) if m is not None and any(m.name == n or m.name.endswith("_" + n) for n in skin_names)}
+    on_skin = set()
+    for poly in mesh.polygons:
+        if poly.material_index in skin_slots:
+            on_skin.update(poly.vertices)
+    attribute = mesh.color_attributes.new("Col", "BYTE_COLOR", "POINT")
+    centres = [hc + Vector((sx * 0.066, -0.1, -0.036)) for sx in (1, -1)]
+    for v in mesh.vertices:
+        k = 0.0
+        if v.index in on_skin and v.co.z > 1.5 and v.co.y < -0.04:
+            for c in centres:
+                d = (v.co - c)
+                k = max(k, math.exp(-((d.x / 0.03) ** 2 + (d.z / 0.022) ** 2 + (d.y / 0.04) ** 2)))
+        colour = [1.0 + (b - 1.0) * k for b in BLUSH]
+        attribute.data[v.index].color = (*colour, 1.0)
+    mesh.color_attributes.active_color = attribute
+
+
+def build_face(builder, hc, mats, eye_height=1.0, nose=(1.0, 1.0), lips_size=1.0, eye_tilt=0.0):
+    """Ears, eyes (white, iris, pupil, two highlights, upper lid and lash
+    line), brows, cheeks, nose and lips. mats: skin, eye_white, eyes, hair,
+    cheek, lips, lash. Parts are tagged for the creator's shape keys
+    (ear.L/R, eye.L/R, brow.L/R, cheek, nose, mouth)."""
+    head_bone = {"Head": 1.0}
+    nose_x, nose_z = nose
+    for sx in (1, -1):
+        side = "L" if sx > 0 else "R"
+        _tag(builder, "ear." + side)
+        ear_c = hc + Vector((sx * 0.122, 0.005, -0.005))
+        builder.add_bmesh(uv_sphere(ear_c, 0.03, (0.42, 0.8, 1.15), 14, 10), mats["skin"], head_bone)
+        # The ear's rim, a curl round the back edge.
+        rim = [(ear_c + Vector((sx * 0.005, 0.012 * math.sin(a), 0.032 * math.cos(a))), 0.0055)
+               for a in [math.radians(x) for x in range(-10, 200, 30)]]
+        builder.add_bmesh(tube(rim, 6), mats["skin"], head_bone)
+        _tag(builder, "eye." + side)
+        eye_c = hc + Vector((sx * 0.046, -0.109, 0.004))
+        eh = 1.15 * eye_height
+        builder.add_bmesh(uv_sphere(eye_c, 0.022, (1.0, 0.42, eh), 18, 12), mats["eye_white"], head_bone)
+        iris_c = eye_c + Vector((sx * -0.001, -0.0074, -0.002))
+        builder.add_bmesh(uv_sphere(iris_c, 0.0158, (0.95, 0.34, 1.08 * eye_height), 18, 12), mats["eyes"], head_bone)
+        builder.add_bmesh(uv_sphere(iris_c + Vector((0, -0.0036, 0)), 0.0082, (1.0, 0.3, 1.05 * eye_height), 12, 8), mats["lash"], head_bone)
+        builder.add_bmesh(uv_sphere(iris_c + Vector((sx * -0.0052, -0.0052, 0.0068 * eye_height)), 0.0042, (1, 0.45, 1), 8, 6), mats["eye_white"], head_bone)
+        builder.add_bmesh(uv_sphere(iris_c + Vector((sx * 0.0048, -0.0052, -0.006 * eye_height)), 0.0019, (1, 0.45, 1), 6, 4), mats["eye_white"], head_bone)
+        # Upper lid: a skin cap over the top of the eye whose edge arches
+        # over the iris (higher in the middle), lined with lashes.
+        lid, lash = eye_lid(eye_c, 0.022 * 1.07, 0.022 * 0.42 * 1.12, 0.022 * eh * 1.05, sx, eye_tilt)
+        builder.add_bmesh(lid, mats["skin"], head_bone)
+        builder.add_bmesh(lash, mats["lash"], head_bone)
+        _tag(builder, "brow." + side)
+        brow = tube([
+            (eye_c + Vector((sx * -0.021, -0.008, 0.036)), 0.0042),
+            (eye_c + Vector((sx * -0.008, -0.01, 0.042)), 0.0052),
+            (eye_c + Vector((sx * 0.008, -0.009, 0.045)), 0.0048),
+            (eye_c + Vector((sx * 0.022, -0.004, 0.041)), 0.0034),
+            (eye_c + Vector((sx * 0.03, 0.0, 0.035)), 0.0018),
+        ], 8)
+        bmesh.ops.scale(brow, vec=(1.0, 0.55, 0.75), space=Matrix.Translation(-(eye_c + Vector((0, -0.008, 0.042)))), verts=brow.verts)
+        builder.add_bmesh(brow, mats["hair"], head_bone)
+    _tag(builder, "nose")
+    nose_c = hc + Vector((0, -0.128, -0.028))
+    builder.add_bmesh(uv_sphere(nose_c + Vector((0, 0.001, 0.003)), 0.0112, (0.95 * nose_x, 0.85, 1.15 * nose_z), 16, 12), mats["skin"], head_bone)
+    for sx in (1, -1):
+        builder.add_bmesh(uv_sphere(nose_c + Vector((sx * 0.0082 * nose_x, 0.0058, -0.0042)), 0.0054, (1.0, 0.8, 0.75), 10, 8), mats["skin"], head_bone)
+    _tag(builder, "mouth")
+    upper, lower = [], []
+    for i in range(9):
+        t = (i / 8.0) * 2 - 1
+        bow = 0.0012 * math.exp(-((abs(t) - 0.28) / 0.18) ** 2)
+        upper.append((hc + Vector((t * 0.0225, -0.1238 + abs(t) * 0.004, -0.0588 + t * t * 0.0065 + bow)), (0.0028 + 0.0012 * (1 - t * t)) * lips_size))
+    for i in range(7):
+        t = (i / 6.0) * 2 - 1
+        lower.append((hc + Vector((t * 0.016, -0.1222 + abs(t) * 0.003, -0.0655 + t * t * 0.0045)), (0.0026 + 0.0024 * (1 - t * t)) * lips_size))
+    builder.add_bmesh(tube(upper, 8), mats["lips"], head_bone)
+    builder.add_bmesh(tube(lower, 8), mats["lips"], head_bone)
+    line = []
+    for i in range(9):
+        t = (i / 8.0) * 2 - 1
+        line.append((hc + Vector((t * 0.0215, -0.1249 + abs(t) * 0.0042, -0.0618 + t * t * 0.0068)), 0.0009))
+    builder.add_bmesh(tube(line, 5), mats["lash"], head_bone)
 
 
 def segment_distance(p, a, b):
@@ -397,25 +757,26 @@ def body_material(co, kind, mats, bare_legs=None):
     a, b = nearest_region(co, kind)
     key = a.split(".")[0] + "-" + b.split(".")[0]
     woman = kind == "woman" if bare_legs is None else bare_legs
-    if key in ("ankle-heel", "heel-toe") or co.z < 0.125:
+    if key in ("ankle-heel", "heel-toe") or co.z < SHOE_LINE:
         return mats["shoes"]
     if key in ("wrist-handmid", "handmid-handtip"):
         return mats["skin"]
-    if key in ("elbow-wrist",) and segment_distance(co, Vector(body_plan(kind)[0][a][0]), Vector(body_plan(kind)[0][b][0])) >= 0:
+    if key in ("elbow-wrist",):
         # Sleeves end a little above the wrist, with a darker cuff.
-        wrist = Vector(body_plan(kind)[0][b][0])
-        if (co - wrist).length < 0.035:
+        wrist, up = _forearm(kind, a.split(".")[1] if "." in a else ("L" if co.x >= 0 else "R"))
+        along = (co - wrist).dot(up)
+        if along < CUFF_SKIN:
             return mats["skin"]
-        if (co - wrist).length < 0.06:
+        if along < CUFF_BAND:
             return mats["top_dark"]
         return mats["top"]
     if key == "upper-neck":
-        return mats["skin"] if co.z > 1.43 else mats["top_dark"]
+        return mats["skin"] if co.z > NECK_LINE else mats["top_dark"]
     if key in ("hip-knee", "knee-ankle"):
         if woman:
             return mats["skin"]
         return mats["bottom"]
-    if key in ("pelvis-hip", "pelvis-waist") and co.z < 1.0:
+    if key in ("pelvis-hip", "pelvis-waist") and co.z < WAIST_LINE:
         return mats["bottom"]
     return mats["top"]
 
@@ -431,6 +792,7 @@ def build_character(char_id):
     mats = {name: make_material("%s_%s" % (char_id, name), rgb, 0.85 if name not in ("eyes", "lips") else 0.4)
             for name, rgb in look.items()}
     mats["white"] = make_material(char_id + "_eye_white", (0.98, 0.97, 0.95), 0.3)
+    mats["lash"] = make_material(char_id + "_lash", (0.07, 0.05, 0.045), 0.6)
     builder = Builder()
 
     # Body: one smooth piece, coloured by region.
@@ -448,43 +810,17 @@ def build_character(char_id):
         nf.smooth = True
     body.free()
 
-    head_bone = {"Head": 1.0}
     hc = Vector((0, 0, 1.635))
-    # Head: slightly wide, rounded chin.
-    head = uv_sphere(hc, 0.125, (1.0, 0.96, 1.06), 32, 18)
-    for v in head.verts:
-        # Narrow the jaw and flatten the back a little.
-        rel = v.co - hc
-        if rel.z < 0:
-            k = 1.0 - min(-rel.z / 0.13, 1.0) * 0.22
-            v.co.x = hc.x + rel.x * k
-            v.co.y = hc.y + rel.y * (1.0 - min(-rel.z / 0.13, 1.0) * 0.08)
-    builder.add_bmesh(head, mats["skin"], head_bone)
-    # Ears.
-    for sx in (1, -1):
-        builder.add_bmesh(uv_sphere(hc + Vector((sx * 0.122, 0.005, -0.005)), 0.03, (0.45, 0.8, 1.15), 12, 8), mats["skin"], head_bone)
-    # Eyes: white, iris, highlight; slightly large for a friendly look.
-    for sx in (1, -1):
-        eye_c = hc + Vector((sx * 0.046, -0.112, 0.004))
-        builder.add_bmesh(uv_sphere(eye_c, 0.024, (1.0, 0.45, 1.2 * eye_height), 16, 10), mats["white"], head_bone)
-        builder.add_bmesh(uv_sphere(eye_c + Vector((0, -0.007, -0.002)), 0.018, (0.95, 0.4, 1.15 * eye_height), 16, 10), mats["eyes"], head_bone)
-        builder.add_bmesh(uv_sphere(eye_c + Vector((sx * -0.005, -0.0145, 0.008)), 0.0055, (1, 0.5, 1), 8, 6), mats["white"], head_bone)
-        # Brows.
-        brow = tube([
-            (eye_c + Vector((sx * -0.022, -0.006, 0.040)), 0.0045),
-            (eye_c + Vector((sx * 0.002, -0.008, 0.047)), 0.0055),
-            (eye_c + Vector((sx * 0.026, -0.002, 0.042)), 0.004),
-        ], 6)
-        builder.add_bmesh(brow, mats["hair"], head_bone)
-        # Cheeks.
-        builder.add_bmesh(uv_sphere(hc + Vector((sx * 0.072, -0.095, -0.034)), 0.022, (1.0, 0.35, 0.6), 12, 8), mats["cheek"], head_bone)
-    # Nose and smile.
-    builder.add_bmesh(uv_sphere(hc + Vector((0, -0.128, -0.028)), 0.014, (1.0 * nose_x, 0.8, 0.9 * nose_z), 12, 8), mats["skin"], head_bone)
-    smile = []
-    for i in range(7):
-        t = (i / 6.0) * 2 - 1
-        smile.append((hc + Vector((t * 0.022, -0.1235 + abs(t) * 0.004, -0.063 + t * t * 0.007)), 0.0035 * lips_size))
-    builder.add_bmesh(tube(smile, 6), mats["lips"], head_bone)
+    builder.add_bmesh(head_shape(hc), mats["skin"], {"Head": 1.0})
+    for side in ("L", "R"):
+        for part in build_hand(kind, side):
+            if isinstance(part, tuple):
+                builder.add_bmesh(part[0], mats["skin"], part[1])
+            else:
+                builder.add_bmesh(part, mats["skin"], {"Hand." + side: 1.0})
+    face_mats = dict(mats)
+    face_mats["eye_white"] = mats["white"]
+    build_face(builder, hc, face_mats, eye_height, (nose_x, nose_z), lips_size)
 
     build_hair(builder, info["hair"], hc, mats["hair"])
     if info.get("beard"):
@@ -1254,7 +1590,7 @@ def export(kind, rig, body, out_dir, animations=False):
     bpy.ops.export_scene.gltf(
         filepath=path, export_format="GLB", use_selection=True, export_yup=True,
         export_apply=False, export_animations=animations, export_animation_mode="ACTIONS",
-        export_skins=True, export_morph=False, export_materials="EXPORT",
+        export_skins=True, export_morph=False, export_materials="EXPORT", export_vertex_color="ACTIVE",
         export_cameras=False, export_lights=False, export_extras=False,
         export_force_sampling=True, export_frame_step=1,
     )
@@ -1282,7 +1618,16 @@ def export_animation_set(frame, out_dir):
     return export("human_" + frame, rig, anchor, out_dir, animations=True)
 
 
+# What the ready-mades' clothes are made of (fabrics.py); their materials
+# are named <id>_<colour>.
+READY_MADE_FABRICS = {"top": "knit", "top_dark": "rib", "bottom": "twill", "shoes": "leather",
+                      "jacket": "twill", "jacket_dark": "twill", "hat": "knit", "hat_band": "rib", "scarf": "knit"}
+
+
 def main():
+    global fabrics
+    sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+    import fabrics
     bpy.context.scene.render.fps = FPS
     out_dir = os.path.join(ROOT, "assets", "characters")
     blend_dir = os.path.join(ROOT, "assets", "blender", "characters")
@@ -1300,8 +1645,10 @@ def main():
         clear_scene()
         frame = CHARACTERS[char_id]["frame"]
         body, fixed = build_character(char_id)
+        add_blush(body, Vector((0, 0, 1.635)))
         rig = build_armature(frame)
         assign_weights(body, rig, frame, fixed)
+        fabrics.dress(body, READY_MADE_FABRICS)
         results.append(export(char_id, rig, body, out_dir))
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(blend_dir, char_id + ".blend"))
     print("CHARACTERS_EXPORTED", results)

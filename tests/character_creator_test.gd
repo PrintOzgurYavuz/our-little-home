@@ -94,15 +94,15 @@ func _run_tests() -> void:
 		for surface: int in body.mesh.get_surface_count():
 			var material: BaseMaterial3D = body.get_surface_override_material(surface) as BaseMaterial3D
 			if material != null:
-				colours[body.mesh.surface_get_material(surface).resource_name] = material.albedo_color
+				colours[CharacterLook.colour_key(body.mesh.surface_get_material(surface))] = material.albedo_color
 		_check(colours.get("skin", Color.BLACK).is_equal_approx(Color.html("#6b4530")), "%s skin should be recoloured." % frame)
 		_check(colours.get("legs", Color.BLACK).is_equal_approx(Color.html("#4c73b2")), "With trousers the legs should take the trousers colour.")
-		_check(body.mesh.surface_get_material(0).resource_name == "top" and colours.get("top", Color.BLACK).is_equal_approx(Color.html("#cc8085")), "The top should be recoloured.")
+		_check(CharacterLook.colour_key(body.mesh.surface_get_material(0)) == "top" and colours.get("top", Color.BLACK).is_equal_approx(Color.html("#cc8085")), "The top should be recoloured.")
 		look["outfit"] = "skirt"
 		CharacterLook.apply(model, look)
 		_check((model.find_child("Skirt", true, false) as MeshInstance3D).visible and not (model.find_child("TrousersHem", true, false) as MeshInstance3D).visible, "A skirt should swap the trousers hem for the skirt.")
 		for surface: int in body.mesh.get_surface_count():
-			if body.mesh.surface_get_material(surface).resource_name == "legs":
+			if CharacterLook.colour_key(body.mesh.surface_get_material(surface)) == "legs":
 				_check((body.get_surface_override_material(surface) as BaseMaterial3D).albedo_color.is_equal_approx(Color.html("#6b4530")), "With a skirt the legs should be skin.")
 		# The wardrobe's clothes.
 		look = CharacterLook.clean({"frame": frame, "outfit": "dress", "outer": "jacket", "hat": "beanie", "scarf": true,
@@ -311,7 +311,7 @@ func _run_tests() -> void:
 	full.open_creator()
 	var full_tabs: TabContainer = full.find_child("Tabs", true, false) as TabContainer
 	_check(not full_tabs.is_tab_hidden(0) and full_tabs.current_tab == 0, "The full creator should show every tab.")
-	_check(full_tabs.get_tab_count() == 3 and full.find_child("Choice_outer_coat", true, false) == null and full.find_child("Choice_top_jumper", true, false) == null, "The creator should leave clothes to the wardrobes.")
+	_check(full_tabs.get_tab_count() == 4 and full.find_child("Choice_outer_coat", true, false) == null and full.find_child("Choice_top_jumper", true, false) == null, "The creator should leave clothes to the wardrobes.")
 	_check(full.find_child("Choice_hair_afro", true, false) != null and full.find_child("Choice_frame_man", true, false) != null, "The creator should keep body, face and hair.")
 	var dressed: Dictionary = {}
 	for attempt: int in range(12):
@@ -363,7 +363,7 @@ func _run_tests() -> void:
 
 func _surface_colour(mesh_instance: MeshInstance3D, material_name: String) -> Color:
 	for surface: int in mesh_instance.mesh.get_surface_count():
-		if mesh_instance.mesh.surface_get_material(surface).resource_name == material_name:
+		if CharacterLook.colour_key(mesh_instance.mesh.surface_get_material(surface)) == material_name:
 			var material: BaseMaterial3D = mesh_instance.get_surface_override_material(surface) as BaseMaterial3D
 			return material.albedo_color if material != null else Color.BLACK
 	return Color.BLACK

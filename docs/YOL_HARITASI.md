@@ -198,3 +198,10 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - **7 Aralık: Noel.** Salonda ağaç (4 seçenek) ve hediyeler, ön kapıda çelenk (2 seçenek), ön bahçede kardan adam (3 seçenek); hepsi stüdyodan değişiyor.
 - **7 Aralık:** Her odadaki fotoğraf makinesi artık farklı bir model (5 model odalara dağıtıldı).
 - **7 Aralık:** Stüdyoda Apply hep görünüyor, tablolar kaydediliyor, seçili eşya parlamıyor; masalar duvara sırtını veriyor, masa üstündekiler yeni masanın üstünde kalıyor; çalışma odasına mektup masası; duvar ve zemin seçeneklerinde desen örneği; Memory Shelf galeri oldu; Letters yalnızca başlıkları gösteriyor.
+- **8 Aralık, gece: Karakter yenilemesinin 1. kısmı.**
+  - Parmaklı eller geldi; bilek ile avuç arasında boşluk ya da basamak kalmadı.
+  - Yüzler yenilendi: göz kapağı, kirpik, iris ışıltısı, kavisli kaş, dudak kavsi. Yanak yuvarlakları kalktı, yerine tene işlenmiş allık geldi.
+  - Kumaş kütüphanesi kuruldu: örgü, ribana, polar, pamuk, gabardin, denim, takım kumaşı, yün, deri, naylon ve kadife. Desenler Blender'da kodla üretiliyor; renk değiştirme eskisi gibi çalışıyor.
+  - Kapüşonlu üst gerçek kapüşonlu oldu: kapüşon, metal halkalı ipler, kanguru cebi.
+  - Karakter yaratıcı ve gardırop ortak bir "butik" görünümüne geçti (UiStyle). Yaratıcıda Görünüm sekmesi eklendi; gardırop kategorileri mağaza adlarıyla (Complete styles, Outerwear, Headwear, Neckwear, Accessories).
+  - Önce/sonra görüntüleri: `docs/renders/character_overhaul/`.

@@ -17,8 +17,8 @@ class_name WardrobeCatalogue
 
 const CATEGORIES: PackedStringArray = ["styles", "tops", "bottoms", "dresses", "outerwear", "hats", "scarves", "shoes", "extras"]
 const CATEGORY_LABELS: Dictionary = {
-	"styles": "Styles", "tops": "Tops", "bottoms": "Bottoms", "dresses": "Dresses", "outerwear": "Coats",
-	"hats": "Hats", "scarves": "Neck", "shoes": "Shoes", "extras": "Extras",
+	"styles": "Complete styles", "tops": "Tops", "bottoms": "Bottoms", "dresses": "Dresses", "outerwear": "Outerwear",
+	"hats": "Headwear", "scarves": "Neckwear", "shoes": "Shoes", "extras": "Accessories",
 }
 
 ## Named colours of the catalogue.

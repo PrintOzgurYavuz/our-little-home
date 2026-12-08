@@ -62,6 +62,7 @@ ROOT = ARGS[0] if ARGS else os.getcwd()
 PREVIEW = ARGS[1] if len(ARGS) > 1 else ""
 sys.path.append(os.path.join(ROOT, "assets", "blender", "scripts"))
 import build_characters as bc  # noqa: E402
+import fabrics  # noqa: E402
 
 HAIR_STYLES = ["long", "quiff", "bob", "braid", "wavy", "afro", "coily", "short", "side"]
 HC = Vector((0, 0, 1.635))
@@ -74,6 +75,7 @@ GREY = {
     "scarf": (0.80, 0.30, 0.28), "scarf_stripe": (0.95, 0.93, 0.88),
     "accent": (0.85, 0.85, 0.82), "trim": (0.95, 0.94, 0.90), "gloves": (0.55, 0.20, 0.22),
     "metal": (0.83, 0.68, 0.36), "sole": (0.12, 0.12, 0.13), "hat_dark": (0.35, 0.12, 0.12),
+    "lash": (0.07, 0.05, 0.045),
 }
 # Thigh above this height ("legs"), knee and shin below ("shins"): shorts
 # colour only the thighs.
@@ -121,43 +123,17 @@ def build_body(kind, m):
         nf.material_index = builder.mat_index(creator_body_material(f.calc_center_median(), kind, m))
         nf.smooth = True
     body.free()
-    head_bone = {"Head": 1.0}
     hc = HC
     builder.tag = "head"
-    head = bc.uv_sphere(hc, 0.125, (1.0, 0.96, 1.06), 32, 18)
-    for v in head.verts:
-        rel = v.co - hc
-        if rel.z < 0:
-            k = 1.0 - min(-rel.z / 0.13, 1.0) * 0.22
-            v.co.x = hc.x + rel.x * k
-            v.co.y = hc.y + rel.y * (1.0 - min(-rel.z / 0.13, 1.0) * 0.08)
-    builder.add_bmesh(head, m["skin"], head_bone)
-    for sx in (1, -1):
-        side = "L" if sx > 0 else "R"
-        builder.tag = "ear." + side
-        builder.add_bmesh(bc.uv_sphere(hc + Vector((sx * 0.122, 0.005, -0.005)), 0.03, (0.45, 0.8, 1.15), 12, 8), m["skin"], head_bone)
-        eye_c = hc + Vector((sx * 0.046, -0.112, 0.004))
-        builder.tag = "eye." + side
-        builder.add_bmesh(bc.uv_sphere(eye_c, 0.024, (1.0, 0.45, 1.2), 16, 10), m["eye_white"], head_bone)
-        builder.add_bmesh(bc.uv_sphere(eye_c + Vector((0, -0.007, -0.002)), 0.018, (0.95, 0.4, 1.15), 16, 10), m["eyes"], head_bone)
-        builder.add_bmesh(bc.uv_sphere(eye_c + Vector((sx * -0.005, -0.0145, 0.008)), 0.0055, (1, 0.5, 1), 8, 6), m["eye_white"], head_bone)
-        builder.tag = "brow." + side
-        brow = bc.tube([
-            (eye_c + Vector((sx * -0.022, -0.006, 0.040)), 0.0045),
-            (eye_c + Vector((sx * 0.002, -0.008, 0.047)), 0.0055),
-            (eye_c + Vector((sx * 0.026, -0.002, 0.042)), 0.004),
-        ], 6)
-        builder.add_bmesh(brow, m["hair"], head_bone)
-        builder.tag = "cheek"
-        builder.add_bmesh(bc.uv_sphere(hc + Vector((sx * 0.072, -0.095, -0.034)), 0.022, (1.0, 0.35, 0.6), 12, 8), m["cheek"], head_bone)
-    builder.tag = "nose"
-    builder.add_bmesh(bc.uv_sphere(hc + Vector((0, -0.128, -0.028)), 0.014, (1.0, 0.8, 0.9), 12, 8), m["skin"], head_bone)
-    builder.tag = "mouth"
-    smile = []
-    for i in range(7):
-        t = (i / 6.0) * 2 - 1
-        smile.append((hc + Vector((t * 0.022, -0.1235 + abs(t) * 0.004, -0.063 + t * t * 0.007)), 0.0035))
-    builder.add_bmesh(bc.tube(smile, 6), m["lips"], head_bone)
+    builder.add_bmesh(bc.head_shape(hc), m["skin"], {"Head": 1.0})
+    builder.tag = "body"
+    for side in ("L", "R"):
+        for part in bc.build_hand(kind, side):
+            if isinstance(part, tuple):
+                builder.add_bmesh(part[0], m["skin"], part[1])
+            else:
+                builder.add_bmesh(part, m["skin"], {"Hand." + side: 1.0})
+    bc.build_face(builder, hc, m)
     return builder
 
 
@@ -411,21 +387,43 @@ def turtleneck(m):
 
 
 def sweatshirt(kind, m):
-    """A sweatshirt's front pocket, ribbed hem, round neck and drawstrings."""
+    """A hoodie's / sweatshirt's details on the knit top: a kangaroo pocket
+    with slanted openings and a top seam, a ribbed hem, a round neck band,
+    metal eyelets and flat drawstrings ending in aglets."""
     builder = TagBuilder()
     builder.tag = "jacket"
     torso = Torso(kind)
-    builder.add_bmesh(surface_band(torso, 1.02, 1.13, 0.008, -0.62, 0.62, 16, 2), m["top_dark"])
-    builder.add_bmesh(surface_band(torso, 0.985, 1.02, 0.006), m["top_dark"])
+    # Kangaroo pocket: a panel a little off the body, its sides slanting in.
+    builder.add_bmesh(surface_band(torso, 1.025, 1.15, 0.009, -0.6, 0.6, 18, 3), m["top"])
+    for sx in (-1, 1):
+        pts = []
+        for s_ in range(5):
+            u = s_ / 4
+            p, n = torso.hit(1.03 + 0.115 * u, sx * (0.6 - 0.2 * u))
+            pts.append((p + n * 0.0125, 0.0042))
+        builder.add_bmesh(bc.tube(pts, 6), m["top_dark"], {"Hips": 0.4, "Spine": 0.6})
+    seam = []
+    for s_ in range(9):
+        p, n = torso.hit(1.15, -0.4 + 0.8 * s_ / 8)
+        seam.append((p + n * 0.0115, 0.0028))
+    builder.add_bmesh(bc.tube(seam, 6), m["top_dark"], {"Spine": 1.0})
+    # Ribbed hem and neck band.
+    builder.add_bmesh(surface_band(torso, 0.985, 1.025, 0.0075, segments=48), m["top_dark"])
     ring = []
     for k in range(20):
         a = 2 * math.pi * k / 20
         ring.append((Vector((math.sin(a) * 0.075, math.cos(a) * 0.066 + 0.004, 1.415 - 0.01 * math.cos(a))), 0.013))
     builder.add_bmesh(_ring(ring), m["top_dark"], {"Neck": 0.3, "Chest": 0.7})
     for sx in (-1, 1):
-        top, n = torso.hit(1.385, sx * 0.25)
-        bottom, n2 = torso.hit(1.27, sx * 0.22)
-        builder.add_bmesh(bc.tube([(top + n * 0.012, 0.0045), (bottom + n2 * 0.012, 0.0045)], 6), m["trim"], {"Chest": 1.0})
+        top, n = torso.hit(1.39, sx * 0.2)
+        mid, n1 = torso.hit(1.33, sx * 0.22)
+        bottom, n2 = torso.hit(1.26, sx * 0.19)
+        # Eyelet, string with a little swing, aglet.
+        builder.add_bmesh(bc.tube([(top + n * 0.008, 0.0068), (top + n * 0.0125, 0.0068)], 10), m["metal"], {"Chest": 1.0})
+        builder.add_bmesh(bc.tube([(top + n * 0.0135, 0.0042), (mid + n1 * 0.0135, 0.0042),
+                                   (bottom + n2 * 0.013, 0.0038)], 6), m["trim"], {"Chest": 1.0})
+        tip = bottom + n2 * 0.013
+        builder.add_bmesh(bc.tube([(tip, 0.0046), (tip - Vector((0, 0, 0.016)), 0.0042)], 6), m["metal"], {"Chest": 1.0})
     torso.free()
     return builder
 
@@ -671,18 +669,25 @@ def boots(kind, m):
 
 
 def mittens(kind, m):
-    """Knitted mittens over the hands, with cuffs."""
+    """Knitted mittens over the modelled hands (bc.build_hand): a mitt round
+    the fingers, a thumb, and a ribbed cuff."""
     builder = TagBuilder()
     builder.tag = "jacket"
     nodes, _ = bc.body_plan(kind)
+    k = 0.9 if kind == "woman" else 1.0
     for side in ("L", "R"):
-        wrist = Vector(nodes["wrist." + side][0])
+        wrist, along, palm, front = bc.hand_axes(kind, side)
         mid = Vector(nodes["handmid." + side][0])
-        tip = Vector(nodes["handtip." + side][0])
+        mitt = bc._frame_mesh(bc.uv_sphere(Vector((0, 0, 0)), 1.0, (0.047 * k, 0.027 * k, 0.098 * k), 18, 14),
+                              wrist + along * 0.078 * k + palm * 0.006 * k, front, palm, along)
+        builder.add_bmesh(mitt, m["gloves"], {"Hand." + side: 1.0})
+        t_base = wrist + along * 0.03 * k - front * 0.03 * k + palm * 0.006 * k
+        t_mid = t_base + (along * 0.55 - front * 0.5 + palm * 0.45).normalized() * 0.032 * k
+        t_tip = t_mid + (along * 0.75 - front * 0.15 + palm * 0.62).normalized() * 0.028 * k
+        builder.add_bmesh(bc.tube([(t_base, 0.019 * k), (t_mid, 0.017 * k), (t_tip, 0.015 * k)], 10), m["gloves"], {"Hand." + side: 1.0})
+        builder.add_bmesh(bc.uv_sphere(t_tip, 0.015 * k, (1, 1, 1), 10, 8), m["gloves"], {"Hand." + side: 1.0})
         r = nodes["handmid." + side][1][0]
-        builder.add_bmesh(bc.tube([(wrist.lerp(mid, -0.3), r * 0.95), (mid, r * 1.3), (tip, r * 1.05)], 12),
-                          m["gloves"], {"Hand." + side: 1.0})
-        builder.add_bmesh(bc.tube([(wrist.lerp(mid, -0.55), r * 1.15), (wrist.lerp(mid, -0.2), r * 1.15)], 12),
+        builder.add_bmesh(bc.tube([(wrist.lerp(mid, -0.55), r * 1.15), (wrist.lerp(mid, -0.1), r * 1.15)], 12),
                           m["trim"], {"Hand." + side: 0.5, "LowerArm." + side: 0.5})
     return builder
 
@@ -802,23 +807,31 @@ def plaid(kind, m):
 
 
 def hood(kind, m):
-    """A hood lying on the upper back, its rim round the neck."""
+    """A hood lying down: a thick rolled rim round the neck that crosses in
+    a shallow V at the front, the hood's bulk folded on the upper back and
+    showing over the shoulders, and its darker lining in the opening."""
     builder = TagBuilder()
     builder.tag = "scarf"
     neck = {"Neck": 0.3, "Chest": 0.7}
     ring = []
-    for k in range(24):
-        a = 2 * math.pi * k / 24
+    for k in range(32):
+        a = 2 * math.pi * k / 32
         back = (1 + math.cos(a)) / 2
-        r = 0.083 + 0.012 * back
-        ring.append((Vector((math.sin(a) * r, math.cos(a) * r * 0.95 + 0.008 + 0.02 * back, 1.42 - 0.025 * back)),
-                     0.012 + 0.016 * back))
+        front = 1 - back
+        r = 0.084 + 0.016 * back
+        # The front dips into a V where the two sides of the opening meet.
+        z = 1.425 - 0.03 * back - 0.045 * front ** 3
+        ring.append((Vector((math.sin(a) * r * (1 - 0.12 * front ** 3), math.cos(a) * r * 0.95 + 0.008 + 0.022 * back, z)),
+                     0.015 + 0.02 * back))
     builder.add_bmesh(_ring(ring), m["top"], neck)
     torso = Torso(kind)
     p, n = torso.hit(1.33, math.pi)
-    drape = bc.uv_sphere(Vector((0, p.y + 0.012, 1.335)), 1.0, (0.1, 0.034, 0.088), 20, 12)
+    # Bulk on the back: a wide soft fold and a smaller one inside it.
+    drape = bc.uv_sphere(Vector((0, p.y + 0.02, 1.345)), 1.0, (0.115, 0.042, 0.1), 24, 14)
     builder.add_bmesh(drape, m["top"], {"Chest": 1.0})
-    inner = bc.uv_sphere(Vector((0, p.y + 0.03, 1.37)), 1.0, (0.062, 0.02, 0.05), 16, 10)
+    fold = bc.uv_sphere(Vector((0, p.y + 0.048, 1.31)), 1.0, (0.08, 0.022, 0.06), 18, 10)
+    builder.add_bmesh(fold, m["top"], {"Chest": 1.0})
+    inner = bc.uv_sphere(Vector((0, p.y + 0.038, 1.385)), 1.0, (0.07, 0.022, 0.045), 16, 10)
     builder.add_bmesh(inner, m["top_dark"], {"Chest": 1.0})
     torso.free()
     return builder
@@ -1340,7 +1353,7 @@ HEADISH = ("head", "ear.L", "ear.R", "eye.L", "eye.R", "brow.L", "brow.R", "chee
 # Hair under a hat: everything above the hat's rim is pressed inside it.
 HAT_CENTRE = HC + Vector((0, 0.008, 0.02))
 HAT_INSIDE = 0.142
-EYE_C = {"L": HC + Vector((0.046, -0.112, 0.004)), "R": HC + Vector((-0.046, -0.112, 0.004))}
+EYE_C = {"L": HC + Vector((0.046, -0.109, 0.004)), "R": HC + Vector((-0.046, -0.109, 0.004))}
 EAR_C = {"L": HC + Vector((0.122, 0.005, -0.005)), "R": HC + Vector((-0.122, 0.005, -0.005))}
 NOSE_C = HC + Vector((0, -0.128, -0.028))
 MOUTH_C = HC + Vector((0, -0.122, -0.06))
@@ -1445,6 +1458,45 @@ MORPHS = ["head_size", "face_width", "jaw", "eye_size", "eye_spacing", "eye_heig
           "nose_width", "nose_size", "lips", "smile", "ears", "build", "hat"]
 
 
+# What each garment is made of (assets/blender/scripts/fabrics.py). Every
+# cloth colour of an object gets its fabric; shoes are leather; skin, hair,
+# eyes, metal, lenses and soles stay plain. Legs and shins are trousers or
+# bare skin: CharacterLook drops the fabric when they show skin.
+CLOTH = ("top", "top_dark", "bottom", "legs", "shins", "jacket", "jacket_dark", "hat", "hat_dark", "hat_band",
+         "scarf", "scarf_stripe", "accent", "trim", "gloves")
+BODY_FABRICS = {"top": "knit", "top_dark": "rib", "bottom": "twill", "legs": "twill", "shins": "twill", "shoes": "leather"}
+OBJECT_FABRIC = {
+    "TrousersHem": "twill", "Skirt": "cotton", "Jacket": "twill", "Hat_beanie": "knit", "Hat_cap": "cotton",
+    "Scarf": "knit", "Stripes": "knit", "Festive": "knit", "Turtleneck": "rib", "Sweatshirt": "fleece",
+    "Collar": "cotton", "Tie": "suiting", "Coat": "wool", "Vest": "suiting", "SkirtPleated": "suiting",
+    "SkirtLong": "cotton", "Hat_santa": "velvet", "Hat_beret": "wool", "Hat_sunhat": "cotton",
+    "Hat_earmuffs": "fleece", "Boots": "leather", "Mittens": "knit", "Plaid": "cotton", "Hood": "fleece",
+    "Corset": "velvet", "Track": "nylon", "Bowtie": "suiting", "LegStripes": "fleece", "Overalls": "denim",
+    "Blazer": "suiting", "Biker": "leather", "Puffer": "nylon", "Cardigan": "knit", "Denim": "denim",
+    "Hat_fedora": "wool", "Hat_cowboy": "leather", "Hat_bucket": "cotton", "Hat_flatcap": "wool",
+    "Hat_headband": "rib", "Choker": "velvet", "Bandana": "cotton",
+}
+
+# Parts of a garment in another fabric: ribbed bands, lining.
+FABRIC_TRIMS = {
+    "Sweatshirt": {"top_dark": "rib"}, "Hood": {"top_dark": "cotton"}, "Track": {"top_dark": "rib"},
+    "Puffer": {"top_dark": "rib"}, "Biker": {"top_dark": "leather"}, "Denim": {"accent": "fleece"},
+    "Cardigan": {"top_dark": "rib"}, "Hat_beanie": {"hat_band": "rib"}, "Coat": {"jacket_dark": "leather"},
+}
+
+
+def fabric_plan(name):
+    if name == "Body":
+        return BODY_FABRICS
+    fabric = OBJECT_FABRIC.get(name)
+    if fabric is None:
+        return {}
+    plan = {colour: fabric for colour in CLOTH}
+    plan["shoes"] = "leather"
+    plan.update(FABRIC_TRIMS.get(name, {}))
+    return plan
+
+
 def make_object(name, builder, rig, kind):
     mesh = bpy.data.meshes.new(name + "_mesh")
     builder.bm.to_mesh(mesh)
@@ -1466,6 +1518,9 @@ def make_object(name, builder, rig, kind):
             for i, p in enumerate(moved):
                 key.data[i].co = p
     bc.assign_weights(obj, rig, kind, fixed)
+    plan = fabric_plan(name)
+    if plan:
+        fabrics.dress(obj, plan)
     return obj
 
 
@@ -1474,6 +1529,7 @@ def build_set(kind):
     m = mats()
     rig = bc.build_armature(kind)
     objects = [make_object("Body", build_body(kind, m), rig, kind)]
+    bc.add_blush(objects[0], HC)
 
     def hem(builder):
         hem_bm, _ = bc.cone((0, 0, 0.975), 0.158, 0.151, 0.05, 0.74, 32, 2)
@@ -1545,7 +1601,7 @@ def export(kind, rig, objects, out_dir):
     bpy.ops.export_scene.gltf(
         filepath=path, export_format="GLB", use_selection=True, export_yup=True,
         export_apply=False, export_animations=False, export_animation_mode="ACTIONS",
-        export_skins=True, export_morph=True, export_morph_normal=True, export_materials="EXPORT",
+        export_skins=True, export_morph=True, export_morph_normal=True, export_materials="EXPORT", export_vertex_color="ACTIVE",
         export_cameras=False, export_lights=False, export_extras=False,
         export_force_sampling=True, export_frame_step=1,
     )

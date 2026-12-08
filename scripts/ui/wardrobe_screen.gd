@@ -22,12 +22,14 @@ signal closed(saved: bool)
 
 const HOUSE_MATERIALS = preload("res://scripts/house/house_materials.gd")
 
-const PANEL_COLOR: Color = Color(0.12, 0.17, 0.15, 0.97)
-const CARD_COLOR: Color = Color(0.17, 0.23, 0.2, 1.0)
-const TEXT_COLOR: Color = Color(0.94, 0.89, 0.78, 1.0)
-const MUTED_COLOR: Color = Color(0.76, 0.69, 0.53, 1.0)
-const WORN_COLOR: Color = Color(0.6, 0.88, 0.58, 1.0)
-const WARN_COLOR: Color = Color(0.98, 0.72, 0.38, 1.0)
+## Colours come from UiStyle (shared with the character creator).
+const CARD_COLOR: Color = UiStyle.CARD
+const TEXT_COLOR: Color = UiStyle.TEXT
+const MUTED_COLOR: Color = UiStyle.MUTED
+const WORN_COLOR: Color = UiStyle.WORN
+const WARN_COLOR: Color = UiStyle.WARN
+## The turn hint sits on the 3D room, so it stays light with an outline.
+const HINT_COLOR: Color = Color(0.98, 0.95, 0.9, 1.0)
 ## How far the doors open (radians) and how long it takes.
 const DOOR_ANGLE: float = 1.85
 const DOOR_TIME: float = 0.8
@@ -461,7 +463,7 @@ func _build() -> void:
 	turn_row.add_theme_constant_override("separation", 10)
 	_turn_area.add_child(turn_row)
 	turn_row.add_child(_small_button("TurnLeft", "<", func() -> void: _turn_by(-PI / 4.0)))
-	var hint: Label = _label("Turn: A / D or drag", 15, TEXT_COLOR)
+	var hint: Label = _label("Turn: A / D or drag", 15, HINT_COLOR)
 	hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
 	hint.add_theme_constant_override("outline_size", 5)
 	turn_row.add_child(hint)
@@ -476,16 +478,17 @@ func _build() -> void:
 	_panel.offset_top = 14
 	_panel.offset_right = -14
 	_panel.offset_bottom = -14
-	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = PANEL_COLOR
-	style.set_corner_radius_all(10)
-	style.set_content_margin_all(14)
-	_panel.add_theme_stylebox_override("panel", style)
+	_panel.theme = UiStyle.theme()
+	_panel.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.PANEL, 16, 0, UiStyle.LINE, 18))
 	root.add_child(_panel)
 	var column: VBoxContainer = VBoxContainer.new()
-	column.add_theme_constant_override("separation", 8)
+	column.add_theme_constant_override("separation", 10)
 	_panel.add_child(column)
-	column.add_child(_label("Wardrobe", 26, TEXT_COLOR))
+	var header: VBoxContainer = VBoxContainer.new()
+	header.add_theme_constant_override("separation", 0)
+	column.add_child(header)
+	header.add_child(UiStyle.heading("Our little boutique"))
+	header.add_child(UiStyle.title("Wardrobe", 28))
 	_status = _label("", 14, MUTED_COLOR)
 	_status.name = "Status"
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -500,7 +503,7 @@ func _build() -> void:
 		button.name = "Category_" + key
 		button.text = str(WardrobeCatalogue.CATEGORY_LABELS[key])
 		button.toggle_mode = true
-		button.custom_minimum_size = Vector2(78, 32)
+		button.custom_minimum_size = Vector2(0, 34)
 		button.pressed.connect(func() -> void: _show_category(key))
 		tabs.add_child(button)
 		_category_buttons[key] = button
@@ -513,8 +516,8 @@ func _build() -> void:
 	_grid.name = "Grid"
 	_grid.columns = 3
 	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_grid.add_theme_constant_override("h_separation", 8)
-	_grid.add_theme_constant_override("v_separation", 8)
+	_grid.add_theme_constant_override("h_separation", 10)
+	_grid.add_theme_constant_override("v_separation", 10)
 	_scroll.add_child(_grid)
 	var buttons: HBoxContainer = HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 8)
@@ -522,6 +525,7 @@ func _build() -> void:
 	buttons.add_child(_small_button("UndoButton", "Undo changes", undo))
 	buttons.add_child(_small_button("CancelButton", "Cancel", func() -> void: close(false)))
 	var wear_button: Button = _small_button("WearButton", "Wear these", func() -> void: save())
+	UiStyle.primary(wear_button)
 	wear_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	buttons.add_child(wear_button)
 	_fade = ColorRect.new()
@@ -554,18 +558,22 @@ func _card(item: Dictionary) -> Button:
 	button.toggle_mode = true
 	button.custom_minimum_size = Vector2(150, 192)
 	button.tooltip_text = str(item["name"]) + (("\n" + str(item["note"])) if item.has("note") else "")
-	var normal: StyleBoxFlat = StyleBoxFlat.new()
-	normal.bg_color = CARD_COLOR
-	normal.set_corner_radius_all(8)
-	var worn: StyleBoxFlat = normal.duplicate() as StyleBoxFlat
-	worn.border_color = WORN_COLOR
-	worn.set_border_width_all(3)
-	var hover: StyleBoxFlat = normal.duplicate() as StyleBoxFlat
-	hover.bg_color = CARD_COLOR.lightened(0.12)
+	# Shop cards: ivory with a fine line, the accent on hover, a sage frame
+	# and a light tint on what is worn.
+	var normal: StyleBoxFlat = UiStyle.box(CARD_COLOR, 12, 1, UiStyle.LINE, 6)
+	var worn: StyleBoxFlat = UiStyle.box(Color(0.93, 0.96, 0.92), 12, 3, WORN_COLOR, 6)
+	var hover: StyleBoxFlat = UiStyle.box(UiStyle.CARD_HOVER, 12, 2, UiStyle.ACCENT, 6)
+	normal.shadow_color = Color(0.3, 0.2, 0.1, 0.08)
+	normal.shadow_size = 3
+	normal.shadow_offset = Vector2(0, 2)
+	hover.shadow_color = Color(0.3, 0.2, 0.1, 0.14)
+	hover.shadow_size = 5
+	hover.shadow_offset = Vector2(0, 2)
 	button.add_theme_stylebox_override("normal", normal)
 	button.add_theme_stylebox_override("hover", hover)
 	button.add_theme_stylebox_override("pressed", worn)
 	button.add_theme_stylebox_override("hover_pressed", worn)
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	var box: VBoxContainer = VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE

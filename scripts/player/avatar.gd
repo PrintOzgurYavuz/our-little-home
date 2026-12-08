@@ -175,7 +175,7 @@ func surface_colour(material_name: String, fallback: Color) -> Color:
 			continue
 		for surface: int in mesh_instance.mesh.get_surface_count():
 			var base: Material = mesh_instance.mesh.surface_get_material(surface)
-			if base == null or base.resource_name != material_name:
+			if base == null or CharacterLook.colour_key(base) != material_name:
 				continue
 			var material: BaseMaterial3D = mesh_instance.get_surface_override_material(surface) as BaseMaterial3D
 			if material == null:

@@ -3064,3 +3064,63 @@ several Christmas tree choices in the house and some Christmas decoration.
     on a lounger, standing up, the ray finding the sofa's seat, a library
     sofa keeping its seat, a moved sofa taking it along, park benches).
 
+
+### 8 December 2026 --- Character overhaul, part 1: hands, faces, fabrics, boutique UI
+
+Development log for the "complete character, clothing and customization
+overhaul" prompt. Before/after renders are in
+`docs/renders/character_overhaul/` (baseline_* before any change, after_*
+now; `tools/character_compare_shot.tscn -- <folder> <prefix>` renders the
+same eight looks: full bodies, faces and hands).
+
+-   Body (build_characters.sculpt_body): soft anatomy on the tube body:
+    bust or chest, belly, glutes, small of the back, shoulder blades, a
+    narrower waist for the woman frame, calves, knee caps, outer thighs and
+    shoulder caps. The painted-on clothes' borders (neck, waist, shorts,
+    shoes, both cuffs) are cut into the mesh (cut_clothes_lines), so every
+    edge is a clean line instead of a staircase of faces.
+-   Hands (build_hand): modelled hands instead of mitten-like blobs: a soft
+    palm, a knuckle line, four slightly curled fingers with rounded tips and
+    a two-part thumb with its pad. The skin goes past the wrist as a thin
+    stub that tapers into the palm, so forearm and palm meet without a
+    seam. The mittens are rebuilt around the new hands.
+-   Faces (head_shape, build_face): a finer head (jaw, chin, cheeks, eye
+    sockets, a soft nose ridge), eyes with a white, iris, pupil, two
+    highlights, an upper lid and a lash line (thicker at the outer corner),
+    arched brows, a rounder nose with small nostril wings, an upper lip
+    with a cupid's bow and a lower lip. The cheek discs became a soft blush
+    painted into the skin as vertex colour (add_blush; Godot multiplies it
+    with the skin colour, so it follows every skin tone).
+-   Fabric library (`assets/blender/scripts/fabrics.py`): knit, rib,
+    fleece, cotton, twill, denim, suiting, wool, leather, nylon and velvet,
+    each a small tileable albedo pattern and normal map made with numpy in
+    Blender (no downloaded images) plus its own roughness. Garments get
+    box-projected UVs in metres, so a stitch has the same size on every
+    piece. A material keeps its colour name and adds the fabric after two
+    underscores ("top__knit"); CharacterLook.colour_key reads the colour
+    part, so recolouring, the wardrobe pictures and Avatar.surface_colour
+    work as before. Bare legs drop the trousers' weave (the texture comes
+    back with trousers). Which garment is which fabric: build_creator's
+    OBJECT_FABRIC / FABRIC_TRIMS and build_characters' READY_MADE_FABRICS.
+-   Hoodie: the hood lies as a thick rolled rim that meets in a V at the
+    front, with its bulk folded on the back and a darker lining; metal
+    eyelets, flat drawstrings with aglets, a kangaroo pocket with slanted
+    openings and a top seam, ribbed hem and cuffs.
+-   UI design system (`scripts/ui/ui_style.gd`, UiStyle): ivory panels,
+    espresso text, a terracotta accent, sage for "wearing"; rounded buttons
+    with hover and chosen states, pill tabs, soft sliders with a round
+    knob, slim scroll bars, small-capital section headings and one primary
+    button style. Used by the character creator and the wardrobe.
+-   Character creator: a larger preview on a light studio stage (key, fill
+    and rim light, AgX), four categories (Body, Face, Hair, Appearance; skin,
+    eyes, lips and glasses moved to Appearance), round colour swatches with
+    a ring on the chosen one, the save button as the primary action.
+-   Wardrobe: the catalogue window in the same style, shop-like cards (ivory,
+    a fine line, the accent on hover, a sage frame on what is worn) and the
+    categories named Complete styles, Tops, Bottoms, Dresses, Outerwear,
+    Headwear, Neckwear, Shoes and Accessories (the saved keys are the same).
+-   Compatibility: the look data, saves, partner sync and animations are
+    unchanged (same bones, same mesh and material names before "__", same
+    shape keys). All ready-made characters, both creator files and the
+    animation sets were rebuilt. Godot extracts each glb's fabric textures
+    next to it (about 0.4 MB per character).

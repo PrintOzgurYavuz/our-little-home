@@ -315,6 +315,25 @@ static func material_colours(look: Dictionary) -> Dictionary:
 
 ## Applies a look to an instance of creator_<frame>.glb (the frame must
 ## already match): which meshes show, their colours, the sliders and the height.
+## The colour a material takes: its name before "__" ("top" for
+## "top__knit"; garments carry their fabric after two underscores, see
+## assets/blender/scripts/fabrics.py). "" for none.
+static func colour_key(material: Material) -> String:
+	if material == null:
+		return ""
+	return String(material.resource_name).get_slice("__", 0)
+
+
+## Bare legs show skin, not the trousers' weave: the fabric's texture and
+## normal map are dropped while the legs are skin and come back with trousers.
+static func _fabric_shown(material: BaseMaterial3D, source: BaseMaterial3D, bare: bool) -> void:
+	if source == null:
+		return
+	material.albedo_texture = null if bare else source.albedo_texture
+	material.normal_enabled = false if bare else source.normal_enabled
+	material.roughness = 0.75 if bare and source.albedo_texture != null else source.roughness
+
+
 static func apply(model: Node3D, look: Dictionary) -> void:
 	look = clean(look)
 	var colours: Dictionary = material_colours(look)
@@ -328,14 +347,16 @@ static func apply(model: Node3D, look: Dictionary) -> void:
 			continue
 		for surface: int in mesh_instance.mesh.get_surface_count():
 			var source: Material = mesh_instance.mesh.surface_get_material(surface)
-			if source == null or not colours.has(source.resource_name):
+			var key: String = colour_key(source)
+			if not colours.has(key):
 				continue
 			var material: BaseMaterial3D = mesh_instance.get_surface_override_material(surface) as BaseMaterial3D
 			if material == null and source is BaseMaterial3D:
 				material = source.duplicate() as BaseMaterial3D
 				mesh_instance.set_surface_override_material(surface, material)
 			if material != null:
-				material.albedo_color = colours[source.resource_name]
+				material.albedo_color = colours[key]
+				_fabric_shown(material, source as BaseMaterial3D, (key == "legs" or key == "shins") and colours[key] == colours["skin"])
 		var under_hat: int = mesh_instance.find_blend_shape_by_name("hat_up")
 		if under_hat >= 0:
 			mesh_instance.set_blend_shape_value(under_hat, 0.0 if str(look["hat"]) == "none" else 1.0)

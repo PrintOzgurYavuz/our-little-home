@@ -109,7 +109,7 @@ func _draw_next() -> void:
 			mesh_instance.visible = true
 			for surface: int in mesh_instance.mesh.get_surface_count():
 				var source: Material = mesh_instance.mesh.surface_get_material(surface)
-				var material_name: String = source.resource_name if source != null else ""
+				var material_name: String = CharacterLook.colour_key(source)
 				if not surfaces.has(material_name):
 					mesh_instance.set_surface_override_material(surface, _invisible)
 				else:

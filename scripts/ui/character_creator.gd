@@ -1,9 +1,10 @@
 extends CanvasLayer
 class_name CharacterCreator
-## "Make your own character": a turning 3D preview on the left (drag to turn,
-## Face / Full body camera) and four tabs on the right, as most character
-## creators do it: start from a ready-made character, then change the body,
-## face, hair and clothes. Saving stores the look (SaveManager.set_custom_look)
+## "Make your own character": a large turning 3D preview on a studio stage
+## on the left (drag to turn, Face / Full body camera) and four categories on
+## the right, as most character creators do it: start from a ready-made
+## character, then change the body, face, hair and appearance (skin, eyes,
+## lips, glasses). Looks follow UiStyle, shared with the wardrobe. Saving stores the look (SaveManager.set_custom_look)
 ## and plays as it; the partner sees the same character.
 ##
 ## Opened from the character screen (main menu) and from Settings. The
@@ -12,13 +13,12 @@ class_name CharacterCreator
 
 signal closed(saved: bool)
 
-const PANEL_COLOR: Color = Color(0.12, 0.17, 0.15, 0.98)
-const TEXT_COLOR: Color = Color(0.94, 0.89, 0.78, 1.0)
-const MUTED_COLOR: Color = Color(0.76, 0.69, 0.53, 1.0)
-const SWATCH_SIZE: Vector2 = Vector2(30, 30)
+const TEXT_COLOR: Color = UiStyle.TEXT
+const MUTED_COLOR: Color = UiStyle.MUTED
+const SWATCH_SIZE: Vector2 = Vector2(34, 34)
 const PRESET_ORDER: PackedStringArray = ["female", "amara", "mei", "priya", "freya", "sofie", "male", "kwame", "kenji", "omar", "mateo", "lukas"]
 const BODY_CAMERA: Array[Vector3] = [Vector3(0.0, 1.0, 4.4), Vector3(0.0, 0.9, 0.0)]
-const FACE_CAMERA: Array[Vector3] = [Vector3(0.0, 1.66, 1.75), Vector3(0.0, 1.58, 0.0)]
+const FACE_CAMERA: Array[Vector3] = [Vector3(0.0, 1.6, 1.2), Vector3(0.0, 1.56, 0.0)]
 
 var look: Dictionary = {}
 var is_open: bool = false
@@ -59,7 +59,7 @@ func _ready() -> void:
 
 func open_creator(start_look: Dictionary = {}) -> void:
 	_open(start_look)
-	_status.text = "Start from someone below, or change anything you like. Clothes are changed at the wardrobes at home."
+	_status.text = "Start from a ready-made character on the Body tab, or change anything you like."
 
 
 func _open(start_look: Dictionary) -> void:
@@ -160,36 +160,41 @@ func _build() -> void:
 	add_child(center)
 	var card: PanelContainer = PanelContainer.new()
 	card.name = "Card"
-	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = PANEL_COLOR
-	style.set_corner_radius_all(14)
-	style.set_content_margin_all(20)
-	card.add_theme_stylebox_override("panel", style)
+	card.theme = UiStyle.theme()
 	center.add_child(card)
 	var rows: VBoxContainer = VBoxContainer.new()
-	rows.add_theme_constant_override("separation", 10)
+	rows.add_theme_constant_override("separation", 12)
 	card.add_child(rows)
-	_title = _label("Make your own character", 26, TEXT_COLOR, true)
+	var header: VBoxContainer = VBoxContainer.new()
+	header.add_theme_constant_override("separation", 0)
+	rows.add_child(header)
+	_title = UiStyle.title("Make your own character", 28)
 	_title.name = "Title"
-	rows.add_child(_title)
+	header.add_child(_title)
+	header.add_child(_label("Body, face, hair and colouring. Clothes wait at the wardrobes at home.", 14, MUTED_COLOR, false))
 	var columns: HBoxContainer = HBoxContainer.new()
 	columns.add_theme_constant_override("separation", 18)
 	rows.add_child(columns)
 	columns.add_child(_build_preview())
 	columns.add_child(_build_tabs())
-	_status = _label("", 14, MUTED_COLOR, true)
+	_status = _label("", 14, MUTED_COLOR, false)
 	_status.name = "Status"
-	rows.add_child(_status)
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.custom_minimum_size.x = 600
 	var buttons: HBoxContainer = HBoxContainer.new()
-	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
-	buttons.add_theme_constant_override("separation", 12)
+	buttons.add_theme_constant_override("separation", 10)
 	rows.add_child(buttons)
 	buttons.add_child(_button("RandomButton", "Surprise me", randomize_look))
 	buttons.add_child(_button("ResetButton", "Undo changes", reset_look))
+	var spacer: Control = Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	buttons.add_child(spacer)
 	buttons.add_child(_button("CancelButton", "Cancel", func() -> void: close_creator(false)))
 	_save_button = _button("SaveButton", "Save and play as this", func() -> void: save())
-	_save_button.custom_minimum_size.x = 220
+	_save_button.custom_minimum_size.x = 240
+	UiStyle.primary(_save_button)
 	buttons.add_child(_save_button)
+	rows.add_child(_status)
 
 
 func _build_preview() -> Control:
@@ -198,7 +203,7 @@ func _build_preview() -> Control:
 	var view_container: SubViewportContainer = SubViewportContainer.new()
 	view_container.name = "Preview"
 	view_container.stretch = true
-	view_container.custom_minimum_size = Vector2(360, 500)
+	view_container.custom_minimum_size = Vector2(400, 470)
 	view_container.tooltip_text = "Drag to turn"
 	view_container.gui_input.connect(_on_preview_input)
 	column.add_child(view_container)
@@ -209,24 +214,41 @@ func _build_preview() -> Control:
 	var environment: WorldEnvironment = WorldEnvironment.new()
 	environment.environment = Environment.new()
 	environment.environment.background_mode = Environment.BG_COLOR
-	environment.environment.background_color = Color(0.2, 0.26, 0.24)
+	environment.environment.background_color = UiStyle.STAGE
 	environment.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.environment.ambient_light_color = Color(0.95, 0.9, 0.85)
-	environment.environment.ambient_light_energy = 0.65
+	environment.environment.ambient_light_energy = 0.5
+	environment.environment.tonemap_mode = Environment.TONE_MAPPER_AGX
 	viewport.add_child(environment)
+	# Studio lights: a warm key from the front left with soft shadows, a cool
+	# fill from the right and a rim from behind that lifts hair and shoulders
+	# off the backdrop.
 	var light: DirectionalLight3D = DirectionalLight3D.new()
-	light.rotation_degrees = Vector3(-30.0, -25.0, 0.0)
-	light.light_energy = 1.05
+	light.rotation_degrees = Vector3(-32.0, -28.0, 0.0)
+	light.light_energy = 1.0
+	light.light_color = Color(1.0, 0.95, 0.88)
+	light.shadow_enabled = true
+	light.shadow_blur = 2.0
 	viewport.add_child(light)
+	var fill_light: DirectionalLight3D = DirectionalLight3D.new()
+	fill_light.rotation_degrees = Vector3(-12.0, 48.0, 0.0)
+	fill_light.light_energy = 0.32
+	fill_light.light_color = Color(0.85, 0.9, 1.0)
+	viewport.add_child(fill_light)
+	var rim: DirectionalLight3D = DirectionalLight3D.new()
+	rim.rotation_degrees = Vector3(-25.0, 165.0, 0.0)
+	rim.light_energy = 0.55
+	viewport.add_child(rim)
 	var floor_disc: MeshInstance3D = MeshInstance3D.new()
 	var disc: CylinderMesh = CylinderMesh.new()
-	disc.top_radius = 0.7
-	disc.bottom_radius = 0.7
+	disc.top_radius = 0.75
+	disc.bottom_radius = 0.78
 	disc.height = 0.02
 	floor_disc.mesh = disc
 	floor_disc.position.y = -0.01
 	var disc_material: StandardMaterial3D = StandardMaterial3D.new()
-	disc_material.albedo_color = Color(0.3, 0.37, 0.33)
+	disc_material.albedo_color = UiStyle.STAGE_FLOOR
+	disc_material.roughness = 0.9
 	floor_disc.material_override = disc_material
 	viewport.add_child(floor_disc)
 	preview = Avatar.new(Avatar.CUSTOM_KIND, CharacterLook.default_look())
@@ -251,10 +273,11 @@ func _build_preview() -> Control:
 func _build_tabs() -> Control:
 	var tabs: TabContainer = TabContainer.new()
 	tabs.name = "Tabs"
-	tabs.custom_minimum_size = Vector2(520, 540)
+	tabs.custom_minimum_size = Vector2(540, 470)
 	tabs.add_child(_tab("Body", _build_body_tab))
 	tabs.add_child(_tab("Face", _build_face_tab))
 	tabs.add_child(_tab("Hair", _build_hair_tab))
+	tabs.add_child(_tab("Appearance", _build_appearance_tab))
 	_tabs = tabs
 	return tabs
 
@@ -266,11 +289,11 @@ func _tab(title: String, filler: Callable) -> Control:
 	var margin: MarginContainer = MarginContainer.new()
 	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for side: String in ["margin_left", "margin_right", "margin_top"]:
-		margin.add_theme_constant_override(side, 10 if side != "margin_right" else 18)
+		margin.add_theme_constant_override(side, 14 if side != "margin_right" else 20)
 	scroll.add_child(margin)
 	var box: VBoxContainer = VBoxContainer.new()
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_theme_constant_override("separation", 8)
+	box.add_theme_constant_override("separation", 10)
 	margin.add_child(box)
 	filler.call(box)
 	return scroll
@@ -285,24 +308,30 @@ func _build_body_tab(box: VBoxContainer) -> void:
 	box.add_child(presets)
 	for id: String in PRESET_ORDER:
 		var button: Button = _button("Preset_" + id, str(Avatar.LABELS.get(id, id)), use_preset.bind(id))
-		button.custom_minimum_size = Vector2(74, 34)
+		button.custom_minimum_size = Vector2(80, 36)
 		presets.add_child(button)
 	box.add_child(_heading("Body"))
 	box.add_child(_choice_row("frame", CharacterLook.FRAMES, CharacterLook.FRAME_LABELS))
 	_height = _slider_row(box, "Height", func(value: float) -> void: set_value("height", value))
 	_sliders["build"] = _slider_row(box, "Build", func(value: float) -> void: set_value("shapes/build", value))
-	box.add_child(_heading("Skin"))
-	box.add_child(_swatches("skin", CharacterLook.SKIN_TONES))
 
 
 func _build_face_tab(box: VBoxContainer) -> void:
+	box.add_child(_heading("Face shape"))
 	for key: String in CharacterLook.FACE_SLIDERS:
 		_sliders[key] = _slider_row(box, str(CharacterLook.SLIDER_LABELS[key]), func(value: float) -> void: set_value("shapes/" + key, value))
 	box.add_child(_button("ResetFace", "Reset the face sliders", _reset_face))
+
+
+func _build_appearance_tab(box: VBoxContainer) -> void:
+	box.add_child(_heading("Skin"))
+	box.add_child(_swatches("skin", CharacterLook.SKIN_TONES))
 	box.add_child(_heading("Eyes"))
 	box.add_child(_swatches("eyes", CharacterLook.EYE_COLOURS))
 	box.add_child(_heading("Lips"))
 	box.add_child(_swatches("lips", CharacterLook.LIP_COLOURS))
+	box.add_child(_heading("Extras"))
+	box.add_child(_toggle("glasses", "Glasses"))
 
 
 func _build_hair_tab(box: VBoxContainer) -> void:
@@ -312,7 +341,6 @@ func _build_hair_tab(box: VBoxContainer) -> void:
 	box.add_child(_swatches("hair", CharacterLook.HAIR_COLOURS))
 	box.add_child(_heading("Beard"))
 	box.add_child(_choice_row("beard", CharacterLook.BEARDS, CharacterLook.BEARD_LABELS))
-	box.add_child(_toggle("glasses", "Glasses"))
 
 
 func _toggle(key: String, text: String) -> CheckButton:
@@ -369,10 +397,11 @@ func _swatches(key: String, colours: PackedStringArray) -> Control:
 		for state: String in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
 			var box: StyleBoxFlat = StyleBoxFlat.new()
 			box.bg_color = Color.html(hex)
-			box.set_corner_radius_all(15)
+			box.set_corner_radius_all(17)
+			box.anti_aliasing = true
 			var selected: bool = state.contains("pressed")
-			box.set_border_width_all(3 if selected else (1 if state == "hover" else 0))
-			box.border_color = TEXT_COLOR if selected else Color(1, 1, 1, 0.5)
+			box.set_border_width_all(3 if selected else (2 if state == "hover" else 1))
+			box.border_color = UiStyle.ACCENT_DARK if selected else (UiStyle.ACCENT if state == "hover" else UiStyle.LINE)
 			if state == "focus":
 				box.draw_center = false
 			button.add_theme_stylebox_override(state, box)
@@ -398,8 +427,8 @@ func _slider_row(box: VBoxContainer, title: String, on_change: Callable) -> HSli
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
-	var label: Label = _label(title, 14, MUTED_COLOR, false)
-	label.custom_minimum_size.x = 110
+	var label: Label = _label(title, 15, TEXT_COLOR, false)
+	label.custom_minimum_size.x = 120
 	row.add_child(label)
 	var slider: HSlider = HSlider.new()
 	slider.name = "Slider_" + title.replace(" ", "")
@@ -463,8 +492,7 @@ func _sync_controls() -> void:
 
 
 func _heading(text: String) -> Label:
-	var label: Label = _label(text, 16, TEXT_COLOR, false)
-	return label
+	return UiStyle.heading(text)
 
 
 func _label(text: String, font_size: int, color: Color, centred: bool) -> Label:
