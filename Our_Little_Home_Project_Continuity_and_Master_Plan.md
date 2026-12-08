@@ -2894,7 +2894,7 @@ several Christmas tree choices in the house and some Christmas decoration.
     window. The character turns (A / D, arrow buttons, dragging), the
     camera stays. "Wear these" saves; Esc or Cancel closes without saving;
     the doors close and the screen fades back.
--   The catalogue (scripts/player/wardrobe_catalogue.gd) has about 150
+-   The catalogue (scripts/player/wardrobe_catalogue.gd) has 131
     items in eight categories (tops, bottoms, dresses, outerwear, hats,
     scarves, shoes, extras), each a garment in a named colour. Each card shows
     the garment on its own (scripts/ui/wardrobe_thumbnails.gd: an

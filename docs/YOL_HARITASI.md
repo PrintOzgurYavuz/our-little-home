@@ -124,7 +124,7 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Kıyafet sistemi ve çalışan gardıroplar: ceket, bere, şapka, atkı, şort ve elbise eklendi, hepsinin rengi seçiliyor; villadaki gardıroba E ile kıyafet değiştiriliyor, şapka takınca saç içine giriyor; partner de görüyor (8 Aralık).
 - [x] Noel Baba: bahçede el sallayan Noel Baba (Ev Stüdyosu'nda hediyeli olanla değiştirilebilir) ve çatıdaki bacaya sıkışmış Noel Baba, sokaktan görünüyor (8 Aralık).
 - [x] Köpeği birinci şahısta severken kendi kolun ve elin görünüyor, el köpeğin başını okşuyor; isim verilmemiş köpeğin adı "Doggy" (8 Aralık).
-- [x] Gardırop ekranı: E ile karakter gardırobun önüne geliyor, kapaklar açılıyor, içi dolu; sağda 8 kategoride yaklaşık 150 parçalık katalog, parçalar tek başına resimli, tıklayınca deneniyor, çakışanlar "Takes off" diye uyarıyor; karakter döndürülüyor (8 Aralık).
+- [x] Gardırop ekranı: E ile karakter gardırobun önüne geliyor, kapaklar açılıyor, içi dolu; sağda 8 kategoride 131 parçalık katalog, parçalar tek başına resimli, tıklayınca deneniyor, çakışanlar "Takes off" diye uyarıyor; karakter döndürülüyor (8 Aralık).
 - [ ] Oturma/yatma animasyonlarını oyunda kullanmak (koltuk, sandalye, yatak, yere oturma).
 - [x] Test fotoğrafları ve iki test mektubu silindi, yedek masaüstünde (8 Aralık).
 - [x] Merdiven altındaki duvar kaldırıldı; altı açık, eğimli boyalı alt yüzey var. Merdiven boşluğundaki duvar şeridi ve ince aralık kapatıldı (7 Aralık).
