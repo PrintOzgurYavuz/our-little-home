@@ -153,7 +153,11 @@ func _meta() -> Dictionary:
 	var display: String = str(metadata.get("display_name", "")).strip_edges()
 	if display == "":
 		display = str(user.get("email", "Partner")).get_slice("@", 0)
-	return {"user_id": str(user.get("id", "")), "name": display.left(40), "kind": SaveManager.get_avatar_kind()}
+	var meta: Dictionary = {"user_id": str(user.get("id", "")), "name": display.left(40), "kind": SaveManager.get_avatar_kind()}
+	if meta["kind"] == Avatar.CUSTOM_KIND:
+		# The partner builds the same character from these choices.
+		meta["look"] = SaveManager.get_custom_look()
+	return meta
 
 
 func _on_avatar_changed(_kind: String) -> void:
@@ -189,6 +193,8 @@ func _on_presence_changed() -> void:
 			partners[key]["meta"] = meta
 			var avatar: Variant = partners[key]["avatar"]
 			if is_instance_valid(avatar):
+				if meta.get("look") is Dictionary:
+					(avatar as Avatar).set_look(meta["look"])
 				(avatar as Avatar).set_kind(str(meta.get("kind", Avatar.DEFAULT_KIND)))
 				_set_name_label(avatar as Avatar, _label_text(partners[key]))
 	partners_changed.emit()
@@ -227,7 +233,10 @@ func _partner_avatar(key: String) -> Avatar:
 	if world == null:
 		return null
 	var meta: Dictionary = entry["meta"]
-	var avatar: Avatar = Avatar.new(str(meta.get("kind", Avatar.DEFAULT_KIND)))
+	var partner_look: Dictionary = meta["look"] if meta.get("look") is Dictionary else {}
+	var avatar: Avatar = Avatar.new(str(meta.get("kind", Avatar.DEFAULT_KIND)), partner_look)
+	# Never the local player's saved look, even before their look arrives.
+	avatar.use_saved_look = false
 	avatar.name = "Partner_%s" % key
 	avatar.add_to_group("live_partner")
 	world.add_child(avatar)

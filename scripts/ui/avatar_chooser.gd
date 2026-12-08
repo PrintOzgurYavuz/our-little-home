@@ -3,9 +3,12 @@ class_name AvatarChooser
 ## The characters to play as, in two sides: Women on the left, Men on the
 ## right. One card per character, with only a small turning 3D preview (no
 ## name: the look is enough). Used on the main menu's character screen, when
-## creating a home and in Settings.
+## creating a home and in Settings. A third side, "Yours", holds the player's
+## own character from the character creator and a button to make or change it.
 
 signal kind_selected(kind: String)
+## The "Create" / "Edit" button under the player's own character.
+signal create_requested
 
 const CARD_SIZE: Vector2 = Vector2(124, 160)
 ## Cards per row on each side.
@@ -13,12 +16,14 @@ const COLUMNS_PER_SIDE: int = 3
 const SIDES: Array[Dictionary] = [
 	{"name": "WomenSide", "title": "Women", "kinds": ["female", "amara", "mei", "priya", "freya", "sofie"]},
 	{"name": "MenSide", "title": "Men", "kinds": ["male", "kwame", "kenji", "omar", "mateo", "lukas"]},
+	{"name": "OwnSide", "title": "Yours", "kinds": ["custom"]},
 ]
 
 var selected_kind: String = Avatar.DEFAULT_KIND
 var _buttons: Dictionary = {}
 var _previews: Array[Avatar] = []
 var _card_size: Vector2 = CARD_SIZE
+var _create_button: Button
 
 
 func _init(start_kind: String = Avatar.DEFAULT_KIND, card_size: Vector2 = CARD_SIZE, columns_per_side: int = COLUMNS_PER_SIDE) -> void:
@@ -49,10 +54,19 @@ func _init(start_kind: String = Avatar.DEFAULT_KIND, card_size: Vector2 = CARD_S
 		grid.add_theme_constant_override("h_separation", 8)
 		grid.add_theme_constant_override("v_separation", 8)
 		column.add_child(grid)
+		if side["name"] == "OwnSide":
+			grid.columns = 1
 		for kind: String in side["kinds"]:
 			if Avatar.KINDS.has(kind):
 				grid.add_child(_card(kind))
 				placed.append(kind)
+		if side["name"] == "OwnSide":
+			var create: Button = Button.new()
+			create.name = "CreateButton"
+			create.tooltip_text = "Make your own character: body, face, hair and clothes"
+			create.pressed.connect(func() -> void: create_requested.emit())
+			column.add_child(create)
+			_create_button = create
 	# A character added to Avatar.KINDS but not to a side still shows up.
 	for kind: String in Avatar.KINDS:
 		if not placed.has(kind):
@@ -66,6 +80,14 @@ func select(kind: String) -> void:
 	_refresh()
 
 
+## Rebuilds the "Yours" preview after the look was saved.
+func refresh_custom() -> void:
+	for preview: Avatar in _previews:
+		if preview.kind == Avatar.CUSTOM_KIND:
+			preview.set_kind(Avatar.CUSTOM_KIND)
+	_refresh()
+
+
 func _process(delta: float) -> void:
 	for preview: Avatar in _previews:
 		preview.rotation.y += delta * 0.6
@@ -76,7 +98,7 @@ func _card(kind: String) -> Control:
 	button.name = "Choose_%s" % kind
 	button.toggle_mode = true
 	button.custom_minimum_size = _card_size
-	button.tooltip_text = "Play as this character"
+	button.tooltip_text = "Play as your own character" if kind == Avatar.CUSTOM_KIND else "Play as this character"
 	button.pressed.connect(_on_card_pressed.bind(kind))
 	_buttons[kind] = button
 
@@ -126,6 +148,11 @@ func _card(kind: String) -> Control:
 
 
 func _on_card_pressed(kind: String) -> void:
+	if kind == Avatar.CUSTOM_KIND and not SaveManager.has_custom_look():
+		# Nothing made yet: open the creator first.
+		_refresh()
+		create_requested.emit()
+		return
 	selected_kind = kind
 	_refresh()
 	kind_selected.emit(kind)
@@ -134,3 +161,5 @@ func _on_card_pressed(kind: String) -> void:
 func _refresh() -> void:
 	for kind: String in _buttons:
 		(_buttons[kind] as Button).set_pressed_no_signal(kind == selected_kind)
+	if _create_button != null:
+		_create_button.text = "Edit" if SaveManager.has_custom_look() else "Create"

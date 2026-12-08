@@ -115,6 +115,10 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] Komşular: iki blok içinde 8 kişi (5 yürüyor, 3 kapı önünde), yakına gelince durup bakıyor, E ile selamlaşma (8 Aralık).
 - [x] Köpek: kulübenin önünde bekliyor, oyuncuyu her yerde takip ediyor, oturuyor, E ile sevilince kuyruk sallıyor, komşulara havlıyor (8 Aralık).
 - [x] Çalılarda cırcır böcekleri, sadece yakında duyuluyor (8 Aralık).
+- [x] Altı köpek türü (golden, husky, dachshund, dalmaçyalı, corgi, beagle), havlama ve yatma animasyonları; N ile köpeğe isim ve tür seçimi (8 Aralık). Partnerle paylaşımı için sunucu değişikliği gerekiyor.
+- [x] Hazır karakterlere oturma (sandalye), yere oturma ve yatma animasyonları eklendi; oyunda henüz kullanılmıyor (8 Aralık).
+- [x] Karakter yaratıcı: kadınsı/erkeksi gövde, boy, yapı, ten, 12 yüz kaydırıcısı, göz ve dudak rengi, 9 saç, sakal, gözlük, pantolon/etek ve renkler; hazır karakterlerden başlama, rastgele; partner aynı karakteri görüyor (8 Aralık).
+- [ ] Oturma/yatma animasyonlarını oyunda kullanmak (koltuk, sandalye, yatak, yere oturma).
 - [x] Test fotoğrafları ve iki test mektubu silindi, yedek masaüstünde (8 Aralık).
 - [x] Merdiven altındaki duvar kaldırıldı; altı açık, eğimli boyalı alt yüzey var. Merdiven boşluğundaki duvar şeridi ve ince aralık kapatıldı (7 Aralık).
 - [x] Pergola masası başka bir masayla değişince etrafına sandalyeler geliyor; uzun masa örtüsü sığmazsa sadece örtü kalkıyor, vazo ve mumlar kalıyor (7 Aralık).

@@ -20,6 +20,7 @@ var _shade: ColorRect
 var _card: PanelContainer
 var _previous_focus: Control
 var _settings: Dictionary
+var _creator: CharacterCreator
 
 
 func _ready() -> void:
@@ -109,6 +110,7 @@ func _build_interface() -> void:
 	contents.add_child(_make_label("Your character (V in the house shows you from behind)", 14, MUTED_COLOR))
 	_avatar_chooser = AvatarChooser.new(SaveManager.get_avatar_kind(), Vector2(58, 88), 5)
 	_avatar_chooser.kind_selected.connect(_on_avatar_selected)
+	_avatar_chooser.create_requested.connect(open_creator)
 	contents.add_child(_avatar_chooser)
 	_status_label = _make_label("", 13, MUTED_COLOR)
 	_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -151,6 +153,23 @@ func _load_controls() -> void:
 	_sfx_slider.set_value_no_signal(float(_settings.get("sfx_volume", 0.8)))
 	_mute_toggle.set_pressed_no_signal(bool(_settings.get("audio_muted", false)))
 	_avatar_chooser.select(str(_settings.get("avatar", Avatar.DEFAULT_KIND)))
+
+
+func open_creator() -> void:
+	if _creator == null:
+		_creator = CharacterCreator.new()
+		_creator.closed.connect(_on_creator_closed)
+		add_child(_creator)
+	_creator.open_creator()
+
+
+func _on_creator_closed(saved: bool) -> void:
+	if saved:
+		_avatar_chooser.refresh_custom()
+		_avatar_chooser.select(SaveManager.get_avatar_kind())
+		_status_label.text = "Your own character is saved and in use."
+	if is_instance_valid(_close_button):
+		_close_button.grab_focus()
 
 
 func _on_avatar_selected(kind: String) -> void:

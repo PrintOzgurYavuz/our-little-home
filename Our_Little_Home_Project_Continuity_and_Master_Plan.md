@@ -2744,3 +2744,57 @@ several Christmas tree choices in the house and some Christmas decoration.
 -   Barks: rubberduck's creature pack, crickets: Wolfgang_ (both CC0,
     `assets/CREDITS.md`).
 -   Test: `tests/creatures_test.tscn`.
+
+### 8 December 2026 --- Six dog breeds, the dog's name, sitting and lying poses for people
+
+-   Six dog breeds made in Blender (`build_dog.py` rewritten): golden,
+    husky, dachshund, dalmatian, corgi and beagle, each with its own legs,
+    head, ears, tail and coat pattern. Animations for all: Idle, Wag, Walk,
+    Run, Bark (the jaw opens), Sit and Lie. The dog lies down after standing
+    still for a while and plays Bark when it barks. Files:
+    `assets/characters/dogs/dog_<breed>.glb`; the old single `dog.glb` is
+    gone.
+-   Name and breed: N while looking at the dog opens "Your dog" (breed
+    buttons change it at once, name up to 24 letters). Saved per home in
+    `pets.json`; not shared with the partner yet (the server's home store
+    only takes furniture, finishes and materials, so it needs a migration).
+-   The twelve ready-made characters were exported again with three more
+    animations: Sit (on a chair), SitGround and Lie (`rest_pose()` in
+    `build_characters.py`). They are in the models but not used in the game
+    yet (sitting on sofas, chairs and beds is a later step).
+-   Test: `tests/creatures_test.tscn` covers every breed's animations, the
+    name and the breed.
+
+### 8 December 2026 --- Character creator: make your own character
+
+-   Two base models (`assets/blender/scripts/build_creator.py` ->
+    `assets/characters/creator/creator_woman.glb` and `creator_man.glb`):
+    the same skeleton and animations as the ready-made characters, every
+    hair style (9), two beards, skirt and glasses as separate meshes, and two
+    shape keys per slider: head size, face width, jaw, eye size, eye
+    spacing, eye height, brows, nose width, nose length, lips, smile, ears
+    and build.
+-   `scripts/player/character_look.gd` (CharacterLook): a look is a plain
+    dictionary (frame, hair, beard, outfit, glasses, seven colours, the
+    sliders, height), always cleaned before use. The twelve ready-made
+    characters are presets; random looks; colour palettes for skin, hair,
+    eyes, lips and clothes. apply() shows the chosen meshes, recolours the
+    materials by name and sets the shape keys.
+-   Avatar kind "custom": built from the saved look (SaveManager
+    `custom_look` in the settings, `set_custom_look()` saves it and plays as
+    it). In a shared home the look goes with the presence data, so the
+    partner sees the same character; their avatar always uses the look they
+    sent, never the local one.
+-   The creator screen (`scripts/ui/character_creator.gd`): a turning
+    preview (drag or < >, Face / Full body camera) and four tabs. Body:
+    start from one of the twelve characters, feminine or masculine frame,
+    height, build, skin. Face: twelve sliders, eye and lip colours. Hair:
+    style, colour (also brows and beard), beard, glasses. Clothes: trousers
+    or skirt, top, bottom and shoe colours. Every colour also has "Other"
+    for any colour. Surprise me, Undo changes, Cancel (Esc), Save and play
+    as this.
+-   The character chooser (main menu's character screen and Settings) has a
+    third side, "Yours", with the player's own character and a Create / Edit
+    button. Picking it before one is made opens the creator.
+-   Test: `tests/character_creator_test.tscn`. Screenshot tool:
+    `tools/character_creator_shot.tscn` (saves nothing).

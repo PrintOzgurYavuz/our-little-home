@@ -12,7 +12,10 @@ class_name Avatar
 ## the direction of movement (set_motion's direction), and the animation
 ## plays at a speed that matches how fast it moves, so feet do not slide.
 
-const KINDS: PackedStringArray = ["female", "male", "amara", "kwame", "mei", "kenji", "priya", "omar", "mateo", "freya", "sofie", "lukas"]
+## "custom" is the player's own character from the character creator
+## (CharacterLook): one of two base models with the saved look applied.
+const KINDS: PackedStringArray = ["female", "male", "amara", "kwame", "mei", "kenji", "priya", "omar", "mateo", "freya", "sofie", "lukas", "custom"]
+const CUSTOM_KIND: String = "custom"
 const DEFAULT_KIND: String = "female"
 const SCENES: Dictionary = {
 	"female": "res://assets/characters/woman.glb",
@@ -27,12 +30,13 @@ const SCENES: Dictionary = {
 	"freya": "res://assets/characters/freya.glb",
 	"sofie": "res://assets/characters/sofie.glb",
 	"lukas": "res://assets/characters/lukas.glb",
+	"custom": "res://assets/characters/creator/creator_woman.glb",
 }
 ## What the chooser shows under each character.
 const LABELS: Dictionary = {
 	"female": "Woman", "male": "Man", "amara": "Amara", "kwame": "Kwame", "mei": "Mei",
 	"kenji": "Kenji", "priya": "Priya", "omar": "Omar", "mateo": "Mateo",
-	"freya": "Freya", "sofie": "Sofie", "lukas": "Lukas",
+	"freya": "Freya", "sofie": "Sofie", "lukas": "Lukas", "custom": "Your own",
 }
 ## Metres covered by one cycle of each animation at speed_scale 1
 ## (see build_characters.py).
@@ -57,6 +61,11 @@ var kind: String = DEFAULT_KIND
 ## from inside but still throws its shadow on the floor.
 var shadow_only: bool = false
 var holding: bool = false
+## The look used when kind is "custom". While use_saved_look is true (the
+## player's own character) it is read from SaveManager on every build; a
+## partner's avatar gets its look from set_look().
+var look: Dictionary = {}
+var use_saved_look: bool = true
 
 var _model: Node3D
 var _player: AnimationPlayer
@@ -75,8 +84,11 @@ var _remote_target_position: Vector3 = Vector3.INF
 var _remote_target_yaw: float = 0.0
 
 
-func _init(start_kind: String = DEFAULT_KIND) -> void:
+func _init(start_kind: String = DEFAULT_KIND, start_look: Dictionary = {}) -> void:
 	kind = start_kind if KINDS.has(start_kind) else DEFAULT_KIND
+	if not start_look.is_empty():
+		use_saved_look = false
+		look = CharacterLook.clean(start_look)
 
 
 func _ready() -> void:
@@ -91,10 +103,30 @@ static func clean_kind(value: Variant) -> String:
 
 func set_kind(next_kind: String) -> void:
 	next_kind = clean_kind(next_kind)
-	if next_kind == kind and _model != null:
+	# The player's own character is rebuilt even when the kind stays "custom":
+	# the saved look may have changed.
+	if next_kind == kind and _model != null and not (kind == CUSTOM_KIND and use_saved_look):
 		return
 	kind = next_kind
 	build()
+
+
+## Sets the look of a "custom" character (a partner's, or the creator's
+## preview) and stops reading the saved one. A new body frame rebuilds the
+## model; anything else is applied in place.
+func set_look(next_look: Dictionary) -> void:
+	var cleaned: Dictionary = CharacterLook.clean(next_look)
+	var frame_changed: bool = str(cleaned["frame"]) != str(look.get("frame", ""))
+	use_saved_look = false
+	look = cleaned
+	if kind != CUSTOM_KIND:
+		return
+	if _model == null or frame_changed:
+		build()
+	else:
+		var instance: Node3D = _model.get_node_or_null("Model") as Node3D
+		if instance != null:
+			CharacterLook.apply(instance, look)
 
 
 func set_shadow_only(value: bool) -> void:
@@ -214,15 +246,23 @@ func build() -> void:
 	_model.name = "Body"
 	add_child(_model)
 	_model.rotation.y = _facing
-	var scene: PackedScene = load(SCENES[kind]) as PackedScene
+	var path: String = SCENES[kind]
+	if kind == CUSTOM_KIND:
+		if use_saved_look:
+			look = SaveManager.get_custom_look()
+		look = CharacterLook.clean(look)
+		path = CharacterLook.scene_path(str(look["frame"]))
+	var scene: PackedScene = load(path) as PackedScene
 	if scene == null:
-		push_error("Character model '%s' is missing." % SCENES[kind])
+		push_error("Character model '%s' is missing." % path)
 		return
 	var instance: Node3D = scene.instantiate() as Node3D
 	instance.name = "Model"
 	# The Blender model faces +Z in Godot; turn it to face -Z like the player.
 	instance.rotation.y = PI
 	_model.add_child(instance)
+	if kind == CUSTOM_KIND:
+		CharacterLook.apply(instance, look)
 	for node: Node in instance.find_children("*", "MeshInstance3D", true, false):
 		_meshes.append(node as MeshInstance3D)
 	var skeletons: Array[Node] = instance.find_children("*", "Skeleton3D", true, false)

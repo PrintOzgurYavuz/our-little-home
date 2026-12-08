@@ -51,6 +51,9 @@ const DEFAULT_SETTINGS: Dictionary = {
 	"audio_muted": false,
 	## The player's character: one of Avatar.KINDS.
 	"avatar": "female",
+	## The player's own character from the character creator (CharacterLook);
+	## empty until one is made. Used when "avatar" is "custom".
+	"custom_look": {},
 }
 const AVATAR_KINDS: PackedStringArray = Avatar.KINDS
 
@@ -596,6 +599,10 @@ func save_user_settings(settings: Dictionary) -> Dictionary:
 	if not AVATAR_KINDS.has(str(avatar)) or not avatar is String:
 		return {"error": "The character must be \"female\" or \"male\"."}
 	next_settings["avatar"] = avatar
+	var custom_look: Variant = settings.get("custom_look", next_settings.get("custom_look", {}))
+	if not custom_look is Dictionary:
+		return {"error": "The character look must be a set of choices."}
+	next_settings["custom_look"] = CharacterLook.clean(custom_look) if not (custom_look as Dictionary).is_empty() else {}
 	var save_error: String = _write_settings(next_settings)
 	if save_error != "":
 		return {"error": save_error}
@@ -615,6 +622,29 @@ func set_avatar_kind(kind: String) -> String:
 	if result.has("error"):
 		return str(result["error"])
 	avatar_changed.emit(kind)
+	return ""
+
+
+## The player's own character from the creator, cleaned; a default one
+## when none was made yet.
+func get_custom_look() -> Dictionary:
+	var saved: Variant = _settings.get("custom_look", {})
+	if saved is Dictionary and not (saved as Dictionary).is_empty():
+		return CharacterLook.clean(saved)
+	return CharacterLook.default_look("woman")
+
+
+func has_custom_look() -> bool:
+	var saved: Variant = _settings.get("custom_look", {})
+	return saved is Dictionary and not (saved as Dictionary).is_empty()
+
+
+## Saves the creator's look and plays as it. Returns "" or an error.
+func set_custom_look(look: Dictionary) -> String:
+	var result: Dictionary = save_user_settings({"custom_look": CharacterLook.clean(look), "avatar": Avatar.CUSTOM_KIND})
+	if result.has("error"):
+		return str(result["error"])
+	avatar_changed.emit(Avatar.CUSTOM_KIND)
 	return ""
 
 
@@ -1471,6 +1501,8 @@ func _is_valid_settings_document(document: Dictionary) -> bool:
 			return false
 	if settings.has("avatar") and not (settings["avatar"] is String and AVATAR_KINDS.has(settings["avatar"])):
 		return false
+	if settings.has("custom_look") and not settings["custom_look"] is Dictionary:
+		return false
 	return not settings.has("audio_muted") or settings["audio_muted"] is bool
 
 
@@ -1490,6 +1522,9 @@ func _validated_settings(raw: Dictionary) -> Dictionary:
 	var avatar: Variant = raw.get("avatar", values["avatar"])
 	if avatar is String and AVATAR_KINDS.has(avatar):
 		values["avatar"] = avatar
+	var custom_look: Variant = raw.get("custom_look", {})
+	if custom_look is Dictionary and not (custom_look as Dictionary).is_empty():
+		values["custom_look"] = CharacterLook.clean(custom_look)
 	return values
 
 

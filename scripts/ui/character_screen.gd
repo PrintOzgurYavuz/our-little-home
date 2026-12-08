@@ -12,6 +12,7 @@ const MUTED_COLOR: Color = Color(0.76, 0.69, 0.53, 1.0)
 
 var chooser: AvatarChooser
 var _status_label: Label
+var creator: CharacterCreator
 
 
 func _init() -> void:
@@ -46,6 +47,7 @@ func _ready() -> void:
 	contents.add_child(_label("Who you are in every home. Your partner sees this character too.", 15, MUTED_COLOR))
 	chooser = AvatarChooser.new(SaveManager.get_avatar_kind(), Vector2(140, 182))
 	chooser.kind_selected.connect(_on_selected)
+	chooser.create_requested.connect(open_creator)
 	contents.add_child(chooser)
 	_status_label = _label("", 14, MUTED_COLOR)
 	contents.add_child(_status_label)
@@ -62,6 +64,21 @@ func open_screen() -> void:
 	chooser.select(SaveManager.get_avatar_kind())
 	_status_label.text = "Pick a look; it is saved at once."
 	visible = true
+
+
+func open_creator() -> void:
+	if creator == null:
+		creator = CharacterCreator.new()
+		creator.closed.connect(_on_creator_closed)
+		add_child(creator)
+	creator.open_creator()
+
+
+func _on_creator_closed(saved: bool) -> void:
+	if saved:
+		chooser.refresh_custom()
+		chooser.select(SaveManager.get_avatar_kind())
+		_status_label.text = "Your own character is saved and in use."
 
 
 func close_screen() -> void:
