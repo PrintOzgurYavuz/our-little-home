@@ -2827,3 +2827,27 @@ several Christmas tree choices in the house and some Christmas decoration.
     kennel opens "Your dog". The kennel's name plate shows the dog's name.
 -   Tests: avatar, creator and creatures tests cover the shared library, the
     actions, petting and the kennel. Screenshot tool: `tools/pet_shot.tscn`.
+
+### 8 December 2026 --- Clothes and working wardrobes
+
+-   The creator models have more garments: an open jacket (with a zip line
+    and collar), two hats (a beanie with a pompom, a cap with a brim) and a
+    striped scarf, beside the earlier trousers, skirt and glasses. Outfits
+    are now trousers, shorts, skirt or dress (a dress takes the top's
+    colour). Every garment has its own colour swatches.
+-   Hair meshes have a new shape key, hat_up: the hair above the hat's rim
+    is pressed inside the hat. CharacterLook.apply turns it on while a hat
+    is worn, so long hair does not poke through.
+-   Wardrobes work: E on any wardrobe in the villa ("Change clothes") opens
+    the creator in wardrobe mode, only the Clothes tab, with "Wear this".
+    It starts from the player's own look; with a ready-made character it
+    starts from that character's look (CharacterLook.preset), and saving
+    makes it the player's own character with the same face and hair
+    (approximately) and the new clothes. The partner sees the clothes, as
+    with any created character.
+-   Garments exist only on the creator's two base models, not on the twelve
+    ready-made character files; that is why changing clothes turns a
+    ready-made character into a created one.
+-   Tests: character_creator_test covers the garments, colours and
+    wardrobe mode; creatures_test checks the wardrobes are interactable.
+    Screenshot tool: `tools/wardrobe_shot.tscn` (saves nothing).

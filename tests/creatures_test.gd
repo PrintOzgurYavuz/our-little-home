@@ -220,6 +220,23 @@ func _run() -> void:
 				if FileAccess.file_exists(path):
 					DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
+	# --- Wardrobes ------------------------------------------------------------
+	var wardrobes: Array[Node] = get_tree().get_nodes_in_group("wardrobes")
+	_check(wardrobes.size() >= 2, "The bedrooms' wardrobes should open the clothes, got %d." % wardrobes.size())
+	if not wardrobes.is_empty():
+		var wardrobe_body: Interactable = wardrobes[0] as Interactable
+		_check(wardrobe_body.interaction_prompt == "Change clothes" and wardrobe_body.collision_layer & 1 != 0, "A wardrobe should offer to change clothes.")
+		wardrobe_body.interact(player)
+		await get_tree().process_frame
+		_check(UIManager.is_wardrobe_open() and Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE, "E on a wardrobe should open it with the mouse free.")
+		var ev: InputEventAction = InputEventAction.new()
+		ev.action = "ui_cancel"
+		ev.pressed = true
+		Input.parse_input_event(ev)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_check(not UIManager.is_wardrobe_open(), "Esc should close the wardrobe without saving.")
+
 	# --- Crickets ------------------------------------------------------------
 	var crickets: Array[Node] = get_tree().get_nodes_in_group("villa_crickets")
 	_check(crickets.size() >= 8, "Garden shrubs should have crickets, got %d." % crickets.size())

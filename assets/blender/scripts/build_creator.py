@@ -19,13 +19,17 @@ assets/characters/animations/human_<frame>.glb. Meshes:
   Skirt           skirt and its band, shown with a skirt
   Hair_<style>    one per style in HAIR_STYLES
   Beard_short, Beard_full, Glasses
-Materials are named by what they colour: skin, legs, hair, eyes,
-eye_white, lips, cheek, top, top_dark, bottom, shoes, glasses, lens. The
+  Jacket          an open jacket over the jumper
+  Hat_beanie, Hat_cap, Scarf
+Materials are named by what they colour: skin, legs (thighs), shins,
+hair, eyes, eye_white, lips, cheek, top, top_dark, bottom, shoes,
+glasses, lens, jacket, jacket_dark, hat, hat_band, scarf, scarf_stripe. The
 game recolours them (scripts/player/character_look.gd).
 
 Shape keys, two per slider (<name>_up, <name>_down), on every mesh they
 touch: head_size, face_width, jaw, eye_size, eye_spacing, eye_height,
-brow_tilt, nose_width, nose_size, lips, smile, ears, build.
+brow_tilt, nose_width, nose_size, lips, smile, ears, build. Hair meshes
+also have hat_up: the hair pressed inside a hat, set while one is worn.
 """
 
 import math
@@ -48,8 +52,13 @@ GREY = {
     "skin": (0.92, 0.76, 0.64), "legs": (0.92, 0.76, 0.64), "hair": (0.25, 0.17, 0.12), "eyes": (0.14, 0.10, 0.08),
     "eye_white": (0.98, 0.97, 0.95), "lips": (0.78, 0.44, 0.44), "cheek": (0.94, 0.62, 0.58), "top": (0.55, 0.62, 0.70),
     "top_dark": (0.46, 0.53, 0.61), "bottom": (0.30, 0.32, 0.38), "shoes": (0.35, 0.25, 0.18), "glasses": (0.12, 0.10, 0.09),
-    "lens": (0.80, 0.88, 0.95),
+    "lens": (0.80, 0.88, 0.95), "shins": (0.92, 0.76, 0.64), "jacket": (0.36, 0.42, 0.30),
+    "jacket_dark": (0.20, 0.22, 0.18), "hat": (0.75, 0.25, 0.25), "hat_band": (0.92, 0.90, 0.86),
+    "scarf": (0.80, 0.30, 0.28), "scarf_stripe": (0.95, 0.93, 0.88),
 }
+# Thigh above this height ("legs"), knee and shin below ("shins"): shorts
+# colour only the thighs.
+SHORTS_END = 0.6
 
 
 class TagBuilder(bc.Builder):
@@ -75,7 +84,7 @@ def creator_body_material(co, kind, m):
     a, b = bc.nearest_region(co, kind)
     key = a.split(".")[0] + "-" + b.split(".")[0]
     if key in ("hip-knee", "knee-ankle") and not (key in ("ankle-heel", "heel-toe") or co.z < 0.125):
-        return m["legs"]
+        return m["legs"] if co.z > SHORTS_END else m["shins"]
     result = bc.body_material(co, kind, m, False)
     return result
 
@@ -133,6 +142,104 @@ def build_body(kind, m):
     return builder
 
 
+def jacket(kind, m):
+    """A zipped jacket: the body's jumper area grown outwards a little,
+    a little longer at the hem, with a darker zip line and cuffs."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    body = bc.skin_body(kind)
+    keep = set()
+    for f in body.faces:
+        c = f.calc_center_median()
+        mat = creator_body_material(c, kind, m)
+        if mat in (m["top"], m["top_dark"]) and c.z < 1.445:
+            keep.add(f)
+    bmesh.ops.delete(body, geom=[f for f in body.faces if f not in keep], context="FACES_ONLY")
+    bmesh.ops.delete(body, geom=[v for v in body.verts if not v.link_faces], context="VERTS")
+    body.normal_update()
+    for v in body.verts:
+        v.co += v.normal * 0.016
+    for f in body.faces:
+        c = f.calc_center_median()
+        dark = abs(c.x) < 0.012 and c.y < 0 and c.z < 1.38
+        f.material_index = builder.mat_index(m["jacket_dark"] if dark else m["jacket"])
+        f.smooth = True
+    vmap = {}
+    for v in body.verts:
+        vmap[v] = builder.bm.verts.new(v.co)
+        builder.tags.append("jacket")
+    for f in body.faces:
+        nf = builder.bm.faces.new([vmap[v] for v in f.verts])
+        nf.material_index = f.material_index
+        nf.smooth = True
+    body.free()
+    # A turned-down collar.
+    collar = []
+    for k in range(17):
+        a = 2 * math.pi * k / 16
+        collar.append((Vector((math.sin(a) * 0.082, math.cos(a) * 0.07 + 0.005, 1.395 - 0.012 * math.cos(a))), 0.016))
+    builder.add_bmesh(_ring(collar[:-1]), m["jacket"], {"Chest": 0.7, "Neck": 0.3})
+    return builder
+
+
+def beanie(m):
+    """A knitted hat over the hair, a folded band and a pompom."""
+    head_bone = {"Head": 1.0}
+    builder = TagBuilder()
+    builder.tag = "hat"
+    cap = bc.uv_sphere(HC + Vector((0, 0.008, 0.02)), 0.15, (1.06, 1.06, 1.08), 32, 18)
+    bc.cut_below_plane(cap, HC + Vector((0, -0.1, 0.05)), Vector((0, 0.42, 1)).normalized())
+    builder.add_bmesh(cap, m["hat"], head_bone)
+    band = []
+    for k in range(32):
+        a = 2 * math.pi * k / 32
+        # Along the cut edge of the cap (the plane above), as wide as the
+        # cap is at that height.
+        y = math.cos(a) * 0.15 + 0.008
+        z = 0.05 - 0.42 * (y + 0.1) + 0.01
+        k = math.sqrt(max(0.0, 1.0 - ((z - 0.02) / (0.15 * 1.08)) ** 2))
+        band.append((HC + Vector((math.sin(a) * 0.159 * k + math.sin(a) * 0.006, math.cos(a) * 0.159 * k + 0.008, z)), 0.02))
+    builder.add_bmesh(_ring(band), m["hat_band"], head_bone)
+    builder.add_bmesh(bc.uv_sphere(HC + Vector((0, 0.02, 0.192)), 0.04, (1, 1, 0.9), 14, 10), m["hat_band"], head_bone)
+    return builder
+
+
+def cap(m):
+    """A baseball cap: a low dome and a brim at the front."""
+    head_bone = {"Head": 1.0}
+    builder = TagBuilder()
+    builder.tag = "hat"
+    # Big enough to sit over every hair style's cap.
+    dome = bc.uv_sphere(HC + Vector((0, 0.008, 0.022)), 0.158, (1.06, 1.1, 1.0), 32, 18)
+    bc.cut_below_plane(dome, HC + Vector((0, 0, 0.05)), Vector((0, 0.12, 1)).normalized())
+    builder.add_bmesh(dome, m["hat"], head_bone)
+    brim = bc.uv_sphere(HC + Vector((0, -0.17, 0.058)), 1.0, (0.125, 0.105, 0.012), 20, 8)
+    builder.add_bmesh(brim, m["hat"], head_bone)
+    builder.add_bmesh(bc.uv_sphere(HC + Vector((0, 0.01, 0.18)), 0.014, (1, 1, 0.6), 8, 6), m["hat_band"], head_bone)
+    return builder
+
+
+def scarf(m):
+    """A thick scarf round the neck with one end hanging at the front."""
+    builder = TagBuilder()
+    builder.tag = "scarf"
+    neck = {"Neck": 0.5, "Chest": 0.5}
+    for level, (z, r) in enumerate(((1.405, 0.088), (1.44, 0.08))):
+        ring = []
+        for k in range(24):
+            a = 2 * math.pi * k / 24
+            ring.append((Vector((math.sin(a) * r, math.cos(a) * r * 0.92 + 0.01, z - 0.012 * math.cos(a))), 0.028))
+        builder.add_bmesh(_ring(ring), m["scarf"], neck)
+    end = bc.tube([(Vector((0.045, -0.085, 1.40)), 0.03), (Vector((0.06, -0.13, 1.30)), 0.029),
+                   (Vector((0.066, -0.142, 1.18)), 0.028), (Vector((0.068, -0.145, 1.10)), 0.027)], 8)
+    for v in end.verts:
+        v.co.y = -0.13 + (v.co.y + 0.13) * 0.45 if v.co.z < 1.36 else v.co.y
+    builder.add_bmesh(end, m["scarf"], {"Chest": 1.0})
+    for z in (1.16, 1.13):
+        builder.add_bmesh(bc.tube([(Vector((0.038, -0.142, z)), 0.006), (Vector((0.098, -0.142, z)), 0.006)], 6), m["scarf_stripe"], {"Chest": 1.0})
+    return builder
+
+
 def build_part(fn, tag):
     builder = TagBuilder()
     builder.tag = tag
@@ -184,7 +291,10 @@ def _ring(points):
 
 # --- Shape keys -------------------------------------------------------------------
 
-HEADISH = ("head", "ear.L", "ear.R", "eye.L", "eye.R", "brow.L", "brow.R", "cheek", "nose", "mouth", "hair", "beard", "glasses")
+HEADISH = ("head", "ear.L", "ear.R", "eye.L", "eye.R", "brow.L", "brow.R", "cheek", "nose", "mouth", "hair", "beard", "glasses", "hat")
+# Hair under a hat: everything above the hat's rim is pressed inside it.
+HAT_CENTRE = HC + Vector((0, 0.008, 0.02))
+HAT_INSIDE = 0.142
 EYE_C = {"L": HC + Vector((0.046, -0.112, 0.004)), "R": HC + Vector((-0.046, -0.112, 0.004))}
 EAR_C = {"L": HC + Vector((0.122, 0.005, -0.005)), "R": HC + Vector((-0.122, 0.005, -0.005))}
 NOSE_C = HC + Vector((0, -0.128, -0.028))
@@ -201,6 +311,17 @@ def head_weight(co, tag):
 def morph(name, sign, co, tag, bones):
     """Where a vertex goes at full weight of <name>_up (sign 1) or _down (-1)."""
     co = Vector(co)
+    if name == "hat":
+        if tag != "hair" or sign < 0:
+            return co
+        rel = co - HAT_CENTRE
+        rim = -0.03 - 0.42 * (rel.y + 0.1) * 0.5
+        if rel.z <= rim or rel.length <= HAT_INSIDE:
+            return co
+        # Fade in over a couple of centimetres above the rim.
+        fade = min(1.0, (rel.z - rim) / 0.03)
+        target = HAT_CENTRE + rel * (HAT_INSIDE / rel.length)
+        return co.lerp(target, fade)
     side = tag[-1] if tag[-2:] in (".L", ".R") else ("L" if co.x >= 0 else "R")
     sx = 1 if side == "L" else -1
     if name == "head_size":
@@ -251,11 +372,11 @@ def morph(name, sign, co, tag, bones):
     if tag.startswith("ear.") and name == "ears":
         c = EAR_C[side]
         return c + (co - c) * (1.35 if sign > 0 else 0.75)
-    if name == "build" and tag in ("body", "skirt", "hem"):
+    if name == "build" and tag in ("body", "skirt", "hem", "jacket", "scarf"):
         if head_weight(co, "head") > 0.5 and tag == "body" and co.z > 1.45:
             return co
         k = 1.16 if sign > 0 else 0.88
-        if tag in ("skirt", "hem"):
+        if tag in ("skirt", "hem", "scarf"):
             return Vector((co.x * k, co.y * (1 + (k - 1) * 0.9), co.z))
         best, best_d = None, 1e9
         for bone, (head, tail, _, _) in bones.items():
@@ -276,7 +397,7 @@ def morph(name, sign, co, tag, bones):
 
 
 MORPHS = ["head_size", "face_width", "jaw", "eye_size", "eye_spacing", "eye_height", "brow_tilt",
-          "nose_width", "nose_size", "lips", "smile", "ears", "build"]
+          "nose_width", "nose_size", "lips", "smile", "ears", "build", "hat"]
 
 
 def make_object(name, builder, rig, kind):
@@ -321,6 +442,10 @@ def build_set(kind):
     for style in ("short", "full"):
         objects.append(make_object("Beard_" + style, build_part(lambda b, s=style: bc.build_beard(b, s, HC, m["hair"]), "beard"), rig, kind))
     objects.append(make_object("Glasses", build_part(lambda b: glasses(b, m), "glasses"), rig, kind))
+    objects.append(make_object("Jacket", jacket(kind, m), rig, kind))
+    objects.append(make_object("Hat_beanie", beanie(m), rig, kind))
+    objects.append(make_object("Hat_cap", cap(m), rig, kind))
+    objects.append(make_object("Scarf", scarf(m), rig, kind))
     return rig, objects
 
 

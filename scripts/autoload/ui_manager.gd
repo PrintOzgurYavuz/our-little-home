@@ -4,6 +4,7 @@ signal memory_ui_closed
 signal letter_ui_closed
 signal birthday_ending_closed
 
+var _wardrobe: CharacterCreator
 var _pause_menu: CanvasLayer
 var _memory_ui: MemoryUI
 var _letter_ui: LetterUI
@@ -43,6 +44,21 @@ func open_settings() -> void:
 	close_account_panel()
 	if is_instance_valid(_settings_panel):
 		_settings_panel.open_panel()
+
+
+## The wardrobe screen (CharacterCreator in wardrobe mode), made on first use.
+func open_wardrobe() -> CharacterCreator:
+	if not is_instance_valid(_wardrobe):
+		_wardrobe = CharacterCreator.new()
+		_wardrobe.name = "Wardrobe"
+		add_child(_wardrobe)
+	if not _wardrobe.is_open:
+		_wardrobe.open_wardrobe()
+	return _wardrobe
+
+
+func is_wardrobe_open() -> bool:
+	return is_instance_valid(_wardrobe) and _wardrobe.is_open
 
 
 func close_settings() -> void:
@@ -239,6 +255,7 @@ func blocks_player_movement() -> bool:
 		or is_account_panel_open()
 		or is_material_panel_open()
 		or is_design_studio_open()
+		or is_wardrobe_open()
 	):
 		return true
 	var focus: Control = get_viewport().gui_get_focus_owner()

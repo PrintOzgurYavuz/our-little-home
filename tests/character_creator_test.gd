@@ -59,7 +59,7 @@ func _run_tests() -> void:
 			names.append(String(node.name))
 		for style: String in CharacterLook.HAIR_STYLES:
 			_check(style == "none" or names.has("Hair_" + style), "%s should have hair %s." % [frame, style])
-		for needed: String in ["Body", "Skirt", "TrousersHem", "Beard_short", "Beard_full", "Glasses"]:
+		for needed: String in ["Body", "Skirt", "TrousersHem", "Beard_short", "Beard_full", "Glasses", "Jacket", "Hat_beanie", "Hat_cap", "Scarf"]:
 			_check(names.has(needed), "%s should have %s." % [frame, needed])
 		var body: MeshInstance3D = model.find_child("Body", true, false) as MeshInstance3D
 		for key: String in CharacterLook.SLIDERS:
@@ -97,7 +97,26 @@ func _run_tests() -> void:
 		for surface: int in body.mesh.get_surface_count():
 			if body.mesh.surface_get_material(surface).resource_name == "legs":
 				_check((body.get_surface_override_material(surface) as BaseMaterial3D).albedo_color.is_equal_approx(Color.html("#6b4530")), "With a skirt the legs should be skin.")
+		# The wardrobe's clothes.
+		look = CharacterLook.clean({"frame": frame, "outfit": "dress", "jacket": true, "hat": "beanie", "scarf": true,
+			"colours": {"top": "#338f8f", "bottom": "#2b2b30", "skin": "#f5c7a8", "jacket": "#405473", "hat": "#c76b4c", "scarf": "#edb240"}})
+		CharacterLook.apply(model, look)
+		for part: String in ["Skirt", "Jacket", "Hat_beanie", "Scarf"]:
+			_check((model.find_child(part, true, false) as MeshInstance3D).visible, "%s should show %s." % [frame, part])
+		_check(not (model.find_child("Hat_cap", true, false) as MeshInstance3D).visible and not (model.find_child("TrousersHem", true, false) as MeshInstance3D).visible, "Only the chosen hat and outfit should show.")
+		var skirt: MeshInstance3D = model.find_child("Skirt", true, false) as MeshInstance3D
+		_check(_surface_colour(skirt, "bottom").is_equal_approx(Color.html("#338f8f")), "A dress should be the top's colour.")
+		_check(_surface_colour(model.find_child("Jacket", true, false) as MeshInstance3D, "jacket").is_equal_approx(Color.html("#405473")), "The jacket should take its colour.")
+		_check(_surface_colour(model.find_child("Hat_beanie", true, false) as MeshInstance3D, "hat").is_equal_approx(Color.html("#c76b4c")), "The hat should take its colour.")
+		_check(_surface_colour(model.find_child("Scarf", true, false) as MeshInstance3D, "scarf").is_equal_approx(Color.html("#edb240")), "The scarf should take its colour.")
+		look["outfit"] = "shorts"
+		CharacterLook.apply(model, look)
+		_check(_surface_colour(body, "legs").is_equal_approx(Color.html("#2b2b30")) and _surface_colour(body, "shins").is_equal_approx(Color.html("#f5c7a8")), "Shorts should cover the thighs and leave the shins bare.")
+		_check((model.find_child("TrousersHem", true, false) as MeshInstance3D).visible, "Shorts should show the belt.")
 		model.free()
+	var old_look: Dictionary = CharacterLook.clean({"frame": "man", "outfit": "trousers", "colours": {"top": "#ffffff"}})
+	_check(old_look["jacket"] == false and old_look["hat"] == "none" and old_look["scarf"] == false and (old_look["colours"] as Dictionary)["jacket"] == CharacterLook.EXTRA_COLOURS["jacket"], "A look saved before the wardrobe should get no extra clothes and default colours.")
+	_check(CharacterLook.clean({"hat": "crown", "jacket": "yes"})["hat"] == "none" and CharacterLook.clean({"jacket": "yes"})["jacket"] == false, "Unknown hats and broken toggles should be refused.")
 
 	# The saved look and the custom avatar.
 	_check(SaveManager.set_custom_look(CharacterLook.preset("omar")) == "", "Saving a look should work.")
@@ -166,6 +185,32 @@ func _run_tests() -> void:
 	_check(saved_signal == [true, false] and SaveManager.get_custom_look() == random_look, "Cancel should not save.")
 	creator.queue_free()
 
+	# The wardrobe: clothes only, starting from the character played now.
+	SaveManager.set_avatar_kind("mei")
+	var wardrobe: CharacterCreator = UIManager.open_wardrobe()
+	await get_tree().process_frame
+	_check(wardrobe.is_open and wardrobe.wardrobe_mode and wardrobe.look == CharacterLook.preset("mei"), "The wardrobe should start from the character played now.")
+	var wardrobe_tabs: TabContainer = wardrobe.find_child("Tabs", true, false) as TabContainer
+	_check(wardrobe_tabs.get_tab_title(wardrobe_tabs.current_tab) == "Clothes" and wardrobe_tabs.is_tab_hidden(0) and wardrobe_tabs.is_tab_hidden(1) and wardrobe_tabs.is_tab_hidden(2), "The wardrobe should show only the clothes.")
+	_check(UIManager.blocks_player_movement(), "The player should stand still in the wardrobe.")
+	(wardrobe.find_child("Toggle_jacket", true, false) as CheckButton).button_pressed = true
+	(wardrobe.find_child("Choice_hat_cap", true, false) as Button).pressed.emit()
+	_check(wardrobe.look["jacket"] and wardrobe.look["hat"] == "cap" and wardrobe.preview.look["hat"] == "cap", "Wardrobe choices should change the look and the preview.")
+	_check(wardrobe.save() == "" and not UIManager.is_wardrobe_open(), "Wearing should close the wardrobe.")
+	var worn: Dictionary = SaveManager.get_custom_look()
+	_check(SaveManager.get_avatar_kind() == Avatar.CUSTOM_KIND and worn["jacket"] and worn["hat"] == "cap" and worn["hair"] == "bob", "The new clothes should be worn, keeping Mei's hair.")
+	UIManager.open_wardrobe()
+	_check(UIManager.open_wardrobe().look["hat"] == "cap", "The wardrobe should then start from the worn clothes.")
+	wardrobe.close_creator(false)
+	var full: CharacterCreator = CharacterCreator.new()
+	add_child(full)
+	await get_tree().process_frame
+	full.open_creator()
+	var full_tabs: TabContainer = full.find_child("Tabs", true, false) as TabContainer
+	_check(not full.wardrobe_mode and not full_tabs.is_tab_hidden(0) and full_tabs.current_tab == 0, "The full creator should show every tab.")
+	full.close_creator(false)
+	full.queue_free()
+
 	# The chooser.
 	var chooser: AvatarChooser = AvatarChooser.new(Avatar.CUSTOM_KIND)
 	add_child(chooser)
@@ -204,6 +249,14 @@ func _run_tests() -> void:
 			push_error(failure)
 		print("Character creator tests failed: %d" % _failures.size())
 	get_tree().quit(0 if _failures.is_empty() else 1)
+
+
+func _surface_colour(mesh_instance: MeshInstance3D, material_name: String) -> Color:
+	for surface: int in mesh_instance.mesh.get_surface_count():
+		if mesh_instance.mesh.surface_get_material(surface).resource_name == material_name:
+			var material: BaseMaterial3D = mesh_instance.get_surface_override_material(surface) as BaseMaterial3D
+			return material.albedo_color if material != null else Color.BLACK
+	return Color.BLACK
 
 
 func _visible(avatar: Avatar, mesh_name: String) -> bool:

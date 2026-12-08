@@ -6,7 +6,9 @@ class_name CharacterCreator
 ## face, hair and clothes. Saving stores the look (SaveManager.set_custom_look)
 ## and plays as it; the partner sees the same character.
 ##
-## Opened from the character screen (main menu) and from Settings.
+## Opened from the character screen (main menu) and from Settings. A
+## wardrobe in the house opens it as "Wardrobe" (open_wardrobe): only the
+## Clothes tab, starting from the character the player is now.
 
 signal closed(saved: bool)
 
@@ -30,7 +32,13 @@ var _sliders: Dictionary = {}
 ## group -> {value -> Button}: frame, hair, beard, outfit and each colour key.
 var _choices: Dictionary = {}
 var _pickers: Dictionary = {}
-var _glasses: CheckButton
+## look key -> CheckButton for the on/off parts (glasses, jacket, scarf).
+var _toggles: Dictionary = {}
+var _title: Label
+var _tabs: TabContainer
+var _save_button: Button
+var wardrobe_mode: bool = false
+var _previous_mouse_mode: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
 var _height: HSlider
 var _status: Label
 var _face_button: Button
@@ -51,14 +59,46 @@ func _ready() -> void:
 
 
 func open_creator(start_look: Dictionary = {}) -> void:
+	_set_wardrobe_mode(false)
+	_open(start_look)
+	_status.text = "Start from someone below, or change anything you like."
+
+
+## The wardrobe: clothes only, starting from the character played now. A
+## ready-made character becomes the player's own one when the new clothes
+## are saved (its face and hair are kept as close as the creator can).
+func open_wardrobe() -> void:
+	_set_wardrobe_mode(true)
+	var kind: String = SaveManager.get_avatar_kind()
+	var start: Dictionary = SaveManager.get_custom_look() if kind == Avatar.CUSTOM_KIND else CharacterLook.preset(kind)
+	_open(start)
+	_status.text = "Pick what to wear." if kind == Avatar.CUSTOM_KIND else "Pick what to wear. Saving makes this your own character (same look, new clothes)."
+
+
+func _open(start_look: Dictionary) -> void:
 	_start_look = CharacterLook.clean(start_look if not start_look.is_empty() else SaveManager.get_custom_look())
 	look = _start_look.duplicate(true)
 	_turn = 0.0
 	_set_camera(false)
 	visible = true
 	is_open = true
+	_previous_mouse_mode = Input.get_mouse_mode()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	_apply()
-	_status.text = "Start from someone below, or change anything you like."
+
+
+func _set_wardrobe_mode(enabled: bool) -> void:
+	wardrobe_mode = enabled
+	if _tabs == null:
+		return
+	for index: int in _tabs.get_tab_count():
+		_tabs.set_tab_hidden(index, enabled and _tabs.get_tab_title(index) != "Clothes")
+	_tabs.current_tab = 3 if enabled else 0
+	_title.text = "Wardrobe" if enabled else "Make your own character"
+	_save_button.text = "Wear this" if enabled else "Save and play as this"
+	var random_button: Button = find_child("RandomButton", true, false) as Button
+	if random_button != null:
+		random_button.visible = not enabled
 
 
 func close_creator(saved: bool = false) -> void:
@@ -66,6 +106,7 @@ func close_creator(saved: bool = false) -> void:
 		return
 	is_open = false
 	visible = false
+	Input.set_mouse_mode(_previous_mouse_mode)
 	closed.emit(saved)
 
 
@@ -106,7 +147,7 @@ func reset_look() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if is_open and event.is_action_pressed("ui_cancel"):
+	if is_open and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
 		get_viewport().set_input_as_handled()
 		close_creator(false)
 
@@ -148,7 +189,9 @@ func _build() -> void:
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 10)
 	card.add_child(rows)
-	rows.add_child(_label("Make your own character", 26, TEXT_COLOR, true))
+	_title = _label("Make your own character", 26, TEXT_COLOR, true)
+	_title.name = "Title"
+	rows.add_child(_title)
 	var columns: HBoxContainer = HBoxContainer.new()
 	columns.add_theme_constant_override("separation", 18)
 	rows.add_child(columns)
@@ -164,9 +207,9 @@ func _build() -> void:
 	buttons.add_child(_button("RandomButton", "Surprise me", randomize_look))
 	buttons.add_child(_button("ResetButton", "Undo changes", reset_look))
 	buttons.add_child(_button("CancelButton", "Cancel", func() -> void: close_creator(false)))
-	var save_button: Button = _button("SaveButton", "Save and play as this", func() -> void: save())
-	save_button.custom_minimum_size.x = 220
-	buttons.add_child(save_button)
+	_save_button = _button("SaveButton", "Save and play as this", func() -> void: save())
+	_save_button.custom_minimum_size.x = 220
+	buttons.add_child(_save_button)
 
 
 func _build_preview() -> Control:
@@ -233,6 +276,7 @@ func _build_tabs() -> Control:
 	tabs.add_child(_tab("Face", _build_face_tab))
 	tabs.add_child(_tab("Hair", _build_hair_tab))
 	tabs.add_child(_tab("Clothes", _build_clothes_tab))
+	_tabs = tabs
 	return tabs
 
 
@@ -289,24 +333,37 @@ func _build_hair_tab(box: VBoxContainer) -> void:
 	box.add_child(_swatches("hair", CharacterLook.HAIR_COLOURS))
 	box.add_child(_heading("Beard"))
 	box.add_child(_choice_row("beard", CharacterLook.BEARDS, CharacterLook.BEARD_LABELS))
-	_glasses = CheckButton.new()
-	_glasses.name = "Glasses"
-	_glasses.text = "Glasses"
-	_glasses.toggled.connect(func(pressed: bool) -> void:
-		if not _syncing:
-			set_value("glasses", pressed))
-	box.add_child(_glasses)
+	box.add_child(_toggle("glasses", "Glasses"))
 
 
 func _build_clothes_tab(box: VBoxContainer) -> void:
 	box.add_child(_heading("Outfit"))
 	box.add_child(_choice_row("outfit", CharacterLook.OUTFITS, CharacterLook.OUTFIT_LABELS))
-	box.add_child(_heading("Top"))
+	box.add_child(_heading("Top (and dress)"))
 	box.add_child(_swatches("top", CharacterLook.CLOTH_COLOURS))
-	box.add_child(_heading("Trousers or skirt"))
+	box.add_child(_heading("Trousers, shorts or skirt"))
 	box.add_child(_swatches("bottom", CharacterLook.CLOTH_COLOURS))
 	box.add_child(_heading("Shoes"))
 	box.add_child(_swatches("shoes", CharacterLook.CLOTH_COLOURS))
+	box.add_child(_toggle("jacket", "Jacket"))
+	box.add_child(_swatches("jacket", CharacterLook.CLOTH_COLOURS))
+	box.add_child(_heading("Hat"))
+	box.add_child(_choice_row("hat", CharacterLook.HATS, CharacterLook.HAT_LABELS))
+	box.add_child(_swatches("hat", CharacterLook.CLOTH_COLOURS))
+	box.add_child(_toggle("scarf", "Scarf"))
+	box.add_child(_swatches("scarf", CharacterLook.CLOTH_COLOURS))
+
+
+func _toggle(key: String, text: String) -> CheckButton:
+	var toggle: CheckButton = CheckButton.new()
+	toggle.name = "Toggle_" + key
+	toggle.text = text
+	toggle.add_theme_font_size_override("font_size", 16)
+	toggle.toggled.connect(func(pressed: bool) -> void:
+		if not _syncing:
+			set_value(key, pressed))
+	_toggles[key] = toggle
+	return toggle
 
 
 # --- Controls -------------------------------------------------------------------
@@ -439,8 +496,8 @@ func _sync_controls() -> void:
 		(_sliders[key] as HSlider).set_value_no_signal(float((look["shapes"] as Dictionary)[key]))
 	if _height != null:
 		_height.set_value_no_signal(float(look["height"]))
-	if _glasses != null:
-		_glasses.set_pressed_no_signal(bool(look["glasses"]))
+	for key: String in _toggles:
+		(_toggles[key] as CheckButton).set_pressed_no_signal(bool(look[key]))
 	_syncing = false
 
 

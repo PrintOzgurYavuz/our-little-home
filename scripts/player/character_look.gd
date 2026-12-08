@@ -1,7 +1,8 @@
 extends RefCounted
 class_name CharacterLook
 ## A character made in the character creator: body frame, hair, beard,
-## clothes, glasses, colours and the face and body sliders. Stored as a plain
+## clothes (trousers, shorts, skirt or dress, a jacket, a hat, a scarf),
+## glasses, colours and the face and body sliders. Stored as a plain
 ## Dictionary (saved in the settings and sent to the partner), always passed
 ## through clean() first.
 ##
@@ -20,8 +21,10 @@ const HAIR_LABELS: Dictionary = {
 }
 const BEARDS: PackedStringArray = ["none", "short", "full"]
 const BEARD_LABELS: Dictionary = {"none": "None", "short": "Short", "full": "Full"}
-const OUTFITS: PackedStringArray = ["trousers", "skirt"]
-const OUTFIT_LABELS: Dictionary = {"trousers": "Trousers", "skirt": "Skirt"}
+const OUTFITS: PackedStringArray = ["trousers", "shorts", "skirt", "dress"]
+const OUTFIT_LABELS: Dictionary = {"trousers": "Trousers", "shorts": "Shorts", "skirt": "Skirt", "dress": "Dress"}
+const HATS: PackedStringArray = ["none", "beanie", "cap"]
+const HAT_LABELS: Dictionary = {"none": "None", "beanie": "Beanie", "cap": "Cap"}
 ## Sliders, in the order the creator shows them. "build" is on the Body tab.
 const FACE_SLIDERS: PackedStringArray = [
 	"head_size", "face_width", "jaw", "eye_size", "eye_spacing", "eye_height",
@@ -37,7 +40,12 @@ const SLIDER_LABELS: Dictionary = {
 	"nose_width": "Nose width", "nose_size": "Nose length", "lips": "Lips", "smile": "Smile",
 	"ears": "Ears", "build": "Build",
 }
-const COLOUR_KEYS: PackedStringArray = ["skin", "hair", "eyes", "lips", "top", "bottom", "shoes"]
+const COLOUR_KEYS: PackedStringArray = ["skin", "hair", "eyes", "lips", "top", "bottom", "shoes", "jacket", "hat", "scarf"]
+## Colours of the extra clothes when a look does not say (older looks, presets).
+const EXTRA_COLOURS: Dictionary = {"jacket": "#4c5c3d", "hat": "#b23a3a", "scarf": "#c24a45"}
+## The knitted band and pompom of the beanie, the cap's button and the
+## scarf's stripes.
+const TRIM: Color = Color(0.93, 0.91, 0.87)
 ## How much taller or shorter the height slider makes the character at its ends.
 const HEIGHT_RANGE: float = 0.06
 
@@ -102,12 +110,15 @@ static func clean(raw: Variant) -> Dictionary:
 	look["beard"] = _pick(source.get("beard"), BEARDS, "none")
 	look["outfit"] = _pick(source.get("outfit"), OUTFITS, str(base["outfit"]))
 	look["glasses"] = source.get("glasses") is bool and bool(source["glasses"])
+	look["jacket"] = source.get("jacket") is bool and bool(source["jacket"])
+	look["hat"] = _pick(source.get("hat"), HATS, "none")
+	look["scarf"] = source.get("scarf") is bool and bool(source["scarf"])
 	var colours: Dictionary = {}
 	var raw_colours: Dictionary = source.get("colours") if source.get("colours") is Dictionary else {}
 	var base_colours: Dictionary = base["colours"]
 	for key: String in COLOUR_KEYS:
 		var value: Variant = raw_colours.get(key)
-		colours[key] = _hex(value) if value is String and _is_hex(value) else str(base_colours[key])
+		colours[key] = _hex(value) if value is String and _is_hex(value) else str(base_colours.get(key, EXTRA_COLOURS.get(key, "#808080")))
 	look["colours"] = colours
 	var shapes: Dictionary = {}
 	var raw_shapes: Dictionary = source.get("shapes") if source.get("shapes") is Dictionary else {}
@@ -140,8 +151,12 @@ static func random_look(rng: RandomNumberGenerator = null) -> Dictionary:
 		"frame": frame,
 		"hair": hair_choices[rng.randi() % hair_choices.size()],
 		"beard": BEARDS[rng.randi() % BEARDS.size()] if frame == "man" and rng.randf() < 0.45 else "none",
-		"outfit": "skirt" if frame == "woman" and rng.randf() < 0.45 else "trousers",
+		"outfit": (["skirt", "dress", "shorts"][rng.randi() % 3] if frame == "woman" and rng.randf() < 0.5
+			else ("shorts" if rng.randf() < 0.15 else "trousers")),
 		"glasses": rng.randf() < 0.2,
+		"jacket": rng.randf() < 0.3,
+		"hat": HATS[rng.randi() % HATS.size()] if rng.randf() < 0.25 else "none",
+		"scarf": rng.randf() < 0.2,
 		"colours": {
 			"skin": SKIN_TONES[skin_index],
 			"hair": hair_colour,
@@ -150,6 +165,9 @@ static func random_look(rng: RandomNumberGenerator = null) -> Dictionary:
 			"top": CLOTH_COLOURS[rng.randi() % CLOTH_COLOURS.size()],
 			"bottom": CLOTH_COLOURS[rng.randi() % CLOTH_COLOURS.size()],
 			"shoes": CLOTH_COLOURS[rng.randi() % 6 + 1],
+			"jacket": CLOTH_COLOURS[rng.randi() % CLOTH_COLOURS.size()],
+			"hat": CLOTH_COLOURS[rng.randi() % CLOTH_COLOURS.size()],
+			"scarf": CLOTH_COLOURS[rng.randi() % CLOTH_COLOURS.size()],
 		},
 		"shapes": shapes,
 		"height": snappedf(clampf(rng.randfn(0.0, 0.4), -1.0, 1.0), 0.01),
@@ -165,10 +183,20 @@ static func material_colours(look: Dictionary) -> Dictionary:
 	var colours: Dictionary = look["colours"]
 	var skin: Color = Color.html(str(colours["skin"]))
 	var top: Color = Color.html(str(colours["top"]))
-	var bottom: Color = Color.html(str(colours["bottom"]))
+	var outfit: String = str(look["outfit"])
+	# A dress is the skirt in the top's colour.
+	var bottom: Color = top if outfit == "dress" else Color.html(str(colours["bottom"]))
+	var jacket: Color = Color.html(str(colours["jacket"]))
 	return {
 		"skin": skin,
-		"legs": bottom if str(look["outfit"]) == "trousers" else skin,
+		"legs": bottom if outfit == "trousers" or outfit == "shorts" else skin,
+		"shins": bottom if outfit == "trousers" else skin,
+		"jacket": jacket,
+		"jacket_dark": jacket.darkened(0.35),
+		"hat": Color.html(str(colours["hat"])),
+		"hat_band": TRIM,
+		"scarf": Color.html(str(colours["scarf"])),
+		"scarf_stripe": TRIM,
 		"hair": Color.html(str(colours["hair"])),
 		"eyes": Color.html(str(colours["eyes"])),
 		"eye_white": EYE_WHITE,
@@ -204,6 +232,9 @@ static func apply(model: Node3D, look: Dictionary) -> void:
 				mesh_instance.set_surface_override_material(surface, material)
 			if material != null:
 				material.albedo_color = colours[source.resource_name]
+		var under_hat: int = mesh_instance.find_blend_shape_by_name("hat_up")
+		if under_hat >= 0:
+			mesh_instance.set_blend_shape_value(under_hat, 0.0 if str(look["hat"]) == "none" else 1.0)
 		for key: String in SLIDERS:
 			var value: float = float(shapes[key])
 			var up: int = mesh_instance.find_blend_shape_by_name(key + "_up")
@@ -219,13 +250,19 @@ static func _mesh_shown(mesh_name: String, look: Dictionary) -> bool:
 		return mesh_name == "Hair_" + str(look["hair"])
 	if mesh_name.begins_with("Beard_"):
 		return mesh_name == "Beard_" + str(look["beard"])
+	if mesh_name.begins_with("Hat_"):
+		return mesh_name == "Hat_" + str(look["hat"])
 	match mesh_name:
 		"Skirt":
-			return str(look["outfit"]) == "skirt"
+			return str(look["outfit"]) == "skirt" or str(look["outfit"]) == "dress"
 		"TrousersHem":
-			return str(look["outfit"]) == "trousers"
+			return str(look["outfit"]) == "trousers" or str(look["outfit"]) == "shorts"
 		"Glasses":
 			return bool(look["glasses"])
+		"Jacket":
+			return bool(look["jacket"])
+		"Scarf":
+			return bool(look["scarf"])
 	return true
 
 

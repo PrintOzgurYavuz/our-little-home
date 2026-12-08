@@ -1190,7 +1190,17 @@ func _sphere(parent: Node3D, part_name: String, center: Vector3, scale: Vector3,
 
 
 func _add_collision(node: Node3D, size: Vector3) -> void:
-	var body := StaticBody3D.new()
+	var body: StaticBody3D
+	if str(node.name).begins_with("wardrobe"):
+		# Wardrobes hold the clothes: E opens the wardrobe screen.
+		var wardrobe := Interactable.new()
+		wardrobe.display_name = "Wardrobe"
+		wardrobe.interaction_prompt = "Change clothes"
+		wardrobe.add_to_group("wardrobes")
+		wardrobe.interacted.connect(func(_item: Interactable, _who: Node) -> void: UIManager.open_wardrobe())
+		body = wardrobe
+	else:
+		body = StaticBody3D.new()
 	body.name = "Collision"
 	body.position = Vector3(0.0, size.y * 0.5, 0.0)
 	body.collision_layer = 1

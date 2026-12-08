@@ -121,6 +121,7 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
 - [x] İnsan animasyonları her gövde tipi için tek dosyada, bütün karakterler (hazır ve yaratılan) aynı seti kullanıyor (8 Aralık).
 - [x] E ile köpeği sevme: karakter çömelip okşuyor, köpek ele doğru başını kaldırıyor; partner de görüyor (8 Aralık).
 - [x] Köpeğin adı ve türü kulübede seçiliyor (E), kulübenin isim levhasında ad yazıyor; köpekteki N kaldırıldı (8 Aralık).
+- [x] Kıyafet sistemi ve çalışan gardıroplar: ceket, bere, şapka, atkı, şort ve elbise eklendi, hepsinin rengi seçiliyor; villadaki gardıroba E ile kıyafet değiştiriliyor, şapka takınca saç içine giriyor; partner de görüyor (8 Aralık).
 - [ ] Oturma/yatma animasyonlarını oyunda kullanmak (koltuk, sandalye, yatak, yere oturma).
 - [x] Test fotoğrafları ve iki test mektubu silindi, yedek masaüstünde (8 Aralık).
 - [x] Merdiven altındaki duvar kaldırıldı; altı açık, eğimli boyalı alt yüzey var. Merdiven boşluğundaki duvar şeridi ve ince aralık kapatıldı (7 Aralık).
