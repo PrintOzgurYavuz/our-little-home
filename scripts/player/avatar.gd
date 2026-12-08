@@ -150,6 +150,24 @@ func set_shadow_only(value: bool) -> void:
 		)
 
 
+## The colour of the body's material `material_name` ("skin", "top"), as
+## recoloured for a created character; `fallback` when it has none.
+func surface_colour(material_name: String, fallback: Color) -> Color:
+	for mesh_instance: MeshInstance3D in _meshes:
+		if mesh_instance.mesh == null:
+			continue
+		for surface: int in mesh_instance.mesh.get_surface_count():
+			var base: Material = mesh_instance.mesh.surface_get_material(surface)
+			if base == null or base.resource_name != material_name:
+				continue
+			var material: BaseMaterial3D = mesh_instance.get_surface_override_material(surface) as BaseMaterial3D
+			if material == null:
+				material = base as BaseMaterial3D
+			if material != null:
+				return material.albedo_color
+	return fallback
+
+
 ## Called by the owner every frame. horizontal_speed in m/s; direction is the
 ## way the body should face, in this node's own space (Vector3.ZERO keeps
 ## the last facing). When holding something the body faces forward.

@@ -139,6 +139,11 @@ PALETTE = {
     "ice_blue": ((0.55, 0.76, 0.93), 0.35, 0.1, 0.0),
     "carrot": ((0.95, 0.45, 0.10), 0.6, 0.0, 0.0),
     "fairy_light": ((1.0, 0.82, 0.5), 0.8, 0.0, 3.0),
+    # Santa figures (families/christmas.py).
+    "santa_skin": ((0.96, 0.76, 0.64), 0.6, 0.0, 0.0),
+    "brick": ((0.62, 0.30, 0.22), 0.9, 0.0, 0.0),
+    "brick_dark": ((0.48, 0.22, 0.17), 0.9, 0.0, 0.0),
+    "sack": ((0.62, 0.47, 0.30), 0.95, 0.0, 0.0),
 }
 
 ## Palette materials that are partly see-through: name -> alpha.

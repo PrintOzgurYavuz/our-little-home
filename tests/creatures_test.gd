@@ -130,8 +130,15 @@ func _run() -> void:
 		var pet_gap: float = Vector2(dog.global_position.x - player.global_position.x, dog.global_position.z - player.global_position.z).length()
 		_check(dog.current_animation == "Petted" and pet_gap < FamilyDog.PET_DISTANCE + 0.15, "The dog should come to the hand and play Petted (%s, %.2f)." % [dog.current_animation, pet_gap])
 		_check(pc.avatar.get_network_state()["action"] == "Pet", "The partner should see the petting too.")
+		# In first person the player sees their own hand on the dog's head.
+		var hand: FirstPersonHand = pc._hand
+		_check(not pc.third_person and hand != null and hand.visible, "First person should show the petting hand.")
+		if hand != null:
+			var palm: Node3D = hand.find_child("Palm", true, false) as Node3D
+			_check(palm != null and palm.global_position.distance_to(dog.head_position()) < 0.15, "The hand should rest on the dog's head.")
 		await get_tree().create_timer(FamilyDog.PET_SECONDS).timeout
 		_check(not pc.is_petting() and pc.avatar.action == "" and dog.current_animation != "Petted", "Petting should end by itself.")
+		_check(pc._hand == null, "The hand goes away when petting ends.")
 		await get_tree().create_timer(0.6).timeout
 		_check(absf(pc.camera.position.y - eye_before) < 0.02, "The view should come back up.")
 		# Walking away ends it at once.
@@ -171,7 +178,8 @@ func _run() -> void:
 	# --- The dog's name -------------------------------------------------------
 	if dog != null:
 		var had_file: bool = FileAccess.file_exists(SaveManager._pets_file)
-		var old_name: String = SaveManager.get_dog_name()
+		# The stored name ("" before naming; get_dog_name then says "Doggy").
+		var old_name: String = str(SaveManager._pets.get("dog_name", ""))
 		_check(SaveManager.clean_pet_name("  Biscuit  ") == "Biscuit", "Names are trimmed.")
 		_check(SaveManager.clean_pet_name("A".repeat(40)).length() == SaveManager.MAX_PET_NAME_LENGTH, "Names are kept short.")
 		var kennel: Interactable = get_tree().root.find_child("KennelSign", true, false) as Interactable
@@ -214,6 +222,11 @@ func _run() -> void:
 		_check(dog.breed == "corgi" and dog._animation_player != null, "Choosing a breed swaps the dog's model.")
 		SaveManager.set_dog_breed(old_breed)
 		_check(dog._pet_body.interaction_prompt.begins_with("Pet Biscuit"), "The prompt uses the name, got %s." % dog._pet_body.interaction_prompt)
+		# Before anyone names it the dog is "Doggy", on the plate too.
+		SaveManager.set_dog_name("")
+		_check(SaveManager.get_dog_name() == SaveManager.DEFAULT_DOG_NAME and SaveManager.DEFAULT_DOG_NAME == "Doggy", "An unnamed dog is Doggy.")
+		_check(plate != null and plate.text == "Doggy", "The plate shows Doggy before naming.")
+		_check(dog._pet_body.interaction_prompt == "Pet Doggy", "The prompt says Pet Doggy, got %s." % dog._pet_body.interaction_prompt)
 		SaveManager.set_dog_name(old_name)
 		if not had_file:
 			for path: String in [SaveManager._pets_file, SaveManager._pets_file + ".bak"]:

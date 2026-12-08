@@ -1,10 +1,12 @@
 extends RefCounted
 ## Christmas in the villa: a tree with gifts in the living room, a wreath on
-## the front door and a snowman in the front garden. Each is a furniture place
+## the front door, a snowman and a waving Santa in the front garden, and
+## Santa stuck in a chimney on the front slope of the roof. Each is a furniture place
 ## whose original piece is a library model (assets/blender/scripts/families/
 ## christmas.py and props.py), so the Home Studio offers the other trees,
-## gift piles, wreaths and snowmen. The front door and the snowman form the
-## garden area "Front door".
+## gift piles, wreaths and snowmen. The front door, the snowman and Santa
+## form the garden area "Front door". The chimney Santa is plain decoration:
+## nobody can reach the roof to change it.
 
 const ASSET_CATALOG = preload("res://scripts/customization/asset_catalog.gd")
 const FRONT_DOOR_ID: String = "0|0.00,12.50|7.000"
@@ -15,11 +17,23 @@ const GIFTS_AT: Vector3 = Vector3(7.3, 0.0, 1.65)
 const GIFTS_FOOTPRINT: Vector3 = Vector3(1.1, 0.45, 0.55)
 const SNOWMAN_AT: Vector3 = Vector3(11.7, 0.0, 14.0)
 const SNOWMAN_FOOTPRINT: Vector3 = Vector3(1.5, 1.7, 0.8)
+## Santa on the lawn left of the front path, across from the snowman.
+const SANTA_AT: Vector3 = Vector3(3.6, 0.0, 14.1)
+const SANTA_FOOTPRINT: Vector3 = Vector3(1.3, 1.7, 0.75)
+## The chimney stands on the front (south) roof slope near the east end,
+## close to the eave so it shows from the garden and the street.
+const CHIMNEY_X: float = 14.3
+const CHIMNEY_Z: float = 11.0
+## Half the model's depth: its downhill face is this far in front of
+## CHIMNEY_Z (before CHIMNEY_SCALE).
+const CHIMNEY_HALF_DEPTH: float = 0.38
+## A little larger than life, so Santa reads from the street.
+const CHIMNEY_SCALE: float = 1.3
 const WREATH_FOOTPRINT: Vector3 = Vector3(0.62, 0.72, 0.16)
 ## The wreath's middle above the middle of the door leaf.
 const WREATH_RAISE: float = 0.3
 ## The front door area: the door and the lawn with the snowman.
-const FRONT_AREA: Rect2 = Rect2(6.4, 12.3, 7.4, 3.4)
+const FRONT_AREA: Rect2 = Rect2(2.4, 12.3, 11.4, 3.4)
 
 
 static func build(villa: Node3D) -> void:
@@ -31,6 +45,10 @@ static func build(villa: Node3D) -> void:
 	_model_place(villa, "snowman", "snowman", "Snowman", "garden",
 		SNOWMAN_AT, SNOWMAN_FOOTPRINT, Vector3(0, 0, -1), "snowman_01")
 	_solid(villa, "SnowmanBody", SNOWMAN_AT, 0.36, 1.6)
+	_model_place(villa, "garden_santa", "santa", "Santa", "garden",
+		SANTA_AT, SANTA_FOOTPRINT, Vector3(0, 0, -1), "santa_01")
+	_solid(villa, "SantaBody", SANTA_AT, 0.34, 1.6)
+	_chimney_santa(villa)
 	FurniturePlaces.mark_zone(villa, "front", "Front door", "garden", FRONT_AREA, Vector3(0.4, 0.0, 1.0))
 	var door: HouseDoor = _front_door(villa)
 	if door != null:
@@ -71,6 +89,26 @@ static func _bounds(model: Node3D) -> AABB:
 		result = box if first else result.merge(box)
 		first = false
 	return result
+
+
+## Santa stuck in a brick chimney on the front roof slope. The model's
+## bottom sits on the roof at the chimney's downhill face; the rest goes
+## into the roof (hidden in the loft above the upper ceiling).
+static func _chimney_santa(villa: Node3D) -> void:
+	var layout: Variant = villa.get("layout_data")
+	if not layout is Dictionary or (layout as Dictionary).is_empty():
+		return
+	var path: String = ASSET_CATALOG.scene_path("santa_02")
+	if path == "" or not ResourceLoader.exists(path):
+		push_warning("Christmas: model santa_02 is missing.")
+		return
+	var y: float = VillaExterior.roof_height_at(layout, CHIMNEY_Z + CHIMNEY_HALF_DEPTH * CHIMNEY_SCALE) - 0.04
+	var model: Node3D = (load(path) as PackedScene).instantiate() as Node3D
+	model.name = "ChimneySanta"
+	model.add_to_group("villa_roof")
+	villa.add_child(model)
+	model.position = Vector3(CHIMNEY_X, y, CHIMNEY_Z)
+	model.scale = Vector3.ONE * CHIMNEY_SCALE
 
 
 ## Something to bump into (the models carry no collision of their own).

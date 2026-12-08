@@ -168,6 +168,8 @@ func _open_home_stores() -> void:
 # --- Pets -----------------------------------------------------------------------
 
 signal dog_name_changed(dog_name: String)
+## The dog's name before anyone names it (the kennel plate shows it too).
+const DEFAULT_DOG_NAME: String = "Doggy"
 signal dog_breed_changed(breed: String)
 
 const DOG_BREEDS: PackedStringArray = ["golden", "husky", "dachshund", "dalmatian", "corgi", "beagle"]
@@ -193,9 +195,10 @@ func set_dog_breed(breed: String) -> String:
 	return ""
 
 
-## The dog's name in this home, "" when it has none yet.
+## The dog's name in this home; DEFAULT_DOG_NAME until it is given one.
 func get_dog_name() -> String:
-	return str(_pets.get("dog_name", ""))
+	var dog_name: String = str(_pets.get("dog_name", ""))
+	return dog_name if dog_name != "" else DEFAULT_DOG_NAME
 
 
 ## Saves the dog's name (trimmed, at most MAX_PET_NAME_LENGTH letters; ""

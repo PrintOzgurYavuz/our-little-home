@@ -633,6 +633,15 @@
    "fit": "fit",
    "decor": "keep"
   },
+  "santa": {
+   "name": "Santa",
+   "families": [
+    "santa"
+   ],
+   "types": [],
+   "fit": "fit",
+   "decor": "keep"
+  },
   "christmas_wreath": {
    "name": "Wreath",
    "families": [

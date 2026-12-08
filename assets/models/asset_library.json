@@ -40956,6 +40956,54 @@
    }
   },
   {
+   "id": "santa_02",
+   "name": "Santa stuck in the chimney",
+   "family": "roof_santa",
+   "group": "seasonal",
+   "type": "roof_santa",
+   "style": "core",
+   "category": "outdoor",
+   "room": "roof",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "A brick chimney with a snowy top and Santa stuck in it up to his belly, waving.",
+   "blend": "assets/blender/outdoor/roof_santa.blend",
+   "glb": "assets/models/outdoor/santa_02.glb",
+   "res_path": "res://assets/models/outdoor/santa_02.glb",
+   "size_m": [
+    0.979,
+    0.775,
+    2.472
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 7336,
+   "materials": [
+    "brick_dark",
+    "brick",
+    "concrete",
+    "snow",
+    "christmas_red",
+    "charcoal",
+    "gold",
+    "santa_skin",
+    "rose"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/roof_santa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
    "id": "rose_arch_01",
    "name": "Rose arch",
    "family": "rose_arch",
@@ -40995,6 +41043,99 @@
    "notes": "Walk-through: give it side colliders only if needed.",
    "anchors": {},
    "preview": "docs/asset_previews/rose_arch.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "santa_01",
+   "name": "Waving Santa with a sack",
+   "family": "santa",
+   "group": "seasonal",
+   "type": "santa",
+   "style": "core",
+   "category": "outdoor",
+   "room": "front garden",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Santa in a red coat with white fur, black belt and boots, waving, a full sack with a gift at his side.",
+   "blend": "assets/blender/outdoor/santa.blend",
+   "glb": "assets/models/outdoor/santa_01.glb",
+   "res_path": "res://assets/models/outdoor/santa_01.glb",
+   "size_m": [
+    1.293,
+    0.708,
+    1.642
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 5884,
+   "materials": [
+    "charcoal",
+    "snow",
+    "christmas_red",
+    "gold",
+    "santa_skin",
+    "rose",
+    "sack",
+    "fir_green"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/santa.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "santa_03",
+   "name": "Santa with a gift",
+   "family": "santa",
+   "group": "seasonal",
+   "type": "santa",
+   "style": "core",
+   "category": "outdoor",
+   "room": "front garden",
+   "replaces": "(new seasonal)",
+   "priority": 3,
+   "description": "Santa in a red coat with white fur, holding a big green gift with a red ribbon in both hands.",
+   "blend": "assets/blender/outdoor/santa.blend",
+   "glb": "assets/models/outdoor/santa_03.glb",
+   "res_path": "res://assets/models/outdoor/santa_03.glb",
+   "size_m": [
+    0.736,
+    0.88,
+    1.638
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 5520,
+   "materials": [
+    "charcoal",
+    "snow",
+    "christmas_red",
+    "gold",
+    "santa_skin",
+    "rose",
+    "fir_green"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/santa.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -43878,7 +44019,7 @@
    }
   }
  ],
- "generated": "2026-12-07 10:05",
+ "generated": "2026-12-08 15:21",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

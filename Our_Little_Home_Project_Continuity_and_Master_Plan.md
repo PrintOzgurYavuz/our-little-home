@@ -2851,3 +2851,32 @@ several Christmas tree choices in the house and some Christmas decoration.
 -   Tests: character_creator_test covers the garments, colours and
     wardrobe mode; creatures_test checks the wardrobes are interactable.
     Screenshot tool: `tools/wardrobe_shot.tscn` (saves nothing).
+
+### 8 December 2026 --- Santa on the roof and in the garden, the petting hand, Doggy
+
+-   Three Santa models in the library (`families/christmas.py`, built with
+    `build_library.py -- santa roof_santa`): santa_01 waving with a sack,
+    santa_03 holding a big gift (family "santa", front garden), and santa_02,
+    a brick chimney with Santa stuck in it up to his belly, waving (family
+    "roof_santa"). New palette colours santa_skin, brick, brick_dark, sack.
+-   In the villa (villa_christmas.gd): the waving Santa stands on the lawn
+    left of the front path, across from the snowman; it is a furniture place
+    ("garden_santa", the "Front door" area, which now reaches it), so Home
+    Studio can swap it for the Santa with the gift. The chimney stands on
+    the front roof slope near the east end (x 14.3, z 11.0), 1.3 times life
+    size so it reads from the street; it is plain decoration, not a place.
+    `VillaExterior.roof_frame()` / `roof_height_at()` give the roof's
+    height, used for the roof itself and for the chimney.
+-   Petting in first person shows the player's own arm and hand
+    (`scripts/player/first_person_hand.gd`): a sleeve in the character's
+    top colour from below the right of the view to a skin-coloured hand on
+    top of the dog's head (FamilyDog.head_position(), from its Head bone),
+    stroking back and forth. Drawing the whole body instead was tried and
+    failed: the crouched camera sits inside the chest and sees only the
+    jumper. Avatar.surface_colour() reads a body material's colour.
+-   The dog is "Doggy" until it is named (SaveManager.DEFAULT_DOG_NAME):
+    the kennel plate, the prompt ("Pet Doggy") and the name box start with
+    it. The save keeps "" until a name is chosen.
+-   Tests: creatures_test (hand on the head, gone after petting; Doggy),
+    furniture_places_test (garden Santa place, chimney on the roof).
+    Screenshot tool: `tools/santa_shot.tscn`.

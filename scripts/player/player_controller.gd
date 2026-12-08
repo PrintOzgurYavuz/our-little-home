@@ -23,6 +23,8 @@ const PET_CROUCH: float = 0.62
 
 var avatar: Avatar
 var third_person: bool = false
+## The first-person arm and hand while petting (null otherwise).
+var _hand: FirstPersonHand
 
 var _gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 var _look_pitch: float = 0.0
@@ -67,16 +69,32 @@ func set_third_person(enabled: bool) -> void:
 ## The dog asked to be petted (FamilyDog.petted_by): the character crouches
 ## (Avatar action "Pet") and the view goes down with it, until the time is
 ## up or the player moves.
-func start_petting(_dog: Node3D, seconds: float) -> void:
+func start_petting(dog: Node3D, seconds: float) -> void:
 	_pet_left = seconds
 	if is_instance_valid(avatar):
 		avatar.set_action("Pet")
+	# In first person the player sees their own hand stroking the dog.
+	_remove_hand()
+	_hand = FirstPersonHand.new(
+		avatar.surface_colour("skin", Color(0.93, 0.74, 0.62)) if is_instance_valid(avatar) else Color(0.93, 0.74, 0.62),
+		avatar.surface_colour("top", Color(0.35, 0.45, 0.62)) if is_instance_valid(avatar) else Color(0.35, 0.45, 0.62))
+	_hand.camera = camera
+	_hand.dog = dog
+	_hand.visible = false
+	add_child(_hand)
 
 
 func stop_petting() -> void:
 	_pet_left = 0.0
+	_remove_hand()
 	if is_instance_valid(avatar) and avatar.action == "Pet":
 		avatar.set_action("")
+
+
+func _remove_hand() -> void:
+	if is_instance_valid(_hand):
+		_hand.queue_free()
+	_hand = null
 
 
 func is_petting() -> bool:
@@ -90,10 +108,13 @@ func _process(delta: float) -> void:
 	if _pet_left > 0.0:
 		_pet_left = maxf(0.0, _pet_left - delta)
 		if not is_instance_valid(avatar) or avatar.action != "Pet":
-			_pet_left = 0.0
+			stop_petting()
 		elif _pet_left == 0.0:
-			avatar.set_action("")
+			stop_petting()
 	_crouch = move_toward(_crouch, PET_CROUCH if _pet_left > 0.0 else 0.0, delta * 1.6)
+	if is_instance_valid(_hand):
+		# Only in first person, and once the crouch is most of the way down.
+		_hand.visible = not third_person and _crouch > PET_CROUCH * 0.6
 	_update_camera()
 
 

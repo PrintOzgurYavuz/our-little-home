@@ -212,7 +212,11 @@
   "silver": "metal",
   "ice_blue": "fabric",
   "carrot": null,
-  "fairy_light": null
+  "fairy_light": null,
+  "santa_skin": null,
+  "brick": null,
+  "brick_dark": null,
+  "sack": null
  },
  "materials": [
   {

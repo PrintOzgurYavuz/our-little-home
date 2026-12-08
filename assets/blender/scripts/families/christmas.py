@@ -203,6 +203,165 @@ def snowman_03(a):
         a.add(sphere(0.05, end, scale=(1, 0.7, 1.2), segments=10, rings=6), "ice_blue")
 
 
+# --- Santa ------------------------------------------------------------------------
+
+
+def _santa_head(a, z):
+    """Head centred at height z: face, white beard and moustache, rosy
+    cheeks and nose, and a floppy red hat leaning to his left (+X)."""
+    r = 0.14
+    a.add(sphere(r, (0, 0, z), scale=(1.0, 0.95, 1.05), segments=18, rings=12), "santa_skin")
+    # White hair round the back and sides.
+    a.add(sphere(0.146, (0, 0.035, z - 0.01), scale=(1.03, 1.0, 0.85), segments=16, rings=10), "snow")
+    for sx in (-1, 1):
+        a.add(sphere(0.016, (sx * 0.05, -r * 0.92, z + 0.035), segments=8, rings=5), "charcoal")
+        a.box("snow", (0.055, 0.02, 0.016), (sx * 0.052, -r * 0.93, z + 0.07), rot=(0, sx * -0.25, 0), bevel=0.006)
+        a.add(sphere(0.034, (sx * 0.075, -r * 0.84, z - 0.015), scale=(1.0, 0.5, 0.8), segments=8, rings=5), "rose")
+    a.add(sphere(0.03, (0, -r * 0.99, z + 0.0), segments=10, rings=6), "rose")
+    # Beard: a big soft round below the mouth, a little pointed at the bottom.
+    a.add(sphere(0.165, (0, -0.06, z - 0.12), scale=(0.95, 0.62, 1.1), segments=16, rings=10), "snow")
+    a.add(cylinder(0.11, 0.14, (0, -0.1, z - 0.27), r2=0.0, segments=12, rot=(math.pi, 0, 0)), "snow")
+    for sx in (-1, 1):
+        a.add(sphere(0.046, (sx * 0.048, -r * 1.0, z - 0.04), scale=(1.4, 0.6, 0.6), segments=10, rings=6,
+                     rot=(0, sx * 0.35, 0)), "snow")
+    # Hat: fur band, a red cone leaning to one side, a pompom at the tip.
+    a.add(torus(0.138, 0.036, at=(0, 0, z + 0.085), segments=22, minor_segments=7), "snow")
+    lean = 0.75
+    a.add(lathe([(0.14, 0.0), (0.11, 0.12), (0.06, 0.25), (0.0, 0.34)], at=(0, 0, z + 0.085), segments=18,
+                rot=(0, lean, 0)), "christmas_red")
+    a.add(sphere(0.048, (0.34 * math.sin(lean) + 0.02, 0, z + 0.085 + 0.34 * math.cos(lean) - 0.03), segments=12, rings=8), "snow")
+
+
+def _santa_coat(a, base_z, profile, belt_h):
+    """Red coat as a lathe from base_z; fur stripe down the front, a black
+    belt with a gold buckle at belt_h above base_z. Returns the top height."""
+    a.add(lathe(profile, at=(0, 0, base_z), segments=24), "christmas_red")
+
+    def radius_at(h):
+        for (r0, h0), (r1, h1) in zip(profile, profile[1:]):
+            if h0 <= h <= h1:
+                return r0 + (r1 - r0) * (h - h0) / max(h1 - h0, 1e-6)
+        return profile[-1][0]
+
+    stripe = [(0, -(radius_at(h) + 0.004), base_z + h) for r, h in profile if r > 0.12]
+    a.add(tube(stripe, 0.03, segments=6), "snow")
+    belt_r = radius_at(belt_h)
+    a.add(torus(belt_r + 0.004, 0.032, at=(0, 0, base_z + belt_h), segments=26, minor_segments=5), "charcoal")
+    a.box("gold", (0.11, 0.02, 0.085), (0, -belt_r - 0.03, base_z + belt_h), bevel=0.008)
+    a.box("charcoal", (0.065, 0.024, 0.045), (0, -belt_r - 0.033, base_z + belt_h))
+    top = base_z + profile[-1][1]
+    a.add(torus(0.1, 0.045, at=(0, 0, top - 0.03), segments=18, minor_segments=6), "snow")
+    return top
+
+
+def _santa_arm(a, points):
+    """A red sleeve along `points` with a fur cuff and a black mitten."""
+    a.add(tube(points, 0.068, segments=10), "christmas_red")
+    end = points[-1]
+    before = points[-2]
+    d = [end[k] - before[k] for k in range(3)]
+    n = math.sqrt(sum(c * c for c in d)) or 1.0
+    d = [c / n for c in d]
+    a.add(sphere(0.078, end, scale=(1, 1, 1), segments=12, rings=6), "snow")
+    hand = tuple(end[k] + d[k] * 0.075 for k in range(3))
+    a.add(sphere(0.06, hand, scale=(0.9, 0.8, 1.15), segments=10, rings=7), "charcoal")
+    thumb = (hand[0] + 0.03, hand[1] - 0.04, hand[2])
+    a.add(sphere(0.026, thumb, segments=8, rings=5), "charcoal")
+    return hand
+
+
+def santa_01(a):
+    # Standing Santa waving with his right hand, the left holding a full sack.
+    for sx in (-1, 1):
+        a.add(sphere(0.085, (sx * 0.1, -0.05, 0.065), scale=(0.85, 1.45, 0.72), segments=12, rings=8), "charcoal")
+        a.add(cylinder(0.078, 0.2, (sx * 0.1, 0, 0.17), segments=14), "charcoal")
+        a.add(torus(0.08, 0.018, at=(sx * 0.1, 0, 0.27), segments=14, minor_segments=4), "snow")
+        a.add(cylinder(0.085, 0.3, (sx * 0.1, 0, 0.42), segments=14), "christmas_red")
+    base = 0.5
+    profile = [(0.0, 0.0), (0.245, 0.0), (0.285, 0.1), (0.315, 0.25), (0.315, 0.38), (0.26, 0.52),
+               (0.17, 0.62), (0.08, 0.665), (0.0, 0.67)]
+    top = _santa_coat(a, base, profile, 0.3)
+    a.add(torus(0.248, 0.035, at=(0, 0, base + 0.01), segments=24, minor_segments=6), "snow")
+    _santa_head(a, top + 0.12)
+    # Right arm waving, left arm down to the sack's neck.
+    _santa_arm(a, [(0.24, 0, top - 0.12), (0.4, -0.02, top - 0.06), (0.46, -0.05, top + 0.14)])
+    hand = _santa_arm(a, [(-0.24, 0, top - 0.12), (-0.34, -0.02, top - 0.32), (-0.37, -0.06, top - 0.46)])
+    sx, sy = hand[0] - 0.1, hand[1] + 0.02
+    a.add(lathe([(0.0, 0.0), (0.16, 0.0), (0.25, 0.12), (0.27, 0.3), (0.2, 0.47), (0.07, hand[2] - 0.08),
+                 (0.05, hand[2] - 0.04), (0.09, hand[2] + 0.04), (0.0, hand[2] + 0.06)],
+                at=(sx, sy, 0), segments=18), "sack")
+    a.add(torus(0.058, 0.016, at=(sx, sy, hand[2] - 0.05), segments=14, minor_segments=4), "christmas_red")
+    _gift(a, 0.12, 0.1, 0.1, (sx + 0.04, sy, hand[2] + 0.02), "fir_green", "gold", rot=0.3)
+
+
+def santa_03(a):
+    # Santa holding a big wrapped gift in front of his belly with both hands.
+    for sx in (-1, 1):
+        a.add(sphere(0.085, (sx * 0.1, -0.05, 0.065), scale=(0.85, 1.45, 0.72), segments=12, rings=8), "charcoal")
+        a.add(cylinder(0.078, 0.2, (sx * 0.1, 0, 0.17), segments=14), "charcoal")
+        a.add(torus(0.08, 0.018, at=(sx * 0.1, 0, 0.27), segments=14, minor_segments=4), "snow")
+        a.add(cylinder(0.085, 0.3, (sx * 0.1, 0, 0.42), segments=14), "christmas_red")
+    base = 0.5
+    profile = [(0.0, 0.0), (0.245, 0.0), (0.285, 0.1), (0.315, 0.25), (0.315, 0.38), (0.26, 0.52),
+               (0.17, 0.62), (0.08, 0.665), (0.0, 0.67)]
+    top = _santa_coat(a, base, profile, 0.3)
+    a.add(torus(0.248, 0.035, at=(0, 0, base + 0.01), segments=24, minor_segments=6), "snow")
+    _santa_head(a, top + 0.12)
+    gift_z = base + 0.32
+    _gift(a, 0.34, 0.22, 0.26, (0, -0.42, gift_z - 0.13), "fir_green", "christmas_red", rot=0.0)
+    for sx in (-1, 1):
+        _santa_arm(a, [(sx * 0.24, 0, top - 0.12), (sx * 0.3, -0.12, top - 0.3), (sx * 0.2, -0.36, gift_z)])
+
+
+def _brick_wall(a, width, height, centre, normal_axis, sign):
+    """Staggered bricks over one face of the chimney (the face whose normal
+    is `sign` along X or Y)."""
+    rows = int(height / 0.1)
+    brick_h, brick_l = 0.085, 0.21
+    for row in range(rows):
+        z = 0.05 + row * 0.1
+        shift = 0.0 if row % 2 == 0 else brick_l / 2 + 0.008
+        u = -width / 2 + shift - brick_l / 2
+        k = 0
+        while u < width / 2:
+            u0, u1 = max(u, -width / 2), min(u + brick_l, width / 2)
+            if u1 - u0 > 0.03:
+                mat = "brick" if (row * 3 + k) % 4 else "brick_dark"
+                length = u1 - u0
+                mid = (u0 + u1) / 2
+                if normal_axis == "Y":
+                    at, size = (centre[0] + mid, centre[1] + sign * 0.012, z), (length - 0.016, 0.024, brick_h)
+                else:
+                    at, size = (centre[0] + sign * 0.012, centre[1] + mid, z), (0.024, length - 0.016, brick_h)
+                a.box(mat, size, at)
+            u += brick_l + 0.016
+            k += 1
+
+
+def santa_02(a):
+    # Brick chimney with Santa stuck in it up to his belly, one hand waving,
+    # the other leaning on the snowy top. The bottom goes into the roof.
+    w, d, h = 0.74, 0.64, 1.5
+    a.box("brick_dark", (w, d, h), (0, 0, h / 2))
+    _brick_wall(a, w, h, (0, -d / 2, 0), "Y", -1)
+    _brick_wall(a, w, h, (0, d / 2, 0), "Y", 1)
+    _brick_wall(a, d, h, (-w / 2, 0, 0), "X", -1)
+    _brick_wall(a, d, h, (w / 2, 0, 0), "X", 1)
+    a.box("concrete", (w + 0.12, d + 0.12, 0.08), (0, 0, h + 0.04), bevel=0.01)
+    a.box("snow", (w + 0.1, d + 0.1, 0.05), (0, 0, h + 0.1), bevel=0.02)
+    r = rng(57)
+    for k in range(7):
+        ang = 2 * math.pi * k / 7
+        a.add(sphere(0.07 + r.uniform(0, 0.03), (math.cos(ang) * 0.3, math.sin(ang) * 0.27, h + 0.12),
+                     scale=(1.2, 1.0, 0.55), segments=8, rings=5), "snow")
+    base = h + 0.05
+    profile = [(0.0, 0.0), (0.27, 0.0), (0.3, 0.12), (0.29, 0.24), (0.2, 0.38), (0.09, 0.44), (0.0, 0.45)]
+    top = _santa_coat(a, base, profile, 0.12)
+    _santa_head(a, top + 0.12)
+    _santa_arm(a, [(0.24, 0, top - 0.1), (0.4, -0.03, top - 0.02), (0.47, -0.06, top + 0.18)])
+    _santa_arm(a, [(-0.24, 0, top - 0.1), (-0.33, -0.12, top - 0.2), (-0.28, -0.27, h + 0.2)])
+
+
 # --- Wreaths (for the front door) -------------------------------------------------
 
 
@@ -304,5 +463,21 @@ FAMILIES = [
           "desc": "Round fir wreath with red berries, pine cones and a red bow at the bottom."},
          {"id": "christmas_wreath_02", "name": "Sage and gold wreath", "build": christmas_wreath_02,
           "desc": "Pale sage wreath with gold baubles, white berries and a cream bow on top."},
+     ]},
+    {"family": "santa", "group": "seasonal", "category": "outdoor", "room": "front garden",
+     "replaces": "(new seasonal)", "priority": 3,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 9000, "collision": "cylinder",
+     "variants": [
+         {"id": "santa_01", "name": "Waving Santa with a sack", "build": santa_01,
+          "desc": "Santa in a red coat with white fur, black belt and boots, waving, a full sack with a gift at his side."},
+         {"id": "santa_03", "name": "Santa with a gift", "build": santa_03,
+          "desc": "Santa in a red coat with white fur, holding a big green gift with a red ribbon in both hands."},
+     ]},
+    {"family": "roof_santa", "group": "seasonal", "category": "outdoor", "room": "roof",
+     "replaces": "(new seasonal)", "priority": 3,
+     "target": (None, None, None), "tolerance": 0.15, "tri_budget": 14000, "collision": "none",
+     "variants": [
+         {"id": "santa_02", "name": "Santa stuck in the chimney", "build": santa_02,
+          "desc": "A brick chimney with a snowy top and Santa stuck in it up to his belly, waving."},
      ]},
 ]

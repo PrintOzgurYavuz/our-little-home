@@ -157,6 +157,20 @@ func _build_model() -> void:
 			_animation_player.get_animation(animation_name).loop_mode = Animation.LOOP_LINEAR
 
 
+## Where a hand rests on top of the dog's head (above its Head bone), for
+## the first-person petting hand.
+func head_position() -> Vector3:
+	if _model != null:
+		for node: Node in _model.find_children("*", "Skeleton3D", true, false):
+			var skeleton: Skeleton3D = node
+			var bone: int = skeleton.find_bone("Head")
+			if bone >= 0:
+				# The bone runs from the back of the skull to the muzzle (its +Y).
+				var pose: Transform3D = skeleton.global_transform * skeleton.get_bone_global_pose(bone)
+				return pose.origin + pose.basis.y.normalized() * 0.1 + Vector3.UP * 0.1
+	return global_position + Vector3.UP * 0.5
+
+
 ## "Pet Biscuit" (or "Pet the dog" before it has a name).
 func _update_prompt() -> void:
 	if _pet_body == null:

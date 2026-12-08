@@ -249,6 +249,12 @@ func _check_outdoor() -> void:
 		_check(_places.place_room(christmas_id) == str(entry[1]), "'%s' belongs to the %s." % [entry[0], entry[1]])
 		_check(_places.candidates(christmas_id).size() >= int(entry[2]), "'%s' should offer at least %d other models (%d)." % [christmas_id, entry[2], _places.candidates(christmas_id).size()])
 	_check(not "christmas_tree_02" in _places.candidates("christmas_tree"), "The tabletop fir is not a living-room tree.")
+	_check(_places.has_place("garden_santa") and _places.place_room("garden_santa") == "garden", "Santa should wave in the front garden.")
+	var chimney: Node3D = get_tree().root.find_child("ChimneySanta", true, false) as Node3D
+	_check(chimney != null, "Santa should be stuck in a chimney on the roof.")
+	if chimney != null:
+		# On the front slope: above the eave (5.7 m), below the ridge (7.95 m).
+		_check(chimney.global_position.y > 5.8 and chimney.global_position.y < 7.9, "The chimney should stand on the roof (y %.2f)." % chimney.global_position.y)
 	var wreath: Node3D = _places.place_node("front_wreath")
 	if wreath != null:
 		var door: HouseDoor = wreath.get_parent() as HouseDoor

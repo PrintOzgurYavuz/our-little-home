@@ -497,10 +497,12 @@ func _hedge(start: Vector2, end: Vector2, height: float, depth: float) -> void:
 
 
 ## Gable roof over the house footprint. The ridge runs along the longer side.
-func _build_roof() -> void:
-	var walls_variant: Variant = layout_data.get("walls", {}).get("1")
+## The upper floor's outer wall line (plan x, z) the roof rests on:
+## {"min": Vector2, "max": Vector2, "base_y": float}, or {} without walls.
+static func roof_frame(layout: Dictionary) -> Dictionary:
+	var walls_variant: Variant = layout.get("walls", {}).get("1")
 	if not walls_variant is Array:
-		return
+		return {}
 	var minimum: Vector2 = Vector2(INF, INF)
 	var maximum: Vector2 = Vector2(-INF, -INF)
 	for wall_variant: Variant in walls_variant:
@@ -510,11 +512,31 @@ func _build_roof() -> void:
 			minimum = minimum.min(point)
 			maximum = maximum.max(point)
 	if minimum.x == INF:
+		return {}
+	var inset: float = float(layout.get("ext_wall_thickness", 0.25)) / 2.0
+	return {"min": minimum - Vector2(inset, inset), "max": maximum + Vector2(inset, inset),
+		"base_y": float(layout["floor_height"]) + float(layout["wall_height"]) + 0.15}
+
+
+## Height of the roof's outer surface above plan depth z (either slope).
+static func roof_height_at(layout: Dictionary, z: float) -> float:
+	var frame: Dictionary = roof_frame(layout)
+	if frame.is_empty():
+		return 0.0
+	var minimum: Vector2 = frame["min"]
+	var maximum: Vector2 = frame["max"]
+	var half: float = (maximum.y - minimum.y) / 2.0
+	var from_ridge: float = absf(z - (minimum.y + maximum.y) / 2.0)
+	return float(frame["base_y"]) + ROOF_RISE * (1.0 - from_ridge / half)
+
+
+func _build_roof() -> void:
+	var frame: Dictionary = roof_frame(layout_data)
+	if frame.is_empty():
 		return
-	var inset: float = float(layout_data.get("ext_wall_thickness", 0.25)) / 2.0
-	minimum -= Vector2(inset, inset)
-	maximum += Vector2(inset, inset)
-	var base_y: float = float(layout_data["floor_height"]) + float(layout_data["wall_height"]) + 0.15
+	var minimum: Vector2 = frame["min"]
+	var maximum: Vector2 = frame["max"]
+	var base_y: float = frame["base_y"]
 	var x0: float = minimum.x - ROOF_OVERHANG
 	var x1: float = maximum.x + ROOF_OVERHANG
 	var z0: float = minimum.y - ROOF_OVERHANG
