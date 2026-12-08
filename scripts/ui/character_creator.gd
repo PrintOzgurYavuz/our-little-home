@@ -100,6 +100,13 @@ func set_value(path: String, value: Variant) -> void:
 		(look[parts[0]] as Dictionary)[parts[1]] = value
 	else:
 		look[path] = value
+		# The newest choice wins where two things take the same place.
+		if path == "neckwear" and str(value) != "none":
+			look["scarf"] = false
+		elif path == "scarf" and bool(value):
+			look["neckwear"] = "none"
+		elif path == "top" and CharacterLook.DRESSES.has(str(look.get("outfit", ""))):
+			look["outfit"] = "skirt" if str(look.get("frame", "")) == "woman" else "trousers"
 	look = CharacterLook.clean(look)
 	_apply()
 
@@ -316,7 +323,7 @@ func _build_clothes_tab(box: VBoxContainer) -> void:
 	box.add_child(_heading("Top"))
 	box.add_child(_choice_row("top", CharacterLook.TOPS, CharacterLook.TOP_LABELS, 4))
 	box.add_child(_swatches("top", CharacterLook.CLOTH_COLOURS))
-	box.add_child(_heading("Stripes, Christmas band, tie"))
+	box.add_child(_heading("Stripes, checks, corset, tie"))
 	box.add_child(_swatches("accent", CharacterLook.CLOTH_COLOURS))
 	box.add_child(_heading("Below (a dress takes the top's colour)"))
 	box.add_child(_choice_row("outfit", CharacterLook.OUTFITS, CharacterLook.OUTFIT_LABELS, 4))
@@ -329,9 +336,12 @@ func _build_clothes_tab(box: VBoxContainer) -> void:
 	box.add_child(_swatches("hat", CharacterLook.CLOTH_COLOURS))
 	box.add_child(_toggle("scarf", "Scarf"))
 	box.add_child(_toggle("scarf_stripes", "Striped scarf"))
+	box.add_child(_heading("Necklace or bandana (instead of a scarf)"))
+	box.add_child(_choice_row("neckwear", CharacterLook.NECKWEAR, CharacterLook.NECKWEAR_LABELS, 4))
 	box.add_child(_swatches("scarf", CharacterLook.CLOTH_COLOURS))
 	box.add_child(_heading("Shoes"))
 	box.add_child(_toggle("boots", "Boots"))
+	box.add_child(_choice_row("soles", CharacterLook.SOLES, CharacterLook.SOLE_LABELS, 4))
 	box.add_child(_swatches("shoes", CharacterLook.CLOTH_COLOURS))
 	box.add_child(_toggle("mittens", "Mittens"))
 	box.add_child(_swatches("gloves", CharacterLook.CLOTH_COLOURS))

@@ -27,12 +27,19 @@ assets/characters/animations/human_<frame>.glb. Meshes:
   SkirtPleated, SkirtLong   pleated skirt; long skirt and long dress
   Hat_santa, Hat_beret, Hat_sunhat, Hat_earmuffs
   Boots, Mittens
+  Plaid (flannel checks), Hood, Corset, Track (track top), Bowtie
+  LegStripes (joggers), Overalls
+  Blazer, Biker, Puffer, Cardigan, Denim     more outer layers
+  Hat_fedora, Hat_cowboy, Hat_bucket, Hat_flatcap, Hat_headband
+  Soles_sneaker, Soles_platform
+  Choker, Chain, Bandana
 Garments that hug the torso sit at fixed offsets from the body (prints
-3-9 mm, collar/tie 11 mm, jacket 16 mm, coat 20 mm, vest 24 mm) so no two
+3-10 mm, collar/tie 11 mm, overall bib 13 mm, jacket, cardigan and denim 16 mm,
+blazer and biker 18 mm, coat 20 mm, vest 24 mm, puffer 24-39 mm) so no two
 layers fight over the same surface.
 Materials are named by what they colour: skin, legs (thighs), shins,
 hair, eyes, eye_white, lips, cheek, top, top_dark, bottom, shoes,
-glasses, lens, jacket, jacket_dark, hat, hat_band, scarf, scarf_stripe, accent, trim, gloves. The
+glasses, lens, jacket, jacket_dark, hat, hat_band, scarf, scarf_stripe, accent, trim, gloves, metal, sole, hat_dark. The
 game recolours them (scripts/player/character_look.gd).
 
 Shape keys, two per slider (<name>_up, <name>_down), on every mesh they
@@ -66,6 +73,7 @@ GREY = {
     "jacket_dark": (0.20, 0.22, 0.18), "hat": (0.75, 0.25, 0.25), "hat_band": (0.92, 0.90, 0.86),
     "scarf": (0.80, 0.30, 0.28), "scarf_stripe": (0.95, 0.93, 0.88),
     "accent": (0.85, 0.85, 0.82), "trim": (0.95, 0.94, 0.90), "gloves": (0.55, 0.20, 0.22),
+    "metal": (0.83, 0.68, 0.36), "sole": (0.12, 0.12, 0.13), "hat_dark": (0.35, 0.12, 0.12),
 }
 # Thigh above this height ("legs"), knee and shin below ("shins"): shorts
 # colour only the thighs.
@@ -87,7 +95,7 @@ class TagBuilder(bc.Builder):
 
 
 def mats():
-    return {name: bc.make_material(name, rgb, 0.4 if name in ("eyes", "lips", "lens") else 0.85) for name, rgb in GREY.items()}
+    return {name: bc.make_material(name, rgb, 0.4 if name in ("eyes", "lips", "lens", "metal") else 0.85) for name, rgb in GREY.items()}
 
 
 def creator_body_material(co, kind, m):
@@ -280,6 +288,16 @@ class Torso:
             normal = -normal
         return location, normal
 
+    def cast(self, origin, direction):
+        """Surface point and outward normal from `origin` along `direction`."""
+        direction = Vector(direction).normalized()
+        location, normal, _, _ = self.tree.ray_cast(Vector(origin), direction)
+        if location is None:
+            return Vector(origin) + direction * 0.05, direction
+        if normal.dot(direction) < 0:
+            normal = -normal
+        return location, normal
+
     def free(self):
         self.bm.free()
 
@@ -313,8 +331,9 @@ def surface_band(torso, z0, z1, offset, a0=-math.pi, a1=math.pi, segments=40, ro
 
 
 def overlay(kind, m, offset, keep, material):
-    """The body's faces that `keep(centre, region_key)` accepts, pushed out
-    along their normals: jackets, coats, vests."""
+    """The body's faces that `keep(centre, region_key, material)` accepts,
+    pushed out along their normals (`offset` may be a function of the
+    position): jackets, coats, vests."""
     builder = TagBuilder()
     builder.tag = "jacket"
     body = bc.skin_body(kind)
@@ -328,7 +347,7 @@ def overlay(kind, m, offset, keep, material):
     bmesh.ops.delete(body, geom=[v for v in body.verts if not v.link_faces], context="VERTS")
     body.normal_update()
     for v in body.verts:
-        v.co += v.normal * offset
+        v.co += v.normal * (offset(v.co) if callable(offset) else offset)
     vmap = {}
     for v in body.verts:
         vmap[v] = builder.bm.verts.new(v.co)
@@ -676,6 +695,604 @@ def mittens(kind, m):
     return builder
 
 
+# --- Styles ---------------------------------------------------------------------------
+# Flannel (lumberjack), hoodie, corset (gothic), track top and joggers (sporty),
+# overalls, blazer and bow tie (suits), biker jacket, puffer, cardigan, denim
+# jacket, five more hats, sneaker and platform soles, choker, chain, bandana.
+# Same layering as above: prints 0.005..0.01, overall bib 0.013, open jackets
+# 0.016, blazer and biker 0.018, puffer 0.024..0.036.
+
+def _limb(kind, side, names):
+    """Axis of an arm or leg: t 0..1 along the named nodes -> (point, direction)."""
+    nodes, _ = bc.body_plan(kind)
+    pts = [Vector(nodes[n + "." + side][0]) for n in names]
+
+    def at(t):
+        span = t * (len(pts) - 1)
+        i = min(int(span), len(pts) - 2)
+        u = span - i
+        return pts[i].lerp(pts[i + 1], u), (pts[i + 1] - pts[i]).normalized()
+    return at
+
+
+def limb_patch(torso, axis, t0, t1, out, half_angle, offset, rows=8, cols=4):
+    """A strip lying on an arm or leg between t0 and t1 of its axis, centred
+    on the side `out` points to, `half_angle` either way (pi: all round)."""
+    bm = bmesh.new()
+    closed = half_angle >= math.pi - 1e-6
+    count = cols if closed else cols + 1
+    grid = []
+    for r in range(rows + 1):
+        p, d = axis(t0 + (t1 - t0) * r / rows)
+        e1 = (out - d * d.dot(out)).normalized()
+        e2 = d.cross(e1).normalized()
+        row = []
+        for k in range(count):
+            a = -half_angle + 2 * half_angle * k / cols
+            loc, n = torso.cast(p, e1 * math.cos(a) + e2 * math.sin(a))
+            row.append(bm.verts.new(loc + n * offset))
+        grid.append(row)
+    for r in range(rows):
+        for k in range(cols):
+            k1 = (k + 1) % count if closed else k + 1
+            bm.faces.new((grid[r][k], grid[r][k1], grid[r + 1][k1], grid[r + 1][k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for f in bm.faces:
+        c = f.calc_center_median()
+        p, _ = axis(t0 + (t1 - t0) * 0.5)
+        if f.normal.dot(c - _closest_on(axis, c)) < 0:
+            f.normal_flip()
+    return bm
+
+
+def _closest_on(axis, co):
+    best, best_d = None, 1e9
+    for i in range(21):
+        p, _ = axis(i / 20)
+        d = (p - co).length
+        if d < best_d:
+            best, best_d = p, d
+    return best
+
+
+def ribbon(points, width, outward):
+    """A flat strip through [(point, normal)] `width` wide, facing its normals."""
+    bm = bmesh.new()
+    rows = []
+    for i, (p, n) in enumerate(points):
+        prev_p = points[max(i - 1, 0)][0]
+        next_p = points[min(i + 1, len(points) - 1)][0]
+        side = (next_p - prev_p).normalized().cross(n).normalized()
+        rows.append((bm.verts.new(p - side * width / 2), bm.verts.new(p + side * width / 2)))
+    for i in range(len(rows) - 1):
+        f = bm.faces.new((rows[i][0], rows[i][1], rows[i + 1][1], rows[i + 1][0]))
+    bm.normal_update()
+    for f in bm.faces:
+        if f.normal.dot(outward(f.calc_center_median())) < 0:
+            f.normal_flip()
+    return bm
+
+
+def _flat_knob(builder, torso, z, a, offset, radius, mat, depth=0.35):
+    """A button squashed against the surface."""
+    p, n = torso.hit(z, a)
+    bm = bc.uv_sphere(Vector((0, 0, 0)), radius, (1, 1, depth), 8, 6)
+    rot = Vector((0, 0, 1)).rotation_difference(n).to_matrix().to_4x4()
+    bmesh.ops.transform(bm, matrix=Matrix.Translation(p + n * offset) @ rot, verts=bm.verts)
+    builder.add_bmesh(bm, mat)
+
+
+def _out_from_centre(co):
+    return Vector((co.x, co.y, 0.0))
+
+
+def plaid(kind, m):
+    """A flannel shirt's checks: lines round the body and sleeves and down
+    the body, in the accent colour, with thin light lines between."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    torso = Torso(kind)
+    for z in (1.06, 1.14, 1.22, 1.30):
+        builder.add_bmesh(surface_band(torso, z - 0.012, z + 0.012, 0.005, segments=48), m["accent"])
+    for z in (1.10, 1.26):
+        builder.add_bmesh(surface_band(torso, z - 0.0025, z + 0.0025, 0.0065, segments=48, rows=1), m["trim"])
+    for k in range(16):
+        a = 2 * math.pi * (k + 0.5) / 16
+        # At the sides the rays would reach the arms above the armpits.
+        top = 1.35 if abs(math.sin(a)) < 0.7 else 1.25
+        builder.add_bmesh(surface_band(torso, 1.03, top, 0.008, a - 0.065, a + 0.065, 2, 8), m["accent"])
+    for side, sx in (("L", 1), ("R", -1)):
+        arm = _limb(kind, side, ("shoulder", "elbow", "wrist"))
+        for t in (0.3, 0.5, 0.7, 0.9):
+            builder.add_bmesh(limb_patch(torso, arm, t - 0.03, t + 0.03, Vector((sx, 0, 0.3)), math.pi, 0.005, 1, 16), m["accent"])
+    torso.free()
+    return builder
+
+
+def hood(kind, m):
+    """A hood lying on the upper back, its rim round the neck."""
+    builder = TagBuilder()
+    builder.tag = "scarf"
+    neck = {"Neck": 0.3, "Chest": 0.7}
+    ring = []
+    for k in range(24):
+        a = 2 * math.pi * k / 24
+        back = (1 + math.cos(a)) / 2
+        r = 0.083 + 0.012 * back
+        ring.append((Vector((math.sin(a) * r, math.cos(a) * r * 0.95 + 0.008 + 0.02 * back, 1.42 - 0.025 * back)),
+                     0.012 + 0.016 * back))
+    builder.add_bmesh(_ring(ring), m["top"], neck)
+    torso = Torso(kind)
+    p, n = torso.hit(1.33, math.pi)
+    drape = bc.uv_sphere(Vector((0, p.y + 0.012, 1.335)), 1.0, (0.1, 0.034, 0.088), 20, 12)
+    builder.add_bmesh(drape, m["top"], {"Chest": 1.0})
+    inner = bc.uv_sphere(Vector((0, p.y + 0.03, 1.37)), 1.0, (0.062, 0.02, 0.05), 16, 10)
+    builder.add_bmesh(inner, m["top_dark"], {"Chest": 1.0})
+    torso.free()
+    return builder
+
+
+def corset(kind, m):
+    """A laced bodice over the top: a waist band with light edges and
+    criss-cross lacing down the front."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    torso = Torso(kind)
+    builder.add_bmesh(surface_band(torso, 1.01, 1.27, 0.007, segments=48, rows=8), m["accent"])
+    for z in (1.01, 1.27):
+        builder.add_bmesh(surface_band(torso, z - 0.006, z + 0.006, 0.0095, segments=48, rows=1), m["accent"])
+    for k in range(8):
+        a = 2 * math.pi * (k + 0.5) / 8
+        if abs(math.sin(a / 2)) < 0.25:
+            continue
+        builder.add_bmesh(surface_band(torso, 1.02, 1.26, 0.0095, a - 0.02, a + 0.02, 1, 6), m["accent"])
+    for i in range(5):
+        z0 = 1.035 + i * 0.045
+        z1 = z0 + 0.045
+        for a0, a1 in ((-0.12, 0.12), (0.12, -0.12)):
+            pts = []
+            for s in range(5):
+                u = s / 4
+                p, n = torso.hit(z0 + (z1 - z0) * u, a0 + (a1 - a0) * u)
+                pts.append((p + n * 0.0115, 0.0025))
+            builder.add_bmesh(bc.tube(pts, 6), m["trim"])
+    torso.free()
+    return builder
+
+
+def track_top(kind, m):
+    """A track jacket: a zip, a stand-up collar, stripes down the sides and
+    the sleeves."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    torso = Torso(kind)
+    builder.add_bmesh(surface_band(torso, 0.995, 1.40, 0.006, -0.025, 0.025, 2, 12), m["trim"])
+    builder.add_bmesh(surface_band(torso, 0.985, 1.02, 0.0055, segments=40), m["top_dark"])
+    for sx in (1, -1):
+        builder.add_bmesh(surface_band(torso, 1.02, 1.34, 0.006, sx * math.pi / 2 - 0.08, sx * math.pi / 2 + 0.08, 3, 8), m["accent"])
+    for side, sx in (("L", 1), ("R", -1)):
+        arm = _limb(kind, side, ("shoulder", "elbow", "wrist"))
+        builder.add_bmesh(limb_patch(torso, arm, 0.12, 0.95, Vector((sx, 0, 0.6)), 0.32, 0.005, 12, 3), m["accent"])
+    ring = []
+    for k in range(20):
+        a = 2 * math.pi * k / 20
+        ring.append((Vector((math.sin(a) * 0.072, math.cos(a) * 0.064 + 0.004, 1.43 - 0.01 * math.cos(a))), 0.016))
+    builder.add_bmesh(_ring(ring), m["top"], {"Neck": 0.4, "Chest": 0.6})
+    torso.free()
+    return builder
+
+
+def leg_stripes(kind, m):
+    """Joggers: a light stripe down the outside of each leg and cuffs."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    torso = Torso(kind)
+    for side, sx in (("L", 1), ("R", -1)):
+        leg = _limb(kind, side, ("hip", "knee", "ankle"))
+        builder.add_bmesh(limb_patch(torso, leg, 0.06, 0.9, Vector((sx, 0, 0)), 0.22, 0.005, 14, 2), m["trim"])
+        builder.add_bmesh(limb_patch(torso, leg, 0.9, 0.97, Vector((sx, 0, 0)), math.pi, 0.007, 1, 16), m["bottom"])
+    torso.free()
+    return builder
+
+
+def overalls(kind, m):
+    """Dungarees: a bib at the front, a waistband, straps over the shoulders
+    to the back and metal buttons."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    torso = Torso(kind)
+    builder.add_bmesh(surface_band(torso, 1.03, 1.29, 0.013, -0.72, 0.72, 18, 6), m["bottom"])
+    builder.add_bmesh(surface_band(torso, 0.975, 1.035, 0.013, segments=48), m["bottom"])
+    builder.add_bmesh(surface_band(torso, 1.13, 1.2, 0.0155, -0.3, 0.3, 8, 2), m["bottom"])
+    shoulder_x = 0.105 if kind == "woman" else 0.12
+    for sx in (1, -1):
+        path = []
+        for z, a in ((1.28, sx * 0.55), (1.33, sx * 0.55), (1.37, sx * 0.57)):
+            p, n = torso.hit(z, a)
+            path.append((p + n * 0.013, n))
+        top, top_n = torso.cast(Vector((sx * shoulder_x, 0.0, 1.62)), Vector((0, 0, -1)))
+        path.append((top + top_n * 0.013, top_n))
+        for z, a in ((1.37, math.pi - sx * 0.5), (1.28, math.pi - sx * 0.38), (1.18, math.pi - sx * 0.25), (1.07, math.pi - sx * 0.12)):
+            p, n = torso.hit(z, a)
+            path.append((p + n * 0.013, n))
+        builder.add_bmesh(ribbon(path, 0.026, lambda c: Vector((c.x, c.y, max(c.z - 1.3, 0.0) * 4))), m["bottom"])
+        _flat_knob(builder, torso, 1.27, sx * 0.55, 0.0135, 0.009, m["metal"])
+    builder.add_bmesh(surface_band(torso, 1.035, 1.29, 0.0135, -0.0045, 0.0045, 1, 6), m["top_dark"])
+    torso.free()
+    return builder
+
+
+def _keep_top(m, extra=None):
+    def keep(c, key, mat):
+        if mat not in (m["top"], m["top_dark"]) or c.z > 1.445:
+            return False
+        return extra is None or extra(c, key)
+    return keep
+
+
+def _back_collar(z, radius, thickness, span=0.62):
+    """A collar round the back of the neck only (the front stays open)."""
+    points = []
+    for k in range(13):
+        a = math.pi * (1 - span) + 2 * math.pi * span * k / 12
+        points.append((Vector((math.sin(a) * radius, -math.cos(a) * radius * 0.88 + 0.005, z + 0.012 * math.cos(a))), thickness))
+    return bc.tube(points, 8)
+
+
+def blazer(kind, m):
+    """A tailored jacket: open in a V over the shirt, lapels, two buttons,
+    pocket flaps and a short skirt over the hips."""
+    def v_open(c, key):
+        return not (c.y < 0 and c.z > 1.13 and key not in ARMS and abs(c.x) < 0.018 + (c.z - 1.13) * 0.3)
+    builder = overlay(kind, m, 0.018, _keep_top(m, v_open), lambda c: m["jacket"])
+    lower, _ = bc.cone((0, 0, 0.84), 0.205, 0.17, 0.195, 0.8, 32, 3)
+    builder.tag = "skirt"
+    builder.add_bmesh(lower, m["jacket"], _skirt_weights(0.2))
+    builder.tag = "jacket"
+    torso = Torso(kind)
+    for sx in (1, -1):
+        path = []
+        for i in range(9):
+            z = 1.13 + 0.27 * i / 8
+            x = sx * (0.018 + (z - 1.13) * 0.3)
+            p, n = torso.cast(Vector((x, 0.0, z)), Vector((0, -1, 0)))
+            width = 0.006 + 0.04 * min(1.0, (z - 1.13) / 0.2)
+            path.append((p + n * 0.023 + Vector((sx * width / 2, 0, 0)), n))
+        builder.add_bmesh(_lapel(path, sx), m["jacket_dark"])
+        builder.add_bmesh(surface_band(torso, 1.035, 1.05, 0.022, sx * 0.45, sx * 0.85, 6, 1), m["jacket_dark"])
+    builder.add_bmesh(surface_band(torso, 1.275, 1.29, 0.022, 0.42, 0.72, 5, 1), m["jacket_dark"])
+    for z in (1.1, 1.03):
+        _flat_knob(builder, torso, z, 0.0, 0.021, 0.008, m["jacket_dark"], 0.5)
+    builder.add_bmesh(_back_collar(1.405, 0.086, 0.016), m["jacket"], {"Chest": 0.7, "Neck": 0.3})
+    torso.free()
+    return builder
+
+
+def _lapel(path, sx):
+    """A lapel: from the V's edge outwards, widening towards the shoulder."""
+    bm = bmesh.new()
+    rows = []
+    for i, (p, n) in enumerate(path):
+        t = i / (len(path) - 1)
+        width = 0.006 + 0.04 * min(1.0, t * 1.35)
+        inner = p - Vector((sx * width / 2, 0, 0))
+        outer = p + Vector((sx * width / 2, 0, 0))
+        rows.append((bm.verts.new(inner), bm.verts.new(outer)))
+    for i in range(len(rows) - 1):
+        bm.faces.new((rows[i][0], rows[i][1], rows[i + 1][1], rows[i + 1][0]))
+    bm.normal_update()
+    for f in bm.faces:
+        if f.normal.y > 0:
+            f.normal_flip()
+    return bm
+
+
+def bow_tie(kind, m):
+    """A bow tie at the collar."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    torso = Torso(kind)
+    p, n = torso.hit(1.392, 0.0)
+    c = p + n * 0.018
+    builder.add_bmesh(bc.uv_sphere(c, 0.011, (1.0, 0.8, 1.0), 10, 6), m["accent"], {"Chest": 1.0})
+    for sx in (1, -1):
+        wing = bc.uv_sphere(c + Vector((sx * 0.026, 0.002, 0)), 1.0, (0.027, 0.009, 0.019), 12, 8)
+        builder.add_bmesh(wing, m["accent"], {"Chest": 1.0})
+    torso.free()
+    return builder
+
+
+def biker(kind, m):
+    """A leather biker jacket: closed, a slanting zip, wide lapels, a belt at
+    the hem with a buckle and zipped pockets."""
+    builder = overlay(kind, m, 0.018, _keep_top(m), lambda c: m["jacket"])
+    torso = Torso(kind)
+    zip_path = []
+    for i in range(11):
+        u = i / 10
+        z = 0.995 + 0.37 * u
+        a = -0.12 + 0.42 * u * u
+        p, n = torso.hit(z, a)
+        zip_path.append((p + n * 0.0205, n))
+    builder.add_bmesh(ribbon(zip_path, 0.008, _out_from_centre), m["metal"])
+    # Lapels: triangles opening out from the top of the zip.
+    for edge, sign in ((0.3, 1), (-0.1, -1)):
+        bm = bmesh.new()
+        rows = []
+        for i in range(5):
+            z = 1.27 + 0.13 * i / 4
+            width = 0.42 * i / 4 + 0.02
+            row = []
+            for k in range(4):
+                p, n = torso.hit(z, edge + sign * width * k / 3)
+                row.append(bm.verts.new(p + n * 0.0215))
+            rows.append(row)
+        for i in range(4):
+            for k in range(3):
+                bm.faces.new((rows[i][k], rows[i][k + 1], rows[i + 1][k + 1], rows[i + 1][k]))
+        bm.normal_update()
+        for f in bm.faces:
+            if f.normal.dot(_out_from_centre(f.calc_center_median())) < 0:
+                f.normal_flip()
+        builder.add_bmesh(bm, m["jacket_dark"])
+    builder.add_bmesh(surface_band(torso, 0.99, 1.025, 0.0215, segments=48), m["jacket_dark"])
+    _flat_knob(builder, torso, 1.007, -0.35, 0.025, 0.013, m["metal"], 0.4)
+    for sx in (1, -1):
+        pocket = []
+        for i in range(5):
+            u = i / 4
+            p, n = torso.hit(1.08 + 0.07 * u, sx * (0.55 - 0.12 * u))
+            pocket.append((p + n * 0.0205, n))
+        builder.add_bmesh(ribbon(pocket, 0.005, _out_from_centre), m["metal"])
+    collar = []
+    for k in range(17):
+        a = 2 * math.pi * k / 16
+        collar.append((Vector((math.sin(a) * 0.087, math.cos(a) * 0.075 + 0.005, 1.398 - 0.012 * math.cos(a))), 0.017))
+    builder.add_bmesh(_ring(collar[:-1]), m["jacket"], {"Chest": 0.7, "Neck": 0.3})
+    torso.free()
+    return builder
+
+
+def puffer(kind, m):
+    """A padded puffer jacket: puffy rings, a high collar and a zip."""
+    def offset(co):
+        return 0.024 + 0.012 * abs(math.sin((co.z - 0.99) / 0.075 * math.pi))
+    builder = overlay(kind, m, offset, _keep_top(m), lambda c: m["jacket"])
+    torso = Torso(kind)
+    builder.add_bmesh(surface_band(torso, 0.995, 1.43, 0.039, -0.018, 0.018, 2, 14), m["jacket_dark"])
+    for z, r, t in ((1.415, 0.085, 0.026), (1.455, 0.078, 0.024)):
+        ring = []
+        for k in range(24):
+            a = 2 * math.pi * k / 24
+            ring.append((Vector((math.sin(a) * r, math.cos(a) * r * 0.95 + 0.006, z - 0.006 * math.cos(a))), t))
+        builder.add_bmesh(_ring(ring), m["jacket"], {"Neck": 0.5, "Chest": 0.5})
+    torso.free()
+    return builder
+
+
+def cardigan(kind, m):
+    """A knitted cardigan, open at the front, with buttons along one edge,
+    patch pockets and a ribbed hem."""
+    def open_front(c, key):
+        return not (c.y < 0 and key not in ARMS and abs(c.x) < 0.045)
+    builder = overlay(kind, m, 0.016, _keep_top(m, open_front), lambda c: m["jacket"])
+    torso = Torso(kind)
+    builder.add_bmesh(surface_band(torso, 0.985, 1.02, 0.0185, 0.38, 2 * math.pi - 0.38, 36, 1), m["jacket_dark"])
+    for sx in (1, -1):
+        builder.add_bmesh(surface_band(torso, 1.03, 1.1, 0.0185, sx * 0.5, sx * 0.95, 5, 2), m["jacket_dark"])
+    for z in (1.06, 1.13, 1.2, 1.27, 1.34):
+        _flat_knob(builder, torso, z, -0.4, 0.019, 0.007, m["trim"], 0.5)
+    builder.add_bmesh(_back_collar(1.405, 0.08, 0.012, 0.7), m["jacket"], {"Chest": 0.7, "Neck": 0.3})
+    torso.free()
+    return builder
+
+
+def denim_jacket(kind, m):
+    """A denim jacket worn open: seams, chest pockets with flaps, a waistband
+    and buttons along the edge."""
+    def open_front(c, key):
+        return not (c.y < 0 and key not in ARMS and abs(c.x) < 0.03)
+    builder = overlay(kind, m, 0.016, _keep_top(m, open_front), lambda c: m["jacket"])
+    torso = Torso(kind)
+    builder.add_bmesh(surface_band(torso, 0.985, 1.025, 0.0185, 0.27, 2 * math.pi - 0.27, 36, 1), m["jacket_dark"])
+    for sx in (1, -1):
+        builder.add_bmesh(surface_band(torso, 1.31, 1.318, 0.0185, sx * 0.28, sx * 1.2, 8, 1), m["jacket_dark"])
+        builder.add_bmesh(surface_band(torso, 1.25, 1.285, 0.019, sx * 0.32, sx * 0.62, 5, 1), m["jacket_dark"])
+        _flat_knob(builder, torso, 1.262, sx * 0.47, 0.021, 0.006, m["metal"], 0.5)
+    for z in (1.08, 1.16, 1.24, 1.33):
+        _flat_knob(builder, torso, z, -0.28, 0.019, 0.007, m["metal"], 0.5)
+    builder.add_bmesh(_back_collar(1.405, 0.085, 0.016), m["jacket"], {"Chest": 0.7, "Neck": 0.3})
+    torso.free()
+    return builder
+
+
+def fedora(m):
+    """A fedora: creased crown, narrow brim turned down at the front, band."""
+    head_bone = {"Head": 1.0}
+    builder = TagBuilder()
+    builder.tag = "hat"
+    centre = HC + Vector((0, 0.008, 0.06))
+    crown = bc.uv_sphere(centre, 0.155, (1.0, 1.1, 0.92), 32, 18)
+    bc.cut_below_plane(crown, HC + Vector((0, 0, 0.03)), Vector((0, 0, 1)))
+    for v in crown.verts:
+        rel = v.co - centre
+        if rel.z > 0.085:
+            v.co.z -= (rel.z - 0.085) * 0.4 * max(0.0, 1.0 - abs(rel.x) / 0.06)
+    builder.add_bmesh(crown, m["hat"], head_bone)
+    brim = annulus(HC + Vector((0, 0.008, 0.036)), 0.13, 0.235, 0.007)
+    for v in brim.verts:
+        y = v.co.y - HC.y - 0.008
+        r = math.hypot(v.co.x, y)
+        v.co.z += y * 0.18 * max(0.0, r - 0.15) / 0.085
+    builder.add_bmesh(brim, m["hat"], head_bone)
+    band = []
+    for k in range(32):
+        a = 2 * math.pi * k / 32
+        band.append((HC + Vector((math.sin(a) * 0.153, math.cos(a) * 0.168 + 0.008, 0.05)), 0.012))
+    builder.add_bmesh(_ring(band), m["hat_dark"], head_bone)
+    return builder
+
+
+def cowboy_hat(m):
+    """A cowboy hat: tall creased crown, wide brim curling up at the sides."""
+    head_bone = {"Head": 1.0}
+    builder = TagBuilder()
+    builder.tag = "hat"
+    centre = HC + Vector((0, 0.008, 0.07))
+    crown = bc.uv_sphere(centre, 0.155, (1.0, 1.12, 1.0), 32, 18)
+    bc.cut_below_plane(crown, HC + Vector((0, 0, 0.03)), Vector((0, 0, 1)))
+    for v in crown.verts:
+        rel = v.co - centre
+        if rel.z > 0.09:
+            v.co.z -= (rel.z - 0.09) * 0.5 * max(0.0, 1.0 - abs(rel.x) / 0.07)
+    builder.add_bmesh(crown, m["hat"], head_bone)
+    brim = annulus(HC + Vector((0, 0.008, 0.036)), 0.13, 0.3, 0.008, 48)
+    for v in brim.verts:
+        y = v.co.y - HC.y - 0.008
+        r = math.hypot(v.co.x, y)
+        side = (v.co.x / max(r, 1e-6)) ** 2
+        v.co.z += side * max(0.0, r - 0.17) * 0.6 - (1 - side) * max(0.0, r - 0.2) * 0.12
+    builder.add_bmesh(brim, m["hat"], head_bone)
+    band = []
+    for k in range(32):
+        a = 2 * math.pi * k / 32
+        band.append((HC + Vector((math.sin(a) * 0.153, math.cos(a) * 0.171 + 0.008, 0.052)), 0.013))
+    builder.add_bmesh(_ring(band), m["hat_dark"], head_bone)
+    return builder
+
+
+def bucket_hat(m):
+    """A bucket hat: a soft flat-topped crown and a sloping brim."""
+    head_bone = {"Head": 1.0}
+    builder = TagBuilder()
+    builder.tag = "hat"
+    base = HC + Vector((0, 0.008, 0.02))
+    crown, _ = bc.cone(tuple(base), 0.163, 0.138, 0.145, 1.08, 32, 4)
+    builder.add_bmesh(crown, m["hat"], head_bone)
+    builder.add_bmesh(bc.uv_sphere(base + Vector((0, 0, 0.145)), 1.0, (0.14, 0.151, 0.02), 32, 8), m["hat"], head_bone)
+    brim = annulus(base + Vector((0, 0, 0.006)), 0.14, 0.225, 0.007)
+    for v in brim.verts:
+        r = math.hypot(v.co.x, v.co.y - base.y)
+        v.co.z -= max(0.0, r - 0.155) * 0.55
+    builder.add_bmesh(brim, m["hat"], head_bone)
+    return builder
+
+
+def flat_cap(m):
+    """A flat cap: a low rounded top pulled forward over a short brim."""
+    head_bone = {"Head": 1.0}
+    builder = TagBuilder()
+    builder.tag = "hat"
+    dome = bc.uv_sphere(HC + Vector((0, -0.012, 0.06)), 0.163, (1.04, 1.12, 0.72), 32, 16)
+    bc.cut_below_plane(dome, HC + Vector((0, 0, 0.04)), Vector((0, 0.18, 1)).normalized())
+    builder.add_bmesh(dome, m["hat"], head_bone)
+    builder.add_bmesh(bc.uv_sphere(HC + Vector((0, -0.168, 0.06)), 1.0, (0.115, 0.055, 0.011), 20, 8), m["hat"], head_bone)
+    builder.add_bmesh(bc.uv_sphere(HC + Vector((0, -0.05, 0.168)), 0.012, (1, 1, 0.5), 8, 6), m["hat_dark"], head_bone)
+    return builder
+
+
+def headband(m):
+    """A sports headband round the forehead."""
+    head_bone = {"Head": 1.0}
+    builder = TagBuilder()
+    builder.tag = "hat"
+    band = []
+    for k in range(32):
+        a = 2 * math.pi * k / 32
+        band.append((HAT_CENTRE + Vector((math.sin(a) * 0.148, math.cos(a) * 0.156, 0.03 - 0.03 * math.cos(a))), 0.016))
+    builder.add_bmesh(_ring(band), m["hat"], head_bone)
+    return builder
+
+
+def soles(kind, m, platform):
+    """Sneaker soles (white, thin) or chunky platform soles under the feet,
+    with laces across the sneakers."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    nodes, _ = bc.body_plan(kind)
+    for side in ("L", "R"):
+        heel = Vector(nodes["heel." + side][0])
+        toe = Vector(nodes["toe." + side][0])
+        r = nodes["heel." + side][1][0]
+        mid_y = (heel.y + r + toe.y - nodes["toe." + side][1][1]) / 2
+        half = (heel.y + r - toe.y + nodes["toe." + side][1][1]) / 2
+        height = 0.05 if platform else 0.022
+        sole = bc.uv_sphere(Vector((heel.x, mid_y, height * 0.35)), 1.0, (r * 1.18, half * 1.1, height), 24, 12)
+        bc.cut_below_plane(sole, Vector((0, 0, -0.004)), Vector((0, 0, 1)))
+        builder.add_bmesh(sole, m["sole"] if platform else m["trim"])
+        if not platform:
+            for i in range(3):
+                y = toe.y + 0.05 + i * 0.03
+                builder.add_bmesh(bc.tube([(Vector((heel.x - r * 0.55, y, 0.085 - i * 0.008)), 0.004),
+                                           (Vector((heel.x + r * 0.55, y, 0.085 - i * 0.008)), 0.004)], 6), m["trim"])
+    return builder
+
+
+def choker(kind, m):
+    """A choker band round the neck with a small pendant."""
+    builder = TagBuilder()
+    builder.tag = "scarf"
+    torso = Torso(kind)
+    ring = []
+    for k in range(24):
+        p, n = torso.hit(1.475, 2 * math.pi * k / 24)
+        ring.append((p + n * 0.004, 0.0065))
+    builder.add_bmesh(_ring(ring), m["scarf"], {"Neck": 1.0})
+    p, n = torso.hit(1.462, 0.0)
+    builder.add_bmesh(bc.uv_sphere(p + n * 0.012, 0.007, (1, 0.6, 1.2), 8, 6), m["metal"], {"Neck": 1.0})
+    torso.free()
+    return builder
+
+
+def chain(kind, m):
+    """A chain necklace hanging in a V over the chest."""
+    builder = TagBuilder()
+    builder.tag = "jacket"
+    torso = Torso(kind)
+    for k in range(64):
+        a = 2 * math.pi * k / 64
+        front = ((1 + math.cos(a)) / 2) ** 2
+        z = 1.425 - 0.13 * front
+        p, n = torso.hit(z, a)
+        builder.add_bmesh(bc.uv_sphere(p + n * 0.009, 0.0055, (1, 1, 1), 6, 4), m["metal"])
+    torso.free()
+    return builder
+
+
+def bandana(kind, m):
+    """A neckerchief: a knot round the neck and a triangle on the chest."""
+    builder = TagBuilder()
+    builder.tag = "scarf"
+    torso = Torso(kind)
+    ring = []
+    for k in range(24):
+        a = 2 * math.pi * k / 24
+        p, n = torso.hit(1.44 - 0.01 * math.cos(a), a)
+        ring.append((p + n * 0.01, 0.011))
+    builder.add_bmesh(_ring(ring), m["scarf"], {"Neck": 0.5, "Chest": 0.5})
+    bm = bmesh.new()
+    rows = []
+    for i in range(7):
+        u = i / 6
+        z = 1.425 - 0.12 * u
+        half = 0.42 * (1 - u) + 0.01
+        row = []
+        for k in range(5):
+            p, n = torso.hit(z, -half + 2 * half * k / 4)
+            row.append(bm.verts.new(p + n * 0.0105))
+        rows.append(row)
+    for i in range(6):
+        for k in range(4):
+            bm.faces.new((rows[i][k], rows[i][k + 1], rows[i + 1][k + 1], rows[i + 1][k]))
+    bm.normal_update()
+    for f in bm.faces:
+        if f.normal.y > 0:
+            f.normal_flip()
+    builder.add_bmesh(bm, m["scarf"], {"Chest": 1.0})
+    torso.free()
+    return builder
+
+
 def build_part(fn, tag):
     builder = TagBuilder()
     builder.tag = tag
@@ -899,6 +1516,29 @@ def build_set(kind):
     objects.append(make_object("Hat_earmuffs", earmuffs(m), rig, kind))
     objects.append(make_object("Boots", boots(kind, m), rig, kind))
     objects.append(make_object("Mittens", mittens(kind, m), rig, kind))
+    # Styles.
+    objects.append(make_object("Plaid", plaid(kind, m), rig, kind))
+    objects.append(make_object("Hood", hood(kind, m), rig, kind))
+    objects.append(make_object("Corset", corset(kind, m), rig, kind))
+    objects.append(make_object("Track", track_top(kind, m), rig, kind))
+    objects.append(make_object("Bowtie", bow_tie(kind, m), rig, kind))
+    objects.append(make_object("LegStripes", leg_stripes(kind, m), rig, kind))
+    objects.append(make_object("Overalls", overalls(kind, m), rig, kind))
+    objects.append(make_object("Blazer", blazer(kind, m), rig, kind))
+    objects.append(make_object("Biker", biker(kind, m), rig, kind))
+    objects.append(make_object("Puffer", puffer(kind, m), rig, kind))
+    objects.append(make_object("Cardigan", cardigan(kind, m), rig, kind))
+    objects.append(make_object("Denim", denim_jacket(kind, m), rig, kind))
+    objects.append(make_object("Hat_fedora", fedora(m), rig, kind))
+    objects.append(make_object("Hat_cowboy", cowboy_hat(m), rig, kind))
+    objects.append(make_object("Hat_bucket", bucket_hat(m), rig, kind))
+    objects.append(make_object("Hat_flatcap", flat_cap(m), rig, kind))
+    objects.append(make_object("Hat_headband", headband(m), rig, kind))
+    objects.append(make_object("Soles_sneaker", soles(kind, m, False), rig, kind))
+    objects.append(make_object("Soles_platform", soles(kind, m, True), rig, kind))
+    objects.append(make_object("Choker", choker(kind, m), rig, kind))
+    objects.append(make_object("Chain", chain(kind, m), rig, kind))
+    objects.append(make_object("Bandana", bandana(kind, m), rig, kind))
     return rig, objects
 
 

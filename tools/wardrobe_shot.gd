@@ -6,10 +6,22 @@ extends Node
 ##   godot --path . --scene res://tools/wardrobe_shot.tscn -- <output folder>
 
 const OUTFITS: Array = [
-	["winter", ["top_jumper_cream", "outer_coat_camel", "hat_beret_red", "scarf_striped_red"]],
-	["santa", ["bottom_long_skirt_plum", "top_festive_red_forest", "hat_santa_red", "shoes_boots_brown"]],
-	["office", ["top_shirt_tie_white_navy", "outer_vest_red"]],
-	["summer", ["top_stripes_navy_cream", "hat_sunhat_straw"]],
+	["lumberjack", ["set_lumberjack"]],
+	["suit", ["set_suit"]],
+	["street", ["set_street"]],
+	["cowboy", ["set_cowboy"]],
+	["gardener", ["set_gardener"]],
+	["ski", ["set_ski"]],
+	["rocker", ["set_rocker"]],
+	["bookworm", ["set_bookworm"]],
+]
+## Tried on a feminine character at the second wardrobe.
+const SECOND: Array = [
+	["gothic", ["set_gothic"]],
+	["sporty", ["set_sporty"]],
+	["preppy", ["set_preppy"]],
+	["tuxedo", ["set_tuxedo"]],
+	["cosy", ["set_cosy"]],
 ]
 
 var _out: String
@@ -43,11 +55,25 @@ func _ready() -> void:
 		if screen.is_busy():
 			await screen.opened
 		await _frames(90)
-		await _shot("w%d_open_tops" % index)
+		await _shot("w%d_open_first" % index)
+		if index == 1:
+			# Never saved: the look only lives on the screen until Cancel.
+			screen.look = CharacterLook.preset("sofie")
+			screen.preview.set_look(screen.look)
+			screen._show_category("styles")
+			await _frames(120)
+			await _shot("w1_styles_woman")
+			for outfit: Array in SECOND:
+				for id: String in outfit[1]:
+					screen.wear(WardrobeCatalogue.find(id))
+				await _frames(20)
+				await _shot("w1_outfit_%s_front" % outfit[0])
+				screen.turn(PI)
+				await _frames(5)
+				await _shot("w1_outfit_%s_back" % outfit[0])
+				screen.turn(PI)
 		if index == 0:
 			for key: String in WardrobeCatalogue.CATEGORIES:
-				if key == "tops":
-					continue
 				screen._show_category(key)
 				await _frames(90)
 				await _shot("w0_cat_%s" % key)

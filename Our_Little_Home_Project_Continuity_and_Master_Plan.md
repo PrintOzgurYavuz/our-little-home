@@ -2924,3 +2924,48 @@ several Christmas tree choices in the house and some Christmas decoration.
     label, turning, saving, undo), creatures_test (E opens and Esc closes
     the wardrobe), avatar_test counts only shown meshes for height.
     Screenshot tool: `tools/wardrobe_shot.tscn` (saves nothing).
+
+### 8 December 2026 --- Clothing styles: lumberjack, suits, gothic, sporty and more
+
+-   New garments in build_creator.py (both bodies): Plaid (flannel checks
+    round the body and sleeves, with the shirt collar), Hood (hoodie, with
+    the sweatshirt pocket), Corset (laced bodice), Track (track top: zip,
+    collar, side and sleeve stripes), Bowtie, LegStripes (joggers),
+    Overalls (bib, waistband, straps, buttons), Blazer (open V, lapels,
+    buttons, pocket flaps, a short skirt over the hips), Biker (slanting
+    zip, lapels, belt and buckle), Puffer (puffy rings, high collar),
+    Cardigan (open, buttons, pockets), Denim (open denim jacket),
+    Hat_fedora, Hat_cowboy, Hat_bucket, Hat_flatcap, Hat_headband,
+    Soles_sneaker, Soles_platform, Choker, Chain, Bandana. New materials
+    metal (gold, fixed), sole (shoe colour darkened), hat_dark (hat colour
+    darkened). The models grew from about 36k to 54k vertices and from
+    5.3 to 7.4 MB each.
+-   Layer offsets, so nothing shares a surface: prints and checks 5-10 mm,
+    tie 11 mm, overall bib 13 mm, jacket, cardigan and denim 16 mm,
+    blazer and biker 18 mm, coat 20 mm, vest 24 mm, puffer 24-39 mm.
+    Garments on the arms and legs are laid on with ray casts from the
+    limb's axis (limb_patch).
+-   CharacterLook: tops hoodie, shirt_bow, flannel, corset, track; outfits
+    joggers and overalls; outers blazer, biker, puffer, cardigan, denim;
+    hats fedora, cowboy, bucket, flatcap, headband; new keys "neckwear"
+    (none, choker, chain, bandana; the choker and bandana take the scarf
+    colour) and "soles" (none, sneaker, platform). New rules: nothing round
+    the neck over a turtleneck; a scarf and a necklace or bandana take the
+    same place; a tie or bow tie comes off under a closed jacket, coat,
+    biker or puffer, under the overall bib and with a chain (an open
+    blazer, cardigan, denim jacket or vest is fine).
+-   WardrobeCatalogue: 236 items (was 131). A new first category "Styles"
+    has 18 whole looks worn with one click (lumberjack, business suit,
+    black tie, gothic, gothic coat, sporty, streetwear, rocker, cowboy,
+    gardener, ski trip, preppy, bookworm, detective, Parisian, summer day,
+    Christmas, cosy day in). A style first takes off the outer layer, hat,
+    scarf, necklace, mittens and sunglasses, then wears its pieces; glasses
+    stay. "Scarves" is now "Neck" (scarves, choker, chain, bandanas);
+    shoes add sneakers and platform boots.
+-   The character creator offers the same: necklace and soles rows, and a
+    top chosen over a dress swaps the dress for a skirt or trousers.
+-   Tests: character_creator_test (the new rules, every style's pieces
+    exist and are worn, the suit and gothic looks, a style clearing the
+    last one's extras, the creator's new rows). Screenshot tool
+    `tools/wardrobe_shot.tscn` now tries the styles on a masculine and a
+    feminine character (saves nothing).

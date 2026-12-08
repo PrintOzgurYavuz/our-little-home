@@ -8,14 +8,17 @@ class_name WardrobeCatalogue
 ## surfaces show the garment on its own (the catalogue's pictures).
 ##
 ## Slots: top, bottom, dress (top and bottom together), outer, hat, scarf,
-## shoes, eyes, hands. Items of one slot replace each other. Across slots:
-## a dress takes off the top style and the bottom; a scarf and a turtleneck
-## do not go together; a tie would vanish under a closed jacket or coat.
+## neck (choker, chain, bandana), shoes, eyes, hands, and set: a whole style
+## (lumberjack, suit, gothic...) that wears several items at once. Items of
+## one slot replace each other. Across slots: a dress takes off the top style
+## and the bottom; nothing goes round the neck over a turtleneck; a scarf and
+## a necklace or bandana take the same place; a tie or bow tie would vanish
+## under a closed jacket, the overall bib or a chain.
 
-const CATEGORIES: PackedStringArray = ["tops", "bottoms", "dresses", "outerwear", "hats", "scarves", "shoes", "extras"]
+const CATEGORIES: PackedStringArray = ["styles", "tops", "bottoms", "dresses", "outerwear", "hats", "scarves", "shoes", "extras"]
 const CATEGORY_LABELS: Dictionary = {
-	"tops": "Tops", "bottoms": "Bottoms", "dresses": "Dresses", "outerwear": "Coats",
-	"hats": "Hats", "scarves": "Scarves", "shoes": "Shoes", "extras": "Extras",
+	"styles": "Styles", "tops": "Tops", "bottoms": "Bottoms", "dresses": "Dresses", "outerwear": "Coats",
+	"hats": "Hats", "scarves": "Neck", "shoes": "Shoes", "extras": "Extras",
 }
 
 ## Named colours of the catalogue.
@@ -25,7 +28,7 @@ const COLOURS: Dictionary = {
 	"navy": "#2f3f5c", "denim": "#3f5f86", "blue": "#4c73b2", "sky": "#9eb8db", "teal": "#338f8f",
 	"sage": "#8ca58f", "olive": "#61664c", "forest": "#2f6b45", "mustard": "#edb240", "rust": "#c76b4c",
 	"red": "#b23a3a", "burgundy": "#7a2633", "rose": "#cc8085", "pink": "#e8a0b0", "plum": "#6e3f7e",
-	"lavender": "#a99bd1",
+	"lavender": "#a99bd1", "khaki": "#a89b6c", "silver": "#b8bcc4",
 }
 const COLOUR_NAMES: Dictionary = {
 	"cream": "Cream", "white": "White", "sand": "Sand", "camel": "Camel", "straw": "Straw",
@@ -33,15 +36,18 @@ const COLOUR_NAMES: Dictionary = {
 	"navy": "Navy", "denim": "Denim", "blue": "Blue", "sky": "Sky blue", "teal": "Teal",
 	"sage": "Sage", "olive": "Olive", "forest": "Forest green", "mustard": "Mustard", "rust": "Rust",
 	"red": "Red", "burgundy": "Burgundy", "rose": "Rose", "pink": "Pink", "plum": "Plum",
-	"lavender": "Lavender",
+	"lavender": "Lavender", "khaki": "Khaki", "silver": "Silver",
 }
 
 ## Notes shown on items that do not go with something, whatever is worn.
 const NOTES: Dictionary = {
-	"turtleneck": "Not with a scarf",
-	"shirt_tie": "Not under a jacket or coat",
+	"turtleneck": "Not with a scarf or necklace",
+	"shirt_tie": "Not under a closed jacket",
+	"shirt_bow": "Not under a closed jacket",
 	"dress": "Instead of a top and bottom",
 	"scarf": "Not with a turtleneck",
+	"neck": "Not with a scarf or turtleneck",
+	"set": "Several pieces at once",
 }
 
 static var _items: Array[Dictionary] = []
@@ -77,32 +83,65 @@ static func wear(look: Dictionary, item: Dictionary) -> Dictionary:
 		colours[key] = str(item["colours"][key])
 	var value: String = str(item.get("value", ""))
 	match str(item["slot"]):
+		"set":
+			# A style starts from its own pieces: what it does not name comes
+			# off (glasses stay, they are the wearer's own).
+			next["outer"] = "none"
+			next["hat"] = "none"
+			next["scarf"] = false
+			next["neckwear"] = "none"
+			next["mittens"] = false
+			next["sunglasses"] = false
+			for id: Variant in (item.get("items", []) as Array):
+				var part: Dictionary = find(str(id))
+				if not part.is_empty():
+					next = wear(next, part)
+			return next
 		"top":
 			if CharacterLook.DRESSES.has(str(next["outfit"])):
 				next["outfit"] = "skirt" if str(next["frame"]) == "woman" else "trousers"
 			next["top"] = value
 			if value == "turtleneck":
 				next["scarf"] = false
-			if value == "shirt_tie" and _closed_outer(str(next["outer"])):
-				next["outer"] = "none"
+				next["neckwear"] = "none"
+			if CharacterLook.TIED_TOPS.has(value):
+				if _closed_outer(str(next["outer"])):
+					next["outer"] = "none"
+				if str(next["outfit"]) == "overalls":
+					next["outfit"] = "trousers"
+				if str(next["neckwear"]) == "chain":
+					next["neckwear"] = "none"
 		"bottom":
 			next["outfit"] = value
+			if value == "overalls" and CharacterLook.TIED_TOPS.has(str(next["top"])):
+				next["top"] = "shirt"
 		"dress":
 			next["outfit"] = value
 			next["top"] = "jumper"
 		"outer":
 			next["outer"] = value
-			if _closed_outer(value) and str(next["top"]) == "shirt_tie":
+			if _closed_outer(value) and CharacterLook.TIED_TOPS.has(str(next["top"])):
 				next["top"] = "shirt"
 		"hat":
 			next["hat"] = value
 		"scarf":
 			next["scarf"] = value != "none"
 			next["scarf_stripes"] = value == "striped"
-			if value != "none" and str(next["top"]) == "turtleneck":
-				next["top"] = "jumper"
+			if value != "none":
+				next["neckwear"] = "none"
+				if str(next["top"]) == "turtleneck":
+					next["top"] = "jumper"
+		"neck":
+			next["neckwear"] = value
+			if value != "none":
+				next["scarf"] = false
+				if str(next["top"]) == "turtleneck":
+					next["top"] = "jumper"
+				if value == "chain" and CharacterLook.TIED_TOPS.has(str(next["top"])):
+					next["top"] = "shirt"
 		"shoes":
-			next["boots"] = value == "boots"
+			next["boots"] = value == "boots" or value == "platforms"
+			next["soles"] = "sneaker" if value == "sneakers" else ("platform" if value == "platforms" else "none")
 		"eyes":
 			next["glasses"] = value != "none"
 			next["sunglasses"] = value == "sun"
@@ -126,26 +165,51 @@ static func takes_off(look: Dictionary, item: Dictionary) -> PackedStringArray:
 				result.append(str(CharacterLook.OUTFIT_LABELS[outfit]))
 			if value == "turtleneck" and look["scarf"]:
 				result.append("Scarf")
-			if value == "shirt_tie" and _closed_outer(str(look["outer"])):
-				result.append(str(CharacterLook.OUTER_LABELS[look["outer"]]))
+			if value == "turtleneck" and str(look["neckwear"]) != "none":
+				result.append(str(CharacterLook.NECKWEAR_LABELS[look["neckwear"]]))
+			if CharacterLook.TIED_TOPS.has(value):
+				if _closed_outer(str(look["outer"])):
+					result.append(str(CharacterLook.OUTER_LABELS[look["outer"]]))
+				if outfit == "overalls":
+					result.append("Overalls")
+				if str(look["neckwear"]) == "chain":
+					result.append("Chain")
 		"bottom":
 			if CharacterLook.DRESSES.has(outfit):
 				result.append(str(CharacterLook.OUTFIT_LABELS[outfit]))
+			if value == "overalls" and CharacterLook.TIED_TOPS.has(top):
+				result.append(str(CharacterLook.TIED_TOPS[top]))
 		"dress":
 			if top != "jumper":
 				result.append(str(CharacterLook.TOP_LABELS[top]))
 			if not CharacterLook.DRESSES.has(outfit):
 				result.append(str(CharacterLook.OUTFIT_LABELS[outfit]))
 		"outer":
-			if _closed_outer(value) and top == "shirt_tie":
-				result.append("Tie")
+			if _closed_outer(value) and CharacterLook.TIED_TOPS.has(top):
+				result.append(str(CharacterLook.TIED_TOPS[top]))
 		"scarf":
 			if value != "none" and top == "turtleneck":
 				result.append("Turtleneck")
+			if value != "none" and str(look["neckwear"]) != "none":
+				result.append(str(CharacterLook.NECKWEAR_LABELS[look["neckwear"]]))
+		"neck":
+			if value != "none":
+				if look["scarf"]:
+					result.append("Scarf")
+				if top == "turtleneck":
+					result.append("Turtleneck")
+				if value == "chain" and CharacterLook.TIED_TOPS.has(top):
+					result.append(str(CharacterLook.TIED_TOPS[top]))
 	return result
 
 
 static func is_worn(look: Dictionary, item: Dictionary) -> bool:
+	if str(item["slot"]) == "set":
+		for id: Variant in (item.get("items", []) as Array):
+			var part: Dictionary = find(str(id))
+			if part.is_empty() or not is_worn(look, part):
+				return false
+		return true
 	var colours: Dictionary = look["colours"]
 	for key: String in (item.get("colours", {}) as Dictionary):
 		if str(colours.get(key, "")).to_lower() != str(item["colours"][key]).to_lower():
@@ -164,8 +228,12 @@ static func is_worn(look: Dictionary, item: Dictionary) -> bool:
 			if value == "none":
 				return not look["scarf"]
 			return look["scarf"] and bool(look["scarf_stripes"]) == (value == "striped")
+		"neck":
+			return str(look["neckwear"]) == value
 		"shoes":
-			return bool(look["boots"]) == (value == "boots")
+			return bool(look["boots"]) == (value == "boots" or value == "platforms") and str(look["soles"]) == (
+				"sneaker" if value == "sneakers" else ("platform" if value == "platforms" else "none")
+			)
 		"eyes":
 			if value == "none":
 				return not look["glasses"]
@@ -181,13 +249,30 @@ static func parts(item: Dictionary) -> Dictionary:
 	var surfaces: Array[String] = []
 	var value: String = str(item.get("value", ""))
 	match str(item["slot"]):
+		"set":
+			for id: Variant in (item.get("items", []) as Array):
+				var part_item: Dictionary = find(str(id))
+				if part_item.is_empty():
+					continue
+				var part: Dictionary = parts(part_item)
+				for mesh_name: String in part["meshes"]:
+					if not meshes.has(mesh_name):
+						meshes.append(mesh_name)
+				for surface: String in part["surfaces"]:
+					if not surfaces.has(surface):
+						surfaces.append(surface)
 		"top":
 			surfaces.assign(["top", "top_dark"])
 			meshes.assign(CharacterLook.TOP_MESHES.get(value, []))
 		"bottom":
-			if value == "trousers":
+			if value == "trousers" or value == "joggers":
 				surfaces.assign(["legs", "shins", "bottom"])
 				meshes.append("TrousersHem")
+				if value == "joggers":
+					meshes.append("LegStripes")
+			elif value == "overalls":
+				surfaces.assign(["legs", "shins", "bottom"])
+				meshes.append("Overalls")
 			elif value == "shorts":
 				surfaces.assign(["legs", "bottom"])
 				meshes.append("TrousersHem")
@@ -205,10 +290,17 @@ static func parts(item: Dictionary) -> Dictionary:
 		"scarf":
 			if value != "none":
 				meshes.append("Scarf")
+		"neck":
+			if value != "none":
+				meshes.append(str(CharacterLook.NECK_MESHES[value]))
 		"shoes":
 			surfaces.append("shoes")
-			if value == "boots":
+			if value == "boots" or value == "platforms":
 				meshes.append("Boots")
+			if value == "sneakers":
+				meshes.append("Soles_sneaker")
+			if value == "platforms":
+				meshes.append("Soles_platform")
 		"eyes":
 			if value != "none":
 				meshes.append("Glasses")
@@ -219,7 +311,7 @@ static func parts(item: Dictionary) -> Dictionary:
 
 
 static func _closed_outer(outer: String) -> bool:
-	return outer == "jacket" or outer == "coat"
+	return CharacterLook.CLOSED_OUTERS.has(outer)
 
 
 # --- The list ------------------------------------------------------------------------
@@ -242,9 +334,23 @@ static func _build() -> void:
 		_add("tops", "top", "shirt", "%s shirt" % _name(colour), {"top": colour})
 	for pair: Array in [["white", "navy"], ["sky", "burgundy"], ["white", "red"]]:
 		_add("tops", "top", "shirt_tie", "%s shirt, %s tie" % [_name(pair[0]), _name(pair[1]).to_lower()], {"top": pair[0], "accent": pair[1]})
+	for pair: Array in [["white", "black"], ["white", "burgundy"], ["sky", "navy"]]:
+		_add("tops", "top", "shirt_bow", "%s shirt, %s bow tie" % [_name(pair[0]), _name(pair[1]).to_lower()], {"top": pair[0], "accent": pair[1]})
+	for pair: Array in [["red", "black"], ["forest", "black"], ["blue", "navy"], ["mustard", "brown"], ["grey", "red"]]:
+		_add("tops", "top", "flannel", "%s and %s flannel" % [_name(pair[0]), _name(pair[1]).to_lower()], {"top": pair[0], "accent": pair[1]})
+	for colour: String in ["grey", "black", "burgundy", "sage", "pink", "navy"]:
+		_add("tops", "top", "hoodie", "%s hoodie" % _name(colour), {"top": colour})
+	for pair: Array in [["burgundy", "black"], ["white", "black"], ["plum", "black"], ["cream", "rose"]]:
+		_add("tops", "top", "corset", "%s top, %s corset" % [_name(pair[0]), _name(pair[1]).to_lower()], {"top": pair[0], "accent": pair[1]})
+	for pair: Array in [["navy", "white"], ["black", "red"], ["red", "white"], ["forest", "cream"]]:
+		_add("tops", "top", "track", "%s track top" % _name(pair[0]), {"top": pair[0], "accent": pair[1]})
 	# Bottoms.
-	for colour: String in ["denim", "black", "camel", "navy", "grey", "olive", "brown"]:
+	for colour: String in ["denim", "black", "charcoal", "camel", "navy", "grey", "olive", "brown"]:
 		_add("bottoms", "bottom", "trousers", "%s trousers" % _name(colour), {"bottom": colour})
+	for colour: String in ["black", "grey", "navy", "red"]:
+		_add("bottoms", "bottom", "joggers", "%s joggers" % _name(colour), {"bottom": colour})
+	for colour: String in ["denim", "olive", "khaki", "pink"]:
+		_add("bottoms", "bottom", "overalls", "%s overalls" % _name(colour), {"bottom": colour})
 	for colour: String in ["denim", "sand", "navy", "olive"]:
 		_add("bottoms", "bottom", "shorts", "%s shorts" % _name(colour), {"bottom": colour})
 	for colour: String in ["navy", "black", "rose", "denim", "camel"]:
@@ -266,6 +372,16 @@ static func _build() -> void:
 		_add("outerwear", "outer", "coat", "%s coat" % _name(colour), {"jacket": colour})
 	for colour: String in ["red", "navy", "black", "mustard", "forest"]:
 		_add("outerwear", "outer", "vest", "%s vest" % _name(colour), {"jacket": colour})
+	for colour: String in ["charcoal", "navy", "black", "camel", "burgundy", "grey"]:
+		_add("outerwear", "outer", "blazer", "%s blazer" % _name(colour), {"jacket": colour})
+	for colour: String in ["black", "brown", "burgundy"]:
+		_add("outerwear", "outer", "biker", "%s biker jacket" % _name(colour), {"jacket": colour})
+	for colour: String in ["red", "black", "mustard", "sky", "forest", "silver"]:
+		_add("outerwear", "outer", "puffer", "%s puffer" % _name(colour), {"jacket": colour})
+	for colour: String in ["navy", "cream", "mustard", "sage", "burgundy"]:
+		_add("outerwear", "outer", "cardigan", "%s cardigan" % _name(colour), {"jacket": colour})
+	for colour: String in ["denim", "black", "sky"]:
+		_add("outerwear", "outer", "denim", "%s denim jacket" % _name(colour), {"jacket": colour})
 	# Hats.
 	_add("hats", "hat", "none", "No hat", {})
 	for colour: String in ["red", "mustard", "navy", "pink", "grey"]:
@@ -279,17 +395,37 @@ static func _build() -> void:
 		_add("hats", "hat", "sunhat", "%s sun hat" % _name(colour), {"hat": colour})
 	for colour: String in ["pink", "white", "red"]:
 		_add("hats", "hat", "earmuffs", "%s earmuffs" % _name(colour), {"hat": colour})
+	for colour: String in ["charcoal", "black", "camel", "brown"]:
+		_add("hats", "hat", "fedora", "%s fedora" % _name(colour), {"hat": colour})
+	for colour: String in ["brown", "camel", "black", "cream"]:
+		_add("hats", "hat", "cowboy", "%s cowboy hat" % _name(colour), {"hat": colour})
+	for colour: String in ["sand", "black", "olive", "rose"]:
+		_add("hats", "hat", "bucket", "%s bucket hat" % _name(colour), {"hat": colour})
+	for colour: String in ["grey", "brown", "navy"]:
+		_add("hats", "hat", "flatcap", "%s flat cap" % _name(colour), {"hat": colour})
+	for colour: String in ["white", "red", "black", "sky"]:
+		_add("hats", "hat", "headband", "%s headband" % _name(colour), {"hat": colour})
 	# Scarves.
 	_add("scarves", "scarf", "none", "No scarf", {})
 	for colour: String in ["red", "navy", "forest"]:
 		_add("scarves", "scarf", "striped", "%s striped scarf" % _name(colour), {"scarf": colour})
 	for colour: String in ["mustard", "grey", "burgundy", "cream"]:
 		_add("scarves", "scarf", "plain", "%s scarf" % _name(colour), {"scarf": colour})
+	_add("scarves", "neck", "none", "No necklace", {})
+	for colour: String in ["black", "burgundy"]:
+		_add("scarves", "neck", "choker", "%s choker" % _name(colour), {"scarf": colour})
+	_add("scarves", "neck", "chain", "Gold chain", {})
+	for colour: String in ["red", "navy", "black"]:
+		_add("scarves", "neck", "bandana", "%s bandana" % _name(colour), {"scarf": colour})
 	# Shoes and boots.
 	for colour: String in ["brown", "black", "white", "red", "navy"]:
 		_add("shoes", "shoes", "shoes", "%s shoes" % _name(colour), {"shoes": colour})
+	for colour: String in ["white", "black", "red", "navy", "sky"]:
+		_add("shoes", "shoes", "sneakers", "%s sneakers" % _name(colour), {"shoes": colour})
 	for colour: String in ["brown", "black", "camel", "burgundy"]:
 		_add("shoes", "shoes", "boots", "%s boots" % _name(colour), {"shoes": colour})
+	for colour: String in ["black", "burgundy"]:
+		_add("shoes", "shoes", "platforms", "%s platform boots" % _name(colour), {"shoes": colour})
 	# Glasses and mittens.
 	_add("extras", "eyes", "none", "No glasses", {})
 	_add("extras", "eyes", "clear", "Round glasses", {})
@@ -297,6 +433,32 @@ static func _build() -> void:
 	_add("extras", "hands", "none", "No mittens", {})
 	for colour: String in ["red", "cream", "forest", "navy"]:
 		_add("extras", "hands", "mittens", "%s mittens" % _name(colour), {"gloves": colour})
+	# Whole styles: each wears several of the items above at once.
+	for style: Array in STYLES:
+		_add_set(str(style[0]), str(style[1]), style[2])
+
+
+## Styles: [id, name, item ids], worn in this order.
+const STYLES: Array = [
+	["lumberjack", "Lumberjack", ["outer_none", "top_flannel_red_black", "bottom_trousers_denim", "shoes_boots_brown", "hat_beanie_mustard"]],
+	["suit", "Business suit", ["top_shirt_tie_white_navy", "bottom_trousers_charcoal", "outer_blazer_charcoal", "shoes_shoes_black", "hat_none"]],
+	["tuxedo", "Black tie", ["top_shirt_bow_white_black", "bottom_trousers_black", "outer_blazer_black", "shoes_shoes_black", "hat_none"]],
+	["gothic", "Gothic", ["outer_none", "hat_none", "top_corset_burgundy_black", "bottom_long_skirt_charcoal", "neck_choker_black", "shoes_platforms_black"]],
+	["goth_coat", "Gothic coat", ["top_turtleneck_black", "bottom_trousers_black", "outer_coat_charcoal", "shoes_platforms_black", "hat_fedora_black"]],
+	["sporty", "Sporty", ["outer_none", "top_track_navy_white", "bottom_joggers_navy", "shoes_sneakers_white", "hat_headband_white"]],
+	["street", "Streetwear", ["outer_none", "top_hoodie_grey", "bottom_joggers_black", "shoes_sneakers_black", "neck_chain", "hat_cap_black"]],
+	["rocker", "Rocker", ["hat_none", "top_jumper_grey", "bottom_trousers_black", "outer_biker_black", "shoes_boots_black", "eyes_sun"]],
+	["cowboy", "Cowboy", ["top_flannel_blue_navy", "bottom_trousers_denim", "outer_denim_denim", "neck_bandana_red", "shoes_boots_brown", "hat_cowboy_brown"]],
+	["gardener", "Gardener", ["outer_none", "top_flannel_grey_red", "bottom_overalls_denim", "shoes_boots_brown", "hat_bucket_sand"]],
+	["ski", "Ski trip", ["top_turtleneck_cream", "bottom_trousers_navy", "outer_puffer_red", "hat_beanie_red", "hands_mittens_red", "shoes_boots_black"]],
+	["preppy", "Preppy", ["hat_none", "top_shirt_white", "bottom_pleated_navy", "outer_cardigan_navy", "shoes_shoes_brown"]],
+	["bookworm", "Bookworm", ["top_turtleneck_camel", "bottom_trousers_brown", "outer_blazer_camel", "eyes_clear", "shoes_shoes_brown", "hat_flatcap_brown"]],
+	["detective", "Detective", ["top_shirt_white", "bottom_trousers_grey", "outer_coat_camel", "hat_fedora_camel", "shoes_shoes_brown"]],
+	["parisian", "Parisian", ["outer_none", "top_stripes_navy_cream", "bottom_skirt_black", "hat_beret_red", "shoes_shoes_black"]],
+	["summer", "Summer day", ["outer_none", "top_shirt_sky", "bottom_shorts_sand", "hat_sunhat_straw", "shoes_sneakers_white", "eyes_sun"]],
+	["christmas", "Christmas", ["outer_none", "top_festive_red_forest", "bottom_trousers_navy", "hat_santa_red", "scarf_striped_red", "shoes_boots_brown"]],
+	["cosy", "Cosy day in", ["hat_none", "top_hoodie_pink", "bottom_joggers_grey", "shoes_sneakers_white", "outer_cardigan_cream"]],
+]
 
 
 static func _add(category: String, slot: String, value: String, title: String, colours: Dictionary) -> void:
@@ -308,10 +470,21 @@ static func _add(category: String, slot: String, value: String, title: String, c
 		id += "_" + str(colours[key])
 	var item: Dictionary = {"id": id, "category": category, "slot": slot, "value": value, "name": title, "colours": hexes}
 	var note_key: String = "dress" if slot == "dress" else ("scarf" if slot == "scarf" and value != "none" else value)
+	if slot == "neck" and value != "none":
+		note_key = "neck"
 	if NOTES.has(note_key):
 		item["note"] = NOTES[note_key]
 	_items.append(item)
 	_by_id[id] = item
+
+
+static func _add_set(key: String, title: String, ids: Array) -> void:
+	var item: Dictionary = {
+		"id": "set_" + key, "category": "styles", "slot": "set", "value": key, "name": title,
+		"colours": {}, "items": ids, "note": NOTES["set"],
+	}
+	_items.append(item)
+	_by_id[item["id"]] = item
 
 
 static func _name(colour: String) -> String:
