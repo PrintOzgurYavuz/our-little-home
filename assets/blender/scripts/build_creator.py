@@ -18,7 +18,8 @@ assets/characters/animations/human_<frame>.glb. Meshes:
   TrousersHem     jumper hem and belt, shown with trousers
   Skirt           skirt and its band, shown with a skirt
   Hair_<style>    one per style in HAIR_STYLES
-  Beard_short, Beard_full, Glasses
+  Beard_<style>   one per style in BEARD_STYLES (hair_kit.py makes the new ones)
+  Glasses
   Jacket          an open jacket over the jumper
   Hat_beanie, Hat_cap, Scarf
   Stripes, Festive          prints on the jumper
@@ -63,8 +64,12 @@ PREVIEW = ARGS[1] if len(ARGS) > 1 else ""
 sys.path.append(os.path.join(ROOT, "assets", "blender", "scripts"))
 import build_characters as bc  # noqa: E402
 import fabrics  # noqa: E402
+import hair_kit  # noqa: E402
 
-HAIR_STYLES = ["long", "quiff", "bob", "braid", "wavy", "afro", "coily", "short", "side"]
+HAIR_STYLES = ["long", "quiff", "bob", "braid", "wavy", "afro", "coily", "short", "side",
+               "long_layers", "lob", "pixie", "curly_long", "ponytail", "bun",
+               "buzz", "crew", "undercut", "slick_back", "man_bun", "curly_top"]
+BEARD_STYLES = ["short", "full", "stubble", "boxed", "goatee", "moustache", "sideburns"]
 HC = Vector((0, 0, 1.635))
 GREY = {
     "skin": (0.92, 0.76, 0.64), "legs": (0.92, 0.76, 0.64), "hair": (0.25, 0.17, 0.12), "eyes": (0.14, 0.10, 0.08),
@@ -75,7 +80,7 @@ GREY = {
     "scarf": (0.80, 0.30, 0.28), "scarf_stripe": (0.95, 0.93, 0.88),
     "accent": (0.85, 0.85, 0.82), "trim": (0.95, 0.94, 0.90), "gloves": (0.55, 0.20, 0.22),
     "metal": (0.83, 0.68, 0.36), "sole": (0.12, 0.12, 0.13), "hat_dark": (0.35, 0.12, 0.12),
-    "lash": (0.07, 0.05, 0.045),
+    "lash": (0.07, 0.05, 0.045), "hair_light": (0.36, 0.26, 0.19), "stubble": (0.55, 0.43, 0.36),
 }
 # Thigh above this height ("legs"), knee and shin below ("shins"): shorts
 # colour only the thighs.
@@ -1670,9 +1675,17 @@ def build_set(kind):
     objects.append(make_object("TrousersHem", build_part(hem, "hem"), rig, kind))
     objects.append(make_object("Skirt", build_part(lambda b: bc.build_skirt(b, m["bottom"], m["top_dark"]), "skirt"), rig, kind))
     for style in HAIR_STYLES:
-        objects.append(make_object("Hair_" + style, build_part(lambda b, s=style: bc.build_hair(b, s, HC, m["hair"]), "hair"), rig, kind))
-    for style in ("short", "full"):
-        objects.append(make_object("Beard_" + style, build_part(lambda b, s=style: bc.build_beard(b, s, HC, m["hair"]), "beard"), rig, kind))
+        if style in hair_kit.STYLES:
+            maker = lambda b, s=style: hair_kit.STYLES[s](b, HC, m["hair"], m["hair_light"])
+        else:
+            maker = lambda b, s=style: bc.build_hair(b, s, HC, m["hair"])
+        objects.append(make_object("Hair_" + style, build_part(maker, "hair"), rig, kind))
+    for style in BEARD_STYLES:
+        if style in hair_kit.FACIAL:
+            maker = lambda b, s=style: hair_kit.build_facial(b, s, HC, m["hair"], m["stubble"])
+        else:
+            maker = lambda b, s=style: bc.build_beard(b, s, HC, m["hair"])
+        objects.append(make_object("Beard_" + style, build_part(maker, "beard"), rig, kind))
     objects.append(make_object("Glasses", build_part(lambda b: glasses(b, m), "glasses"), rig, kind))
     objects.append(make_object("Jacket", jacket(kind, m), rig, kind))
     objects.append(make_object("Hat_beanie", beanie(m), rig, kind))

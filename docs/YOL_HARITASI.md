@@ -210,3 +210,10 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
   - Vücut ayarları eklendi: omuz, göğüs, bel, kalça, kol ve bacak (yapı ayarının yanında). Kıyafetler vücutla birlikte büyüyor; kalın yapıda bile palto ya da kazak içinden vücut görünmüyor.
   - İnce, normal ve kalın yapı iki çerçevede önden, yandan, çaprazdan ve arkadan; yürürken, otururken ve çömelirken kontrol edildi (`docs/renders/character_overhaul/body_*`).
   - Hazır karakterlerin hepsi yeni vücutla yeniden üretildi; testler geçiyor.
+- **9 Aralık: Büyük istek listesi.**
+  - Oturan ve yatan karakter dik duruyor, sadece başı dönüyor (boyun sınırları içinde); bankta kitap okuyanlar artık bize dönmüyor. Köpek gerçek hızda koşuyor ve kendi başına geziyor, bizi takip etmiyor.
+  - Gardırop kadın ve erkek diye ayrıldı; her karakter yalnızca kendi kıyafetlerini ve saçlarını görüyor.
+  - Kodla çizilmiş "Original" eşyalar kaldırıldı; her yerde Blender modelleri var.
+  - Kız ve erkek çocuk odalarına özel 59 eşya (4 stil) ve çocuk duvar kâğıtları geldi; bunlar o odalarda ilk sırada çıkıyor, "tüm odayı stillendir" yalnızca bunları kullanıyor.
+  - Mahalle gerçek bir kasabaya döndü: 13 farklı Blender ev tasarımı, 4 gökdelen, 8 çeşit araba. Arabalar yaklaşık 4 blokluk alanda (yürüme sınırının ötesinde de) dolaşıyor, sağdan gidiyor, rastgele dönüyor, öndeki arabayı ve yoldaki insanı bekliyor, park edip çıkıyor; kaldırımlarda 40 park halinde araba var.
+  - Saç kütüphanesi: gerçek tutamlardan saçlar. Kadın: katlı uzun, uzun bob, pixie, uzun bukle, at kuyruğu, topuz. Erkek: kazıma, kısa, undercut, geriye tarama, erkek topuzu, kıvırcık üst. Sakal: kirli sakal, kutu sakal, keçi sakal, bıyık ve favori (kısa ve tam sakala ek olarak).

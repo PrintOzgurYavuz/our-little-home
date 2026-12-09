@@ -3176,3 +3176,37 @@ the slim and the heavy build.
     material (the order of the body's materials is free).
 -   All ready-made characters and both creator files were rebuilt; the
     test suite passes.
+
+### 9 December 2026: seats, wardrobe by frame, library-only furniture, kids' rooms, a real town, hair library
+
+-   Seats: a seated or lying body stays square to the seat and only the
+    head turns (HeadTurn, within neck limits); sofa sitters keep inside the
+    arms, a pillow lifts a lying body, park-bench readers keep reading
+    instead of turning to the player. The dog roams by itself at real
+    walking and running speeds and no longer follows the player.
+-   Wardrobe: one card per garment design, women's / men's / shared
+    garments and hair (each frame sees only its own), saved outfits,
+    front / side / back views.
+-   Furniture: the pieces built in code ("Original") are gone; every place
+    shows a Blender model of the house collection by default.
+-   Kids' rooms: 59 Blender pieces in four styles (girl: Blossom, Rainbow
+    meadow; boy: Space explorer, Adventure camp), first in their own room
+    and never elsewhere; Style whole room uses only them; kids' wall papers
+    (patterns 31-35: stars, clouds, polka dots, rainbows, puzzle mat).
+-   Town (assets/blender/scripts/families/town.py, group "town"): 13
+    neighbour house designs, 4 towers, 8 car kinds. villa_neighbourhood.gd
+    places the house models (door spot from the model's "door" anchor) and
+    tower models on the skyline. TownTraffic (scripts/house/town_traffic.gd)
+    drives 16 cars on the street grid out to about 4 blocks (beyond the walk
+    limits), right-hand traffic, random turns, waits for the car ahead and
+    for people on the road, parks at kerb spots and leaves; 40 parked cars.
+    Traffic is local to each player (not synced). tests/traffic_test.
+    verify_exports.py -- --unchecked re-imports only unchecked assets.
+-   Hair library (assets/blender/scripts/hair_kit.py): hair made of
+    tapering clumps grown from scalp roots under gravity, kept on the head
+    and behind the shoulders, each with a lighter streak (material
+    hair_light). New styles: long layers, long bob, pixie, long curls,
+    ponytail, top bun (women); buzz, crew, undercut, slicked back, man bun,
+    curly top (men). Facial hair: stubble (material stubble, hair mixed with
+    skin), boxed, goatee, moustache, sideburns, beside short and full.
+    HAIR_FOR keeps each frame to its own styles. tools/hair_lineup_shot.

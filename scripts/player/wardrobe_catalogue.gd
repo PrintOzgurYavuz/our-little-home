@@ -88,6 +88,8 @@ const EMPTY_VALUE: Dictionary = {"outer": "none", "hat": "none", "scarf": "none"
 const HAIR_FOR: Dictionary = {
 	"long": "woman", "wavy": "both", "bob": "woman", "braid": "woman", "afro": "both",
 	"coily": "both", "quiff": "man", "side": "man", "short": "man", "none": "both",
+	"long_layers": "woman", "lob": "woman", "pixie": "woman", "curly_long": "woman", "ponytail": "woman", "bun": "woman",
+	"buzz": "man", "crew": "man", "undercut": "man", "slick_back": "man", "man_bun": "man", "curly_top": "man",
 }
 
 ## Named colours of the catalogue.

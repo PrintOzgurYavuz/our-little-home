@@ -17,13 +17,22 @@ class_name CharacterLook
 
 const FRAMES: PackedStringArray = ["woman", "man"]
 const FRAME_LABELS: Dictionary = {"woman": "Feminine", "man": "Masculine"}
-const HAIR_STYLES: PackedStringArray = ["long", "wavy", "bob", "braid", "afro", "coily", "quiff", "side", "short", "none"]
+const HAIR_STYLES: PackedStringArray = [
+	"long", "long_layers", "lob", "pixie", "curly_long", "ponytail", "bun", "wavy", "bob", "braid", "afro", "coily",
+	"quiff", "side", "short", "buzz", "crew", "undercut", "slick_back", "man_bun", "curly_top", "none",
+]
 const HAIR_LABELS: Dictionary = {
 	"long": "Long", "wavy": "Wavy", "bob": "Bob", "braid": "Braid", "afro": "Afro",
 	"coily": "Coily", "quiff": "Quiff", "side": "Side part", "short": "Short", "none": "None",
+	"long_layers": "Long layers", "lob": "Long bob", "pixie": "Pixie", "curly_long": "Long curls",
+	"ponytail": "Ponytail", "bun": "Top bun", "buzz": "Buzz cut", "crew": "Crew cut", "undercut": "Undercut",
+	"slick_back": "Slicked back", "man_bun": "Man bun", "curly_top": "Curly top",
 }
-const BEARDS: PackedStringArray = ["none", "short", "full"]
-const BEARD_LABELS: Dictionary = {"none": "None", "short": "Short", "full": "Full"}
+const BEARDS: PackedStringArray = ["none", "stubble", "short", "boxed", "full", "goatee", "moustache", "sideburns"]
+const BEARD_LABELS: Dictionary = {
+	"none": "None", "stubble": "Stubble", "short": "Short", "boxed": "Boxed", "full": "Full",
+	"goatee": "Goatee", "moustache": "Moustache", "sideburns": "Sideburns",
+}
 ## What is worn below: trousers and shorts colour the legs, the skirts are
 ## their own meshes, a dress is a skirt in the top's colour.
 const OUTFITS: PackedStringArray = ["trousers", "joggers", "overalls", "shorts", "skirt", "pleated", "long_skirt", "dress", "long_dress"]
@@ -262,8 +271,8 @@ static func random_look(rng: RandomNumberGenerator = null) -> Dictionary:
 		rng.randomize()
 	var frame: String = FRAMES[rng.randi() % FRAMES.size()]
 	var hair_choices: PackedStringArray = (
-		["long", "wavy", "bob", "braid", "afro", "coily"] if frame == "woman"
-		else ["quiff", "side", "short", "coily", "wavy", "afro", "none"]
+		["long", "long_layers", "lob", "pixie", "curly_long", "ponytail", "bun", "wavy", "bob", "braid", "afro", "coily"] if frame == "woman"
+		else ["quiff", "side", "short", "buzz", "crew", "undercut", "slick_back", "man_bun", "curly_top", "coily", "wavy", "afro", "none"]
 	)
 	var shapes: Dictionary = {}
 	for key: String in SLIDERS:
@@ -338,6 +347,8 @@ static func material_colours(look: Dictionary) -> Dictionary:
 		"scarf": scarf,
 		"scarf_stripe": TRIM if look["scarf_stripes"] else scarf,
 		"hair": Color.html(str(colours["hair"])),
+		"hair_light": Color.html(str(colours["hair"])).lightened(0.16),
+		"stubble": Color.html(str(colours["hair"])).lerp(skin, 0.45),
 		"eyes": Color.html(str(colours["eyes"])),
 		"eye_white": EYE_WHITE,
 		"lips": Color.html(str(colours["lips"])),
