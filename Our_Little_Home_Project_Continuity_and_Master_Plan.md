@@ -3210,3 +3210,10 @@ the slim and the heavy build.
     curly top (men). Facial hair: stubble (material stubble, hair mixed with
     skin), boxed, goatee, moustache, sideburns, beside short and full.
     HAIR_FOR keeps each frame to its own styles. tools/hair_lineup_shot.
+
+### 9 December 2026 --- Released as 0.3.0 on itch.io
+
+-   Owner asked for a release. Exported Windows and macOS from main
+    (262aee6) and pushed with butler to `printozguryavuz/our-little-home`
+    channels `windows` and `mac` as 0.3.0 (previous: 0.2.0). Both builds
+    processed successfully. Only the publishable Supabase key ships.
