@@ -1,7 +1,8 @@
 extends Node3D
 ## Visual-only neighbourhood around the plot: a street grid with sidewalks,
-## street lamps, parked cars and neighbour houses, a park with a pond behind
-## the garden, a town skyline and hills on the horizon.
+## street lamps and neighbour houses (Blender models of the town library), a
+## park with a pond behind the garden, a skyline of towers and hills on the
+## horizon. The cars that drive and park are TownTraffic's.
 ##
 ## Nothing here has collision; the plot's invisible walls keep the player in
 ## the garden. Every part is a scaled unit mesh collected into one MultiMesh
@@ -9,6 +10,10 @@ extends Node3D
 ## The layout is generated from a fixed seed, so it is identical every run.
 
 const HOUSE_MATERIALS = preload("res://scripts/house/house_materials.gd")
+const ASSET_CATALOG = preload("res://scripts/customization/asset_catalog.gd")
+## Library families of the town (assets/blender/scripts/families/town.py).
+const HOUSE_FAMILY: String = "town_house"
+const TOWER_FAMILY: String = "town_tower"
 const SEED: int = 161226
 const ROAD_HALF: float = 3.5
 const SIDEWALK: float = 2.5
@@ -19,7 +24,6 @@ const BUILD_RADIUS: float = 240.0
 const SHADOW_RADIUS: float = 90.0
 const WALL_MATERIALS: Array[String] = ["n_wall_0", "n_wall_1", "n_wall_2", "n_wall_3", "n_wall_4"]
 const ROOF_MATERIALS: Array[String] = ["roof", "n_roof_1", "n_roof_2"]
-const CAR_MATERIALS: Array[String] = ["car_red", "car_blue", "car_white", "car_green", "charcoal"]
 
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _meshes: Dictionary = {}
@@ -29,6 +33,11 @@ var _reserved: Array[Rect2] = []
 var _center: Vector2 = Vector2.ZERO
 ## Transform of the house being built (local +Z faces its road).
 var _house: Transform3D = Transform3D.IDENTITY
+## Town library models: id -> {"mesh": Mesh, "size": Vector3 (Godot axes), "door": Vector3 (local)}.
+var _houses: Array[String] = []
+var _towers: Array[String] = []
+var _models: Dictionary = {}
+var _last_house: String = ""
 
 var plot_area: Rect2 = Rect2()
 var house_count: int = 0
@@ -99,7 +108,6 @@ func build(area: Rect2) -> void:
 	for road_x: float in north_south:
 		_line_of_lots(false, road_x, z_range, -1.0)
 		_line_of_lots(false, road_x, z_range, 1.0)
-	_build_parked_cars(east_west[2], area)
 	_build_skyline(z_range.x - 90.0)
 	_build_hills()
 	_commit()
@@ -181,9 +189,11 @@ func _line_of_lots(along_x: bool, road: float, span: Vector2, side: float) -> vo
 	var edge: float = ROAD_HALF + SIDEWALK
 	var position: float = span.x + LOT_FRONTAGE / 2.0
 	while position < span.y - LOT_FRONTAGE / 2.0:
-		var width: float = _rng.randf_range(9.0, 13.0)
-		var depth: float = _rng.randf_range(8.0, 11.0)
-		var setback: float = _rng.randf_range(5.0, 7.5)
+		var model: String = _pick_house()
+		var size: Vector3 = _model_size(model)
+		var width: float = size.x
+		var depth: float = size.z
+		var setback: float = _rng.randf_range(4.5, 7.0)
 		var lot_depth: float = setback + depth + 8.0
 		var lot: Rect2
 		if along_x:
@@ -198,7 +208,7 @@ func _line_of_lots(along_x: bool, road: float, span: Vector2, side: float) -> vo
 			var front: float = edge + setback + depth / 2.0
 			var origin: Vector3 = Vector3(position, 0.0, road + side * front) if along_x else Vector3(road + side * front, 0.0, position)
 			var facing: Vector3 = Vector3(0.0, 0.0, -side) if along_x else Vector3(-side, 0.0, 0.0)
-			_build_house(origin, atan2(facing.x, facing.z), width, depth, setback)
+			_build_house(origin, atan2(facing.x, facing.z), model, setback)
 			house_count += 1
 		position += LOT_FRONTAGE + _rng.randf_range(0.0, 2.5)
 
@@ -211,57 +221,21 @@ func _is_free(lot: Rect2) -> bool:
 	return true
 
 
-func _build_house(origin: Vector3, yaw: float, width: float, depth: float, setback: float) -> void:
+func _build_house(origin: Vector3, yaw: float, model: String, setback: float) -> void:
 	_house = Transform3D(Basis(Vector3.UP, yaw), origin)
-	var floors: int = 2 if _rng.randf() < 0.6 else 1
-	var modern: bool = _rng.randf() < 0.22
-	var wall: String = "n_wall_0" if modern else WALL_MATERIALS[_rng.randi_range(1, WALL_MATERIALS.size() - 1)]
-	var roof: String = ROOF_MATERIALS[_rng.randi_range(0, ROOF_MATERIALS.size() - 1)]
-	var height: float = 3.0 * float(floors)
-	var half_depth: float = depth / 2.0
-	var garage: bool = _rng.randf() < 0.45
-	var shift: float = -2.0 if garage else 0.0
-	var front_z: float = half_depth
-	_local("box", "concrete", Vector3(shift, 0.2, 0.0), Vector3(width + 0.2, 0.4, depth + 0.2))
-	_local("box", wall, Vector3(shift, height / 2.0, 0.0), Vector3(width, height, depth))
-	solid_boxes.append([_house * Transform3D(Basis.IDENTITY, Vector3(shift, height / 2.0, 0.0)), Vector3(width, height, depth)])
-	if modern:
-		_local("box", "concrete", Vector3(shift, height + 0.15, 0.0), Vector3(width + 0.6, 0.3, depth + 0.6))
-	else:
-		_gable_roof(shift, width, depth, height, wall, roof)
-
-	# Front door with a step and a small canopy.
-	var door_x: float = shift + _rng.randf_range(-width * 0.25, width * 0.25)
-	door_spots.append({"position": _house * Vector3(door_x, 0.04, front_z + 1.7), "facing": _house.basis * Vector3(0.0, 0.0, 1.0)})
-	_local("box", "wood_trim", Vector3(door_x, 1.25, front_z + 0.04), Vector3(1.05, 2.2, 0.1))
-	_local("box", "concrete", Vector3(door_x, 0.1, front_z + 0.45), Vector3(1.6, 0.2, 0.9))
-	_local("box", "white_paint", Vector3(door_x, 2.6, front_z + 0.45), Vector3(1.7, 0.1, 0.9))
-
-	# Windows on every floor, front and back, and one per side wall.
-	var count: int = maxi(1, int((width - 1.0) / 2.6))
-	for floor_index: int in range(floors):
-		var y: float = 3.0 * float(floor_index) + 1.75
-		for window_index: int in range(count):
-			var x: float = shift - width / 2.0 + width * (float(window_index) + 0.5) / float(count)
-			if floor_index > 0 or absf(x - door_x) > 1.3:
-				_window(Vector3(x, y, front_z), false)
-			_window(Vector3(x, y, -half_depth), false)
-		for side: float in [-1.0, 1.0]:
-			_window(Vector3(shift + side * width / 2.0, y, 0.0), true)
-
-	var lot_front: float = front_z + setback
-	_local("box", "paving", Vector3(door_x, 0.02, (front_z + 0.9 + lot_front) / 2.0), Vector3(1.3, 0.04, lot_front - front_z - 0.9))
+	var size: Vector3 = _model_size(model)
+	var half_depth: float = size.z / 2.0
+	_model_part(model, _house)
+	solid_boxes.append([_house * Transform3D(Basis.IDENTITY, Vector3(0.0, size.y / 2.0, 0.0)), Vector3(size.x - 0.4, size.y, size.z - 0.4)])
+	# The neighbour stands outside the model's own front door.
+	var door: Vector3 = _model_door(model)
+	var door_x: float = door.x
+	var front_z: float = maxf(half_depth, door.z)
+	door_spots.append({"position": _house * Vector3(door_x, 0.04, front_z + 1.2), "facing": _house.basis * Vector3(0.0, 0.0, 1.0)})
+	var lot_front: float = half_depth + setback
+	_local("box", "paving", Vector3(door_x, 0.02, (front_z + 0.3 + lot_front) / 2.0), Vector3(1.3, 0.04, lot_front - front_z - 0.3))
+	var garage: bool = false
 	var drive_x: float = door_x
-	if garage:
-		var garage_x: float = shift + width / 2.0 + 2.1
-		_local("box", wall, Vector3(garage_x, 1.5, front_z - 3.6), Vector3(4.2, 3.0, 6.4))
-		solid_boxes.append([_house * Transform3D(Basis.IDENTITY, Vector3(garage_x, 1.5, front_z - 3.6)), Vector3(4.2, 3.0, 6.4)])
-		_local("box", "concrete", Vector3(garage_x, 3.08, front_z - 3.6), Vector3(4.5, 0.16, 6.7))
-		_local("box", "garage_door", Vector3(garage_x, 1.15, front_z - 0.38), Vector3(3.0, 2.2, 0.06))
-		_local("box", "paving", Vector3(garage_x, 0.02, (front_z - 0.4 + lot_front) / 2.0), Vector3(3.4, 0.04, lot_front - front_z + 0.4))
-		drive_x = garage_x
-	if not modern and _rng.randf() < 0.55:
-		_local("box", "brick", Vector3(shift + width * 0.28, height + 1.3, -half_depth * 0.35), Vector3(0.7, 2.6, 0.7))
 
 	# Front boundary: a hedge or a white fence with gaps for the path and drive.
 	var fence: String = "hedge" if _rng.randf() < 0.55 else "white_paint"
@@ -281,7 +255,7 @@ func _build_house(origin: Vector3, yaw: float, width: float, depth: float, setba
 		_local("box", fence, Vector3((start + end) / 2.0, fence_height / 2.0, lot_front - 0.4), Vector3(end - start, fence_height, fence_depth))
 
 	# A garden tree in front and one or two behind.
-	var front_tree_x: float = (-LOT_FRONTAGE / 2.0 + 2.5) if door_x > shift or garage else (LOT_FRONTAGE / 2.0 - 2.5)
+	var front_tree_x: float = (-LOT_FRONTAGE / 2.0 + 2.5) if door_x > 0.0 else (LOT_FRONTAGE / 2.0 - 2.5)
 	_note_front_yard(door_x, drive_x if garage else INF, front_tree_x, front_z, lot_front)
 	_tree(_house * Vector3(front_tree_x, 0.0, front_z + setback * 0.5), _rng.randf_range(0.75, 1.05))
 	for tree_index: int in range(_rng.randi_range(1, 2)):
@@ -313,37 +287,7 @@ func _note_front_yard(door_x: float, drive_x: float, tree_x: float, front_z: flo
 	spot["lawn_size"] = Vector2(best.y - best.x, z1 - z0)
 
 
-func _gable_roof(shift: float, width: float, depth: float, height: float, wall: String, roof: String) -> void:
-	var half: float = depth / 2.0
-	var rise: float = clampf(depth * 0.32, 2.0, 3.0)
-	var overhang: float = 0.45
-	var angle: float = atan2(rise, half)
-	var length: float = (half + overhang) / cos(angle)
-	var thickness: float = 0.18
-	# Wall-coloured gable triangle under the slopes (PrismMesh turned so its ridge runs along X).
-	_local("prism", wall, Vector3(shift, height + rise / 2.0, 0.0), Vector3(depth, rise, width), Basis(Vector3.UP, PI / 2.0))
-	for side: float in [-1.0, 1.0]:
-		var mid_z: float = side * (half + overhang) / 2.0
-		var mid_y: float = height + rise - (half + overhang) / 2.0 * tan(angle)
-		var normal: Vector3 = Vector3(0.0, cos(angle), side * sin(angle))
-		_local("box", roof, Vector3(shift, mid_y, mid_z) + normal * thickness / 2.0,
-			Vector3(width + overhang * 2.0, thickness, length), Basis(Vector3.RIGHT, side * angle))
-
-
-func _window(local_center: Vector3, on_side: bool) -> void:
-	var lit: bool = _rng.randf() < 0.22
-	var glass: String = "window_lit" if lit else "window_dark"
-	var outward: float = signf(local_center.x if on_side else local_center.z)
-	if on_side:
-		# Side windows sit on a wall whose centre is offset by the house shift.
-		_local("box", "white_paint", local_center + Vector3(outward * 0.02, 0.0, 0.0), Vector3(0.06, 1.4, 1.25))
-		_local("box", glass, local_center + Vector3(outward * 0.04, 0.0, 0.0), Vector3(0.06, 1.2, 1.05), Basis.IDENTITY, false)
-	else:
-		_local("box", "white_paint", local_center + Vector3(0.0, 0.0, outward * 0.02), Vector3(1.3, 1.4, 0.06))
-		_local("box", glass, local_center + Vector3(0.0, 0.0, outward * 0.04), Vector3(1.1, 1.2, 0.06), Basis.IDENTITY, false)
-
-
-# --- Park, cars, trees ------------------------------------------------------
+# --- Park, trees ------------------------------------------------------
 
 func _build_park(park: Rect2) -> void:
 	var pond_center: Vector2 = Vector2(park.get_center().x, park.position.y + park.size.y * 0.45)
@@ -398,36 +342,6 @@ func _build_park(park: Rect2) -> void:
 		_part("sphere", "foliage_light" if bush_index % 2 == 0 else "hedge", Vector3(point.x, radius * 0.5, point.y), Vector3(radius * 2.0, radius * 1.3, radius * 2.0))
 
 
-func _build_parked_cars(street_z: float, area: Rect2) -> void:
-	var placed: int = 0
-	var attempts: int = 0
-	var taken: Array[float] = []
-	while placed < 7 and attempts < 60:
-		attempts += 1
-		var x: float = _rng.randf_range(area.position.x - 60.0, area.end.x + 70.0)
-		var blocked: bool = absf(x - area.get_center().x) < 6.0
-		for other: float in taken:
-			if absf(other - x) < 6.0:
-				blocked = true
-		if blocked:
-			continue
-		taken.append(x)
-		var side: float = -1.0 if placed % 2 == 0 else 1.0
-		_car(Vector3(x, 0.0, street_z + side * (ROAD_HALF - 1.1)), CAR_MATERIALS[_rng.randi_range(0, CAR_MATERIALS.size() - 1)])
-		placed += 1
-
-
-func _car(base: Vector3, paint: String) -> void:
-	_part("box", paint, base + Vector3(0.0, 0.62, 0.0), Vector3(4.2, 0.7, 1.8))
-	_part("box", "window_dark", base + Vector3(-0.2, 1.22, 0.0), Vector3(2.3, 0.55, 1.62))
-	_part("box", paint, base + Vector3(-0.2, 1.52, 0.0), Vector3(2.2, 0.08, 1.56))
-	for wheel_x: float in [-1.35, 1.35]:
-		for wheel_z: float in [-0.86, 0.86]:
-			_part("cylinder", "charcoal", base + Vector3(wheel_x, 0.36, wheel_z), Vector3(0.72, 0.26, 0.72), Basis(Vector3.RIGHT, PI / 2.0))
-	_part("box", "lamp_glow", base + Vector3(2.11, 0.72, 0.6), Vector3(0.04, 0.12, 0.3), Basis.IDENTITY, false)
-	_part("box", "lamp_glow", base + Vector3(2.11, 0.72, -0.6), Vector3(0.04, 0.12, 0.3), Basis.IDENTITY, false)
-
-
 func _tree(base: Vector3, size: float) -> void:
 	if _rng.randf() < 0.3:
 		# Conifer: trunk and two stacked cones.
@@ -447,20 +361,23 @@ func _tree(base: Vector3, size: float) -> void:
 # --- Horizon ----------------------------------------------------------------
 
 func _build_skyline(north_edge: float) -> void:
-	var materials: Array[String] = ["tower_0", "tower_1", "tower_2", "n_wall_0"]
-	for tower_index: int in range(22):
+	# Towers of the town library, far behind the northern streets; a few
+	# mid-rise blocks to the east and west.
+	if _towers.is_empty():
+		return
+	for tower_index: int in range(18):
 		var x: float = _center.x + _rng.randf_range(-260.0, 320.0)
 		var z: float = north_edge - _rng.randf_range(20.0, 150.0)
-		var width: float = _rng.randf_range(14.0, 26.0)
-		var depth: float = _rng.randf_range(14.0, 24.0)
-		var height: float = _rng.randf_range(16.0, 58.0)
-		var material: String = materials[_rng.randi_range(0, materials.size() - 1)]
-		_part("box", material, Vector3(x, height / 2.0, z), Vector3(width, height, depth), Basis.IDENTITY, false)
-		var floor_y: float = 2.4
-		while floor_y < height - 1.5:
-			_part("box", "window_dark", Vector3(x, floor_y, z), Vector3(width + 0.1, 1.1, depth + 0.1), Basis.IDENTITY, false)
-			floor_y += 3.2
-		_part("box", "concrete", Vector3(x, height + 0.4, z), Vector3(width * 0.4, 0.8, depth * 0.4), Basis.IDENTITY, false)
+		var model: String = _towers[_rng.randi_range(0, _towers.size() - 1)]
+		var scale: float = _rng.randf_range(0.75, 1.2)
+		var turn: Basis = Basis(Vector3.UP, PI * float(_rng.randi_range(0, 3)) / 2.0)
+		_model_part(model, Transform3D(turn.scaled(Vector3.ONE * scale), Vector3(x, 0.0, z)), false)
+	for side: float in [-1.0, 1.0]:
+		for block_index: int in range(3):
+			var model: String = _towers[_towers.size() - 1]
+			var x: float = _center.x + side * _rng.randf_range(300.0, 380.0)
+			var z: float = _center.y + _rng.randf_range(-120.0, 120.0)
+			_model_part(model, Transform3D(Basis(Vector3.UP, side * PI / 2.0), Vector3(x, 0.0, z)), false)
 
 
 func _build_hills() -> void:
@@ -499,6 +416,74 @@ func _build_meshes() -> void:
 	sphere.radial_segments = 8
 	sphere.rings = 5
 	_meshes = {"box": box, "prism": prism, "cylinder": cylinder, "cone": cone, "sphere": sphere}
+	_load_models()
+
+
+## Loads the town library: houses and towers, with their sizes and doors.
+func _load_models() -> void:
+	ASSET_CATALOG.ensure_loaded()
+	for asset_id: String in ASSET_CATALOG.all_ids():
+		var entry: Dictionary = ASSET_CATALOG.get_entry(asset_id)
+		var family: String = str(entry.get("family", ""))
+		if family != HOUSE_FAMILY and family != TOWER_FAMILY:
+			continue
+		var path: String = str(entry.get("res_path", ""))
+		var scene: PackedScene = load(path) as PackedScene if path != "" and ResourceLoader.exists(path) else null
+		if scene == null:
+			continue
+		var root: Node = scene.instantiate()
+		var mesh: Mesh = null
+		for child: Node in root.find_children("*", "MeshInstance3D", true, false):
+			mesh = (child as MeshInstance3D).mesh
+			break
+		root.free()
+		if mesh == null:
+			continue
+		var size: Array = entry.get("size_m", [10.0, 10.0, 6.0])
+		# Blender X width, Y depth, Z height -> Godot x, z, y.
+		var door: Array = (entry.get("anchors", {}) as Dictionary).get("door", [0.0, -float(size[1]) / 2.0, 0.0])
+		_models[asset_id] = {
+			"mesh": mesh,
+			"size": Vector3(float(size[0]), float(size[2]), float(size[1])),
+			"door": Vector3(float(door[0]), 0.0, -float(door[1])),
+		}
+		_meshes["model:" + asset_id] = mesh
+		if family == HOUSE_FAMILY:
+			_houses.append(asset_id)
+		else:
+			_towers.append(asset_id)
+	_houses.sort()
+	_towers.sort()
+
+
+## A house design, never the same as the one just built.
+func _pick_house() -> String:
+	if _houses.is_empty():
+		return ""
+	var pick: String = _houses[_rng.randi_range(0, _houses.size() - 1)]
+	if pick == _last_house and _houses.size() > 1:
+		pick = _houses[(_houses.find(pick) + 1 + _rng.randi_range(0, _houses.size() - 2)) % _houses.size()]
+	_last_house = pick
+	return pick
+
+
+func _model_size(model: String) -> Vector3:
+	return (_models[model]["size"] as Vector3) if _models.has(model) else Vector3(10.0, 7.0, 9.0)
+
+
+func _model_door(model: String) -> Vector3:
+	return (_models[model]["door"] as Vector3) if _models.has(model) else Vector3(0.0, 0.0, 4.5)
+
+
+## One library model placed by a transform (batched with its twins).
+func _model_part(model: String, xform: Transform3D, shadow: bool = true) -> void:
+	if not _models.has(model):
+		return
+	var casts: bool = shadow and _flat_distance(xform.origin) < SHADOW_RADIUS
+	var key: String = "model:%s|%s" % [model, casts]
+	if not _batches.has(key):
+		_batches[key] = {"shape": "model:" + model, "material": "", "shadow": casts, "transforms": []}
+	(_batches[key]["transforms"] as Array).append(xform)
 
 
 ## Adds one part of the current house, in the house's local frame.
@@ -534,9 +519,10 @@ func _commit() -> void:
 		for index: int in range(transforms.size()):
 			multimesh.set_instance_transform(index, transforms[index])
 		var instance: MultiMeshInstance3D = MultiMeshInstance3D.new()
-		instance.name = "Batch_%s_%s" % [batch["shape"], batch["material"]]
+		instance.name = ("Batch_%s_%s" % [batch["shape"], batch["material"]]).replace(":", "_")
 		instance.multimesh = multimesh
-		instance.material_override = HOUSE_MATERIALS.get_material(batch["material"])
+		if str(batch["material"]) != "":
+			instance.material_override = HOUSE_MATERIALS.get_material(batch["material"])
 		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if batch["shadow"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(instance)
 	_batches.clear()

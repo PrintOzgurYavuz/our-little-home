@@ -130,6 +130,35 @@ PALETTE = {
     "laminate_white": ((0.95, 0.95, 0.93), 0.4, 0.0, 0.0),
     # See-through glass (decor_extras). The older "glass" stays opaque so the
     # models built with it keep their look.
+    # Town: neighbour houses, towers and cars.
+    "plaster_cream": ((0.93, 0.88, 0.76), 0.9, 0.0, 0.0),
+    "plaster_white": ((0.95, 0.94, 0.91), 0.9, 0.0, 0.0),
+    "plaster_sand": ((0.86, 0.76, 0.60), 0.9, 0.0, 0.0),
+    "plaster_ochre": ((0.88, 0.66, 0.42), 0.9, 0.0, 0.0),
+    "plaster_sage": ((0.70, 0.76, 0.66), 0.9, 0.0, 0.0),
+    "plaster_blue": ((0.66, 0.76, 0.84), 0.9, 0.0, 0.0),
+    "plaster_pink": ((0.90, 0.74, 0.70), 0.9, 0.0, 0.0),
+    "siding_white": ((0.92, 0.92, 0.90), 0.8, 0.0, 0.0),
+    "siding_grey": ((0.62, 0.65, 0.66), 0.8, 0.0, 0.0),
+    "siding_yellow": ((0.94, 0.84, 0.56), 0.8, 0.0, 0.0),
+    "cedar": ((0.66, 0.45, 0.30), 0.7, 0.0, 0.0),
+    "wood_black": ((0.14, 0.14, 0.15), 0.7, 0.0, 0.0),
+    "roof_tile": ((0.62, 0.32, 0.24), 0.8, 0.0, 0.0),
+    "roof_slate": ((0.28, 0.30, 0.33), 0.7, 0.0, 0.0),
+    "roof_shingle": ((0.40, 0.33, 0.29), 0.9, 0.0, 0.0),
+    "roof_metal": ((0.22, 0.25, 0.27), 0.45, 0.5, 0.0),
+    "house_glass": ((0.30, 0.38, 0.45), 0.12, 0.2, 0.0),
+    "door_red": ((0.62, 0.18, 0.16), 0.6, 0.0, 0.0),
+    "door_navy": ((0.16, 0.22, 0.36), 0.6, 0.0, 0.0),
+    "door_green": ((0.20, 0.36, 0.28), 0.6, 0.0, 0.0),
+    "tower_glass": ((0.42, 0.55, 0.66), 0.1, 0.6, 0.0),
+    "tower_glass_warm": ((0.55, 0.52, 0.46), 0.12, 0.6, 0.0),
+    "car_paint": ((0.85, 0.85, 0.85), 0.25, 0.35, 0.0),
+    "car_glass": ((0.10, 0.13, 0.16), 0.08, 0.3, 0.0),
+    "car_light": ((0.98, 0.96, 0.88), 0.2, 0.0, 0.3),
+    "car_tail": ((0.80, 0.08, 0.08), 0.3, 0.0, 0.4),
+    "car_plate": ((0.95, 0.95, 0.95), 0.5, 0.0, 0.0),
+    "taxi_yellow": ((0.96, 0.78, 0.16), 0.3, 0.2, 0.0),
     # Kids' rooms (girl: blossom, meadow; boy: space, adventure).
     "kid_pink": ((0.95, 0.70, 0.76), 0.85, 0.0, 0.0),
     "kid_rose": ((0.86, 0.48, 0.58), 0.85, 0.0, 0.0),
@@ -449,6 +478,8 @@ class Asset:
         zs = [v.co.z for v in total.verts]
         offset = Vector((-(min(xs) + max(xs)) / 2, -(min(ys) + max(ys)) / 2, -min(zs)))
         bmesh.ops.translate(total, vec=offset, verts=total.verts)
+        # Points the builder marked (a.anchors) move with the model.
+        self.anchors = {k: [round(c + o, 3) for c, o in zip(v, offset)] for k, v in getattr(self, "anchors", {}).items()}
         # Drop degenerate faces left by bevel clamps.
         bmesh.ops.dissolve_degenerate(total, dist=1e-6, edges=total.edges)
         tiny = [f for f in total.faces if f.calc_area() < 1e-9]

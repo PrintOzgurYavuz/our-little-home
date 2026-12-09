@@ -51,6 +51,11 @@ func _ready() -> void:
 	add_child(neighbourhood)
 	neighbourhood.build(Rect2(-_origin, plot))
 	_build_neighbour_collision(neighbourhood, NEIGHBOURHOOD.walk_limits(Rect2(-_origin, plot)))
+	# Cars driving and parking in the streets (hidden with the town too).
+	var traffic: TownTraffic = TownTraffic.new()
+	traffic.name = "TownTraffic"
+	neighbourhood.add_child(traffic)
+	traffic.build(Rect2(-_origin, plot))
 	# Neighbours in the streets (hidden with the town in the design studio).
 	var people: NeighbourhoodPeople = NeighbourhoodPeople.new()
 	people.name = "People"

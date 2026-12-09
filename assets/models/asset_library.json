@@ -689,7 +689,10 @@
    "origin": "bottom centre",
    "notes": "Hangs on a wall; back at +Y.",
    "anchors": {},
-   "preview": "docs/asset_previews/art_kids_boy.jpg"
+   "preview": "docs/asset_previews/art_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "art_kids_boy_02",
@@ -731,7 +734,10 @@
    "origin": "bottom centre",
    "notes": "Hangs on a wall; back at +Y.",
    "anchors": {},
-   "preview": "docs/asset_previews/art_kids_boy.jpg"
+   "preview": "docs/asset_previews/art_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "art_kids_boy_03",
@@ -773,7 +779,10 @@
    "origin": "bottom centre",
    "notes": "Hangs on a wall; back at +Y.",
    "anchors": {},
-   "preview": "docs/asset_previews/art_kids_boy.jpg"
+   "preview": "docs/asset_previews/art_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "art_kids_boy_04",
@@ -814,7 +823,10 @@
    "origin": "bottom centre",
    "notes": "Hangs on a wall; back at +Y.",
    "anchors": {},
-   "preview": "docs/asset_previews/art_kids_boy.jpg"
+   "preview": "docs/asset_previews/art_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "art_kids_girl_01",
@@ -857,7 +869,10 @@
    "origin": "bottom centre",
    "notes": "Hangs on a wall; back at +Y.",
    "anchors": {},
-   "preview": "docs/asset_previews/art_kids_girl.jpg"
+   "preview": "docs/asset_previews/art_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "art_kids_girl_02",
@@ -898,7 +913,10 @@
    "origin": "bottom centre",
    "notes": "Hangs on a wall; back at +Y.",
    "anchors": {},
-   "preview": "docs/asset_previews/art_kids_girl.jpg"
+   "preview": "docs/asset_previews/art_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "art_kids_girl_03",
@@ -942,7 +960,10 @@
    "origin": "bottom centre",
    "notes": "Hangs on a wall; back at +Y.",
    "anchors": {},
-   "preview": "docs/asset_previews/art_kids_girl.jpg"
+   "preview": "docs/asset_previews/art_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "art_kids_girl_04",
@@ -983,7 +1004,10 @@
    "origin": "bottom centre",
    "notes": "Hangs on a wall; back at +Y.",
    "anchors": {},
-   "preview": "docs/asset_previews/art_kids_girl.jpg"
+   "preview": "docs/asset_previews/art_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "ball_kids_boy_01",
@@ -1022,7 +1046,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/ball_kids_boy.jpg"
+   "preview": "docs/asset_previews/ball_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "ball_kids_boy_02",
@@ -1060,7 +1087,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/ball_kids_boy.jpg"
+   "preview": "docs/asset_previews/ball_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "balloons_01",
@@ -2437,7 +2467,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/ceiling_lamp_kids_boy.jpg"
+   "preview": "docs/asset_previews/ceiling_lamp_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "ceiling_lamp_kids_boy_02",
@@ -2479,7 +2512,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/ceiling_lamp_kids_boy.jpg"
+   "preview": "docs/asset_previews/ceiling_lamp_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "ceiling_lamp_kids_girl_01",
@@ -2520,7 +2556,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/ceiling_lamp_kids_girl.jpg"
+   "preview": "docs/asset_previews/ceiling_lamp_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "ceiling_lamp_kids_girl_02",
@@ -2563,7 +2602,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/ceiling_lamp_kids_girl.jpg"
+   "preview": "docs/asset_previews/ceiling_lamp_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "christmas_wreath_01",
@@ -3846,7 +3888,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/easel.jpg"
+   "preview": "docs/asset_previews/easel.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "floor_lamp_01",
@@ -4498,7 +4543,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/floor_lamp_kids_boy.jpg"
+   "preview": "docs/asset_previews/floor_lamp_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "floor_lamp_kids_boy_02",
@@ -4539,7 +4587,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/floor_lamp_kids_boy.jpg"
+   "preview": "docs/asset_previews/floor_lamp_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "floor_lamp_kids_girl_01",
@@ -4579,7 +4630,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/floor_lamp_kids_girl.jpg"
+   "preview": "docs/asset_previews/floor_lamp_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "floor_lamp_kids_girl_02",
@@ -4624,7 +4678,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/floor_lamp_kids_girl.jpg"
+   "preview": "docs/asset_previews/floor_lamp_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "floor_lamp_luxury_01",
@@ -8894,7 +8951,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/rug_kids_boy.jpg"
+   "preview": "docs/asset_previews/rug_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "rug_kids_boy_02",
@@ -8936,7 +8996,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/rug_kids_boy.jpg"
+   "preview": "docs/asset_previews/rug_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "rug_kids_girl_01",
@@ -8975,7 +9038,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/rug_kids_girl.jpg"
+   "preview": "docs/asset_previews/rug_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "rug_kids_girl_02",
@@ -9018,7 +9084,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/rug_kids_girl.jpg"
+   "preview": "docs/asset_previews/rug_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "rug_luxury_01",
@@ -11418,7 +11487,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/table_lamp_kids_boy.jpg"
+   "preview": "docs/asset_previews/table_lamp_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "table_lamp_kids_boy_02",
@@ -11457,7 +11529,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/table_lamp_kids_boy.jpg"
+   "preview": "docs/asset_previews/table_lamp_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "table_lamp_kids_girl_01",
@@ -11496,7 +11571,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/table_lamp_kids_girl.jpg"
+   "preview": "docs/asset_previews/table_lamp_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "table_lamp_kids_girl_02",
@@ -11536,7 +11614,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/table_lamp_kids_girl.jpg"
+   "preview": "docs/asset_previews/table_lamp_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "table_lamp_luxury_01",
@@ -12469,7 +12550,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/teepee.jpg"
+   "preview": "docs/asset_previews/teepee.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "throw_blanket_01",
@@ -15237,7 +15321,10 @@
    "origin": "bottom centre",
    "notes": "Hangs on a wall; back at +Y.",
    "anchors": {},
-   "preview": "docs/asset_previews/wall_shelf_kids_girl.jpg"
+   "preview": "docs/asset_previews/wall_shelf_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "wall_shelf_kids_girl_02",
@@ -15281,7 +15368,10 @@
    "origin": "bottom centre",
    "notes": "Hangs on a wall; back at +Y.",
    "anchors": {},
-   "preview": "docs/asset_previews/wall_shelf_kids_girl.jpg"
+   "preview": "docs/asset_previews/wall_shelf_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "armchair_01",
@@ -15936,7 +16026,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/armchair_kids_boy.jpg"
+   "preview": "docs/asset_previews/armchair_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "armchair_kids_boy_02",
@@ -15976,7 +16069,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/armchair_kids_boy.jpg"
+   "preview": "docs/asset_previews/armchair_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "armchair_kids_girl_01",
@@ -16016,7 +16112,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/armchair_kids_girl.jpg"
+   "preview": "docs/asset_previews/armchair_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "armchair_kids_girl_02",
@@ -16058,7 +16157,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/armchair_kids_girl.jpg"
+   "preview": "docs/asset_previews/armchair_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "armchair_luxury_01",
@@ -19033,7 +19135,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/bed_kids_boy.jpg"
+   "preview": "docs/asset_previews/bed_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "bed_kids_boy_02",
@@ -19078,7 +19183,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/bed_kids_boy.jpg"
+   "preview": "docs/asset_previews/bed_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "bed_kids_girl_01",
@@ -19121,7 +19229,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/bed_kids_girl.jpg"
+   "preview": "docs/asset_previews/bed_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "bed_kids_girl_02",
@@ -19166,7 +19277,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/bed_kids_girl.jpg"
+   "preview": "docs/asset_previews/bed_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "bed_single_01",
@@ -21019,7 +21133,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/chair_kids_boy.jpg"
+   "preview": "docs/asset_previews/chair_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "chair_kids_boy_02",
@@ -21059,7 +21176,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/chair_kids_boy.jpg"
+   "preview": "docs/asset_previews/chair_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "chair_kids_girl_01",
@@ -21098,7 +21218,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/chair_kids_girl.jpg"
+   "preview": "docs/asset_previews/chair_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "chair_kids_girl_02",
@@ -21137,7 +21260,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/chair_kids_girl.jpg"
+   "preview": "docs/asset_previews/chair_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "clothes_rail_01",
@@ -24991,7 +25117,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/desk_kids_boy.jpg"
+   "preview": "docs/asset_previews/desk_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "desk_kids_boy_02",
@@ -25036,7 +25165,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/desk_kids_boy.jpg"
+   "preview": "docs/asset_previews/desk_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "desk_kids_girl_01",
@@ -25078,7 +25210,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/desk_kids_girl.jpg"
+   "preview": "docs/asset_previews/desk_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "desk_kids_girl_02",
@@ -25121,7 +25256,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/desk_kids_girl.jpg"
+   "preview": "docs/asset_previews/desk_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "desk_luxury_01",
@@ -30578,7 +30716,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/kids_table.jpg"
+   "preview": "docs/asset_previews/kids_table.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "kitchen_island_01",
@@ -31149,7 +31290,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/low_shelf_kids_boy.jpg"
+   "preview": "docs/asset_previews/low_shelf_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "low_shelf_kids_boy_02",
@@ -31194,7 +31338,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/low_shelf_kids_boy.jpg"
+   "preview": "docs/asset_previews/low_shelf_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "nightstand_01",
@@ -31781,7 +31928,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/nightstand_kids_boy.jpg"
+   "preview": "docs/asset_previews/nightstand_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "nightstand_kids_boy_02",
@@ -31822,7 +31972,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/nightstand_kids_boy.jpg"
+   "preview": "docs/asset_previews/nightstand_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "nightstand_kids_girl_01",
@@ -31864,7 +32017,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/nightstand_kids_girl.jpg"
+   "preview": "docs/asset_previews/nightstand_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "nightstand_kids_girl_02",
@@ -31904,7 +32060,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/nightstand_kids_girl.jpg"
+   "preview": "docs/asset_previews/nightstand_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "nightstand_luxury_01",
@@ -33194,7 +33353,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/rocking_chair.jpg"
+   "preview": "docs/asset_previews/rocking_chair.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "shoe_bench_01",
@@ -37882,7 +38044,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/toy_chest.jpg"
+   "preview": "docs/asset_previews/toy_chest.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "tv_unit_01",
@@ -40134,7 +40299,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/wardrobe_kids_boy.jpg"
+   "preview": "docs/asset_previews/wardrobe_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "wardrobe_kids_boy_02",
@@ -40177,7 +40345,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/wardrobe_kids_boy.jpg"
+   "preview": "docs/asset_previews/wardrobe_kids_boy.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "wardrobe_kids_girl_01",
@@ -40218,7 +40389,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/wardrobe_kids_girl.jpg"
+   "preview": "docs/asset_previews/wardrobe_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "wardrobe_kids_girl_02",
@@ -40260,7 +40434,10 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/wardrobe_kids_girl.jpg"
+   "preview": "docs/asset_previews/wardrobe_kids_girl.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   },
   {
    "id": "wardrobe_luxury_01",
@@ -46261,9 +46438,1270 @@
    "validation": {
     "blender_reimport": "ok"
    }
+  },
+  {
+   "id": "town_car_01",
+   "name": "Saloon",
+   "family": "town_car",
+   "group": "town",
+   "type": "town_car",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Saloon",
+   "blend": "assets/blender/town/town_car.blend",
+   "glb": "assets/models/town/town_car_01.glb",
+   "res_path": "res://assets/models/town/town_car_01.glb",
+   "size_m": [
+    1.92,
+    4.69,
+    1.53
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2040,
+   "materials": [
+    "car_paint",
+    "car_glass",
+    "rubber",
+    "silver",
+    "metal_black",
+    "car_light",
+    "car_tail",
+    "car_plate"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Street car; the car_paint material is recoloured in the game.",
+   "anchors": {},
+   "preview": "docs/asset_previews/town_car.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_car_02",
+   "name": "Hatchback",
+   "family": "town_car",
+   "group": "town",
+   "type": "town_car",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Hatchback",
+   "blend": "assets/blender/town/town_car.blend",
+   "glb": "assets/models/town/town_car_02.glb",
+   "res_path": "res://assets/models/town/town_car_02.glb",
+   "size_m": [
+    1.88,
+    4.09,
+    1.57
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1904,
+   "materials": [
+    "car_paint",
+    "car_glass",
+    "rubber",
+    "silver",
+    "metal_black",
+    "car_light",
+    "car_tail",
+    "car_plate"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Street car; the car_paint material is recoloured in the game.",
+   "anchors": {},
+   "preview": "docs/asset_previews/town_car.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_car_03",
+   "name": "SUV",
+   "family": "town_car",
+   "group": "town",
+   "type": "town_car",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "SUV",
+   "blend": "assets/blender/town/town_car.blend",
+   "glb": "assets/models/town/town_car_03.glb",
+   "res_path": "res://assets/models/town/town_car_03.glb",
+   "size_m": [
+    2.02,
+    4.69,
+    1.875
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2036,
+   "materials": [
+    "car_paint",
+    "car_glass",
+    "rubber",
+    "silver",
+    "metal_black",
+    "car_light",
+    "car_tail",
+    "car_plate"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Street car; the car_paint material is recoloured in the game.",
+   "anchors": {},
+   "preview": "docs/asset_previews/town_car.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_car_04",
+   "name": "Van",
+   "family": "town_car",
+   "group": "town",
+   "type": "town_car",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Van",
+   "blend": "assets/blender/town/town_car.blend",
+   "glb": "assets/models/town/town_car_04.glb",
+   "res_path": "res://assets/models/town/town_car_04.glb",
+   "size_m": [
+    2.07,
+    5.29,
+    2.22
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2052,
+   "materials": [
+    "car_paint",
+    "car_glass",
+    "rubber",
+    "silver",
+    "metal_black",
+    "car_light",
+    "car_tail",
+    "car_plate",
+    "kid_sky"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Street car; the car_paint material is recoloured in the game.",
+   "anchors": {},
+   "preview": "docs/asset_previews/town_car.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_car_05",
+   "name": "Pickup",
+   "family": "town_car",
+   "group": "town",
+   "type": "town_car",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Pickup",
+   "blend": "assets/blender/town/town_car.blend",
+   "glb": "assets/models/town/town_car_05.glb",
+   "res_path": "res://assets/models/town/town_car_05.glb",
+   "size_m": [
+    2.07,
+    5.39,
+    1.93
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2080,
+   "materials": [
+    "car_paint",
+    "car_glass",
+    "rubber",
+    "silver",
+    "metal_black",
+    "car_light",
+    "car_tail",
+    "car_plate"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Street car; the car_paint material is recoloured in the game.",
+   "anchors": {},
+   "preview": "docs/asset_previews/town_car.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_car_06",
+   "name": "Coupe",
+   "family": "town_car",
+   "group": "town",
+   "type": "town_car",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Coupe",
+   "blend": "assets/blender/town/town_car.blend",
+   "glb": "assets/models/town/town_car_06.glb",
+   "res_path": "res://assets/models/town/town_car_06.glb",
+   "size_m": [
+    1.97,
+    4.49,
+    1.35
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2012,
+   "materials": [
+    "car_paint",
+    "car_glass",
+    "rubber",
+    "silver",
+    "metal_black",
+    "car_light",
+    "car_tail",
+    "car_plate"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Street car; the car_paint material is recoloured in the game.",
+   "anchors": {},
+   "preview": "docs/asset_previews/town_car.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_car_07",
+   "name": "City car",
+   "family": "town_car",
+   "group": "town",
+   "type": "town_car",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "City car",
+   "blend": "assets/blender/town/town_car.blend",
+   "glb": "assets/models/town/town_car_07.glb",
+   "res_path": "res://assets/models/town/town_car_07.glb",
+   "size_m": [
+    1.74,
+    3.59,
+    1.63
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2012,
+   "materials": [
+    "car_paint",
+    "car_glass",
+    "rubber",
+    "silver",
+    "metal_black",
+    "car_light",
+    "car_tail",
+    "car_plate"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Street car; the car_paint material is recoloured in the game.",
+   "anchors": {},
+   "preview": "docs/asset_previews/town_car.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_car_08",
+   "name": "Taxi",
+   "family": "town_car",
+   "group": "town",
+   "type": "town_car",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Taxi",
+   "blend": "assets/blender/town/town_car.blend",
+   "glb": "assets/models/town/town_car_08.glb",
+   "res_path": "res://assets/models/town/town_car_08.glb",
+   "size_m": [
+    1.92,
+    4.69,
+    1.675
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2148,
+   "materials": [
+    "car_paint",
+    "car_glass",
+    "rubber",
+    "silver",
+    "metal_black",
+    "car_light",
+    "car_tail",
+    "car_plate",
+    "taxi_yellow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Street car; the car_paint material is recoloured in the game.",
+   "anchors": {},
+   "preview": "docs/asset_previews/town_car.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_house_01",
+   "name": "Storybook cottage",
+   "family": "town_house",
+   "group": "town",
+   "type": "town_house",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Storybook cottage",
+   "blend": "assets/blender/town/town_house.blend",
+   "glb": "assets/models/town/town_house_01.glb",
+   "res_path": "res://assets/models/town/town_house_01.glb",
+   "size_m": [
+    10.0,
+    8.98,
+    8.28
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 920,
+   "materials": [
+    "stone",
+    "plaster_cream",
+    "roof_tile",
+    "white_paint",
+    "house_glass",
+    "door_green",
+    "brass",
+    "wood_dark",
+    "concrete",
+    "brick"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Neighbour house; anchors.door is the outside of the front door (Blender axes).",
+   "anchors": {
+    "door": [
+     0.0,
+     -3.841,
+     0.03
+    ]
+   },
+   "preview": "docs/asset_previews/town_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_house_02",
+   "name": "Colonial house",
+   "family": "town_house",
+   "group": "town",
+   "type": "town_house",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Colonial house",
+   "blend": "assets/blender/town/town_house.blend",
+   "glb": "assets/models/town/town_house_02.glb",
+   "res_path": "res://assets/models/town/town_house_02.glb",
+   "size_m": [
+    12.2,
+    9.971,
+    9.93
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2028,
+   "materials": [
+    "brick",
+    "siding_white",
+    "siding_grey",
+    "roof_slate",
+    "white_paint",
+    "house_glass",
+    "wood_black",
+    "brass",
+    "concrete"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Neighbour house; anchors.door is the outside of the front door (Blender axes).",
+   "anchors": {
+    "door": [
+     0.0,
+     -3.686,
+     0.03
+    ]
+   },
+   "preview": "docs/asset_previews/town_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_house_03",
+   "name": "Modern two-cube house",
+   "family": "town_house",
+   "group": "town",
+   "type": "town_house",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Modern two-cube house",
+   "blend": "assets/blender/town/town_house.blend",
+   "glb": "assets/models/town/town_house_03.glb",
+   "res_path": "res://assets/models/town/town_house_03.glb",
+   "size_m": [
+    12.155,
+    9.705,
+    6.78
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1092,
+   "materials": [
+    "concrete",
+    "plaster_white",
+    "cedar",
+    "wood_dark",
+    "wood_black",
+    "house_glass",
+    "brass",
+    "leaf"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Neighbour house; anchors.door is the outside of the front door (Blender axes).",
+   "anchors": {
+    "door": [
+     1.373,
+     -3.552,
+     0.03
+    ]
+   },
+   "preview": "docs/asset_previews/town_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_house_04",
+   "name": "Mediterranean villa",
+   "family": "town_house",
+   "group": "town",
+   "type": "town_house",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Mediterranean villa",
+   "blend": "assets/blender/town/town_house.blend",
+   "glb": "assets/models/town/town_house_04.glb",
+   "res_path": "res://assets/models/town/town_house_04.glb",
+   "size_m": [
+    12.2,
+    10.7,
+    9.53
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2016,
+   "materials": [
+    "stone",
+    "plaster_ochre",
+    "roof_tile",
+    "plaster_cream",
+    "house_glass",
+    "wood_dark",
+    "brass",
+    "door_green",
+    "metal_black",
+    "terracotta",
+    "leaf_dark",
+    "concrete"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Neighbour house; anchors.door is the outside of the front door (Blender axes).",
+   "anchors": {
+    "door": [
+     0.0,
+     -4.55,
+     0.03
+    ]
+   },
+   "preview": "docs/asset_previews/town_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_house_05",
+   "name": "Tudor house",
+   "family": "town_house",
+   "group": "town",
+   "type": "town_house",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Tudor house",
+   "blend": "assets/blender/town/town_house.blend",
+   "glb": "assets/models/town/town_house_05.glb",
+   "res_path": "res://assets/models/town/town_house_05.glb",
+   "size_m": [
+    10.8,
+    9.928,
+    11.03
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1204,
+   "materials": [
+    "brick_dark",
+    "brick",
+    "plaster_cream",
+    "wood_walnut",
+    "roof_slate",
+    "wood_dark",
+    "brass",
+    "white_paint",
+    "house_glass",
+    "concrete"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Neighbour house; anchors.door is the outside of the front door (Blender axes).",
+   "anchors": {
+    "door": [
+     -2.0,
+     -3.764,
+     0.03
+    ]
+   },
+   "preview": "docs/asset_previews/town_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_house_06",
+   "name": "Craftsman bungalow",
+   "family": "town_house",
+   "group": "town",
+   "type": "town_house",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Craftsman bungalow",
+   "blend": "assets/blender/town/town_house.blend",
+   "glb": "assets/models/town/town_house_06.glb",
+   "res_path": "res://assets/models/town/town_house_06.glb",
+   "size_m": [
+    13.8,
+    12.652,
+    6.93
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1064,
+   "materials": [
+    "stone",
+    "plaster_sage",
+    "sage",
+    "roof_shingle",
+    "wood_mid",
+    "white_paint",
+    "door_red",
+    "house_glass",
+    "brass",
+    "concrete"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Neighbour house; anchors.door is the outside of the front door (Blender axes).",
+   "anchors": {
+    "door": [
+     -1.5,
+     -3.878,
+     0.03
+    ]
+   },
+   "preview": "docs/asset_previews/town_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_house_07",
+   "name": "Modern farmhouse",
+   "family": "town_house",
+   "group": "town",
+   "type": "town_house",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Modern farmhouse",
+   "blend": "assets/blender/town/town_house.blend",
+   "glb": "assets/models/town/town_house_07.glb",
+   "res_path": "res://assets/models/town/town_house_07.glb",
+   "size_m": [
+    12.6,
+    11.172,
+    9.689
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1628,
+   "materials": [
+    "concrete",
+    "siding_white",
+    "white_paint",
+    "roof_metal",
+    "wood_mid",
+    "wood_black",
+    "house_glass",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Neighbour house; anchors.door is the outside of the front door (Blender axes).",
+   "anchors": {
+    "door": [
+     -2.5,
+     -3.537,
+     0.03
+    ]
+   },
+   "preview": "docs/asset_previews/town_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_house_08",
+   "name": "Brick townhouses",
+   "family": "town_house",
+   "group": "town",
+   "type": "town_house",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Brick townhouses",
+   "blend": "assets/blender/town/town_house.blend",
+   "glb": "assets/models/town/town_house_08.glb",
+   "res_path": "res://assets/models/town/town_house_08.glb",
+   "size_m": [
+    11.3,
+    10.2,
+    10.53
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1492,
+   "materials": [
+    "stone",
+    "brick",
+    "concrete",
+    "brick_dark",
+    "white_paint",
+    "house_glass",
+    "roof_slate",
+    "door_navy",
+    "brass",
+    "door_red"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Neighbour house; anchors.door is the outside of the front door (Blender axes).",
+   "anchors": {
+    "door": [
+     -1.45,
+     -5.15,
+     0.03
+    ]
+   },
+   "preview": "docs/asset_previews/town_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_house_09",
+   "name": "A-frame cabin",
+   "family": "town_house",
+   "group": "town",
+   "type": "town_house",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "A-frame cabin",
+   "blend": "assets/blender/town/town_house.blend",
+   "glb": "assets/models/town/town_house_09.glb",
+   "res_path": "res://assets/models/town/town_house_09.glb",
+   "size_m": [
+    9.066,
+    12.5,
+    8.33
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 260,
+   "materials": [
+    "concrete",
+    "wood_black",
+    "cedar",
+    "house_glass",
+    "brass",
+    "wood_mid",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Neighbour house; anchors.door is the outside of the front door (Blender axes).",
+   "anchors": {
+    "door": [
+     0.0,
+     -4.4,
+     0.03
+    ]
+   },
+   "preview": "docs/asset_previews/town_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_house_10",
+   "name": "Victorian house",
+   "family": "town_house",
+   "group": "town",
+   "type": "town_house",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Victorian house",
+   "blend": "assets/blender/town/town_house.blend",
+   "glb": "assets/models/town/town_house_10.glb",
+   "res_path": "res://assets/models/town/town_house_10.glb",
+   "size_m": [
+    11.528,
+    11.5,
+    11.73
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2116,
+   "materials": [
+    "brick",
+    "plaster_blue",
+    "siding_white",
+    "roof_slate",
+    "plaster_pink",
+    "metal_black",
+    "white_paint",
+    "house_glass",
+    "wood_mid",
+    "door_navy",
+    "brass",
+    "concrete"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Neighbour house; anchors.door is the outside of the front door (Blender axes).",
+   "anchors": {
+    "door": [
+     2.59,
+     -3.9,
+     0.03
+    ]
+   },
+   "preview": "docs/asset_previews/town_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_house_11",
+   "name": "Nordic house",
+   "family": "town_house",
+   "group": "town",
+   "type": "town_house",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Nordic house",
+   "blend": "assets/blender/town/town_house.blend",
+   "glb": "assets/models/town/town_house_11.glb",
+   "res_path": "res://assets/models/town/town_house_11.glb",
+   "size_m": [
+    8.304,
+    12.54,
+    8.38
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 908,
+   "materials": [
+    "concrete",
+    "wood_black",
+    "charcoal",
+    "roof_metal",
+    "house_glass",
+    "white_paint",
+    "cedar",
+    "brass",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Neighbour house; anchors.door is the outside of the front door (Blender axes).",
+   "anchors": {
+    "door": [
+     2.2,
+     -5.17,
+     0.03
+    ]
+   },
+   "preview": "docs/asset_previews/town_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_house_12",
+   "name": "Split-level house",
+   "family": "town_house",
+   "group": "town",
+   "type": "town_house",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Split-level house",
+   "blend": "assets/blender/town/town_house.blend",
+   "glb": "assets/models/town/town_house_12.glb",
+   "res_path": "res://assets/models/town/town_house_12.glb",
+   "size_m": [
+    14.03,
+    9.513,
+    8.09
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1748,
+   "materials": [
+    "concrete",
+    "brick",
+    "roof_shingle",
+    "siding_yellow",
+    "ochre",
+    "white_paint",
+    "siding_white",
+    "house_glass",
+    "door_navy",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Neighbour house; anchors.door is the outside of the front door (Blender axes).",
+   "anchors": {
+    "door": [
+     3.485,
+     -3.55,
+     0.03
+    ]
+   },
+   "preview": "docs/asset_previews/town_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_house_13",
+   "name": "Old stone house",
+   "family": "town_house",
+   "group": "town",
+   "type": "town_house",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Old stone house",
+   "blend": "assets/blender/town/town_house.blend",
+   "glb": "assets/models/town/town_house_13.glb",
+   "res_path": "res://assets/models/town/town_house_13.glb",
+   "size_m": [
+    10.8,
+    10.766,
+    9.13
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 8316,
+   "materials": [
+    "stone",
+    "concrete",
+    "roof_tile",
+    "wood_mid",
+    "house_glass",
+    "brass",
+    "leaf"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Neighbour house; anchors.door is the outside of the front door (Blender axes).",
+   "anchors": {
+    "door": [
+     0.0,
+     -3.333,
+     0.03
+    ]
+   },
+   "preview": "docs/asset_previews/town_house.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_tower_01",
+   "name": "Glass office tower",
+   "family": "town_tower",
+   "group": "town",
+   "type": "town_tower",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Glass office tower",
+   "blend": "assets/blender/town/town_tower.blend",
+   "glb": "assets/models/town/town_tower_01.glb",
+   "res_path": "res://assets/models/town/town_tower_01.glb",
+   "size_m": [
+    24.0,
+    20.0,
+    82.0
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 532,
+   "materials": [
+    "concrete",
+    "tower_glass",
+    "silver"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Skyline building.",
+   "anchors": {},
+   "preview": "docs/asset_previews/town_tower.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_tower_02",
+   "name": "Residential tower",
+   "family": "town_tower",
+   "group": "town",
+   "type": "town_tower",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Residential tower",
+   "blend": "assets/blender/town/town_tower.blend",
+   "glb": "assets/models/town/town_tower_02.glb",
+   "res_path": "res://assets/models/town/town_tower_02.glb",
+   "size_m": [
+    21.0,
+    19.205,
+    56.6
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1464,
+   "materials": [
+    "concrete",
+    "plaster_white",
+    "house_glass",
+    "glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Skyline building.",
+   "anchors": {},
+   "preview": "docs/asset_previews/town_tower.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_tower_03",
+   "name": "Art-deco tower",
+   "family": "town_tower",
+   "group": "town",
+   "type": "town_tower",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Art-deco tower",
+   "blend": "assets/blender/town/town_tower.blend",
+   "glb": "assets/models/town/town_tower_03.glb",
+   "res_path": "res://assets/models/town/town_tower_03.glb",
+   "size_m": [
+    24.0,
+    20.0,
+    80.4
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 896,
+   "materials": [
+    "stone",
+    "plaster_sand",
+    "tower_glass_warm",
+    "silver"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Skyline building.",
+   "anchors": {},
+   "preview": "docs/asset_previews/town_tower.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "town_tower_04",
+   "name": "Brick apartment block",
+   "family": "town_tower",
+   "group": "town",
+   "type": "town_tower",
+   "style": "core",
+   "category": "town",
+   "room": "town",
+   "replaces": "(town)",
+   "priority": 2,
+   "description": "Brick apartment block",
+   "blend": "assets/blender/town/town_tower.blend",
+   "glb": "assets/models/town/town_tower_04.glb",
+   "res_path": "res://assets/models/town/town_tower_04.glb",
+   "size_m": [
+    26.4,
+    15.381,
+    26.8
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 6036,
+   "materials": [
+    "brick",
+    "concrete",
+    "house_glass",
+    "door_red",
+    "door_green",
+    "door_navy",
+    "kid_orange",
+    "roof_slate",
+    "plaster_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Skyline building.",
+   "anchors": {},
+   "preview": "docs/asset_previews/town_tower.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
   }
  ],
- "generated": "2026-12-09 16:48",
+ "generated": "2026-12-09 17:03",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

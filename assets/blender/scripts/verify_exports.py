@@ -1,7 +1,9 @@
 """Re-imports every GLB listed in assets/models/asset_library.json into an
 empty scene and compares it with what the builder recorded.
 
-  blender -b --factory-startup --python assets/blender/scripts/verify_exports.py
+  blender -b --factory-startup --python assets/blender/scripts/verify_exports.py [-- --unchecked]
+
+--unchecked only re-imports assets whose check is missing or failed (new ones).
 
 Writes validation.blender_reimport into the manifest ("ok" or the problems).
 """
@@ -61,10 +63,14 @@ def check(entry):
 
 
 def main():
+    import sys
+    only_new = "--unchecked" in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
     with open(MANIFEST, encoding="utf-8") as handle:
         data = json.load(handle)
     bad = 0
     for entry in data["assets"]:
+        if only_new and (entry.get("validation") or {}).get("blender_reimport") == "ok":
+            continue
         problems = check(entry)
         entry.setdefault("validation", {})["blender_reimport"] = "ok" if not problems else "; ".join(problems)
         bad += bool(problems)

@@ -7,7 +7,7 @@ extends Node
 ## villa loads these yet, so this only reads files.
 
 const MANIFEST_PATH: String = "res://assets/models/asset_library.json"
-const CATEGORIES: Array[String] = ["furniture", "appliances", "plants", "decor", "outdoor", "special"]
+const CATEGORIES: Array[String] = ["furniture", "appliances", "plants", "decor", "outdoor", "special", "town"]
 
 var _failures: Array[String] = []
 

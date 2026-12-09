@@ -25,7 +25,7 @@ PREVIEW_DIR = os.path.join(PROJECT, "docs", "asset_previews")
 
 import olh_kit  # noqa: E402
 
-FAMILY_MODULES = ["cameras", "living", "kitchen", "bedroom", "decor", "outdoor", "home_extras", "bath_garden", "props", "party_home", "style_minimalist", "style_scandinavian", "style_midcentury", "style_industrial", "style_rustic", "style_bohemian", "style_luxury", "style_classic", "style_vintage", "style_retro", "decor_extras", "home_fixed", "christmas", "kids_rooms"]
+FAMILY_MODULES = ["cameras", "living", "kitchen", "bedroom", "decor", "outdoor", "home_extras", "bath_garden", "props", "party_home", "style_minimalist", "style_scandinavian", "style_midcentury", "style_industrial", "style_rustic", "style_bohemian", "style_luxury", "style_classic", "style_vintage", "style_retro", "decor_extras", "home_fixed", "christmas", "kids_rooms", "town"]
 
 
 def all_families():
@@ -213,7 +213,7 @@ def build_family(family, render=True):
             "front": "+Z (Godot) / -Y (Blender)",
             "origin": "bottom centre",
             "notes": variant.get("notes", family.get("notes", "")),
-            "anchors": variant.get("anchors", family.get("anchors", {})),
+            "anchors": asset.anchors or variant.get("anchors", family.get("anchors", {})),
         })
         status = "OK" if not report["issues"] else "ISSUES " + "; ".join(report["issues"])
         print("[olh] %-26s %s tris=%s dims=%s" % (variant["id"], status, report.get("tris"), report.get("dims")))
