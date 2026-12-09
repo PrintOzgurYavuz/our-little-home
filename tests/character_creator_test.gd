@@ -185,6 +185,22 @@ func _run_tests() -> void:
 	_check(platformed["boots"] and platformed["soles"] == "platform", "Platform boots are boots on platform soles.")
 	var sneakered: Dictionary = WardrobeCatalogue.wear(platformed, WardrobeCatalogue.find("shoes_sneakers_white"))
 	_check(not sneakered["boots"] and sneakered["soles"] == "sneaker", "Sneakers take the boots off.")
+	# Women's and men's clothes: each frame sees its own and the shared ones.
+	_check(WardrobeCatalogue.garments_in("dresses", "man").is_empty(), "A masculine character should see no dresses.")
+	_check(not WardrobeCatalogue.garments_in("dresses", "woman").is_empty(), "A feminine character should see the dresses.")
+	for entry: Dictionary in WardrobeCatalogue.garments_in("bottoms", "man"):
+		_check(str(entry["for"]) != "woman", "No skirt for a masculine character (%s)." % entry["id"])
+	_check(WardrobeCatalogue.variants(WardrobeCatalogue.garment("shirt"), "woman").size() == 1, "A feminine character's shirt has no tie variants.")
+	for style: Dictionary in WardrobeCatalogue.items_for("styles", "man"):
+		_check(WardrobeCatalogue.item_fits(style, "man"), "Styles shown to a man fit a man (%s)." % style["id"])
+	_check(WardrobeCatalogue.items_for("styles", "man").size() >= 12 and WardrobeCatalogue.items_for("styles", "woman").size() >= 12, "Both frames should have many styles.")
+	var swapped: Dictionary = WardrobeCatalogue.suit_frame(CharacterLook.clean(CharacterLook.preset("female").merged({"frame": "man", "hat": "beret", "neckwear": "choker", "soles": "platform", "boots": true}, true)))
+	_check(swapped["outfit"] == "trousers" and swapped["hat"] == "none" and swapped["neckwear"] == "none" and swapped["soles"] == "none" and swapped["hair"] != "long", "Changing to a masculine frame should swap the feminine clothes and hair.")
+	for entry: Dictionary in WardrobeCatalogue.garments():
+		var first_variant: String = str((entry["variants"] as Array)[0][0])
+		var piece: Dictionary = WardrobeCatalogue.garment_item(entry, first_variant, WardrobeCatalogue.default_colours(entry))
+		var on: Dictionary = WardrobeCatalogue.wear(CharacterLook.preset("female" if str(entry["for"]) != "man" else "male"), piece)
+		_check(WardrobeCatalogue.worn_variant(on, entry) == first_variant, "Garment %s should be worn after wearing it." % entry["id"])
 	# Styles: every piece exists and wearing one wears all its pieces.
 	var styles: Array[Dictionary] = WardrobeCatalogue.items_in("styles")
 	_check(styles.size() >= 15, "There should be many styles (%d)." % styles.size())
@@ -275,19 +291,75 @@ func _run_tests() -> void:
 	_check(wardrobe.is_open and wardrobe.look == CharacterLook.preset("mei"), "The wardrobe should start from the character played now.")
 	_check(UIManager.blocks_player_movement() and UIManager.is_wardrobe_open(), "The player should stand still in the wardrobe.")
 	_check(is_instance_valid(wardrobe.preview) and wardrobe.camera() != null and wardrobe.camera().current, "The wardrobe should show the character through its own camera.")
-	_check(wardrobe.category == "tops" and wardrobe.find_child("Item_top_jumper_cream", true, false) != null, "The wardrobe should open on the tops.")
+	_check(wardrobe.category == "tops" and wardrobe.find_child("Garment_knit_jumper", true, false) != null, "The wardrobe should open on the tops.")
+	_check(wardrobe.find_child("Garment_corset_top", true, false) != null, "A feminine character sees the corset top.")
+	# One card per design: no card per colour.
+	var top_cards: int = 0
+	for node: Node in wardrobe.find_child("Grid", true, false).get_children():
+		top_cards += 1
+	_check(top_cards == WardrobeCatalogue.garments_in("tops", "woman").size(), "The tops should show one card per design (%d)." % top_cards)
 	(wardrobe.find_child("Category_hats", true, false) as Button).pressed.emit()
-	var santa: Button = wardrobe.find_child("Item_hat_santa_red", true, false) as Button
-	_check(santa != null and wardrobe.find_child("Item_top_jumper_cream", true, false) == null, "A category should list only its items.")
+	var santa: Button = wardrobe.find_child("Garment_santa", true, false) as Button
+	_check(santa != null and wardrobe.find_child("Garment_knit_jumper", true, false) == null, "A category should list only its items.")
+	_check(wardrobe.find_child("Garment_flatcap", true, false) == null, "A feminine character should not see the flat cap.")
 	if santa != null:
 		santa.pressed.emit()
 	_check(wardrobe.look["hat"] == "santa" and wardrobe.preview.look["hat"] == "santa" and santa != null and santa.button_pressed, "Clicking an item should wear it on the character.")
 	_check((santa.find_child("State", true, false) as Label).text == "Wearing", "The worn item should say so.")
-	(wardrobe.find_child("Category_dresses", true, false) as Button).pressed.emit()
-	(wardrobe.find_child("Item_dress_long_dress_forest", true, false) as Button).pressed.emit()
+	# The beanie: colour chosen in the detail panel, shown at once.
+	(wardrobe.find_child("Garment_beanie", true, false) as Button).pressed.emit()
+	_check(wardrobe.look["hat"] == "beanie", "Clicking the beanie should wear it.")
+	var teal: Button = wardrobe.find_child("Details", true, false).find_child("Swatch_teal", true, false) as Button
+	_check(teal != null, "The detail panel should offer the colours.")
+	if teal != null:
+		teal.pressed.emit()
+	_check(str((wardrobe.look["colours"] as Dictionary)["hat"]).to_lower() == str(WardrobeCatalogue.COLOURS["teal"]).to_lower() and str((wardrobe.preview.look["colours"] as Dictionary)["hat"]).to_lower() == str(WardrobeCatalogue.COLOURS["teal"]).to_lower(), "A colour swatch should recolour the worn garment at once.")
+	var take_off: Button = wardrobe.find_child("TakeOff", true, false) as Button
+	_check(take_off != null, "A worn hat can be taken off.")
+	if take_off != null:
+		take_off.pressed.emit()
+	_check(wardrobe.look["hat"] == "none", "Take off should take the hat off.")
+	santa = wardrobe.find_child("Garment_santa", true, false) as Button
+	santa.pressed.emit()
+	# Variants: the knit jumper plain, striped or with a Christmas band.
 	(wardrobe.find_child("Category_tops", true, false) as Button).pressed.emit()
-	var top_state: Label = wardrobe.find_child("Item_top_stripes_navy_cream", true, false).find_child("State", true, false) as Label
+	(wardrobe.find_child("Garment_knit_jumper", true, false) as Button).pressed.emit()
+	var striped_button: Button = wardrobe.find_child("Variant_stripes", true, false) as Button
+	_check(striped_button != null, "The jumper should offer stripes.")
+	if striped_button != null:
+		striped_button.pressed.emit()
+	_check(wardrobe.look["top"] == "stripes", "Choosing stripes should wear the striped jumper.")
+	_check(wardrobe.find_child("Colours_accent", true, false) != null, "Stripes have their own colour.")
+	(wardrobe.find_child("Category_dresses", true, false) as Button).pressed.emit()
+	(wardrobe.find_child("Garment_long_dress", true, false) as Button).pressed.emit()
+	(wardrobe.find_child("Category_tops", true, false) as Button).pressed.emit()
+	var top_state: Label = wardrobe.find_child("Garment_turtleneck", true, false).find_child("State", true, false) as Label
 	_check(top_state.text == "Takes off: Long dress", "A top should warn that it takes the dress off (%s)." % top_state.text)
+	# Subcategories narrow the list.
+	var shirts_chip: Button = wardrobe.find_child("Sub_Shirts", true, false) as Button
+	_check(shirts_chip != null, "Tops should have subcategories.")
+	if shirts_chip != null:
+		shirts_chip.pressed.emit()
+		_check(wardrobe.find_child("Garment_shirt", true, false) != null and wardrobe.find_child("Garment_hoodie", true, false) == null, "A subcategory should show only its garments.")
+	# Saved outfits: save, rename, duplicate, wear, remove.
+	var outfits_before: Array[Dictionary] = SaveManager.get_outfits()
+	_check(wardrobe.save_outfit("Date night") == "", "Saving an outfit should work.")
+	var saved_outfits: Array[Dictionary] = SaveManager.get_outfits()
+	_check(saved_outfits.size() == outfits_before.size() + 1 and str(saved_outfits[-1]["name"]) == "Date night", "The outfit should be stored.")
+	var last: int = saved_outfits.size() - 1
+	_check(wardrobe.rename_outfit(last, "Dinner") == "" and str(SaveManager.get_outfits()[last]["name"]) == "Dinner", "Renaming should work.")
+	_check(wardrobe.duplicate_outfit(last) == "" and SaveManager.get_outfits().size() == saved_outfits.size() + 1, "Duplicating should add a copy.")
+	var hat_before: String = str(wardrobe.look["hat"])
+	wardrobe.look["hat"] = "none"
+	wardrobe.apply_outfit(last)
+	_check(str(wardrobe.look["hat"]) == hat_before and str(wardrobe.look["hair"]) == "bob", "Wearing a saved outfit brings its clothes back, keeping the hair.")
+	_check(wardrobe.remove_outfit(last + 1) == "" and wardrobe.remove_outfit(last) == "" and SaveManager.get_outfits().size() == outfits_before.size(), "Removing should delete the outfits again.")
+	# The view: front, back, zoom.
+	wardrobe.zoom_by(-0.5)
+	_check(wardrobe._zoom < 1.0, "Zooming in should come closer.")
+	wardrobe.reset_view()
+	_check(is_equal_approx(wardrobe._zoom, 1.0), "Reset should bring the view back.")
+	await get_tree().create_timer(0.4).timeout
 	var turned_from: float = wardrobe.preview.rotation.y
 	wardrobe.turn(0.6)
 	_check(is_equal_approx(wardrobe.preview.rotation.y, turned_from + 0.6), "The character should turn on the spot.")

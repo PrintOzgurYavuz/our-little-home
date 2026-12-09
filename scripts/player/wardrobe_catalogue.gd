@@ -18,7 +18,76 @@ class_name WardrobeCatalogue
 const CATEGORIES: PackedStringArray = ["styles", "tops", "bottoms", "dresses", "outerwear", "hats", "scarves", "shoes", "extras"]
 const CATEGORY_LABELS: Dictionary = {
 	"styles": "Complete styles", "tops": "Tops", "bottoms": "Bottoms", "dresses": "Dresses", "outerwear": "Outerwear",
-	"hats": "Headwear", "scarves": "Neckwear", "shoes": "Shoes", "extras": "Accessories",
+	"hats": "Headwear", "scarves": "Neckwear", "shoes": "Shoes", "extras": "Accessories", "hair": "Hair",
+}
+## What the wardrobe screen lists, in order ("hair" is the wearer's own
+## hair and beard, not a garment).
+const SHOP_CATEGORIES: PackedStringArray = ["styles", "tops", "bottoms", "dresses", "outerwear", "shoes", "hats", "scarves", "extras", "hair"]
+
+## Garments: one entry per design, whatever its colour. Each has the slot it
+## fills, its variants (pattern or finish: the look value each one sets, and
+## who it is for when that differs), the colour keys it takes (the first is
+## its main colour, a second its trim, stripes or tie), a subcategory, a
+## short description, and who wears it: "woman", "man" or "both" (the
+## wardrobe shows a feminine character only "woman" and "both" garments,
+## a masculine one only "man" and "both"). The colourways in items() are its
+## ready-made colours; any catalogue colour can be chosen.
+const GARMENTS: Array = [
+	{"id": "knit_jumper", "category": "tops", "sub": "Knitwear", "slot": "top", "name": "Knit jumper", "about": "A soft crew-neck jumper.", "for": "both", "keys": ["top", "accent"],
+		"variants": [["jumper", "Plain"], ["stripes", "Breton stripes"], ["festive", "Christmas band"]]},
+	{"id": "turtleneck", "category": "tops", "sub": "Knitwear", "slot": "top", "name": "Turtleneck", "about": "A fine knit with a rolled neck.", "for": "both", "keys": ["top"], "variants": [["turtleneck", "Plain"]]},
+	{"id": "sweatshirt", "category": "tops", "sub": "Sweats", "slot": "top", "name": "Sweatshirt", "about": "Loopback cotton with ribbed cuffs.", "for": "both", "keys": ["top"], "variants": [["sweatshirt", "Plain"]]},
+	{"id": "hoodie", "category": "tops", "sub": "Sweats", "slot": "top", "name": "Hoodie", "about": "A pullover hoodie with a deep hood.", "for": "both", "keys": ["top"], "variants": [["hoodie", "Plain"]]},
+	{"id": "track_top", "category": "tops", "sub": "Sweats", "slot": "top", "name": "Track top", "about": "A zip-up with stripes down the sleeves.", "for": "both", "keys": ["top", "accent"], "variants": [["track", "Striped"]]},
+	{"id": "shirt", "category": "tops", "sub": "Shirts", "slot": "top", "name": "Button-up shirt", "about": "A crisp collared shirt; open, with a tie or a bow tie.", "for": "both", "keys": ["top", "accent"],
+		"variants": [["shirt", "Open collar"], ["shirt_tie", "With a tie", "man"], ["shirt_bow", "With a bow tie", "man"]]},
+	{"id": "flannel", "category": "tops", "sub": "Shirts", "slot": "top", "name": "Flannel shirt", "about": "A brushed check shirt.", "for": "both", "keys": ["top", "accent"], "variants": [["flannel", "Check"]]},
+	{"id": "corset_top", "category": "tops", "sub": "Fitted", "slot": "top", "name": "Corset top", "about": "A blouse under a laced corset.", "for": "woman", "keys": ["top", "accent"], "variants": [["corset", "Laced"]]},
+	{"id": "trousers", "category": "bottoms", "sub": "Trousers", "slot": "bottom", "name": "Straight trousers", "about": "Straight-leg trousers; denim, chino or wool by colour.", "for": "both", "keys": ["bottom"], "variants": [["trousers", "Straight"]]},
+	{"id": "joggers", "category": "bottoms", "sub": "Trousers", "slot": "bottom", "name": "Joggers", "about": "Cuffed joggers with a side stripe.", "for": "both", "keys": ["bottom"], "variants": [["joggers", "Striped"]]},
+	{"id": "overalls", "category": "bottoms", "sub": "Trousers", "slot": "bottom", "name": "Overalls", "about": "Bib overalls with brass buckles.", "for": "both", "keys": ["bottom"], "variants": [["overalls", "Bib"]]},
+	{"id": "shorts", "category": "bottoms", "sub": "Shorts", "slot": "bottom", "name": "Shorts", "about": "Knee-length shorts.", "for": "both", "keys": ["bottom"], "variants": [["shorts", "Plain"]]},
+	{"id": "skirt", "category": "bottoms", "sub": "Skirts", "slot": "bottom", "name": "A-line skirt", "about": "A short A-line skirt.", "for": "woman", "keys": ["bottom"], "variants": [["skirt", "A-line"]]},
+	{"id": "pleated_skirt", "category": "bottoms", "sub": "Skirts", "slot": "bottom", "name": "Pleated skirt", "about": "Knife pleats all round.", "for": "woman", "keys": ["bottom"], "variants": [["pleated", "Pleated"]]},
+	{"id": "long_skirt", "category": "bottoms", "sub": "Skirts", "slot": "bottom", "name": "Long skirt", "about": "A flowing ankle-length skirt.", "for": "woman", "keys": ["bottom"], "variants": [["long_skirt", "Long"]]},
+	{"id": "dress", "category": "dresses", "sub": "Day", "slot": "dress", "name": "Day dress", "about": "A knee-length dress.", "for": "woman", "keys": ["top"], "variants": [["dress", "Knee length"]]},
+	{"id": "long_dress", "category": "dresses", "sub": "Evening", "slot": "dress", "name": "Long dress", "about": "A long dress to the ankles.", "for": "woman", "keys": ["top"], "variants": [["long_dress", "Full length"]]},
+	{"id": "field_jacket", "category": "outerwear", "sub": "Jackets", "slot": "outer", "name": "Field jacket", "about": "A cotton jacket, zipped up.", "for": "both", "keys": ["jacket"], "variants": [["jacket", "Zipped"]]},
+	{"id": "biker", "category": "outerwear", "sub": "Jackets", "slot": "outer", "name": "Biker jacket", "about": "Leather with an asymmetric zip.", "for": "both", "keys": ["jacket"], "variants": [["biker", "Leather"]]},
+	{"id": "denim_jacket", "category": "outerwear", "sub": "Jackets", "slot": "outer", "name": "Denim jacket", "about": "A classic trucker jacket.", "for": "both", "keys": ["jacket"], "variants": [["denim", "Denim"]]},
+	{"id": "puffer", "category": "outerwear", "sub": "Jackets", "slot": "outer", "name": "Puffer", "about": "A quilted down jacket.", "for": "both", "keys": ["jacket"], "variants": [["puffer", "Quilted"]]},
+	{"id": "coat", "category": "outerwear", "sub": "Coats", "slot": "outer", "name": "Wool coat", "about": "A long wool overcoat.", "for": "both", "keys": ["jacket"], "variants": [["coat", "Wool"]]},
+	{"id": "blazer", "category": "outerwear", "sub": "Tailored", "slot": "outer", "name": "Blazer", "about": "A single-breasted blazer.", "for": "both", "keys": ["jacket"], "variants": [["blazer", "Tailored"]]},
+	{"id": "vest", "category": "outerwear", "sub": "Tailored", "slot": "outer", "name": "Vest", "about": "An open quilted vest.", "for": "both", "keys": ["jacket"], "variants": [["vest", "Quilted"]]},
+	{"id": "cardigan", "category": "outerwear", "sub": "Knit", "slot": "outer", "name": "Cardigan", "about": "A buttoned knit cardigan.", "for": "both", "keys": ["jacket"], "variants": [["cardigan", "Knit"]]},
+	{"id": "shoes", "category": "shoes", "sub": "Shoes", "slot": "shoes", "name": "Leather shoes", "about": "Polished lace-ups.", "for": "both", "keys": ["shoes"], "variants": [["shoes", "Lace-up"]]},
+	{"id": "sneakers", "category": "shoes", "sub": "Sneakers", "slot": "shoes", "name": "Sneakers", "about": "Canvas sneakers on white soles.", "for": "both", "keys": ["shoes"], "variants": [["sneakers", "Low"]]},
+	{"id": "boots", "category": "shoes", "sub": "Boots", "slot": "shoes", "name": "Ankle boots", "about": "Leather boots to the ankle.", "for": "both", "keys": ["shoes"], "variants": [["boots", "Leather"]]},
+	{"id": "platforms", "category": "shoes", "sub": "Boots", "slot": "shoes", "name": "Platform boots", "about": "Boots on chunky platform soles.", "for": "woman", "keys": ["shoes"], "variants": [["platforms", "Platform"]]},
+	{"id": "beanie", "category": "hats", "sub": "Warm", "slot": "hat", "name": "Beanie", "about": "A rib knit with a pompom.", "for": "both", "keys": ["hat"], "variants": [["beanie", "Pompom"]]},
+	{"id": "earmuffs", "category": "hats", "sub": "Warm", "slot": "hat", "name": "Earmuffs", "about": "Fluffy muffs on a band.", "for": "woman", "keys": ["hat"], "variants": [["earmuffs", "Fluffy"]]},
+	{"id": "cap", "category": "hats", "sub": "Casual", "slot": "hat", "name": "Baseball cap", "about": "A six-panel cap.", "for": "both", "keys": ["hat"], "variants": [["cap", "Curved peak"]]},
+	{"id": "bucket", "category": "hats", "sub": "Casual", "slot": "hat", "name": "Bucket hat", "about": "A soft cotton bucket hat.", "for": "both", "keys": ["hat"], "variants": [["bucket", "Cotton"]]},
+	{"id": "headband", "category": "hats", "sub": "Casual", "slot": "hat", "name": "Headband", "about": "A sporty towelling band.", "for": "both", "keys": ["hat"], "variants": [["headband", "Towelling"]]},
+	{"id": "sunhat", "category": "hats", "sub": "Casual", "slot": "hat", "name": "Sun hat", "about": "A wide brim for summer.", "for": "woman", "keys": ["hat"], "variants": [["sunhat", "Wide brim"]]},
+	{"id": "fedora", "category": "hats", "sub": "Smart", "slot": "hat", "name": "Fedora", "about": "A felt fedora with a band.", "for": "both", "keys": ["hat"], "variants": [["fedora", "Felt"]]},
+	{"id": "beret", "category": "hats", "sub": "Smart", "slot": "hat", "name": "Beret", "about": "A wool beret, worn to one side.", "for": "woman", "keys": ["hat"], "variants": [["beret", "Wool"]]},
+	{"id": "flatcap", "category": "hats", "sub": "Smart", "slot": "hat", "name": "Flat cap", "about": "A tweed flat cap.", "for": "man", "keys": ["hat"], "variants": [["flatcap", "Tweed"]]},
+	{"id": "cowboy", "category": "hats", "sub": "Smart", "slot": "hat", "name": "Cowboy hat", "about": "A western hat with a pinched crown.", "for": "both", "keys": ["hat"], "variants": [["cowboy", "Western"]]},
+	{"id": "santa", "category": "hats", "sub": "Festive", "slot": "hat", "name": "Santa hat", "about": "For Christmas.", "for": "both", "keys": [], "variants": [["santa", "Classic"]], "fixed": {"hat": "red"}},
+	{"id": "scarf", "category": "scarves", "sub": "Scarves", "slot": "scarf", "name": "Knit scarf", "about": "A long knit scarf, plain or striped.", "for": "both", "keys": ["scarf"], "variants": [["plain", "Plain"], ["striped", "Striped"]]},
+	{"id": "choker", "category": "scarves", "sub": "Necklaces", "slot": "neck", "name": "Choker", "about": "A velvet choker.", "for": "woman", "keys": ["scarf"], "variants": [["choker", "Velvet"]]},
+	{"id": "chain", "category": "scarves", "sub": "Necklaces", "slot": "neck", "name": "Gold chain", "about": "A heavy curb chain.", "for": "man", "keys": [], "variants": [["chain", "Gold"]]},
+	{"id": "bandana", "category": "scarves", "sub": "Necklaces", "slot": "neck", "name": "Bandana", "about": "A cotton bandana tied at the neck.", "for": "both", "keys": ["scarf"], "variants": [["bandana", "Paisley"]]},
+	{"id": "glasses", "category": "extras", "sub": "Glasses", "slot": "eyes", "name": "Glasses", "about": "Round frames, clear or dark.", "for": "both", "keys": [], "variants": [["clear", "Clear lenses"], ["sun", "Sunglasses"]]},
+	{"id": "mittens", "category": "extras", "sub": "Gloves", "slot": "hands", "name": "Mittens", "about": "Warm knitted mittens.", "for": "both", "keys": ["gloves"], "variants": [["mittens", "Knit"]]},
+]
+## Slots that can be left empty, and what wears "nothing" there.
+const EMPTY_VALUE: Dictionary = {"outer": "none", "hat": "none", "scarf": "none", "neck": "none", "eyes": "none", "hands": "none"}
+## Hair styles by who wears them (the wardrobe's Hair section).
+const HAIR_FOR: Dictionary = {
+	"long": "woman", "wavy": "both", "bob": "woman", "braid": "woman", "afro": "both",
+	"coily": "both", "quiff": "man", "side": "man", "short": "man", "none": "both",
 }
 
 ## Named colours of the catalogue.
@@ -314,6 +383,175 @@ static func _closed_outer(outer: String) -> bool:
 	return CharacterLook.CLOSED_OUTERS.has(outer)
 
 
+# --- Garments -------------------------------------------------------------------------
+
+static var _garments_by_id: Dictionary = {}
+## "slot/value" -> garment id.
+static var _garment_of_value: Dictionary = {}
+
+
+static func garments() -> Array:
+	_index_garments()
+	return GARMENTS
+
+
+static func garment(id: String) -> Dictionary:
+	_index_garments()
+	return _garments_by_id.get(id, {})
+
+
+## The garment that sets `value` in `slot` ({} for none).
+static func garment_for(slot: String, value: String) -> Dictionary:
+	_index_garments()
+	return garment(str(_garment_of_value.get(slot + "/" + value, "")))
+
+
+## The garments of a category a frame can wear, in catalogue order.
+static func garments_in(category: String, frame: String = "") -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for entry: Dictionary in garments():
+		if str(entry["category"]) == category and (frame == "" or fits(str(entry["for"]), frame)):
+			result.append(entry)
+	return result
+
+
+## The subcategories of a category, in order.
+static func subcategories(category: String, frame: String = "") -> PackedStringArray:
+	var result: PackedStringArray = []
+	for entry: Dictionary in garments_in(category, frame):
+		if not result.has(str(entry["sub"])):
+			result.append(str(entry["sub"]))
+	return result
+
+
+## The variants of a garment a frame can wear: [[value, label], ...].
+static func variants(entry: Dictionary, frame: String = "") -> Array:
+	var result: Array = []
+	for variant: Array in (entry.get("variants", []) as Array):
+		var who: String = str(variant[2]) if variant.size() > 2 else "both"
+		if frame == "" or fits(who, frame):
+			result.append(variant)
+	return result
+
+
+static func fits(who: String, frame: String) -> bool:
+	return who == "both" or who == frame
+
+
+## True when a frame may wear an item (a garment colourway or a style).
+static func item_fits(item: Dictionary, frame: String) -> bool:
+	if item.is_empty():
+		return false
+	if str(item["slot"]) == "set":
+		for id: Variant in (item.get("items", []) as Array):
+			var part: Dictionary = find(str(id))
+			if part.is_empty() or not item_fits(part, frame):
+				return false
+		return true
+	if str(item.get("value", "")) == "none":
+		return true
+	var entry: Dictionary = garment_for(str(item["slot"]), str(item["value"]))
+	if entry.is_empty():
+		return true
+	if not fits(str(entry["for"]), frame):
+		return false
+	for variant: Array in (entry["variants"] as Array):
+		if str(variant[0]) == str(item["value"]) and variant.size() > 2:
+			return fits(str(variant[2]), frame)
+	return true
+
+
+## The items of a category a frame can wear (styles included).
+static func items_for(category: String, frame: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for item: Dictionary in items_in(category):
+		if item_fits(item, frame):
+			result.append(item)
+	return result
+
+
+## An item to wear: a garment's variant in chosen colours (key -> hex; keys
+## not given keep the look's colours).
+static func garment_item(entry: Dictionary, value: String, colours: Dictionary = {}) -> Dictionary:
+	var hexes: Dictionary = {}
+	for key: String in (entry.get("fixed", {}) as Dictionary):
+		hexes[key] = str(COLOURS[entry["fixed"][key]])
+	for key: String in colours:
+		if (entry["keys"] as Array).has(key):
+			hexes[key] = str(colours[key])
+	var id: String = "%s_%s" % [entry["id"], value]
+	var keys: Array = hexes.keys()
+	keys.sort()
+	for key: Variant in keys:
+		id += "_" + str(hexes[key]).trim_prefix("#").to_lower()
+	return {"id": id, "garment": entry["id"], "category": entry["category"], "slot": entry["slot"], "value": value, "name": entry["name"], "colours": hexes}
+
+
+## The garment's first ready-made colourway (its picture's colours).
+static func default_colours(entry: Dictionary) -> Dictionary:
+	for item: Dictionary in items():
+		if str(item.get("garment", "")) == str(entry["id"]):
+			return (item["colours"] as Dictionary).duplicate()
+	return {}
+
+
+## The variant of a garment worn in a look ("" when it is not worn).
+static func worn_variant(look: Dictionary, entry: Dictionary) -> String:
+	for variant: Array in (entry["variants"] as Array):
+		var probe: Dictionary = garment_item(entry, str(variant[0]))
+		probe["colours"] = {}
+		if is_worn(look, probe):
+			return str(variant[0])
+	return ""
+
+
+## Nothing in a slot (takes the garment off), or {} where a slot cannot be empty.
+static func empty_item(slot: String) -> Dictionary:
+	if not EMPTY_VALUE.has(slot):
+		return {}
+	return {"id": "%s_none" % slot, "category": "", "slot": slot, "value": str(EMPTY_VALUE[slot]), "name": "Nothing", "colours": {}}
+
+
+## The look with whatever a frame does not wear swapped for its nearest
+## counterpart (a skirt for trousers, a beret off, platforms for boots...),
+## so changing the body frame never leaves the other frame's clothes on.
+static func suit_frame(look: Dictionary) -> Dictionary:
+	var next: Dictionary = CharacterLook.clean(look)
+	var frame: String = str(next["frame"])
+	if not _value_fits("top", str(next["top"]), frame):
+		next["top"] = "shirt" if str(next["top"]).begins_with("shirt") else "jumper"
+	if not _value_fits("bottom", str(next["outfit"]), frame) or not _value_fits("dress", str(next["outfit"]), frame):
+		next["outfit"] = "trousers"
+		next["top"] = str(next["top"]) if _value_fits("top", str(next["top"]), frame) else "jumper"
+	if not _value_fits("hat", str(next["hat"]), frame):
+		next["hat"] = "none"
+	if not _value_fits("neck", str(next["neckwear"]), frame):
+		next["neckwear"] = "none"
+	if str(next["soles"]) == "platform" and frame == "man":
+		next["soles"] = "none"
+	if not fits(str(HAIR_FOR.get(str(next["hair"]), "both")), frame):
+		next["hair"] = "short" if frame == "man" else "long"
+	if frame == "woman":
+		next["beard"] = "none"
+	return CharacterLook.clean(next)
+
+
+static func _value_fits(slot: String, value: String, frame: String) -> bool:
+	var entry: Dictionary = garment_for(slot, value)
+	if entry.is_empty():
+		return true
+	return item_fits(garment_item(entry, value), frame)
+
+
+static func _index_garments() -> void:
+	if not _garments_by_id.is_empty():
+		return
+	for entry: Dictionary in GARMENTS:
+		_garments_by_id[str(entry["id"])] = entry
+		for variant: Array in (entry["variants"] as Array):
+			_garment_of_value[str(entry["slot"]) + "/" + str(variant[0])] = str(entry["id"])
+
+
 # --- The list ------------------------------------------------------------------------
 
 static func _build() -> void:
@@ -444,7 +682,7 @@ const STYLES: Array = [
 	["suit", "Business suit", ["top_shirt_tie_white_navy", "bottom_trousers_charcoal", "outer_blazer_charcoal", "shoes_shoes_black", "hat_none"]],
 	["tuxedo", "Black tie", ["top_shirt_bow_white_black", "bottom_trousers_black", "outer_blazer_black", "shoes_shoes_black", "hat_none"]],
 	["gothic", "Gothic", ["outer_none", "hat_none", "top_corset_burgundy_black", "bottom_long_skirt_charcoal", "neck_choker_black", "shoes_platforms_black"]],
-	["goth_coat", "Gothic coat", ["top_turtleneck_black", "bottom_trousers_black", "outer_coat_charcoal", "shoes_platforms_black", "hat_fedora_black"]],
+	["goth_coat", "Gothic coat", ["top_turtleneck_black", "bottom_trousers_black", "outer_coat_charcoal", "shoes_boots_black", "hat_fedora_black"]],
 	["sporty", "Sporty", ["outer_none", "top_track_navy_white", "bottom_joggers_navy", "shoes_sneakers_white", "hat_headband_white"]],
 	["street", "Streetwear", ["outer_none", "top_hoodie_grey", "bottom_joggers_black", "shoes_sneakers_black", "neck_chain", "hat_cap_black"]],
 	["rocker", "Rocker", ["hat_none", "top_jumper_grey", "bottom_trousers_black", "outer_biker_black", "shoes_boots_black", "eyes_sun"]],
@@ -458,6 +696,14 @@ const STYLES: Array = [
 	["summer", "Summer day", ["outer_none", "top_shirt_sky", "bottom_shorts_sand", "hat_sunhat_straw", "shoes_sneakers_white", "eyes_sun"]],
 	["christmas", "Christmas", ["outer_none", "top_festive_red_forest", "bottom_trousers_navy", "hat_santa_red", "scarf_striped_red", "shoes_boots_brown"]],
 	["cosy", "Cosy day in", ["hat_none", "top_hoodie_pink", "bottom_joggers_grey", "shoes_sneakers_white", "outer_cardigan_cream"]],
+	# Counterparts for a masculine character where the style above has a
+	# skirt, a beret or a sun hat.
+	["preppy_m", "Preppy", ["hat_none", "top_shirt_white", "bottom_trousers_camel", "outer_cardigan_navy", "shoes_shoes_brown"]],
+	["parisian_m", "Parisian", ["outer_none", "top_stripes_navy_cream", "bottom_trousers_black", "hat_flatcap_navy", "shoes_shoes_black"]],
+	["summer_m", "Summer day", ["outer_none", "top_shirt_sky", "bottom_shorts_sand", "hat_bucket_sand", "shoes_sneakers_white", "eyes_sun"]],
+	["gothic_m", "Gothic", ["hat_none", "top_hoodie_black", "bottom_trousers_black", "outer_biker_black", "neck_bandana_black", "shoes_boots_black"]],
+	["evening", "Evening", ["hat_none", "outer_none", "dress_long_dress_burgundy", "shoes_shoes_black", "neck_choker_black"]],
+	["picnic", "Picnic", ["outer_none", "top_stripes_white_blue", "bottom_skirt_denim", "hat_sunhat_straw", "shoes_sneakers_white"]],
 ]
 
 
@@ -469,6 +715,9 @@ static func _add(category: String, slot: String, value: String, title: String, c
 	for key: String in colours:
 		id += "_" + str(colours[key])
 	var item: Dictionary = {"id": id, "category": category, "slot": slot, "value": value, "name": title, "colours": hexes}
+	var entry: Dictionary = garment_for(slot, value)
+	if not entry.is_empty():
+		item["garment"] = entry["id"]
 	var note_key: String = "dress" if slot == "dress" else ("scarf" if slot == "scarf" and value != "none" else value)
 	if slot == "neck" and value != "none":
 		note_key = "neck"

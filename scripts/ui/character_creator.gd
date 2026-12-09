@@ -108,6 +108,9 @@ func set_value(path: String, value: Variant) -> void:
 		elif path == "top" and CharacterLook.DRESSES.has(str(look.get("outfit", ""))):
 			look["outfit"] = "skirt" if str(look.get("frame", "")) == "woman" else "trousers"
 	look = CharacterLook.clean(look)
+	if path == "frame":
+		# Each frame wears its own clothes and hair styles.
+		look = WardrobeCatalogue.suit_frame(look)
 	_apply()
 
 
@@ -117,7 +120,7 @@ func use_preset(id: String) -> void:
 
 
 func randomize_look() -> void:
-	look = CharacterLook.random_look(_rng)
+	look = WardrobeCatalogue.suit_frame(CharacterLook.random_look(_rng))
 	_apply()
 
 
@@ -481,6 +484,11 @@ func _sync_controls() -> void:
 		var buttons: Dictionary = _choices[group]
 		for value: String in buttons:
 			(buttons[value] as Button).set_pressed_no_signal(value == current)
+			if group == "hair":
+				# Only the hair styles made for this frame.
+				(buttons[value] as Button).visible = WardrobeCatalogue.fits(str(WardrobeCatalogue.HAIR_FOR.get(value, "both")), str(look["frame"]))
+			elif group == "beard":
+				(buttons[value] as Button).visible = str(look["frame"]) == "man"
 	for key: String in _pickers:
 		(_pickers[key] as ColorPickerButton).color = Color.html(str((look["colours"] as Dictionary)[key]))
 	for key: String in _sliders:

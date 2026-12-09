@@ -202,6 +202,38 @@ static func clean(raw: Variant) -> Dictionary:
 	return look
 
 
+## Look keys that are clothes (an outfit), and the colour keys of clothes.
+const CLOTHING_KEYS: PackedStringArray = ["outfit", "top", "outer", "hat", "scarf", "scarf_stripes", "boots", "soles", "neckwear", "mittens", "glasses", "sunglasses"]
+const CLOTHING_COLOURS: PackedStringArray = ["top", "bottom", "shoes", "jacket", "hat", "scarf", "accent", "gloves"]
+
+
+## The clothes of a look (its outfit), without body, face or hair.
+static func clothes_of(look: Dictionary) -> Dictionary:
+	var clean_look: Dictionary = clean(look)
+	var clothes: Dictionary = {}
+	for key: String in CLOTHING_KEYS:
+		clothes[key] = clean_look[key]
+	var colours: Dictionary = {}
+	for key: String in CLOTHING_COLOURS:
+		colours[key] = (clean_look["colours"] as Dictionary)[key]
+	clothes["colours"] = colours
+	return clothes
+
+
+## A look wearing an outfit's clothes (body, face and hair stay).
+static func with_clothes(look: Dictionary, clothes: Dictionary) -> Dictionary:
+	var next: Dictionary = clean(look)
+	for key: String in CLOTHING_KEYS:
+		if clothes.has(key):
+			next[key] = clothes[key]
+	var colours: Dictionary = next["colours"]
+	var worn: Dictionary = clothes.get("colours", {}) if clothes.get("colours") is Dictionary else {}
+	for key: String in CLOTHING_COLOURS:
+		if worn.has(key):
+			colours[key] = worn[key]
+	return clean(next)
+
+
 ## Takes off what cannot be worn with the rest (see WardrobeCatalogue):
 ## a dress has a plain top; nothing goes round the neck over a turtleneck;
 ## a scarf and a necklace or bandana take the same place; a tie or bow tie

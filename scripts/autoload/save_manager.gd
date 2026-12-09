@@ -54,7 +54,12 @@ const DEFAULT_SETTINGS: Dictionary = {
 	## The player's own character from the character creator (CharacterLook);
 	## empty until one is made. Used when "avatar" is "custom".
 	"custom_look": {},
+	## Outfits saved in the wardrobe: [{"name": String, "frame": String,
+	## "clothes": Dictionary (CharacterLook clothing keys)}].
+	"outfits": [],
 }
+const MAX_OUTFITS: int = 24
+const MAX_OUTFIT_NAME_LENGTH: int = 32
 const AVATAR_KINDS: PackedStringArray = Avatar.KINDS
 
 var _memories: Dictionary = {}
@@ -606,6 +611,10 @@ func save_user_settings(settings: Dictionary) -> Dictionary:
 	if not custom_look is Dictionary:
 		return {"error": "The character look must be a set of choices."}
 	next_settings["custom_look"] = CharacterLook.clean(custom_look) if not (custom_look as Dictionary).is_empty() else {}
+	var outfits: Variant = settings.get("outfits", next_settings.get("outfits", []))
+	if not outfits is Array:
+		return {"error": "Saved outfits must be a list."}
+	next_settings["outfits"] = clean_outfits(outfits)
 	var save_error: String = _write_settings(next_settings)
 	if save_error != "":
 		return {"error": save_error}
@@ -649,6 +658,43 @@ func set_custom_look(look: Dictionary) -> String:
 		return str(result["error"])
 	avatar_changed.emit(Avatar.CUSTOM_KIND)
 	return ""
+
+
+## The outfits saved in the wardrobe (cleaned copies).
+func get_outfits() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for entry: Variant in clean_outfits(_settings.get("outfits", [])):
+		result.append(entry as Dictionary)
+	return result
+
+
+## Saves the wardrobe's outfits. Returns "" or an error.
+func set_outfits(outfits: Array) -> String:
+	if outfits.size() > MAX_OUTFITS:
+		return "There is room for %d outfits." % MAX_OUTFITS
+	var result: Dictionary = save_user_settings({"outfits": outfits})
+	return str(result["error"]) if result.has("error") else ""
+
+
+## Keeps the well-formed outfits: a name, a body frame and the clothes of a
+## look (CharacterLook.clothes_of).
+static func clean_outfits(raw: Variant) -> Array:
+	var result: Array = []
+	if not raw is Array:
+		return result
+	for entry: Variant in (raw as Array):
+		if result.size() >= MAX_OUTFITS:
+			break
+		if not entry is Dictionary:
+			continue
+		var outfit: Dictionary = entry
+		var outfit_name: String = str(outfit.get("name", "")).strip_edges().left(MAX_OUTFIT_NAME_LENGTH)
+		var frame: String = str(outfit.get("frame", ""))
+		if outfit_name == "" or not CharacterLook.FRAMES.has(frame) or not outfit.get("clothes") is Dictionary:
+			continue
+		var look: Dictionary = CharacterLook.clean((outfit["clothes"] as Dictionary).merged({"frame": frame}, true))
+		result.append({"name": outfit_name, "frame": frame, "clothes": CharacterLook.clothes_of(look)})
+	return result
 
 
 func get_setting_float(setting_name: String, fallback: float) -> float:
@@ -1528,6 +1574,9 @@ func _validated_settings(raw: Dictionary) -> Dictionary:
 	var custom_look: Variant = raw.get("custom_look", {})
 	if custom_look is Dictionary and not (custom_look as Dictionary).is_empty():
 		values["custom_look"] = CharacterLook.clean(custom_look)
+	var outfits: Variant = raw.get("outfits", [])
+	if outfits is Array:
+		values["outfits"] = clean_outfits(outfits)
 	return values
 
 
