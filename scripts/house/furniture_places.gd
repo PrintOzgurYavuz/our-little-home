@@ -1,9 +1,11 @@
 extends Node
 class_name FurniturePlaces
 ## Furnish: every furniture place in the house (the living-room sofa, a dining
-## chair, a pool lounger) can show its original piece or a library model of
-## the same kind. The original piece is only hidden, never removed, so
-## "Original" brings it back exactly.
+## chair, a pool lounger) shows a library model made in Blender. With no
+## choice kept, a place shows its default model (default_model: a well
+## fitting one of the house collection); the piece built in code is only a
+## fallback for kinds with no model at all (the staircase), and stays hidden
+## otherwise.
 ##
 ## A place is any Node3D in the group "furniture_place" with these metas:
 ##   place_id, place_kind, place_name, place_room, back_direction (Vector3, the
@@ -73,6 +75,8 @@ var _places: Dictionary = {}
 var _shown: Dictionary = {}
 ## place_id -> asset id previewed but not kept
 var _preview: Dictionary = {}
+## place_id -> its default model (default_model)
+var _defaults: Dictionary = {}
 ## place_id -> riders (Node3D) standing on it.
 var _riders: Dictionary = {}
 ## How much of its outline the last found top fills (about 0.79 for a round top).
@@ -559,7 +563,39 @@ func discard_preview() -> void:
 
 func _saved_or_original(place_id: String) -> String:
 	var saved: String = saved_choice(place_id)
-	return saved if saved != ORIGINAL and can_use(place_id, saved) else ORIGINAL
+	return saved if saved != ORIGINAL and can_use(place_id, saved) else default_model(place_id)
+
+
+## The model a place shows when nothing was chosen: one that fits it well,
+## from the house collection first; places of a kind in one room get the
+## same one (all the dining chairs match). "" only when the kind has no model.
+func default_model(place_id: String) -> String:
+	if has_place(place_id) and place_node(place_id).has_meta("original_asset"):
+		return ORIGINAL
+	if _defaults.has(place_id):
+		return str(_defaults[place_id])
+	var choices: Array[String] = candidates(place_id)
+	var result: String = ORIGINAL
+	# A piece that is a library model already (the Christmas pieces) stays.
+	if not choices.is_empty() and not place_node(place_id).has_meta("original_asset"):
+		var node: Node3D = place_node(place_id)
+		var footprint: Vector3 = node.get_meta("footprint", Vector3.ONE)
+		var fit_mode: String = str(kind_rule(place_kind(place_id)).get("fit", "fit"))
+		var good: Array[String] = []
+		for asset_id: String in choices:
+			if fit_scale(asset_id, footprint, facing_for(place_id, asset_id), fit_mode) >= 0.85:
+				good.append(asset_id)
+		if good.is_empty():
+			good = choices
+		var core: Array[String] = []
+		for asset_id: String in good:
+			if style_of(asset_id) == "core":
+				core.append(asset_id)
+		var pool: Array[String] = core if not core.is_empty() else good
+		var key: String = place_kind(place_id) + "|" + str(node.get_meta("place_room", ""))
+		result = pool[absi(hash(key)) % mini(pool.size(), 4)]
+	_defaults[place_id] = result
+	return result
 
 
 func _on_choices_changed(place_id: String) -> void:

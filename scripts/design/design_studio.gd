@@ -779,7 +779,6 @@ func _fill_models() -> void:
 	grid.add_theme_constant_override("v_separation", 8)
 	_tab_content.add_child(grid)
 	var current: String = places.current_choice(place_id)
-	grid.add_child(_model_tile(place_id, "", "Original", current == ""))
 	for asset_id: String in models:
 		if _style_filter != "" and FurniturePlaces.style_of(asset_id) != _style_filter:
 			continue
@@ -895,13 +894,6 @@ func _fill_room_styles() -> void:
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	_tab_content.add_child(grid)
-	var originals: Array[String] = []
-	for place_id: String in current_room.get("places", []):
-		if ResourceLoader.exists(ORIGINALS_DIR + place_id + ".png"):
-			originals.append(ORIGINAL_PREFIX + place_id)
-		if originals.size() >= 3:
-			break
-	grid.add_child(_style_card("original", "Original pieces", originals if not originals.is_empty() else [""]))
 	for style: String in room_styles():
 		var examples: Array[String] = []
 		for place_id: String in current_room.get("places", []):

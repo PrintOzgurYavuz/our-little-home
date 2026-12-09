@@ -652,9 +652,18 @@ func screen_point_of(target: Dictionary) -> Vector2:
 	if first:
 		return Vector2(-1.0, -1.0)
 	var point: Vector3 = box.get_center()
-	if key.begins_with("place:"):
-		point.y = box.position.y + box.size.y * 0.7
-	return _camera.unproject_position(point)
+	if not key.begins_with("place:"):
+		return _camera.unproject_position(point)
+	# A point on the piece itself: a lounger's middle is air above its seat.
+	var first_try: Vector2 = Vector2(-1.0, -1.0)
+	for height: float in [0.7, 0.5, 0.3, 0.85, 0.15]:
+		point.y = box.position.y + box.size.y * height
+		var screen: Vector2 = _camera.unproject_position(point)
+		if first_try.x < 0.0:
+			first_try = screen
+		if key_of(pick(screen)) == key:
+			return screen
+	return first_try
 
 
 # --- Highlight ------------------------------------------------------------------

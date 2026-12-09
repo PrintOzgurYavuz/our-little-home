@@ -132,9 +132,8 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 		if not studio._finish_icon(str(entry["id"])).resource_path.ends_with("finishes/%s.png" % entry["id"]):
 			missing.append(str(entry["id"]))
 	_check(missing.is_empty(), "Every wall and floor finish should show a piece of itself (missing %s)." % ", ".join(missing))
-	# The original piece shows its own picture, not a placeholder.
-	var original_tile: Button = studio.find_child("Model_original", true, false) as Button
-	_check(original_tile != null and original_tile.icon != null and original_tile.icon.resource_path.ends_with("originals/sofa.png"), "The sofa's Original tile should show the original sofa (got %s)." % (original_tile.icon.resource_path if original_tile != null and original_tile.icon != null else "nothing"))
+	# Only Blender models are offered: no tile for the piece built in code.
+	_check(studio.find_child("Model_original", true, false) == null, "The sofa should not offer the piece built in code.")
 	studio._on_tab("materials")
 	var original_swatches: Array[Node] = studio.find_children("Swatch_Original", "Button", true, false)
 	var stripes: Texture2D = studio._stripes()
@@ -154,7 +153,7 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	var with_slots: int = 0
 	var without: Array[String] = []
 	for place_id: String in studio.places.place_ids():
-		var piece: CustomizableObject = studio.places.materials_object(place_id)
+		var piece: CustomizableObject = studio.places.materials_object(place_id) if studio.places.shown_choice(place_id) == "" else studio.places.customizable_at(place_id)
 		if piece != null and not piece.slot_ids().is_empty():
 			with_slots += 1
 		else:
@@ -163,8 +162,8 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	_check(without.is_empty(), "Every original piece should offer surfaces (without: %s)." % ", ".join(without))
 
 	# The original sofa's own fabric can change too (no library model needed).
-	var original: CustomizableObject = studio.places.materials_object("sofa")
-	_check(original != null and original.object_id == "sofa:original" and not original.slot_ids().is_empty(), "The original sofa should offer its own surfaces.")
+	var original: CustomizableObject = studio.places.customizable_at("sofa")
+	_check(original != null and original.object_id == "sofa:%s" % studio.places.default_model("sofa") and not original.slot_ids().is_empty(), "The default sofa should offer its own surfaces.")
 	if original != null and not original.slot_ids().is_empty():
 		var original_slot: String = original.slot_ids()[0]
 		var before: Material = original.shown_material(original_slot)
@@ -207,6 +206,7 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 
 	# Compare: hold shows the saved look, letting go brings every change back.
 	var compare_models: Array[String] = studio.places.candidates("sofa")
+	compare_models.erase(studio.places.default_model("sofa"))
 	var original_sofa: CustomizableObject = studio.places.materials_object("sofa")
 	if not compare_models.is_empty():
 		studio.choose_model("sofa", compare_models[0])
@@ -222,9 +222,9 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 		studio.choose_finish("living", "walls", compare_wall)
 		var waiting: int = studio.pending_count()
 		studio.set_comparing(true)
-		_check(studio.comparing and studio.places.shown_choice("sofa") == "", "Comparing should show the saved (original) sofa.")
+		_check(studio.comparing and studio.places.shown_choice("sofa") == studio.places.default_model("sofa"), "Comparing should show the saved (default) sofa.")
 		_check(studio.pending_count() == waiting, "Comparing should not lose the waiting changes.")
-		_check(studio.places.materials_object("sofa") == original_sofa, "Comparing should show the original sofa's surfaces.")
+		_check(studio.places.customizable_at("sofa") != null and studio.places.customizable_at("sofa").asset_id == studio.places.default_model("sofa"), "Comparing should show the default sofa's surfaces.")
 		studio.set_comparing(false)
 		_check(studio.places.shown_choice("sofa") == compare_models[0], "Letting go should bring the chosen sofa back.")
 		if compare_material != "":
@@ -232,10 +232,11 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 		_check(studio._finish_choice("living")["wall"] == compare_wall, "Letting go should bring the wall finish back.")
 		_check(studio.pending_count() == waiting, "After comparing the same changes should wait (%d, was %d)." % [studio.pending_count(), waiting])
 		studio.discard_changes()
-		_check(studio.pending_count() == 0 and studio.places.shown_choice("sofa") == "", "Discard after comparing should clear everything.")
+		_check(studio.pending_count() == 0 and studio.places.shown_choice("sofa") == studio.places.default_model("sofa"), "Discard after comparing should clear everything.")
 
 	# Model: preview, discard, preview again, then apply.
 	var models: Array[String] = studio.places.candidates("sofa")
+	models.erase(studio.places.default_model("sofa"))
 	_check(not models.is_empty(), "The sofa should have library models.")
 	if models.is_empty():
 		return
@@ -244,7 +245,7 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	_check(SaveManager.get_furniture_choice("sofa") == "", "Nothing should be saved before Apply.")
 	_check(studio.pending_count() == 1, "One change should wait.")
 	studio.discard_changes()
-	_check(studio.places.shown_choice("sofa") == "" and studio.pending_count() == 0, "Discard should bring the original back.")
+	_check(studio.places.shown_choice("sofa") == studio.places.default_model("sofa") and studio.pending_count() == 0, "Discard should bring the default back.")
 	studio.choose_model("sofa", models[0])
 	await get_tree().process_frame
 	await get_tree().physics_frame
@@ -455,7 +456,7 @@ func _check_garden_zones(studio: DesignStudio) -> void:
 	_check(cushion != null and not cushion.is_visible_in_tree(), "The bench cushions should go with the original benches.")
 	places.discard_preview()
 	await get_tree().process_frame
-	_check(cushion != null and cushion.is_visible_in_tree(), "Discarding should bring the benches and cushions back.")
+	_check(cushion != null and not cushion.is_visible_in_tree() and places.shown_choice("pergola_table") == places.default_model("pergola_table"), "Discarding should bring the default table back (the code benches stay hidden).")
 
 
 ## A shared-home change can rebuild a model while the room view is open, so

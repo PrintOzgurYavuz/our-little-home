@@ -84,7 +84,9 @@ func _check_places() -> void:
 		if _places.candidates(place_id).is_empty() and not materials_only:
 			empty.append(place_id)
 		_check(_places.place_room(place_id) != "", "Place '%s' must be in a room." % place_id)
-		_check(_places.shown_choice(place_id) == "", "Place '%s' must start with its original piece." % place_id)
+		_check(_places.shown_choice(place_id) == _places.default_model(place_id), "Place '%s' must start with its default model." % place_id)
+		if not materials_only and not _places.place_node(place_id).has_meta("original_asset") and not _places.candidates(place_id).is_empty():
+			_check(_places.shown_choice(place_id) != "", "Place '%s' must show a Blender model, not the piece built in code." % place_id)
 	_check(empty.is_empty(), "Places without any model that fits: %s" % ", ".join(empty))
 	# The staircase is a piece of the entrance hall whose surfaces change.
 	_check("staircase" in _places.places_in_room("hall"), "The stairs should be a piece of the entrance hall.")
@@ -105,9 +107,10 @@ func _check_places() -> void:
 func _check_swap() -> void:
 	var sofa: Node3D = _places.place_node("sofa")
 	var base: Node3D = sofa.get_node_or_null("Model")
-	_check(base != null and base.visible, "The sofa starts with its KayKit model.")
+	_check(base != null and not base.visible and _places.shown_choice("sofa") != "", "The sofa starts with a library model, the old piece hidden.")
+	var default_sofa: String = _places.default_model("sofa")
 	var candidates: Array[String] = _places.candidates("sofa")
-	var choice: String = "sofa_boho_01" if "sofa_boho_01" in candidates else candidates[0]
+	var choice: String = "sofa_boho_01" if "sofa_boho_01" in candidates and default_sofa != "sofa_boho_01" else (candidates[1] if candidates[0] == default_sofa else candidates[0])
 	_check(_places.preview("sofa", choice) == "", "Previewing a sofa model must work.")
 	_check(not base.visible, "The original sofa must be hidden while a model is shown.")
 	var object: CustomizableObject = _places.customizable_at("sofa")
@@ -127,7 +130,7 @@ func _check_swap() -> void:
 	_check(_places.preview("no_such_place", choice) != "", "An unknown place must be refused.")
 	_check(_places.has_unsaved_changes(), "A preview is an unsaved change.")
 	_places.discard_preview()
-	_check(base.visible and _places.customizable_at("sofa") == null, "Discarding must bring the original back.")
+	_check(not base.visible and _places.shown_choice("sofa") == default_sofa and _places.customizable_at("sofa") != null, "Discarding must bring the default model back.")
 	_check(not _places.has_unsaved_changes(), "Nothing is unsaved after discarding.")
 	# Decor: the lamp on the study desk moves with the desk top; the bedding of
 	# the girl's bed is hidden under a library bed.
@@ -154,8 +157,8 @@ func _check_swap() -> void:
 	var duvet: Node3D = _places.place_node("bed_girl").get_node_or_null("Duvet")
 	_check(duvet != null and not duvet.visible, "The girl's duvet must hide under a library bed.")
 	_places.discard_preview()
-	_check(absf(first.position.y - float(first.get_meta("furnish_home_y"))) < 0.001, "Desk dressing must return with the original desk.")
-	_check(duvet == null or duvet.visible, "The duvet must return with the original bed.")
+	_check(_places.shown_choice("desk") == _places.default_model("desk"), "The desk must return to its default model.")
+	_check(duvet == null or not duvet.visible, "The duvet stays hidden under the default library bed.")
 	# Rugs spread over their place.
 	var rug: String = _places.candidates("rug_living")[0]
 	_places.preview("rug_living", rug)
@@ -198,11 +201,11 @@ func _check_saving() -> void:
 		_places.discard_preview()
 	# A saved change from elsewhere (sync, another panel) updates the house.
 	_check(SaveManager.set_furniture_choice("armchair_w", "") == "", "Clearing a place must save.")
-	_check(_places.shown_choice("armchair_w") == "", "A cleared place shows its original piece.")
+	_check(_places.shown_choice("armchair_w") == _places.default_model("armchair_w"), "A cleared place shows its default model.")
 	_check(not (JSON.parse_string(FileAccess.get_file_as_string(TEST_FILE))["places"] as Dictionary).has("armchair_w"), "A cleared place leaves the file.")
 	# A saved model that no longer suits the place is ignored but kept.
 	SaveManager.set_furniture_choice("chair_d2", "bed_double_01")
-	_check(_places.shown_choice("chair_d2") == "", "A saved model that does not suit the place shows the original.")
+	_check(_places.shown_choice("chair_d2") == _places.default_model("chair_d2"), "A saved model that does not suit the place shows the default.")
 	_check(SaveManager.get_furniture_choice("chair_d2") == "bed_double_01", "It stays in the file for a newer game.")
 	SaveManager.set_furniture_choices({"chair_d1": "", "chair_d2": ""})
 	await get_tree().process_frame
@@ -265,6 +268,7 @@ func _check_outdoor() -> void:
 		return
 	var frame: StaticBody3D = lounger.find_child("Lounger", false, false) as StaticBody3D
 	_check(frame != null, "The original lounger moved under its place.")
+	_check(frame != null and not frame.visible, "The lounger built in code stays hidden under its default model.")
 	var model: String = _places.candidates("pool_lounger_1")[0]
 	_places.preview("pool_lounger_1", model)
 	_check(frame != null and not frame.visible, "The original lounger hides under a library model.")
@@ -272,18 +276,18 @@ func _check_outdoor() -> void:
 	var bounds: AABB = _world_bounds(_places.customizable_at("pool_lounger_1"))
 	_check(bounds.size.x > bounds.size.z, "A library lounger lies along the deck like the original (%s)." % bounds.size)
 	_places.discard_preview()
-	_check(frame.visible, "The original lounger comes back.")
+	_check(not frame.visible and _places.shown_choice("pool_lounger_1") == _places.default_model("pool_lounger_1"), "The default lounger comes back.")
 	await get_tree().process_frame
 	# The pergola's own table has built-in benches; another table gets chairs.
 	var pergola: Node3D = _places.place_node("pergola_table")
 	var seats: Array[Node] = pergola.find_children("ExtraSeat_*", "", false, false) if pergola != null else []
 	_check(seats.size() == 4, "The pergola table should carry four extra chairs (%d)." % seats.size())
-	_check(seats.all(func(seat: Node) -> bool: return not (seat as Node3D).visible), "Extra chairs stay away under the original table.")
+	_check(seats.filter(func(seat: Node) -> bool: return (seat as Node3D).visible).size() >= 2, "The default table has chairs around it.")
 	_places.preview("pergola_table", "garden_table_02")
 	var shown: int = seats.filter(func(seat: Node) -> bool: return (seat as Node3D).visible).size()
 	_check(shown >= 2, "A chosen table should get chairs around it (%d shown)." % shown)
 	_places.discard_preview()
-	_check(seats.all(func(seat: Node) -> bool: return not (seat as Node3D).visible), "The extra chairs go away with the original table.")
+	_check(seats.filter(func(seat: Node) -> bool: return (seat as Node3D).visible).size() >= 2, "The default table keeps its chairs.")
 	await get_tree().process_frame
 
 
