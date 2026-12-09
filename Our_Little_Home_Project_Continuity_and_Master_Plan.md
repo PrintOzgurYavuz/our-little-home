@@ -3217,3 +3217,27 @@ the slim and the heavy build.
     (262aee6) and pushed with butler to `printozguryavuz/our-little-home`
     channels `windows` and `mac` as 0.3.0 (previous: 0.2.0). Both builds
     processed successfully. Only the publishable Supabase key ships.
+
+### 9 December 2026 --- Wardrobe doors open again; a wide wardrobe in the parents' room
+
+Owner: the wardrobes' doors no longer open, and the parents' wardrobe is
+far too small; that room should get its own wardrobe.
+
+-   Cause: the built-in wardrobe (with hinged doors) was replaced by
+    library models, which are one mesh. The library now keeps the door
+    leaves of every wardrobe apart as well (`Asset.door_leaves` in
+    olh_kit.py finds tall front pieces by column, with their mouldings,
+    mirrors and handles; the hinge goes on the side away from the handle).
+    They are exported to `assets/models/furniture/doors/<id>_doors.glb`
+    and listed in the manifest as `"doors": {"res_path", "swing"}`; the
+    model itself is unchanged.
+-   FurniturePlaces adds a `WardrobeFrame` (the model's own space) with a
+    hidden `DoorHinge<n>` per leaf. The wardrobe screen takes the hinges of
+    the visible wardrobe, hides the model while open, shows the leaves
+    (dressed in the model's chosen materials) and the inside, swings them,
+    and puts the model back after closing.
+-   New family `wardrobe_wide` (families/master_wardrobes.py): six 2.5 m
+    wardrobes (white with mirrors, oak shaker, walnut five-door, grey
+    handleless, sage panelled, black with smoked glass). The parents'
+    wardrobe place is kind `wardrobe_wide` and offers only these.
+-   tests/wardrobe_doors_test, tools/wardrobe_doors_shot.

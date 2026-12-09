@@ -25,7 +25,7 @@ PREVIEW_DIR = os.path.join(PROJECT, "docs", "asset_previews")
 
 import olh_kit  # noqa: E402
 
-FAMILY_MODULES = ["cameras", "living", "kitchen", "bedroom", "decor", "outdoor", "home_extras", "bath_garden", "props", "party_home", "style_minimalist", "style_scandinavian", "style_midcentury", "style_industrial", "style_rustic", "style_bohemian", "style_luxury", "style_classic", "style_vintage", "style_retro", "decor_extras", "home_fixed", "christmas", "kids_rooms", "town"]
+FAMILY_MODULES = ["cameras", "living", "kitchen", "bedroom", "decor", "outdoor", "home_extras", "bath_garden", "props", "party_home", "style_minimalist", "style_scandinavian", "style_midcentury", "style_industrial", "style_rustic", "style_bohemian", "style_luxury", "style_classic", "style_vintage", "style_retro", "decor_extras", "home_fixed", "christmas", "kids_rooms", "town", "master_wardrobes"]
 
 
 def all_families():
@@ -90,6 +90,18 @@ def export_glb(obj, path):
         other.select_set(False)
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True,
+                              export_apply=True, export_yup=True, export_materials="EXPORT",
+                              export_cameras=False, export_lights=False, export_extras=False)
+
+
+def export_objects(objects, path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    for other in bpy.context.view_layer.objects:
+        other.select_set(False)
+    for obj in objects:
+        obj.select_set(True)
+    bpy.context.view_layer.objects.active = objects[0]
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True,
                               export_apply=True, export_yup=True, export_materials="EXPORT",
                               export_cameras=False, export_lights=False, export_extras=False)
@@ -182,8 +194,17 @@ def build_family(family, render=True):
         coll = bpy.data.collections.new(variant["id"])
         scene.collection.children.link(coll)
         asset = olh_kit.Asset(variant["id"])
+        asset.split_doors = family.get("type", family["family"]) in ("wardrobe", "wardrobe_wide")
         variant["build"](asset)
         obj = asset.finish(coll, family.get("smooth_angle", 40.0))
+        doors = {}
+        if asset.door_objects:
+            doors_rel = "assets/models/%s/doors/%s_doors.glb" % (family["category"], variant["id"])
+            export_objects([o for o, _ in asset.door_objects], os.path.join(PROJECT, doors_rel))
+            doors = {"res_path": "res://" + doors_rel, "swing": [s for _, s in asset.door_objects]}
+            for leaf_obj, _ in asset.door_objects:
+                leaf_obj.hide_render = True
+            obj.select_set(False)
         report = validate(obj, family)
         glb_rel = "assets/models/%s/%s.glb" % (family["category"], variant["id"])
         export_glb(obj, os.path.join(PROJECT, glb_rel))
@@ -215,6 +236,8 @@ def build_family(family, render=True):
             "notes": variant.get("notes", family.get("notes", "")),
             "anchors": asset.anchors or variant.get("anchors", family.get("anchors", {})),
         })
+        if doors:
+            entries[-1]["doors"] = doors
         status = "OK" if not report["issues"] else "ISSUES " + "; ".join(report["issues"])
         print("[olh] %-26s %s tris=%s dims=%s" % (variant["id"], status, report.get("tris"), report.get("dims")))
     preview_rel = "docs/asset_previews/%s.jpg" % family["family"]

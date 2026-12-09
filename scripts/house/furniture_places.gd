@@ -1153,7 +1153,53 @@ func _add_choice(node: Node3D, place_id: String, asset_id: String) -> float:
 		forward = -center.z - target_depth / 2.0 + bounds.size.z * scale.z / 2.0
 	object.position = Vector3(-center.x, lift, forward)
 	holder.add_child(object)
+	_add_wardrobe_doors(holder, object, asset_id)
 	return bounds.size.y * scale.y
+
+
+## A wardrobe model whose door leaves were kept apart (the asset's "doors"):
+## a frame in the model's own space (origin bottom centre, front +Z) with a
+## hinge per leaf. The leaves stay hidden; the wardrobe screen shows them,
+## hides the model ("carcass") and swings them open.
+func _add_wardrobe_doors(holder: Node3D, object: Node3D, asset_id: String) -> void:
+	var entry: Dictionary = ASSET_CATALOG.get_entry(asset_id)
+	var doors: Dictionary = entry.get("doors", {})
+	var size: Array = entry.get("size_m", [])
+	if doors.is_empty() or size.size() < 3 or not ResourceLoader.exists(str(doors.get("res_path", ""))):
+		return
+	var scene: PackedScene = load(str(doors["res_path"])) as PackedScene
+	if scene == null:
+		return
+	var swings: Array = doors.get("swing", [])
+	var frame: Node3D = Node3D.new()
+	frame.name = "WardrobeFrame"
+	frame.transform = object.transform
+	frame.set_meta("wardrobe_size", Vector3(float(size[0]), float(size[2]), float(size[1])))
+	frame.set_meta("carcass", object)
+	holder.add_child(frame)
+	var leaves: Node3D = scene.instantiate() as Node3D
+	var found: Array[Node] = leaves.find_children("Door*", "MeshInstance3D", true, false)
+	found.sort_custom(func(a: Node, b: Node) -> bool: return String(a.name).naturalnocasecmp_to(String(b.name)) < 0)
+	for index: int in found.size():
+		var leaf: MeshInstance3D = found[index]
+		# The leaf's node sits at its hinge.
+		var at: Transform3D = Transform3D.IDENTITY
+		var walk: Node = leaf
+		while walk != leaves and walk is Node3D:
+			at = (walk as Node3D).transform * at
+			walk = walk.get_parent()
+		var hinge: Node3D = Node3D.new()
+		hinge.name = "DoorHinge%d" % index
+		hinge.position = at.origin
+		hinge.set_meta("swing", float(swings[index]) if index < swings.size() else 1.0)
+		hinge.set_meta("model_door", true)
+		hinge.visible = false
+		frame.add_child(hinge)
+		leaf.owner = null
+		leaf.get_parent().remove_child(leaf)
+		leaf.transform = Transform3D(at.basis, Vector3.ZERO)
+		hinge.add_child(leaf)
+	leaves.free()
 
 
 func _bounds_of(node: Node, parent_transform: Transform3D, is_root: bool = true) -> AABB:

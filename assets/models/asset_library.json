@@ -39714,6 +39714,9 @@
    "id": "wardrobe_01",
    "name": "Oak wardrobe",
    "family": "wardrobe",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "core",
    "category": "furniture",
    "room": "bedrooms",
    "replaces": "wardrobe_master (as two units), wardrobe_girl, wardrobe_boy",
@@ -39744,6 +39747,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_01_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -39753,6 +39763,9 @@
    "id": "wardrobe_02",
    "name": "Painted armoire",
    "family": "wardrobe",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "core",
    "category": "furniture",
    "room": "bedrooms",
    "replaces": "wardrobe_master (as two units), wardrobe_girl, wardrobe_boy",
@@ -39784,6 +39797,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_02_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -39793,6 +39813,9 @@
    "id": "wardrobe_03",
    "name": "Open walnut wardrobe",
    "family": "wardrobe",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "core",
    "category": "furniture",
    "room": "bedrooms",
    "replaces": "wardrobe_master (as two units), wardrobe_girl, wardrobe_boy",
@@ -39840,6 +39863,9 @@
    "id": "wardrobe_04",
    "name": "Oak rattan wardrobe",
    "family": "wardrobe",
+   "group": "bedroom",
+   "type": "wardrobe",
+   "style": "core",
    "category": "furniture",
    "room": "bedrooms",
    "replaces": "wardrobe_master (as two units), wardrobe_girl, wardrobe_boy",
@@ -39871,6 +39897,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_04_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -39914,6 +39947,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_boho_01_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -39957,6 +39997,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_boho_02_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40000,6 +40047,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_boho_03_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_boho.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40041,6 +40095,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_classic_01_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40082,6 +40143,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_classic_02_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40123,6 +40191,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_classic_03_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_classic.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40165,6 +40240,14 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_industrial_01_doors.glb",
+    "swing": [
+     -1,
+     -1,
+     -1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40255,6 +40338,14 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_industrial_03_doors.glb",
+    "swing": [
+     -1,
+     -1,
+     -1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_industrial.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40299,6 +40390,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_kids_boy_01_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_kids_boy.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40345,6 +40443,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_kids_boy_02_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_kids_boy.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40389,6 +40494,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_kids_girl_01_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_kids_girl.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40434,6 +40546,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_kids_girl_02_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_kids_girl.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40477,6 +40596,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_luxury_01_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40519,6 +40645,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_luxury_02_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40562,6 +40695,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_luxury_03_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_luxury.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40604,6 +40744,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_midcentury_01_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40646,6 +40793,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_midcentury_02_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40688,6 +40842,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_midcentury_03_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_midcentury.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40730,6 +40891,14 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_minimal_01_doors.glb",
+    "swing": [
+     -1,
+     1,
+     -1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40772,6 +40941,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_minimal_02_doors.glb",
+    "swing": [
+     1,
+     -1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40813,6 +40989,14 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_minimal_03_doors.glb",
+    "swing": [
+     -1,
+     1,
+     -1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_minimal.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40857,6 +41041,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_retro_01_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_retro.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40899,6 +41090,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_retro_02_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_retro.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40943,6 +41141,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_retro_03_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_retro.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -40984,6 +41189,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_rustic_01_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -41067,6 +41279,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_rustic_03_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_rustic.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -41108,6 +41327,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_scandi_01_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -41149,6 +41375,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_scandi_02_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -41190,6 +41423,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_scandi_03_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_scandi.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -41233,6 +41473,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_vintage_01_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -41276,6 +41523,13 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_vintage_02_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_vintage.jpg",
    "validation": {
     "blender_reimport": "ok"
@@ -41319,7 +41573,324 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_vintage_03_doors.glb",
+    "swing": [
+     -1,
+     1
+    ]
+   },
    "preview": "docs/asset_previews/wardrobe_vintage.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_wide_01",
+   "name": "White mirror wardrobe",
+   "family": "wardrobe_wide",
+   "group": "bedroom",
+   "type": "wardrobe_wide",
+   "style": "core",
+   "category": "furniture",
+   "room": "master",
+   "replaces": "wardrobe_master",
+   "priority": 2,
+   "description": "Four white doors, the middle two mirrored, brass bar pulls.",
+   "blend": "assets/blender/furniture/wardrobe_wide.blend",
+   "glb": "assets/models/furniture/wardrobe_wide_01.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_wide_01.glb",
+   "size_m": [
+    2.54,
+    0.605,
+    2.2
+   ],
+   "target_m": [
+    2.5,
+    0.6,
+    2.2
+   ],
+   "triangles": 1060,
+   "materials": [
+    "wood_dark",
+    "white_paint",
+    "brass",
+    "mirror"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_wide_01_doors.glb",
+    "swing": [
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "preview": "docs/asset_previews/wardrobe_wide.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_wide_02",
+   "name": "Oak shaker wardrobe",
+   "family": "wardrobe_wide",
+   "group": "bedroom",
+   "type": "wardrobe_wide",
+   "style": "core",
+   "category": "furniture",
+   "room": "master",
+   "replaces": "wardrobe_master",
+   "priority": 2,
+   "description": "Four oak shaker doors with black bar pulls on a dark plinth.",
+   "blend": "assets/blender/furniture/wardrobe_wide.blend",
+   "glb": "assets/models/furniture/wardrobe_wide_02.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_wide_02.glb",
+   "size_m": [
+    2.54,
+    0.605,
+    2.2
+   ],
+   "target_m": [
+    2.5,
+    0.6,
+    2.2
+   ],
+   "triangles": 1060,
+   "materials": [
+    "wood_dark",
+    "oak",
+    "metal_black"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_wide_02_doors.glb",
+    "swing": [
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "preview": "docs/asset_previews/wardrobe_wide.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_wide_03",
+   "name": "Walnut five-door wardrobe",
+   "family": "wardrobe_wide",
+   "group": "bedroom",
+   "type": "wardrobe_wide",
+   "style": "core",
+   "category": "furniture",
+   "room": "master",
+   "replaces": "wardrobe_master",
+   "priority": 2,
+   "description": "Five walnut doors, a mirror in the middle, brass pulls on a black plinth.",
+   "blend": "assets/blender/furniture/wardrobe_wide.blend",
+   "glb": "assets/models/furniture/wardrobe_wide_03.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_wide_03.glb",
+   "size_m": [
+    2.54,
+    0.605,
+    2.2
+   ],
+   "target_m": [
+    2.5,
+    0.6,
+    2.2
+   ],
+   "triangles": 1088,
+   "materials": [
+    "metal_black",
+    "wood_walnut",
+    "brass",
+    "mirror"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_wide_03_doors.glb",
+    "swing": [
+     -1,
+     1,
+     -1,
+     -1,
+     1
+    ]
+   },
+   "preview": "docs/asset_previews/wardrobe_wide.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_wide_04",
+   "name": "Grey handleless wardrobe",
+   "family": "wardrobe_wide",
+   "group": "bedroom",
+   "type": "wardrobe_wide",
+   "style": "core",
+   "category": "furniture",
+   "room": "master",
+   "replaces": "wardrobe_master",
+   "priority": 2,
+   "description": "Four matte grey doors with dark finger grooves, no cornice.",
+   "blend": "assets/blender/furniture/wardrobe_wide.blend",
+   "glb": "assets/models/furniture/wardrobe_wide_04.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_wide_04.glb",
+   "size_m": [
+    2.5,
+    0.577,
+    2.2
+   ],
+   "target_m": [
+    2.5,
+    0.6,
+    2.2
+   ],
+   "triangles": 600,
+   "materials": [
+    "charcoal",
+    "warm_grey"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_wide_04_doors.glb",
+    "swing": [
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "preview": "docs/asset_previews/wardrobe_wide.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_wide_05",
+   "name": "Sage panelled wardrobe",
+   "family": "wardrobe_wide",
+   "group": "bedroom",
+   "type": "wardrobe_wide",
+   "style": "core",
+   "category": "furniture",
+   "room": "master",
+   "replaces": "wardrobe_master",
+   "priority": 2,
+   "description": "Four sage doors with chalk panels, brass knobs and a white cornice.",
+   "blend": "assets/blender/furniture/wardrobe_wide.blend",
+   "glb": "assets/models/furniture/wardrobe_wide_05.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_wide_05.glb",
+   "size_m": [
+    2.54,
+    0.6,
+    2.2
+   ],
+   "target_m": [
+    2.5,
+    0.6,
+    2.2
+   ],
+   "triangles": 1268,
+   "materials": [
+    "wood_dark",
+    "deco_green",
+    "chalk_white",
+    "brass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_wide_05_doors.glb",
+    "swing": [
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "preview": "docs/asset_previews/wardrobe_wide.jpg",
+   "validation": {
+    "blender_reimport": "ok"
+   }
+  },
+  {
+   "id": "wardrobe_wide_06",
+   "name": "Black glass wardrobe",
+   "family": "wardrobe_wide",
+   "group": "bedroom",
+   "type": "wardrobe_wide",
+   "style": "core",
+   "category": "furniture",
+   "room": "master",
+   "replaces": "wardrobe_master",
+   "priority": 2,
+   "description": "Four black framed doors with smoked glass panes and gold pulls.",
+   "blend": "assets/blender/furniture/wardrobe_wide.blend",
+   "glb": "assets/models/furniture/wardrobe_wide_06.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_wide_06.glb",
+   "size_m": [
+    2.54,
+    0.605,
+    2.2
+   ],
+   "target_m": [
+    2.5,
+    0.6,
+    2.2
+   ],
+   "triangles": 1156,
+   "materials": [
+    "wood_black",
+    "metal_black",
+    "gold",
+    "smoked_glass"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "doors": {
+    "res_path": "res://assets/models/furniture/doors/wardrobe_wide_06_doors.glb",
+    "swing": [
+     -1,
+     1,
+     -1,
+     1
+    ]
+   },
+   "preview": "docs/asset_previews/wardrobe_wide.jpg",
    "validation": {
     "blender_reimport": "ok"
    }
@@ -47701,7 +48272,7 @@
    }
   }
  ],
- "generated": "2026-12-09 17:03",
+ "generated": "2026-12-09 20:27",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

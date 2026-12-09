@@ -708,6 +708,17 @@
    "decor": "keep",
    "anchor": "center",
    "wall": true
+  },
+  "wardrobe_wide": {
+   "name": "Wide wardrobe",
+   "families": [
+    "wardrobe_wide"
+   ],
+   "types": [
+    "wardrobe_wide"
+   ],
+   "fit": "fit",
+   "decor": "move"
   }
  },
  "places": {
@@ -876,7 +887,7 @@
    "name": "Right nightstand"
   },
   "wardrobe_master": {
-   "kind": "wardrobe",
+   "kind": "wardrobe_wide",
    "name": "Wardrobe"
   },
   "desk_master": {

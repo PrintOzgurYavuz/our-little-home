@@ -339,9 +339,16 @@ func _fade_to(alpha: float) -> void:
 static func _wardrobe_body(wardrobe: Node3D) -> Node3D:
 	if wardrobe == null:
 		return null
+	# The pieces shown: a hidden built-in wardrobe under a chosen model keeps
+	# its own hinges, so take the hinges of the visible one.
+	var fallback: Node3D = null
 	for node: Node in wardrobe.find_children("DoorHinge*", "Node3D", true, false):
-		return node.get_parent() as Node3D
-	return null
+		var body: Node3D = node.get_parent() as Node3D
+		if body != null and body.is_visible_in_tree():
+			return body
+		if fallback == null:
+			fallback = body
+	return fallback
 
 
 static func _flat(direction: Vector3) -> Vector3:
@@ -355,6 +362,14 @@ func _inside(show_it: bool) -> void:
 	if _body == null or not is_instance_valid(_body):
 		return
 	var carcass: Node3D = _body.get_node_or_null("Carcass") as Node3D
+	if carcass == null and _body.has_meta("carcass") and is_instance_valid(_body.get_meta("carcass")):
+		# A library model: hide it while its own door leaves swing.
+		carcass = _body.get_meta("carcass") as Node3D
+	for node: Node in _body.get_children():
+		if node.has_meta("model_door"):
+			(node as Node3D).visible = show_it
+			if show_it:
+				_match_leaf_materials(node as Node3D, carcass)
 	var inside: Node3D = _body.get_node_or_null("WardrobeInside") as Node3D
 	if show_it and inside == null:
 		inside = _build_inside()
@@ -362,6 +377,34 @@ func _inside(show_it: bool) -> void:
 		inside.visible = show_it
 	if carcass != null:
 		carcass.visible = not show_it
+
+
+## Door leaves wear what the model wears (its chosen colours and materials),
+## matched by material name.
+static func _match_leaf_materials(hinge: Node3D, model: Node3D) -> void:
+	if model == null:
+		return
+	var by_name: Dictionary = {}
+	for found: Node in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh_instance: MeshInstance3D = found
+		if mesh_instance.mesh == null:
+			continue
+		for surface: int in mesh_instance.mesh.get_surface_count():
+			var source: Material = mesh_instance.mesh.surface_get_material(surface)
+			if source == null:
+				continue
+			var shown: Material = mesh_instance.get_surface_override_material(surface)
+			if shown == null and mesh_instance.material_override != null:
+				shown = mesh_instance.material_override
+			by_name[source.resource_name] = shown if shown != null else source
+	for found: Node in hinge.find_children("*", "MeshInstance3D", true, false):
+		var leaf: MeshInstance3D = found
+		if leaf.mesh == null:
+			continue
+		for surface: int in leaf.mesh.get_surface_count():
+			var source: Material = leaf.mesh.surface_get_material(surface)
+			if source != null and by_name.has(source.resource_name):
+				leaf.set_surface_override_material(surface, by_name[source.resource_name])
 
 
 ## A hollow carcass with a shelf, a rail of hanging clothes, folded piles on

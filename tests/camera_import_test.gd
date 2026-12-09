@@ -14,6 +14,10 @@ var _camera: PhotoCamera
 var _player: PlayerController
 var _interaction: InteractionController
 var _memory_ui: MemoryUI
+## The house as built (no saved furniture or finishes): the player's own
+## choices must not stand between the test and the camera.
+const TEST_DIR: String = "user://cache/camera_import_test"
+var _saved_files: Array[String] = []
 
 
 func _ready() -> void:
@@ -35,6 +39,16 @@ func _run_tests() -> void:
 		get_tree().quit(1)
 		return
 
+	_saved_files = [SaveManager._furniture_file, SaveManager._object_materials_file, SaveManager._decor_file]
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(TEST_DIR))
+	for file_name: String in DirAccess.get_files_at(TEST_DIR):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_DIR.path_join(file_name)))
+	SaveManager._furniture_file = TEST_DIR.path_join("furniture_choices.json")
+	SaveManager._object_materials_file = TEST_DIR.path_join("object_materials.json")
+	SaveManager._decor_file = TEST_DIR.path_join("decor.json")
+	SaveManager._load_furniture_choices()
+	SaveManager._load_object_materials()
+	SaveManager._load_room_finishes()
 	_media_files_before = _media_file_names()
 	var image_directory_error: Error = DirAccess.make_dir_recursive_absolute(
 		ProjectSettings.globalize_path("user://cache")
@@ -199,6 +213,13 @@ func _finish() -> void:
 	_restore_file(SaveManager.DATA_FILE + ".bak", _memory_backup_snapshot)
 	_restore_file(SaveManager.DATA_FILE + ".tmp", _memory_temp_snapshot)
 	SaveManager._load_memories()
+	if not _saved_files.is_empty():
+		SaveManager._furniture_file = _saved_files[0]
+		SaveManager._object_materials_file = _saved_files[1]
+		SaveManager._decor_file = _saved_files[2]
+		SaveManager._load_furniture_choices()
+		SaveManager._load_object_materials()
+		SaveManager._load_room_finishes()
 	if _failures.is_empty():
 		print("Camera import tests passed.")
 	else:

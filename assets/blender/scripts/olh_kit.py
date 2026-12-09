@@ -458,7 +458,94 @@ class Asset:
     def tube(self, mat, points, radius, segments=8):
         return self.add(tube(points, radius, segments), mat)
 
+    def door_leaves(self):
+        """Finds the door leaves of a wardrobe among its parts: tall front
+        pieces (door slabs or the panels on them) grouped by column, with
+        everything else on their face (mouldings, mirrors, handles). Returns
+        [(part indices, hinge (x, y, z), swing)]; swing -1 when the leaf
+        lies to +X of its hinge (it opens towards the front either way)."""
+        boxes = []
+        for bm, _ in self.parts:
+            if not bm.verts:
+                boxes.append(None)
+                continue
+            lo = [min(v.co[i] for v in bm.verts) for i in range(3)]
+            hi = [max(v.co[i] for v in bm.verts) for i in range(3)]
+            boxes.append((lo, hi))
+        valid = [b for b in boxes if b]
+        if not valid:
+            return []
+        width = max(b[1][0] for b in valid) - min(b[0][0] for b in valid)
+        # The carcass: the biggest piece; its front face is where doors sit.
+        carcass = max(valid, key=lambda b: (b[1][0] - b[0][0]) * (b[1][1] - b[0][1]) * (b[1][2] - b[0][2]))
+        front = carcass[0][1]
+
+        def in_front(b):
+            return b[1][1] <= front + 0.035 and (b[1][0] - b[0][0]) < width * 0.8
+
+        columns = []
+        for index, b in enumerate(boxes):
+            if not b or not in_front(b):
+                continue
+            w, h = b[1][0] - b[0][0], b[1][2] - b[0][2]
+            if h < 0.5 or w < 0.15 or w > 1.0:
+                continue
+            for col in columns:
+                overlap = min(col["hi"][0], b[1][0]) - max(col["lo"][0], b[0][0])
+                if overlap > 0.5 * min(w, col["hi"][0] - col["lo"][0]):
+                    col["parts"].append(index)
+                    col["lo"] = [min(col["lo"][i], b[0][i]) for i in range(3)]
+                    col["hi"] = [max(col["hi"][i], b[1][i]) for i in range(3)]
+                    break
+            else:
+                columns.append({"parts": [index], "lo": list(b[0]), "hi": list(b[1])})
+        columns = [c for c in columns if c["hi"][2] - c["lo"][2] >= 0.7]
+        if len(columns) < 1:
+            return []
+        taken = set(i for c in columns for i in c["parts"])
+        handles = {id(c): [] for c in columns}
+        for index, b in enumerate(boxes):
+            if not b or index in taken or not in_front(b):
+                continue
+            cx, cz = (b[0][0] + b[1][0]) / 2, (b[0][2] + b[1][2]) / 2
+            for col in columns:
+                if col["lo"][0] - 0.005 <= cx <= col["hi"][0] + 0.005 and col["lo"][2] - 0.02 <= cz <= col["hi"][2] + 0.02:
+                    col["parts"].append(index)
+                    taken.add(index)
+                    if b[1][0] - b[0][0] < 0.06:
+                        handles[id(col)].append(cx)
+                    break
+        centre = (min(b[0][0] for b in valid) + max(b[1][0] for b in valid)) / 2
+        leaves = []
+        for col in columns:
+            mid = (col["lo"][0] + col["hi"][0]) / 2
+            grips = handles[id(col)]
+            handle_right = (sum(grips) / len(grips) > mid) if grips else (mid < centre)
+            hinge_x = col["lo"][0] if handle_right else col["hi"][0]
+            leaves.append((col["parts"], (hinge_x, front, col["lo"][2]), -1 if handle_right else 1))
+        return leaves
+
     def finish(self, collection, smooth_angle=40.0):
+        # Wardrobes also keep their door leaves apart (built into the
+        # model too; the game swings these copies when the wardrobe opens).
+        self.leaf_meshes = []
+        if getattr(self, "split_doors", False):
+            for parts, hinge, swing in self.door_leaves():
+                leaf = bmesh.new()
+                tmp = bpy.data.meshes.new("_leaf")
+                leaf_mats = []
+                for index in parts:
+                    bm, mat = self.parts[index]
+                    if mat not in leaf_mats:
+                        leaf_mats.append(mat)
+                    copy = bm.copy()
+                    for f in copy.faces:
+                        f.material_index = leaf_mats.index(mat)
+                    copy.to_mesh(tmp)
+                    leaf.from_mesh(tmp)
+                    copy.free()
+                bpy.data.meshes.remove(tmp)
+                self.leaf_meshes.append((leaf, leaf_mats, Vector(hinge), swing))
         mats = []
         total = bmesh.new()
         tmp = bpy.data.meshes.new("_tmp")
@@ -480,6 +567,22 @@ class Asset:
         bmesh.ops.translate(total, vec=offset, verts=total.verts)
         # Points the builder marked (a.anchors) move with the model.
         self.anchors = {k: [round(c + o, 3) for c, o in zip(v, offset)] for k, v in getattr(self, "anchors", {}).items()}
+        # Door leaves: objects placed at their hinge, the leaf around it.
+        self.door_objects = []
+        for number, (leaf, leaf_mats, hinge, swing) in enumerate(self.leaf_meshes):
+            at = hinge + offset
+            bmesh.ops.translate(leaf, vec=offset - at, verts=leaf.verts)
+            for f in leaf.faces:
+                f.smooth = True
+            leaf_mesh = bpy.data.meshes.new("Door%d" % number)
+            leaf.to_mesh(leaf_mesh)
+            leaf.free()
+            for name in leaf_mats:
+                leaf_mesh.materials.append(material(name))
+            leaf_obj = bpy.data.objects.new("Door%d" % number, leaf_mesh)
+            leaf_obj.location = at
+            collection.objects.link(leaf_obj)
+            self.door_objects.append((leaf_obj, swing))
         # Drop degenerate faces left by bevel clamps.
         bmesh.ops.dissolve_degenerate(total, dist=1e-6, edges=total.edges)
         tiny = [f for f in total.faces if f.calc_area() < 1e-9]
