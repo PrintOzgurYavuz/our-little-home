@@ -205,3 +205,8 @@ Kararları sana sormadan ben verdim. Beğenmediğin bir şey olursa değiştirir
   - Kapüşonlu üst gerçek kapüşonlu oldu: kapüşon, metal halkalı ipler, kanguru cebi.
   - Karakter yaratıcı ve gardırop ortak bir "butik" görünümüne geçti (UiStyle). Yaratıcıda Görünüm sekmesi eklendi; gardırop kategorileri mağaza adlarıyla (Complete styles, Outerwear, Headwear, Neckwear, Accessories).
   - Önce/sonra görüntüleri: `docs/renders/character_overhaul/`.
+- **9 Aralık, gece: Karakter yenilemesinin 2. kısmı: vücut baştan tasarlandı.**
+  - Vücut artık tüplerden değil, tek parça tasarlanmış bir formdan oluşuyor: omuz kuşağı, göğüs kafesi, bel, kalça, dirsek, diz ve bilek geçişleri yumuşak.
+  - Vücut ayarları eklendi: omuz, göğüs, bel, kalça, kol ve bacak (yapı ayarının yanında). Kıyafetler vücutla birlikte büyüyor; kalın yapıda bile palto ya da kazak içinden vücut görünmüyor.
+  - İnce, normal ve kalın yapı iki çerçevede önden, yandan, çaprazdan ve arkadan; yürürken, otururken ve çömelirken kontrol edildi (`docs/renders/character_overhaul/body_*`).
+  - Hazır karakterlerin hepsi yeni vücutla yeniden üretildi; testler geçiyor.

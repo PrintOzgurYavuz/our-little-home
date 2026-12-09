@@ -3124,3 +3124,55 @@ same eight looks: full bodies, faces and hands).
     shape keys). All ready-made characters, both creator files and the
     animation sets were rebuilt. Godot extracts each glb's fabric textures
     next to it (about 0.4 MB per character).
+
+### 9 December 2026 --- Character overhaul, part 2: a designed body
+
+The body is no longer a tube figure with bumps added: it is designed as one
+sculpted form (`assets/blender/scripts/anatomy.py`, used by
+build_characters.skin_body while DESIGNED_BODY is True; False brings the
+old skin body back). Before/after: `docs/renders/character_overhaul/`
+body_before*.png and body_after*.png, rendered by
+`tools/body_prototype_shot.tscn -- <folder> <prefix>`: both frames in a
+slim, the default and a heavy build, front, side, three-quarter and back,
+walking, sitting and crouching; and the fitting sheet with a fitted jumper,
+the hoodie with joggers, a shirt with a skirt and a coat over a jumper on
+the slim and the heavy build.
+
+-   Form: the torso is lofted from keyframed superellipse sections (width,
+    front and back depth, forward shift, squareness per height) with a
+    shoulder yoke that the arm comes out from under, a ribcage, a waist and
+    a pelvis per frame; neck, arms (deltoid, biceps, elbow, forearm, wrist)
+    and legs (thigh, knee, calf, ankle) are lofted the same way, with
+    Catmull-Rom curves through the keys so there are no steps; bust or
+    pecs, glutes, shoulder blades and the belly are soft volumes. Everything
+    is united by a fine voxel remesh, filleted at the joins (neck, armpits,
+    shoulder tops, crotch, hips, ankles, under the bust), cleaned to one
+    manifold shell, remeshed again at the game's density (about 15 000
+    quads per body) and finally rounded wherever the surface still folds
+    (_soften_creases finds the folds itself).
+-   Body sliders: shoulders, chest, waist, hips, arms and legs next to
+    build (CharacterLook.BODY_SLIDERS, one slider each in the creator's Body
+    tab). Each moves flesh over a region with smooth falloffs; torso, arms
+    and legs blend into each other over a few centimetres, so no slider
+    leaves a step where they meet; the build slider likewise scales out
+    from the nearby bones blended by distance. Clothes over a region move
+    the same way and a little further when the body grows (outer layers
+    such as coats, jackets and cardigans further again), so a fuller body
+    never shows through. Bones do not move: animations and seats are
+    unchanged. Missing slider values in old saves read as 0.
+-   Deformation: across the shoulder joint the flesh turns from the
+    shoulder bone to the upper arm over a band about 12 cm wide, so
+    lowering the arms rolls the shoulder round instead of leaving a corner.
+-   The clothing border cuts at the cuffs now cut only the forearm (the
+    plane used to slice the torso as well) and the five-sided faces they
+    leave are split.
+-   Size: shape-key movements under 0.2 mm are dropped and the exporter
+    stores sparse shape keys; the creator glbs are about 32-34 MB (13 MB
+    before, because every slider holds the denser body and the clothes that
+    follow it). The creator export retries when OneDrive holds the old file.
+-   SessionManager waits for its background sign-in thread when the game
+    quits (a test that quit while it still ran crashed on exit now and
+    then). The creator test no longer assumes the top is the body's first
+    material (the order of the body's materials is free).
+-   All ready-made characters and both creator files were rebuilt; the
+    test suite passes.

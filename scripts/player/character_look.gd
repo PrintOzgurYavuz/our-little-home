@@ -91,12 +91,16 @@ const FACE_SLIDERS: PackedStringArray = [
 const SLIDERS: PackedStringArray = [
 	"head_size", "face_width", "jaw", "eye_size", "eye_spacing", "eye_height",
 	"brow_tilt", "nose_width", "nose_size", "lips", "smile", "ears", "build",
+	"shoulders", "chest", "waist", "hips", "arms", "legs",
 ]
+## The body sliders shown on the creator's Body tab (after height).
+const BODY_SLIDERS: PackedStringArray = ["build", "shoulders", "chest", "waist", "hips", "arms", "legs"]
 const SLIDER_LABELS: Dictionary = {
 	"head_size": "Head size", "face_width": "Face width", "jaw": "Jaw", "eye_size": "Eye size",
 	"eye_spacing": "Eye spacing", "eye_height": "Eye height", "brow_tilt": "Brows",
 	"nose_width": "Nose width", "nose_size": "Nose length", "lips": "Lips", "smile": "Smile",
-	"ears": "Ears", "build": "Build",
+	"ears": "Ears", "build": "Build", "shoulders": "Shoulders", "chest": "Chest", "waist": "Waist",
+	"hips": "Hips", "arms": "Arms", "legs": "Legs",
 }
 const COLOUR_KEYS: PackedStringArray = ["skin", "hair", "eyes", "lips", "top", "bottom", "shoes", "jacket", "hat", "scarf", "accent", "gloves"]
 ## Colours of the extra clothes when a look does not say (older looks, presets).

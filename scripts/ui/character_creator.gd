@@ -313,7 +313,8 @@ func _build_body_tab(box: VBoxContainer) -> void:
 	box.add_child(_heading("Body"))
 	box.add_child(_choice_row("frame", CharacterLook.FRAMES, CharacterLook.FRAME_LABELS))
 	_height = _slider_row(box, "Height", func(value: float) -> void: set_value("height", value))
-	_sliders["build"] = _slider_row(box, "Build", func(value: float) -> void: set_value("shapes/build", value))
+	for key: String in CharacterLook.BODY_SLIDERS:
+		_sliders[key] = _slider_row(box, str(CharacterLook.SLIDER_LABELS[key]), func(value: float) -> void: set_value("shapes/" + key, value))
 
 
 func _build_face_tab(box: VBoxContainer) -> void:

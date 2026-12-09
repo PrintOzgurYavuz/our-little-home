@@ -574,9 +574,22 @@ func _in_background(call: Callable) -> String:
 	var thread: Thread = Thread.new()
 	if thread.start(call) != OK:
 		return str(call.call())
+	_threads.append(thread)
 	while thread.is_alive():
 		await get_tree().process_frame
+	_threads.erase(thread)
 	return str(thread.wait_to_finish())
+
+
+## Threads still running; quitting waits for them (a Thread freed while it
+## runs crashes the engine on exit).
+var _threads: Array[Thread] = []
+
+
+func _exit_tree() -> void:
+	for thread: Thread in _threads:
+		thread.wait_to_finish()
+	_threads.clear()
 
 
 func _clear_saved_session() -> String:

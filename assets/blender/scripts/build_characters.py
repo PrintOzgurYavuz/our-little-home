@@ -376,7 +376,18 @@ def skin_body(kind):
     return _SKIN_CACHE[kind].copy()
 
 
+# The designed body (anatomy.py); False goes back to the stick-figure skin.
+DESIGNED_BODY = True
+
+
 def _make_skin_body(kind):
+    if DESIGNED_BODY:
+        sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+        import anatomy
+        nodes, _ = body_plan(kind)
+        bm = anatomy.make_body(kind, nodes)
+        cut_clothes_lines(bm, kind)
+        return bm
     nodes, edges = body_plan(kind)
     # The modelled hand (build_hand) replaces the skin's hand: the skin goes
     # on past the wrist only as a thin stub that tapers into the palm, so
@@ -480,7 +491,13 @@ def cut_clothes_lines(bm, kind):
         wrist, up = _forearm(kind, side)
         for d in (CUFF_SKIN, CUFF_BAND):
             point = wrist + up * d
-            bmesh.ops.bisect_plane(bm, geom=geom(), plane_co=point, plane_no=up)
+            # Only the forearm: the plane would cut the torso too.
+            near = [f for f in bm.faces if (f.calc_center_median() - point).length < 0.09]
+            part = list({e for f in near for e in f.edges}) + list({v for f in near for v in f.verts}) + near
+            bmesh.ops.bisect_plane(bm, geom=part, plane_co=point, plane_no=up)
+    # The cuts leave five-sided faces; split them cleanly so no renderer
+    # folds them into dark creases.
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4], quad_method="BEAUTY", ngon_method="BEAUTY")
     bm.normal_update()
 
 
@@ -1107,6 +1124,35 @@ def build_armature(kind):
     return rig
 
 
+def _shoulder_blend(co, plan, weights):
+    """Across the shoulder joint the flesh turns from the shoulder bone to
+    the upper arm gradually: a band about 12 cm wide, measured along the
+    arm, instead of a hard switch where the nearest bone changes. Lowering
+    the arms then rolls the shoulder's cap round instead of leaving a
+    corner or a puff behind."""
+    for side in ("L", "R"):
+        shoulder, arm = "Shoulder." + side, "UpperArm." + side
+        if not (shoulder in weights or arm in weights):
+            continue
+        joint, elbow, _, _ = plan[arm]
+        axis = (elbow - joint).normalized()
+        along = (co - joint).dot(axis)
+        if along < -0.07 or along > 0.09:
+            continue
+        radial = ((co - joint) - axis * along).length
+        if radial > 0.15:
+            continue
+        u = min(1.0, max(0.0, (along + 0.05) / 0.12))
+        u = u * u * (3 - 2 * u)
+        total = sum(weights.values())
+        pair = (weights.get(shoulder, 0.0) + weights.get(arm, 0.0)) / total
+        blended = {n: w / total for n, w in weights.items() if n not in (shoulder, arm)}
+        blended[shoulder] = pair * (1 - u)
+        blended[arm] = pair * u
+        return {n: w for n, w in blended.items() if w > 1e-4}
+    return weights
+
+
 def assign_weights(obj, rig, kind, fixed):
     plan = bone_plan(kind)
     for name in plan:
@@ -1129,6 +1175,7 @@ def assign_weights(obj, rig, kind, fixed):
                 w = math.exp(-7.0 * (d - best))
                 if w > 0.08:
                     weights[name] = w
+            weights = _shoulder_blend(v.co, plan, weights)
         total = sum(weights.values())
         for name, w in weights.items():
             groups[name].add([v.index], w / total, "REPLACE")

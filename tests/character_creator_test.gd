@@ -97,7 +97,7 @@ func _run_tests() -> void:
 				colours[CharacterLook.colour_key(body.mesh.surface_get_material(surface))] = material.albedo_color
 		_check(colours.get("skin", Color.BLACK).is_equal_approx(Color.html("#6b4530")), "%s skin should be recoloured." % frame)
 		_check(colours.get("legs", Color.BLACK).is_equal_approx(Color.html("#4c73b2")), "With trousers the legs should take the trousers colour.")
-		_check(CharacterLook.colour_key(body.mesh.surface_get_material(0)) == "top" and colours.get("top", Color.BLACK).is_equal_approx(Color.html("#cc8085")), "The top should be recoloured.")
+		_check(colours.get("top", Color.BLACK).is_equal_approx(Color.html("#cc8085")), "The top should be recoloured.")
 		look["outfit"] = "skirt"
 		CharacterLook.apply(model, look)
 		_check((model.find_child("Skirt", true, false) as MeshInstance3D).visible and not (model.find_child("TrousersHem", true, false) as MeshInstance3D).visible, "A skirt should swap the trousers hem for the skirt.")

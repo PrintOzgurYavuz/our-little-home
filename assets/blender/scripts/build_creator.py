@@ -1430,32 +1430,152 @@ def morph(name, sign, co, tag, bones):
     if tag.startswith("ear.") and name == "ears":
         c = EAR_C[side]
         return c + (co - c) * (1.35 if sign > 0 else 0.75)
+    if name in BODY_MORPHS and tag in ("body", "skirt", "hem", "jacket", "scarf"):
+        if head_weight(co, "head") > 0.5 and tag == "body" and co.z > 1.45:
+            return co
+        moved = body_morph(name, sign, co, tag, bones)
+        if tag != "body" and sign > 0:
+            # Garments grow a little more than the skin under them, so a
+            # fuller body never shows through.
+            moved = co + (moved - co) * (1.6 if _BUILDING in OUTER_LAYERS else 1.35)
+        return moved
     if name == "build" and tag in ("body", "skirt", "hem", "jacket", "scarf"):
         if head_weight(co, "head") > 0.5 and tag == "body" and co.z > 1.45:
             return co
-        k = 1.16 if sign > 0 else 0.88
+        k = 1.2 if sign > 0 else 0.86
+        if tag != "body" and sign > 0:
+            k = 1 + (k - 1) * (1.5 if _BUILDING in OUTER_LAYERS else 1.3)
         if tag in ("skirt", "hem", "scarf"):
             return Vector((co.x * k, co.y * (1 + (k - 1) * 0.9), co.z))
-        best, best_d = None, 1e9
-        for bone, (head, tail, _, _) in bones.items():
-            if bone in ("Head", "Neck"):
-                continue
-            ab = tail - head
-            t = max(0.0, min(1.0, (co - head).dot(ab) / max(ab.length_squared, 1e-9)))
-            p = head + ab * t
-            d = (co - p).length
-            if d < best_d:
-                best, best_d = p, d
         # Hands and feet stay about the same.
         limb_end = 1.0
         if co.z < 0.13:
             limb_end = 0.4
-        return best + (co - best) * (1 + (k - 1) * limb_end)
+        kk = 1 + (k - 1) * limb_end
+        # Out from the nearby bones, blended by how near each is: no step
+        # where one bone takes over from the next.
+        total, weight = Vector(), 0.0
+        for bone, p, d, w in _bone_weights(co, bones, [b for b in bones if b not in ("Head", "Neck")]):
+            total += (p + (co - p) * kk) * w
+            weight += w
+        return total / weight
     return co
 
 
+def _bell(x, centre, width):
+    return math.exp(-((x - centre) / width) ** 2)
+
+
+def _bone_points(co, bones, names):
+    """(bone, nearest point on it, distance) for each bone named."""
+    out = []
+    for bone in names:
+        head, tail, _, _ = bones[bone]
+        ab = tail - head
+        t = max(0.0, min(1.0, (co - head).dot(ab) / max(ab.length_squared, 1e-9)))
+        p = head + ab * t
+        out.append((bone, p, (co - p).length))
+    return out
+
+
+def _bone_weights(co, bones, names, soft=0.03):
+    """The bones near a point with smooth weights (the nearest 1, others
+    fading over a few centimetres of extra distance)."""
+    found = _bone_points(co, bones, names)
+    best = min(d for _, _, d in found)
+    return [(b, p, d, math.exp(-((d - best) / soft) ** 2)) for b, p, d in found if d - best < soft * 3]
+
+
+def _nearest_bone(co, bones, names):
+    bone, p, d = min(_bone_points(co, bones, names), key=lambda x: x[2])
+    return bone, p, d
+
+
+ARM_BONES = [b + "." + s for b in ("UpperArm", "LowerArm", "Hand") for s in ("L", "R")]
+LEG_BONES = [b + "." + s for b in ("UpperLeg", "LowerLeg") for s in ("L", "R")]
+TORSO_BONES = ["Hips", "Spine", "Chest", "Shoulder.L", "Shoulder.R"]
+
+
+def _region_weights(co, bones):
+    """How much a point belongs to an arm and to a leg (0..1, smooth across
+    the joins), and the nearest arm and leg bone with their points."""
+    torso = _nearest_bone(co, bones, TORSO_BONES)
+    arm = _nearest_bone(co, bones, ARM_BONES)
+    leg = _nearest_bone(co, bones, LEG_BONES)
+
+    def share(limb):
+        u = min(1.0, max(0.0, 0.5 + (torso[2] - limb[2]) / 0.06))
+        return u * u * (3 - 2 * u)
+    wa, wl = share(arm), share(leg)
+    if wa + wl > 1.0:
+        wa, wl = wa / (wa + wl), wl / (wa + wl)
+    return wa, wl, arm, leg
+
+
+def _torso_part(name, sign, co):
+    out = Vector(co)
+    if name == "shoulders":
+        w = _bell(co.z, 1.39, 0.07) * min(1.0, max(0.0, (abs(co.x) - 0.03) / 0.09))
+        out.x += sign * 0.024 * w * (1 if co.x > 0 else -1)
+    elif name == "chest":
+        w = _bell(co.z, 1.27, 0.075) * _bell(co.x, 0.0, 0.16)
+        front = min(1.0, max(0.0, (-co.y + 0.01) / 0.05))
+        out.y -= sign * 0.024 * w * front
+        out.x *= 1 + sign * 0.04 * w
+    elif name == "waist":
+        w = _bell(co.z, 1.09, 0.075)
+        out = Vector((co.x * (1 + sign * 0.17 * w), co.y * (1 + sign * 0.12 * w), co.z))
+    elif name == "hips":
+        out = _hips(sign, co)
+    return out
+
+
+def _hips(sign, co):
+    w = _bell(co.z, 0.93, 0.09)
+    return Vector((co.x * (1 + sign * 0.13 * w), 0.01 + (co.y - 0.01) * (1 + sign * 0.08 * w), co.z))
+
+
+def _arm_part(name, sign, co, bones, arm):
+    bone, p, _ = arm
+    if name == "shoulders" and bone.startswith("UpperArm"):
+        head, tail, _, _ = bones[bone]
+        t = (co - head).dot(tail - head) / max((tail - head).length_squared, 1e-9)
+        return p + (co - p) * (1 + sign * 0.16 * max(0.0, 1 - t / 0.45))
+    if name == "arms":
+        return p + (co - p) * (1 + sign * (0.22 if not bone.startswith("Hand") else 0.05))
+    return Vector(co)
+
+
+def _leg_part(name, sign, co, leg):
+    _, p, _ = leg
+    if name == "hips":
+        return _hips(sign, co)
+    if name == "legs" and co.z >= 0.13:
+        return p + (co - p) * (1 + sign * 0.2 * min(1.0, (co.z - 0.13) / 0.08))
+    return Vector(co)
+
+
+def body_morph(name, sign, co, tag, bones):
+    """The body sliders: shoulders, chest, waist, hips, arms and legs. Each
+    moves flesh smoothly over a region (no part is scaled on its own), and
+    the clothes over that region move the same way, so they keep fitting.
+    Torso, arms and legs blend into each other over a few centimetres, so
+    no slider leaves a step where they meet. The bones stay put: joints,
+    animations and seats are unchanged."""
+    if tag in ("skirt", "hem", "scarf"):
+        if name == "legs":
+            return Vector((co.x * (1 + sign * 0.05 * _bell(co.z, 0.75, 0.25)), co.y, co.z))
+        return _torso_part(name, sign, co)
+    wa, wl, arm, leg = _region_weights(co, bones)
+    torso = _torso_part(name, sign, co) - co
+    on_arm = _arm_part(name, sign, co, bones, arm) - co
+    on_leg = _leg_part(name, sign, co, leg) - co
+    return co + torso * (1 - wa - wl) + on_arm * wa + on_leg * wl
+
+
+BODY_MORPHS = ["shoulders", "chest", "waist", "hips", "arms", "legs"]
 MORPHS = ["head_size", "face_width", "jaw", "eye_size", "eye_spacing", "eye_height", "brow_tilt",
-          "nose_width", "nose_size", "lips", "smile", "ears", "build", "hat"]
+          "nose_width", "nose_size", "lips", "smile", "ears", "build", "hat"] + BODY_MORPHS
 
 
 # What each garment is made of (assets/blender/scripts/fabrics.py). Every
@@ -1497,7 +1617,15 @@ def fabric_plan(name):
     return plan
 
 
+# Worn over another top: they grow more again on a fuller body, so the
+# top under them never shows through.
+OUTER_LAYERS = {"Coat", "Puffer", "Biker", "Denim", "Jacket", "Cardigan", "Blazer", "Track", "Vest"}
+_BUILDING = None
+
+
 def make_object(name, builder, rig, kind):
+    global _BUILDING
+    _BUILDING = name
     mesh = bpy.data.meshes.new(name + "_mesh")
     builder.bm.to_mesh(mesh)
     for mat in builder.materials:
@@ -1512,6 +1640,9 @@ def make_object(name, builder, rig, kind):
     for morph_name in MORPHS:
         for sign, suffix in ((1, "_up"), (-1, "_down")):
             moved = [morph(morph_name, sign, v.co, tags[v.index], bones) for v in mesh.vertices]
+            # Movements under 0.2 mm are dropped, so each shape key only
+            # holds the vertices it really moves (sparse in the glb).
+            moved = [p if (p - v.co).length >= 2e-4 else v.co.copy() for p, v in zip(moved, mesh.vertices)]
             if all((moved[i] - mesh.vertices[i].co).length < 1e-7 for i in range(len(moved))):
                 continue
             key = obj.shape_key_add(name=morph_name + suffix, from_mix=False)
@@ -1598,13 +1729,22 @@ def export(kind, rig, objects, out_dir):
         obj.select_set(True)
     bpy.context.view_layer.objects.active = rig
     path = os.path.join(out_dir, "creator_%s.glb" % kind)
-    bpy.ops.export_scene.gltf(
-        filepath=path, export_format="GLB", use_selection=True, export_yup=True,
-        export_apply=False, export_animations=False, export_animation_mode="ACTIONS",
-        export_skins=True, export_morph=True, export_morph_normal=True, export_materials="EXPORT", export_vertex_color="ACTIVE",
-        export_cameras=False, export_lights=False, export_extras=False,
-        export_force_sampling=True, export_frame_step=1,
-    )
+    # OneDrive sometimes holds the old file for a moment: try again.
+    for attempt in range(5):
+        try:
+            bpy.ops.export_scene.gltf(
+                    filepath=path, export_format="GLB", use_selection=True, export_yup=True,
+                    export_apply=False, export_animations=False, export_animation_mode="ACTIONS",
+                    export_skins=True, export_morph=True, export_morph_normal=True, export_try_sparse_sk=True, export_try_omit_sparse_sk=True, export_materials="EXPORT", export_vertex_color="ACTIVE",
+                    export_cameras=False, export_lights=False, export_extras=False,
+                    export_force_sampling=True, export_frame_step=1,
+            )
+            break
+        except RuntimeError:
+            if attempt == 4:
+                raise
+            import time
+            time.sleep(3)
     return path
 
 
