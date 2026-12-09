@@ -120,16 +120,48 @@ func slots() -> Array[Dictionary]:
 	else:
 		from_back = minf(LIE_HEAD_ROOM + LIE_HEAD, depth * 0.5)
 		support = from_back
+	# Arms: a sofa's arm is higher than its cushion; sitters keep inside
+	# them (people sat on the arm), and every sitter uses the cushion's
+	# height measured in the middle.
+	var middle_probe: Vector3 = back * (depth / 2.0 - support)
+	var middle_height: float = fixed_height if fixed_height >= 0.0 else _height_at(middle_probe, footprint)
+	var inner: float = width
+	if pose == "Sit" and fixed_height < 0.0 and width > 0.9:
+		var edge: float = width / 2.0 - 0.1
+		for sign_side: float in [-1.0, 1.0]:
+			var edge_height: float = _height_at(middle_probe + side * edge * sign_side, footprint)
+			if edge_height > middle_height + 0.06:
+				inner = minf(inner, width - 2.0 * _arm_width(middle_probe, side * sign_side, width, middle_height, footprint))
+		count = maxi(1, floori(inner / spacing))
 	for index: int in count:
-		var along: float = (float(index) + 0.5) / float(count) * width - width / 2.0 if count > 1 else 0.0
+		var along: float = (float(index) + 0.5) / float(count) * inner - inner / 2.0 if count > 1 else 0.0
 		var local: Vector3 = back * (depth / 2.0 - from_back) + side * along
 		var probe: Vector3 = back * (depth / 2.0 - support) + side * along
-		var height: float = fixed_height if fixed_height >= 0.0 else _height_at(probe, footprint)
+		var height: float = middle_height if pose == "Sit" or fixed_height >= 0.0 else _height_at(probe, footprint)
 		local.y = height - (SIT_DROP if pose == "Sit" else LIE_DROP)
+		if pose == "Lie" and fixed_height < 0.0:
+			# A pillow under the head: the body rises a little with it
+			# rather than the head sinking into it.
+			var head_at: Vector3 = back * (depth / 2.0 - maxf(0.08, from_back - LIE_HEAD + 0.15)) + side * along
+			var pillow: float = _height_at(head_at, footprint) - height
+			if pillow > 0.02:
+				local.y += minf(pillow * 0.6, 0.1)
 		var world_back: Vector3 = (holder.global_basis * back)
 		world_back.y = 0.0
 		result.append({"feet": holder.global_transform * local, "forward": -world_back.normalized()})
 	return result
+
+
+## How wide the arm on one side is: the distance from that end to where
+## the cushion's height begins (piece space).
+func _arm_width(middle: Vector3, outward: Vector3, width: float, cushion: float, footprint: Vector3) -> float:
+	var distance: float = 0.0
+	while distance < width / 2.0 - 0.2:
+		var at: Vector3 = middle + outward * (width / 2.0 - 0.04 - distance)
+		if _height_at(at, footprint) <= cushion + 0.06:
+			return distance + 0.1
+		distance += 0.04
+	return 0.25
 
 
 ## The slot nearest a point (world), or an empty Dictionary.

@@ -145,6 +145,8 @@ func stand_up() -> void:
 	_seat = null
 	if is_instance_valid(avatar) and avatar.action == seat_was_pose:
 		avatar.set_action("")
+	if is_instance_valid(avatar):
+		avatar.look_at_point(Vector3.INF)
 	var front: Vector3 = _seat_feet + _seat_forward * (0.55 if seat_was_pose != "Lie" and seat_was_pose != "Recline" else 0.0)
 	if seat_was_pose == "Lie" or seat_was_pose == "Recline":
 		# Beside the bed, on the side nearer where the player came from.
@@ -283,8 +285,11 @@ func _physics_process(delta: float) -> void:
 			if is_instance_valid(avatar):
 				if avatar.action != _seat.pose:
 					avatar.set_action(_seat.pose)
-				avatar.face(global_basis.inverse() * _seat_forward)
+				# The body stays square on the seat whatever the view does;
+				# only the head follows where the player looks.
+				avatar.face_now(global_basis.inverse() * _seat_forward)
 				avatar.set_motion(0.0, true)
+				avatar.look_at_point(camera.global_position - camera.global_basis.z * 6.0)
 			return
 
 	if not is_on_floor():
@@ -348,6 +353,8 @@ func _floor_surface() -> String:
 
 func _rotate_view(event: InputEventMouseMotion) -> void:
 	rotate_y(-event.relative.x * mouse_sensitivity)
+	if is_seated() and is_instance_valid(avatar):
+		avatar.face_now(global_basis.inverse() * _seat_forward)
 	_look_pitch = clampf(
 		_look_pitch - event.relative.y * mouse_sensitivity,
 		deg_to_rad(-85.0),

@@ -107,6 +107,9 @@ var _current_animation: String = ""
 var _air_time: float = 0.0
 var _jumping: bool = false
 var _last_step_phase: float = -1.0
+## Turns the head towards a point after the animation (HeadTurn).
+var _head_turn: HeadTurn
+var _look_target: Vector3 = Vector3.INF
 
 # Remote smoothing (partner avatar).
 var _remote_target_position: Vector3 = Vector3.INF
@@ -210,6 +213,39 @@ func face_now(direction: Vector3) -> void:
 		_facing = _target_facing
 		if _model != null:
 			_model.rotation.y = _facing
+
+
+## Turns the head (only the head, within what a neck allows) towards a
+## point in the world; Vector3.INF looks ahead again.
+func look_at_point(point: Vector3) -> void:
+	_look_target = point
+	if _head_turn != null:
+		_head_turn.target = point
+		var lying: bool = action == "Lie" or action == "Recline"
+		_head_turn.yaw_limit = deg_to_rad(40.0) if lying else HeadTurn.MAX_YAW
+		_head_turn.pitch_limit = deg_to_rad(15.0) if lying else HeadTurn.MAX_PITCH
+
+
+func _add_head_turn() -> void:
+	_head_turn = null
+	if _skeleton == null or _skeleton.find_bone(HeadTurn.BONE) < 0:
+		return
+	_head_turn = HeadTurn.new()
+	_head_turn.name = "HeadTurn"
+	_skeleton.add_child(_head_turn)
+	# The face looks where the body faces in the rest pose: the model's
+	# forward (-Z of _model) seen from the head bone.
+	var bone: int = _skeleton.find_bone(HeadTurn.BONE)
+	var skeleton_basis: Basis = Basis.IDENTITY
+	var node: Node = _skeleton
+	while node != null and node != _model:
+		if node is Node3D:
+			skeleton_basis = (node as Node3D).transform.basis * skeleton_basis
+		node = node.get_parent()
+	var forward_skeleton: Vector3 = skeleton_basis.inverse() * Vector3(0.0, 0.0, -1.0)
+	var rest: Transform3D = _skeleton.get_bone_global_rest(bone)
+	_head_turn.face_axis = (rest.basis.inverse() * forward_skeleton).normalized()
+	_head_turn.target = _look_target
 
 
 ## Starts or stops an action (one of ACTIONS, or "" to stop). Moving or
@@ -352,6 +388,7 @@ func build() -> void:
 	var skeletons: Array[Node] = instance.find_children("*", "Skeleton3D", true, false)
 	if not skeletons.is_empty():
 		_skeleton = skeletons.front() as Skeleton3D
+	_add_head_turn()
 	_player = HumanAnimations.attach(instance, frame)
 	if _player != null:
 		_update_animation(true)

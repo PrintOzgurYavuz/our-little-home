@@ -1,10 +1,10 @@
 extends Node3D
 class_name FamilyDog
 ## The family dog (assets/characters/dog.glb, built by
-## assets/blender/scripts/build_dog.py). Waits by its kennel until the player
-## comes near, then follows the player everywhere along the player's own
-## footsteps (so it never walks through walls), sits when the player stands
-## still, barks at neighbours walking past outside. E pets it: the player
+## assets/blender/scripts/build_dog.py). Lives its own life around its
+## kennel: rests (sits, lies down), trots or dashes to spots it picks (only
+## where the way is clear), now and then comes over to say hello to the
+## player, barks at neighbours walking past outside. E pets it: the player
 ## crouches and strokes it (Avatar action "Pet") while it leans into the
 ## hand (Petted). Its name and breed are chosen at the kennel.
 
@@ -26,18 +26,22 @@ const WALK_SPEED_AT_SCALE_1: float = 0.8
 const RUN_SPEED_AT_SCALE_1: float = 3.8
 const RUN_FROM_SPEED: float = 2.0
 const BLEND_TIME: float = 0.2
-## The dog joins the player who comes this close.
-const JOIN_DISTANCE: float = 7.0
-## Keeps about this far behind the player.
-const HEEL_DISTANCE: float = 1.7
-const TRAIL_STEP: float = 0.5
-const TRAIL_MAX: int = 160
-## Farther than this (the player drove off, or was moved) the dog catches up
-## by appearing a little behind the player.
-const CATCH_UP_DISTANCE: float = 30.0
+## Paces: a trot (Walk) and a dash (Run), in metres per second.
+const WALK_PACE: float = 1.25
+const RUN_PACE: float = 5.2
+## How far from its home spot (the kennel) the dog roams.
+const ROAM_RADIUS: float = 16.0
+const REST_MIN: float = 4.0
+const REST_MAX: float = 14.0
+## Some outings are a dash instead of a trot.
+const DASH_CHANCE: float = 0.25
+## The player within this distance may get a hello (one outing in three).
+const GREET_FROM: float = 10.0
+const GREET_CHANCE: float = 0.35
+const GREET_STOP: float = 1.3
 const SIT_AFTER: float = 2.5
 ## Standing still this long, the dog lies down.
-const LIE_AFTER: float = 20.0
+const LIE_AFTER: float = 9.0
 const BARK_SECONDS: float = 0.9
 const HAPPY_SECONDS: float = 2.6
 ## How long one pet lasts (the player's crouch and the dog's Petted).
@@ -56,13 +60,16 @@ const TURN_SPEED: float = 8.0
 const GROUND_PROBE_UP: float = 0.25
 const GROUND_PROBE_DOWN: float = 1.2
 
-enum State { WAITING, FOLLOWING }
+enum State { WAITING, RESTING, TROTTING, DASHING, GREETING }
 
 var state: State = State.WAITING
 var home_position: Vector3 = Vector3.ZERO
 var home_facing: Vector3 = Vector3(1.0, 0.0, 0.0)
 var speed: float = 0.0
-var trail: PackedVector3Array = PackedVector3Array()
+## Where the dog is going now (Vector3.INF for nowhere).
+var _goal: Vector3 = Vector3.INF
+var _state_left: float = 4.0
+var _greeted: bool = false
 var current_animation: String = ""
 
 var _model: Node3D
@@ -74,14 +81,11 @@ var _still_time: float = 0.0
 var _happy_left: float = 0.0
 var _bark_cooldown: float = 0.0
 var _barked_at: Dictionary = {}
-var _away_time: float = 0.0
 var _yaw: float = 0.0
 var breed: String = SaveManager.DEFAULT_DOG_BREED
 var _bark_left: float = 0.0
 var _petted_left: float = 0.0
 var _petter: Node3D
-## The player jumped far at once: the dog appears behind them next frame.
-var _needs_catch_up: bool = false
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -196,8 +200,14 @@ func open_name_dialog() -> DogNameDialog:
 	return dialog
 
 
+## The dog no longer follows anyone; kept for old callers.
 func is_following() -> bool:
-	return state == State.FOLLOWING
+	return false
+
+
+## True while it trots or dashes somewhere.
+func is_roaming() -> bool:
+	return state == State.TROTTING or state == State.DASHING or state == State.GREETING
 
 
 ## Wag and, now and then, a happy bark.
@@ -255,8 +265,6 @@ func bark() -> bool:
 
 
 func _on_petted(_interactable: Interactable, interactor: Node) -> void:
-	if state == State.WAITING:
-		_start_following()
 	var person: Node3D = interactor as Node3D
 	if person == null or not (person is PlayerController):
 		person = get_tree().get_first_node_in_group("player") as Node3D
@@ -294,9 +302,6 @@ func _process_dog(delta: float) -> void:
 	visible = not UIManager.is_design_studio_open()
 	if not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group("player") as Node3D
-	if _player == null:
-		_animate(0.0)
-		return
 	_bark_cooldown = maxf(0.0, _bark_cooldown - delta)
 	_happy_left = maxf(0.0, _happy_left - delta)
 	_bark_left = maxf(0.0, _bark_left - delta)
@@ -312,123 +317,158 @@ func _process_dog(delta: float) -> void:
 				var gap: float = _flat(to_petter) - PET_DISTANCE
 				var flat_dir: Vector3 = Vector3(to_petter.x, 0.0, to_petter.z).normalized()
 				if gap > 0.05:
-					speed = 1.4
+					speed = WALK_PACE
 					global_position += flat_dir * minf(speed * delta, gap)
 				else:
 					speed = 0.0
 				_turn_towards(to_petter, delta)
-				_record_trail(_player.global_position)
 				_animate(delta)
 				return
-	var player_position: Vector3 = _player.global_position
-	_record_trail(player_position)
-	var to_player: Vector3 = player_position - global_position
-	var flat_distance: float = Vector2(to_player.x, to_player.z).length()
-
-	if state == State.WAITING:
-		speed = 0.0
-		if flat_distance < JOIN_DISTANCE and absf(to_player.y) < 1.5:
-			_start_following()
-		else:
-			_turn_towards(home_facing, delta)
-			_animate(delta)
-			return
-
-	# Coming home after a while away: a happy welcome.
-	if flat_distance > 25.0:
-		_away_time += delta
-	elif _away_time > 20.0 and flat_distance < 8.0:
-		_away_time = 0.0
-		_happy_left = HAPPY_SECONDS
-		if _bark_cooldown <= 0.0:
-			bark()
-	elif flat_distance < 8.0:
-		_away_time = 0.0
-
-	if flat_distance > CATCH_UP_DISTANCE or _needs_catch_up:
-		_catch_up(player_position)
-		flat_distance = HEEL_DISTANCE
-	_follow(delta, player_position, flat_distance)
+		_rest(_rng.randf_range(2.0, 5.0))
+	_roam(delta)
 	_bark_at_neighbours()
 	_animate(delta)
 
 
-func _start_following() -> void:
-	state = State.FOLLOWING
-	trail.clear()
+# --- Roaming --------------------------------------------------------------------
+## The dog lives its own life: it rests (sits, lies down), then trots or
+## dashes to a spot of its choosing around its home, now and then comes over
+## to say hello to the player, and goes off again. Every run is checked
+## first: the way must be clear and the ground at the end on the same level.
+
+## Rests (sits, then lies down) for a while.
+func _rest(seconds: float) -> void:
+	state = State.RESTING
+	_state_left = seconds
 	_still_time = 0.0
+	_goal = Vector3.INF
 
 
-## Adds the player's position to the trail every TRAIL_STEP metres.
-func _record_trail(player_position: Vector3) -> void:
-	# Points in the air (a jump) would lift the dog off the ground.
-	if _player is CharacterBody3D and not (_player as CharacterBody3D).is_on_floor():
-		return
-	if trail.is_empty() or trail[trail.size() - 1].distance_to(player_position) >= TRAIL_STEP:
-		if not trail.is_empty() and trail[trail.size() - 1].distance_to(player_position) > 6.0:
-			# The player jumped far at once (a car, a menu): start a new trail,
-			# and the dog follows by appearing behind them, not through walls.
-			trail.clear()
-			_needs_catch_up = state == State.FOLLOWING
-		trail.append(player_position)
-		if trail.size() > TRAIL_MAX:
-			trail.remove_at(0)
-
-
-func _follow(delta: float, player_position: Vector3, flat_distance: float) -> void:
-	# Drop the points already reached, and any the dog is closer to the
-	# player than (it cut a corner the player also walked).
-	while trail.size() > 1 and _flat(trail[0] - global_position) < 0.35:
-		trail.remove_at(0)
-	if flat_distance <= HEEL_DISTANCE or trail.is_empty():
-		speed = move_toward(speed, 0.0, 8.0 * delta)
-		_still_time += delta
-		var look: Vector3 = player_position - global_position
-		if flat_distance < 3.0:
-			_turn_towards(look, delta)
-		return
-	_still_time = 0.0
-	var wanted_speed: float = clampf((flat_distance - HEEL_DISTANCE) * 1.7, 1.2, 6.2)
-	speed = move_toward(speed, wanted_speed, 9.0 * delta)
-	var step: float = speed * delta
-	var direction: Vector3 = Vector3.ZERO
-	while step > 0.0 and not trail.is_empty():
-		var target: Vector3 = trail[0]
-		var offset: Vector3 = target - global_position
-		var distance: float = offset.length()
-		if distance <= step:
-			global_position = target
-			step -= distance
-			if trail.size() > 1:
-				trail.remove_at(0)
+func _roam(delta: float) -> void:
+	_state_left -= delta
+	match state:
+		State.RESTING, State.WAITING:
+			speed = move_toward(speed, 0.0, 8.0 * delta)
+			_still_time += delta
+			if _state_left <= 0.0:
+				_choose_next()
+		State.GREETING:
+			if _player == null or _flat(_player.global_position - global_position) > GREET_FROM * 1.6:
+				_rest(_rng.randf_range(2.0, 6.0))
+				return
+			var to_player: Vector3 = _player.global_position - global_position
+			if _flat(to_player) > GREET_STOP:
+				_goal = _player.global_position - Vector3(to_player.x, 0.0, to_player.z).normalized() * GREET_STOP
+				_move_to_goal(delta, RUN_PACE if _flat(to_player) > 6.0 else WALK_PACE)
+				_still_time = 0.0
 			else:
-				break
+				speed = move_toward(speed, 0.0, 8.0 * delta)
+				_still_time += delta
+				_turn_towards(to_player, delta)
+				if _still_time > 0.2 and _happy_left <= 0.0 and _greeted == false:
+					_greeted = true
+					_happy_left = HAPPY_SECONDS
+			if _state_left <= 0.0:
+				_rest(_rng.randf_range(3.0, 8.0))
+		State.TROTTING, State.DASHING:
+			var arrived: bool = _move_to_goal(delta, RUN_PACE if state == State.DASHING else WALK_PACE)
+			if arrived or _state_left <= 0.0:
+				_rest(_rng.randf_range(REST_MIN, REST_MAX))
+
+
+## Picks what to do next: say hello to the player who is around (now and
+## then), else trot or dash somewhere.
+func _choose_next() -> void:
+	if _player != null and _flat(_player.global_position - global_position) < GREET_FROM and absf(_player.global_position.y - global_position.y) < 1.0 and _rng.randf() < GREET_CHANCE and _clear_way(global_position, _player.global_position):
+		state = State.GREETING
+		_state_left = _rng.randf_range(6.0, 10.0)
+		_greeted = false
+		return
+	var dash: bool = _rng.randf() < DASH_CHANCE
+	for attempt: int in 10:
+		var angle: float = _rng.randf_range(0.0, TAU)
+		var reach: float = _rng.randf_range(6.0, 14.0) if dash else _rng.randf_range(2.5, 8.0)
+		var candidate: Vector3 = global_position + Vector3(cos(angle), 0.0, sin(angle)) * reach
+		# Stays around home: a spot far out is pulled back towards it.
+		var from_home: Vector3 = candidate - home_position
+		from_home.y = 0.0
+		if from_home.length() > ROAM_RADIUS:
+			candidate = home_position + from_home.normalized() * ROAM_RADIUS * _rng.randf_range(0.4, 0.9)
+			candidate.y = global_position.y
+		var ground: float = _ground_height(candidate)
+		if is_nan(ground) or absf(ground - global_position.y) > 0.3:
 			continue
-		direction = offset / distance
-		global_position += direction * step
-		step = 0.0
-		# Stop at heel distance even in the middle of a trail segment.
-		if _flat(player_position - global_position) <= HEEL_DISTANCE:
-			break
-	if direction != Vector3.ZERO:
-		_turn_towards(direction, delta)
+		candidate.y = ground
+		if not _clear_way(global_position, candidate):
+			continue
+		_goal = candidate
+		state = State.DASHING if dash else State.TROTTING
+		_state_left = 12.0
+		return
+	_rest(_rng.randf_range(2.0, 4.0))
 
 
-## Appears on the trail a little behind the player (out of view, usually).
-func _catch_up(player_position: Vector3) -> void:
-	var behind: Vector3 = player_position
-	if _player is Node3D:
-		behind = player_position + _player.global_transform.basis.z.normalized() * 2.0
-	# Prefer a recent trail point about two metres back: it is walkable.
-	for index: int in range(trail.size() - 1, -1, -1):
-		if trail[index].distance_to(player_position) >= 2.0:
-			behind = trail[index]
-			break
-	global_position = behind
-	trail.clear()
-	trail.append(player_position)
-	speed = 0.0
-	_needs_catch_up = false
+## Moves towards _goal at a pace; true when there.
+func _move_to_goal(delta: float, pace: float) -> bool:
+	if not _goal.is_finite():
+		return true
+	var offset: Vector3 = _goal - global_position
+	offset.y = 0.0
+	var distance: float = offset.length()
+	if distance < 0.15:
+		speed = 0.0
+		return true
+	# Slows down for the last metre rather than stopping dead.
+	var wanted: float = minf(pace, maxf(WALK_PACE * 0.6, distance * 2.5))
+	speed = move_toward(speed, wanted, 6.0 * delta)
+	var direction: Vector3 = offset / distance
+	# Something in the way after all (a door shut, a neighbour): stop.
+	if not _clear_way(global_position, global_position + direction * 0.6):
+		speed = 0.0
+		return true
+	global_position += direction * minf(speed * delta, distance)
+	_turn_towards(direction, delta)
+	return false
+
+
+## The floor's height under a point, or NAN when there is none near.
+func _ground_height(point: Vector3) -> float:
+	if not is_inside_tree() or get_world_3d() == null:
+		return point.y
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(point + Vector3.UP * 0.6, point + Vector3.DOWN * 1.5, 1)
+	if _player is CollisionObject3D:
+		query.exclude = [(_player as CollisionObject3D).get_rid()]
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty() or (hit["normal"] as Vector3).y < 0.8:
+		return NAN
+	var collider: Node = hit["collider"] as Node
+	if collider != null and String(collider.name) == "ParkPool":
+		return NAN
+	return (hit["position"] as Vector3).y
+
+
+## True when nothing solid stands between two points at the dog's height
+## (and a little to either side, for its body).
+func _clear_way(from: Vector3, to: Vector3) -> bool:
+	if not is_inside_tree() or get_world_3d() == null:
+		return true
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var along: Vector3 = to - from
+	along.y = 0.0
+	if along.length_squared() < 0.0001:
+		return true
+	var side: Vector3 = Vector3(-along.z, 0.0, along.x).normalized() * 0.2
+	var exclude: Array[RID] = []
+	if _player is CollisionObject3D:
+		exclude.append((_player as CollisionObject3D).get_rid())
+	for offset: Vector3 in [Vector3.ZERO, side, -side]:
+		for height: float in [0.3, 0.6]:
+			var a: Vector3 = from + offset + Vector3.UP * height
+			var b: Vector3 = Vector3(to.x, from.y, to.z) + offset + Vector3.UP * height
+			var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(a, b, 1, exclude)
+			if not space.intersect_ray(query).is_empty():
+				return false
+	return true
 
 
 func _bark_at_neighbours() -> void:
@@ -478,14 +518,14 @@ func _animate(_delta: float) -> void:
 			scale = clampf(speed / (WALK_SPEED_AT_SCALE_1 * stride), 0.6, 3.6)
 		else:
 			wanted = "Run"
-			scale = clampf(speed / (RUN_SPEED_AT_SCALE_1 * stride), 0.6, 3.0)
+			scale = clampf(speed / (RUN_SPEED_AT_SCALE_1 * stride), 0.7, 3.2)
 	elif _petted_left > 0.0:
 		wanted = "Petted"
 	elif _bark_left > 0.0:
 		wanted = "Bark"
 	elif _happy_left > 0.0:
 		wanted = "Wag"
-	elif state == State.FOLLOWING and _still_time > LIE_AFTER:
+	elif _still_time > LIE_AFTER:
 		wanted = "Lie"
 	elif state == State.WAITING or _still_time > SIT_AFTER:
 		wanted = "Sit"

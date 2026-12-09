@@ -37,6 +37,28 @@ func _run_tests() -> void:
 	var library_b: AnimationLibrary = (second.find_children("*", "AnimationPlayer", true, false).front() as AnimationPlayer).get_animation_library("")
 	_check(library_a == library_b and library_a == HumanAnimations.library("woman"), "Characters on the same frame should share one animation library.")
 	_check(HumanAnimations.library("woman") != HumanAnimations.library("man"), "Each frame should have its own set.")
+	# Seated, only the head turns to where the player looks, within limits.
+	first.set_action("Sit")
+	first.face_now(Vector3(0.0, 0.0, -1.0))
+	for frame: int in 20:
+		await get_tree().process_frame
+	# (A modifier's pose is applied for drawing and then undone, so the
+	# turn is read from the modifier itself.)
+	var head_turn: HeadTurn = first.find_child("HeadTurn", true, false) as HeadTurn
+	_check(head_turn != null, "The character should have a head turn.")
+	var body_ahead: float = first._model.rotation.y
+	first.look_at_point(first.global_position + Vector3(-5.0, 1.6, -0.5))
+	for frame: int in 60:
+		await get_tree().process_frame
+	var turned: float = rad_to_deg(absf(head_turn._yaw)) if head_turn != null else 0.0
+	_check(turned > 45.0 and turned <= rad_to_deg(HeadTurn.MAX_YAW) + 0.5, "The head should turn towards the side, within the neck's limit (%.1f deg)." % turned)
+	_check(absf(first._model.rotation.y - body_ahead) < 0.001, "The seated body should not turn.")
+	first.look_at_point(first.global_position + Vector3(0.3, 1.6, 6.0))
+	for frame: int in 60:
+		await get_tree().process_frame
+	var behind: float = rad_to_deg(absf(head_turn._yaw)) if head_turn != null else 999.0
+	_check(behind <= rad_to_deg(HeadTurn.MAX_YAW) + 0.5, "Looking behind turns no further than the limit (%.1f deg)." % behind)
+	first.look_at_point(Vector3.INF)
 	first.set_action("Pet")
 	await get_tree().process_frame
 	_check(first.get_animation_name() == "Pet", "An action should play while standing, got %s." % first.get_animation_name())

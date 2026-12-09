@@ -122,29 +122,49 @@ func _run() -> void:
 	var dog: FamilyDog = get_tree().get_first_node_in_group("family_dog") as FamilyDog
 	_check(dog != null, "The garden should have the family dog.")
 	if dog != null:
-		_check(not dog.is_following(), "The dog waits by its kennel at first.")
+		_check(not dog.is_following(), "The dog never follows the player.")
+		# (Other checks took time: the dog may be out already; back to its kennel.)
+		dog.global_position = dog.home_position
+		dog.state = FamilyDog.State.WAITING
+		dog._state_left = 30.0
+		dog.speed = 0.0
+		await get_tree().process_frame
+		await get_tree().process_frame
 		_check(Vector2(dog.global_position.x - dog.home_position.x, dog.global_position.z - dog.home_position.z).length() < 0.01 and absf(dog.global_position.y - dog.home_position.y) < 0.05, "The dog starts by the kennel (standing on the ground there).")
-		_check(dog.current_animation == "Sit", "The waiting dog sits, got %s." % dog.current_animation)
+		_check(dog.current_animation == "Sit", "The resting dog sits, got %s." % dog.current_animation)
 		var controller: Node = game.find_child("InteractionController", true, false)
 		_check(int(controller.get("INTERACTION_COLLISION_MASK")) & FamilyDog.PET_LAYER != 0, "The interaction ray should see the dog.")
 		_check(int(player.collision_mask) & FamilyDog.PET_LAYER == 0, "The player should walk through the dog.")
-		# The player comes near: the dog joins and follows along the footsteps.
+		# It roams by itself: after its rest it goes somewhere of its own.
 		var home: Vector3 = dog.home_position
-		player.global_position = home + Vector3(3.0, 0.05, 0.0)
-		await get_tree().process_frame
-		await get_tree().process_frame
-		_check(dog.is_following(), "The dog should join the player who comes near.")
-		var path: Array[Vector3] = [home + Vector3(5.0, 0.05, 0.0), home + Vector3(7.0, 0.05, 0.0), home + Vector3(9.0, 0.05, 0.0), home + Vector3(9.0, 0.05, 3.0)]
-		for point: Vector3 in path:
-			player.global_position = point
-			await get_tree().create_timer(0.3).timeout
-		_check(dog.speed > 0.5 and (dog.current_animation == "Walk" or dog.current_animation == "Run"), "The dog should move after the player (%s, %.2f)." % [dog.current_animation, dog.speed])
-		await get_tree().create_timer(6.0).timeout
-		var gap: float = Vector2(dog.global_position.x - player.global_position.x, dog.global_position.z - player.global_position.z).length()
-		_check(gap < 2.3 and gap > 0.8, "The dog should catch up and stay at heel, gap %.2f." % gap)
-		_check(dog.current_animation == "Sit", "The dog sits when the player stands still, got %s." % dog.current_animation)
-		# Off the trail: the dog walks the corner the player walked, not across it.
-		# (The last points were along +X then +Z: the dog came along +Z.)
+		player.global_position = home + Vector3(40.0, 0.05, 0.0)
+		dog._state_left = 0.0
+		var moved: bool = false
+		var paces: Array[float] = []
+		for tick: int in 40:
+			await get_tree().create_timer(0.1).timeout
+			if dog.is_roaming():
+				paces.append(dog.speed)
+			if Vector2(dog.global_position.x - home.x, dog.global_position.z - home.z).length() > 1.0:
+				moved = true
+			if dog.state == FamilyDog.State.RESTING and moved:
+				break
+			if dog.state == FamilyDog.State.RESTING and not moved:
+				dog._state_left = 0.0
+		_check(moved, "The dog should wander off by itself.")
+		_check(Vector2(dog.global_position.x - home.x, dog.global_position.z - home.z).length() <= FamilyDog.ROAM_RADIUS + 0.5, "The dog stays around its home.")
+		# Paces match the legs: a dash is faster than the player's walk.
+		dog.speed = FamilyDog.RUN_PACE
+		dog.state = FamilyDog.State.DASHING
+		dog._animate(0.0)
+		_check(dog.current_animation == "Run" and FamilyDog.RUN_PACE > 4.5, "A dash runs faster than the player walks.")
+		dog.speed = FamilyDog.WALK_PACE
+		dog._animate(0.0)
+		_check(dog.current_animation == "Walk", "A trot plays the walk, got %s." % dog.current_animation)
+		dog.speed = 0.0
+		dog._rest(30.0)
+		player.global_position = dog.global_position + Vector3(1.5, 0.05, 0.0)
+		await get_tree().create_timer(0.6).timeout
 		dog.pet()
 		await get_tree().process_frame
 		await get_tree().process_frame
@@ -200,13 +220,11 @@ func _run() -> void:
 		_check(dog.current_animation == "Bark" or dog.speed > 0.15, "Barking plays the bark animation, got %s." % dog.current_animation)
 		passer.route = passer_route
 		passer.position = passer_route[0]
-		# The player far away: the dog appears just behind them.
+		# The player far away: the dog stays home.
+		var before_far: Vector3 = dog.global_position
 		player.global_position = Vector3(23.6, 0.1, -11.8)
-		await get_tree().create_timer(0.25).timeout
-		player.global_position = Vector3(23.6, 0.1, -13.0)
-		await get_tree().create_timer(0.25).timeout
-		var far_gap: float = dog.global_position.distance_to(player.global_position)
-		_check(far_gap < 6.0, "The dog should catch up with a player far away, gap %.2f." % far_gap)
+		await get_tree().create_timer(0.3).timeout
+		_check(dog.global_position.distance_to(before_far) < 2.0, "The dog should not jump after a player far away.")
 
 	# --- The dog's name -------------------------------------------------------
 	if dog != null:

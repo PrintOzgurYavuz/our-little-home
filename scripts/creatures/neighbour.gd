@@ -189,6 +189,10 @@ func _process(delta: float) -> void:
 
 	var near: bool = player_distance < NOTICE_DISTANCE or (is_talking and player_distance < 6.0)
 	is_stopped = near
+	if near and chore == "read":
+		# A reader on a bench stays in the book: no turning round.
+		_do_chore(delta)
+		return
 	if near:
 		avatar.walk_style = ""
 		avatar.set_motion(0.0, true)
