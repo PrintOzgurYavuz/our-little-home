@@ -12,7 +12,11 @@
   "modern_luxury": "Modern luxury",
   "classic": "Classic",
   "vintage": "Vintage",
-  "retro": "Retro"
+  "retro": "Retro",
+  "kids_blossom": "Blossom (girl's room)",
+  "kids_meadow": "Rainbow meadow (girl's room)",
+  "kids_space": "Space explorer (boy's room)",
+  "kids_adventure": "Adventure camp (boy's room)"
  },
  "min_fit": 0.72,
  "kinds": {
@@ -26,7 +30,10 @@
    ],
    "fit": "fit",
    "decor": "move",
-   "seat": {"pose": "Sit", "spacing": 0.65}
+   "seat": {
+    "pose": "Sit",
+    "spacing": 0.65
+   }
   },
   "armchair": {
    "name": "Armchair",
@@ -39,7 +46,9 @@
    ],
    "fit": "fit",
    "decor": "move",
-   "seat": {"pose": "Sit"}
+   "seat": {
+    "pose": "Sit"
+   }
   },
   "coffee_table": {
    "name": "Coffee table",
@@ -73,7 +82,9 @@
    ],
    "fit": "fit",
    "decor": "move",
-   "seat": {"pose": "Sit"}
+   "seat": {
+    "pose": "Sit"
+   }
   },
   "desk_chair": {
    "name": "Desk chair",
@@ -85,7 +96,9 @@
    ],
    "fit": "fit",
    "decor": "move",
-   "seat": {"pose": "Sit"}
+   "seat": {
+    "pose": "Sit"
+   }
   },
   "bar_stool": {
    "name": "Bar stool",
@@ -95,7 +108,9 @@
    "types": [],
    "fit": "fit",
    "decor": "move",
-   "seat": {"pose": "Sit"}
+   "seat": {
+    "pose": "Sit"
+   }
   },
   "bed_double": {
    "name": "Double bed",
@@ -107,17 +122,24 @@
    ],
    "fit": "fit",
    "decor": "hide",
-   "seat": {"pose": "Lie", "spacing": 0.8}
+   "seat": {
+    "pose": "Lie",
+    "spacing": 0.8
+   }
   },
   "bed_single": {
    "name": "Single bed",
    "families": [
     "bed_single"
    ],
-   "types": [],
+   "types": [
+    "bed_single"
+   ],
    "fit": "fit",
    "decor": "hide",
-   "seat": {"pose": "Lie"}
+   "seat": {
+    "pose": "Lie"
+   }
   },
   "nightstand": {
    "name": "Nightstand",
@@ -287,7 +309,10 @@
    "types": [],
    "fit": "fit",
    "decor": "move",
-   "seat": {"pose": "Sit", "spacing": 0.55}
+   "seat": {
+    "pose": "Sit",
+    "spacing": 0.55
+   }
   },
   "coat_stand": {
    "name": "Coat stand",
@@ -360,7 +385,9 @@
    "types": [],
    "fit": "fit",
    "decor": "move",
-   "seat": {"pose": "Sit"}
+   "seat": {
+    "pose": "Sit"
+   }
   },
   "garden_lounger": {
    "name": "Lounger",
@@ -370,7 +397,9 @@
    "types": [],
    "fit": "fit",
    "decor": "move",
-   "seat": {"pose": "Recline"}
+   "seat": {
+    "pose": "Recline"
+   }
   },
   "garden_sofa": {
    "name": "Garden sofa",
@@ -380,7 +409,10 @@
    "types": [],
    "fit": "fit",
    "decor": "move",
-   "seat": {"pose": "Sit", "spacing": 0.65}
+   "seat": {
+    "pose": "Sit",
+    "spacing": 0.65
+   }
   },
   "garden_armchair": {
    "name": "Garden armchair",
@@ -390,7 +422,9 @@
    "types": [],
    "fit": "fit",
    "decor": "move",
-   "seat": {"pose": "Sit"}
+   "seat": {
+    "pose": "Sit"
+   }
   },
   "fire_table": {
    "name": "Fire table",
@@ -451,7 +485,9 @@
    "families": [
     "wall_shelf"
    ],
-   "types": [],
+   "types": [
+    "wall_shelf"
+   ],
    "fit": "fit",
    "decor": "hide",
    "wall": true
@@ -461,7 +497,9 @@
    "families": [
     "low_shelf"
    ],
-   "types": [],
+   "types": [
+    "low_shelf"
+   ],
    "fit": "fit",
    "decor": "hide"
   },
@@ -470,7 +508,9 @@
    "families": [
     "toy_ball"
    ],
-   "types": [],
+   "types": [
+    "toy_ball"
+   ],
    "fit": "fit",
    "decor": "keep"
   },
@@ -497,7 +537,9 @@
    "families": [
     "ceiling_lamp"
    ],
-   "types": [],
+   "types": [
+    "ceiling_lamp"
+   ],
    "fit": "fit",
    "decor": "keep",
    "anchor": "top"
@@ -510,7 +552,9 @@
     "wall_mirror",
     "wall_clock"
    ],
-   "types": [],
+   "types": [
+    "wall_art"
+   ],
    "fit": "face",
    "decor": "keep",
    "anchor": "center",
@@ -1027,5 +1071,15 @@
    "kind": "runner",
    "name": "Landing runner"
   }
+ },
+ "kid_styles": {
+  "girl": [
+   "kids_blossom",
+   "kids_meadow"
+  ],
+  "boy": [
+   "kids_space",
+   "kids_adventure"
+  ]
  }
 }

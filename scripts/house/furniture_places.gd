@@ -53,7 +53,7 @@ const DECOR_MOVE_LIMIT: float = 0.15
 const RIDER_GROUP: String = "place_rider"
 ## How far a rider's bottom may be from a place's top to count as on it.
 const RIDER_REACH: float = 0.2
-const STYLE_ORDER: Array[String] = ["core", "minimalist", "scandinavian", "mid_century", "industrial", "rustic", "bohemian", "modern_luxury", "classic", "vintage", "retro"]
+const STYLE_ORDER: Array[String] = ["core", "minimalist", "scandinavian", "mid_century", "industrial", "rustic", "bohemian", "modern_luxury", "classic", "vintage", "retro", "kids_blossom", "kids_meadow", "kids_space", "kids_adventure"]
 ## Rooms outside the house, after the Decorate rooms.
 const EXTRA_ROOMS: Array = [["balcony", "Balcony"], ["garden", "Garden and pool"]]
 ## Areas of a big outdoor room (the pool, the pergola) that the Home Studio
@@ -132,6 +132,24 @@ static func min_fit() -> float:
 static func style_of(asset_id: String) -> String:
 	var style: String = str(ASSET_CATALOG.get_entry(asset_id).get("style", ""))
 	return style if style != "" else "core"
+
+
+## The kids' room styles of a room (girl, boy), [] for every other room.
+static func kid_styles(room_id: String) -> Array[String]:
+	ensure_rules_loaded()
+	var result: Array[String] = []
+	for style: Variant in ((_rules.get("kid_styles", {}) as Dictionary).get(room_id, []) as Array):
+		result.append(str(style))
+	return result
+
+
+## True for a style made for one of the kids' rooms only.
+static func is_kid_style(style: String) -> bool:
+	ensure_rules_loaded()
+	for styles: Variant in (_rules.get("kid_styles", {}) as Dictionary).values():
+		if style in (styles as Array):
+			return true
+	return false
 
 
 static func style_name(style: String) -> String:
@@ -325,12 +343,22 @@ func candidates(place_id: String) -> Array[String]:
 	var footprint: Vector3 = node.get_meta("footprint", Vector3.ONE)
 	var smallest: float = min_fit()
 	var original_asset: String = str(node.get_meta("original_asset", ""))
+	# Kids' pieces only in their own room, and first there.
+	var own_kid: Array[String] = kid_styles(place_room(place_id))
+	var kid_first: Array[String] = []
 	for asset_id: String in models_of_kind(kind):
 		if asset_id == original_asset:
 			continue
+		var style: String = style_of(asset_id)
+		if is_kid_style(style) and not style in own_kid:
+			continue
 		if fit_scale(asset_id, footprint, facing_for(place_id, asset_id), fit_mode) >= smallest:
-			result.append(asset_id)
-	return result
+			if style in own_kid:
+				kid_first.append(asset_id)
+			else:
+				result.append(asset_id)
+	kid_first.append_array(result)
+	return kid_first
 
 
 func can_use(place_id: String, asset_id: String) -> bool:
@@ -594,6 +622,16 @@ func default_model(place_id: String) -> String:
 		var pool: Array[String] = core if not core.is_empty() else good
 		var key: String = place_kind(place_id) + "|" + str(node.get_meta("place_room", ""))
 		result = pool[absi(hash(key)) % mini(pool.size(), 4)]
+		# A kids' room starts in one of its own styles (every piece the same).
+		var own_kid: Array[String] = kid_styles(place_room(place_id))
+		if not own_kid.is_empty():
+			var room_style: String = own_kid[absi(hash(place_room(place_id))) % own_kid.size()]
+			var of_style: Array[String] = []
+			for asset_id: String in choices:
+				if style_of(asset_id) == room_style:
+					of_style.append(asset_id)
+			if not of_style.is_empty():
+				result = of_style[absi(hash(place_id)) % of_style.size()] if place_kind(place_id) == "wall_art" else of_style[0]
 	_defaults[place_id] = result
 	return result
 

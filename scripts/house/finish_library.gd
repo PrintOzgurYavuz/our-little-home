@@ -14,6 +14,7 @@ const PATTERNS: Dictionary = {
 	"terrazzo": 16, "marble": 17, "brick": 18, "subway": 19, "wainscot": 20,
 	"beadboard": 21, "wood_panel": 22, "encaustic": 23, "zellige": 24, "boards": 25,
 	"concrete": 26, "limewash": 27, "sisal": 28, "cork": 29, "tiles": 30,
+	"stars": 31, "clouds": 32, "polka_dots": 33, "rainbows": 34, "puzzle_mat": 35,
 }
 const KINDS: Array[String] = ["paint", "texture", "pattern"]
 

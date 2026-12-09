@@ -337,6 +337,53 @@ void fragment() {
 		vec2 f = fract(p);
 		col = tint(mix(color_a, color_c, hash12(g * 2.3) * 0.25), hash12(g)) * (0.95 + 0.1 * vnoise(p * 5.0));
 		col = mix(col, color_b, 1.0 - smoothstep(0.0, 0.02, edge_dist(f, vec2(1.0))));
+	} else if (pattern == 31) { // stars on a night sky (kids)
+		vec2 q = p;
+		q.x += step(1.0, mod(floor(q.y), 2.0)) * 0.5;
+		vec2 g = floor(q);
+		vec2 c = fract(q) - 0.5 + (hash22(g) - 0.5) * 0.3;
+		float ang = atan(c.y, c.x);
+		float star = 0.055 + 0.13 * pow(0.5 + 0.5 * cos(5.0 * (ang - 1.5708)), 4.0);
+		col = (length(c) < star && hash12(g + 3.1) > 0.35) ? color_b : color_a;
+		vec2 dot_p = fract(q * 3.0 + 0.37) - 0.5;
+		col = (length(dot_p) < 0.06 && hash12(floor(q * 3.0)) > 0.6) ? color_c : col;
+	} else if (pattern == 32) { // soft clouds (kids)
+		vec2 q = p;
+		q.x += step(1.0, mod(floor(q.y), 2.0)) * 0.5;
+		vec2 c = fract(q) - vec2(0.5, 0.45);
+		float d = min(min(length(c - vec2(-0.13, 0.0)) - 0.12, length(c - vec2(0.0, 0.06)) - 0.16), length(c - vec2(0.14, 0.0)) - 0.12);
+		d = min(d, max(abs(c.x) - 0.24, abs(c.y + 0.04) - 0.07));
+		col = d < 0.0 ? color_b : color_a;
+		col = (d > 0.0 && d < 0.02 && c.y < -0.06) ? mix(color_a, color_c, 0.35) : col;
+	} else if (pattern == 33) { // polka dots in two colours (kids)
+		vec2 q = p;
+		q.x += step(1.0, mod(floor(q.y), 2.0)) * 0.5;
+		vec2 g = floor(q);
+		float big = length(fract(q) - 0.5);
+		col = big < 0.18 ? (hash12(g) > 0.5 ? color_b : color_c) : color_a;
+	} else if (pattern == 34) { // rainbow arches (kids)
+		vec2 q = p;
+		q.x += step(1.0, mod(floor(q.y), 2.0)) * 0.5;
+		vec2 c = fract(q) - vec2(0.5, 0.3);
+		float rr = length(c);
+		col = color_a;
+		if (c.y > 0.0) {
+			col = rr < 0.33 && rr > 0.27 ? color_b : col;
+			col = rr < 0.27 && rr > 0.21 ? color_c : col;
+			col = rr < 0.21 && rr > 0.15 ? mix(color_b, color_c, 0.5) : col;
+		}
+	} else if (pattern == 35) { // foam puzzle mat (kids floors)
+		vec2 g = floor(p);
+		vec2 f = fract(p);
+		float pick = mod(g.x + g.y * 2.0, 3.0);
+		col = pick < 0.5 ? color_a : (pick < 1.5 ? color_b : color_c);
+		float edge = edge_dist(f, vec2(1.0));
+		vec2 tab = vec2(abs(f.x - 0.5), min(f.y, 1.0 - f.y));
+		float teeth = step(length(vec2(abs(f.x - 0.5), f.y)) , 0.09) + step(length(vec2(f.x, abs(f.y - 0.5))), 0.09);
+		col = mix(col, col * 0.85, 1.0 - smoothstep(0.0, 0.012, edge));
+		col = teeth > 0.0 ? col * 0.92 : col;
+		col *= 0.97 + 0.06 * vnoise(p * 40.0);
+		r = 0.9;
 	}
 
 	ALBEDO = col;

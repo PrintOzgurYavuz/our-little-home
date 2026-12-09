@@ -295,6 +295,7 @@ func _check_studio(studio: DesignStudio, player_camera: Camera3D) -> void:
 	print("Blockers: ", "; ".join(report))
 	_check(blocked_rooms >= 2, "Fixed things in some rooms should block clicks (%d rooms)." % blocked_rooms)
 	_check(reachable * 10 >= total_places * 8, "Most pieces should still be pickable at their middle (%d of %d)." % [reachable, total_places])
+	_check_kids_room(studio)
 	await _check_garden_zones(studio)
 	studio.open_room(studio._room_by_id("living"))
 
@@ -387,6 +388,39 @@ func _check_photo_cameras(studio: DesignStudio) -> void:
 	places.discard_preview()
 	await get_tree().process_frame
 	_check(original.visible, "Discarding should bring the original camera back.")
+
+
+## The girl's room is styled only with its own pieces, and its own wall papers
+## come first; the living room never offers them.
+func _check_kids_room(studio: DesignStudio) -> void:
+	studio.open_room(studio._room_by_id("girl"))
+	var styles: Array[String] = studio.room_styles()
+	_check(styles == FurniturePlaces.kid_styles("girl"), "The girl's room should offer only its own styles (got %s)." % str(styles))
+	if not styles.is_empty():
+		var changed: int = studio.preview_room_style(styles[0])
+		_check(changed >= 10, "A girl's room style should change most pieces (%d did)." % changed)
+		var prints: Dictionary = {}
+		for place_id: String in studio.places.unsaved_places():
+			_check(FurniturePlaces.style_of(studio.places.current_choice(place_id)) == styles[0], "%s should take the %s piece." % [place_id, styles[0]])
+			if studio.places.place_kind(place_id) == "wall_art":
+				prints[studio.places.current_choice(place_id)] = true
+		_check(prints.size() >= 2, "The pictures should not all be the same print.")
+		studio.discard_changes()
+	studio._select({"type": "wall", "id": "girl", "name": "Walls"})
+	studio._on_tab("wall")
+	var first_group: Node = studio.find_child("Group_kids", true, false)
+	_check(first_group != null and first_group.get_child_count() >= 3, "The girl's room should show its own wall papers first.")
+	studio._select({})
+	studio.open_room(studio._room_by_id("living"))
+	_check(not "kids_blossom" in studio.room_styles() and not "kids_space" in studio.room_styles(), "The living room should not offer the kids' styles.")
+	studio._select({"type": "wall", "id": "living", "name": "Walls"})
+	studio._on_tab("wall")
+	var kids_group: Node = null
+	for node: Node in studio.find_children("Group_kids", "", true, false):
+		if not node.is_queued_for_deletion():
+			kids_group = node
+	_check(kids_group == null, "The living room should not offer the kids' papers.")
+	studio._select({})
 
 
 ## The garden first offers its areas (pool, pergola, lounge, dog house): the

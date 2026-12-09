@@ -44,6 +44,7 @@ func _run_tests() -> void:
 		_check_store_safety()
 		await _check_outdoor()
 		await _check_study()
+		_check_kids_rooms()
 	house.queue_free()
 	await get_tree().process_frame
 	_finish()
@@ -101,7 +102,8 @@ func _check_places() -> void:
 	_check(rooms.size() >= 8, "Furnish should offer most rooms (have %d)." % rooms.size())
 	# Kids' rooms take single beds only.
 	for asset_id: String in _places.candidates("bed_girl"):
-		_check(str(ASSET_CATALOG.get_entry(asset_id).get("family", "")) == "bed_single", "%s must not go in the girl's bed place." % asset_id)
+		var bed_entry: Dictionary = ASSET_CATALOG.get_entry(asset_id)
+		_check(str(bed_entry.get("family", "")) == "bed_single" or str(bed_entry.get("type", "")) == "bed_single", "%s must not go in the girl's bed place." % asset_id)
 
 
 func _check_swap() -> void:
@@ -333,6 +335,28 @@ func _check_study() -> void:
 	_places.discard_preview()
 	await get_tree().process_frame
 	_check(camera.global_position.distance_to(home) < 0.001, "The camera should go back when the original desk returns.")
+
+
+## The girl's and the boy's rooms get their own pieces first (and start in
+## one of their styles); the rest of the house never offers them.
+func _check_kids_rooms() -> void:
+	for room: String in ["girl", "boy"]:
+		var own: Array[String] = FurniturePlaces.kid_styles(room)
+		_check(own.size() == 2, "The %s's room should have two styles of its own (%s)." % [room, str(own)])
+		var kid_places: int = 0
+		for place_id: String in _places.places_in_room(room):
+			var choices: Array[String] = _places.candidates(place_id)
+			if choices.is_empty() or not FurniturePlaces.style_of(choices[0]) in own:
+				continue
+			kid_places += 1
+			_check(FurniturePlaces.style_of(_places.default_model(place_id)) in own, "%s should start with a %s's room piece (got %s)." % [place_id, room, _places.default_model(place_id)])
+		_check(kid_places >= 10, "Most pieces of the %s's room should offer its own models first (%d do)." % [room, kid_places])
+	for place_id: String in _places.places_in_room("living") + _places.places_in_room("master") + _places.places_in_room("girl"):
+		for asset_id: String in _places.candidates(place_id):
+			var style: String = FurniturePlaces.style_of(asset_id)
+			if FurniturePlaces.is_kid_style(style) and not style in FurniturePlaces.kid_styles(_places.place_room(place_id)):
+				_check(false, "%s should not offer the kids' piece %s." % [place_id, asset_id])
+				return
 
 
 func _world_bounds(node: Node) -> AABB:

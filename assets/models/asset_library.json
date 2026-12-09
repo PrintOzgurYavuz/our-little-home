@@ -650,6 +650,419 @@
    }
   },
   {
+   "id": "art_kids_boy_01",
+   "name": "Space explorer print 1",
+   "family": "art_kids_boy",
+   "group": "kids",
+   "type": "wall_art",
+   "style": "kids_space",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer framed print for the boy's room.",
+   "blend": "assets/blender/decor/art_kids_boy.blend",
+   "glb": "assets/models/decor/art_kids_boy_01.glb",
+   "res_path": "res://assets/models/decor/art_kids_boy_01.glb",
+   "size_m": [
+    0.55,
+    0.036,
+    0.72
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 364,
+   "materials": [
+    "matte_white",
+    "kid_navy",
+    "kid_red",
+    "kid_sky",
+    "kid_orange",
+    "kid_star"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/art_kids_boy.jpg"
+  },
+  {
+   "id": "art_kids_boy_02",
+   "name": "Space explorer print 2",
+   "family": "art_kids_boy",
+   "group": "kids",
+   "type": "wall_art",
+   "style": "kids_space",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer framed print for the boy's room.",
+   "blend": "assets/blender/decor/art_kids_boy.blend",
+   "glb": "assets/models/decor/art_kids_boy_02.glb",
+   "res_path": "res://assets/models/decor/art_kids_boy_02.glb",
+   "size_m": [
+    0.55,
+    0.035,
+    0.72
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 524,
+   "materials": [
+    "matte_white",
+    "kid_navy",
+    "kid_orange",
+    "kid_sky",
+    "kid_yellow",
+    "kid_red"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/art_kids_boy.jpg"
+  },
+  {
+   "id": "art_kids_boy_03",
+   "name": "Adventure camp print 1",
+   "family": "art_kids_boy",
+   "group": "kids",
+   "type": "wall_art",
+   "style": "kids_adventure",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp framed print for the boy's room.",
+   "blend": "assets/blender/decor/art_kids_boy.blend",
+   "glb": "assets/models/decor/art_kids_boy_03.glb",
+   "res_path": "res://assets/models/decor/art_kids_boy_03.glb",
+   "size_m": [
+    0.55,
+    0.038,
+    0.72
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 204,
+   "materials": [
+    "wood_mid",
+    "cream",
+    "sage",
+    "kid_green",
+    "matte_white",
+    "kid_orange"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/art_kids_boy.jpg"
+  },
+  {
+   "id": "art_kids_boy_04",
+   "name": "Adventure camp print 2",
+   "family": "art_kids_boy",
+   "group": "kids",
+   "type": "wall_art",
+   "style": "kids_adventure",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp framed print for the boy's room.",
+   "blend": "assets/blender/decor/art_kids_boy.blend",
+   "glb": "assets/models/decor/art_kids_boy_04.glb",
+   "res_path": "res://assets/models/decor/art_kids_boy_04.glb",
+   "size_m": [
+    0.55,
+    0.036,
+    0.72
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 252,
+   "materials": [
+    "wood_mid",
+    "cream",
+    "kid_peach",
+    "kid_red",
+    "charcoal"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/art_kids_boy.jpg"
+  },
+  {
+   "id": "art_kids_girl_01",
+   "name": "Blossom print 1",
+   "family": "art_kids_girl",
+   "group": "kids",
+   "type": "wall_art",
+   "style": "kids_blossom",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Blossom framed print for the girl's room.",
+   "blend": "assets/blender/decor/art_kids_girl.blend",
+   "glb": "assets/models/decor/art_kids_girl_01.glb",
+   "res_path": "res://assets/models/decor/art_kids_girl_01.glb",
+   "size_m": [
+    0.55,
+    0.036,
+    0.72
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 936,
+   "materials": [
+    "matte_white",
+    "pink_light",
+    "leaf",
+    "kid_pink",
+    "kid_yellow",
+    "kid_lilac",
+    "kid_rose"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/art_kids_girl.jpg"
+  },
+  {
+   "id": "art_kids_girl_02",
+   "name": "Blossom print 2",
+   "family": "art_kids_girl",
+   "group": "kids",
+   "type": "wall_art",
+   "style": "kids_blossom",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Blossom framed print for the girl's room.",
+   "blend": "assets/blender/decor/art_kids_girl.blend",
+   "glb": "assets/models/decor/art_kids_girl_02.glb",
+   "res_path": "res://assets/models/decor/art_kids_girl_02.glb",
+   "size_m": [
+    0.55,
+    0.04,
+    0.72
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 624,
+   "materials": [
+    "matte_white",
+    "pink_light",
+    "kid_lilac",
+    "charcoal",
+    "kid_pink"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/art_kids_girl.jpg"
+  },
+  {
+   "id": "art_kids_girl_03",
+   "name": "Rainbow meadow print 1",
+   "family": "art_kids_girl",
+   "group": "kids",
+   "type": "wall_art",
+   "style": "kids_meadow",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Rainbow meadow framed print for the girl's room.",
+   "blend": "assets/blender/decor/art_kids_girl.blend",
+   "glb": "assets/models/decor/art_kids_girl_03.glb",
+   "res_path": "res://assets/models/decor/art_kids_girl_03.glb",
+   "size_m": [
+    0.55,
+    0.04,
+    0.72
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1284,
+   "materials": [
+    "birch",
+    "cream",
+    "kid_red",
+    "kid_orange",
+    "kid_yellow",
+    "kid_mint",
+    "kid_sky",
+    "matte_white"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/art_kids_girl.jpg"
+  },
+  {
+   "id": "art_kids_girl_04",
+   "name": "Rainbow meadow print 2",
+   "family": "art_kids_girl",
+   "group": "kids",
+   "type": "wall_art",
+   "style": "kids_meadow",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Rainbow meadow framed print for the girl's room.",
+   "blend": "assets/blender/decor/art_kids_girl.blend",
+   "glb": "assets/models/decor/art_kids_girl_04.glb",
+   "res_path": "res://assets/models/decor/art_kids_girl_04.glb",
+   "size_m": [
+    0.55,
+    0.032,
+    0.72
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 320,
+   "materials": [
+    "birch",
+    "cream",
+    "kid_yellow",
+    "kid_orange",
+    "kid_mint"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/art_kids_girl.jpg"
+  },
+  {
+   "id": "ball_kids_boy_01",
+   "name": "Space explorer ball",
+   "family": "ball_kids_boy",
+   "group": "kids",
+   "type": "toy_ball",
+   "style": "kids_space",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer ball for the boy's room.",
+   "blend": "assets/blender/decor/ball_kids_boy.blend",
+   "glb": "assets/models/decor/ball_kids_boy_01.glb",
+   "res_path": "res://assets/models/decor/ball_kids_boy_01.glb",
+   "size_m": [
+    0.246,
+    0.227,
+    0.22
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 780,
+   "materials": [
+    "kid_sky",
+    "kid_orange",
+    "kid_yellow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/ball_kids_boy.jpg"
+  },
+  {
+   "id": "ball_kids_boy_02",
+   "name": "Adventure camp ball",
+   "family": "ball_kids_boy",
+   "group": "kids",
+   "type": "toy_ball",
+   "style": "kids_adventure",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp ball for the boy's room.",
+   "blend": "assets/blender/decor/ball_kids_boy.blend",
+   "glb": "assets/models/decor/ball_kids_boy_02.glb",
+   "res_path": "res://assets/models/decor/ball_kids_boy_02.glb",
+   "size_m": [
+    0.217,
+    0.22,
+    0.22
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1164,
+   "materials": [
+    "matte_white",
+    "charcoal"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/ball_kids_boy.jpg"
+  },
+  {
    "id": "balloons_01",
    "name": "Pastel balloon bundle",
    "family": "balloons",
@@ -1985,6 +2398,174 @@
    }
   },
   {
+   "id": "ceiling_lamp_kids_boy_01",
+   "name": "Space explorer ceiling lamp",
+   "family": "ceiling_lamp_kids_boy",
+   "group": "kids",
+   "type": "ceiling_lamp",
+   "style": "kids_space",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer ceiling lamp for the boy's room.",
+   "blend": "assets/blender/decor/ceiling_lamp_kids_boy.blend",
+   "glb": "assets/models/decor/ceiling_lamp_kids_boy_01.glb",
+   "res_path": "res://assets/models/decor/ceiling_lamp_kids_boy_01.glb",
+   "size_m": [
+    0.477,
+    0.432,
+    0.41
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1336,
+   "materials": [
+    "matte_white",
+    "charcoal",
+    "lamp_glow",
+    "kid_sky",
+    "kid_yellow",
+    "silver"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/ceiling_lamp_kids_boy.jpg"
+  },
+  {
+   "id": "ceiling_lamp_kids_boy_02",
+   "name": "Adventure camp ceiling lamp",
+   "family": "ceiling_lamp_kids_boy",
+   "group": "kids",
+   "type": "ceiling_lamp",
+   "style": "kids_adventure",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp ceiling lamp for the boy's room.",
+   "blend": "assets/blender/decor/ceiling_lamp_kids_boy.blend",
+   "glb": "assets/models/decor/ceiling_lamp_kids_boy_02.glb",
+   "res_path": "res://assets/models/decor/ceiling_lamp_kids_boy_02.glb",
+   "size_m": [
+    0.356,
+    0.356,
+    0.485
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 524,
+   "materials": [
+    "matte_white",
+    "charcoal",
+    "lamp_glow",
+    "kid_orange",
+    "kid_red",
+    "wicker"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/ceiling_lamp_kids_boy.jpg"
+  },
+  {
+   "id": "ceiling_lamp_kids_girl_01",
+   "name": "Blossom ceiling lamp",
+   "family": "ceiling_lamp_kids_girl",
+   "group": "kids",
+   "type": "ceiling_lamp",
+   "style": "kids_blossom",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Blossom ceiling lamp for the girl's room.",
+   "blend": "assets/blender/decor/ceiling_lamp_kids_girl.blend",
+   "glb": "assets/models/decor/ceiling_lamp_kids_girl_01.glb",
+   "res_path": "res://assets/models/decor/ceiling_lamp_kids_girl_01.glb",
+   "size_m": [
+    0.52,
+    0.52,
+    0.38
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1264,
+   "materials": [
+    "matte_white",
+    "charcoal",
+    "kid_lilac",
+    "kid_pink",
+    "lamp_glow"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/ceiling_lamp_kids_girl.jpg"
+  },
+  {
+   "id": "ceiling_lamp_kids_girl_02",
+   "name": "Rainbow meadow ceiling lamp",
+   "family": "ceiling_lamp_kids_girl",
+   "group": "kids",
+   "type": "ceiling_lamp",
+   "style": "kids_meadow",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Rainbow meadow ceiling lamp for the girl's room.",
+   "blend": "assets/blender/decor/ceiling_lamp_kids_girl.blend",
+   "glb": "assets/models/decor/ceiling_lamp_kids_girl_02.glb",
+   "res_path": "res://assets/models/decor/ceiling_lamp_kids_girl_02.glb",
+   "size_m": [
+    0.442,
+    0.205,
+    0.495
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1280,
+   "materials": [
+    "matte_white",
+    "charcoal",
+    "lamp_glow",
+    "kid_yellow",
+    "kid_mint",
+    "kid_sky",
+    "kid_lilac"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/ceiling_lamp_kids_girl.jpg"
+  },
+  {
    "id": "christmas_wreath_01",
    "name": "Fir wreath with a red bow",
    "family": "christmas_wreath",
@@ -3226,6 +3807,9 @@
    "id": "easel_01",
    "name": "Drawing easel",
    "family": "easel",
+   "group": "kids",
+   "type": "easel",
+   "style": "core",
    "category": "decor",
    "room": "kids room",
    "replaces": "(new)",
@@ -3262,10 +3846,7 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/easel.jpg",
-   "validation": {
-    "blender_reimport": "ok"
-   }
+   "preview": "docs/asset_previews/easel.jpg"
   },
   {
    "id": "floor_lamp_01",
@@ -3878,6 +4459,172 @@
    "validation": {
     "blender_reimport": "ok"
    }
+  },
+  {
+   "id": "floor_lamp_kids_boy_01",
+   "name": "Space explorer floor lamp",
+   "family": "floor_lamp_kids_boy",
+   "group": "kids",
+   "type": "floor_lamp",
+   "style": "kids_space",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer floor lamp for the boy's room.",
+   "blend": "assets/blender/decor/floor_lamp_kids_boy.blend",
+   "glb": "assets/models/decor/floor_lamp_kids_boy_01.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_kids_boy_01.glb",
+   "size_m": [
+    0.279,
+    0.471,
+    1.514
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 308,
+   "materials": [
+    "silver",
+    "matte_white",
+    "kid_navy",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_kids_boy.jpg"
+  },
+  {
+   "id": "floor_lamp_kids_boy_02",
+   "name": "Adventure camp floor lamp",
+   "family": "floor_lamp_kids_boy",
+   "group": "kids",
+   "type": "floor_lamp",
+   "style": "kids_adventure",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp floor lamp for the boy's room.",
+   "blend": "assets/blender/decor/floor_lamp_kids_boy.blend",
+   "glb": "assets/models/decor/floor_lamp_kids_boy_02.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_kids_boy_02.glb",
+   "size_m": [
+    0.286,
+    0.33,
+    1.454
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 284,
+   "materials": [
+    "wood_mid",
+    "macrame",
+    "metal_black",
+    "kid_green",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_kids_boy.jpg"
+  },
+  {
+   "id": "floor_lamp_kids_girl_01",
+   "name": "Blossom floor lamp",
+   "family": "floor_lamp_kids_girl",
+   "group": "kids",
+   "type": "floor_lamp",
+   "style": "kids_blossom",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Blossom floor lamp for the girl's room.",
+   "blend": "assets/blender/decor/floor_lamp_kids_girl.blend",
+   "glb": "assets/models/decor/floor_lamp_kids_girl_01.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_kids_girl_01.glb",
+   "size_m": [
+    0.311,
+    0.3,
+    1.485
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1344,
+   "materials": [
+    "gold",
+    "leaf",
+    "lamp_glow",
+    "kid_pink"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_kids_girl.jpg"
+  },
+  {
+   "id": "floor_lamp_kids_girl_02",
+   "name": "Rainbow meadow floor lamp",
+   "family": "floor_lamp_kids_girl",
+   "group": "kids",
+   "type": "floor_lamp",
+   "style": "kids_meadow",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Rainbow meadow floor lamp for the girl's room.",
+   "blend": "assets/blender/decor/floor_lamp_kids_girl.blend",
+   "glb": "assets/models/decor/floor_lamp_kids_girl_02.glb",
+   "res_path": "res://assets/models/decor/floor_lamp_kids_girl_02.glb",
+   "size_m": [
+    0.414,
+    0.409,
+    1.426
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 616,
+   "materials": [
+    "birch",
+    "kid_peach",
+    "lamp_glow",
+    "kid_red",
+    "kid_orange",
+    "kid_yellow",
+    "kid_mint",
+    "kid_sky",
+    "kid_lilac"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/floor_lamp_kids_girl.jpg"
   },
   {
    "id": "floor_lamp_luxury_01",
@@ -8109,6 +8856,171 @@
    }
   },
   {
+   "id": "rug_kids_boy_01",
+   "name": "Space explorer rug",
+   "family": "rug_kids_boy",
+   "group": "kids",
+   "type": "rug",
+   "style": "kids_space",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer rug for the boy's room.",
+   "blend": "assets/blender/decor/rug_kids_boy.blend",
+   "glb": "assets/models/decor/rug_kids_boy_01.glb",
+   "res_path": "res://assets/models/decor/rug_kids_boy_01.glb",
+   "size_m": [
+    2.0,
+    2.0,
+    0.022
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1296,
+   "materials": [
+    "kid_navy",
+    "kid_orange",
+    "kid_yellow",
+    "kid_star",
+    "kid_sky"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_kids_boy.jpg"
+  },
+  {
+   "id": "rug_kids_boy_02",
+   "name": "Adventure camp rug",
+   "family": "rug_kids_boy",
+   "group": "kids",
+   "type": "rug",
+   "style": "kids_adventure",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp rug for the boy's room.",
+   "blend": "assets/blender/decor/rug_kids_boy.blend",
+   "glb": "assets/models/decor/rug_kids_boy_02.glb",
+   "res_path": "res://assets/models/decor/rug_kids_boy_02.glb",
+   "size_m": [
+    2.0,
+    2.6,
+    0.019
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 616,
+   "materials": [
+    "kid_green",
+    "charcoal",
+    "matte_white",
+    "kid_sky",
+    "leaf_dark",
+    "kid_red"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_kids_boy.jpg"
+  },
+  {
+   "id": "rug_kids_girl_01",
+   "name": "Blossom rug",
+   "family": "rug_kids_girl",
+   "group": "kids",
+   "type": "rug",
+   "style": "kids_blossom",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Blossom rug for the girl's room.",
+   "blend": "assets/blender/decor/rug_kids_girl.blend",
+   "glb": "assets/models/decor/rug_kids_girl_01.glb",
+   "res_path": "res://assets/models/decor/rug_kids_girl_01.glb",
+   "size_m": [
+    2.2,
+    2.75,
+    0.02
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 692,
+   "materials": [
+    "kid_pink",
+    "pink_light",
+    "kid_lilac"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_kids_girl.jpg"
+  },
+  {
+   "id": "rug_kids_girl_02",
+   "name": "Rainbow meadow rug",
+   "family": "rug_kids_girl",
+   "group": "kids",
+   "type": "rug",
+   "style": "kids_meadow",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Rainbow meadow rug for the girl's room.",
+   "blend": "assets/blender/decor/rug_kids_girl.blend",
+   "glb": "assets/models/decor/rug_kids_girl_02.glb",
+   "res_path": "res://assets/models/decor/rug_kids_girl_02.glb",
+   "size_m": [
+    2.0,
+    2.6,
+    0.016
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1256,
+   "materials": [
+    "cream",
+    "kid_red",
+    "kid_orange",
+    "kid_yellow",
+    "kid_mint",
+    "kid_sky",
+    "matte_white"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/rug_kids_girl.jpg"
+  },
+  {
    "id": "rug_luxury_01",
    "name": "Deco navy rug",
    "family": "rug_luxury",
@@ -10469,6 +11381,164 @@
    }
   },
   {
+   "id": "table_lamp_kids_boy_01",
+   "name": "Space explorer lamp",
+   "family": "table_lamp_kids_boy",
+   "group": "kids",
+   "type": "table_lamp",
+   "style": "kids_space",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer lamp for the boy's room.",
+   "blend": "assets/blender/decor/table_lamp_kids_boy.blend",
+   "glb": "assets/models/decor/table_lamp_kids_boy_01.glb",
+   "res_path": "res://assets/models/decor/table_lamp_kids_boy_01.glb",
+   "size_m": [
+    0.24,
+    0.24,
+    0.36
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 800,
+   "materials": [
+    "matte_white",
+    "silver",
+    "lamp_glow",
+    "flash_white"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_kids_boy.jpg"
+  },
+  {
+   "id": "table_lamp_kids_boy_02",
+   "name": "Adventure camp lamp",
+   "family": "table_lamp_kids_boy",
+   "group": "kids",
+   "type": "table_lamp",
+   "style": "kids_adventure",
+   "category": "decor",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp lamp for the boy's room.",
+   "blend": "assets/blender/decor/table_lamp_kids_boy.blend",
+   "glb": "assets/models/decor/table_lamp_kids_boy_02.glb",
+   "res_path": "res://assets/models/decor/table_lamp_kids_boy_02.glb",
+   "size_m": [
+    0.166,
+    0.17,
+    0.355
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 320,
+   "materials": [
+    "kid_green",
+    "metal_black",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_kids_boy.jpg"
+  },
+  {
+   "id": "table_lamp_kids_girl_01",
+   "name": "Blossom lamp",
+   "family": "table_lamp_kids_girl",
+   "group": "kids",
+   "type": "table_lamp",
+   "style": "kids_blossom",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Blossom lamp for the girl's room.",
+   "blend": "assets/blender/decor/table_lamp_kids_girl.blend",
+   "glb": "assets/models/decor/table_lamp_kids_girl_01.glb",
+   "res_path": "res://assets/models/decor/table_lamp_kids_girl_01.glb",
+   "size_m": [
+    0.192,
+    0.16,
+    0.404
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 892,
+   "materials": [
+    "kid_pink",
+    "leaf",
+    "lamp_glow"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_kids_girl.jpg"
+  },
+  {
+   "id": "table_lamp_kids_girl_02",
+   "name": "Rainbow meadow lamp",
+   "family": "table_lamp_kids_girl",
+   "group": "kids",
+   "type": "table_lamp",
+   "style": "kids_meadow",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Rainbow meadow lamp for the girl's room.",
+   "blend": "assets/blender/decor/table_lamp_kids_girl.blend",
+   "glb": "assets/models/decor/table_lamp_kids_girl_02.glb",
+   "res_path": "res://assets/models/decor/table_lamp_kids_girl_02.glb",
+   "size_m": [
+    0.3,
+    0.3,
+    0.33
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 728,
+   "materials": [
+    "cream",
+    "kid_peach",
+    "lamp_glow",
+    "matte_white"
+   ],
+   "collision": "cylinder",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/table_lamp_kids_girl.jpg"
+  },
+  {
    "id": "table_lamp_luxury_01",
    "name": "Opal globe lamp",
    "family": "table_lamp_luxury",
@@ -11358,6 +12428,9 @@
    "id": "teepee_01",
    "name": "Play teepee",
    "family": "teepee",
+   "group": "kids",
+   "type": "teepee",
+   "style": "core",
    "category": "decor",
    "room": "kids room",
    "replaces": "(new)",
@@ -11396,10 +12469,7 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/teepee.jpg",
-   "validation": {
-    "blender_reimport": "ok"
-   }
+   "preview": "docs/asset_previews/teepee.jpg"
   },
   {
    "id": "throw_blanket_01",
@@ -14128,6 +15198,92 @@
    }
   },
   {
+   "id": "wall_shelf_kids_girl_01",
+   "name": "Blossom wall shelf",
+   "family": "wall_shelf_kids_girl",
+   "group": "kids",
+   "type": "wall_shelf",
+   "style": "kids_blossom",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Blossom wall shelf for the girl's room.",
+   "blend": "assets/blender/decor/wall_shelf_kids_girl.blend",
+   "glb": "assets/models/decor/wall_shelf_kids_girl_01.glb",
+   "res_path": "res://assets/models/decor/wall_shelf_kids_girl_01.glb",
+   "size_m": [
+    0.862,
+    0.193,
+    0.482
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1148,
+   "materials": [
+    "matte_white",
+    "kid_pink",
+    "gold",
+    "kid_lilac",
+    "kid_yellow",
+    "kid_peach"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_shelf_kids_girl.jpg"
+  },
+  {
+   "id": "wall_shelf_kids_girl_02",
+   "name": "Rainbow meadow wall shelf",
+   "family": "wall_shelf_kids_girl",
+   "group": "kids",
+   "type": "wall_shelf",
+   "style": "kids_meadow",
+   "category": "decor",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Rainbow meadow wall shelf for the girl's room.",
+   "blend": "assets/blender/decor/wall_shelf_kids_girl.blend",
+   "glb": "assets/models/decor/wall_shelf_kids_girl_02.glb",
+   "res_path": "res://assets/models/decor/wall_shelf_kids_girl_02.glb",
+   "size_m": [
+    0.9,
+    0.19,
+    0.472
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1056,
+   "materials": [
+    "kid_red",
+    "kid_orange",
+    "kid_yellow",
+    "kid_mint",
+    "kid_sky",
+    "birch",
+    "kid_peach",
+    "matte_white"
+   ],
+   "collision": "none",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "Hangs on a wall; back at +Y.",
+   "anchors": {},
+   "preview": "docs/asset_previews/wall_shelf_kids_girl.jpg"
+  },
+  {
    "id": "armchair_01",
    "name": "Sage wingback",
    "family": "armchair",
@@ -14740,6 +15896,169 @@
    "validation": {
     "blender_reimport": "ok"
    }
+  },
+  {
+   "id": "armchair_kids_boy_01",
+   "name": "Space explorer armchair",
+   "family": "armchair_kids_boy",
+   "group": "kids",
+   "type": "armchair",
+   "style": "kids_space",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer armchair for the boy's room.",
+   "blend": "assets/blender/furniture/armchair_kids_boy.blend",
+   "glb": "assets/models/furniture/armchair_kids_boy_01.glb",
+   "res_path": "res://assets/models/furniture/armchair_kids_boy_01.glb",
+   "size_m": [
+    0.74,
+    0.74,
+    0.83
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1080,
+   "materials": [
+    "matte_white",
+    "silver",
+    "kid_navy",
+    "kid_sky",
+    "kid_star"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_kids_boy.jpg"
+  },
+  {
+   "id": "armchair_kids_boy_02",
+   "name": "Adventure camp armchair",
+   "family": "armchair_kids_boy",
+   "group": "kids",
+   "type": "armchair",
+   "style": "kids_adventure",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp armchair for the boy's room.",
+   "blend": "assets/blender/furniture/armchair_kids_boy.blend",
+   "glb": "assets/models/furniture/armchair_kids_boy_02.glb",
+   "res_path": "res://assets/models/furniture/armchair_kids_boy_02.glb",
+   "size_m": [
+    0.705,
+    0.682,
+    0.852
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 872,
+   "materials": [
+    "wood_light",
+    "kid_green",
+    "kid_orange",
+    "kid_red"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_kids_boy.jpg"
+  },
+  {
+   "id": "armchair_kids_girl_01",
+   "name": "Blossom armchair",
+   "family": "armchair_kids_girl",
+   "group": "kids",
+   "type": "armchair",
+   "style": "kids_blossom",
+   "category": "furniture",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Blossom armchair for the girl's room.",
+   "blend": "assets/blender/furniture/armchair_kids_girl.blend",
+   "glb": "assets/models/furniture/armchair_kids_girl_01.glb",
+   "res_path": "res://assets/models/furniture/armchair_kids_girl_01.glb",
+   "size_m": [
+    0.729,
+    0.665,
+    0.827
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1460,
+   "materials": [
+    "gold",
+    "kid_pink",
+    "kid_rose",
+    "kid_lilac"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_kids_girl.jpg"
+  },
+  {
+   "id": "armchair_kids_girl_02",
+   "name": "Rainbow meadow armchair",
+   "family": "armchair_kids_girl",
+   "group": "kids",
+   "type": "armchair",
+   "style": "kids_meadow",
+   "category": "furniture",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Rainbow meadow armchair for the girl's room.",
+   "blend": "assets/blender/furniture/armchair_kids_girl.blend",
+   "glb": "assets/models/furniture/armchair_kids_girl_02.glb",
+   "res_path": "res://assets/models/furniture/armchair_kids_girl_02.glb",
+   "size_m": [
+    0.768,
+    0.697,
+    0.887
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1912,
+   "materials": [
+    "cream",
+    "kid_peach",
+    "kid_red",
+    "kid_orange",
+    "kid_yellow",
+    "kid_mint"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/armchair_kids_girl.jpg"
   },
   {
    "id": "armchair_luxury_01",
@@ -17674,6 +18993,182 @@
    }
   },
   {
+   "id": "bed_kids_boy_01",
+   "name": "Space explorer bed",
+   "family": "bed_kids_boy",
+   "group": "kids",
+   "type": "bed_single",
+   "style": "kids_space",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer bed for the boy's room.",
+   "blend": "assets/blender/furniture/bed_kids_boy.blend",
+   "glb": "assets/models/furniture/bed_kids_boy_01.glb",
+   "res_path": "res://assets/models/furniture/bed_kids_boy_01.glb",
+   "size_m": [
+    1.15,
+    2.016,
+    1.05
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3012,
+   "materials": [
+    "kid_navy",
+    "silver",
+    "kid_sky",
+    "kid_star",
+    "matte_white",
+    "kid_red",
+    "kid_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_kids_boy.jpg"
+  },
+  {
+   "id": "bed_kids_boy_02",
+   "name": "Adventure camp bed",
+   "family": "bed_kids_boy",
+   "group": "kids",
+   "type": "bed_single",
+   "style": "kids_adventure",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp bed for the boy's room.",
+   "blend": "assets/blender/furniture/bed_kids_boy.blend",
+   "glb": "assets/models/furniture/bed_kids_boy_02.glb",
+   "res_path": "res://assets/models/furniture/bed_kids_boy_02.glb",
+   "size_m": [
+    1.15,
+    2.017,
+    1.572
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2288,
+   "materials": [
+    "wood_light",
+    "kid_green",
+    "kid_orange",
+    "kid_red",
+    "kid_yellow",
+    "sage",
+    "matte_white",
+    "cream",
+    "wood_mid"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_kids_boy.jpg"
+  },
+  {
+   "id": "bed_kids_girl_01",
+   "name": "Blossom bed",
+   "family": "bed_kids_girl",
+   "group": "kids",
+   "type": "bed_single",
+   "style": "kids_blossom",
+   "category": "furniture",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Blossom bed for the girl's room.",
+   "blend": "assets/blender/furniture/bed_kids_girl.blend",
+   "glb": "assets/models/furniture/bed_kids_girl_01.glb",
+   "res_path": "res://assets/models/furniture/bed_kids_girl_01.glb",
+   "size_m": [
+    1.227,
+    2.07,
+    1.21
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3592,
+   "materials": [
+    "kid_pink",
+    "kid_lilac",
+    "gold",
+    "kid_yellow",
+    "matte_white",
+    "pink_light",
+    "kid_peach"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_kids_girl.jpg"
+  },
+  {
+   "id": "bed_kids_girl_02",
+   "name": "Rainbow meadow bed",
+   "family": "bed_kids_girl",
+   "group": "kids",
+   "type": "bed_single",
+   "style": "kids_meadow",
+   "category": "furniture",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Rainbow meadow bed for the girl's room.",
+   "blend": "assets/blender/furniture/bed_kids_girl.blend",
+   "glb": "assets/models/furniture/bed_kids_girl_02.glb",
+   "res_path": "res://assets/models/furniture/bed_kids_girl_02.glb",
+   "size_m": [
+    1.15,
+    2.0,
+    1.89
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 3116,
+   "materials": [
+    "birch",
+    "kid_red",
+    "kid_orange",
+    "kid_yellow",
+    "kid_mint",
+    "kid_sky",
+    "kid_lilac",
+    "matte_white",
+    "kid_peach"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/bed_kids_girl.jpg"
+  },
+  {
    "id": "bed_single_01",
    "name": "Little house bed",
    "family": "bed_single",
@@ -19486,6 +20981,163 @@
    "validation": {
     "blender_reimport": "ok"
    }
+  },
+  {
+   "id": "chair_kids_boy_01",
+   "name": "Space explorer chair",
+   "family": "chair_kids_boy",
+   "group": "kids",
+   "type": "dining_chair",
+   "style": "kids_space",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer chair for the boy's room.",
+   "blend": "assets/blender/furniture/chair_kids_boy.blend",
+   "glb": "assets/models/furniture/chair_kids_boy_01.glb",
+   "res_path": "res://assets/models/furniture/chair_kids_boy_01.glb",
+   "size_m": [
+    0.38,
+    0.38,
+    0.87
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 500,
+   "materials": [
+    "matte_white",
+    "kid_sky",
+    "kid_yellow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/chair_kids_boy.jpg"
+  },
+  {
+   "id": "chair_kids_boy_02",
+   "name": "Adventure camp chair",
+   "family": "chair_kids_boy",
+   "group": "kids",
+   "type": "dining_chair",
+   "style": "kids_adventure",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp chair for the boy's room.",
+   "blend": "assets/blender/furniture/chair_kids_boy.blend",
+   "glb": "assets/models/furniture/chair_kids_boy_02.glb",
+   "res_path": "res://assets/models/furniture/chair_kids_boy_02.glb",
+   "size_m": [
+    0.38,
+    0.38,
+    0.82
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 596,
+   "materials": [
+    "wood_light",
+    "kid_green",
+    "kid_orange",
+    "matte_white"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/chair_kids_boy.jpg"
+  },
+  {
+   "id": "chair_kids_girl_01",
+   "name": "Blossom chair",
+   "family": "chair_kids_girl",
+   "group": "kids",
+   "type": "dining_chair",
+   "style": "kids_blossom",
+   "category": "furniture",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Blossom chair for the girl's room.",
+   "blend": "assets/blender/furniture/chair_kids_girl.blend",
+   "glb": "assets/models/furniture/chair_kids_girl_01.glb",
+   "res_path": "res://assets/models/furniture/chair_kids_girl_01.glb",
+   "size_m": [
+    0.38,
+    0.38,
+    0.883
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 724,
+   "materials": [
+    "matte_white",
+    "kid_pink",
+    "kid_yellow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/chair_kids_girl.jpg"
+  },
+  {
+   "id": "chair_kids_girl_02",
+   "name": "Rainbow meadow chair",
+   "family": "chair_kids_girl",
+   "group": "kids",
+   "type": "dining_chair",
+   "style": "kids_meadow",
+   "category": "furniture",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Rainbow meadow chair for the girl's room.",
+   "blend": "assets/blender/furniture/chair_kids_girl.blend",
+   "glb": "assets/models/furniture/chair_kids_girl_02.glb",
+   "res_path": "res://assets/models/furniture/chair_kids_girl_02.glb",
+   "size_m": [
+    0.41,
+    0.38,
+    0.875
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 716,
+   "materials": [
+    "birch",
+    "kid_mint",
+    "kid_peach"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/chair_kids_girl.jpg"
   },
   {
    "id": "clothes_rail_01",
@@ -23297,6 +24949,179 @@
    "validation": {
     "blender_reimport": "ok"
    }
+  },
+  {
+   "id": "desk_kids_boy_01",
+   "name": "Space explorer desk",
+   "family": "desk_kids_boy",
+   "group": "kids",
+   "type": "desk",
+   "style": "kids_space",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer desk for the boy's room.",
+   "blend": "assets/blender/furniture/desk_kids_boy.blend",
+   "glb": "assets/models/furniture/desk_kids_boy_01.glb",
+   "res_path": "res://assets/models/furniture/desk_kids_boy_01.glb",
+   "size_m": [
+    1.2,
+    0.626,
+    1.18
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 2504,
+   "materials": [
+    "matte_white",
+    "kid_navy",
+    "kid_yellow",
+    "kid_star",
+    "kid_sky",
+    "kid_orange",
+    "metal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_kids_boy.jpg"
+  },
+  {
+   "id": "desk_kids_boy_02",
+   "name": "Adventure camp desk",
+   "family": "desk_kids_boy",
+   "group": "kids",
+   "type": "desk",
+   "style": "kids_adventure",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp desk for the boy's room.",
+   "blend": "assets/blender/furniture/desk_kids_boy.blend",
+   "glb": "assets/models/furniture/desk_kids_boy_02.glb",
+   "res_path": "res://assets/models/furniture/desk_kids_boy_02.glb",
+   "size_m": [
+    1.2,
+    0.597,
+    1.23
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 784,
+   "materials": [
+    "wood_light",
+    "kid_green",
+    "leather_tan",
+    "wood_mid",
+    "cream",
+    "sage",
+    "kid_red",
+    "metal_black",
+    "lamp_glow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_kids_boy.jpg"
+  },
+  {
+   "id": "desk_kids_girl_01",
+   "name": "Blossom desk",
+   "family": "desk_kids_girl",
+   "group": "kids",
+   "type": "desk",
+   "style": "kids_blossom",
+   "category": "furniture",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Blossom desk for the girl's room.",
+   "blend": "assets/blender/furniture/desk_kids_girl.blend",
+   "glb": "assets/models/furniture/desk_kids_girl_01.glb",
+   "res_path": "res://assets/models/furniture/desk_kids_girl_01.glb",
+   "size_m": [
+    1.2,
+    0.597,
+    1.465
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1854,
+   "materials": [
+    "matte_white",
+    "kid_pink",
+    "gold",
+    "mirror",
+    "glass",
+    "kid_lilac"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_kids_girl.jpg"
+  },
+  {
+   "id": "desk_kids_girl_02",
+   "name": "Rainbow meadow desk",
+   "family": "desk_kids_girl",
+   "group": "kids",
+   "type": "desk",
+   "style": "kids_meadow",
+   "category": "furniture",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Rainbow meadow desk for the girl's room.",
+   "blend": "assets/blender/furniture/desk_kids_girl.blend",
+   "glb": "assets/models/furniture/desk_kids_girl_02.glb",
+   "res_path": "res://assets/models/furniture/desk_kids_girl_02.glb",
+   "size_m": [
+    1.2,
+    0.599,
+    1.26
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1104,
+   "materials": [
+    "birch",
+    "kid_mint",
+    "kid_yellow",
+    "kid_red",
+    "kid_orange",
+    "kid_sky",
+    "kid_peach"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/desk_kids_girl.jpg"
   },
   {
    "id": "desk_luxury_01",
@@ -28714,6 +30539,9 @@
    "id": "kids_table_01",
    "name": "Little table and chairs",
    "family": "kids_table",
+   "group": "kids",
+   "type": "kids_table",
+   "style": "core",
    "category": "furniture",
    "room": "kids room",
    "replaces": "(new)",
@@ -28750,10 +30578,7 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/kids_table.jpg",
-   "validation": {
-    "blender_reimport": "ok"
-   }
+   "preview": "docs/asset_previews/kids_table.jpg"
   },
   {
    "id": "kitchen_island_01",
@@ -29282,6 +31107,94 @@
    "validation": {
     "blender_reimport": "ok"
    }
+  },
+  {
+   "id": "low_shelf_kids_boy_01",
+   "name": "Space explorer toy shelf",
+   "family": "low_shelf_kids_boy",
+   "group": "kids",
+   "type": "low_shelf",
+   "style": "kids_space",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer toy shelf for the boy's room.",
+   "blend": "assets/blender/furniture/low_shelf_kids_boy.blend",
+   "glb": "assets/models/furniture/low_shelf_kids_boy_01.glb",
+   "res_path": "res://assets/models/furniture/low_shelf_kids_boy_01.glb",
+   "size_m": [
+    1.3,
+    0.33,
+    1.235
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1824,
+   "materials": [
+    "matte_white",
+    "kid_navy",
+    "kid_sky",
+    "kid_yellow",
+    "kid_star",
+    "kid_red",
+    "kid_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/low_shelf_kids_boy.jpg"
+  },
+  {
+   "id": "low_shelf_kids_boy_02",
+   "name": "Adventure camp toy shelf",
+   "family": "low_shelf_kids_boy",
+   "group": "kids",
+   "type": "low_shelf",
+   "style": "kids_adventure",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp toy shelf for the boy's room.",
+   "blend": "assets/blender/furniture/low_shelf_kids_boy.blend",
+   "glb": "assets/models/furniture/low_shelf_kids_boy_02.glb",
+   "res_path": "res://assets/models/furniture/low_shelf_kids_boy_02.glb",
+   "size_m": [
+    1.3,
+    0.33,
+    1.14
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1636,
+   "materials": [
+    "wood_light",
+    "kid_orange",
+    "wicker",
+    "kid_green",
+    "kid_yellow",
+    "matte_white",
+    "wood_dark",
+    "kid_red",
+    "charcoal"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/low_shelf_kids_boy.jpg"
   },
   {
    "id": "nightstand_01",
@@ -29828,6 +31741,170 @@
    "validation": {
     "blender_reimport": "ok"
    }
+  },
+  {
+   "id": "nightstand_kids_boy_01",
+   "name": "Space explorer nightstand",
+   "family": "nightstand_kids_boy",
+   "group": "kids",
+   "type": "nightstand",
+   "style": "kids_space",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer nightstand for the boy's room.",
+   "blend": "assets/blender/furniture/nightstand_kids_boy.blend",
+   "glb": "assets/models/furniture/nightstand_kids_boy_01.glb",
+   "res_path": "res://assets/models/furniture/nightstand_kids_boy_01.glb",
+   "size_m": [
+    0.42,
+    0.408,
+    0.5
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 576,
+   "materials": [
+    "matte_white",
+    "kid_navy",
+    "wood_dark",
+    "kid_star",
+    "kid_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_kids_boy.jpg"
+  },
+  {
+   "id": "nightstand_kids_boy_02",
+   "name": "Adventure camp nightstand",
+   "family": "nightstand_kids_boy",
+   "group": "kids",
+   "type": "nightstand",
+   "style": "kids_adventure",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp nightstand for the boy's room.",
+   "blend": "assets/blender/furniture/nightstand_kids_boy.blend",
+   "glb": "assets/models/furniture/nightstand_kids_boy_02.glb",
+   "res_path": "res://assets/models/furniture/nightstand_kids_boy_02.glb",
+   "size_m": [
+    0.42,
+    0.432,
+    0.5
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 580,
+   "materials": [
+    "wood_light",
+    "kid_green",
+    "wood_dark",
+    "kid_red",
+    "kid_orange"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_kids_boy.jpg"
+  },
+  {
+   "id": "nightstand_kids_girl_01",
+   "name": "Blossom nightstand",
+   "family": "nightstand_kids_girl",
+   "group": "kids",
+   "type": "nightstand",
+   "style": "kids_blossom",
+   "category": "furniture",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Blossom nightstand for the girl's room.",
+   "blend": "assets/blender/furniture/nightstand_kids_girl.blend",
+   "glb": "assets/models/furniture/nightstand_kids_girl_01.glb",
+   "res_path": "res://assets/models/furniture/nightstand_kids_girl_01.glb",
+   "size_m": [
+    0.42,
+    0.41,
+    0.5
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 800,
+   "materials": [
+    "gold",
+    "matte_white",
+    "kid_pink",
+    "wood_dark",
+    "kid_lilac",
+    "kid_yellow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_kids_girl.jpg"
+  },
+  {
+   "id": "nightstand_kids_girl_02",
+   "name": "Rainbow meadow nightstand",
+   "family": "nightstand_kids_girl",
+   "group": "kids",
+   "type": "nightstand",
+   "style": "kids_meadow",
+   "category": "furniture",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Rainbow meadow nightstand for the girl's room.",
+   "blend": "assets/blender/furniture/nightstand_kids_girl.blend",
+   "glb": "assets/models/furniture/nightstand_kids_girl_02.glb",
+   "res_path": "res://assets/models/furniture/nightstand_kids_girl_02.glb",
+   "size_m": [
+    0.42,
+    0.432,
+    0.5
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 640,
+   "materials": [
+    "birch",
+    "kid_mint",
+    "wood_dark",
+    "kid_peach"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/nightstand_kids_girl.jpg"
   },
   {
    "id": "nightstand_luxury_01",
@@ -31084,6 +33161,9 @@
    "id": "rocking_chair_01",
    "name": "Oak rocking chair",
    "family": "rocking_chair",
+   "group": "kids",
+   "type": "rocking_chair",
+   "style": "core",
    "category": "furniture",
    "room": "nursery, living",
    "replaces": "(new)",
@@ -31114,10 +33194,7 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/rocking_chair.jpg",
-   "validation": {
-    "blender_reimport": "ok"
-   }
+   "preview": "docs/asset_previews/rocking_chair.jpg"
   },
   {
    "id": "shoe_bench_01",
@@ -35765,6 +37842,9 @@
    "id": "toy_chest_01",
    "name": "Painted toy chest",
    "family": "toy_chest",
+   "group": "kids",
+   "type": "toy_chest",
+   "style": "core",
    "category": "furniture",
    "room": "kids room",
    "replaces": "(new)",
@@ -35802,10 +37882,7 @@
    "origin": "bottom centre",
    "notes": "",
    "anchors": {},
-   "preview": "docs/asset_previews/toy_chest.jpg",
-   "validation": {
-    "blender_reimport": "ok"
-   }
+   "preview": "docs/asset_previews/toy_chest.jpg"
   },
   {
    "id": "tv_unit_01",
@@ -38017,6 +40094,173 @@
    "validation": {
     "blender_reimport": "ok"
    }
+  },
+  {
+   "id": "wardrobe_kids_boy_01",
+   "name": "Space explorer wardrobe",
+   "family": "wardrobe_kids_boy",
+   "group": "kids",
+   "type": "wardrobe",
+   "style": "kids_space",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Space explorer wardrobe for the boy's room.",
+   "blend": "assets/blender/furniture/wardrobe_kids_boy.blend",
+   "glb": "assets/models/furniture/wardrobe_kids_boy_01.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_kids_boy_01.glb",
+   "size_m": [
+    0.9,
+    0.599,
+    1.84
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1436,
+   "materials": [
+    "matte_white",
+    "kid_navy",
+    "silver",
+    "kid_sky",
+    "kid_star"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_kids_boy.jpg"
+  },
+  {
+   "id": "wardrobe_kids_boy_02",
+   "name": "Adventure camp wardrobe",
+   "family": "wardrobe_kids_boy",
+   "group": "kids",
+   "type": "wardrobe",
+   "style": "kids_adventure",
+   "category": "furniture",
+   "room": "boy's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Adventure camp wardrobe for the boy's room.",
+   "blend": "assets/blender/furniture/wardrobe_kids_boy.blend",
+   "glb": "assets/models/furniture/wardrobe_kids_boy_02.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_kids_boy_02.glb",
+   "size_m": [
+    0.92,
+    0.603,
+    2.155
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 868,
+   "materials": [
+    "wood_light",
+    "kid_green",
+    "leather_tan",
+    "kid_yellow",
+    "kid_orange",
+    "matte_white",
+    "kid_red"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_kids_boy.jpg"
+  },
+  {
+   "id": "wardrobe_kids_girl_01",
+   "name": "Blossom wardrobe",
+   "family": "wardrobe_kids_girl",
+   "group": "kids",
+   "type": "wardrobe",
+   "style": "kids_blossom",
+   "category": "furniture",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Blossom wardrobe for the girl's room.",
+   "blend": "assets/blender/furniture/wardrobe_kids_girl.blend",
+   "glb": "assets/models/furniture/wardrobe_kids_girl_01.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_kids_girl_01.glb",
+   "size_m": [
+    0.954,
+    0.618,
+    1.97
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1684,
+   "materials": [
+    "gold",
+    "matte_white",
+    "kid_pink",
+    "kid_lilac",
+    "kid_yellow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_kids_girl.jpg"
+  },
+  {
+   "id": "wardrobe_kids_girl_02",
+   "name": "Rainbow meadow wardrobe",
+   "family": "wardrobe_kids_girl",
+   "group": "kids",
+   "type": "wardrobe",
+   "style": "kids_meadow",
+   "category": "furniture",
+   "room": "girl's room",
+   "replaces": "(kids' room library)",
+   "priority": 3,
+   "description": "Rainbow meadow wardrobe for the girl's room.",
+   "blend": "assets/blender/furniture/wardrobe_kids_girl.blend",
+   "glb": "assets/models/furniture/wardrobe_kids_girl_02.glb",
+   "res_path": "res://assets/models/furniture/wardrobe_kids_girl_02.glb",
+   "size_m": [
+    0.98,
+    0.628,
+    2.06
+   ],
+   "target_m": [
+    null,
+    null,
+    null
+   ],
+   "triangles": 1212,
+   "materials": [
+    "birch",
+    "kid_mint",
+    "kid_peach",
+    "kid_red",
+    "kid_orange",
+    "kid_yellow"
+   ],
+   "collision": "box",
+   "issues": [],
+   "front": "+Z (Godot) / -Y (Blender)",
+   "origin": "bottom centre",
+   "notes": "",
+   "anchors": {},
+   "preview": "docs/asset_previews/wardrobe_kids_girl.jpg"
   },
   {
    "id": "wardrobe_luxury_01",
@@ -44019,7 +46263,7 @@
    }
   }
  ],
- "generated": "2026-12-08 15:21",
+ "generated": "2026-12-09 16:48",
  "conventions": {
   "units": "metres",
   "up": "+Y (glTF/Godot)",

@@ -875,6 +875,14 @@ func room_styles() -> Array[String]:
 			if style != "":
 				found[style] = int(found.get(style, 0)) + 1
 	var result: Array[String] = []
+	# A kids' room is styled with its own pieces only.
+	var own_kid: Array[String] = FurniturePlaces.kid_styles(str(current_room.get("id", "")))
+	if not own_kid.is_empty():
+		for style: String in own_kid:
+			if found.has(style):
+				result.append(style)
+		if not result.is_empty():
+			return result
 	for style: String in FurniturePlaces.STYLE_ORDER:
 		if found.has(style):
 			result.append(style)
@@ -957,6 +965,8 @@ func preview_room_style(style: String) -> int:
 	var round_index: int = int(_room_style_round.get(key, -1)) + 1
 	_room_style_round[key] = round_index
 	var changed: int = 0
+	# The pictures of a room take different prints; matching chairs stay alike.
+	var seen: Dictionary = {}
 	for place_id: String in current_room.get("places", []):
 		var of_style: Array[String] = []
 		for asset_id: String in places.candidates(place_id):
@@ -964,7 +974,10 @@ func preview_room_style(style: String) -> int:
 				of_style.append(asset_id)
 		if of_style.is_empty():
 			continue
-		if places.preview(place_id, of_style[round_index % of_style.size()]) == "":
+		var kind: String = places.place_kind(place_id)
+		var offset: int = int(seen.get(kind, 0)) if kind == "wall_art" else 0
+		seen[kind] = offset + 1
+		if places.preview(place_id, of_style[(round_index + offset) % of_style.size()]) == "":
 			changed += 1
 	_dirty_rooms[str(current_room["id"])] = true
 	_status_label.text = "%s style on %d piece%s (variant %d). Apply keeps it." % [FurniturePlaces.style_name(style), changed, "" if changed == 1 else "s", round_index + 1]
@@ -994,7 +1007,27 @@ func _fill_finishes(surface: String) -> void:
 	var entries: Array[Dictionary] = FINISH_LIBRARY.walls() if surface == "walls" else FINISH_LIBRARY.floors()
 	var by_group: Dictionary = {}
 	var group_order: Array[String] = []
+	# A kids' room shows its own papers and play mats first; other rooms never.
+	var own_kid: Array[String] = FurniturePlaces.kid_styles(room_id)
+	var kid_entries: Array[Dictionary] = []
 	for entry: Dictionary in entries:
+		var kid_of: Array[String] = []
+		for style: Variant in entry.get("styles", []):
+			if FurniturePlaces.is_kid_style(str(style)):
+				kid_of.append(str(style))
+		if kid_of.is_empty():
+			continue
+		var mine: bool = false
+		for style: String in kid_of:
+			mine = mine or style in own_kid
+		if mine:
+			kid_entries.append(entry)
+	if not kid_entries.is_empty():
+		by_group["kids"] = kid_entries
+		group_order.append("kids")
+	for entry: Dictionary in entries:
+		if _is_kid_finish(entry):
+			continue
 		var group: String = str(entry.get("group", ""))
 		if not by_group.has(group):
 			by_group[group] = []
@@ -1004,7 +1037,8 @@ func _fill_finishes(surface: String) -> void:
 	_tab_content.add_child(original_flow)
 	original_flow.add_child(_swatch("Original", _stripes(), current == "", choose_finish.bind(room_id, surface, "")))
 	for group: String in group_order:
-		_tab_content.add_child(_label(str(groups.get(group, group.capitalize())), 14, TEXT))
+		var group_title: String = "For this kid's room" if group == "kids" else str(groups.get(group, group.capitalize()))
+		_tab_content.add_child(_label(group_title, 14, TEXT))
 		var flow: HFlowContainer = HFlowContainer.new()
 		flow.name = "Group_%s" % group
 		flow.add_theme_constant_override("h_separation", 6)
@@ -1013,6 +1047,13 @@ func _fill_finishes(surface: String) -> void:
 		for entry: Dictionary in by_group[group]:
 			var finish_id: String = str(entry["id"])
 			flow.add_child(_swatch(str(entry.get("name", finish_id)), _finish_icon(finish_id), current == finish_id, choose_finish.bind(room_id, surface, finish_id)))
+
+
+static func _is_kid_finish(entry: Dictionary) -> bool:
+	for style: Variant in entry.get("styles", []):
+		if FurniturePlaces.is_kid_style(str(style)):
+			return true
+	return false
 
 
 func _finish_choice(room_id: String) -> Dictionary:

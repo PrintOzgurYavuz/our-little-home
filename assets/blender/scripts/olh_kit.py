@@ -130,6 +130,19 @@ PALETTE = {
     "laminate_white": ((0.95, 0.95, 0.93), 0.4, 0.0, 0.0),
     # See-through glass (decor_extras). The older "glass" stays opaque so the
     # models built with it keep their look.
+    # Kids' rooms (girl: blossom, meadow; boy: space, adventure).
+    "kid_pink": ((0.95, 0.70, 0.76), 0.85, 0.0, 0.0),
+    "kid_rose": ((0.86, 0.48, 0.58), 0.85, 0.0, 0.0),
+    "kid_lilac": ((0.78, 0.70, 0.90), 0.85, 0.0, 0.0),
+    "kid_peach": ((0.98, 0.76, 0.62), 0.85, 0.0, 0.0),
+    "kid_mint": ((0.64, 0.85, 0.74), 0.85, 0.0, 0.0),
+    "kid_navy": ((0.15, 0.20, 0.38), 0.8, 0.0, 0.0),
+    "kid_sky": ((0.55, 0.75, 0.92), 0.85, 0.0, 0.0),
+    "kid_red": ((0.84, 0.26, 0.22), 0.7, 0.0, 0.0),
+    "kid_orange": ((0.95, 0.55, 0.20), 0.8, 0.0, 0.0),
+    "kid_green": ((0.36, 0.58, 0.36), 0.85, 0.0, 0.0),
+    "kid_yellow": ((0.98, 0.82, 0.32), 0.8, 0.0, 0.0),
+    "kid_star": ((1.0, 0.88, 0.45), 0.6, 0.0, 0.5),
     "clear_glass": ((0.82, 0.90, 0.92), 0.05, 0.0, 0.0),
     # Christmas (families/christmas.py).
     "snow": ((0.95, 0.97, 0.99), 0.85, 0.0, 0.0),
